@@ -2216,7 +2216,7 @@ namespace Azure.ResourceManager.SecurityInsights.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new SourceControlRepoAsyncCollectionResultOfT(
+            return new SourceControl.GetRepositoriesAsyncCollectionResultOfT(
                 SourceControlRestClient,
                 Guid.Parse(scope.SubscriptionId),
                 scope.ResourceGroupName,
@@ -2257,7 +2257,7 @@ namespace Azure.ResourceManager.SecurityInsights.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new SourceControlRepoCollectionResultOfT(
+            return new SourceControl.GetRepositoriesCollectionResultOfT(
                 SourceControlRestClient,
                 Guid.Parse(scope.SubscriptionId),
                 scope.ResourceGroupName,
@@ -2494,7 +2494,7 @@ namespace Azure.ResourceManager.SecurityInsights.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ThreatIntelligenceObjectAsyncCollectionResultOfT(
+            return new ThreatIntelligence.QueryAsyncCollectionResultOfT(
                 ThreatIntelligenceRestClient,
                 Guid.Parse(scope.SubscriptionId),
                 scope.ResourceGroupName,
@@ -2536,7 +2536,7 @@ namespace Azure.ResourceManager.SecurityInsights.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ThreatIntelligenceObjectCollectionResultOfT(
+            return new ThreatIntelligence.QueryCollectionResultOfT(
                 ThreatIntelligenceRestClient,
                 Guid.Parse(scope.SubscriptionId),
                 scope.ResourceGroupName,

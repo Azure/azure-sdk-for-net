@@ -292,7 +292,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ApiManagementGatewayHostnameConfigurationData, ApiManagementGatewayHostnameConfigurationResource>(new ApiManagementGatewayHostnameConfigurationDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ApiManagementGatewayHostnameConfigurationData, ApiManagementGatewayHostnameConfigurationResource>(new GatewayHostnameConfiguration.GetByServiceAsyncCollectionResultOfT(
                 _gatewayHostnameConfigurationRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -333,7 +333,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ApiManagementGatewayHostnameConfigurationData, ApiManagementGatewayHostnameConfigurationResource>(new ApiManagementGatewayHostnameConfigurationDataCollectionResultOfT(
+            return new PageableWrapper<ApiManagementGatewayHostnameConfigurationData, ApiManagementGatewayHostnameConfigurationResource>(new GatewayHostnameConfiguration.GetByServiceCollectionResultOfT(
                 _gatewayHostnameConfigurationRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

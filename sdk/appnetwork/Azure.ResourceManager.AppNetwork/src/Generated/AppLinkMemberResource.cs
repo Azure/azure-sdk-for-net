@@ -440,7 +440,7 @@ namespace Azure.ResourceManager.AppNetwork
             {
                 CancellationToken = cancellationToken
             };
-            return new AppLinkUpgradeHistoryAsyncCollectionResultOfT(
+            return new UpgradeHistories.GetAppLinkUpgradeHistoriesAsyncCollectionResultOfT(
                 _upgradeHistoriesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -479,7 +479,7 @@ namespace Azure.ResourceManager.AppNetwork
             {
                 CancellationToken = cancellationToken
             };
-            return new AppLinkUpgradeHistoryCollectionResultOfT(
+            return new UpgradeHistories.GetAppLinkUpgradeHistoriesCollectionResultOfT(
                 _upgradeHistoriesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

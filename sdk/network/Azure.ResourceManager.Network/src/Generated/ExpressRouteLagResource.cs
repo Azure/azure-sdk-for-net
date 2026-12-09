@@ -630,7 +630,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new ExpressRouteLagLinkAsyncCollectionResultOfT(
+            return new ExpressRouteLags.LinksListAsyncCollectionResultOfT(
                 _expressRouteLagsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -668,7 +668,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new ExpressRouteLagLinkCollectionResultOfT(
+            return new ExpressRouteLags.LinksListCollectionResultOfT(
                 _expressRouteLagsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -821,7 +821,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new ExpressRouteLagMemberAsyncCollectionResultOfT(
+            return new ExpressRouteLags.MembersListAsyncCollectionResultOfT(
                 _expressRouteLagsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -865,7 +865,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new ExpressRouteLagMemberCollectionResultOfT(
+            return new ExpressRouteLags.MembersListCollectionResultOfT(
                 _expressRouteLagsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

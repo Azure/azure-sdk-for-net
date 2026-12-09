@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Hci
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EdgeMachineDiskPrivilegedJobData, EdgeMachineDiskPrivilegedJobResource>(new EdgeMachineDiskPrivilegedJobDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<EdgeMachineDiskPrivilegedJobData, EdgeMachineDiskPrivilegedJobResource>(new EdgeMachineDiskPrivilegedJobs.GetAllAsyncCollectionResultOfT(
                 _edgeMachineDiskPrivilegedJobsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.Hci
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EdgeMachineDiskPrivilegedJobData, EdgeMachineDiskPrivilegedJobResource>(new EdgeMachineDiskPrivilegedJobDataCollectionResultOfT(
+            return new PageableWrapper<EdgeMachineDiskPrivilegedJobData, EdgeMachineDiskPrivilegedJobResource>(new EdgeMachineDiskPrivilegedJobs.GetAllCollectionResultOfT(
                 _edgeMachineDiskPrivilegedJobsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

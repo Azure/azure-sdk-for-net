@@ -206,7 +206,7 @@ namespace Azure.ResourceManager.Hci.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HciClusterData, HciClusterResource>(new HciClusterDataAsync0CollectionResultOfT(ClustersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciSubscriptionResource.GetHciClusters"), data => new HciClusterResource(Client, data));
+            return new AsyncPageableWrapper<HciClusterData, HciClusterResource>(new Clusters.GetBySubscriptionAsyncCollectionResultOfT(ClustersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciSubscriptionResource.GetHciClusters"), data => new HciClusterResource(Client, data));
         }
 
         /// <summary>
@@ -234,7 +234,7 @@ namespace Azure.ResourceManager.Hci.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HciClusterData, HciClusterResource>(new HciClusterData0CollectionResultOfT(ClustersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciSubscriptionResource.GetHciClusters"), data => new HciClusterResource(Client, data));
+            return new PageableWrapper<HciClusterData, HciClusterResource>(new Clusters.GetBySubscriptionCollectionResultOfT(ClustersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciSubscriptionResource.GetHciClusters"), data => new HciClusterResource(Client, data));
         }
 
         /// <summary>
@@ -262,7 +262,7 @@ namespace Azure.ResourceManager.Hci.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EdgeMachineData, EdgeMachineResource>(new EdgeMachineDataAsync0CollectionResultOfT(EdgeMachinesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciSubscriptionResource.GetEdgeMachines"), data => new EdgeMachineResource(Client, data));
+            return new AsyncPageableWrapper<EdgeMachineData, EdgeMachineResource>(new EdgeMachines.GetBySubscriptionAsyncCollectionResultOfT(EdgeMachinesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciSubscriptionResource.GetEdgeMachines"), data => new EdgeMachineResource(Client, data));
         }
 
         /// <summary>
@@ -290,7 +290,7 @@ namespace Azure.ResourceManager.Hci.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EdgeMachineData, EdgeMachineResource>(new EdgeMachineData0CollectionResultOfT(EdgeMachinesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciSubscriptionResource.GetEdgeMachines"), data => new EdgeMachineResource(Client, data));
+            return new PageableWrapper<EdgeMachineData, EdgeMachineResource>(new EdgeMachines.GetBySubscriptionCollectionResultOfT(EdgeMachinesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciSubscriptionResource.GetEdgeMachines"), data => new EdgeMachineResource(Client, data));
         }
     }
 }

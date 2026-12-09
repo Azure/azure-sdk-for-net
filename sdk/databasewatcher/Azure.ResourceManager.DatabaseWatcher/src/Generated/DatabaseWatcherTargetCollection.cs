@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.DatabaseWatcher
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DatabaseWatcherTargetData, DatabaseWatcherTargetResource>(new DatabaseWatcherTargetDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DatabaseWatcherTargetData, DatabaseWatcherTargetResource>(new Targets.GetByWatcherAsyncCollectionResultOfT(
                 _targetsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.DatabaseWatcher
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DatabaseWatcherTargetData, DatabaseWatcherTargetResource>(new DatabaseWatcherTargetDataCollectionResultOfT(
+            return new PageableWrapper<DatabaseWatcherTargetData, DatabaseWatcherTargetResource>(new Targets.GetByWatcherCollectionResultOfT(
                 _targetsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

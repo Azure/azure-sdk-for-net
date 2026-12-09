@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.KoreAIArtemis
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<KoreAIArtemisOrganizationData, KoreAIArtemisOrganizationResource>(new KoreAIArtemisOrganizationDataAsyncCollectionResultOfT(_organizationsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "KoreAIArtemisOrganizationCollection.GetAll"), data => new KoreAIArtemisOrganizationResource(Client, data));
+            return new AsyncPageableWrapper<KoreAIArtemisOrganizationData, KoreAIArtemisOrganizationResource>(new Organizations.GetByResourceGroupAsyncCollectionResultOfT(_organizationsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "KoreAIArtemisOrganizationCollection.GetAll"), data => new KoreAIArtemisOrganizationResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.KoreAIArtemis
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<KoreAIArtemisOrganizationData, KoreAIArtemisOrganizationResource>(new KoreAIArtemisOrganizationDataCollectionResultOfT(_organizationsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "KoreAIArtemisOrganizationCollection.GetAll"), data => new KoreAIArtemisOrganizationResource(Client, data));
+            return new PageableWrapper<KoreAIArtemisOrganizationData, KoreAIArtemisOrganizationResource>(new Organizations.GetByResourceGroupCollectionResultOfT(_organizationsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "KoreAIArtemisOrganizationCollection.GetAll"), data => new KoreAIArtemisOrganizationResource(Client, data));
         }
 
         /// <summary>

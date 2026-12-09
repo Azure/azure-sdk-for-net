@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.AppNetwork
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AppLinkMemberData, AppLinkMemberResource>(new AppLinkMemberDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<AppLinkMemberData, AppLinkMemberResource>(new AppLinkMembers.GetByAppLinkAsyncCollectionResultOfT(
                 _appLinkMembersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.AppNetwork
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AppLinkMemberData, AppLinkMemberResource>(new AppLinkMemberDataCollectionResultOfT(
+            return new PageableWrapper<AppLinkMemberData, AppLinkMemberResource>(new AppLinkMembers.GetByAppLinkCollectionResultOfT(
                 _appLinkMembersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
