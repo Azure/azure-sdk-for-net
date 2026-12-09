@@ -10,6 +10,9 @@ using Microsoft.TypeSpec.Generator.Customizations;
 
 namespace Azure.Messaging.WebPubSub.Chat
 {
+#pragma warning disable SCME0002
+    [CodeGenSuppress("WebPubSubChatServiceClient", typeof(WebPubSubChatServiceClientSettings))]
+#pragma warning restore SCME0002
     [CodeGenSuppress("WebPubSubChatServiceClient", typeof(Uri), typeof(string), typeof(TokenCredential))]
     [CodeGenSuppress("WebPubSubChatServiceClient", typeof(Uri), typeof(string), typeof(TokenCredential), typeof(WebPubSubChatServiceClientOptions))]
     [CodeGenSuppress("WebPubSubChatServiceClient", typeof(HttpPipelinePolicy), typeof(Uri), typeof(string), typeof(WebPubSubChatServiceClientOptions))]
@@ -150,7 +153,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <exception cref="ArgumentException"> <paramref name="roomId"/> or <paramref name="topicId"/> is empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The updated topic. </returns>
-        public virtual Response<ChatTopic> UpdateTopic(
+        public virtual Response<WebPubSubChatTopic> UpdateTopic(
             string roomId,
             string topicId,
             UpdateTopicOptions options,
@@ -161,7 +164,7 @@ namespace Azure.Messaging.WebPubSub.Chat
 
             using RequestContent content = options.ToRequestContent();
             Response response = UpdateTopic(roomId, topicId, content, matchConditions, cancellationToken.ToRequestContext());
-            return Response.FromValue((ChatTopic)response, response);
+            return Response.FromValue((WebPubSubChatTopic)response, response);
         }
 
         /// <summary> Updates the supplied properties of a topic. </summary>
@@ -174,7 +177,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <exception cref="ArgumentException"> <paramref name="roomId"/> or <paramref name="topicId"/> is empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The updated topic. </returns>
-        public virtual async Task<Response<ChatTopic>> UpdateTopicAsync(
+        public virtual async Task<Response<WebPubSubChatTopic>> UpdateTopicAsync(
             string roomId,
             string topicId,
             UpdateTopicOptions options,
@@ -185,7 +188,7 @@ namespace Azure.Messaging.WebPubSub.Chat
 
             using RequestContent content = options.ToRequestContent();
             Response response = await UpdateTopicAsync(roomId, topicId, content, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ChatTopic)response, response);
+            return Response.FromValue((WebPubSubChatTopic)response, response);
         }
 
         internal WebPubSubChatServiceClient(HttpPipelinePolicy authenticationPolicy, Uri endpoint, string hub, WebPubSubChatServiceClientOptions options)

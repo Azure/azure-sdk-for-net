@@ -150,7 +150,7 @@ Create or replace a room with a caller-specified ID:
 ```C# Snippet:WebPubSubChatCreateRoom
 WebPubSubChatRoom room = client.CreateOrReplaceRoom("room1", new WebPubSubChatRoom("General")).Value;
 
-Console.WriteLine($"Room {room.Id} default conversation: {room.DefaultConversation}");
+Console.WriteLine($"Room {room.Id} default conversation: {room.DefaultConversationId}");
 ```
 
 See [Manage rooms and members](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/tests/Samples/Sample1_ManageRoomsAndMembers.md)
@@ -180,11 +180,10 @@ await foreach (WebPubSubChatUser user in client.GetUsersAsync(maxPageSize: 20))
 
 ### Discover a user's rooms
 
-Create `user1` and add it to a room before running this example.
-`ChatUserRoom` is a read-only projection of a room, not a separate resource:
+Create `user1` and add it to a room before running this example:
 
 ```C# Snippet:WebPubSubChatDiscoverUserRooms
-await foreach (ChatUserRoom room in client.GetRoomsForUserAsync("user1"))
+await foreach (WebPubSubChatRoom room in client.GetRoomsForUserAsync("user1"))
 {
     Console.WriteLine($"User belongs to {room.Title} ({room.Id})");
 }
@@ -196,8 +195,8 @@ Create `room1` first. This example creates `planning` only if it does not exist.
 Use a different topic ID when rerunning it:
 
 ```C# Snippet:WebPubSubChatCreateTopic
-ChatTopic topic = await client.CreateOrReplaceTopicAsync(
-    "room1", "planning", new ChatTopic("Planning"),
+WebPubSubChatTopic topic = await client.CreateOrReplaceTopicAsync(
+    "room1", "planning", new WebPubSubChatTopic("Planning"),
     new MatchConditions { IfNoneMatch = ETag.All });
 Console.WriteLine($"{topic.Id}: {topic.ConversationId}");
 ```
@@ -215,7 +214,7 @@ conversation's history:
 // <ChatDotNet_ReadMessageHistory>
 WebPubSubChatRoom room = client.GetRoom("room1").Value;
 
-foreach (WebPubSubChatMessage message in client.GetMessages(room.DefaultConversation))
+foreach (WebPubSubChatMessage message in client.GetMessages(room.DefaultConversationId))
 {
     Console.WriteLine($"{message.CreatedBy}: {message.Content.Text}");
 }

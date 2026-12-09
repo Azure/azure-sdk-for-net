@@ -38,7 +38,7 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
 
             Assert.That(conversation.RoomId, Is.EqualTo("room1"));
             Assert.That(conversation.Id, Is.EqualTo("c.room1.default"));
-            Assert.That(conversation.Etag, Is.EqualTo(new ETag("conversation-etag")));
+            Assert.That(conversation.ETag, Is.EqualTo(new ETag("conversation-etag")));
             using JsonDocument body = JsonDocument.Parse(ModelReaderWriter.Write(conversation));
             Assert.That(body.RootElement.GetProperty("parentRoom").GetString(), Is.EqualTo("room1"));
             Assert.That(body.RootElement.TryGetProperty("roomId", out _), Is.False);
@@ -55,7 +55,7 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
         [TestCase("CreateOrReplaceRoom", typeof(WebPubSubChatRoom), "room")]
         [TestCase("CreateOrReplaceRoomMember", typeof(WebPubSubChatRoomMember), "member")]
         [TestCase("CreateOrReplaceUser", typeof(WebPubSubChatUser), "user")]
-        [TestCase("CreateOrReplaceTopic", typeof(ChatTopic), "topic")]
+        [TestCase("CreateOrReplaceTopic", typeof(WebPubSubChatTopic), "topic")]
         [TestCase("UpdateMessage", typeof(UpdateMessageOptions), "options")]
         [TestCase("UpdateTopic", typeof(UpdateTopicOptions), "options")]
         public void TypedRequestParametersPreserveDotNetModels(string methodName, Type requestType, string parameterName)
@@ -123,8 +123,8 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
             Assert.That(rooms, Has.Count.EqualTo(2));
             Assert.That(rooms[0].Id, Is.EqualTo("room1"));
             Assert.That(rooms[0].Title, Is.EqualTo("General"));
-            Assert.That(rooms[0].DefaultConversation, Is.EqualTo("c.room1.default"));
-            Assert.That(rooms[0].Etag, Is.EqualTo(new ETag("room-etag")));
+            Assert.That(rooms[0].DefaultConversationId, Is.EqualTo("c.room1.default"));
+            Assert.That(rooms[0].ETag, Is.EqualTo(new ETag("room-etag")));
             AssertPagingRequests(transport, "rooms");
         }
 
@@ -152,8 +152,8 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
         {
             var transport = CreatePagedTransport("rooms/room1/topics", TopicJson);
             var client = CreateClient(transport);
-            var topics = new List<ChatTopic>();
-            await foreach (ChatTopic topic in client.GetTopicsAsync("room1", maxPageSize: 1))
+            var topics = new List<WebPubSubChatTopic>();
+            await foreach (WebPubSubChatTopic topic in client.GetTopicsAsync("room1", maxPageSize: 1))
             {
                 topics.Add(topic);
             }
@@ -168,8 +168,8 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
         {
             var transport = CreatePagedTransport("users/alice%20smith/rooms", RoomJson);
             var client = CreateClient(transport);
-            var rooms = new List<ChatUserRoom>();
-            await foreach (ChatUserRoom room in client.GetRoomsForUserAsync("alice smith", maxPageSize: 1))
+            var rooms = new List<WebPubSubChatRoom>();
+            await foreach (WebPubSubChatRoom room in client.GetRoomsForUserAsync("alice smith", maxPageSize: 1))
             {
                 rooms.Add(room);
             }
@@ -177,8 +177,8 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
             Assert.That(rooms, Has.Count.EqualTo(2));
             Assert.That(rooms[0].Id, Is.EqualTo("room1"));
             Assert.That(rooms[0].Title, Is.EqualTo("General"));
-            Assert.That(rooms[0].DefaultConversation, Is.EqualTo("c.room1.default"));
-            Assert.That(rooms[0].Etag, Is.EqualTo(new ETag("room-etag")));
+            Assert.That(rooms[0].DefaultConversationId, Is.EqualTo("c.room1.default"));
+            Assert.That(rooms[0].ETag, Is.EqualTo(new ETag("room-etag")));
             AssertPagingRequests(transport, "users/alice%20smith/rooms");
         }
 
@@ -272,8 +272,8 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
         {
             var transport = new MockTransport(JsonResponse(status, TopicJson));
             var client = CreateClient(transport);
-            ChatTopic topic = await client.CreateOrReplaceTopicAsync(
-                "room1", "topic1", new ChatTopic("Planning") { State = ChatTopicState.Normal },
+            WebPubSubChatTopic topic = await client.CreateOrReplaceTopicAsync(
+                "room1", "topic1", new WebPubSubChatTopic("Planning") { State = WebPubSubChatTopicState.Normal },
                 new MatchConditions { IfNoneMatch = ETag.All });
 
             AssertTopic(topic);
@@ -294,11 +294,11 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
         public async Task CreateOrReplaceTopicDefaultsToNormalState(int status)
         {
             var transport = new MockTransport(JsonResponse(status, TopicJson));
-            var topic = new ChatTopic("Announcements");
-            Assert.That(topic.State, Is.EqualTo(ChatTopicState.Normal));
-            Assert.That(typeof(ChatTopic).GetProperty(nameof(ChatTopic.State)).PropertyType, Is.EqualTo(typeof(ChatTopicState)));
+            var topic = new WebPubSubChatTopic("Announcements");
+            Assert.That(topic.State, Is.EqualTo(WebPubSubChatTopicState.Normal));
+            Assert.That(typeof(WebPubSubChatTopic).GetProperty(nameof(WebPubSubChatTopic.State)).PropertyType, Is.EqualTo(typeof(WebPubSubChatTopicState)));
 
-            ChatTopic result = await CreateClient(transport).CreateOrReplaceTopicAsync("room1", "topic1", topic);
+            WebPubSubChatTopic result = await CreateClient(transport).CreateOrReplaceTopicAsync("room1", "topic1", topic);
 
             AssertTopic(result);
             AssertTopicRequest(transport.SingleRequest, RequestMethod.Put);
@@ -314,7 +314,7 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
         public async Task CreateOrReplaceTopicSendsExplicitState(string state)
         {
             var transport = new MockTransport(JsonResponse(200, TopicJson));
-            var topic = new ChatTopic("Announcements") { State = new ChatTopicState(state) };
+            var topic = new WebPubSubChatTopic("Announcements") { State = new WebPubSubChatTopicState(state) };
 
             await CreateClient(transport).CreateOrReplaceTopicAsync("room1", "topic1", topic);
 
@@ -326,21 +326,21 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
         [Test]
         public void TopicTitleIsRequired()
         {
-            Assert.Throws<ArgumentNullException>(() => new ChatTopic(null));
-            Assert.That(typeof(ChatTopic).GetConstructor(Type.EmptyTypes), Is.Null);
+            Assert.Throws<ArgumentNullException>(() => new WebPubSubChatTopic(null));
+            Assert.That(typeof(WebPubSubChatTopic).GetConstructor(Type.EmptyTypes), Is.Null);
         }
 
         [Test]
-        public void MessageConstructorRequiresCreatorAndContent()
+        public void MessageIsOutputOnlyWithReadOnlyCreatorAndContent()
         {
             var content = WebPubSubChatMessageContent.FromText("Hello");
-            var message = new WebPubSubChatMessage("alice", content);
+            var message = WebPubSubChatModelFactory.WebPubSubChatMessage(createdBy: "alice", content: content);
 
             Assert.That(message.CreatedBy, Is.EqualTo("alice"));
             Assert.That(message.Content, Is.SameAs(content));
-            Assert.That(typeof(WebPubSubChatMessage).GetConstructor(Type.EmptyTypes), Is.Null);
-            Assert.Throws<ArgumentNullException>(() => new WebPubSubChatMessage(null, content));
-            Assert.Throws<ArgumentNullException>(() => new WebPubSubChatMessage("alice", null));
+            Assert.That(typeof(WebPubSubChatMessage).GetConstructors(), Is.Empty);
+            Assert.That(typeof(WebPubSubChatMessage).GetProperty(nameof(WebPubSubChatMessage.CreatedBy)).CanWrite, Is.False);
+            Assert.That(typeof(WebPubSubChatMessage).GetProperty(nameof(WebPubSubChatMessage.Content)).CanWrite, Is.False);
 
             WebPubSubChatMessage restored = ModelReaderWriter.Read<WebPubSubChatMessage>(ModelReaderWriter.Write(message));
             Assert.That(restored.CreatedBy, Is.EqualTo("alice"));
@@ -352,7 +352,7 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
         {
             string json = TopicJson.Replace("\"Normal\"", "\"FutureState\"").Replace(
                 "\"etag\":\"topic-etag\"", "\"etag\":\"topic-etag\",\"futureProperty\":{\"value\":42}");
-            ChatTopic topic = ModelReaderWriter.Read<ChatTopic>(BinaryData.FromString(json));
+            WebPubSubChatTopic topic = ModelReaderWriter.Read<WebPubSubChatTopic>(BinaryData.FromString(json));
 
             using JsonDocument body = JsonDocument.Parse(ModelReaderWriter.Write(topic));
             Assert.That(body.RootElement.GetProperty("id").GetString(), Is.EqualTo("topic1"));
@@ -372,8 +372,8 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
         public async Task GetTopicPreservesExtensibleState(string state)
         {
             var transport = new MockTransport(JsonResponse(200, TopicJson.Replace("\"Normal\"", $"\"{state}\"")));
-            ChatTopic topic = await CreateClient(transport).GetTopicAsync("room1", "topic1");
-            Assert.That(topic.State, Is.EqualTo(new ChatTopicState(state)));
+            WebPubSubChatTopic topic = await CreateClient(transport).GetTopicAsync("room1", "topic1");
+            Assert.That(topic.State, Is.EqualTo(new WebPubSubChatTopicState(state)));
             AssertTopicRequest(transport.SingleRequest, RequestMethod.Get);
         }
 
@@ -386,7 +386,7 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
             Response response = await client.UpdateTopicAsync(
                 "room1", "topic1", patch, new MatchConditions { IfMatch = new ETag("topic-etag") });
 
-            Assert.That(((ChatTopic)response).State, Is.EqualTo(ChatTopicState.Archived));
+            Assert.That(((WebPubSubChatTopic)response).State, Is.EqualTo(WebPubSubChatTopicState.Archived));
             AssertTopicRequest(transport.SingleRequest, RequestMethod.Patch);
             AssertHeader(transport.SingleRequest, "If-Match", "\"topic-etag\"");
             AssertHeader(transport.SingleRequest, "Content-Type", "application/merge-patch+json");
@@ -406,11 +406,11 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
             var options = new UpdateTopicOptions
             {
                 Title = fields == "title" || fields == "both" ? "Renamed" : null,
-                State = fields == "state" || fields == "both" ? ChatTopicState.Archived :
-                    fields == "futureState" ? new ChatTopicState("FutureState") : (ChatTopicState?)null
+                State = fields == "state" || fields == "both" ? WebPubSubChatTopicState.Archived :
+                    fields == "futureState" ? new WebPubSubChatTopicState("FutureState") : (WebPubSubChatTopicState?)null
             };
 
-            ChatTopic topic = await CreateClient(transport).UpdateTopicAsync(
+            WebPubSubChatTopic topic = await CreateClient(transport).UpdateTopicAsync(
                 "room1", "topic1", options, new MatchConditions { IfMatch = new ETag("topic-etag") });
 
             AssertTopic(topic);
@@ -549,7 +549,7 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
             Assert.That(message.CreatedBy, Is.EqualTo("alice"));
             Assert.That(message.Content.Text, Is.EqualTo("Edited"));
             Assert.That(message.CreatedOn, Is.EqualTo(new DateTimeOffset(2026, 8, 1, 12, 0, 0, TimeSpan.Zero)));
-            Assert.That(message.Etag, Is.EqualTo(new ETag("message-etag")));
+            Assert.That(message.ETag, Is.EqualTo(new ETag("message-etag")));
             Assert.That(transport.SingleRequest.Method, Is.EqualTo(RequestMethod.Patch));
             Assert.That(transport.SingleRequest.Uri.ToUri().AbsoluteUri,
                 Is.EqualTo($"{Endpoint}/api/hubs/hub/chat/conversations/c.room1.default/messages/123?api-version={ApiVersion}"));
@@ -589,7 +589,7 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
             {
                 if (topic)
                 {
-                    await client.UpdateTopicAsync("room1", "topic1", new UpdateTopicOptions { State = ChatTopicState.Archived });
+                    await client.UpdateTopicAsync("room1", "topic1", new UpdateTopicOptions { State = WebPubSubChatTopicState.Archived });
                 }
                 else
                 {
@@ -713,15 +713,15 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
             Assert.That(transport.Requests[1].Uri.Query, Does.Contain("continuationToken=next%2Bpage"));
         }
 
-        private static void AssertTopic(ChatTopic topic)
+        private static void AssertTopic(WebPubSubChatTopic topic)
         {
             Assert.That(topic.Id, Is.EqualTo("topic1"));
             Assert.That(topic.Title, Is.EqualTo("Planning"));
             Assert.That(topic.CreatedOn, Is.EqualTo(new DateTimeOffset(2026, 8, 1, 12, 0, 0, TimeSpan.Zero)));
             Assert.That(topic.CreatedBy, Is.EqualTo("alice"));
-            Assert.That(topic.State, Is.EqualTo(ChatTopicState.Normal));
+            Assert.That(topic.State, Is.EqualTo(WebPubSubChatTopicState.Normal));
             Assert.That(topic.ConversationId, Is.EqualTo("c.room1.topic1"));
-            Assert.That(topic.Etag, Is.EqualTo(new ETag("topic-etag")));
+            Assert.That(topic.ETag, Is.EqualTo(new ETag("topic-etag")));
         }
 
         private static void AssertTopicRequest(Request request, RequestMethod method)

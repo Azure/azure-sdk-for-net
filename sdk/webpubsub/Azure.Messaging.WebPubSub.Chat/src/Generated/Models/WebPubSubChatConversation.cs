@@ -27,13 +27,13 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <summary> Initializes a new instance of <see cref="WebPubSubChatConversation"/>. </summary>
         /// <param name="id"> Conversation identifier. </param>
         /// <param name="roomId"> Parent room identifier. </param>
-        /// <param name="etag"> The entity tag for this resource. </param>
+        /// <param name="eTag"> The entity tag for this resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal WebPubSubChatConversation(string id, string roomId, ETag etag, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal WebPubSubChatConversation(string id, string roomId, ETag eTag, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
             RoomId = roomId;
-            Etag = etag;
+            ETag = eTag;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -44,6 +44,6 @@ namespace Azure.Messaging.WebPubSub.Chat
         public string RoomId { get; }
 
         /// <summary> The entity tag for this resource. </summary>
-        public ETag Etag { get; }
+        public ETag ETag { get; }
     }
 }

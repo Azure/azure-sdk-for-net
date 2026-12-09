@@ -41,7 +41,7 @@ Create (or replace) a room. Each room exposes a default conversation used to exc
 ```C# Snippet:WebPubSubChatCreateRoom
 WebPubSubChatRoom room = client.CreateOrReplaceRoom("room1", new WebPubSubChatRoom("General")).Value;
 
-Console.WriteLine($"Room {room.Id} default conversation: {room.DefaultConversation}");
+Console.WriteLine($"Room {room.Id} default conversation: {room.DefaultConversationId}");
 ```
 
 ## Add a member to the room

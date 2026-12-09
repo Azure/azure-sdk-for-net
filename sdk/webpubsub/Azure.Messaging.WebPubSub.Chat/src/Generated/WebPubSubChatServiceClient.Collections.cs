@@ -1161,7 +1161,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             }
         }
 
-        internal partial class GetTopicsCollectionResultOfT : Pageable<ChatTopic>
+        internal partial class GetTopicsCollectionResultOfT : Pageable<WebPubSubChatTopic>
         {
             private readonly WebPubSubChatServiceClient _client;
             private readonly string _roomId;
@@ -1191,7 +1191,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetTopicsCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<ChatTopic>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<WebPubSubChatTopic>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -1203,7 +1203,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     }
                     PagedChatTopic result = (PagedChatTopic)response;
                     nextPage = result.NextLink;
-                    yield return Page<ChatTopic>.FromValues((IReadOnlyList<ChatTopic>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<WebPubSubChatTopic>.FromValues((IReadOnlyList<WebPubSubChatTopic>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -1232,7 +1232,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             }
         }
 
-        internal partial class GetTopicsAsyncCollectionResultOfT : AsyncPageable<ChatTopic>
+        internal partial class GetTopicsAsyncCollectionResultOfT : AsyncPageable<WebPubSubChatTopic>
         {
             private readonly WebPubSubChatServiceClient _client;
             private readonly string _roomId;
@@ -1262,7 +1262,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetTopicsAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<ChatTopic>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<WebPubSubChatTopic>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -1270,7 +1270,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<ChatTopic>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<WebPubSubChatTopic>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -1282,7 +1282,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     }
                     PagedChatTopic result = (PagedChatTopic)response;
                     nextPage = result.NextLink;
-                    yield return Page<ChatTopic>.FromValues((IReadOnlyList<ChatTopic>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<WebPubSubChatTopic>.FromValues((IReadOnlyList<WebPubSubChatTopic>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -2133,7 +2133,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             }
         }
 
-        internal partial class GetRoomsForUserCollectionResultOfT : Pageable<ChatUserRoom>
+        internal partial class GetRoomsForUserCollectionResultOfT : Pageable<WebPubSubChatRoom>
         {
             private readonly WebPubSubChatServiceClient _client;
             private readonly string _userId;
@@ -2163,7 +2163,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetRoomsForUserCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<ChatUserRoom>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<WebPubSubChatRoom>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -2175,7 +2175,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     }
                     PagedChatUserRoom result = (PagedChatUserRoom)response;
                     nextPage = result.NextLink;
-                    yield return Page<ChatUserRoom>.FromValues((IReadOnlyList<ChatUserRoom>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<WebPubSubChatRoom>.FromValues((IReadOnlyList<WebPubSubChatRoom>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -2204,7 +2204,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             }
         }
 
-        internal partial class GetRoomsForUserAsyncCollectionResultOfT : AsyncPageable<ChatUserRoom>
+        internal partial class GetRoomsForUserAsyncCollectionResultOfT : AsyncPageable<WebPubSubChatRoom>
         {
             private readonly WebPubSubChatServiceClient _client;
             private readonly string _userId;
@@ -2234,7 +2234,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetRoomsForUserAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<ChatUserRoom>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<WebPubSubChatRoom>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -2242,7 +2242,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<ChatUserRoom>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<WebPubSubChatRoom>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -2254,7 +2254,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     }
                     PagedChatUserRoom result = (PagedChatUserRoom)response;
                     nextPage = result.NextLink;
-                    yield return Page<ChatUserRoom>.FromValues((IReadOnlyList<ChatUserRoom>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<WebPubSubChatRoom>.FromValues((IReadOnlyList<WebPubSubChatRoom>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

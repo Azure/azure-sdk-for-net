@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -26,13 +25,6 @@ namespace Azure.Messaging.WebPubSub.Chat
 
         /// <summary> Initializes a new instance of WebPubSubChatServiceClient for mocking. </summary>
         protected WebPubSubChatServiceClient()
-        {
-        }
-
-        /// <summary> Initializes a new instance of WebPubSubChatServiceClient from a <see cref="WebPubSubChatServiceClientSettings"/>. </summary>
-        /// <param name="settings"> The settings for WebPubSubChatServiceClient. </param>
-        [Experimental("SCME0002")]
-        public WebPubSubChatServiceClient(WebPubSubChatServiceClientSettings settings) : this(null, settings?.Endpoint, settings?.Hub, settings?.Options)
         {
         }
 
@@ -1121,7 +1113,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <exception cref="ArgumentNullException"> <paramref name="roomId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="roomId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Pageable<ChatTopic> GetTopics(string roomId, int? maxPageSize = default, CancellationToken cancellationToken = default)
+        public virtual Pageable<WebPubSubChatTopic> GetTopics(string roomId, int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
 
@@ -1141,7 +1133,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <exception cref="ArgumentNullException"> <paramref name="roomId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="roomId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual AsyncPageable<ChatTopic> GetTopicsAsync(string roomId, int? maxPageSize = default, CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<WebPubSubChatTopic> GetTopicsAsync(string roomId, int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
 
@@ -1237,14 +1229,14 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <exception cref="ArgumentNullException"> <paramref name="roomId"/>, <paramref name="topicId"/> or <paramref name="topic"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="roomId"/> or <paramref name="topicId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Response<ChatTopic> CreateOrReplaceTopic(string roomId, string topicId, ChatTopic topic, MatchConditions matchConditions = default, CancellationToken cancellationToken = default)
+        public virtual Response<WebPubSubChatTopic> CreateOrReplaceTopic(string roomId, string topicId, WebPubSubChatTopic topic, MatchConditions matchConditions = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
             Argument.AssertNotNullOrEmpty(topicId, nameof(topicId));
             Argument.AssertNotNull(topic, nameof(topic));
 
             Response result = CreateOrReplaceTopic(roomId, topicId, topic, matchConditions, cancellationToken.ToRequestContext());
-            return Response.FromValue((ChatTopic)result, result);
+            return Response.FromValue((WebPubSubChatTopic)result, result);
         }
 
         /// <summary> Create or replace a topic with a client-specified ID. </summary>
@@ -1256,14 +1248,14 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <exception cref="ArgumentNullException"> <paramref name="roomId"/>, <paramref name="topicId"/> or <paramref name="topic"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="roomId"/> or <paramref name="topicId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual async Task<Response<ChatTopic>> CreateOrReplaceTopicAsync(string roomId, string topicId, ChatTopic topic, MatchConditions matchConditions = default, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<WebPubSubChatTopic>> CreateOrReplaceTopicAsync(string roomId, string topicId, WebPubSubChatTopic topic, MatchConditions matchConditions = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
             Argument.AssertNotNullOrEmpty(topicId, nameof(topicId));
             Argument.AssertNotNull(topic, nameof(topic));
 
             Response result = await CreateOrReplaceTopicAsync(roomId, topicId, topic, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ChatTopic)result, result);
+            return Response.FromValue((WebPubSubChatTopic)result, result);
         }
 
         /// <summary>
@@ -1341,13 +1333,13 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <exception cref="ArgumentNullException"> <paramref name="roomId"/> or <paramref name="topicId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="roomId"/> or <paramref name="topicId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Response<ChatTopic> GetTopic(string roomId, string topicId, CancellationToken cancellationToken = default)
+        public virtual Response<WebPubSubChatTopic> GetTopic(string roomId, string topicId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
             Argument.AssertNotNullOrEmpty(topicId, nameof(topicId));
 
             Response result = GetTopic(roomId, topicId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ChatTopic)result, result);
+            return Response.FromValue((WebPubSubChatTopic)result, result);
         }
 
         /// <summary> Get topic information. </summary>
@@ -1357,13 +1349,13 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <exception cref="ArgumentNullException"> <paramref name="roomId"/> or <paramref name="topicId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="roomId"/> or <paramref name="topicId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual async Task<Response<ChatTopic>> GetTopicAsync(string roomId, string topicId, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<WebPubSubChatTopic>> GetTopicAsync(string roomId, string topicId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(roomId, nameof(roomId));
             Argument.AssertNotNullOrEmpty(topicId, nameof(topicId));
 
             Response result = await GetTopicAsync(roomId, topicId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ChatTopic)result, result);
+            return Response.FromValue((WebPubSubChatTopic)result, result);
         }
 
         /// <summary>
@@ -2257,7 +2249,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <exception cref="ArgumentNullException"> <paramref name="userId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="userId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Pageable<ChatUserRoom> GetRoomsForUser(string userId, int? maxPageSize = default, CancellationToken cancellationToken = default)
+        public virtual Pageable<WebPubSubChatRoom> GetRoomsForUser(string userId, int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 
@@ -2277,7 +2269,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <exception cref="ArgumentNullException"> <paramref name="userId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="userId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual AsyncPageable<ChatUserRoom> GetRoomsForUserAsync(string userId, int? maxPageSize = default, CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<WebPubSubChatRoom> GetRoomsForUserAsync(string userId, int? maxPageSize = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(userId, nameof(userId));
 

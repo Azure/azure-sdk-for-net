@@ -11,7 +11,7 @@ using System.ComponentModel;
 namespace Azure.Messaging.WebPubSub.Chat
 {
     /// <summary> The lifecycle state of a chat topic. </summary>
-    public readonly partial struct ChatTopicState : IEquatable<ChatTopicState>
+    public readonly partial struct WebPubSubChatTopicState : IEquatable<WebPubSubChatTopicState>
     {
         private readonly string _value;
         /// <summary> The topic is active. </summary>
@@ -21,10 +21,10 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <summary> The topic has been soft deleted. </summary>
         private const string SoftDeletedValue = "SoftDeleted";
 
-        /// <summary> Initializes a new instance of <see cref="ChatTopicState"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="WebPubSubChatTopicState"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public ChatTopicState(string value)
+        public WebPubSubChatTopicState(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -32,38 +32,38 @@ namespace Azure.Messaging.WebPubSub.Chat
         }
 
         /// <summary> The topic is active. </summary>
-        public static ChatTopicState Normal { get; } = new ChatTopicState(NormalValue);
+        public static WebPubSubChatTopicState Normal { get; } = new WebPubSubChatTopicState(NormalValue);
 
         /// <summary> The topic is archived. </summary>
-        public static ChatTopicState Archived { get; } = new ChatTopicState(ArchivedValue);
+        public static WebPubSubChatTopicState Archived { get; } = new WebPubSubChatTopicState(ArchivedValue);
 
         /// <summary> The topic has been soft deleted. </summary>
-        public static ChatTopicState SoftDeleted { get; } = new ChatTopicState(SoftDeletedValue);
+        public static WebPubSubChatTopicState SoftDeleted { get; } = new WebPubSubChatTopicState(SoftDeletedValue);
 
-        /// <summary> Determines if two <see cref="ChatTopicState"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="WebPubSubChatTopicState"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(ChatTopicState left, ChatTopicState right) => left.Equals(right);
+        public static bool operator ==(WebPubSubChatTopicState left, WebPubSubChatTopicState right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="ChatTopicState"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="WebPubSubChatTopicState"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(ChatTopicState left, ChatTopicState right) => !left.Equals(right);
+        public static bool operator !=(WebPubSubChatTopicState left, WebPubSubChatTopicState right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="ChatTopicState"/>. </summary>
+        /// <summary> Converts a string to a <see cref="WebPubSubChatTopicState"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ChatTopicState(string value) => new ChatTopicState(value);
+        public static implicit operator WebPubSubChatTopicState(string value) => new WebPubSubChatTopicState(value);
 
-        /// <summary> Converts a string to a <see cref="ChatTopicState"/>. </summary>
+        /// <summary> Converts a string to a <see cref="WebPubSubChatTopicState"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ChatTopicState?(string value) => value == null ? (ChatTopicState?)null : new ChatTopicState(value);
+        public static implicit operator WebPubSubChatTopicState?(string value) => value == null ? (WebPubSubChatTopicState?)null : new WebPubSubChatTopicState(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is ChatTopicState other && Equals(other);
+        public override bool Equals(object obj) => obj is WebPubSubChatTopicState other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(ChatTopicState other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(WebPubSubChatTopicState other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -18,11 +18,11 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <summary> Represents a chat conversation. </summary>
         /// <param name="id"> Conversation identifier. </param>
         /// <param name="roomId"> Parent room identifier. </param>
-        /// <param name="etag"> The entity tag for this resource. </param>
+        /// <param name="eTag"> The entity tag for this resource. </param>
         /// <returns> A new <see cref="Chat.WebPubSubChatConversation"/> instance for mocking. </returns>
-        public static WebPubSubChatConversation WebPubSubChatConversation(string id = default, string roomId = default, ETag etag = default)
+        public static WebPubSubChatConversation WebPubSubChatConversation(string id = default, string roomId = default, ETag eTag = default)
         {
-            return new WebPubSubChatConversation(id, roomId, etag, additionalBinaryDataProperties: null);
+            return new WebPubSubChatConversation(id, roomId, eTag, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Represents a chat message. </summary>
@@ -30,16 +30,16 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <param name="createdBy"> User who created the message. </param>
         /// <param name="content"> Message content. </param>
         /// <param name="createdOn"> Timestamp when the message was created. </param>
-        /// <param name="etag"> The entity tag for this resource. </param>
+        /// <param name="eTag"> The entity tag for this resource. </param>
         /// <returns> A new <see cref="Chat.WebPubSubChatMessage"/> instance for mocking. </returns>
-        public static WebPubSubChatMessage WebPubSubChatMessage(string id = default, string createdBy = default, WebPubSubChatMessageContent content = default, DateTimeOffset createdOn = default, ETag etag = default)
+        public static WebPubSubChatMessage WebPubSubChatMessage(string id = default, string createdBy = default, WebPubSubChatMessageContent content = default, DateTimeOffset createdOn = default, ETag eTag = default)
         {
             return new WebPubSubChatMessage(
                 id,
                 createdBy,
                 content,
                 createdOn,
-                etag,
+                eTag,
                 additionalBinaryDataProperties: null);
         }
 
@@ -59,24 +59,24 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// </summary>
         /// <param name="name"> Role name. Must start with 'user.' or 'room.' prefix. </param>
         /// <param name="permissions"> Permissions associated with the role. Do not mix user permissions and room permissions in one role. </param>
-        /// <param name="etag"> The entity tag for this resource. </param>
+        /// <param name="eTag"> The entity tag for this resource. </param>
         /// <returns> A new <see cref="Chat.WebPubSubChatRole"/> instance for mocking. </returns>
-        public static WebPubSubChatRole WebPubSubChatRole(string name = default, IEnumerable<ChatPermission> permissions = default, ETag etag = default)
+        public static WebPubSubChatRole WebPubSubChatRole(string name = default, IEnumerable<WebPubSubChatPermission> permissions = default, ETag eTag = default)
         {
-            permissions ??= new ChangeTrackingList<ChatPermission>();
+            permissions ??= new ChangeTrackingList<WebPubSubChatPermission>();
 
-            return new WebPubSubChatRole(name, permissions.ToList(), etag, additionalBinaryDataProperties: null);
+            return new WebPubSubChatRole(name, permissions.ToList(), eTag, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Represents a chat room. </summary>
         /// <param name="id"> Room identifier. </param>
         /// <param name="title"> Room title. </param>
-        /// <param name="defaultConversation"> Default conversation ID for this room. </param>
-        /// <param name="etag"> The entity tag for this resource. </param>
+        /// <param name="defaultConversationId"> Default conversation ID for this room. </param>
+        /// <param name="eTag"> The entity tag for this resource. </param>
         /// <returns> A new <see cref="Chat.WebPubSubChatRoom"/> instance for mocking. </returns>
-        public static WebPubSubChatRoom WebPubSubChatRoom(string id = default, string title = default, string defaultConversation = default, ETag etag = default)
+        public static WebPubSubChatRoom WebPubSubChatRoom(string id = default, string title = default, string defaultConversationId = default, ETag eTag = default)
         {
-            return new WebPubSubChatRoom(id, title, defaultConversation, etag, additionalBinaryDataProperties: null);
+            return new WebPubSubChatRoom(id, title, defaultConversationId, eTag, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Represents a chat topic in a room. </summary>
@@ -86,29 +86,29 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <param name="createdBy"> User who created the topic. </param>
         /// <param name="state"> Current lifecycle state of the topic. </param>
         /// <param name="conversationId"> Conversation associated with this topic. </param>
-        /// <param name="etag"> The entity tag for this resource. </param>
-        /// <returns> A new <see cref="Chat.ChatTopic"/> instance for mocking. </returns>
-        public static ChatTopic ChatTopic(string id = default, string title = default, DateTimeOffset createdOn = default, string createdBy = default, ChatTopicState state = default, string conversationId = default, ETag etag = default)
+        /// <param name="eTag"> The entity tag for this resource. </param>
+        /// <returns> A new <see cref="Chat.WebPubSubChatTopic"/> instance for mocking. </returns>
+        public static WebPubSubChatTopic WebPubSubChatTopic(string id = default, string title = default, DateTimeOffset createdOn = default, string createdBy = default, WebPubSubChatTopicState state = default, string conversationId = default, ETag eTag = default)
         {
-            return new ChatTopic(
+            return new WebPubSubChatTopic(
                 id,
                 title,
                 createdOn,
                 createdBy,
                 state,
                 conversationId,
-                etag,
+                eTag,
                 additionalBinaryDataProperties: null);
         }
 
         /// <summary> Represents a room member. </summary>
         /// <param name="userId"> User ID of the member. </param>
         /// <param name="roleName"> Room role assigned to the user within this room. </param>
-        /// <param name="etag"> The entity tag for this resource. </param>
+        /// <param name="eTag"> The entity tag for this resource. </param>
         /// <returns> A new <see cref="Chat.WebPubSubChatRoomMember"/> instance for mocking. </returns>
-        public static WebPubSubChatRoomMember WebPubSubChatRoomMember(string userId = default, string roleName = default, ETag etag = default)
+        public static WebPubSubChatRoomMember WebPubSubChatRoomMember(string userId = default, string roleName = default, ETag eTag = default)
         {
-            return new WebPubSubChatRoomMember(userId, roleName, etag, additionalBinaryDataProperties: null);
+            return new WebPubSubChatRoomMember(userId, roleName, eTag, additionalBinaryDataProperties: null);
         }
 
         /// <summary>
@@ -119,45 +119,28 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <param name="kind"> The kind of user. </param>
         /// <param name="id"> User identifier. </param>
         /// <param name="nickname"> User's display nickname. </param>
-        /// <param name="etag"> The entity tag for this resource. </param>
+        /// <param name="eTag"> The entity tag for this resource. </param>
         /// <returns> A new <see cref="Chat.WebPubSubChatUser"/> instance for mocking. </returns>
-        public static WebPubSubChatUser WebPubSubChatUser(string kind = default, string id = default, string nickname = default, ETag etag = default)
+        public static WebPubSubChatUser WebPubSubChatUser(string kind = default, string id = default, string nickname = default, ETag eTag = default)
         {
-            return new UnknownWebPubSubChatUser(new WebPubSubChatUserKind(kind), id, nickname, etag, additionalBinaryDataProperties: null);
+            return new UnknownWebPubSubChatUser(new WebPubSubChatUserKind(kind), id, nickname, eTag, additionalBinaryDataProperties: null);
         }
 
         /// <summary> A human end-user, identified by a user role. </summary>
         /// <param name="id"> User identifier. </param>
         /// <param name="nickname"> User's display nickname. </param>
-        /// <param name="etag"> The entity tag for this resource. </param>
+        /// <param name="eTag"> The entity tag for this resource. </param>
         /// <param name="roleName"> Global user role assigned to the user. Must start with `user.`. </param>
         /// <returns> A new <see cref="Chat.WebPubSubHumanChatUser"/> instance for mocking. </returns>
-        public static WebPubSubHumanChatUser WebPubSubHumanChatUser(string id = default, string nickname = default, ETag etag = default, string roleName = default)
+        public static WebPubSubHumanChatUser WebPubSubHumanChatUser(string id = default, string nickname = default, ETag eTag = default, string roleName = default)
         {
             return new WebPubSubHumanChatUser(
                 WebPubSubChatUserKind.Human,
                 id,
                 nickname,
-                etag,
+                eTag,
                 additionalBinaryDataProperties: null,
                 roleName);
-        }
-
-        /// <summary>
-        /// Represents a read-only room projection used to list rooms associated with a user.
-        /// This model enables the standard resource operation to derive the
-        /// `/api/hubs/{hub}/chat/users/{userId}/rooms` collection path because
-        /// `ChatRoom` is a child of `Hub`, not `ChatUser`.
-        /// This model does not define an independent room lifecycle.
-        /// </summary>
-        /// <param name="id"> Room identifier. </param>
-        /// <param name="title"> Room title. </param>
-        /// <param name="defaultConversation"> Default conversation ID for this room. </param>
-        /// <param name="etag"> The entity tag for this resource. </param>
-        /// <returns> A new <see cref="Chat.ChatUserRoom"/> instance for mocking. </returns>
-        public static ChatUserRoom ChatUserRoom(string id = default, string title = default, string defaultConversation = default, ETag etag = default)
-        {
-            return new ChatUserRoom(id, title, defaultConversation, etag, additionalBinaryDataProperties: null);
         }
     }
 }
