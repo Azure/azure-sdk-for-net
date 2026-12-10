@@ -79,7 +79,7 @@ namespace Azure.ResourceManager.AppNetwork.Models
         }
 
         /// <summary> Metrics endpoint URL. </summary>
-        public Uri ObservabilityMetricsEndpoint
+        public string ObservabilityMetricsEndpoint
         {
             get
             {

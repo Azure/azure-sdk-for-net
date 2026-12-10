@@ -77,7 +77,7 @@ namespace Azure.ResourceManager.AppNetwork.Models
             if (options.Format != "W" && Optional.IsDefined(MetricsEndpoint))
             {
                 writer.WritePropertyName("metricsEndpoint"u8);
-                writer.WriteStringValue(MetricsEndpoint.AbsoluteUri);
+                writer.WriteStringValue(MetricsEndpoint);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -121,17 +121,13 @@ namespace Azure.ResourceManager.AppNetwork.Models
             {
                 return null;
             }
-            Uri metricsEndpoint = default;
+            string metricsEndpoint = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("metricsEndpoint"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    metricsEndpoint = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    metricsEndpoint = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")

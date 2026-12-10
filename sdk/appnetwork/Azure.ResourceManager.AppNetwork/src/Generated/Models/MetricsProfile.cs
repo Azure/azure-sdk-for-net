@@ -24,13 +24,13 @@ namespace Azure.ResourceManager.AppNetwork.Models
         /// <summary> Initializes a new instance of <see cref="MetricsProfile"/>. </summary>
         /// <param name="metricsEndpoint"> Metrics endpoint URL. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MetricsProfile(Uri metricsEndpoint, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal MetricsProfile(string metricsEndpoint, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             MetricsEndpoint = metricsEndpoint;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Metrics endpoint URL. </summary>
-        public Uri MetricsEndpoint { get; }
+        public string MetricsEndpoint { get; }
     }
 }
