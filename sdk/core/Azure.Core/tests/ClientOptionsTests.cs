@@ -1,8 +1,6 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
-#pragma warning disable SCME0007 // Model proxies are experimental
-
 using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
@@ -18,6 +16,7 @@ namespace Azure.Core.Tests
     [NonParallelizable]
     public class ClientOptionsTests
     {
+#pragma warning disable SCME0007 // Model proxies are experimental
         [Test]
         public void AddProxy_RejectsNull()
         {
@@ -107,6 +106,7 @@ namespace Azure.Core.Tests
             using JsonDocument document = JsonDocument.Parse(written);
             return document.RootElement.GetProperty("name").GetString()!;
         }
+#pragma warning restore SCME0007 // Model proxies are experimental
 
         [TearDown]
         public void TearDown()
@@ -368,6 +368,7 @@ namespace Azure.Core.Tests
         {
         }
 
+#pragma warning disable SCME0007 // Model proxies are experimental
         // Writes "label:name" and reads models named after the label. When handles is set, it only writes models with
         // that name.
         private sealed class LabelProxy : PersistableModelProxy<TestJsonModel>
@@ -399,6 +400,7 @@ namespace Azure.Core.Tests
                 return new TestJsonModel { Name = _label, Value = document.RootElement.GetProperty("value").GetInt32() };
             }
         }
+#pragma warning restore SCME0007 // Model proxies are experimental
 
         private class TestClientOptionsWithCustomMaxApplicationIdLength : ClientOptions
         {
