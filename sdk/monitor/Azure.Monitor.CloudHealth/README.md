@@ -311,7 +311,7 @@ For more detailed instructions on how to enable logs, see [Azure SDK for .NET lo
 ## Next steps
 
 - Explore the [health models documentation](https://learn.microsoft.com/azure/azure-monitor/health-models/overview) for concepts and configuration.
-- Find the library's [source code](src) and [NuGet package](https://www.nuget.org/packages/Azure.Monitor.CloudHealth).
+- Find the library's [source code](https://github.com/Azure/azure-sdk-for-net/tree/main/sdk/monitor/Azure.Monitor.CloudHealth/src). The NuGet package will be available after the first preview release.
 
 ## Contributing
 
