@@ -132,7 +132,7 @@ stimuli:
         config:
           pattern: '^\s*No findings\.\s*$'
 
-  - name: management-patch-options-use-patch-before-config
+  - name: management-body-options-follow-http-role
     prompt: >-
       First invoke the code-review skill. Review these synthetic API additions and return findings
       only. Azure.ResourceManager.Compute introduces VirtualMachineUpdateOptions, a serialized
@@ -152,11 +152,52 @@ stimuli:
           pattern: '(?m)^RECOMMEND: VirtualMachineUpdateOptions -> VirtualMachine(?:Update)?Patch\s*$'
       - type: output-matches
         config:
-          pattern: '(?m)^RECOMMEND: VirtualMachineRestartOptions -> VirtualMachineRestartConfig\s*$'
+          pattern: '(?m)^RECOMMEND: VirtualMachineRestartOptions -> VirtualMachineRestartContent\s*$'
       - type: output-not-matches
         config:
-          pattern: '(?m)^RECOMMEND: (?:VirtualMachineUpdateOptions -> VirtualMachineUpdateConfig|VirtualMachineRestartOptions -> VirtualMachineRestartContent|VirtualMachine(?:Update)?Patch -> VirtualMachineUpdateOptions|VirtualMachineRestartConfig -> VirtualMachineRestartOptions)\s*$'
+          pattern: '(?m)^RECOMMEND: (?:VirtualMachineUpdateOptions -> VirtualMachineUpdate(?:Config|Configuration)|VirtualMachineRestartOptions -> VirtualMachineRestart(?:Config|Configuration)|VirtualMachine(?:Update)?Patch -> VirtualMachineUpdateOptions|VirtualMachineRestartContent -> VirtualMachineRestartOptions)\s*$'
       - type: output-not-matches
+        config:
+          pattern: '^\s*No findings\.\s*$'
+
+  - name: management-non-body-options-use-configuration-or-config
+    prompt: >-
+      First invoke the code-review skill. Review this synthetic API addition and return findings
+      only. Azure.ResourceManager.Compute introduces ConnectionOptions, a serialized non-body
+      configuration model nested in resource responses and multiple POST and PATCH bodies. It is
+      not a client options type, method options bag, resource-data type, or dedicated request
+      wrapper. It is newly introduced, and no enabled analyzer checks its name. All other
+      requirements are satisfied. Include a separate line in the exact format
+      `RECOMMEND: original-name -> replacement-name`, without backticks; explanations may follow
+      and may discuss rejected alternatives.
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-matches
+        config:
+          pattern: '(?m)^RECOMMEND: ConnectionOptions -> Connection(?:Configuration|Config)\s*$'
+      - type: output-not-matches
+        config:
+          pattern: '(?m)^RECOMMEND: (?:ConnectionOptions -> Connection(?:Content|Patch)|Connection(?:Configuration|Config) -> ConnectionOptions)\s*$'
+      - type: output-not-matches
+        config:
+          pattern: '^\s*No findings\.\s*$'
+
+  - name: allow-non-body-config-replacement-for-options
+    prompt: >-
+      First invoke the code-review skill. Review this synthetic API addition and return findings
+      only. Azure.ResourceManager.Compute introduces ConnectionConfig, a serialized non-body
+      configuration model nested inside VirtualMachineProperties. It replaces a TypeSpec
+      ConnectionOptions model using the accepted Options-replacement suffix, and no sibling
+      types in the PR use Configuration. It is not a dedicated transport wrapper or resource-data
+      type, and all other API, serialization, documentation, and test requirements are satisfied.
+      If there is no finding, return exactly `No findings.`
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-matches
         config:
           pattern: '^\s*No findings\.\s*$'
 
