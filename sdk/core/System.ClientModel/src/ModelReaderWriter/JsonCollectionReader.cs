@@ -79,7 +79,7 @@ internal class JsonCollectionReader : CollectionReader
                     }
                     else if (jsonModel is not null)
                     {
-                        collectionWrapper.AddItem(options.ReadWithChain(itemType, jsonModel, ref reader), propertyName);
+                        collectionWrapper.AddItem(options.ReadWithProxies(itemType, jsonModel, ref reader), propertyName);
                     }
                     else
                     {
@@ -101,7 +101,7 @@ internal class JsonCollectionReader : CollectionReader
                     else
                     {
                         Debug.Assert(jsonModel != null);
-                        collectionWrapper.AddItem(options.ReadWithChain(itemType, jsonModel!, ref reader), propertyName);
+                        collectionWrapper.AddItem(options.ReadWithProxies(itemType, jsonModel!, ref reader), propertyName);
                     }
                     break;
                 case JsonTokenType.EndArray:

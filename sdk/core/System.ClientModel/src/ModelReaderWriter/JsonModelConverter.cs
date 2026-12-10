@@ -93,7 +93,7 @@ public class JsonModelConverter : JsonConverter<IJsonModel<object>>
             throw new InvalidOperationException($"Either {typeToConvert.ToFriendlyName()} or the PersistableModelProxyAttribute defined needs to implement IJsonModel.");
         }
 
-        var result = _options.ReadWithChain(typeToConvert, iJsonModel, ref reader);
+        var result = _options.ReadWithProxies(typeToConvert, iJsonModel, ref reader);
         return (IJsonModel<object>?)result;
     }
 

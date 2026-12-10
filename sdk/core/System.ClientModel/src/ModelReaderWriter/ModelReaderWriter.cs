@@ -270,7 +270,7 @@ public static class ModelReaderWriter
         }
         else if (returnObj is IPersistableModel<object> persistableModel)
         {
-            return options.ReadWithChain(persistableModel, data, returnType);
+            return options.ReadWithProxies(persistableModel, data, returnType);
         }
         else
         {

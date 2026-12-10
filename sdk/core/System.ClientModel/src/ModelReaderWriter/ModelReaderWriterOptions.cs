@@ -19,12 +19,12 @@ public class ModelReaderWriterOptions
     private const string UsedProxiesMessage =
         "Proxies cannot be added after the ModelReaderWriterOptions have been used to read or write a model. Add proxies before using the options.";
 
-    private static readonly Dictionary<Type, List<ProxyEntry>> s_noProxies = new();
+    private static readonly Dictionary<Type, List<IPersistableModelProxy>> s_noProxies = new();
 
-    private List<ProxyEntry>? _proxies;
+    private List<IPersistableModelProxy>? _proxies;
     // Lookup built from _proxies the first time the options are used. Proxies can't be added afterward, so it never
     // changes and concurrent operations can share it.
-    private Dictionary<Type, List<ProxyEntry>>? _index;
+    private Dictionary<Type, List<IPersistableModelProxy>>? _index;
     private bool _isFrozen;
 
     private static ModelReaderWriterOptions? s_jsonOptions;
@@ -80,11 +80,11 @@ public class ModelReaderWriterOptions
     {
         Argument.AssertNotNull(proxy, nameof(proxy));
         AssertCanAddProxies();
-        (_proxies ??= []).Add(new ModelProxyEntry<T>(proxy));
+        (_proxies ??= []).Add(proxy);
     }
 
-    // Adds registrations collected elsewhere, such as the proxies added to client options, keeping their order.
-    internal void AddProxies(IEnumerable<ProxyEntry> proxies)
+    // Adds proxies collected elsewhere, such as the ones added to client options, keeping their order.
+    internal void AddProxies(IEnumerable<IPersistableModelProxy> proxies)
     {
         AssertCanAddProxies();
         (_proxies ??= []).AddRange(proxies);
@@ -103,9 +103,9 @@ public class ModelReaderWriterOptions
     }
 
     // Building the lookup marks the options as used, so later AddProxy calls throw instead of changing it.
-    private Dictionary<Type, List<ProxyEntry>> GetProxyIndex()
+    private Dictionary<Type, List<IPersistableModelProxy>> GetProxyIndex()
     {
-        Dictionary<Type, List<ProxyEntry>>? index = Volatile.Read(ref _index);
+        Dictionary<Type, List<IPersistableModelProxy>>? index = Volatile.Read(ref _index);
         if (index is null)
         {
             index = _proxies is null ? s_noProxies : BuildProxyIndex(_proxies);
@@ -114,17 +114,17 @@ public class ModelReaderWriterOptions
         return index;
     }
 
-    private static Dictionary<Type, List<ProxyEntry>> BuildProxyIndex(List<ProxyEntry> proxies)
+    private static Dictionary<Type, List<IPersistableModelProxy>> BuildProxyIndex(List<IPersistableModelProxy> proxies)
     {
-        var index = new Dictionary<Type, List<ProxyEntry>>();
-        foreach (ProxyEntry entry in proxies)
+        var index = new Dictionary<Type, List<IPersistableModelProxy>>();
+        foreach (IPersistableModelProxy proxy in proxies)
         {
-            if (!index.TryGetValue(entry.ModelType, out List<ProxyEntry>? entries))
+            if (!index.TryGetValue(proxy.ModelType, out List<IPersistableModelProxy>? entries))
             {
                 entries = [];
-                index.Add(entry.ModelType, entries);
+                index.Add(proxy.ModelType, entries);
             }
-            entries.Add(entry);
+            entries.Add(proxy);
         }
         return index;
     }
@@ -159,8 +159,8 @@ public class ModelReaderWriterOptions
     public IPersistableModel<T> ResolveProxy<T>(IPersistableModel<T> model)
     {
         Argument.AssertNotNull(model, nameof(model));
-        ProxyEntry? entry = FindWriteProxy(model);
-        return entry is null ? model : entry.Bind<T>(model);
+        IPersistableModelProxy? proxy = FindWriteProxy(model);
+        return proxy is null ? model : proxy.Bind<T>(model);
     }
 
     /// <summary>
@@ -180,41 +180,41 @@ public class ModelReaderWriterOptions
     public IJsonModel<T> ResolveProxy<T>(IJsonModel<T> model)
     {
         Argument.AssertNotNull(model, nameof(model));
-        ProxyEntry? entry = FindWriteProxy(model);
-        return entry is null ? model : entry.Bind<T>(model);
+        IPersistableModelProxy? proxy = FindWriteProxy(model);
+        return proxy is null ? model : proxy.Bind<T>(model);
     }
 
-    private ProxyEntry? FindWriteProxy(object model)
+    private IPersistableModelProxy? FindWriteProxy(object model)
     {
         if (!HasProxies)
         {
             return null;
         }
 
-        foreach (ProxyEntry entry in GetCandidates(model.GetType()))
+        foreach (IPersistableModelProxy proxy in GetCandidates(model.GetType()))
         {
-            if (entry.CanHandleModel(model, this))
+            if (proxy.CanHandleModel(model, this))
             {
-                return entry;
+                return proxy;
             }
         }
         return null;
     }
 
-    internal object? ReadWithChain(IPersistableModel<object> model, BinaryData data, Type requestedType)
+    internal object? ReadWithProxies(IPersistableModel<object> model, BinaryData data, Type requestedType)
         => TryReadWithProxy(requestedType, model, data, out object? result) ? result : model.Create(data, this);
 
     // Reads from a reader have no payload to compare, so unlike TryReadWithProxy, this path can't detect a proxy that
     // reads the value it's handling again. Through a JsonModelConverter with these options, that recurses until the
     // stack overflows; the samples guide warns proxies not to do it.
-    internal object? ReadWithChain(Type modelType, IJsonModel<object> model, ref Utf8JsonReader reader)
+    internal object? ReadWithProxies(Type modelType, IJsonModel<object> model, ref Utf8JsonReader reader)
     {
-        foreach (ProxyEntry entry in GetCandidates(modelType))
+        foreach (IPersistableModelProxy proxy in GetCandidates(modelType))
         {
-            if (entry.CanHandleReader(reader, this))
+            if (proxy.CanHandleReader(reader, this))
             {
-                using ProxyScope scope = ProxyScope.Enter(this, entry, model);
-                return ValidateResult(entry.Create(ref reader, this), modelType);
+                using ProxyScope scope = ProxyScope.Enter(this, proxy, model);
+                return ValidateResult(proxy.Create(ref reader, this), modelType);
             }
         }
         return model.Create(ref reader, this);
@@ -225,12 +225,12 @@ public class ModelReaderWriterOptions
     private bool TryReadWithProxy(Type requestedType, object model, BinaryData data, out object? result)
     {
         ReadOnlyMemory<byte> memory = data.ToMemory();
-        foreach (ProxyEntry entry in GetCandidates(requestedType))
+        foreach (IPersistableModelProxy proxy in GetCandidates(requestedType))
         {
-            if (entry.CanHandleData(memory, this))
+            if (proxy.CanHandleData(memory, this))
             {
-                using ProxyScope scope = ProxyScope.EnterRead(this, entry, model, memory);
-                result = ValidateResult(entry.Create(data, this), requestedType);
+                using ProxyScope scope = ProxyScope.EnterRead(this, proxy, model, memory);
+                result = ValidateResult(proxy.Create(data, this), requestedType);
                 return true;
             }
         }
@@ -253,12 +253,12 @@ public class ModelReaderWriterOptions
 
     private struct ProxyCandidates
     {
-        private readonly Dictionary<Type, List<ProxyEntry>> _proxies;
+        private readonly Dictionary<Type, List<IPersistableModelProxy>> _proxies;
         private Type? _next;
-        private List<ProxyEntry>? _entries;
+        private List<IPersistableModelProxy>? _entries;
         private int _index;
 
-        internal ProxyCandidates(Dictionary<Type, List<ProxyEntry>> proxies, Type type)
+        internal ProxyCandidates(Dictionary<Type, List<IPersistableModelProxy>> proxies, Type type)
         {
             _proxies = proxies;
             _next = proxies.Count == 0 ? null : type;
@@ -269,7 +269,7 @@ public class ModelReaderWriterOptions
 
         public readonly ProxyCandidates GetEnumerator() => this;
 
-        public ProxyEntry Current { get; private set; }
+        public IPersistableModelProxy Current { get; private set; }
 
         public bool MoveNext()
         {

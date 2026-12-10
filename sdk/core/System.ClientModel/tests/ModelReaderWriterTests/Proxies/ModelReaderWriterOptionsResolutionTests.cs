@@ -16,8 +16,8 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         public void ResolveProxy_ReturnsFirstRegistered(bool json)
         {
             var options = new ModelReaderWriterOptions("J");
-            var proxy1 = new TrackingModel();
-            var proxy2 = new TrackingModel();
+            var proxy1 = new TrackingProxy();
+            var proxy2 = new TrackingProxy();
 
             options.AddProxy(proxy1);
             options.AddProxy(proxy2);

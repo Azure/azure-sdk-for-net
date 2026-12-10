@@ -15,7 +15,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         public void ProxiedModel_IsSetToOriginalModel_DuringProxyWrite()
         {
             var options = new ModelReaderWriterOptions("J");
-            var proxy = new TrackingModel();
+            var proxy = new TrackingProxy();
             options.AddProxy(proxy);
 
             var model = new SimpleModel();
@@ -30,12 +30,12 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         public void ProxiedModel_IsSetToOriginalModel_DuringProxyCreateBinaryData()
         {
             var options = new ModelReaderWriterOptions("J");
-            var proxy = new TrackingModel();
+            var proxy = new TrackingProxy();
             options.AddProxy(proxy);
 
             var model = new SimpleModel();
             var data = BinaryData.FromString("{}");
-            options.ReadWithChain((IPersistableModel<object>)model, data, typeof(SimpleModel));
+            options.ReadWithProxies((IPersistableModel<object>)model, data, typeof(SimpleModel));
 
             Assert.AreSame(model, proxy.CapturedProxiedModelOnBinaryCreate,
                 "ProxiedModel must be set to the original model when proxy.Create(BinaryData) is called, " +
@@ -46,7 +46,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         public void ProxiedModel_IsSetToRequestedTypeInstance_DuringProxyCreateReader()
         {
             var options = new ModelReaderWriterOptions("J");
-            var proxy = new TrackingModel();
+            var proxy = new TrackingProxy();
             options.AddProxy(proxy);
 
             SimpleModel? result = JsonSerializer.Deserialize<SimpleModel>("{}", CreateSerializerOptions(options));
@@ -77,12 +77,12 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         public void ProxiedModel_IsClearedAfterProxyRead()
         {
             var options = new ModelReaderWriterOptions("J");
-            var proxy = new TrackingModel();
+            var proxy = new TrackingProxy();
             options.AddProxy(proxy);
 
             var model = new SimpleModel();
             var data = BinaryData.FromString("{}");
-            options.ReadWithChain((IPersistableModel<object>)model, data, typeof(SimpleModel));
+            options.ReadWithProxies((IPersistableModel<object>)model, data, typeof(SimpleModel));
 
             Assert.AreSame(model, proxy.CapturedProxiedModelOnBinaryCreate);
             Assert.IsNull(options.ProxiedModel,
@@ -101,7 +101,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
 
             var model = new SimpleModel();
             var data = BinaryData.FromString("{}");
-            options.ReadWithChain((IPersistableModel<object>)model, data, typeof(SimpleModel));
+            options.ReadWithProxies((IPersistableModel<object>)model, data, typeof(SimpleModel));
 
             Assert.IsNull(proxy2.CapturedProxiedModelOnCreate,
                 "proxy2 was never reached because proxy1 handled — CapturedProxiedModelOnCreate must be null.");
@@ -133,7 +133,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         public void ProxiedModel_IsSetPerElement_InCollection()
         {
             var options = new ModelReaderWriterOptions("J");
-            var proxy = new TrackingModel();
+            var proxy = new TrackingProxy();
             options.AddProxy(proxy);
 
             List<SimpleModel>? models = ModelReaderWriter.Read<List<SimpleModel>>(BinaryData.FromString("[{},{},{}]"), options);

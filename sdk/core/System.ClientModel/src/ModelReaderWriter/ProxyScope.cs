@@ -34,42 +34,42 @@ internal readonly struct ProxyScope : IDisposable
         return null;
     }
 
-    internal static ProxyScope EnterWrite(ModelReaderWriterOptions options, ProxyEntry entry, object model)
+    internal static ProxyScope EnterWrite(ModelReaderWriterOptions options, IPersistableModelProxy proxy, object model)
     {
         List<Frame> frames = t_frames ??= [];
         foreach (Frame frame in frames)
         {
-            if (frame.IsWrite && frame.IsFor(options, entry) && IsSameModel(frame.Model, model))
+            if (frame.IsWrite && frame.IsFor(options, proxy) && IsSameModel(frame.Model, model))
             {
                 throw new InvalidOperationException(
                     "A proxy cannot reenter ModelReaderWriter with the model it is writing. Invoke the original model's writer directly for pass-through.");
             }
         }
-        frames.Add(new Frame(options, entry, model, isWrite: true, data: default, hasData: false));
+        frames.Add(new Frame(options, proxy, model, isWrite: true, data: default, hasData: false));
         return new ProxyScope(frames);
     }
 
     // Makes the model available through ProxiedModel without registering a write or a payload read that the
     // re-entry guard checks; used for format queries and for reads that don't have the payload as BinaryData.
-    internal static ProxyScope Enter(ModelReaderWriterOptions options, ProxyEntry entry, object? model)
+    internal static ProxyScope Enter(ModelReaderWriterOptions options, IPersistableModelProxy proxy, object? model)
     {
         List<Frame> frames = t_frames ??= [];
-        frames.Add(new Frame(options, entry, model, isWrite: false, data: default, hasData: false));
+        frames.Add(new Frame(options, proxy, model, isWrite: false, data: default, hasData: false));
         return new ProxyScope(frames);
     }
 
-    internal static ProxyScope EnterRead(ModelReaderWriterOptions options, ProxyEntry entry, object? model, ReadOnlyMemory<byte> data)
+    internal static ProxyScope EnterRead(ModelReaderWriterOptions options, IPersistableModelProxy proxy, object? model, ReadOnlyMemory<byte> data)
     {
         List<Frame> frames = t_frames ??= [];
         foreach (Frame frame in frames)
         {
-            if (frame.HasData && frame.IsFor(options, entry) && IsSamePayload(frame.Data, data))
+            if (frame.HasData && frame.IsFor(options, proxy) && IsSamePayload(frame.Data, data))
             {
                 throw new InvalidOperationException(
                     "A proxy cannot reenter ModelReaderWriter with the payload it is reading. Invoke the original model's reader directly for pass-through.");
             }
         }
-        frames.Add(new Frame(options, entry, model, isWrite: false, data, hasData: true));
+        frames.Add(new Frame(options, proxy, model, isWrite: false, data, hasData: true));
         return new ProxyScope(frames);
     }
 
@@ -85,10 +85,10 @@ internal readonly struct ProxyScope : IDisposable
 
     private readonly struct Frame
     {
-        internal Frame(ModelReaderWriterOptions options, ProxyEntry entry, object? model, bool isWrite, ReadOnlyMemory<byte> data, bool hasData)
+        internal Frame(ModelReaderWriterOptions options, IPersistableModelProxy proxy, object? model, bool isWrite, ReadOnlyMemory<byte> data, bool hasData)
         {
             Options = options;
-            Entry = entry;
+            Proxy = proxy;
             Model = model;
             IsWrite = isWrite;
             Data = data;
@@ -96,13 +96,13 @@ internal readonly struct ProxyScope : IDisposable
         }
 
         internal ModelReaderWriterOptions Options { get; }
-        internal ProxyEntry Entry { get; }
+        internal IPersistableModelProxy Proxy { get; }
         internal object? Model { get; }
         internal bool IsWrite { get; }
         internal ReadOnlyMemory<byte> Data { get; }
         internal bool HasData { get; }
 
-        internal bool IsFor(ModelReaderWriterOptions options, ProxyEntry entry)
-            => ReferenceEquals(Options, options) && ReferenceEquals(Entry, entry);
+        internal bool IsFor(ModelReaderWriterOptions options, IPersistableModelProxy proxy)
+            => ReferenceEquals(Options, options) && ReferenceEquals(Proxy, proxy);
     }
 }

@@ -14,7 +14,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         #region Chain of responsibility read tests
 
         [Test]
-        public void ReadWithChain_SingleProxy_ReturnsProxyResult()
+        public void ReadWithProxies_SingleProxy_ReturnsProxyResult()
         {
             var options = new ModelReaderWriterOptions("J");
             var proxy = new ChainProxy(handleRead: true);
@@ -22,14 +22,14 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
 
             var model = new SimpleModel();
             var data = BinaryData.FromString("{}");
-            var result = options.ReadWithChain((IPersistableModel<object>)model, data, typeof(SimpleModel));
+            var result = options.ReadWithProxies((IPersistableModel<object>)model, data, typeof(SimpleModel));
             Assert.IsNotNull(result);
             Assert.IsTrue(proxy.CreateWasCalled);
         }
 
-        [TestCase(1, TestName = "ReadWithChain_ProxyDeclinesWithCanHandle_FallsToModel")]
-        [TestCase(2, TestName = "ReadWithChain_AllProxiesDecline_ModelHandlesIt")]
-        public void ReadWithChain_DecliningProxies_FallToModel(int proxyCount)
+        [TestCase(1, TestName = "ReadWithProxies_ProxyDeclinesWithCanHandle_FallsToModel")]
+        [TestCase(2, TestName = "ReadWithProxies_AllProxiesDecline_ModelHandlesIt")]
+        public void ReadWithProxies_DecliningProxies_FallToModel(int proxyCount)
         {
             var options = new ModelReaderWriterOptions("J");
             var proxies = new ChainProxy[proxyCount];
@@ -41,7 +41,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
 
             var model = new SimpleModel();
             var data = BinaryData.FromString("{}");
-            var result = options.ReadWithChain((IPersistableModel<object>)model, data, typeof(SimpleModel));
+            var result = options.ReadWithProxies((IPersistableModel<object>)model, data, typeof(SimpleModel));
 
             Assert.IsNotNull(result);
             Assert.That(proxies, Has.None.Matches<ChainProxy>(p => p.CreateWasCalled));
@@ -50,7 +50,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         }
 
         [Test]
-        public void ReadWithChain_SecondProxyHandlesAfterFirstDeclines()
+        public void ReadWithProxies_SecondProxyHandlesAfterFirstDeclines()
         {
             var options = new ModelReaderWriterOptions("J");
             var proxy1 = new ChainProxy(handleRead: false);  // will decline (tried first, FIFO)
@@ -61,7 +61,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
 
             var model = new SimpleModel();
             var data = BinaryData.FromString("{}");
-            var result = options.ReadWithChain((IPersistableModel<object>)model, data, typeof(SimpleModel));
+            var result = options.ReadWithProxies((IPersistableModel<object>)model, data, typeof(SimpleModel));
 
             Assert.IsNotNull(result);
             // proxy1 was tried first (first added, FIFO), declined via CanHandle
@@ -71,18 +71,18 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         }
 
         [Test]
-        public void ReadWithChain_NoProxies_ModelHandlesIt()
+        public void ReadWithProxies_NoProxies_ModelHandlesIt()
         {
             var options = new ModelReaderWriterOptions("J");
             var model = new SimpleModel();
             var data = BinaryData.FromString("{}");
 
-            var result = options.ReadWithChain((IPersistableModel<object>)model, data, typeof(SimpleModel));
+            var result = options.ReadWithProxies((IPersistableModel<object>)model, data, typeof(SimpleModel));
             Assert.IsNotNull(result);
         }
 
         [Test]
-        public void ReadWithChain_DiscriminatorPattern()
+        public void ReadWithProxies_DiscriminatorPattern()
         {
             var options = new ModelReaderWriterOptions("J");
             // Discriminator proxy only handles data containing "special" — registered first (FIFO)
@@ -97,7 +97,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
 
             // Data with discriminator — discriminatorProxy handles
             var specialData = BinaryData.FromString("{\"type\":\"special\"}");
-            var result = options.ReadWithChain((IPersistableModel<object>)model, specialData, typeof(SimpleModel));
+            var result = options.ReadWithProxies((IPersistableModel<object>)model, specialData, typeof(SimpleModel));
             Assert.IsNotNull(result);
             Assert.IsTrue(discriminatorProxy.CreateWasCalled);
             Assert.IsFalse(defaultProxy.CreateWasCalled);
@@ -108,7 +108,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
 
             // Data without discriminator — discriminatorProxy declines via CanHandle, defaultProxy handles
             var normalData = BinaryData.FromString("{\"type\":\"standard\"}");
-            result = options.ReadWithChain((IPersistableModel<object>)model, normalData, typeof(SimpleModel));
+            result = options.ReadWithProxies((IPersistableModel<object>)model, normalData, typeof(SimpleModel));
             Assert.IsNotNull(result);
             Assert.IsFalse(discriminatorProxy.CreateWasCalled); // CanHandle returned false, Create not called
             Assert.IsTrue(defaultProxy.CreateWasCalled); // handled it
@@ -213,10 +213,10 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
 
         #endregion
 
-        #region Non-generic ReadWithChain (Type overload)
+        #region ReadWithProxies (reader overload)
 
         [Test]
-        public void ReadWithChain_NonGeneric_SecondProxyHandles()
+        public void ReadWithProxies_Reader_SecondProxyHandles()
         {
             var options = new ModelReaderWriterOptions("J");
             var proxy1 = new ChainProxy(handleRead: false);
@@ -230,7 +230,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             var reader = new Utf8JsonReader(jsonBytes);
             reader.Read();
 
-            var result = options.ReadWithChain(typeof(SimpleModel), (IJsonModel<object>)(object)model, ref reader);
+            var result = options.ReadWithProxies(typeof(SimpleModel), (IJsonModel<object>)(object)model, ref reader);
 
             Assert.IsNotNull(result);
             Assert.IsFalse(proxy1.CreateWasCalled);
@@ -238,7 +238,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         }
 
         [Test]
-        public void ReadWithChain_NonGeneric_AllDecline_ModelHandles()
+        public void ReadWithProxies_Reader_AllDecline_ModelHandles()
         {
             var options = new ModelReaderWriterOptions("J");
             var proxy1 = new ChainProxy(handleRead: false);
@@ -252,7 +252,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             var reader = new Utf8JsonReader(jsonBytes);
             reader.Read();
 
-            var result = options.ReadWithChain(typeof(SimpleModel), (IJsonModel<object>)(object)model, ref reader);
+            var result = options.ReadWithProxies(typeof(SimpleModel), (IJsonModel<object>)(object)model, ref reader);
 
             Assert.IsNotNull(result);
             Assert.IsFalse(proxy1.CreateWasCalled);
@@ -286,7 +286,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         /// <summary>
         /// A proxy that peeks at the data to check for a discriminator value.
         /// </summary>
-        private class DiscriminatorProxy : TrackingModel
+        private class DiscriminatorProxy : TrackingProxy
         {
             private readonly string _discriminatorValue;
 

@@ -7,7 +7,7 @@ using System.Text.Json;
 
 namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies.Support
 {
-    internal class TrackingModel : PersistableModelProxy<SimpleModel>
+    internal class TrackingProxy : PersistableModelProxy<SimpleModel>
     {
         public bool CreateWasCalled { get; private set; }
         public bool WriteWasCalled { get; private set; }

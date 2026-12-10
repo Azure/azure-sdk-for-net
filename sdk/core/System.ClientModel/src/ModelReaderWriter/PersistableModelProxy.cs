@@ -39,7 +39,7 @@ namespace System.ClientModel.Primitives;
 /// </remarks>
 /// <typeparam name="T">The model type this proxy handles.</typeparam>
 [Experimental("SCME0007")]
-public abstract class PersistableModelProxy<T> : IJsonModel<T>
+public abstract class PersistableModelProxy<T> : IJsonModel<T>, IPersistableModelProxy
 {
     /// <summary>
     /// Initializes a new instance of <see cref="PersistableModelProxy{T}"/>.
@@ -176,6 +176,87 @@ public abstract class PersistableModelProxy<T> : IJsonModel<T>
         if (ResolveFormat(options) != "J")
         {
             throw new FormatException($"The proxy for {typeof(T).Name} does not support {operation} '{options.Format}' format.");
+        }
+    }
+
+    // Serialization calls go through IJsonModel<T>, as they do for models, so a proxy that reimplements
+    // IPersistableModel<T> or IJsonModel<T> is called the same way on every path.
+    Type IPersistableModelProxy.ModelType => typeof(T);
+
+    bool IPersistableModelProxy.CanHandleModel(object model, ModelReaderWriterOptions options)
+        => model is T typed && CanHandle(typed, options);
+
+    bool IPersistableModelProxy.CanHandleData(ReadOnlyMemory<byte> data, ModelReaderWriterOptions options)
+        => CanHandle(data, options);
+
+    bool IPersistableModelProxy.CanHandleReader(Utf8JsonReader reader, ModelReaderWriterOptions options)
+        => CanHandle(reader, options);
+
+    object? IPersistableModelProxy.Create(BinaryData data, ModelReaderWriterOptions options)
+        => ((IJsonModel<T>)this).Create(data, options);
+
+    object? IPersistableModelProxy.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        => ((IJsonModel<T>)this).Create(ref reader, options);
+
+    IJsonModel<TRequested> IPersistableModelProxy.Bind<TRequested>(object model) => new BoundProxy<TRequested>(this, model);
+
+    // Each call runs in a proxy scope, so ModelReaderWriterOptions.ProxiedModel returns the bound model to the proxy
+    // without changing the options instance the caller supplied. Only writes are checked for re-entry; format queries
+    // and reads don't serialize the bound model.
+    private sealed class BoundProxy<TRequested> : IJsonModel<TRequested>
+    {
+        private readonly PersistableModelProxy<T> _proxy;
+        private readonly object _model;
+
+        internal BoundProxy(PersistableModelProxy<T> proxy, object model)
+        {
+            _proxy = proxy;
+            _model = model;
+        }
+
+        private IJsonModel<T> JsonProxy => _proxy;
+
+        public void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        {
+            using ProxyScope scope = ProxyScope.EnterWrite(options, _proxy, _model);
+            JsonProxy.Write(writer, options);
+        }
+
+        public BinaryData Write(ModelReaderWriterOptions options)
+        {
+            using ProxyScope scope = ProxyScope.EnterWrite(options, _proxy, _model);
+            return JsonProxy.Write(options);
+        }
+
+        public string GetFormatFromOptions(ModelReaderWriterOptions options)
+        {
+            using ProxyScope scope = ProxyScope.Enter(options, _proxy, _model);
+            return JsonProxy.GetFormatFromOptions(options);
+        }
+
+        public TRequested Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        {
+            using ProxyScope scope = ProxyScope.Enter(options, _proxy, _model);
+            return CastResult(JsonProxy.Create(ref reader, options));
+        }
+
+        public TRequested Create(BinaryData data, ModelReaderWriterOptions options)
+        {
+            using ProxyScope scope = ProxyScope.Enter(options, _proxy, _model);
+            return CastResult(JsonProxy.Create(data, options));
+        }
+
+        private static TRequested CastResult(object? result)
+        {
+            if (result is TRequested typed)
+            {
+                return typed;
+            }
+            if (result is null && default(TRequested) is null)
+            {
+                return default!;
+            }
+            throw new InvalidOperationException($"The proxy returned a model that is not assignable to {typeof(TRequested).Name}.");
         }
     }
 }

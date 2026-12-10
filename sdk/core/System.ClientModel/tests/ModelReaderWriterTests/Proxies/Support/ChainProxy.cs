@@ -9,7 +9,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies.Support
     /// <summary>
     /// A proxy that can be configured to handle or decline reads.
     /// </summary>
-    internal class ChainProxy : TrackingModel
+    internal class ChainProxy : TrackingProxy
     {
         private readonly bool _handleRead;
         public object? CapturedProxiedModelOnCreate => CapturedProxiedModelOnBinaryCreate ?? CapturedProxiedModelOnReaderCreate;

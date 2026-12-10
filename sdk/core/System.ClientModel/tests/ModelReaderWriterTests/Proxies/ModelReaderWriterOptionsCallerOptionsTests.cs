@@ -146,7 +146,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         {
             // Registering a proxy for another model type must not change the options a model's own serializer receives.
             var options = new FlaggedOptions(useProxy: true);
-            options.AddProxy(new TrackingModel());
+            options.AddProxy(new TrackingProxy());
             var model = new OptionsRecordingModel();
             var serializerOptions = new JsonSerializerOptions
             {
@@ -186,7 +186,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             Assert.AreSame(options, received);
         }
 
-        private sealed class OptionsTrackingProxy : TrackingModel
+        private sealed class OptionsTrackingProxy : TrackingProxy
         {
             internal ModelReaderWriterOptions? LastOptions { get; private set; }
 
@@ -234,7 +234,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         /// <summary>
         /// A proxy whose read decision depends on the active options.
         /// </summary>
-        private class OptionsAwareProxy : TrackingModel
+        private class OptionsAwareProxy : TrackingProxy
         {
             public override bool CanHandle(ReadOnlyMemory<byte> data, ModelReaderWriterOptions options)
                 => options is FlaggedOptions flagged && flagged.UseProxy;

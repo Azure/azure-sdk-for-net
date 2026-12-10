@@ -9,7 +9,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies.Support
     /// A proxy that can be configured to accept or decline write via CanHandle(model).
     /// Used to test the write-path chain-of-responsibility where first proxy declines.
     /// </summary>
-    internal class SelectiveWriteProxy : TrackingModel
+    internal class SelectiveWriteProxy : TrackingProxy
     {
         private readonly bool _canWrite;
 
