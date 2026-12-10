@@ -959,6 +959,18 @@ Describe 'Compiled re-review size gate' {
         $needs | Should -Contain '      - size_gate'
     }
 
+    It 'gives the agent job time to set up and upload beyond the agentic step''s limit' {
+        $jobMinutes = [regex]::Match((Get-CompiledJob 'agent') -join "`n", '(?m)^    timeout-minutes: (\d+)$').Groups[1].Value
+        $steps = Get-CompiledSteps 'agent'
+        $step = @($steps | Where-Object Name -ceq 'Execute GitHub Copilot CLI')
+        $step.Count | Should -Be 1
+        $stepMinutes = Get-StepProperty $step[0] 'timeout-minutes'
+        $jobMinutes | Should -Not -BeNullOrEmpty
+        $stepMinutes | Should -Not -BeNullOrEmpty
+        # Setup before the agentic step takes about 2 minutes, and the uploads after it under 1.
+        [int]$jobMinutes | Should -BeGreaterOrEqual ([int]$stepMinutes + 5)
+    }
+
     It 'measures the pull request the agent job exports, with the trusted helpers and read-only access' {
         $checkout = Get-GateStep 'Checkout trusted re-review helpers'
         Get-StepProperty $checkout 'uses' | Should -BeExactly 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1'
