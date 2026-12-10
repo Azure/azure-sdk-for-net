@@ -4,7 +4,8 @@
 
 ### Features Added
 
-- Migrated the library to TypeSpec generation and updated the WebPubSub API version to `2025-01-01-preview`.
+- Migrated the library to TypeSpec generation and updated the default WebPubSub API version to `2025-12-01-preview`.
+- Added `PersistentStorage`, `ChatSettings` (`WebPubSubHubProperties.Chat`), and group-presence event filters (`WebPubSubEventHandler.GroupPresenceEvents`, `WebPubSubGroupPresenceEventFilters`, `WebPubSubGroupPresenceEventName`).
 
 ## 1.1.0 (2025-06-16)
 
