@@ -16,7 +16,7 @@ namespace Azure.ResourceManager.CosmosDB.Tests
         [TestCase("Periodic")]
         [TestCase("Continuous")]
         [TestCase("FuturePolicy")]
-        public void LegacyBackupPolicyPreservesGaFallback(string backupPolicyType)
+        public void LegacyBackupPolicyPreservesDiscriminator(string backupPolicyType)
         {
             BackupPolicyMigrationState migrationState = ArmCosmosDBModelFactory.BackupPolicyMigrationState();
 
@@ -25,7 +25,7 @@ namespace Azure.ResourceManager.CosmosDB.Tests
             Assert.That(policy.MigrationState, Is.SameAs(migrationState));
             Assert.That(policy.BackupRetentionLockExpiresOn, Is.Null);
             using JsonDocument document = JsonDocument.Parse(ModelReaderWriter.Write(policy));
-            Assert.That(document.RootElement.GetProperty("type").GetString(), Is.EqualTo("unknown"));
+            Assert.That(document.RootElement.GetProperty("type").GetString(), Is.EqualTo(backupPolicyType ?? "unknown"));
         }
 
         [Test]
