@@ -293,11 +293,28 @@ export function resolveArmResources(
       }
 
       const opPath = new RequestPath(operation.path);
+      // TARM's resolveArmResources places unmatched @armResourceList operations
+      // (such as subscription-level Extension.ListByTarget for an extension ProxyResource)
+      // in providerOperations with kind === "list". Preserve their resourceModelId so
+      // assignNonResourceMethodsToResources can associate them with the matching resource.
+      let resourceModelId: string | undefined;
+      if (operation.kind === "list") {
+        const responseModelId = pagingResponseItemModelId(
+          methodMap.get(methodId)
+        );
+        if (
+          responseModelId !== undefined &&
+          resourceModelIds.has(responseModelId)
+        ) {
+          resourceModelId = responseModelId;
+        }
+      }
       nonResourceMethods.push({
         methodId,
         operationPath: opPath,
         // TODO: this is also temporary because resolveArmResources does not have the scope of a provider operation
-        scope: buildScopeInfoFromPath(opPath)
+        scope: buildScopeInfoFromPath(opPath),
+        ...(resourceModelId !== undefined ? { resourceModelId } : {})
       });
     }
   }

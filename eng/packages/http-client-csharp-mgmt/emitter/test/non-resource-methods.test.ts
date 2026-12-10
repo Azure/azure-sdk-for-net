@@ -13,7 +13,11 @@ import { resolveArmResources } from "../src/resolve-arm-resources-converter.js";
 import { ok, strictEqual, deepStrictEqual } from "assert";
 import {
   ResourceScopeKind,
-  ResourceOperationKind
+  ResourceOperationKind,
+  RequestPath,
+  assignNonResourceMethodsToResources,
+  type ArmResourceSchema,
+  type NonResourceMethod
 } from "../src/resource-metadata.js";
 
 describe("Non-Resource Methods Detection", () => {
@@ -804,6 +808,358 @@ interface ChildResources {
     deepStrictEqual(
       normalizeSchemaForComparison(resolvedSchema),
       normalizeSchemaForComparison(armProviderSchemaResult)
+    );
+  });
+
+  it("should associate subscription-scoped Extension.ListByTarget on extension ProxyResource via resolveArmResources", async () => {
+    const program = await typeSpecCompile(
+      `
+model ApplyUpdateProperties {
+  status?: string;
+}
+
+model ApplyUpdate is ProxyResource<ApplyUpdateProperties> {
+  ...ResourceNameParameter<
+    Resource = ApplyUpdate,
+    KeyName = "applyUpdateName",
+    SegmentName = "applyUpdates",
+    NamePattern = ""
+  >;
+}
+
+model ListApplyUpdate {
+  @pageItems
+  value?: ApplyUpdate[];
+}
+
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "For testing"
+@armResourceOperations
+interface ApplyUpdateOps
+  extends Azure.ResourceManager.Legacy.ExtensionOperations<
+      {
+        ...ApiVersionParameter,
+        ...SubscriptionIdParameter,
+        ...ResourceGroupParameter,
+        @path @key @segment("providers") providerName: string,
+        @path @key resourceParentType: string,
+        @path @key resourceParentName: string,
+        @path @key resourceType: string,
+        @path @key resourceName: string,
+      },
+      {},
+      {
+        ...Extension.ExtensionProviderNamespace<ApplyUpdate>,
+        ...KeysOf<ResourceNameParameter<
+          Resource = ApplyUpdate,
+          KeyName = "applyUpdateName",
+          SegmentName = "applyUpdates",
+          NamePattern = ""
+        >>,
+      },
+      "MaintenanceApplyUpdate"
+    > {}
+
+@armResourceOperations
+interface ApplyUpdates {
+  getParent is ApplyUpdateOps.Read<ApplyUpdate>;
+}
+
+#suppress "@azure-tools/typespec-azure-core/no-legacy-usage" "For testing"
+@armResourceOperations
+interface ApplyUpdateOperationGroupOps
+  extends Azure.ResourceManager.Legacy.ExtensionOperations<
+      {
+        ...ApiVersionParameter,
+        ...SubscriptionIdParameter,
+        ...ResourceGroupParameter,
+        @path @key @segment("providers") providerName: string,
+        @path @key resourceType: string,
+        @path @key resourceName: string,
+      },
+      {},
+      {
+        ...Extension.ExtensionProviderNamespace<ApplyUpdate>,
+        ...KeysOf<ResourceNameParameter<
+          Resource = ApplyUpdate,
+          KeyName = "applyUpdateName",
+          SegmentName = "applyUpdates",
+          NamePattern = ""
+        >>,
+      },
+      "MaintenanceGroupApplyUpdate"
+    > {}
+
+@armResourceOperations
+interface ApplyUpdateOperationGroup {
+  get is ApplyUpdateOperationGroupOps.Read<ApplyUpdate>;
+  createOrUpdateOrCancel is ApplyUpdateOperationGroupOps.CreateOrUpdateSync<ApplyUpdate>;
+  list is Extension.ListByTarget<
+    Extension.Subscription,
+    ApplyUpdate,
+    Response = ArmResponse<ListApplyUpdate>
+  >;
+}
+
+interface ApplyUpdateForResourceGroupOperationGroup {
+  @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContosoProviderHub/applyUpdates")
+  @get
+  @list
+  list(
+    ...ApiVersionParameter,
+    ...SubscriptionIdParameter,
+    ...ResourceGroupParameter,
+  ): ArmResponse<ListApplyUpdate>;
+}
+`,
+      runner
+    );
+
+    const context = createEmitterContext(program);
+    const sdkContext = await createCSharpSdkContext(context);
+    createModel(sdkContext);
+
+    const resolvedSchema = resolveArmResources(program, sdkContext);
+    ok(resolvedSchema, "Should resolve ARM provider schema");
+
+    // ApplyUpdateOperationGroup.list must be associated with the matching ApplyUpdate resource
+    // (same declaring interface: MaintenanceGroupApplyUpdate), not left as a non-resource method.
+    strictEqual(
+      resolvedSchema.nonResourceMethods.some(
+        (m) => m.methodId.endsWith("ApplyUpdateOperationGroup.list")
+      ),
+      false,
+      "Extension.ListByTarget subscription list should not remain in nonResourceMethods"
+    );
+
+    const groupResource = resolvedSchema.resources.find(
+      (r) => r.metadata.resourceName === "MaintenanceGroupApplyUpdate"
+    );
+    ok(groupResource, "Should find MaintenanceGroupApplyUpdate resource");
+
+    const listMethod = groupResource.metadata.methods.find(
+      (m) => m.methodId.endsWith("ApplyUpdateOperationGroup.list")
+    );
+    ok(
+      listMethod,
+      "ApplyUpdateOperationGroup.list should be assigned to MaintenanceGroupApplyUpdate"
+    );
+    strictEqual(listMethod.kind, ResourceOperationKind.List);
+    strictEqual(listMethod.scope.kind, ResourceScopeKind.Subscription);
+    strictEqual(
+      listMethod.operationPath.path,
+      "/subscriptions/{subscriptionId}/providers/Microsoft.ContosoProviderHub/applyUpdates"
+    );
+
+    // Unassociated non-ARM @route list (kind === "other") must remain a non-resource method
+    // without resourceModelId.
+    const rgNonResourceList = resolvedSchema.nonResourceMethods.find(
+      (m) => m.methodId.endsWith("ApplyUpdateForResourceGroupOperationGroup.list")
+    );
+    ok(
+      rgNonResourceList,
+      "Unassociated @route list should remain in nonResourceMethods"
+    );
+    strictEqual(
+      rgNonResourceList.resourceModelId,
+      undefined,
+      "Unassociated @route list should not have resourceModelId"
+    );
+  });
+
+  it("should break ties by scope nesting then declaring interface when matching by resourceModelId", () => {
+    const modelId = "Microsoft.Test.ApplyUpdate";
+    const nestedExtResource: ArmResourceSchema = {
+      resourceModelId: modelId,
+      metadata: {
+        resourceIdPattern: new RequestPath(
+          "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{providerName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}/providers/Microsoft.Test/applyUpdates/{applyUpdateName}"
+        ),
+        resourceType: "Microsoft.Test/applyUpdates",
+        methods: [
+          {
+            methodId: "Microsoft.Test.ApplyUpdates.getParent",
+            kind: ResourceOperationKind.Read,
+            operationPath: new RequestPath(
+              "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{providerName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}/providers/Microsoft.Test/applyUpdates/{applyUpdateName}"
+            ),
+            scope: {
+              kind: ResourceScopeKind.Extension,
+              scopeIdPattern: new RequestPath(
+                "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{providerName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}"
+              )
+            }
+          }
+        ],
+        scope: {
+          kind: ResourceScopeKind.Extension,
+          scopeIdPattern: new RequestPath(
+            "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{providerName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}"
+          )
+        },
+        resourceName: "ApplyUpdateParent",
+        nameConstraints: {},
+        apiVersions: ["2025-01-01"],
+        rbacRoles: []
+      }
+    };
+    const groupExtResource: ArmResourceSchema = {
+      resourceModelId: modelId,
+      metadata: {
+        resourceIdPattern: new RequestPath(
+          "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{providerName}/{resourceType}/{resourceName}/providers/Microsoft.Test/applyUpdates/{applyUpdateName}"
+        ),
+        resourceType: "Microsoft.Test/applyUpdates",
+        methods: [
+          {
+            methodId: "Microsoft.Test.ApplyUpdateOperationGroup.get",
+            kind: ResourceOperationKind.Read,
+            operationPath: new RequestPath(
+              "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{providerName}/{resourceType}/{resourceName}/providers/Microsoft.Test/applyUpdates/{applyUpdateName}"
+            ),
+            scope: {
+              kind: ResourceScopeKind.Extension,
+              scopeIdPattern: new RequestPath(
+                "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{providerName}/{resourceType}/{resourceName}"
+              )
+            }
+          }
+        ],
+        scope: {
+          kind: ResourceScopeKind.Extension,
+          scopeIdPattern: new RequestPath(
+            "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{providerName}/{resourceType}/{resourceName}"
+          )
+        },
+        resourceName: "ApplyUpdateGroup",
+        nameConstraints: {},
+        apiVersions: ["2025-01-01"],
+        rbacRoles: []
+      }
+    };
+    const directRgResource: ArmResourceSchema = {
+      resourceModelId: modelId,
+      metadata: {
+        resourceIdPattern: new RequestPath(
+          "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Test/applyUpdates/{applyUpdateName}"
+        ),
+        resourceType: "Microsoft.Test/applyUpdates",
+        methods: [
+          {
+            methodId: "Microsoft.Test.DirectApplyUpdates.get",
+            kind: ResourceOperationKind.Read,
+            operationPath: new RequestPath(
+              "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Test/applyUpdates/{applyUpdateName}"
+            ),
+            scope: {
+              kind: ResourceScopeKind.ResourceGroup,
+              scopeIdPattern: new RequestPath(
+                "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}"
+              )
+            }
+          }
+        ],
+        scope: {
+          kind: ResourceScopeKind.ResourceGroup,
+          scopeIdPattern: new RequestPath(
+            "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}"
+          )
+        },
+        resourceName: "DirectApplyUpdate",
+        nameConstraints: {},
+        apiVersions: ["2025-01-01"],
+        rbacRoles: []
+      }
+    };
+
+    // Tier 2 (same declaring interface): even when nestedExtResource appears FIRST,
+    // ApplyUpdateOperationGroup.list should match groupExtResource.
+    const tier2NonResources: NonResourceMethod[] = [
+      {
+        methodId: "Microsoft.Test.ApplyUpdateOperationGroup.list",
+        operationPath: new RequestPath(
+          "/subscriptions/{subscriptionId}/providers/Microsoft.Test/applyUpdates"
+        ),
+        scope: {
+          kind: ResourceScopeKind.Subscription,
+          scopeIdPattern: new RequestPath("/subscriptions/{subscriptionId}")
+        },
+        resourceModelId: modelId
+      }
+    ];
+    assignNonResourceMethodsToResources(
+      [nestedExtResource, groupExtResource],
+      tier2NonResources
+    );
+    strictEqual(tier2NonResources.length, 0);
+    strictEqual(
+      groupExtResource.metadata.methods.some(
+        (m) => m.methodId === "Microsoft.Test.ApplyUpdateOperationGroup.list"
+      ),
+      true,
+      "Should prefer resource sharing declaring interface over earlier candidate"
+    );
+    strictEqual(
+      nestedExtResource.metadata.methods.some(
+        (m) => m.methodId === "Microsoft.Test.ApplyUpdateOperationGroup.list"
+      ),
+      false
+    );
+
+    // Tier 1 (same scope nesting): even when extension resources appear BEFORE directRgResource
+    // and share the declaring interface, same-scope-nesting directRgResource wins.
+    const tier1NonResources: NonResourceMethod[] = [
+      {
+        methodId: "Microsoft.Test.ApplyUpdateOperationGroup.listBySub",
+        operationPath: new RequestPath(
+          "/subscriptions/{subscriptionId}/providers/Microsoft.Test/applyUpdates"
+        ),
+        scope: {
+          kind: ResourceScopeKind.Subscription,
+          scopeIdPattern: new RequestPath("/subscriptions/{subscriptionId}")
+        },
+        resourceModelId: modelId
+      }
+    ];
+    assignNonResourceMethodsToResources(
+      [nestedExtResource, groupExtResource, directRgResource],
+      tier1NonResources
+    );
+    strictEqual(tier1NonResources.length, 0);
+    strictEqual(
+      directRgResource.metadata.methods.some(
+        (m) =>
+          m.methodId === "Microsoft.Test.ApplyUpdateOperationGroup.listBySub"
+      ),
+      true,
+      "Should prefer candidate with same scope nesting over earlier extension resources"
+    );
+
+    // Tier 3 (deterministic fallback): when neither scope nesting nor declaring interface
+    // matches, fall back to the first candidate in resource order.
+    const tier3NonResources: NonResourceMethod[] = [
+      {
+        methodId: "Microsoft.Test.OtherOperationGroup.listAll",
+        operationPath: new RequestPath(
+          "/subscriptions/{subscriptionId}/providers/Microsoft.Test/applyUpdates"
+        ),
+        scope: {
+          kind: ResourceScopeKind.Subscription,
+          scopeIdPattern: new RequestPath("/subscriptions/{subscriptionId}")
+        },
+        resourceModelId: modelId
+      }
+    ];
+    assignNonResourceMethodsToResources(
+      [nestedExtResource, groupExtResource],
+      tier3NonResources
+    );
+    strictEqual(tier3NonResources.length, 0);
+    strictEqual(
+      nestedExtResource.metadata.methods.some(
+        (m) => m.methodId === "Microsoft.Test.OtherOperationGroup.listAll"
+      ),
+      true,
+      "Should fall back deterministically to the first candidate"
     );
   });
 });
