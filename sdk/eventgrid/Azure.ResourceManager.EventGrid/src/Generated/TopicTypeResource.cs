@@ -215,7 +215,7 @@ namespace Azure.ResourceManager.EventGrid
             {
                 CancellationToken = cancellationToken
             };
-            return new TopicTypesGetEventTypesAsyncCollectionResultOfT(_topicTypesRestClient, Id.Name, context, "TopicTypeResource.GetEventTypes");
+            return new TopicTypes.GetEventTypesAsyncCollectionResultOfT(_topicTypesRestClient, Id.Name, context, "TopicTypeResource.GetEventTypes");
         }
 
         /// <summary>
@@ -247,7 +247,7 @@ namespace Azure.ResourceManager.EventGrid
             {
                 CancellationToken = cancellationToken
             };
-            return new TopicTypesGetEventTypesCollectionResultOfT(_topicTypesRestClient, Id.Name, context, "TopicTypeResource.GetEventTypes");
+            return new TopicTypes.GetEventTypesCollectionResultOfT(_topicTypesRestClient, Id.Name, context, "TopicTypeResource.GetEventTypes");
         }
     }
 }

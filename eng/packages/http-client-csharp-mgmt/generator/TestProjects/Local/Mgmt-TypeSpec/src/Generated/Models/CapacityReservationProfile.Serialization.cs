@@ -7,7 +7,6 @@
 
 using System;
 using System.ClientModel.Primitives;
-using System.Text;
 using System.Text.Json;
 using Azure.Generator.MgmtTypeSpec.Tests;
 
@@ -134,7 +133,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
                     capacityReservationGroup = TestSubResource.DeserializeTestSubResource(prop.Value, prop.Value.GetUtf8Bytes(), options);
                     continue;
                 }
-                patch.Set([.. "$."u8, .. Encoding.UTF8.GetBytes(prop.Name)], prop.Value.GetUtf8Bytes());
+                patch.Set(prop.GetJsonPatchPath(), prop.Value.GetUtf8Bytes());
             }
             return new CapacityReservationProfile(capacityReservationGroup, patch);
         }
@@ -151,6 +150,10 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
 
             if (local.StartsWith("capacityReservationGroup"u8))
             {
+                if (CapacityReservationGroup == null)
+                {
+                    return false;
+                }
                 return CapacityReservationGroup.Patch.TryGetEncodedValue([.. "$"u8, .. local.Slice("capacityReservationGroup"u8.Length)], out value);
             }
             return false;
@@ -168,6 +171,10 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
 
             if (local.StartsWith("capacityReservationGroup"u8))
             {
+                if (CapacityReservationGroup == null)
+                {
+                    return false;
+                }
                 CapacityReservationGroup.Patch.Set([.. "$"u8, .. local.Slice("capacityReservationGroup"u8.Length)], value);
                 return true;
             }

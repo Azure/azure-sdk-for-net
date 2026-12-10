@@ -40,11 +40,6 @@ namespace Azure.ResourceManager.PrivateDns
     public partial class PrivateDnsRecordData : PrivateDnsBaseRecordData
     {
         /// <summary> Initializes a new instance of <see cref="PrivateDnsRecordData"/>. </summary>
-        public PrivateDnsRecordData()
-        {
-        }
-
-        /// <summary> Initializes a new instance of <see cref="PrivateDnsRecordData"/>. </summary>
         internal PrivateDnsRecordData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, BinaryData> additionalBinaryDataProperties, PrivateDnsRecordSetProperties properties, ETag? eTag) : base(id, name, resourceType, systemData, additionalBinaryDataProperties, properties, eTag)
         {
         }
@@ -99,7 +94,7 @@ namespace Azure.ResourceManager.PrivateDns
             };
 
             return new AsyncPageableWrapper<PrivateDnsRecordData, TResource>(
-                new RecordSetsGetByTypeAsyncCollectionResultOfT(recordSetsRestClient, zoneId.SubscriptionId, zoneId.ResourceGroupName, zoneId.Name, recordType, top, recordsetnamesuffix, context, diagnosticScope),
+                new RecordSets.GetByTypeAsyncCollectionResultOfT(recordSetsRestClient, zoneId.SubscriptionId, zoneId.ResourceGroupName, zoneId.Name, recordType, top, recordsetnamesuffix, context, diagnosticScope),
                 data => createResource(client, data));
         }
 
@@ -111,7 +106,7 @@ namespace Azure.ResourceManager.PrivateDns
             };
 
             return new PageableWrapper<PrivateDnsRecordData, TResource>(
-                new RecordSetsGetByTypeCollectionResultOfT(recordSetsRestClient, zoneId.SubscriptionId, zoneId.ResourceGroupName, zoneId.Name, recordType, top, recordsetnamesuffix, context, diagnosticScope),
+                new RecordSets.GetByTypeCollectionResultOfT(recordSetsRestClient, zoneId.SubscriptionId, zoneId.ResourceGroupName, zoneId.Name, recordType, top, recordsetnamesuffix, context, diagnosticScope),
                 data => createResource(client, data));
         }
 

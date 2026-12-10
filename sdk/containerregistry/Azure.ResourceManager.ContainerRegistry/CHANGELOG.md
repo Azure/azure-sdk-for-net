@@ -1,6 +1,6 @@
 # Release History
 
-## 1.5.0-beta.4 (Unreleased)
+## 1.5.0-beta.6 (Unreleased)
 
 ### Features Added
 
@@ -9,6 +9,34 @@
 ### Bugs Fixed
 
 ### Other Changes
+
+## 1.5.0-beta.5 (2026-12-08)
+
+### Features Added
+
+- Updated API version to `2026-10-15-preview`.
+- Added cache-rule authentication support for AWS Elastic Container Registry and Microsoft Entra federated identity credentials.
+- Added dedicated authentication update models that support partial updates to cache-rule authentication settings.
+
+### Breaking Changes
+
+- Changed `ContainerRegistryCacheRulePatch.AdditionalAuthenticationProperties` from `ContainerRegistryCacheAuthentication` to `ContainerRegistryCacheAuthenticationUpdateProperties`. For Google Artifact Registry authentication updates, replace `GoogleArtifactRegistryCacheAuthentication` with `GoogleArtifactRegistryCacheAuthenticationUpdateProperties`. Continue using the full authentication model for create/read operations.
+- Updated the corresponding cache-rule patch model-factory signature to use `ContainerRegistryCacheAuthenticationUpdateProperties`. Update affected factory calls to pass an authentication update model.
+
+## 1.5.0-beta.4 (2026-09-17)
+
+### Features Added
+
+- Updated API version to 2026-09-01-preview.
+- Added `Identity` to `ConnectedRegistryData` and `ConnectedRegistryPatch` for user-assigned managed identity synchronization using `AuthType.ManagedIdentity`.
+- Added `AuthType` to `ConnectedRegistrySyncProperties` and `ConnectedRegistrySyncUpdateProperties`, supporting `SyncToken` and `ManagedIdentity`.
+- Added read-only `TotalGib` and `AvailableGib` properties to `ConnectedRegistryStatusDetail` for disk space in gibibytes.
+- Added `ArmContainerRegistryModelFactory` parameters for mocking the new properties.
+
+### Breaking Changes
+
+- Made `ConnectedRegistrySyncProperties.TokenId` optional and added a constructor accepting only `messageTtl`. Existing constructor calls remain compatible, but null `tokenId` values no longer throw `ArgumentNullException`, and unset `TokenId` values are omitted from requests.
+- Changed `ArmContainerRegistryModelFactory` signatures for `ConnectedRegistryData` (the `registrySyncResult` overload), `ConnectedRegistryPatch`, and `ConnectedRegistrySyncUpdateProperties`. Recompile callers and update method-group delegates matching the previous signatures.
 
 ## 1.5.0-beta.3 (2026-08-07)
 

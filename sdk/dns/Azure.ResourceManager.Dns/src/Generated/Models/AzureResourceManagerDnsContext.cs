@@ -50,6 +50,7 @@ namespace Azure.ResourceManager.Dns
     [ModelReaderWriterBuildable(typeof(DnsSoaRecordResource))]
     [ModelReaderWriterBuildable(typeof(DnsSrvRecordInfo))]
     [ModelReaderWriterBuildable(typeof(DnsSrvRecordResource))]
+    [ModelReaderWriterBuildable(typeof(DnsSubResourceInfo))]
     [ModelReaderWriterBuildable(typeof(DnsTlsaRecordInfo))]
     [ModelReaderWriterBuildable(typeof(DnsTlsaRecordResource))]
     [ModelReaderWriterBuildable(typeof(DnsTxtRecordInfo))]
@@ -58,10 +59,8 @@ namespace Azure.ResourceManager.Dns
     [ModelReaderWriterBuildable(typeof(DnsZonePatch))]
     [ModelReaderWriterBuildable(typeof(DnsZoneResource))]
     [ModelReaderWriterBuildable(typeof(DSRecordDigest))]
-    [ModelReaderWriterBuildable(typeof(RecordSetListResult))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
     [ModelReaderWriterBuildable(typeof(WritableSubResource))]
-    [ModelReaderWriterBuildable(typeof(ZoneListResult))]
     [ModelReaderWriterBuildable(typeof(ZoneProperties))]
     public partial class AzureResourceManagerDnsContext : ModelReaderWriterContext
     {

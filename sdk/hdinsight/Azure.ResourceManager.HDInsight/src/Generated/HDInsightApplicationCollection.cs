@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.HDInsight
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HDInsightApplicationData, HDInsightApplicationResource>(new ApplicationsGetByClusterAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<HDInsightApplicationData, HDInsightApplicationResource>(new Applications.GetByClusterAsyncCollectionResultOfT(
                 _applicationsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.HDInsight
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HDInsightApplicationData, HDInsightApplicationResource>(new ApplicationsGetByClusterCollectionResultOfT(
+            return new PageableWrapper<HDInsightApplicationData, HDInsightApplicationResource>(new Applications.GetByClusterCollectionResultOfT(
                 _applicationsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

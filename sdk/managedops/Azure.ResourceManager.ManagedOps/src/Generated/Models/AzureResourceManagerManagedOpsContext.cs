@@ -22,7 +22,6 @@ namespace Azure.ResourceManager.ManagedOps
     [ModelReaderWriterBuildable(typeof(ErrorDetails))]
     [ModelReaderWriterBuildable(typeof(GuestConfigurationInformation))]
     [ModelReaderWriterBuildable(typeof(ManagedOpData))]
-    [ModelReaderWriterBuildable(typeof(ManagedOpListResult))]
     [ModelReaderWriterBuildable(typeof(ManagedOpPatch))]
     [ModelReaderWriterBuildable(typeof(ManagedOpResource))]
     [ModelReaderWriterBuildable(typeof(ManagedOpsAzureMonitorInformation))]

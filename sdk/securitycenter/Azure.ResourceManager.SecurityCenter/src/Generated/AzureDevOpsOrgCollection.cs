@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.SecurityCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AzureDevOpsOrgData, AzureDevOpsOrgResource>(new AzureDevOpsOrgsGetAllAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<AzureDevOpsOrgData, AzureDevOpsOrgResource>(new AzureDevOpsOrgs.GetAllAsyncCollectionResultOfT(
                 _azureDevOpsOrgsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.SecurityCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AzureDevOpsOrgData, AzureDevOpsOrgResource>(new AzureDevOpsOrgsGetAllCollectionResultOfT(
+            return new PageableWrapper<AzureDevOpsOrgData, AzureDevOpsOrgResource>(new AzureDevOpsOrgs.GetAllCollectionResultOfT(
                 _azureDevOpsOrgsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

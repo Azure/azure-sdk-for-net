@@ -115,6 +115,18 @@ namespace Azure.ResourceManager.CognitiveServices.Models
                 writer.WritePropertyName("capabilitySettings"u8);
                 writer.WriteObjectValue(CapabilitySettings, options);
             }
+            if (Optional.IsDefined(ToolControls, _toolControlsIsDefined))
+            {
+                if (ToolControls != null)
+                {
+                    writer.WritePropertyName("toolControls"u8);
+                    writer.WriteObjectValue(ToolControls, options);
+                }
+                else
+                {
+                    writer.WriteNull("toolControls"u8);
+                }
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -162,7 +174,9 @@ namespace Azure.ResourceManager.CognitiveServices.Models
             string description = default;
             IReadOnlyDictionary<string, string> endpoints = default;
             bool? isDefault = default;
-            CapabilitySettings capabilitySettings = default;
+            CognitiveServicesAgentCapabilitySettings capabilitySettings = default;
+            bool toolControlsIsDefined = false;
+            CognitiveServicesProjectToolControls toolControls = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -221,12 +235,23 @@ namespace Azure.ResourceManager.CognitiveServices.Models
                     {
                         continue;
                     }
-                    capabilitySettings = CapabilitySettings.DeserializeCapabilitySettings(prop.Value, options);
+                    capabilitySettings = CognitiveServicesAgentCapabilitySettings.DeserializeCognitiveServicesAgentCapabilitySettings(prop.Value, options);
+                    continue;
+                }
+                if (prop.NameEquals("toolControls"u8))
+                {
+                    toolControlsIsDefined = true;
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        toolControls = null;
+                        continue;
+                    }
+                    toolControls = CognitiveServicesProjectToolControls.DeserializeCognitiveServicesProjectToolControls(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
                 {
-                    additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
+                    additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
             return new CognitiveServicesProjectProperties(
@@ -236,7 +261,11 @@ namespace Azure.ResourceManager.CognitiveServices.Models
                 endpoints ?? new ChangeTrackingDictionary<string, string>(),
                 isDefault,
                 capabilitySettings,
-                additionalBinaryDataProperties);
+                toolControls,
+                additionalBinaryDataProperties)
+            {
+                _toolControlsIsDefined = toolControlsIsDefined
+            };
         }
     }
 }

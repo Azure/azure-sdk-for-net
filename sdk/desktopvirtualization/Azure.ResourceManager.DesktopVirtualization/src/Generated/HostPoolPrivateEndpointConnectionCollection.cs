@@ -291,7 +291,7 @@ namespace Azure.ResourceManager.DesktopVirtualization
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DesktopVirtualizationPrivateEndpointConnectionDataData, HostPoolPrivateEndpointConnectionResource>(new PrivateEndpointConnectionsGetByHostPoolAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DesktopVirtualizationPrivateEndpointConnectionDataData, HostPoolPrivateEndpointConnectionResource>(new PrivateEndpointConnections.ListByHostPoolAsyncCollectionResultOfT(
                 _privateEndpointConnectionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -331,7 +331,7 @@ namespace Azure.ResourceManager.DesktopVirtualization
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DesktopVirtualizationPrivateEndpointConnectionDataData, HostPoolPrivateEndpointConnectionResource>(new PrivateEndpointConnectionsGetByHostPoolCollectionResultOfT(
+            return new PageableWrapper<DesktopVirtualizationPrivateEndpointConnectionDataData, HostPoolPrivateEndpointConnectionResource>(new PrivateEndpointConnections.ListByHostPoolCollectionResultOfT(
                 _privateEndpointConnectionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -15,6 +15,7 @@ namespace Azure.AI.Projects.Agents
         private const string HostedValue = "hosted";
         private const string WorkflowValue = "workflow";
         private const string ExternalValue = "external";
+        private const string VoiceValue = "voice";
 
         /// <summary> Initializes a new instance of <see cref="ProjectsAgentKind"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -38,6 +39,9 @@ namespace Azure.AI.Projects.Agents
         /// <summary> Gets the External. </summary>
         public static ProjectsAgentKind External { get; } = new ProjectsAgentKind(ExternalValue);
 
+        /// <summary> Gets the Voice. </summary>
+        public static ProjectsAgentKind Voice { get; } = new ProjectsAgentKind(VoiceValue);
+
         /// <summary> Determines if two <see cref="ProjectsAgentKind"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
@@ -54,7 +58,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="ProjectsAgentKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ProjectsAgentKind?(string value) => value == null ? null : new ProjectsAgentKind(value);
+        public static implicit operator ProjectsAgentKind?(string value) => value == null ? (ProjectsAgentKind?)null : new ProjectsAgentKind(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

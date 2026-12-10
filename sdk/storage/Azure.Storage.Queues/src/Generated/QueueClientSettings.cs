@@ -23,7 +23,7 @@ namespace Azure.Storage.Queues
         /// <param name="section"> The configuration section. </param>
         protected override void BindCore(IConfigurationSection section)
         {
-            if (Uri.TryCreate(section["Url"], UriKind.Absolute, out Uri url))
+            if (Uri.TryCreate(section["QueueUri"] ?? section["Url"], UriKind.Absolute, out Uri url))
             {
                 QueueUri = url;
             }

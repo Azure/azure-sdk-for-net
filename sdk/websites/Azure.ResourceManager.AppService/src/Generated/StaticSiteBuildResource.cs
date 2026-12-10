@@ -629,7 +629,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new StaticSiteBuildARMResourcesGetBuildDatabaseConnectionsWithDetailsAsyncCollectionResultOfT(
+            return new StaticSiteBuildARMResources.GetBuildDatabaseConnectionsWithDetailsAsyncCollectionResultOfT(
                 _staticSiteBuildARMResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -668,7 +668,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new StaticSiteBuildARMResourcesGetBuildDatabaseConnectionsWithDetailsCollectionResultOfT(
+            return new StaticSiteBuildARMResources.GetBuildDatabaseConnectionsWithDetailsCollectionResultOfT(
                 _staticSiteBuildARMResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -899,7 +899,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new StaticSiteBuildARMResourcesGetFunctionsAsyncCollectionResultOfT(
+            return new StaticSiteBuildARMResources.GetFunctionsAsyncCollectionResultOfT(
                 _staticSiteBuildARMResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -938,7 +938,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new StaticSiteBuildARMResourcesGetFunctionsCollectionResultOfT(
+            return new StaticSiteBuildARMResources.GetFunctionsCollectionResultOfT(
                 _staticSiteBuildARMResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

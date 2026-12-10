@@ -115,22 +115,28 @@ namespace Azure.Security.ConfidentialLedger
             {
                 var actualCertificateClientOptions = certificateClientOptions ?? new ConfidentialLedgerCertificateClientOptions();
                 X509Certificate2 serviceCert = identityServiceCert ?? GetIdentityServerTlsCert(ledgerEndpoint, actualCertificateClientOptions, ledgerOptions: actualOptions).Cert;
-                var trustStore = new ConfidentialLedgerCertificateTrustStore(actualOptions.VerifyConnection);
-                trustStore.Trust(GetLedgerId(ledgerEndpoint), serviceCert);
+
+                // Resolves a ledger's current identity TLS certificate from the independently trusted identity
+                // service. Used both to look up failover ledger certificates and to refresh a pinned certificate
+                // after the ledger's service identity changes. A fresh ConfidentialLedgerCertificateClient is created per call.
+                Uri identityServiceEndpoint = actualOptions.CertificateEndpoint ?? new Uri(Default_Certificate_Endpoint);
+                Func<Uri, X509Certificate2> identityCertResolver = endpoint => GetIdentityServerTlsCert(
+                    endpoint,
+                    actualCertificateClientOptions,
+                    new ConfidentialLedgerCertificateClient(identityServiceEndpoint, actualCertificateClientOptions)).Cert;
+
+                var trustStore = new ConfidentialLedgerCertificateTrustStore(actualOptions.VerifyConnection, identityCertResolver);
+                trustStore.Trust(GetLedgerId(ledgerEndpoint), serviceCert, ledgerEndpoint);
                 transportOptions = CreateTransportOptions(trustStore, clientCertificate, GetLedgerId(ledgerEndpoint));
 
                 // Discovery and certificate lookup use normal public-PKI validation, never the ledger
                 // pipeline whose transport is pinned to a specific CCF network certificate.
                 HttpPipeline discoveryPipeline = HttpPipelineBuilder.Build(actualOptions);
-                Uri identityServiceEndpoint = actualOptions.CertificateEndpoint ?? new Uri(Default_Certificate_Endpoint);
                 _failoverService = new ConfidentialLedgerFailoverService(
                     discoveryPipeline,
                     identityServiceEndpoint,
                     trustStore,
-                    endpoint => GetIdentityServerTlsCert(
-                        endpoint,
-                        actualCertificateClientOptions,
-                        new ConfidentialLedgerCertificateClient(identityServiceEndpoint, actualCertificateClientOptions)).Cert,
+                    identityCertResolver,
                     endpoint => CreateEndpointPipeline(actualOptions, trustStore, clientCertificate, endpoint),
                     actualOptions.Failover);
                 perRetryPolicies = new HttpPipelinePolicy[]
@@ -204,7 +210,15 @@ namespace Azure.Security.ConfidentialLedger
             RequestContent content,
             string collectionId = null,
             string tags = null,
-            RequestContext context = null)
+            RequestContext context = null) =>
+            PostLedgerEntryImpl(waitUntil, content, collectionId, tags, context);
+
+        private Operation PostLedgerEntryImpl(
+            WaitUntil waitUntil,
+            RequestContent content,
+            string collectionId,
+            string tags,
+            RequestContext context)
         {
             using var scope = ClientDiagnostics.CreateScope("ConfidentialLedgerClient.PostLedgerEntry");
             scope.Start();
@@ -255,12 +269,20 @@ namespace Azure.Security.ConfidentialLedger
         /// <param name="collectionId"> The collection id. </param>
         /// <param name="tags"> The tags. </param>
         /// <param name="context"> The request context. </param>
-        public virtual async Task<Operation> PostLedgerEntryAsync(
+        public virtual Task<Operation> PostLedgerEntryAsync(
             WaitUntil waitUntil,
             RequestContent content,
             string collectionId = null,
             string tags = null,
-            RequestContext context = null)
+            RequestContext context = null) =>
+            PostLedgerEntryImplAsync(waitUntil, content, collectionId, tags, context);
+
+        private async Task<Operation> PostLedgerEntryImplAsync(
+            WaitUntil waitUntil,
+            RequestContent content,
+            string collectionId,
+            string tags,
+            RequestContext context)
         {
             using var scope = ClientDiagnostics.CreateScope("ConfidentialLedgerClient.PostLedgerEntry");
             scope.Start();

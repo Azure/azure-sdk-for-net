@@ -183,7 +183,7 @@ namespace Azure.ResourceManager.ComputeLimit
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ComputeLimitVmFamilyData, ComputeLimitVmFamilyResource>(new VmFamiliesGetBySubscriptionLocationResourceAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ComputeLimitVmFamilyData, ComputeLimitVmFamilyResource>(new VmFamilies.GetBySubscriptionLocationResourceAsyncCollectionResultOfT(
                 _vmFamiliesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 _location,
@@ -218,7 +218,7 @@ namespace Azure.ResourceManager.ComputeLimit
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ComputeLimitVmFamilyData, ComputeLimitVmFamilyResource>(new VmFamiliesGetBySubscriptionLocationResourceCollectionResultOfT(
+            return new PageableWrapper<ComputeLimitVmFamilyData, ComputeLimitVmFamilyResource>(new VmFamilies.GetBySubscriptionLocationResourceCollectionResultOfT(
                 _vmFamiliesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 _location,

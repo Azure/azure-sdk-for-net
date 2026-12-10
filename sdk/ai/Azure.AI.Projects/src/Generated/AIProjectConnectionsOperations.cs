@@ -211,7 +211,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                return new AIProjectConnectionsOperationsGetConnectionsCollectionResult(this, connectionType, defaultConnection, options);
+                return new GetConnectionsCollectionResult(this, connectionType, defaultConnection, options);
             }
             catch (Exception e)
             {
@@ -239,7 +239,7 @@ namespace Azure.AI.Projects
             scope.Start();
             try
             {
-                return new AIProjectConnectionsOperationsGetConnectionsAsyncCollectionResult(this, connectionType, defaultConnection, options);
+                return new GetConnectionsAsyncCollectionResult(this, connectionType, defaultConnection, options);
             }
             catch (Exception e)
             {
@@ -255,7 +255,7 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual CollectionResult<AIProjectConnection> GetConnections(ConnectionType? connectionType = default, bool? defaultConnection = default, CancellationToken cancellationToken = default)
         {
-            return new AIProjectConnectionsOperationsGetConnectionsCollectionResultOfT(this, connectionType?.ToString(), defaultConnection, cancellationToken.ToRequestOptions());
+            return new GetConnectionsCollectionResultOfT(this, connectionType?.ToString(), defaultConnection, cancellationToken.ToRequestOptions());
         }
 
         /// <summary> Returns the connections available in the current project, optionally filtered by type or default status. </summary>
@@ -265,7 +265,7 @@ namespace Azure.AI.Projects
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual AsyncCollectionResult<AIProjectConnection> GetConnectionsAsync(ConnectionType? connectionType = default, bool? defaultConnection = default, CancellationToken cancellationToken = default)
         {
-            return new AIProjectConnectionsOperationsGetConnectionsAsyncCollectionResultOfT(this, connectionType?.ToString(), defaultConnection, cancellationToken.ToRequestOptions());
+            return new GetConnectionsAsyncCollectionResultOfT(this, connectionType?.ToString(), defaultConnection, cancellationToken.ToRequestOptions());
         }
     }
 }

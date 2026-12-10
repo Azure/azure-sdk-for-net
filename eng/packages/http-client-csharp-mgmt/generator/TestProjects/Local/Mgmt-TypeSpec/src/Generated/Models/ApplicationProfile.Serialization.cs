@@ -96,9 +96,10 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
             {
                 writer.WritePropertyName("galleryApplications"u8);
                 writer.WriteStartArray();
+                bool hasPatch = Patch.Contains("$"u8, "galleryApplications"u8);
                 for (int i = 0; i < GalleryApplications.Count; i++)
                 {
-                    if (Patch.IsRemoved(Encoding.UTF8.GetBytes($"$.galleryApplications[{i}]")))
+                    if (hasPatch && Patch.IsRemoved(Encoding.UTF8.GetBytes($"$.galleryApplications[{i}]")))
                     {
                         continue;
                     }
@@ -170,7 +171,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
                     galleryApplications = array;
                     continue;
                 }
-                patch.Set([.. "$."u8, .. Encoding.UTF8.GetBytes(prop.Name)], prop.Value.GetUtf8Bytes());
+                patch.Set(prop.GetJsonPatchPath(), prop.Value.GetUtf8Bytes());
             }
             return new ApplicationProfile(galleryApplications ?? new ChangeTrackingList<string>(), patch);
         }

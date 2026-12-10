@@ -290,7 +290,7 @@ namespace Azure.ResourceManager.Resources.Policy
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PolicyDefinitionData, PolicyDefinitionResource>(new PolicyDefinitionsGetAllAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<PolicyDefinitionData, PolicyDefinitionResource>(new PolicyDefinitions.GetAllAsyncCollectionResultOfT(
                 _policyDefinitionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
@@ -326,7 +326,7 @@ namespace Azure.ResourceManager.Resources.Policy
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PolicyDefinitionData, PolicyDefinitionResource>(new PolicyDefinitionsGetAllCollectionResultOfT(
+            return new PageableWrapper<PolicyDefinitionData, PolicyDefinitionResource>(new PolicyDefinitions.GetAllCollectionResultOfT(
                 _policyDefinitionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,

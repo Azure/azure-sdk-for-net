@@ -225,7 +225,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<CostManagementAlertData, CostManagementAlertResource>(new AlertsGetCostManagementAlertsAsyncCollectionResultOfT(AlertsRestClient, externalCloudProviderType.ToString(), externalCloudProviderId, context, "MockableCostManagementTenantResource.GetCostManagementAlerts"), data => new CostManagementAlertResource(Client, data));
+            return new AsyncPageableWrapper<CostManagementAlertData, CostManagementAlertResource>(new Alerts.GetCostManagementAlertsAsyncCollectionResultOfT(AlertsRestClient, externalCloudProviderType.ToString(), externalCloudProviderId, context, "MockableCostManagementTenantResource.GetCostManagementAlerts"), data => new CostManagementAlertResource(Client, data));
         }
 
         /// <summary>
@@ -259,7 +259,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<CostManagementAlertData, CostManagementAlertResource>(new AlertsGetCostManagementAlertsCollectionResultOfT(AlertsRestClient, externalCloudProviderType.ToString(), externalCloudProviderId, context, "MockableCostManagementTenantResource.GetCostManagementAlerts"), data => new CostManagementAlertResource(Client, data));
+            return new PageableWrapper<CostManagementAlertData, CostManagementAlertResource>(new Alerts.GetCostManagementAlertsCollectionResultOfT(AlertsRestClient, externalCloudProviderType.ToString(), externalCloudProviderId, context, "MockableCostManagementTenantResource.GetCostManagementAlerts"), data => new CostManagementAlertResource(Client, data));
         }
 
         /// <summary>
@@ -499,7 +499,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new DimensionsByExternalCloudProviderTypeDimensionsAsyncCollectionResultOfT(
+            return new Dimensions.ByExternalCloudProviderTypeDimensionsAsyncCollectionResultOfT(
                 DimensionsRestClient,
                 externalCloudProviderType.ToString(),
                 externalCloudProviderId,
@@ -546,7 +546,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new DimensionsByExternalCloudProviderTypeDimensionsCollectionResultOfT(
+            return new Dimensions.ByExternalCloudProviderTypeDimensionsCollectionResultOfT(
                 DimensionsRestClient,
                 externalCloudProviderType.ToString(),
                 externalCloudProviderId,

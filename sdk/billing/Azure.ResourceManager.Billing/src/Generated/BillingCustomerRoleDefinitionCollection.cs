@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<BillingRoleDefinitionData, BillingCustomerRoleDefinitionResource>(new BillingRoleDefinitionGetByCustomerAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<BillingRoleDefinitionData, BillingCustomerRoleDefinitionResource>(new BillingRoleDefinition.ListByCustomerAsyncCollectionResultOfT(
                 _billingRoleDefinitionRestClient,
                 Id.Parent.Parent.Name,
                 Id.Parent.Name,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<BillingRoleDefinitionData, BillingCustomerRoleDefinitionResource>(new BillingRoleDefinitionGetByCustomerCollectionResultOfT(
+            return new PageableWrapper<BillingRoleDefinitionData, BillingCustomerRoleDefinitionResource>(new BillingRoleDefinition.ListByCustomerCollectionResultOfT(
                 _billingRoleDefinitionRestClient,
                 Id.Parent.Parent.Name,
                 Id.Parent.Name,

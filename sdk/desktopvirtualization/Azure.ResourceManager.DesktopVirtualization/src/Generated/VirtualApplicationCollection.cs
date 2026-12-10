@@ -290,7 +290,7 @@ namespace Azure.ResourceManager.DesktopVirtualization
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<VirtualApplicationData, VirtualApplicationResource>(new ApplicationsGetAllAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<VirtualApplicationData, VirtualApplicationResource>(new Applications.GetAllAsyncCollectionResultOfT(
                 _applicationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -330,7 +330,7 @@ namespace Azure.ResourceManager.DesktopVirtualization
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<VirtualApplicationData, VirtualApplicationResource>(new ApplicationsGetAllCollectionResultOfT(
+            return new PageableWrapper<VirtualApplicationData, VirtualApplicationResource>(new Applications.GetAllCollectionResultOfT(
                 _applicationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
