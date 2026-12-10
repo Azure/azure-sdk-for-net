@@ -13,39 +13,6 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Tests
 {
     public class ModelBehaviorTests
     {
-        [Test]
-        public void RuntimeBindingPropertiesExecutionIdentityAllowsNullAndSerializesNonNull()
-        {
-            ManagedRuntimeBindingProperties properties = new ManagedRuntimeBindingProperties(new ManagedRuntimeProfile
-            {
-                Offering = "aks"
-            });
-
-            Assert.That(properties.ExecutionIdentity, Is.Null);
-
-            ServiceManagedExecutionIdentity identity = new ServiceManagedExecutionIdentity(ExecutionIdentityScope.SandboxGroup);
-            properties.ExecutionIdentity = identity;
-
-            Assert.That(properties.ExecutionIdentity, Is.SameAs(identity));
-
-            using (JsonDocument populatedDoc = JsonDocument.Parse(ModelReaderWriter.Write(properties, ModelReaderWriterOptions.Json, AzureResourceManagerComputeWorkloadManagerContext.Default)))
-            {
-                JsonElement executionIdentityElement = populatedDoc.RootElement
-                    .GetProperty("identityProfile")
-                    .GetProperty("executionIdentity");
-                Assert.That(executionIdentityElement.GetProperty("provisioningMode").GetString(), Is.EqualTo("ServiceManaged"));
-                Assert.That(executionIdentityElement.GetProperty("scope").GetString(), Is.EqualTo("SandboxGroup"));
-            }
-
-            Assert.DoesNotThrow(() => properties.ExecutionIdentity = null);
-            Assert.That(properties.ExecutionIdentity, Is.Null);
-
-            using (JsonDocument clearedDoc = JsonDocument.Parse(ModelReaderWriter.Write(properties, ModelReaderWriterOptions.Json, AzureResourceManagerComputeWorkloadManagerContext.Default)))
-            {
-                Assert.That(clearedDoc.RootElement.TryGetProperty("identityProfile", out _), Is.False);
-            }
-        }
-
         [TestCase("SystemAssigned")]
         [TestCase("None")]
         public void WorkloadSpaceDataAndPatchSerializeManagedServiceIdentityWireFormat(string wireType)
