@@ -1879,8 +1879,8 @@ namespace Azure.Generator.Mgmt.Tests
         }
 
         private static void Flatten(InputModelProperty property)
-            => typeof(InputModelProperty).GetProperty(nameof(InputModelProperty.Decorators))!.SetValue(property,
-                new[] { new InputDecoratorInfo("Azure.ResourceManager.@flattenProperty", new Dictionary<string, BinaryData>()) });
+            // TCGC resolves the scoped decorator into this flag before emitting the code model.
+            => typeof(InputModelProperty).GetProperty(nameof(InputModelProperty.Flatten))!.SetValue(property, true);
 
         private static void Visit(ModelProvider model)
         {

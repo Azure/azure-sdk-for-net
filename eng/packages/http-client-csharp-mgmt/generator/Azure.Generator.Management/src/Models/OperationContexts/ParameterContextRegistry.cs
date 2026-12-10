@@ -248,9 +248,10 @@ internal class ParameterContextRegistry : IReadOnlyDictionary<string, ParameterC
 
             if (fromType.IsEnum && toType.FrameworkType == typeof(string))
             {
-                if (!fromType.IsStruct)
+                if (!fromType.IsFrameworkType && !fromType.IsStruct)
                 {
-                    // Fixed enums (IsStruct=false) have a ToSerialString() extension method
+                    // Only generated fixed enums have a ToSerialString() extension method.
+                    // Framework enums, like extensible enums, use their own ToString().
                     return fromType.IsNullable ? expression.NullConditional().Invoke("ToSerialString") : expression.Invoke("ToSerialString");
                 }
                 // Extensible enums (IsStruct=true, readonly structs) use ToString()

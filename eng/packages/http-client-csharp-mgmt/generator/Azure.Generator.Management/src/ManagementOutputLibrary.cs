@@ -746,7 +746,11 @@ namespace Azure.Generator.Management
             var arrayResponseCollectionResults = ExtractArrayResponseCollectionResults();
 
             return [
-                .. base.BuildTypeProviders().Where(t => t is not SystemObjectModelProvider),
+                // Management helpers retain top-level identities and individual files. Upstream
+                // groups them under a client partial; emit the same adapted providers directly.
+                .. base.BuildTypeProviders()
+                    .SelectMany(t => t is ClientCollectionsProvider collections ? collections.NestedTypes : [t])
+                    .Where(t => t is not SystemObjectModelProvider),
                 WirePathAttributeDefinition,
                 ArmOperation,
                 ArmOperationOfT,

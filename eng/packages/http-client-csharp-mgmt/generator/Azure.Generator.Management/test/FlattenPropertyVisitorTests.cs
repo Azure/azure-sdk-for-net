@@ -26,6 +26,30 @@ namespace Azure.Generator.Mgmt.Tests
 {
     internal class FlattenPropertyVisitorTests
     {
+        [TestCase(false)]
+        [TestCase(true)]
+        public void ExplicitFlattenUsesResolvedFlagRatherThanDecoratorMetadata(bool flatten)
+        {
+            var inner = InputFactory.Model("FlagProperties", properties:
+                [InputFactory.Property("first", InputPrimitiveType.String),
+                 InputFactory.Property("second", InputPrimitiveType.Int32)]);
+            var wrapper = InputFactory.Property("payload", inner);
+            typeof(InputModelProperty).GetProperty(nameof(InputModelProperty.Decorators))!.SetValue(wrapper,
+                new[] { new InputDecoratorInfo("Azure.ResourceManager.@flattenProperty", new Dictionary<string, BinaryData>()) });
+            if (flatten)
+            {
+                ApplyFlattenDecorator(wrapper);
+            }
+            var input = InputFactory.Model("FlagOwner", properties: [wrapper]);
+            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [input, inner]);
+            var model = plugin.Object.TypeFactory.CreateModel(input)!;
+
+            Assert.That(model.Properties.OfType<UpstreamFlattenedPropertyProvider>().Select(p => p.Name),
+                Is.EqualTo(flatten ? new[] { "First", "Second" } : Array.Empty<string>()));
+            Assert.That(model.Properties.Single(p => p.Name == "Payload").Modifiers.HasFlag(MethodSignatureModifiers.Public),
+                Is.EqualTo(!flatten));
+        }
+
         [TestCase("Something")]
         [TestCase("RequiredString")]
         public void ZooReferenceNullRetainsLegacyAssignmentAndSiblingState(string propertyName)
@@ -1591,14 +1615,12 @@ namespace Azure.Generator.Mgmt.Tests
 
         private static void ApplyFlattenDecorator(InputModelProperty property)
         {
-            var decorator = new InputDecoratorInfo(
-                "Azure.ResourceManager.@flattenProperty",
-                new Dictionary<string, BinaryData>());
-            var decoratorsProperty = typeof(InputModelProperty).GetProperty(
-                nameof(InputModelProperty.Decorators),
+            // Model TCGC's resolved output, not raw decorator metadata.
+            var flattenProperty = typeof(InputModelProperty).GetProperty(
+                nameof(InputModelProperty.Flatten),
                 BindingFlags.Public | BindingFlags.Instance);
-            Assert.That(decoratorsProperty, Is.Not.Null, "Could not find InputModelProperty.Decorators property");
-            decoratorsProperty!.SetValue(property, new[] { decorator });
+            Assert.That(flattenProperty, Is.Not.Null, "Could not find InputModelProperty.Flatten property");
+            flattenProperty!.SetValue(property, true);
         }
 
         [Test]

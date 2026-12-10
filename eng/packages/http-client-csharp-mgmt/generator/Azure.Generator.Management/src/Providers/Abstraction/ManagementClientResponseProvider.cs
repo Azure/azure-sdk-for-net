@@ -26,7 +26,8 @@ namespace Azure.Generator.Management.Providers.Abstraction
 
         public TypeProvider CreateClientCollectionResultDefinition(ClientProvider client, InputPagingServiceMethod serviceMethod, CSharpType? type, bool isAsync)
         {
-            var helper = inner.CreateClientCollectionResultDefinition(client, serviceMethod, type, isAsync);
+            var helper = new ManagementCollectionResultDefinition(client, serviceMethod, type, isAsync,
+                inner.CreateClientCollectionResultDefinition(client, serviceMethod, type, isAsync));
             // Keep explicit package customizations and existing hand-written helper references.
             var library = ManagementClientGenerator.Instance.OutputLibrary;
             var customizedName = helper.CustomCodeView is not null || library.IsCollectionResultReferencedByCustomization(helper) ? helper.Name : null;

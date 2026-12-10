@@ -16,6 +16,65 @@ namespace Azure.Generator.Management.Tests.Providers
     {
         [TestCase(false)]
         [TestCase(true)]
+        public void OutputLibraryWriterEmitsTopLevelPageableHelpers(bool isAsync)
+        {
+            var (plugin, client, _, _) = CreateScenario(operationCount: 2,
+                configurationJson: """{"disable-xml-docs":false}""");
+            var helpers = client.CollectionResultProviders.NestedTypes;
+            var allocatedNames = helpers.ToDictionary(helper => helper, helper => helper.Name);
+            // Match CSharpGen: materialize every provider before running the complete registered
+            // visitor pipeline. In particular, upstream resets helpers before NameVisitor restores
+            // their compact identities; writing an unvisited library does not exercise that cache.
+            var ensureBuilt = typeof(TypeProvider).GetMethod("EnsureBuilt",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!;
+            foreach (var provider in plugin.OutputLibrary.TypeProviders)
+            {
+                ensureBuilt.Invoke(provider, null);
+            }
+            var visitLibrary = typeof(Microsoft.TypeSpec.Generator.LibraryVisitor).GetMethod("VisitLibrary",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!;
+            foreach (var visitor in plugin.Visitors)
+            {
+                TestContext.Out.WriteLine($"Visiting {visitor.GetType().Name}");
+                visitLibrary.Invoke(visitor, [plugin.OutputLibrary]);
+            }
+            var providers = plugin.OutputLibrary.TypeProviders;
+            var files = providers.Select(provider => plugin.GetWriter(provider).Write()).ToArray();
+            var selected = helpers.OfType<CollectionResultDefinition>()
+                .Where(helper => helper.Methods.Any(method => method.Signature.Name == (isAsync ? "GetNextResponseAsync" : "GetNextResponse")))
+                .ToArray();
+
+            Assert.That(selected, Is.Not.Empty, "Exercise helpers created by the actual client method flow.");
+            var suffix = isAsync ? "Async" : "";
+            Assert.That(selected.Select(helper => helper.Name), Is.EquivalentTo(new[]
+            {
+                $"ManagementGroupChildResourceData{suffix}CollectionResultOfT",
+                $"ManagementGroupChildResourceData{suffix}0CollectionResultOfT",
+                $"BinaryData{suffix}CollectionResult",
+                $"BinaryData{suffix}0CollectionResult"
+            }), "Exercise both the initial compact allocation and its collision suffix.");
+            Assert.That(providers.OfType<ClientCollectionsProvider>(), Is.Empty,
+                "Management must emit separate top-level helper files, not nested client groups.");
+            foreach (var helper in selected)
+            {
+                Assert.That(helper.Name, Is.EqualTo(allocatedNames[helper]));
+                Assert.That(providers.Count(provider => ReferenceEquals(provider, helper)), Is.EqualTo(1));
+                var file = files.Single(file => file.Name == helper.RelativeFilePath);
+                var tree = Microsoft.CodeAnalysis.CSharp.CSharpSyntaxTree.ParseText(file.Content);
+                var declaration = tree.GetRoot().DescendantNodes()
+                    .OfType<Microsoft.CodeAnalysis.CSharp.Syntax.ClassDeclarationSyntax>()
+                    .Single(type => type.Identifier.ValueText == helper.Name);
+                Assert.That(declaration.Parent, Is.InstanceOf<Microsoft.CodeAnalysis.CSharp.Syntax.BaseNamespaceDeclarationSyntax>(),
+                    "The actual writer output must declare the helper at namespace scope.");
+                Assert.That(file.Content, Does.Contain(isAsync ? "GetNextResponseAsync" : "GetNextResponse"));
+                Assert.That(file.Content, Does.Contain("AsPages"));
+                Assert.That(file.Content, Does.Contain($"Initializes a new instance of {helper.Name},"),
+                    "Delegated constructor documentation must use the emitted top-level identity.");
+            }
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
         public void RegularPageableHelperHasCompactName(bool isAsync)
         {
             var (plugin, client, methods, itemType) = CreateScenario();
@@ -23,6 +82,8 @@ namespace Azure.Generator.Management.Tests.Providers
             var expectedName = $"ManagementGroupChildResourceData{(isAsync ? "Async" : "")}CollectionResultOfT";
 
             Assert.That(helper.Name, Is.EqualTo(expectedName));
+            Assert.That(helper.DeclaringTypeProvider, Is.Null, "Management helpers must retain their top-level customization identity.");
+            Assert.That(helper.Type.DeclaringType, Is.Null);
             Assert.That(helper.RelativeFilePath, Is.EqualTo(Path.Combine("src", "Generated", "CollectionResults", $"{expectedName}.cs")));
             Assert.That(helper.Constructors.Single().Signature.Type.Name, Is.EqualTo(expectedName));
             Assert.That(helper.Methods.Any(m => m.Signature.Name == (isAsync ? "GetNextResponseAsync" : "GetNextResponse")), Is.True);
@@ -103,18 +164,28 @@ namespace Azure.Generator.Management.Tests.Providers
         [TestCase(true)]
         public void VisitorRestoresCompactNameAfterProviderReset(bool isAsync)
         {
-            var (plugin, client, methods, itemType) = CreateScenario();
+            var (plugin, client, methods, itemType) = CreateScenario(
+                configurationJson: """{"disable-xml-docs":false}""");
             var helper = plugin.TypeFactory.ClientResponseApi.CreateClientCollectionResultDefinition(client, methods[0], itemType, isAsync);
             var expectedName = helper.Name;
             var expectedPath = helper.RelativeFilePath;
 
             // The upstream match-conditions visitor resets collection results after they are created.
             helper.Reset();
+            // Constructors may be inspected before methods and before the final allocated name is
+            // restored. Both caches must then reflect the final Update performed by NameVisitor.
+            _ = helper.Constructors;
+            _ = helper.Methods;
             new TestNameVisitor().Apply(helper);
 
             Assert.That(helper.Name, Is.EqualTo(expectedName));
             Assert.That(helper.RelativeFilePath, Is.EqualTo(expectedPath));
             Assert.That(helper.Constructors.Single().Signature.Type.Name, Is.EqualTo(expectedName));
+            var file = plugin.GetWriter(helper).Write();
+            Assert.That(file.Content, Does.Contain($"Initializes a new instance of {expectedName},"));
+            var constructor = Microsoft.CodeAnalysis.CSharp.CSharpSyntaxTree.ParseText(file.Content)
+                .GetRoot().DescendantNodes().OfType<Microsoft.CodeAnalysis.CSharp.Syntax.ConstructorDeclarationSyntax>().Single();
+            Assert.That(constructor.Identifier.ValueText, Is.EqualTo(expectedName));
         }
 
         [TestCase(false)]
@@ -228,7 +299,7 @@ namespace Azure.Generator.Management.Tests.Providers
             Assert.That(generated.Name, Is.EqualTo($"ManagementGroupChildResourceData{suffix}0CollectionResultOfT"));
         }
 
-        private static (ManagementClientGenerator Plugin, ClientProvider Client, InputPagingServiceMethod[] Methods, CSharpType ItemType) CreateScenario(int operationCount = 1, IEnumerable<string>? customizationSources = null)
+        private static (ManagementClientGenerator Plugin, ClientProvider Client, InputPagingServiceMethod[] Methods, CSharpType ItemType) CreateScenario(int operationCount = 1, IEnumerable<string>? customizationSources = null, string? configurationJson = null)
         {
             var item = InputFactory.Model("ManagementGroupChildResourceData", usage: InputModelTypeUsage.Output);
             var page = InputFactory.Model("ChildResourceListResult", usage: InputModelTypeUsage.Output, properties:
@@ -246,7 +317,8 @@ namespace Azure.Generator.Management.Tests.Providers
             }).ToArray();
             var inputClient = InputFactory.Client("ManagementGroupChildResources", methods: methods);
             var plugin = ManagementMockHelpers.LoadMockPlugin(
-                clients: () => [inputClient], inputModels: () => [item, page], customizationSources: customizationSources).Object;
+                clients: () => [inputClient], inputModels: () => [item, page], customizationSources: customizationSources,
+                configurationJson: configurationJson).Object;
             var client = plugin.TypeFactory.CreateClient(inputClient)!;
             var itemType = plugin.TypeFactory.CreateCSharpType(item)!;
             return (plugin, client, methods, itemType);
