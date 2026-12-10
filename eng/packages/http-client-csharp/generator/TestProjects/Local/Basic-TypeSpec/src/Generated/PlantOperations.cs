@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -18,6 +19,7 @@ namespace BasicTypeSpec
     public partial class PlantOperations
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
 
         /// <summary> Initializes a new instance of PlantOperations for mocking. </summary>
         protected PlantOperations()
@@ -27,12 +29,14 @@ namespace BasicTypeSpec
         /// <summary> Initializes a new instance of PlantOperations. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
+        /// <param name="modelReaderWriterOptions"></param>
         /// <param name="endpoint"> Service endpoint. </param>
-        internal PlantOperations(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, Uri endpoint)
+        internal PlantOperations(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, ModelReaderWriterOptions modelReaderWriterOptions, Uri endpoint)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
+            _modelReaderWriterOptions = modelReaderWriterOptions;
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -101,7 +105,7 @@ namespace BasicTypeSpec
         public virtual Response<Tree> GetTree(CancellationToken cancellationToken = default)
         {
             Response result = GetTree(cancellationToken.ToRequestContext());
-            return Response.FromValue((Tree)result, result);
+            return Response.FromValue(Tree.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get a tree as a plant. </summary>
@@ -110,7 +114,7 @@ namespace BasicTypeSpec
         public virtual async Task<Response<Tree>> GetTreeAsync(CancellationToken cancellationToken = default)
         {
             Response result = await GetTreeAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((Tree)result, result);
+            return Response.FromValue(Tree.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -173,7 +177,7 @@ namespace BasicTypeSpec
         public virtual Response<Tree> GetTreeAsJson(CancellationToken cancellationToken = default)
         {
             Response result = GetTreeAsJson(cancellationToken.ToRequestContext());
-            return Response.FromValue((Tree)result, result);
+            return Response.FromValue(Tree.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get a tree as a plant. </summary>
@@ -182,7 +186,7 @@ namespace BasicTypeSpec
         public virtual async Task<Response<Tree>> GetTreeAsJsonAsync(CancellationToken cancellationToken = default)
         {
             Response result = await GetTreeAsJsonAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((Tree)result, result);
+            return Response.FromValue(Tree.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -256,9 +260,9 @@ namespace BasicTypeSpec
         {
             Argument.AssertNotNull(tree, nameof(tree));
 
-            using RequestContent content = tree.ToRequestContent("X");
+            using RequestContent content = tree.ToRequestContent(_modelReaderWriterOptions.ToXmlOptions());
             Response result = UpdateTree(content, cancellationToken.ToRequestContext());
-            return Response.FromValue((Tree)result, result);
+            return Response.FromValue(Tree.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Update a tree as a plant. </summary>
@@ -270,9 +274,9 @@ namespace BasicTypeSpec
         {
             Argument.AssertNotNull(tree, nameof(tree));
 
-            using RequestContent content = tree.ToRequestContent("X");
+            using RequestContent content = tree.ToRequestContent(_modelReaderWriterOptions.ToXmlOptions());
             Response result = await UpdateTreeAsync(content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((Tree)result, result);
+            return Response.FromValue(Tree.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -346,9 +350,9 @@ namespace BasicTypeSpec
         {
             Argument.AssertNotNull(tree, nameof(tree));
 
-            using RequestContent content = tree.ToRequestContent("J");
+            using RequestContent content = tree.ToRequestContent(_modelReaderWriterOptions);
             Response result = UpdateTreeAsJson(content, cancellationToken.ToRequestContext());
-            return Response.FromValue((Tree)result, result);
+            return Response.FromValue(Tree.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Update a tree as a plant. </summary>
@@ -360,9 +364,9 @@ namespace BasicTypeSpec
         {
             Argument.AssertNotNull(tree, nameof(tree));
 
-            using RequestContent content = tree.ToRequestContent("J");
+            using RequestContent content = tree.ToRequestContent(_modelReaderWriterOptions);
             Response result = await UpdateTreeAsJsonAsync(content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((Tree)result, result);
+            return Response.FromValue(Tree.FromResponse(result, _modelReaderWriterOptions), result);
         }
     }
 }

@@ -30,7 +30,7 @@ namespace Samples
         /// <returns> The response returned from the service. </returns>
         public virtual global::Azure.Pageable<global::System.BinaryData> GetItems(string token, string filter, global::Azure.RequestContext context)
         {
-            return new global::Samples.TestClient.GetItemsCollectionResult(this, token, filter, context);
+            return new global::Samples.TestClient.GetItemsCollectionResult(this, _modelReaderWriterOptions, token, filter, context);
         }
 
         /// <summary>
@@ -48,7 +48,7 @@ namespace Samples
         /// <returns> The response returned from the service. </returns>
         public virtual global::Azure.AsyncPageable<global::System.BinaryData> GetItemsAsync(string token, string filter, global::Azure.RequestContext context)
         {
-            return new global::Samples.TestClient.GetItemsAsyncCollectionResult(this, token, filter, context);
+            return new global::Samples.TestClient.GetItemsAsyncCollectionResult(this, _modelReaderWriterOptions, token, filter, context);
         }
 
         /// <summary> GetItems description. </summary>
@@ -58,7 +58,7 @@ namespace Samples
         /// <exception cref="global::Azure.RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual global::Azure.Pageable<global::Samples.Models.Item> GetItems(string token = default, string filter = default, global::System.Threading.CancellationToken cancellationToken = default)
         {
-            return new global::Samples.TestClient.GetItemsCollectionResultOfT(this, token, filter, cancellationToken.ToRequestContext());
+            return new global::Samples.TestClient.GetItemsCollectionResultOfT(this, _modelReaderWriterOptions, token, filter, cancellationToken.ToRequestContext());
         }
 
         /// <summary> GetItems description. </summary>
@@ -68,7 +68,7 @@ namespace Samples
         /// <exception cref="global::Azure.RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual global::Azure.AsyncPageable<global::Samples.Models.Item> GetItemsAsync(string token = default, string filter = default, global::System.Threading.CancellationToken cancellationToken = default)
         {
-            return new global::Samples.TestClient.GetItemsAsyncCollectionResultOfT(this, token, filter, cancellationToken.ToRequestContext());
+            return new global::Samples.TestClient.GetItemsAsyncCollectionResultOfT(this, _modelReaderWriterOptions, token, filter, cancellationToken.ToRequestContext());
         }
     }
 }

@@ -188,6 +188,28 @@ namespace Azure.Generator.Tests.Providers.ClientProviders
             Assert.AreEqual(Helpers.GetExpectedFromFile(), file.Content);
         }
 
+        [Test]
+        public void ConstructorCreatesModelReaderWriterOptionsFromAzureClientOptions()
+        {
+            var clientProvider = new ClientProvider(_testClient);
+
+            // The field initializer keeps the shared wire options for the mocking constructor and custom constructors.
+            Assert.IsNotNull(clientProvider.ModelReaderWriterOptionsField);
+            Assert.AreEqual("_modelReaderWriterOptions", clientProvider.ModelReaderWriterOptionsField!.Name);
+
+            // The constructor that builds the pipeline creates the options from the proxies added to the client options.
+            var pipelineConstructor = clientProvider.Constructors
+                .Single(c => c.BodyStatements?.ToDisplayString().Contains("Pipeline = ") == true);
+            StringAssert.Contains(
+                "_modelReaderWriterOptions = options.ToWireOptions();",
+                pipelineConstructor.BodyStatements!.ToDisplayString());
+
+            // ToWireOptions extends Azure.Core's ClientOptions, which provides TryCreateModelReaderWriterOptions.
+            var toWireOptions = new ModelSerializationExtensionsDefinition().Methods
+                .Single(m => m.Signature.Name == "ToWireOptions");
+            Assert.AreEqual(typeof(global::Azure.Core.ClientOptions), toWireOptions.Signature.Parameters.Single().Type.FrameworkType);
+        }
+
         private static (InputClient Client, InputModelType Item, InputModelType Page, InputPagingServiceMethod Method)
             CreateContinuationTokenPagingClient(
                 bool hasNextLink = true,

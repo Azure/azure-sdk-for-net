@@ -1,6 +1,7 @@
 ﻿// Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
@@ -164,6 +165,9 @@ namespace Azure.Generator.Tests.Visitors
 
             Assert.IsNotNull(fromLroResponseMethod);
             Assert.IsNotNull(fromLroResponseMethod!.BodyStatements);
+            // The conversion takes the client's options so the model proxies configured on the client options apply.
+            Assert.AreEqual(2, fromLroResponseMethod.Signature.Parameters.Count);
+            Assert.AreEqual(typeof(ModelReaderWriterOptions), fromLroResponseMethod.Signature.Parameters[1].Type.FrameworkType);
             var result = fromLroResponseMethod!.BodyStatements!.ToDisplayString();
             Assert.AreEqual(Helpers.GetExpectedFromFile(), result);
 

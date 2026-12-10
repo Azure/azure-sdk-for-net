@@ -96,22 +96,17 @@ namespace BasicTypeSpec
             return RequestContent.Create(tree, ModelSerializationExtensions.WireOptions);
         }
 
-        /// <summary> Converts the model to RequestContent using the specified format. </summary>
-        /// <param name="format"> The format to use for serialization. </param>
-        internal RequestContent ToRequestContent(string format)
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
         {
-            ModelReaderWriterOptions options = new ModelReaderWriterOptions(format);
-            switch (format)
+            if (options.Format == "X")
             {
-                case "X":
-                    XmlWriterContent content = new XmlWriterContent();
-                    content.XmlWriter.WriteObjectValue(this, options, "Tree");
-                    return content;
-                case "J":
-                    return RequestContent.Create(this, options);
-                default:
-                    return RequestContent.Create(this, options);
+                XmlWriterContent content = new XmlWriterContent();
+                content.XmlWriter.WriteObjectValue(this, options, "Tree");
+                return content;
             }
+            return RequestContent.Create(this, options);
         }
 
         /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="Tree"/> from. </param>
@@ -131,6 +126,32 @@ namespace BasicTypeSpec
             }
 
             return DeserializeTree(XElement.Load(stream, LoadOptions.PreserveWhitespace), ModelSerializationExtensions.WireOptions);
+        }
+
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="Tree"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static Tree FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            bool isJson = response.Headers.TryGetValue("Content-Type", out string value) && value.StartsWith("application/json", StringComparison.OrdinalIgnoreCase);
+
+            if (options.ShouldReadThroughProxy<Tree>(BasicTypeSpecContext.Default))
+            {
+                return ModelReaderWriter.Read<Tree>(response.Content, isJson ? options : options.ToXmlOptions(), BasicTypeSpecContext.Default);
+            }
+
+            if (isJson)
+            {
+                using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+                return DeserializeTree(document.RootElement, options);
+            }
+
+            using Stream stream = response.ContentStream;
+            if (stream == null)
+            {
+                return default;
+            }
+
+            return DeserializeTree(XElement.Load(stream, LoadOptions.PreserveWhitespace), options);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -294,6 +315,6 @@ namespace BasicTypeSpec
 
         /// <param name="writer"> The XML writer. </param>
         /// <param name="nameHint"> An optional name hint. </param>
-        void IXmlSerializable.Write(XmlWriter writer, string nameHint) => WriteXml(writer, ModelSerializationExtensions.WireOptions, nameHint);
+        void IXmlSerializable.Write(XmlWriter writer, string nameHint) => WriteXml(writer, ModelReaderWriterOptions.Xml, nameHint);
     }
 }

@@ -24,8 +24,12 @@ namespace BasicTypeSpec
     public partial class BasicTypeSpecClient
     {
         private readonly Uri _endpoint;
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions = ModelSerializationExtensions.WireOptions;
         private const string AuthorizationHeader = "my-api-key";
         private static readonly string[] AuthorizationScopes = new string[] { "https://theservice.azure.com/.default" };
+        private AnimalOperations _cachedAnimalOperations;
+        private PetOperations _cachedPetOperations;
+        private DogOperations _cachedDogOperations;
         private PlantOperations _cachedPlantOperations;
 
         /// <summary> Initializes a new instance of BasicTypeSpecClient for mocking. </summary>
@@ -68,6 +72,7 @@ namespace BasicTypeSpec
             {
                 Pipeline = HttpPipelineBuilder.Build(options, Array.Empty<HttpPipelinePolicy>());
             }
+            _modelReaderWriterOptions = options.ToWireOptions();
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
 
@@ -186,7 +191,7 @@ namespace BasicTypeSpec
             Argument.AssertNotNullOrEmpty(queryParameter, nameof(queryParameter));
 
             Response result = SayHi(headParameter, queryParameter, optionalQuery, cancellationToken.ToRequestContext());
-            return Response.FromValue((ThingModel)result, result);
+            return Response.FromValue(ThingModel.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Return hi. </summary>
@@ -203,7 +208,7 @@ namespace BasicTypeSpec
             Argument.AssertNotNullOrEmpty(queryParameter, nameof(queryParameter));
 
             Response result = await SayHiAsync(headParameter, queryParameter, optionalQuery, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ThingModel)result, result);
+            return Response.FromValue(ThingModel.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -292,8 +297,8 @@ namespace BasicTypeSpec
             Argument.AssertNotNullOrEmpty(p1, nameof(p1));
             Argument.AssertNotNull(action, nameof(action));
 
-            Response result = HelloAgain(p2, p1, action, cancellationToken.ToRequestContext());
-            return Response.FromValue((RoundTripModel)result, result);
+            Response result = HelloAgain(p2, p1, action.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(RoundTripModel.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Return hi again. </summary>
@@ -310,8 +315,8 @@ namespace BasicTypeSpec
             Argument.AssertNotNullOrEmpty(p1, nameof(p1));
             Argument.AssertNotNull(action, nameof(action));
 
-            Response result = await HelloAgainAsync(p2, p1, action, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((RoundTripModel)result, result);
+            Response result = await HelloAgainAsync(p2, p1, action.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(RoundTripModel.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -446,7 +451,7 @@ namespace BasicTypeSpec
         public virtual Response<ThingModel> HelloDemo2(CancellationToken cancellationToken = default)
         {
             Response result = HelloDemo2(cancellationToken.ToRequestContext());
-            return Response.FromValue((ThingModel)result, result);
+            return Response.FromValue(ThingModel.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Return hi in demo2. </summary>
@@ -455,7 +460,7 @@ namespace BasicTypeSpec
         public virtual async Task<Response<ThingModel>> HelloDemo2Async(CancellationToken cancellationToken = default)
         {
             Response result = await HelloDemo2Async(cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ThingModel)result, result);
+            return Response.FromValue(ThingModel.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -529,8 +534,8 @@ namespace BasicTypeSpec
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = CreateLiteral(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((ThingModel)result, result);
+            Response result = CreateLiteral(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(ThingModel.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Create with literal value. </summary>
@@ -542,8 +547,8 @@ namespace BasicTypeSpec
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await CreateLiteralAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ThingModel)result, result);
+            Response result = await CreateLiteralAsync(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(ThingModel.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -606,7 +611,7 @@ namespace BasicTypeSpec
         public virtual Response<ThingModel> HelloLiteral(CancellationToken cancellationToken = default)
         {
             Response result = HelloLiteral(cancellationToken.ToRequestContext());
-            return Response.FromValue((ThingModel)result, result);
+            return Response.FromValue(ThingModel.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Send literal parameters. </summary>
@@ -615,7 +620,7 @@ namespace BasicTypeSpec
         public virtual async Task<Response<ThingModel>> HelloLiteralAsync(CancellationToken cancellationToken = default)
         {
             Response result = await HelloLiteralAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ThingModel)result, result);
+            return Response.FromValue(ThingModel.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -681,7 +686,7 @@ namespace BasicTypeSpec
         public virtual Response<ThingModel> TopAction(DateTimeOffset action, CancellationToken cancellationToken = default)
         {
             Response result = TopAction(action, cancellationToken.ToRequestContext());
-            return Response.FromValue((ThingModel)result, result);
+            return Response.FromValue(ThingModel.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> top level method. </summary>
@@ -691,7 +696,7 @@ namespace BasicTypeSpec
         public virtual async Task<Response<ThingModel>> TopActionAsync(DateTimeOffset action, CancellationToken cancellationToken = default)
         {
             Response result = await TopActionAsync(action, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ThingModel)result, result);
+            return Response.FromValue(ThingModel.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -907,8 +912,8 @@ namespace BasicTypeSpec
                 optionalNullableList?.ToList() as IList<int> ?? new ChangeTrackingList<int>(),
                 requiredNullableList?.ToList() as IList<int> ?? new ChangeTrackingList<int>(),
                 default);
-            Response result = AnonymousBody(spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((ThingModel)result, result);
+            Response result = AnonymousBody(spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(ThingModel.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> body parameter without body decorator. </summary>
@@ -946,8 +951,8 @@ namespace BasicTypeSpec
                 optionalNullableList?.ToList() as IList<int> ?? new ChangeTrackingList<int>(),
                 requiredNullableList?.ToList() as IList<int> ?? new ChangeTrackingList<int>(),
                 default);
-            Response result = await AnonymousBodyAsync(spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ThingModel)result, result);
+            Response result = await AnonymousBodyAsync(spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(ThingModel.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1023,8 +1028,8 @@ namespace BasicTypeSpec
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             FriendModel spreadModel = new FriendModel(name, default);
-            Response result = FriendlyModel(spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((FriendModel)result, result);
+            Response result = FriendlyModel(spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(FriendModel.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Model can have its friendly name. </summary>
@@ -1038,8 +1043,8 @@ namespace BasicTypeSpec
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             FriendModel spreadModel = new FriendModel(name, default);
-            Response result = await FriendlyModelAsync(spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((FriendModel)result, result);
+            Response result = await FriendlyModelAsync(spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(FriendModel.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1185,8 +1190,8 @@ namespace BasicTypeSpec
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             RenamedModel spreadModel = new RenamedModel(name, default);
-            Response result = ProjectedNameModel(spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((RenamedModel)result, result);
+            Response result = ProjectedNameModel(spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(RenamedModel.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Model can have its projected name. </summary>
@@ -1200,8 +1205,8 @@ namespace BasicTypeSpec
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
             RenamedModel spreadModel = new RenamedModel(name, default);
-            Response result = await ProjectedNameModelAsync(spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((RenamedModel)result, result);
+            Response result = await ProjectedNameModelAsync(spreadModel.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(RenamedModel.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1264,7 +1269,7 @@ namespace BasicTypeSpec
         public virtual Response<ReturnsAnonymousModelResult> ReturnsAnonymousModel(CancellationToken cancellationToken = default)
         {
             Response result = ReturnsAnonymousModel(cancellationToken.ToRequestContext());
-            return Response.FromValue((ReturnsAnonymousModelResult)result, result);
+            return Response.FromValue(ReturnsAnonymousModelResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> return anonymous model. </summary>
@@ -1273,7 +1278,7 @@ namespace BasicTypeSpec
         public virtual async Task<Response<ReturnsAnonymousModelResult>> ReturnsAnonymousModelAsync(CancellationToken cancellationToken = default)
         {
             Response result = await ReturnsAnonymousModelAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ReturnsAnonymousModelResult)result, result);
+            return Response.FromValue(ReturnsAnonymousModelResult.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1415,8 +1420,8 @@ namespace BasicTypeSpec
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = InternalProtocol(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((ThingModel)result, result);
+            Response result = InternalProtocol(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(ThingModel.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> When set protocol false and convenient true, then the protocol method should be internal. </summary>
@@ -1428,8 +1433,8 @@ namespace BasicTypeSpec
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await InternalProtocolAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ThingModel)result, result);
+            Response result = await InternalProtocolAsync(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(ThingModel.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -1605,7 +1610,7 @@ namespace BasicTypeSpec
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetWithNextLink(RequestContext context)
         {
-            return new GetWithNextLinkCollectionResult(this, context, "BasicTypeSpecClient.GetWithNextLink");
+            return new GetWithNextLinkCollectionResult(this, _modelReaderWriterOptions, context, "BasicTypeSpecClient.GetWithNextLink");
         }
 
         /// <summary>
@@ -1621,7 +1626,7 @@ namespace BasicTypeSpec
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetWithNextLinkAsync(RequestContext context)
         {
-            return new GetWithNextLinkAsyncCollectionResult(this, context, "BasicTypeSpecClient.GetWithNextLink");
+            return new GetWithNextLinkAsyncCollectionResult(this, _modelReaderWriterOptions, context, "BasicTypeSpecClient.GetWithNextLink");
         }
 
         /// <summary> List things with nextlink. </summary>
@@ -1629,7 +1634,7 @@ namespace BasicTypeSpec
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<ThingModel> GetWithNextLink(CancellationToken cancellationToken = default)
         {
-            return new GetWithNextLinkCollectionResultOfT(this, cancellationToken.ToRequestContext(), "BasicTypeSpecClient.GetWithNextLink");
+            return new GetWithNextLinkCollectionResultOfT(this, _modelReaderWriterOptions, cancellationToken.ToRequestContext(), "BasicTypeSpecClient.GetWithNextLink");
         }
 
         /// <summary> List things with nextlink. </summary>
@@ -1637,7 +1642,7 @@ namespace BasicTypeSpec
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<ThingModel> GetWithNextLinkAsync(CancellationToken cancellationToken = default)
         {
-            return new GetWithNextLinkAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "BasicTypeSpecClient.GetWithNextLink");
+            return new GetWithNextLinkAsyncCollectionResultOfT(this, _modelReaderWriterOptions, cancellationToken.ToRequestContext(), "BasicTypeSpecClient.GetWithNextLink");
         }
 
         /// <summary>
@@ -1653,7 +1658,7 @@ namespace BasicTypeSpec
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetWithStringNextLink(RequestContext context)
         {
-            return new GetWithStringNextLinkCollectionResult(this, context, "BasicTypeSpecClient.GetWithStringNextLink");
+            return new GetWithStringNextLinkCollectionResult(this, _modelReaderWriterOptions, context, "BasicTypeSpecClient.GetWithStringNextLink");
         }
 
         /// <summary>
@@ -1669,7 +1674,7 @@ namespace BasicTypeSpec
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetWithStringNextLinkAsync(RequestContext context)
         {
-            return new GetWithStringNextLinkAsyncCollectionResult(this, context, "BasicTypeSpecClient.GetWithStringNextLink");
+            return new GetWithStringNextLinkAsyncCollectionResult(this, _modelReaderWriterOptions, context, "BasicTypeSpecClient.GetWithStringNextLink");
         }
 
         /// <summary> List things with nextlink. </summary>
@@ -1677,7 +1682,7 @@ namespace BasicTypeSpec
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<ThingModel> GetWithStringNextLink(CancellationToken cancellationToken = default)
         {
-            return new GetWithStringNextLinkCollectionResultOfT(this, cancellationToken.ToRequestContext(), "BasicTypeSpecClient.GetWithStringNextLink");
+            return new GetWithStringNextLinkCollectionResultOfT(this, _modelReaderWriterOptions, cancellationToken.ToRequestContext(), "BasicTypeSpecClient.GetWithStringNextLink");
         }
 
         /// <summary> List things with nextlink. </summary>
@@ -1685,7 +1690,7 @@ namespace BasicTypeSpec
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<ThingModel> GetWithStringNextLinkAsync(CancellationToken cancellationToken = default)
         {
-            return new GetWithStringNextLinkAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "BasicTypeSpecClient.GetWithStringNextLink");
+            return new GetWithStringNextLinkAsyncCollectionResultOfT(this, _modelReaderWriterOptions, cancellationToken.ToRequestContext(), "BasicTypeSpecClient.GetWithStringNextLink");
         }
 
         /// <summary>
@@ -1701,7 +1706,7 @@ namespace BasicTypeSpec
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetWithHeaderNextLink(RequestContext context)
         {
-            return new GetWithHeaderNextLinkCollectionResult(this, context, "BasicTypeSpecClient.GetWithHeaderNextLink");
+            return new GetWithHeaderNextLinkCollectionResult(this, _modelReaderWriterOptions, context, "BasicTypeSpecClient.GetWithHeaderNextLink");
         }
 
         /// <summary>
@@ -1717,7 +1722,7 @@ namespace BasicTypeSpec
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetWithHeaderNextLinkAsync(RequestContext context)
         {
-            return new GetWithHeaderNextLinkAsyncCollectionResult(this, context, "BasicTypeSpecClient.GetWithHeaderNextLink");
+            return new GetWithHeaderNextLinkAsyncCollectionResult(this, _modelReaderWriterOptions, context, "BasicTypeSpecClient.GetWithHeaderNextLink");
         }
 
         /// <summary> List things with nextlink. </summary>
@@ -1725,7 +1730,7 @@ namespace BasicTypeSpec
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<ThingModel> GetWithHeaderNextLink(CancellationToken cancellationToken = default)
         {
-            return new GetWithHeaderNextLinkCollectionResultOfT(this, cancellationToken.ToRequestContext(), "BasicTypeSpecClient.GetWithHeaderNextLink");
+            return new GetWithHeaderNextLinkCollectionResultOfT(this, _modelReaderWriterOptions, cancellationToken.ToRequestContext(), "BasicTypeSpecClient.GetWithHeaderNextLink");
         }
 
         /// <summary> List things with nextlink. </summary>
@@ -1733,7 +1738,7 @@ namespace BasicTypeSpec
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<ThingModel> GetWithHeaderNextLinkAsync(CancellationToken cancellationToken = default)
         {
-            return new GetWithHeaderNextLinkAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "BasicTypeSpecClient.GetWithHeaderNextLink");
+            return new GetWithHeaderNextLinkAsyncCollectionResultOfT(this, _modelReaderWriterOptions, cancellationToken.ToRequestContext(), "BasicTypeSpecClient.GetWithHeaderNextLink");
         }
 
         /// <summary>
@@ -1750,7 +1755,7 @@ namespace BasicTypeSpec
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetWithHeaderNextLinkWithMaxPage(int numElements, RequestContext context)
         {
-            return new GetWithHeaderNextLinkWithMaxPageCollectionResult(this, numElements, context, "BasicTypeSpecClient.GetWithHeaderNextLinkWithMaxPage");
+            return new GetWithHeaderNextLinkWithMaxPageCollectionResult(this, _modelReaderWriterOptions, numElements, context, "BasicTypeSpecClient.GetWithHeaderNextLinkWithMaxPage");
         }
 
         /// <summary>
@@ -1767,7 +1772,7 @@ namespace BasicTypeSpec
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetWithHeaderNextLinkWithMaxPageAsync(int numElements, RequestContext context)
         {
-            return new GetWithHeaderNextLinkWithMaxPageAsyncCollectionResult(this, numElements, context, "BasicTypeSpecClient.GetWithHeaderNextLinkWithMaxPage");
+            return new GetWithHeaderNextLinkWithMaxPageAsyncCollectionResult(this, _modelReaderWriterOptions, numElements, context, "BasicTypeSpecClient.GetWithHeaderNextLinkWithMaxPage");
         }
 
         /// <summary> List things with nextlink. </summary>
@@ -1776,7 +1781,7 @@ namespace BasicTypeSpec
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<ThingModel> GetWithHeaderNextLinkWithMaxPage(int numElements, CancellationToken cancellationToken = default)
         {
-            return new GetWithHeaderNextLinkWithMaxPageCollectionResultOfT(this, numElements, cancellationToken.ToRequestContext(), "BasicTypeSpecClient.GetWithHeaderNextLinkWithMaxPage");
+            return new GetWithHeaderNextLinkWithMaxPageCollectionResultOfT(this, _modelReaderWriterOptions, numElements, cancellationToken.ToRequestContext(), "BasicTypeSpecClient.GetWithHeaderNextLinkWithMaxPage");
         }
 
         /// <summary> List things with nextlink. </summary>
@@ -1785,7 +1790,7 @@ namespace BasicTypeSpec
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<ThingModel> GetWithHeaderNextLinkWithMaxPageAsync(int numElements, CancellationToken cancellationToken = default)
         {
-            return new GetWithHeaderNextLinkWithMaxPageAsyncCollectionResultOfT(this, numElements, cancellationToken.ToRequestContext(), "BasicTypeSpecClient.GetWithHeaderNextLinkWithMaxPage");
+            return new GetWithHeaderNextLinkWithMaxPageAsyncCollectionResultOfT(this, _modelReaderWriterOptions, numElements, cancellationToken.ToRequestContext(), "BasicTypeSpecClient.GetWithHeaderNextLinkWithMaxPage");
         }
 
         /// <summary>
@@ -1802,7 +1807,7 @@ namespace BasicTypeSpec
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetWithContinuationToken(string token, RequestContext context)
         {
-            return new GetWithContinuationTokenCollectionResult(this, token, context, "BasicTypeSpecClient.GetWithContinuationToken");
+            return new GetWithContinuationTokenCollectionResult(this, _modelReaderWriterOptions, token, context, "BasicTypeSpecClient.GetWithContinuationToken");
         }
 
         /// <summary>
@@ -1819,7 +1824,7 @@ namespace BasicTypeSpec
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetWithContinuationTokenAsync(string token, RequestContext context)
         {
-            return new GetWithContinuationTokenAsyncCollectionResult(this, token, context, "BasicTypeSpecClient.GetWithContinuationToken");
+            return new GetWithContinuationTokenAsyncCollectionResult(this, _modelReaderWriterOptions, token, context, "BasicTypeSpecClient.GetWithContinuationToken");
         }
 
         /// <summary> List things with continuation token. </summary>
@@ -1828,7 +1833,7 @@ namespace BasicTypeSpec
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<ThingModel> GetWithContinuationToken(string token = default, CancellationToken cancellationToken = default)
         {
-            return new GetWithContinuationTokenCollectionResultOfT(this, token, cancellationToken.ToRequestContext(), "BasicTypeSpecClient.GetWithContinuationToken");
+            return new GetWithContinuationTokenCollectionResultOfT(this, _modelReaderWriterOptions, token, cancellationToken.ToRequestContext(), "BasicTypeSpecClient.GetWithContinuationToken");
         }
 
         /// <summary> List things with continuation token. </summary>
@@ -1837,7 +1842,7 @@ namespace BasicTypeSpec
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<ThingModel> GetWithContinuationTokenAsync(string token = default, CancellationToken cancellationToken = default)
         {
-            return new GetWithContinuationTokenAsyncCollectionResultOfT(this, token, cancellationToken.ToRequestContext(), "BasicTypeSpecClient.GetWithContinuationToken");
+            return new GetWithContinuationTokenAsyncCollectionResultOfT(this, _modelReaderWriterOptions, token, cancellationToken.ToRequestContext(), "BasicTypeSpecClient.GetWithContinuationToken");
         }
 
         /// <summary>
@@ -1855,7 +1860,13 @@ namespace BasicTypeSpec
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetWithContinuationTokenWithMaxPage(int numElements, string token, RequestContext context)
         {
-            return new GetWithContinuationTokenWithMaxPageCollectionResult(this, numElements, token, context, "BasicTypeSpecClient.GetWithContinuationTokenWithMaxPage");
+            return new GetWithContinuationTokenWithMaxPageCollectionResult(
+                this,
+                _modelReaderWriterOptions,
+                numElements,
+                token,
+                context,
+                "BasicTypeSpecClient.GetWithContinuationTokenWithMaxPage");
         }
 
         /// <summary>
@@ -1873,7 +1884,13 @@ namespace BasicTypeSpec
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetWithContinuationTokenWithMaxPageAsync(int numElements, string token, RequestContext context)
         {
-            return new GetWithContinuationTokenWithMaxPageAsyncCollectionResult(this, numElements, token, context, "BasicTypeSpecClient.GetWithContinuationTokenWithMaxPage");
+            return new GetWithContinuationTokenWithMaxPageAsyncCollectionResult(
+                this,
+                _modelReaderWriterOptions,
+                numElements,
+                token,
+                context,
+                "BasicTypeSpecClient.GetWithContinuationTokenWithMaxPage");
         }
 
         /// <summary> List things with continuation token. </summary>
@@ -1883,7 +1900,13 @@ namespace BasicTypeSpec
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<ThingModel> GetWithContinuationTokenWithMaxPage(int numElements, string token = default, CancellationToken cancellationToken = default)
         {
-            return new GetWithContinuationTokenWithMaxPageCollectionResultOfT(this, numElements, token, cancellationToken.ToRequestContext(), "BasicTypeSpecClient.GetWithContinuationTokenWithMaxPage");
+            return new GetWithContinuationTokenWithMaxPageCollectionResultOfT(
+                this,
+                _modelReaderWriterOptions,
+                numElements,
+                token,
+                cancellationToken.ToRequestContext(),
+                "BasicTypeSpecClient.GetWithContinuationTokenWithMaxPage");
         }
 
         /// <summary> List things with continuation token. </summary>
@@ -1893,7 +1916,13 @@ namespace BasicTypeSpec
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<ThingModel> GetWithContinuationTokenWithMaxPageAsync(int numElements, string token = default, CancellationToken cancellationToken = default)
         {
-            return new GetWithContinuationTokenWithMaxPageAsyncCollectionResultOfT(this, numElements, token, cancellationToken.ToRequestContext(), "BasicTypeSpecClient.GetWithContinuationTokenWithMaxPage");
+            return new GetWithContinuationTokenWithMaxPageAsyncCollectionResultOfT(
+                this,
+                _modelReaderWriterOptions,
+                numElements,
+                token,
+                cancellationToken.ToRequestContext(),
+                "BasicTypeSpecClient.GetWithContinuationTokenWithMaxPage");
         }
 
         /// <summary>
@@ -1910,7 +1939,7 @@ namespace BasicTypeSpec
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetWithContinuationTokenHeaderResponse(string token, RequestContext context)
         {
-            return new GetWithContinuationTokenHeaderResponseCollectionResult(this, token, context, "BasicTypeSpecClient.GetWithContinuationTokenHeaderResponse");
+            return new GetWithContinuationTokenHeaderResponseCollectionResult(this, _modelReaderWriterOptions, token, context, "BasicTypeSpecClient.GetWithContinuationTokenHeaderResponse");
         }
 
         /// <summary>
@@ -1927,7 +1956,7 @@ namespace BasicTypeSpec
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetWithContinuationTokenHeaderResponseAsync(string token, RequestContext context)
         {
-            return new GetWithContinuationTokenHeaderResponseAsyncCollectionResult(this, token, context, "BasicTypeSpecClient.GetWithContinuationTokenHeaderResponse");
+            return new GetWithContinuationTokenHeaderResponseAsyncCollectionResult(this, _modelReaderWriterOptions, token, context, "BasicTypeSpecClient.GetWithContinuationTokenHeaderResponse");
         }
 
         /// <summary> List things with continuation token header response. </summary>
@@ -1936,7 +1965,7 @@ namespace BasicTypeSpec
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<ThingModel> GetWithContinuationTokenHeaderResponse(string token = default, CancellationToken cancellationToken = default)
         {
-            return new GetWithContinuationTokenHeaderResponseCollectionResultOfT(this, token, cancellationToken.ToRequestContext(), "BasicTypeSpecClient.GetWithContinuationTokenHeaderResponse");
+            return new GetWithContinuationTokenHeaderResponseCollectionResultOfT(this, _modelReaderWriterOptions, token, cancellationToken.ToRequestContext(), "BasicTypeSpecClient.GetWithContinuationTokenHeaderResponse");
         }
 
         /// <summary> List things with continuation token header response. </summary>
@@ -1945,7 +1974,7 @@ namespace BasicTypeSpec
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<ThingModel> GetWithContinuationTokenHeaderResponseAsync(string token = default, CancellationToken cancellationToken = default)
         {
-            return new GetWithContinuationTokenHeaderResponseAsyncCollectionResultOfT(this, token, cancellationToken.ToRequestContext(), "BasicTypeSpecClient.GetWithContinuationTokenHeaderResponse");
+            return new GetWithContinuationTokenHeaderResponseAsyncCollectionResultOfT(this, _modelReaderWriterOptions, token, cancellationToken.ToRequestContext(), "BasicTypeSpecClient.GetWithContinuationTokenHeaderResponse");
         }
 
         /// <summary>
@@ -1961,7 +1990,7 @@ namespace BasicTypeSpec
         /// <returns> The response returned from the service. </returns>
         public virtual Pageable<BinaryData> GetWithPaging(RequestContext context)
         {
-            return new GetWithPagingCollectionResult(this, context, "BasicTypeSpecClient.GetWithPaging");
+            return new GetWithPagingCollectionResult(this, _modelReaderWriterOptions, context, "BasicTypeSpecClient.GetWithPaging");
         }
 
         /// <summary>
@@ -1977,7 +2006,7 @@ namespace BasicTypeSpec
         /// <returns> The response returned from the service. </returns>
         public virtual AsyncPageable<BinaryData> GetWithPagingAsync(RequestContext context)
         {
-            return new GetWithPagingAsyncCollectionResult(this, context, "BasicTypeSpecClient.GetWithPaging");
+            return new GetWithPagingAsyncCollectionResult(this, _modelReaderWriterOptions, context, "BasicTypeSpecClient.GetWithPaging");
         }
 
         /// <summary> List things with paging. </summary>
@@ -1985,7 +2014,7 @@ namespace BasicTypeSpec
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual Pageable<ThingModel> GetWithPaging(CancellationToken cancellationToken = default)
         {
-            return new GetWithPagingCollectionResultOfT(this, cancellationToken.ToRequestContext(), "BasicTypeSpecClient.GetWithPaging");
+            return new GetWithPagingCollectionResultOfT(this, _modelReaderWriterOptions, cancellationToken.ToRequestContext(), "BasicTypeSpecClient.GetWithPaging");
         }
 
         /// <summary> List things with paging. </summary>
@@ -1993,7 +2022,55 @@ namespace BasicTypeSpec
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         public virtual AsyncPageable<ThingModel> GetWithPagingAsync(CancellationToken cancellationToken = default)
         {
-            return new GetWithPagingAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "BasicTypeSpecClient.GetWithPaging");
+            return new GetWithPagingAsyncCollectionResultOfT(this, _modelReaderWriterOptions, cancellationToken.ToRequestContext(), "BasicTypeSpecClient.GetWithPaging");
+        }
+
+        /// <summary>
+        /// [Protocol Method] List things with nextlink using a public page model
+        /// <list type="bullet">
+        /// <item>
+        /// <description> This <see href="https://aka.ms/azsdk/net/protocol-methods">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
+        /// <returns> The response returned from the service. </returns>
+        public virtual Pageable<BinaryData> GetWithPublicPageModel(RequestContext context)
+        {
+            return new GetWithPublicPageModelCollectionResult(this, _modelReaderWriterOptions, context, "BasicTypeSpecClient.GetWithPublicPageModel");
+        }
+
+        /// <summary>
+        /// [Protocol Method] List things with nextlink using a public page model
+        /// <list type="bullet">
+        /// <item>
+        /// <description> This <see href="https://aka.ms/azsdk/net/protocol-methods">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
+        /// <returns> The response returned from the service. </returns>
+        public virtual AsyncPageable<BinaryData> GetWithPublicPageModelAsync(RequestContext context)
+        {
+            return new GetWithPublicPageModelAsyncCollectionResult(this, _modelReaderWriterOptions, context, "BasicTypeSpecClient.GetWithPublicPageModel");
+        }
+
+        /// <summary> List things with nextlink using a public page model. </summary>
+        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
+        public virtual Pageable<ThingModel> GetWithPublicPageModel(CancellationToken cancellationToken = default)
+        {
+            return new GetWithPublicPageModelCollectionResultOfT(this, _modelReaderWriterOptions, cancellationToken.ToRequestContext(), "BasicTypeSpecClient.GetWithPublicPageModel");
+        }
+
+        /// <summary> List things with nextlink using a public page model. </summary>
+        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
+        public virtual AsyncPageable<ThingModel> GetWithPublicPageModelAsync(CancellationToken cancellationToken = default)
+        {
+            return new GetWithPublicPageModelAsyncCollectionResultOfT(this, _modelReaderWriterOptions, cancellationToken.ToRequestContext(), "BasicTypeSpecClient.GetWithPublicPageModel");
         }
 
         /// <summary>
@@ -2232,7 +2309,7 @@ namespace BasicTypeSpec
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            using MultiPartFormContent content = body.ToMultipartFormContent();
+            using MultiPartFormContent content = body.ToMultipartFormContent(_modelReaderWriterOptions);
             using RequestContent requestContent = RequestContent.Create(content);
             return MultipartRequest(requestContent, content.MediaType, cancellationToken.ToRequestContext());
         }
@@ -2247,7 +2324,7 @@ namespace BasicTypeSpec
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            using MultiPartFormContent content = body.ToMultipartFormContent();
+            using MultiPartFormContent content = body.ToMultipartFormContent(_modelReaderWriterOptions);
             using RequestContent requestContent = RequestContent.Create(content);
             return await MultipartRequestAsync(requestContent, content.MediaType, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
@@ -2323,8 +2400,8 @@ namespace BasicTypeSpec
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = CreateDataFactoryModel(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((DataFactoryElementModel)result, result);
+            Response result = CreateDataFactoryModel(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(DataFactoryElementModel.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Create a model with DataFactoryElement properties. </summary>
@@ -2336,8 +2413,8 @@ namespace BasicTypeSpec
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await CreateDataFactoryModelAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DataFactoryElementModel)result, result);
+            Response result = await CreateDataFactoryModelAsync(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(DataFactoryElementModel.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2415,7 +2492,7 @@ namespace BasicTypeSpec
             Argument.AssertNotNullOrEmpty(id, nameof(id));
 
             Response result = GetDataFactoryModel(id, cancellationToken.ToRequestContext());
-            return Response.FromValue((DataFactoryElementModel)result, result);
+            return Response.FromValue(DataFactoryElementModel.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get a model with DataFactoryElement properties. </summary>
@@ -2429,7 +2506,7 @@ namespace BasicTypeSpec
             Argument.AssertNotNullOrEmpty(id, nameof(id));
 
             Response result = await GetDataFactoryModelAsync(id, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((DataFactoryElementModel)result, result);
+            return Response.FromValue(DataFactoryElementModel.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2492,7 +2569,7 @@ namespace BasicTypeSpec
         public virtual Response<XmlAdvancedModel> GetXmlAdvancedModel(CancellationToken cancellationToken = default)
         {
             Response result = GetXmlAdvancedModel(cancellationToken.ToRequestContext());
-            return Response.FromValue((XmlAdvancedModel)result, result);
+            return Response.FromValue(XmlAdvancedModel.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Get an advanced XML model with various property types. </summary>
@@ -2501,7 +2578,7 @@ namespace BasicTypeSpec
         public virtual async Task<Response<XmlAdvancedModel>> GetXmlAdvancedModelAsync(CancellationToken cancellationToken = default)
         {
             Response result = await GetXmlAdvancedModelAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((XmlAdvancedModel)result, result);
+            return Response.FromValue(XmlAdvancedModel.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2575,8 +2652,8 @@ namespace BasicTypeSpec
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = UpdateXmlAdvancedModel(body, cancellationToken.ToRequestContext());
-            return Response.FromValue((XmlAdvancedModel)result, result);
+            Response result = UpdateXmlAdvancedModel(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext());
+            return Response.FromValue(XmlAdvancedModel.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> Update an advanced XML model with various property types. </summary>
@@ -2588,8 +2665,8 @@ namespace BasicTypeSpec
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await UpdateXmlAdvancedModelAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((XmlAdvancedModel)result, result);
+            Response result = await UpdateXmlAdvancedModelAsync(body.ToRequestContent(_modelReaderWriterOptions), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue(XmlAdvancedModel.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -2670,7 +2747,7 @@ namespace BasicTypeSpec
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            using MultiPartFormContent content = body.ToMultipartFormContent();
+            using MultiPartFormContent content = body.ToMultipartFormContent(_modelReaderWriterOptions);
             using RequestContent requestContent = RequestContent.Create(content);
             return UploadCat(requestContent, content.MediaType, cancellationToken.ToRequestContext());
         }
@@ -2685,7 +2762,7 @@ namespace BasicTypeSpec
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            using MultiPartFormContent content = body.ToMultipartFormContent();
+            using MultiPartFormContent content = body.ToMultipartFormContent(_modelReaderWriterOptions);
             using RequestContent requestContent = RequestContent.Create(content);
             return await UploadCatAsync(requestContent, content.MediaType, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
@@ -2761,7 +2838,7 @@ namespace BasicTypeSpec
         {
             Argument.AssertNotNull(stream, nameof(stream));
 
-            using RequestContent content = new JsonLinesBinaryContent<StreamingItem>(stream);
+            using RequestContent content = new JsonLinesBinaryContent<StreamingItem>(stream, _modelReaderWriterOptions);
             return await SendJsonLinesAsync(content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
@@ -2802,7 +2879,7 @@ namespace BasicTypeSpec
             using HttpMessage message = CreateReceiveJsonLinesRequest(cancellationToken.ToRequestContext());
             message.BufferResponse = false;
             await Pipeline.ProcessMessageAsync(message, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return AsyncStreamingResult.CreateJsonLines<StreamingItem>(new AzurePipelineResponse(message), data => ModelReaderWriter.Read<StreamingItem>(data, ModelSerializationExtensions.WireOptions, BasicTypeSpecContext.Default), cancellationToken);
+            return AsyncStreamingResult.CreateJsonLines<StreamingItem>(new AzurePipelineResponse(message), data => ModelReaderWriter.Read<StreamingItem>(data, _modelReaderWriterOptions, BasicTypeSpecContext.Default), cancellationToken);
         }
 
         /// <summary>
@@ -2842,7 +2919,7 @@ namespace BasicTypeSpec
             using HttpMessage message = CreateReceiveSseRequest(cancellationToken.ToRequestContext());
             message.BufferResponse = false;
             await Pipeline.ProcessMessageAsync(message, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return AsyncStreamingResult.CreateSse<StreamingItem>(new AzurePipelineResponse(message), (@_, data) => ModelReaderWriter.Read<StreamingItem>(BinaryData.FromBytes(data.ToArray()), ModelSerializationExtensions.WireOptions, BasicTypeSpecContext.Default), item => item.Data.ToString() == "[DONE]", cancellationToken);
+            return AsyncStreamingResult.CreateSse<StreamingItem>(new AzurePipelineResponse(message), (@_, data) => ModelReaderWriter.Read<StreamingItem>(BinaryData.FromBytes(data.ToArray()), _modelReaderWriterOptions, BasicTypeSpecContext.Default), item => item.Data.ToString() == "[DONE]", cancellationToken);
         }
 
         /// <summary>
@@ -2908,7 +2985,7 @@ namespace BasicTypeSpec
             {
                 return new NoValueResponse<ThingModel>(result);
             }
-            return Response.FromValue((ThingModel)result, result);
+            return Response.FromValue(ThingModel.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> GetOptionalResponse. </summary>
@@ -2920,7 +2997,7 @@ namespace BasicTypeSpec
             {
                 return new NoValueResponse<ThingModel>(result);
             }
-            return Response.FromValue((ThingModel)result, result);
+            return Response.FromValue(ThingModel.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -3015,9 +3092,9 @@ namespace BasicTypeSpec
             Argument.AssertNotNullOrEmpty(headerId, nameof(headerId));
             Argument.AssertNotNull(body, nameof(body));
 
-            using RequestContent content = body.ToRequestContent("J");
+            using RequestContent content = body.ToRequestContent(_modelReaderWriterOptions);
             Response result = RoundTripResourceIdentifiers(resourceId, queryId, headerId, content, cancellationToken.ToRequestContext());
-            return Response.FromValue((ResourceIdentifierModel)result, result);
+            return Response.FromValue(ResourceIdentifierModel.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> RoundTripResourceIdentifiers. </summary>
@@ -3036,9 +3113,9 @@ namespace BasicTypeSpec
             Argument.AssertNotNullOrEmpty(headerId, nameof(headerId));
             Argument.AssertNotNull(body, nameof(body));
 
-            using RequestContent content = body.ToRequestContent("J");
+            using RequestContent content = body.ToRequestContent(_modelReaderWriterOptions);
             Response result = await RoundTripResourceIdentifiersAsync(resourceId, queryId, headerId, content, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ResourceIdentifierModel)result, result);
+            return Response.FromValue(ResourceIdentifierModel.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary>
@@ -3101,7 +3178,7 @@ namespace BasicTypeSpec
         public virtual Response<ResourceIdentifierModel> GetResourceIdentifiersXml(CancellationToken cancellationToken = default)
         {
             Response result = GetResourceIdentifiersXml(cancellationToken.ToRequestContext());
-            return Response.FromValue((ResourceIdentifierModel)result, result);
+            return Response.FromValue(ResourceIdentifierModel.FromResponse(result, _modelReaderWriterOptions), result);
         }
 
         /// <summary> GetResourceIdentifiersXml. </summary>
@@ -3110,13 +3187,31 @@ namespace BasicTypeSpec
         public virtual async Task<Response<ResourceIdentifierModel>> GetResourceIdentifiersXmlAsync(CancellationToken cancellationToken = default)
         {
             Response result = await GetResourceIdentifiersXmlAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ResourceIdentifierModel)result, result);
+            return Response.FromValue(ResourceIdentifierModel.FromResponse(result, _modelReaderWriterOptions), result);
+        }
+
+        /// <summary> Initializes a new instance of AnimalOperations. </summary>
+        public virtual AnimalOperations GetAnimalOperationsClient()
+        {
+            return Volatile.Read(ref _cachedAnimalOperations) ?? Interlocked.CompareExchange(ref _cachedAnimalOperations, new AnimalOperations(ClientDiagnostics, Pipeline, _modelReaderWriterOptions, _endpoint), null) ?? _cachedAnimalOperations;
+        }
+
+        /// <summary> Initializes a new instance of PetOperations. </summary>
+        public virtual PetOperations GetPetOperationsClient()
+        {
+            return Volatile.Read(ref _cachedPetOperations) ?? Interlocked.CompareExchange(ref _cachedPetOperations, new PetOperations(ClientDiagnostics, Pipeline, _modelReaderWriterOptions, _endpoint), null) ?? _cachedPetOperations;
+        }
+
+        /// <summary> Initializes a new instance of DogOperations. </summary>
+        public virtual DogOperations GetDogOperationsClient()
+        {
+            return Volatile.Read(ref _cachedDogOperations) ?? Interlocked.CompareExchange(ref _cachedDogOperations, new DogOperations(ClientDiagnostics, Pipeline, _modelReaderWriterOptions, _endpoint), null) ?? _cachedDogOperations;
         }
 
         /// <summary> Initializes a new instance of PlantOperations. </summary>
         public virtual PlantOperations GetPlantOperationsClient()
         {
-            return Volatile.Read(ref _cachedPlantOperations) ?? Interlocked.CompareExchange(ref _cachedPlantOperations, new PlantOperations(ClientDiagnostics, Pipeline, _endpoint), null) ?? _cachedPlantOperations;
+            return Volatile.Read(ref _cachedPlantOperations) ?? Interlocked.CompareExchange(ref _cachedPlantOperations, new PlantOperations(ClientDiagnostics, Pipeline, _modelReaderWriterOptions, _endpoint), null) ?? _cachedPlantOperations;
         }
     }
 }

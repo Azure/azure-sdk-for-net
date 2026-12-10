@@ -2,7 +2,9 @@
 // Licensed under the MIT License.
 
 using System;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
@@ -11,6 +13,7 @@ using Azure.Core;
 using Azure.Generator.Extensions;
 using Azure.Generator.Primitives;
 using Azure.Generator.Providers;
+using Azure.Generator.Utilities;
 using Microsoft.TypeSpec.Generator.ClientModel;
 using Microsoft.TypeSpec.Generator.ClientModel.Providers;
 using Microsoft.TypeSpec.Generator.ClientModel.Snippets;
@@ -60,13 +63,17 @@ namespace Azure.Generator.Visitors
 
             var serializationProvider = model.SerializationProviders[0];
 
+            // With model proxies, the conversion takes the client's options so the proxies configured on the client options
+            // apply to the result, as they do for the FromResponse conversion the base generator emits for other operations.
+            bool withOptions = ModelProxyHelpers.SupportsModelProxies;
+
             // Check if FromLroResponse method already exists with matching signature
             var existingMethod = serializationProvider.Methods
                 .FirstOrDefault(m => m.Signature.Name == FromLroResponseMethodName &&
                                      m.Signature.Modifiers.HasFlag(MethodSignatureModifiers.Internal) &&
                                      m.Signature.Modifiers.HasFlag(MethodSignatureModifiers.Static) &&
                                      m.Signature.ReturnType?.Equals(model.Type) == true &&
-                                     m.Signature.Parameters.Count == 1 &&
+                                     m.Signature.Parameters.Count == (withOptions ? 2 : 1) &&
                                      m.Signature.Parameters[0].Type.Equals(typeof(Response)));
             if (existingMethod != null)
             {
@@ -75,30 +82,58 @@ namespace Azure.Generator.Visitors
 
             // Create the FromLroResponse method
             var responseParameter = KnownAzureParameters.Response;
+            var optionsParameter = withOptions
+                ? new ParameterProvider(
+                    "options",
+                    $"The options used to read the model, including the registered model proxies.",
+                    typeof(ModelReaderWriterOptions))
+                : null;
             var methodSignature = new MethodSignature(
                 FromLroResponseMethodName,
                 $"Converts a response to a {model.Type.Name} using the LRO result path.",
                 MethodSignatureModifiers.Internal | MethodSignatureModifiers.Static,
                 model.Type,
                 null,
-                [responseParameter]);
+                optionsParameter != null ? [responseParameter, optionsParameter] : [responseParameter]);
 
             // Build method body similar to explicit operator but with result path
             var modelSerializationExtensions = Static(new ModelSerializationExtensionsDefinition().Type);
-            var statements = new MethodBodyStatement[]
+            var parseDocument = UsingDeclare("document", typeof(JsonDocument),
+                Static<JsonDocument>().Invoke(nameof(JsonDocument.Parse),
+                    [responseParameter.Property("Content"),
+                     modelSerializationExtensions.Property("JsonDocumentOptions")]),
+                out var documentVariable);
+            var resultElement = documentVariable.Property("RootElement").Invoke("GetProperty", Literal(resultSegment));
+
+            MethodBodyStatement[] statements;
+            if (optionsParameter != null)
             {
-                UsingDeclare("document", typeof(JsonDocument),
-                    Static<JsonDocument>().Invoke(nameof(JsonDocument.Parse),
-                        [responseParameter.Property("Content"),
-                         modelSerializationExtensions.Property("JsonDocumentOptions")]),
-                    out var documentVariable),
-                Return(Static(model.Type).Invoke(
-                    $"Deserialize{model.Type.Name}",
-                    [
-                        documentVariable.Property("RootElement").Invoke("GetProperty", Literal(resultSegment)),
-                        modelSerializationExtensions.Property("WireOptions")
-                    ]))
-            };
+                // if (options.ShouldReadThroughProxy<T>(Context.Default)) { return ModelReaderWriter.Read<T>(element.GetUtf8Bytes(), options, Context.Default); }
+                // return T.DeserializeT(element, options);
+                statements =
+                [
+                    parseDocument,
+                    Declare("element", typeof(JsonElement), resultElement, out var elementVariable),
+                    new IfStatement(ModelProxyHelpers.ShouldReadThroughProxy(optionsParameter, model.Type))
+                    {
+                        Return(ModelProxyHelpers.ReadThroughProxy(model.Type, elementVariable, optionsParameter))
+                    },
+                    Return(Static(model.Type).Invoke($"Deserialize{model.Type.Name}", [elementVariable, optionsParameter]))
+                ];
+            }
+            else
+            {
+                statements =
+                [
+                    parseDocument,
+                    Return(Static(model.Type).Invoke(
+                        $"Deserialize{model.Type.Name}",
+                        [
+                            resultElement,
+                            modelSerializationExtensions.Property("WireOptions")
+                        ]))
+                ];
+            }
 
             var fromLroResponseMethod = new MethodProvider(methodSignature, statements, serializationProvider);
 
@@ -238,12 +273,13 @@ namespace Azure.Generator.Visitors
                     return null;
                 case KeywordExpression { Keyword: "return", Expression: InvokeMethodExpression { MethodName: "FromValue" } invokeMethodExpression }:
                 {
-                    // The generated FromValue convenience method body is
-                    // `return Response.FromValue((T)response, response);` so Arguments[0] is expected to be a
-                    // CastExpression we can unwrap. Bail out on unexpected shapes instead of dereferencing
-                    // a null cast result, which previously surfaced as a NullReferenceException.
+                    // The generated FromValue convenience method body is `return Response.FromValue((T)response, response);`,
+                    // or `return Response.FromValue(T.FromResponse(response, _modelReaderWriterOptions), response);` when the
+                    // client options carry model proxies, so Arguments[0] wraps the protocol result we unwrap. Bail out on
+                    // unexpected shapes instead of dereferencing a null result, which previously surfaced as a
+                    // NullReferenceException.
                     if (invokeMethodExpression.Arguments.Count == 0 ||
-                        invokeMethodExpression.Arguments[0] is not CastExpression castArgument)
+                        !TryGetConvertedProtocolResult(invokeMethodExpression.Arguments[0], out var protocolResult))
                     {
                         return expressionStatement;
                     }
@@ -256,7 +292,7 @@ namespace Azure.Generator.Visitors
                         methodName: "Convert",
                         arguments:
                         [
-                            castArgument.Inner,
+                            protocolResult,
                             new FuncExpression([response.Declaration], conversionExpression),
                             diagnosticsProperty,
                             Literal(scopeName),
@@ -300,11 +336,40 @@ namespace Azure.Generator.Visitors
             var lroServiceMethod = scmMethod.ServiceMethod as InputLongRunningServiceMethod;
             var resultSegment = lroServiceMethod?.LongRunningServiceMetadata.ResultPath;
 
-            ValueExpression conversionExpression = !string.IsNullOrEmpty(resultSegment) && responseModel != null
-                ? Static(responseType).Invoke(FromLroResponseMethodName, [response])
-                : new CastExpression(response, responseType);
+            // The client's options carry the model proxies configured on its client options.
+            var modelReaderWriterOptions = client.ModelReaderWriterOptionsField;
+
+            ValueExpression conversionExpression;
+            if (!string.IsNullOrEmpty(resultSegment) && responseModel != null)
+            {
+                conversionExpression = modelReaderWriterOptions != null
+                    ? Static(responseType).Invoke(FromLroResponseMethodName, [response, modelReaderWriterOptions])
+                    : Static(responseType).Invoke(FromLroResponseMethodName, [response]);
+            }
+            else if (modelReaderWriterOptions != null && ModelProxyHelpers.HasFromResponseWithOptions(responseType))
+            {
+                conversionExpression = ModelProxyHelpers.FromResponse(responseType, response, modelReaderWriterOptions);
+            }
+            else
+            {
+                conversionExpression = new CastExpression(response, responseType);
+            }
 
             return (conversionExpression, response, diagnosticsProperty, scopeName);
+        }
+
+        // Unwraps the protocol result from the conversion the base generator emits for the convenience method's value:
+        // `(T)result` or, when the client options carry model proxies, `T.FromResponse(result, _modelReaderWriterOptions)`.
+        private static bool TryGetConvertedProtocolResult(ValueExpression conversion, [NotNullWhen(true)] out ValueExpression? protocolResult)
+        {
+            protocolResult = (conversion is ScopedApi scoped ? scoped.Original : conversion) switch
+            {
+                CastExpression castExpression => castExpression.Inner,
+                InvokeMethodExpression { Arguments.Count: 2 } invokeMethodExpression
+                    when invokeMethodExpression.MethodName == ModelProxyHelpers.FromResponseMethodName => invokeMethodExpression.Arguments[0],
+                _ => null
+            };
+            return protocolResult != null;
         }
 
         protected override InvokeMethodExpression? VisitInvokeMethodExpression(InvokeMethodExpression expression, MethodProvider method)

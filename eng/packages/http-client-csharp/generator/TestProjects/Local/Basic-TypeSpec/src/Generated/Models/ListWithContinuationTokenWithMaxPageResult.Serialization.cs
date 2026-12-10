@@ -68,6 +68,18 @@ namespace BasicTypeSpec
             return DeserializeListWithContinuationTokenWithMaxPageResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ListWithContinuationTokenWithMaxPageResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ListWithContinuationTokenWithMaxPageResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ListWithContinuationTokenWithMaxPageResult>(BasicTypeSpecContext.Default))
+            {
+                return ModelReaderWriter.Read<ListWithContinuationTokenWithMaxPageResult>(response.Content, options, BasicTypeSpecContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeListWithContinuationTokenWithMaxPageResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ListWithContinuationTokenWithMaxPageResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -150,7 +162,8 @@ namespace BasicTypeSpec
                     List<ThingModel> array = new List<ThingModel>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ThingModel.DeserializeThingModel(item, item.GetUtf8Bytes(), options));
+                        ThingModel thingModel = options.ShouldReadThroughProxy<ThingModel>(BasicTypeSpecContext.Default) ? ModelReaderWriter.Read<ThingModel>(item.GetUtf8Bytes(), options, BasicTypeSpecContext.Default) : ThingModel.DeserializeThingModel(item, item.GetUtf8Bytes(), options);
+                        array.Add(thingModel);
                     }
                     things = array;
                     continue;
