@@ -22,12 +22,12 @@ namespace Azure.AI.Projects.Agents
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="name"> The service-managed control action. Known values are stable; additional values may be added over time. </param>
         /// <param name="description"> An optional description of the system tool. </param>
-        /// <param name="timeoutSeconds"> The execution timeout in seconds, from 1 to 300. If omitted, the service defaults to 60 seconds. </param>
-        internal VoiceAgentSystemTool(VoiceAgentToolType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, VoiceAgentSystemToolName name, string description, TimeSpan? timeoutSeconds) : base(@type, additionalBinaryDataProperties)
+        /// <param name="timeout"> The execution timeout in seconds, from 1 to 300. If omitted, the service defaults to 60 seconds. </param>
+        internal VoiceAgentSystemTool(VoiceAgentToolType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, VoiceAgentSystemToolName name, string description, TimeSpan? timeout) : base(@type, additionalBinaryDataProperties)
         {
             Name = name;
             Description = description;
-            TimeoutSeconds = timeoutSeconds;
+            Timeout = timeout;
         }
 
         /// <summary> The service-managed control action. Known values are stable; additional values may be added over time. </summary>
@@ -37,6 +37,6 @@ namespace Azure.AI.Projects.Agents
         public string Description { get; set; }
 
         /// <summary> The execution timeout in seconds, from 1 to 300. If omitted, the service defaults to 60 seconds. </summary>
-        public TimeSpan? TimeoutSeconds { get; set; }
+        public TimeSpan? Timeout { get; set; }
     }
 }

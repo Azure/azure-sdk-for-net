@@ -19,6 +19,9 @@ namespace Azure.AI.Projects.Agents
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Agents.A2APreviewToolboxTool is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(A2AProtocolConfiguration))]
     [ModelReaderWriterBuildable(typeof(A2AToolboxTool))]
+#pragma warning disable AAIP001 // global::Azure.AI.Projects.Agents.AccessBoundaryAuthorizationScheme is experimental and may change in future versions.
+    [ModelReaderWriterBuildable(typeof(AccessBoundaryAuthorizationScheme))]
+#pragma warning restore AAIP001 // global::Azure.AI.Projects.Agents.AccessBoundaryAuthorizationScheme is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(ActivityProtocolConfiguration))]
     [ModelReaderWriterBuildable(typeof(AgentBlueprintReference))]
     [ModelReaderWriterBuildable(typeof(AgentCard))]
@@ -97,9 +100,7 @@ namespace Azure.AI.Projects.Agents
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Agents.AgentSkillReference is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(AgentSkillReference))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Agents.AgentSkillReference is experimental and may change in future versions.
-#pragma warning disable AAIP001 // global::Azure.AI.Projects.Agents.AgentsSkill is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(AgentsSkill))]
-#pragma warning restore AAIP001 // global::Azure.AI.Projects.Agents.AgentsSkill is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(AgentTracesOptimizationContext))]
     [ModelReaderWriterBuildable(typeof(AgentVersionFromCodeMetadata))]
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Agents.AnswerResource is experimental and may change in future versions.
@@ -139,10 +140,15 @@ namespace Azure.AI.Projects.Agents
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Agents.ChoiceProbabilityResource is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(CodeConfiguration))]
     [ModelReaderWriterBuildable(typeof(CodeInterpreterToolboxTool))]
+    [ModelReaderWriterBuildable(typeof(ConnectionCredentialRule))]
     [ModelReaderWriterBuildable(typeof(ContainerConfiguration))]
     [ModelReaderWriterBuildable(typeof(ContainerSkill))]
     [ModelReaderWriterBuildable(typeof(ContentFilterConfiguration))]
     [ModelReaderWriterBuildable(typeof(CreateAgentVersionFromManifestRequest))]
+    [ModelReaderWriterBuildable(typeof(CredentialDestination))]
+    [ModelReaderWriterBuildable(typeof(CredentialHeader))]
+    [ModelReaderWriterBuildable(typeof(CredentialMatch))]
+    [ModelReaderWriterBuildable(typeof(CredentialRule))]
 #pragma warning disable OPENAI001 // global::OpenAI.Responses.CustomMcpToolCallApprovalPolicy is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(CustomMcpToolCallApprovalPolicy))]
 #pragma warning restore OPENAI001 // global::OpenAI.Responses.CustomMcpToolCallApprovalPolicy is experimental and may change in future versions.
@@ -151,7 +157,10 @@ namespace Azure.AI.Projects.Agents
     [ModelReaderWriterBuildable(typeof(DecisionResult))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Agents.DecisionResult is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(DeclarativeAgentDefinition))]
+    [ModelReaderWriterBuildable(typeof(EgressPolicy))]
     [ModelReaderWriterBuildable(typeof(EntraAuthorizationScheme))]
+    [ModelReaderWriterBuildable(typeof(EntraCredentialRule))]
+    [ModelReaderWriterBuildable(typeof(EntraWildcardCredentialRule))]
     [ModelReaderWriterBuildable(typeof(EvaluationAzureStandardVoiceModelConfiguration))]
     [ModelReaderWriterBuildable(typeof(EvaluationModelConfiguration))]
     [ModelReaderWriterBuildable(typeof(EvaluationVoiceModelConfiguration))]
@@ -427,9 +436,11 @@ namespace Azure.AI.Projects.Agents
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Agents.LiveLocalSkillParam is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(LiveLocalSkillParam))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Agents.LiveLocalSkillParam is experimental and may change in future versions.
+    [ModelReaderWriterBuildable(typeof(LiveMCPRequireApprovalFilterParam))]
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Agents.LiveMCPToolChoiceParam is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(LiveMCPToolChoiceParam))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Agents.LiveMCPToolChoiceParam is experimental and may change in future versions.
+    [ModelReaderWriterBuildable(typeof(LiveMCPToolFilterParam))]
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Agents.LiveMCPToolInputParam is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(LiveMCPToolInputParam))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Agents.LiveMCPToolInputParam is experimental and may change in future versions.
@@ -502,6 +513,12 @@ namespace Azure.AI.Projects.Agents
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Agents.LiveServerEventLiveSessionClosed is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(LiveServerEventLiveSessionClosed))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Agents.LiveServerEventLiveSessionClosed is experimental and may change in future versions.
+#pragma warning disable AAIP001 // global::Azure.AI.Projects.Agents.LiveServerEventLiveSessionPaused is experimental and may change in future versions.
+    [ModelReaderWriterBuildable(typeof(LiveServerEventLiveSessionPaused))]
+#pragma warning restore AAIP001 // global::Azure.AI.Projects.Agents.LiveServerEventLiveSessionPaused is experimental and may change in future versions.
+#pragma warning disable AAIP001 // global::Azure.AI.Projects.Agents.LiveServerEventLiveSessionResumed is experimental and may change in future versions.
+    [ModelReaderWriterBuildable(typeof(LiveServerEventLiveSessionResumed))]
+#pragma warning restore AAIP001 // global::Azure.AI.Projects.Agents.LiveServerEventLiveSessionResumed is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Agents.LiveServerEventLiveSessionStarted is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(LiveServerEventLiveSessionStarted))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Agents.LiveServerEventLiveSessionStarted is experimental and may change in future versions.
@@ -648,6 +665,9 @@ namespace Azure.AI.Projects.Agents
     [ModelReaderWriterBuildable(typeof(ProtocolVersionRecord))]
     [ModelReaderWriterBuildable(typeof(RaiInvocationModeration))]
     [ModelReaderWriterBuildable(typeof(RaiSseTextSelector))]
+#pragma warning disable AAIP001 // global::Azure.AI.Projects.Agents.ReadAccessPolicy is experimental and may change in future versions.
+    [ModelReaderWriterBuildable(typeof(ReadAccessPolicy))]
+#pragma warning restore AAIP001 // global::Azure.AI.Projects.Agents.ReadAccessPolicy is experimental and may change in future versions.
 #pragma warning disable OPENAI002 // global::OpenAI.Realtime.RealtimeAudioFormat is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(RealtimeAudioFormat))]
 #pragma warning restore OPENAI002 // global::OpenAI.Realtime.RealtimeAudioFormat is experimental and may change in future versions.
@@ -712,22 +732,14 @@ namespace Azure.AI.Projects.Agents
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Agents.SipTelephonyBindingListItem is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(SipTelephonyBindingListItem))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Agents.SipTelephonyBindingListItem is experimental and may change in future versions.
-#pragma warning disable AAIP001 // global::Azure.AI.Projects.Agents.SkillDeletionResult is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(SkillDeletionResult))]
-#pragma warning restore AAIP001 // global::Azure.AI.Projects.Agents.SkillDeletionResult is experimental and may change in future versions.
-#pragma warning disable AAIP001 // global::Azure.AI.Projects.Agents.SkillInlineContent is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(SkillInlineContent))]
-#pragma warning restore AAIP001 // global::Azure.AI.Projects.Agents.SkillInlineContent is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(SkillOptimizationConfiguration))]
     [ModelReaderWriterBuildable(typeof(SkillOptimizationEvaluationConfiguration))]
     [ModelReaderWriterBuildable(typeof(SkillReference))]
     [ModelReaderWriterBuildable(typeof(SkillReferencesOptimizationContext))]
-#pragma warning disable AAIP001 // global::Azure.AI.Projects.Agents.SkillVersion is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(SkillVersion))]
-#pragma warning restore AAIP001 // global::Azure.AI.Projects.Agents.SkillVersion is experimental and may change in future versions.
-#pragma warning disable AAIP001 // global::Azure.AI.Projects.Agents.SkillVersionDeletionResult is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(SkillVersionDeletionResult))]
-#pragma warning restore AAIP001 // global::Azure.AI.Projects.Agents.SkillVersionDeletionResult is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(SteeringPromptOptimizationContext))]
     [ModelReaderWriterBuildable(typeof(StructuredInputDefinition))]
     [ModelReaderWriterBuildable(typeof(TeamsAddress))]
@@ -816,9 +828,7 @@ namespace Azure.AI.Projects.Agents
     [ModelReaderWriterBuildable(typeof(VoiceAgentCollectDtmfSystemTool))]
     [ModelReaderWriterBuildable(typeof(VoiceAgentCollectSmsSystemTool))]
     [ModelReaderWriterBuildable(typeof(VoiceAgentDefinition))]
-#pragma warning disable AAIP001 // global::Azure.AI.Projects.Agents.VoiceAgentDelegateSubagentConfig is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(VoiceAgentDelegateSubagentConfig))]
-#pragma warning restore AAIP001 // global::Azure.AI.Projects.Agents.VoiceAgentDelegateSubagentConfig is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(VoiceAgentDigitRecognitionSystemTool))]
     [ModelReaderWriterBuildable(typeof(VoiceAgentEchoCancellation))]
     [ModelReaderWriterBuildable(typeof(VoiceAgentEndConversationSystemTool))]
@@ -914,9 +924,7 @@ namespace Azure.AI.Projects.Agents
     [ModelReaderWriterBuildable(typeof(VoiceAgentSoundscapeWorkingTrackConfiguration))]
     [ModelReaderWriterBuildable(typeof(VoiceAgentStaticInterimResponseConfiguration))]
     [ModelReaderWriterBuildable(typeof(VoiceAgentSubagent))]
-#pragma warning disable AAIP001 // global::Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(VoiceAgentSubagentConfiguration))]
-#pragma warning restore AAIP001 // global::Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(VoiceAgentSubagentResponsePolicy))]
     [ModelReaderWriterBuildable(typeof(VoiceAgentSystemTool))]
     [ModelReaderWriterBuildable(typeof(VoiceAgentTemplateGreetingConfiguration))]
@@ -927,7 +935,7 @@ namespace Azure.AI.Projects.Agents
     [ModelReaderWriterBuildable(typeof(VoiceAgentTransferSystemTool))]
     [ModelReaderWriterBuildable(typeof(VoiceAgentTransferTarget))]
     [ModelReaderWriterBuildable(typeof(VoiceAgentTurnDetectionConfiguration))]
-    [ModelReaderWriterBuildable(typeof(VoiceAgentVoiceConfig))]
+    [ModelReaderWriterBuildable(typeof(VoiceAgentVoiceConfiguration))]
     [ModelReaderWriterBuildable(typeof(VoiceAudioItem))]
     [ModelReaderWriterBuildable(typeof(VoiceConversation))]
     [ModelReaderWriterBuildable(typeof(VoiceConversationEngine))]

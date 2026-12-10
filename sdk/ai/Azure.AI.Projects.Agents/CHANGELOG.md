@@ -60,7 +60,6 @@
  - Removed the `Obsolete` attribute from experimental `WorkflowAgentDefinition`, but it still remains deprecated.
  - Marked `MCPToolboxTool.ConnectorId` and `VoiceAgentMcpTool.ToolConfigs` as obsolete, matching their existing service deprecations.
  - The preview `ProjectsAgentsModelFactory.VoiceAgentDefinition` overload containing `postCall` now requires all arguments to avoid ambiguous calls to the optional GA overload. For named-argument usage, create the GA definition and then set its preview `PostCall` property. The full positional preview signature is retained.
- - `VoiceAgentTransferRouting.RingTimeoutSeconds` now uses `TimeSpan?` instead of `int?`; JSON continues to use seconds.
  - `AgentOptimizationJob.Status` now uses the shared `AgentsJobStatus`. The `AgentOptimizationJobStatus` type and its named `Skipped` value were removed; existing list filters continue to accept `AgentsJobStatus`.
  - Realtime voice definitions now emit the required `sub_protocol` discriminator with the value `realtime`.
  - `VoiceAgentSubagentConfig` is now an abstract base class. Use `VoiceAgentDelegateSubagentConfig` for referenced agents or `VoiceAgentInlineSubagentConfig` for inline handoff graphs.
@@ -76,7 +75,6 @@
   | Type | Previous | Replacement |
   | --- | --- | --- |
   | `VoiceAgentSystemTool` | `TimeoutSeconds` | `Timeout` |
-  | `VoiceAgentTransferRouting` | `RingTimeoutSeconds` | `RingTimeout` |
   | `VoiceAgentVoiceConfiguration` | `CustomLexiconUri` | `CustomLexiconUri` |
   | `VoiceAgentVoiceConfiguration` | `CustomTextNormalizationUrl` | `CustomTextNormalizationUri` |
 

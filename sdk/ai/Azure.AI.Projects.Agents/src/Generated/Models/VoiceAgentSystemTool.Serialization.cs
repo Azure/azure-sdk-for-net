@@ -82,10 +82,10 @@ namespace Azure.AI.Projects.Agents
                 writer.WritePropertyName("description"u8);
                 writer.WriteStringValue(Description);
             }
-            if (Optional.IsDefined(TimeoutSeconds))
+            if (Optional.IsDefined(Timeout))
             {
                 writer.WritePropertyName("timeout_seconds"u8);
-                writer.WriteNumberValue(Convert.ToInt32(Math.Round(TimeoutSeconds.Value.TotalSeconds)));
+                writer.WriteNumberValue(Convert.ToInt32(Math.Round(Timeout.Value.TotalSeconds)));
             }
         }
 

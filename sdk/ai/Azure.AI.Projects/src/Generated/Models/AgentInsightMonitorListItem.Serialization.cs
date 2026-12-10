@@ -170,7 +170,7 @@ namespace Azure.AI.Projects
             DateTimeOffset? nextScheduledRunAt = default;
             AgentInsightEstimatedCost estimatedCost = default;
             AgentInsightSuspension suspension = default;
-            AgentInsightPrioritiesRead priorities = default;
+            AgentInsightPrioritiesDetails priorities = default;
             DateTimeOffset updatedAt = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -234,7 +234,7 @@ namespace Azure.AI.Projects
                     {
                         continue;
                     }
-                    priorities = AgentInsightPrioritiesRead.DeserializeAgentInsightPrioritiesRead(prop.Value, options);
+                    priorities = AgentInsightPrioritiesDetails.DeserializeAgentInsightPrioritiesDetails(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("updated_at"u8))

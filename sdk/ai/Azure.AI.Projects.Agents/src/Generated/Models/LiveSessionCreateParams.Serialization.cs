@@ -77,6 +77,18 @@ namespace Azure.AI.Projects.Agents
             }
             writer.WritePropertyName("model"u8);
             writer.WriteStringValue(Model.ToString());
+            if (Optional.IsDefined(SafetyIdentifier, _safetyIdentifierIsDefined))
+            {
+                if (SafetyIdentifier != null)
+                {
+                    writer.WritePropertyName("safety_identifier"u8);
+                    writer.WriteStringValue(SafetyIdentifier);
+                }
+                else
+                {
+                    writer.WriteNull("safety_identifier"u8);
+                }
+            }
             if (Optional.IsDefined(Instructions, _instructionsIsDefined))
             {
                 if (Instructions != null)
@@ -179,6 +191,8 @@ namespace Azure.AI.Projects.Agents
                 return null;
             }
             ModelIdsLive model = default;
+            bool safetyIdentifierIsDefined = false;
+            string safetyIdentifier = default;
             bool instructionsIsDefined = false;
             string instructions = default;
             IList<LiveInitialItem> input = default;
@@ -194,6 +208,17 @@ namespace Azure.AI.Projects.Agents
                 if (prop.NameEquals("model"u8))
                 {
                     model = new ModelIdsLive(prop.Value.GetString());
+                    continue;
+                }
+                if (prop.NameEquals("safety_identifier"u8))
+                {
+                    safetyIdentifierIsDefined = true;
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        safetyIdentifier = null;
+                        continue;
+                    }
+                    safetyIdentifier = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("instructions"u8))
@@ -280,6 +305,7 @@ namespace Azure.AI.Projects.Agents
             }
             return new LiveSessionCreateParams(
                 model,
+                safetyIdentifier,
                 instructions,
                 input ?? new ChangeTrackingList<LiveInitialItem>(),
                 audio,
@@ -289,6 +315,7 @@ namespace Azure.AI.Projects.Agents
                 client,
                 additionalBinaryDataProperties)
             {
+                _safetyIdentifierIsDefined = safetyIdentifierIsDefined,
                 _instructionsIsDefined = instructionsIsDefined,
                 _delegationIsDefined = delegationIsDefined
             };

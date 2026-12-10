@@ -2,6 +2,7 @@
 
 #nullable disable
 
+using System;
 using System.ClientModel;
 using System.ClientModel.Primitives;
 
@@ -383,7 +384,7 @@ namespace Azure.AI.Projects.Agents
             return message;
         }
 
-        internal PipelineMessage CreatePatchAgentRequest(string agentName, BinaryContent content, string foundryFeatures, RequestOptions options)
+        internal PipelineMessage CreatePatchAgentRequest(string agentName, BinaryContent content, BinaryData foundryFeatures, RequestOptions options)
         {
             ClientUriBuilder uri = new ClientUriBuilder();
             uri.Reset(_endpoint);
@@ -397,7 +398,7 @@ namespace Azure.AI.Projects.Agents
             PipelineRequest request = message.Request;
             if (foundryFeatures != null)
             {
-                request.Headers.Set("Foundry-Features", foundryFeatures);
+                request.Headers.Set("Foundry-Features", TypeFormatters.ConvertToString(foundryFeatures));
             }
             request.Headers.Set("Content-Type", "application/merge-patch+json");
             request.Headers.Set("Accept", "application/json");

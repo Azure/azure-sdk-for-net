@@ -6,6 +6,7 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
+using Azure.AI.Projects.Evaluation;
 
 namespace Azure.AI.Projects
 {
@@ -122,7 +123,7 @@ namespace Azure.AI.Projects
                 return null;
             }
             string @type = default;
-            FunctionObject function = default;
+            FunctionDefinition function = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -133,7 +134,7 @@ namespace Azure.AI.Projects
                 }
                 if (prop.NameEquals("function"u8))
                 {
-                    function = FunctionObject.DeserializeFunctionObject(prop.Value, options);
+                    function = FunctionDefinition.DeserializeFunctionDefinition(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

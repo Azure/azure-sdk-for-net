@@ -14,12 +14,12 @@ namespace Azure.AI.Projects.Agents
     /// Output audio configuration for a voice agent. Extends the voice configuration with the session-level `format` and
     /// `output_audio_timestamp_types` settings, which apply to every voice type.
     /// </summary>
-    public partial class VoiceAgentAudioOutputConfiguration : VoiceAgentVoiceConfig, IJsonModel<VoiceAgentAudioOutputConfiguration>
+    public partial class VoiceAgentAudioOutputConfiguration : VoiceAgentVoiceConfiguration, IJsonModel<VoiceAgentAudioOutputConfiguration>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
 #pragma warning disable AAIP002 // Model initialization and serialization support experimental members and variants.
-        protected override VoiceAgentVoiceConfig PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected override VoiceAgentVoiceConfiguration PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentAudioOutputConfiguration>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
@@ -115,7 +115,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
 #pragma warning disable AAIP002 // Model initialization and serialization support experimental members and variants.
-        protected override VoiceAgentVoiceConfig JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected override VoiceAgentVoiceConfiguration JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentAudioOutputConfiguration>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")

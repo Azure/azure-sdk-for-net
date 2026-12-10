@@ -140,8 +140,9 @@ namespace Azure.AI.Projects.Agents
         /// <param name="telemetryConfig"> Optional customer-supplied telemetry configuration for exporting container logs, traces, and metrics. </param>
         /// <param name="sessionConfiguration"> Optional session defaults (for example, the idle timeout) applied to sessions created for this agent version. </param>
         /// <param name="enableMemorySnapshot"> Whether this agent version uses memory snapshots. Sessions for a snapshot-enabled version start from a snapshot of the agent's initialized process rather than starting the process from its image. Defaults to false. </param>
+        /// <param name="egressPolicy"> Egress settings for this agent version. `credential_rules` say which credential Foundry may deliver and where egress may use it. Requires `Foundry-Features: EgressCredentialRules=V1Preview`. </param>
         /// <returns> A new <see cref="Agents.HostedAgentDefinition"/> instance for mocking. </returns>
-        public static HostedAgentDefinition HostedAgentDefinition(ContentFilterConfiguration contentFilterConfiguration = default, string cpu = default, string memory = default, IDictionary<string, string> environmentVariables = default, ContainerConfiguration containerConfiguration = default, IEnumerable<ProtocolVersionRecord> versions = default, CodeConfiguration codeConfiguration = default, TelemetryConfiguration telemetryConfig = default, SessionConfiguration sessionConfiguration = default, bool? enableMemorySnapshot = default)
+        public static HostedAgentDefinition HostedAgentDefinition(ContentFilterConfiguration contentFilterConfiguration = default, string cpu = default, string memory = default, IDictionary<string, string> environmentVariables = default, ContainerConfiguration containerConfiguration = default, IEnumerable<ProtocolVersionRecord> versions = default, CodeConfiguration codeConfiguration = default, TelemetryConfiguration telemetryConfig = default, SessionConfiguration sessionConfiguration = default, bool? enableMemorySnapshot = default, EgressPolicy egressPolicy = default)
         {
             environmentVariables ??= new ChangeTrackingDictionary<string, string>();
             versions ??= new ChangeTrackingList<ProtocolVersionRecord>();
@@ -158,7 +159,8 @@ namespace Azure.AI.Projects.Agents
                 codeConfiguration,
                 telemetryConfig,
                 sessionConfiguration,
-                enableMemorySnapshot);
+                enableMemorySnapshot,
+                egressPolicy);
         }
 
         /// <summary> Container-based deployment configuration for a hosted agent. </summary>
@@ -277,6 +279,144 @@ namespace Azure.AI.Projects.Agents
         public static SessionConfiguration SessionConfiguration(TimeSpan? idleTimeout = default)
         {
             return new SessionConfiguration(idleTimeout, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The egress settings of a hosted agent version. </summary>
+        /// <param name="credentialRules">
+        /// Unordered rules that say which credential Foundry may attach to which outbound destination. When omitted or
+        /// empty, the version keeps today's behavior. When present, the sandbox token endpoint serves only resources covered
+        /// by a rule or a platform audience. All rules together can declare at most 100 matches.
+        /// </param>
+        /// <returns> A new <see cref="Agents.EgressPolicy"/> instance for mocking. </returns>
+        public static EgressPolicy EgressPolicy(IEnumerable<CredentialRule> credentialRules = default)
+        {
+            credentialRules ??= new ChangeTrackingList<CredentialRule>();
+
+            return new EgressPolicy(credentialRules.ToList(), additionalBinaryDataProperties: null);
+        }
+
+        /// <summary>
+        /// A rule that binds one credential source to the destinations where egress may use it.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Agents.ConnectionCredentialRule"/>, <see cref="Agents.EntraCredentialRule"/>, and <see cref="Agents.EntraWildcardCredentialRule"/>.
+        /// </summary>
+        /// <param name="name"> A unique name for the rule within the agent version. </param>
+        /// <param name="type"> The credential source. </param>
+        /// <returns> A new <see cref="Agents.CredentialRule"/> instance for mocking. </returns>
+        public static CredentialRule CredentialRule(string name = default, string @type = default)
+        {
+            return new UnknownCredentialRule(name, new CredentialRuleType(@type), additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> A credential rule for one Entra resource. </summary>
+        /// <param name="name"> A unique name for the rule within the agent version. </param>
+        /// <param name="resource"> The Entra resource URI or application id, for example `https://graph.microsoft.com`. `*` is not allowed. </param>
+        /// <param name="identity"> Who the rule acts as. </param>
+        /// <param name="mode"> How the credential is delivered to sandbox code. </param>
+        /// <param name="scopes"> Fully qualified delegated scopes, such as `https://graph.microsoft.com/User.Read`. Allowed only with `identity: agent_on_behalf_of_user`. When omitted, the token is for `&lt;resource&gt;/.default`. </param>
+        /// <param name="destinations">
+        /// Where egress may use the credential. Required for `mask`. Optional for `real`, where every destination must set
+        /// `inject: true`.
+        /// </param>
+        /// <returns> A new <see cref="Agents.EntraCredentialRule"/> instance for mocking. </returns>
+        public static EntraCredentialRule EntraCredentialRule(string name = default, string resource = default, CredentialRuleIdentity identity = default, CredentialRuleMode mode = default, IEnumerable<string> scopes = default, IEnumerable<CredentialDestination> destinations = default)
+        {
+            scopes ??= new ChangeTrackingList<string>();
+            destinations ??= new ChangeTrackingList<CredentialDestination>();
+
+            return new EntraCredentialRule(
+                name,
+                CredentialRuleType.Entra,
+                additionalBinaryDataProperties: null,
+                resource,
+                identity,
+                mode,
+                scopes.ToList(),
+                destinations.ToList());
+        }
+
+        /// <summary> Where a credential may be used and how it is written into the request. </summary>
+        /// <param name="match"> The requests this destination covers. </param>
+        /// <param name="headers"> The headers that carry the credential. Defaults to `Authorization: Bearer &lt;credential&gt;`. </param>
+        /// <param name="inject">
+        /// When `true`, the credential is also set on a matching request that carries no placeholder or handle. When
+        /// `false`, it replaces only this rule's placeholder or handle.
+        /// </param>
+        /// <returns> A new <see cref="Agents.CredentialDestination"/> instance for mocking. </returns>
+        public static CredentialDestination CredentialDestination(IEnumerable<CredentialMatch> match = default, IEnumerable<CredentialHeader> headers = default, bool? inject = default)
+        {
+            match ??= new ChangeTrackingList<CredentialMatch>();
+            headers ??= new ChangeTrackingList<CredentialHeader>();
+
+            return new CredentialDestination(match.ToList(), headers.ToList(), inject, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> A request pattern covered by a credential destination. </summary>
+        /// <param name="host"> An exact host, `*.suffix` (subdomains only), or `*` (`entra_wildcard` rules only). </param>
+        /// <param name="path"> An exact path, or a prefix ending in `/*`. Compared case-insensitively. Omit to match every path. </param>
+        /// <param name="methods"> HTTP methods, compared case-insensitively. Omit to match every method. </param>
+        /// <returns> A new <see cref="Agents.CredentialMatch"/> instance for mocking. </returns>
+        public static CredentialMatch CredentialMatch(string host = default, string path = default, IEnumerable<string> methods = default)
+        {
+            methods ??= new ChangeTrackingList<string>();
+
+            return new CredentialMatch(host, path, methods.ToList(), additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> A header that carries the credential. </summary>
+        /// <param name="name"> The header name. Defaults to `Authorization`. Hop-by-hop, framing, `Host`, and `Proxy-Authorization` are not allowed. </param>
+        /// <param name="type"> How the credential is written into the header. Defaults to `bearer` on `Authorization` and `raw` otherwise. </param>
+        /// <param name="format"> For `raw`: a template with exactly one `{0}`, for example `token {0}`. Defaults to `{0}`. </param>
+        /// <returns> A new <see cref="Agents.CredentialHeader"/> instance for mocking. </returns>
+        public static CredentialHeader CredentialHeader(string name = default, CredentialHeaderType? @type = default, string format = default)
+        {
+            return new CredentialHeader(name, @type, format, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> A credential rule for every non-platform Entra resource without an `entra` rule of its own. </summary>
+        /// <param name="name"> A unique name for the rule within the agent version. </param>
+        /// <param name="identity">
+        /// Who the rule acts as. With `mode: real`, only `agent` is accepted; a real on-behalf-of-user token needs an
+        /// `entra` rule that names the resource.
+        /// </param>
+        /// <param name="mode"> How the credential is delivered to sandbox code. </param>
+        /// <param name="destinations">
+        /// Where egress may replace a wildcard placeholder. Required for `mask`, where no destination may set `inject: true`.
+        /// Not allowed for `real`.
+        /// </param>
+        /// <returns> A new <see cref="Agents.EntraWildcardCredentialRule"/> instance for mocking. </returns>
+        public static EntraWildcardCredentialRule EntraWildcardCredentialRule(string name = default, CredentialRuleIdentity identity = default, CredentialRuleMode mode = default, IEnumerable<CredentialDestination> destinations = default)
+        {
+            destinations ??= new ChangeTrackingList<CredentialDestination>();
+
+            return new EntraWildcardCredentialRule(
+                name,
+                CredentialRuleType.EntraWildcard,
+                additionalBinaryDataProperties: null,
+                identity,
+                mode,
+                destinations.ToList());
+        }
+
+        /// <summary> A credential rule for an egress-enabled project connection. </summary>
+        /// <param name="name"> A unique name for the rule within the agent version. </param>
+        /// <param name="connectionId">
+        /// The connection name, or the full ARM id of a connection in the agent's project. Stored and returned exactly as
+        /// sent.
+        /// </param>
+        /// <param name="mode"> How the credential is delivered to sandbox code. Only `mask` is supported. </param>
+        /// <param name="destinations"> Where egress sets the connection credential. Every destination must set `inject: true`. </param>
+        /// <returns> A new <see cref="Agents.ConnectionCredentialRule"/> instance for mocking. </returns>
+        public static ConnectionCredentialRule ConnectionCredentialRule(string name = default, string connectionId = default, CredentialRuleMode? mode = default, IEnumerable<CredentialDestination> destinations = default)
+        {
+            destinations ??= new ChangeTrackingList<CredentialDestination>();
+
+            return new ConnectionCredentialRule(
+                name,
+                CredentialRuleType.Connection,
+                additionalBinaryDataProperties: null,
+                connectionId,
+                mode,
+                destinations.ToList());
         }
 
         /// <summary> The prompt agent definition. </summary>
@@ -778,7 +918,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="voiceLocale"> The enforced BCP-47 output locale. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`. </param>
         /// <param name="speed"> The numeric output speed multiplier. Applies to all known `voice_type` values and defaults to 1. </param>
         /// <param name="voiceTemperature"> The voice variation temperature. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`. </param>
-        /// <param name="customLexiconUri"> The URL of a custom pronunciation lexicon. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`. </param>
+        /// <param name="customLexiconUri"> The URL of a custom pronunciation lexicon (PLS). Use an HTTPS URL or a base64 data URL, for example `data:application/pls+xml;base64,&lt;base64-encoded PLS&gt;`. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`. </param>
         /// <param name="customTextNormalizationUri"> The URL of a custom text-normalization configuration. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`. </param>
         /// <param name="preferLocales"> Preferred BCP-47 locales for multilingual synthesis. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`. </param>
         /// <param name="style"> The voice speaking style. Applies only when `voice_type` is `azure-standard`. </param>
@@ -828,7 +968,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="voiceLocale"> The enforced BCP-47 output locale. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`. </param>
         /// <param name="speed"> The numeric output speed multiplier. Applies to all known `voice_type` values and defaults to 1. </param>
         /// <param name="voiceTemperature"> The voice variation temperature. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`. </param>
-        /// <param name="customLexiconUri"> The URL of a custom pronunciation lexicon. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`. </param>
+        /// <param name="customLexiconUri"> The URL of a custom pronunciation lexicon (PLS). Use an HTTPS URL or a base64 data URL, for example `data:application/pls+xml;base64,&lt;base64-encoded PLS&gt;`. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`. </param>
         /// <param name="customTextNormalizationUri"> The URL of a custom text-normalization configuration. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`. </param>
         /// <param name="preferLocales"> Preferred BCP-47 locales for multilingual synthesis. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`. </param>
         /// <param name="style"> The voice speaking style. Applies only when `voice_type` is `azure-standard`. </param>
@@ -836,12 +976,12 @@ namespace Azure.AI.Projects.Agents
         /// <param name="volume"> The voice volume adjustment. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`. </param>
         /// <param name="customVoiceEndpointId"> The Azure custom-voice deployment endpoint identifier. Applies only when `voice_type` is `azure-custom`. </param>
         /// <param name="personalVoiceModel"> The Azure personal or avatar voice model. Applies only when `voice_type` is `azure-personal` or `avatar-voice-sync`. </param>
-        /// <returns> A new <see cref="Agents.VoiceAgentVoiceConfig"/> instance for mocking. </returns>
-        public static VoiceAgentVoiceConfig VoiceAgentVoiceConfig(string voice = default, VoiceType? voiceType = default, string voiceLocale = default, float? speed = default, float? voiceTemperature = default, Uri customLexiconUri = default, Uri customTextNormalizationUri = default, IEnumerable<string> preferLocales = default, string style = default, string pitch = default, string volume = default, string customVoiceEndpointId = default, string personalVoiceModel = default)
+        /// <returns> A new <see cref="Agents.VoiceAgentVoiceConfiguration"/> instance for mocking. </returns>
+        public static VoiceAgentVoiceConfiguration VoiceAgentVoiceConfiguration(string voice = default, VoiceType? voiceType = default, string voiceLocale = default, float? speed = default, float? voiceTemperature = default, Uri customLexiconUri = default, Uri customTextNormalizationUri = default, IEnumerable<string> preferLocales = default, string style = default, string pitch = default, string volume = default, string customVoiceEndpointId = default, string personalVoiceModel = default)
         {
             preferLocales ??= new ChangeTrackingList<string>();
 
-            return new VoiceAgentVoiceConfig(
+            return new VoiceAgentVoiceConfiguration(
                 voice,
                 voiceType,
                 voiceLocale,
@@ -1127,65 +1267,65 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> A service-managed control that acts on the active voice session without customer code or external authentication. </summary>
         /// <param name="description"> An optional description of the system tool. </param>
-        /// <param name="timeoutSeconds"> The execution timeout in seconds, from 1 to 300. If omitted, the service defaults to 60 seconds. </param>
+        /// <param name="timeout"> The execution timeout in seconds, from 1 to 300. If omitted, the service defaults to 60 seconds. </param>
         /// <returns> A new <see cref="Agents.VoiceAgentSystemTool"/> instance for mocking. </returns>
-        public static VoiceAgentSystemTool VoiceAgentSystemTool(string description = default, TimeSpan? timeoutSeconds = default)
+        public static VoiceAgentSystemTool VoiceAgentSystemTool(string description = default, TimeSpan? timeout = default)
         {
-            return new VoiceAgentSystemTool(VoiceAgentToolType.System, additionalBinaryDataProperties: null, default, description, timeoutSeconds);
+            return new VoiceAgentSystemTool(VoiceAgentToolType.System, additionalBinaryDataProperties: null, default, description, timeout);
         }
 
         /// <summary> A service-managed control that ends the active conversation. </summary>
         /// <param name="description"> An optional description of the system tool. </param>
-        /// <param name="timeoutSeconds"> The execution timeout in seconds, from 1 to 300. If omitted, the service defaults to 60 seconds. </param>
+        /// <param name="timeout"> The execution timeout in seconds, from 1 to 300. If omitted, the service defaults to 60 seconds. </param>
         /// <returns> A new <see cref="Agents.VoiceAgentEndConversationSystemTool"/> instance for mocking. </returns>
-        public static VoiceAgentEndConversationSystemTool VoiceAgentEndConversationSystemTool(string description = default, TimeSpan? timeoutSeconds = default)
+        public static VoiceAgentEndConversationSystemTool VoiceAgentEndConversationSystemTool(string description = default, TimeSpan? timeout = default)
         {
-            return new VoiceAgentEndConversationSystemTool(VoiceAgentToolType.System, additionalBinaryDataProperties: null, VoiceAgentSystemToolName.EndConversation, description, timeoutSeconds);
+            return new VoiceAgentEndConversationSystemTool(VoiceAgentToolType.System, additionalBinaryDataProperties: null, VoiceAgentSystemToolName.EndConversation, description, timeout);
         }
 
         /// <summary> Switches supported conversation language settings. </summary>
         /// <param name="description"> An optional description of the system tool. </param>
-        /// <param name="timeoutSeconds"> The execution timeout in seconds, from 1 to 300. If omitted, the service defaults to 60 seconds. </param>
+        /// <param name="timeout"> The execution timeout in seconds, from 1 to 300. If omitted, the service defaults to 60 seconds. </param>
         /// <returns> A new <see cref="Agents.VoiceAgentLanguageDetectionSystemTool"/> instance for mocking. </returns>
-        public static VoiceAgentLanguageDetectionSystemTool VoiceAgentLanguageDetectionSystemTool(string description = default, TimeSpan? timeoutSeconds = default)
+        public static VoiceAgentLanguageDetectionSystemTool VoiceAgentLanguageDetectionSystemTool(string description = default, TimeSpan? timeout = default)
         {
-            return new VoiceAgentLanguageDetectionSystemTool(VoiceAgentToolType.System, additionalBinaryDataProperties: null, VoiceAgentSystemToolName.LanguageDetection, description, timeoutSeconds);
+            return new VoiceAgentLanguageDetectionSystemTool(VoiceAgentToolType.System, additionalBinaryDataProperties: null, VoiceAgentSystemToolName.LanguageDetection, description, timeout);
         }
 
         /// <summary> Retrieves the unchanged transcript of the last user audio turn. </summary>
         /// <param name="description"> An optional description of the system tool. </param>
-        /// <param name="timeoutSeconds"> The execution timeout in seconds, from 1 to 300. If omitted, the service defaults to 60 seconds. </param>
+        /// <param name="timeout"> The execution timeout in seconds, from 1 to 300. If omitted, the service defaults to 60 seconds. </param>
         /// <returns> A new <see cref="Agents.VoiceAgentDigitRecognitionSystemTool"/> instance for mocking. </returns>
-        public static VoiceAgentDigitRecognitionSystemTool VoiceAgentDigitRecognitionSystemTool(string description = default, TimeSpan? timeoutSeconds = default)
+        public static VoiceAgentDigitRecognitionSystemTool VoiceAgentDigitRecognitionSystemTool(string description = default, TimeSpan? timeout = default)
         {
-            return new VoiceAgentDigitRecognitionSystemTool(VoiceAgentToolType.System, additionalBinaryDataProperties: null, VoiceAgentSystemToolName.DigitRecognition, description, timeoutSeconds);
+            return new VoiceAgentDigitRecognitionSystemTool(VoiceAgentToolType.System, additionalBinaryDataProperties: null, VoiceAgentSystemToolName.DigitRecognition, description, timeout);
         }
 
         /// <summary> Collects one complete SMS from an explicitly selected sender. </summary>
         /// <param name="description"> An optional description of the system tool. </param>
-        /// <param name="timeoutSeconds"> The execution timeout in seconds, from 1 to 300. If omitted, the service defaults to 60 seconds. </param>
+        /// <param name="timeout"> The execution timeout in seconds, from 1 to 300. If omitted, the service defaults to 60 seconds. </param>
         /// <returns> A new <see cref="Agents.VoiceAgentCollectSmsSystemTool"/> instance for mocking. </returns>
-        public static VoiceAgentCollectSmsSystemTool VoiceAgentCollectSmsSystemTool(string description = default, TimeSpan? timeoutSeconds = default)
+        public static VoiceAgentCollectSmsSystemTool VoiceAgentCollectSmsSystemTool(string description = default, TimeSpan? timeout = default)
         {
-            return new VoiceAgentCollectSmsSystemTool(VoiceAgentToolType.System, additionalBinaryDataProperties: null, VoiceAgentSystemToolName.CollectSms, description, timeoutSeconds);
+            return new VoiceAgentCollectSmsSystemTool(VoiceAgentToolType.System, additionalBinaryDataProperties: null, VoiceAgentSystemToolName.CollectSms, description, timeout);
         }
 
         /// <summary> Collects keypad digits on the current call. </summary>
         /// <param name="description"> An optional description of the system tool. </param>
-        /// <param name="timeoutSeconds"> The execution timeout in seconds, from 1 to 300. If omitted, the service defaults to 60 seconds. </param>
+        /// <param name="timeout"> The execution timeout in seconds, from 1 to 300. If omitted, the service defaults to 60 seconds. </param>
         /// <returns> A new <see cref="Agents.VoiceAgentCollectDtmfSystemTool"/> instance for mocking. </returns>
-        public static VoiceAgentCollectDtmfSystemTool VoiceAgentCollectDtmfSystemTool(string description = default, TimeSpan? timeoutSeconds = default)
+        public static VoiceAgentCollectDtmfSystemTool VoiceAgentCollectDtmfSystemTool(string description = default, TimeSpan? timeout = default)
         {
-            return new VoiceAgentCollectDtmfSystemTool(VoiceAgentToolType.System, additionalBinaryDataProperties: null, VoiceAgentSystemToolName.CollectDtmf, description, timeoutSeconds);
+            return new VoiceAgentCollectDtmfSystemTool(VoiceAgentToolType.System, additionalBinaryDataProperties: null, VoiceAgentSystemToolName.CollectDtmf, description, timeout);
         }
 
         /// <summary> Requests a transfer to an explicitly configured logical target. </summary>
         /// <param name="description"> An optional description of the system tool. </param>
-        /// <param name="timeoutSeconds"> The execution timeout in seconds, from 1 to 300. If omitted, the service defaults to 60 seconds. </param>
+        /// <param name="timeout"> The execution timeout in seconds, from 1 to 300. If omitted, the service defaults to 60 seconds. </param>
         /// <param name="requireHandoff"> Require a non-blank handoff summary in each model-generated transfer call. Defaults to false; does not guarantee delivery to the recipient. </param>
         /// <param name="targets"> The non-empty set of logical targets that the model may select. </param>
         /// <returns> A new <see cref="Agents.VoiceAgentTransferSystemTool"/> instance for mocking. </returns>
-        public static VoiceAgentTransferSystemTool VoiceAgentTransferSystemTool(string description = default, TimeSpan? timeoutSeconds = default, bool? requireHandoff = default, IEnumerable<VoiceAgentTransferTarget> targets = default)
+        public static VoiceAgentTransferSystemTool VoiceAgentTransferSystemTool(string description = default, TimeSpan? timeout = default, bool? requireHandoff = default, IEnumerable<VoiceAgentTransferTarget> targets = default)
         {
             targets ??= new ChangeTrackingList<VoiceAgentTransferTarget>();
 
@@ -1194,7 +1334,7 @@ namespace Azure.AI.Projects.Agents
                 additionalBinaryDataProperties: null,
                 VoiceAgentSystemToolName.Transfer,
                 description,
-                timeoutSeconds,
+                timeout,
                 requireHandoff,
                 targets.ToList());
         }
@@ -1223,29 +1363,29 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> The configured transfer routing policy. The model selects a target name, not destinations or routing settings. </summary>
         /// <param name="strategy"> The routing strategy. Current native Telephony transfer supports ACS sequential and random routing only. </param>
-        /// <param name="ringTimeoutSeconds"> The per-destination ring timeout in seconds, from 1 to 300. If omitted, the service defaults to 20 seconds. Must not exceed the tool's execution timeout. ACS allows at most 180 seconds. </param>
+        /// <param name="ringTimeout"> The per-destination ring timeout in seconds, from 1 to 300. If omitted, the service defaults to 20 seconds. Must not exceed the tool's execution timeout. ACS allows at most 180 seconds. </param>
         /// <returns> A new <see cref="Agents.VoiceAgentTransferRouting"/> instance for mocking. </returns>
-        public static VoiceAgentTransferRouting VoiceAgentTransferRouting(VoiceAgentTransferStrategy strategy = default, TimeSpan? ringTimeoutSeconds = default)
+        public static VoiceAgentTransferRouting VoiceAgentTransferRouting(VoiceAgentTransferStrategy strategy = default, TimeSpan? ringTimeout = default)
         {
-            return new VoiceAgentTransferRouting(strategy, ringTimeoutSeconds, additionalBinaryDataProperties: null);
+            return new VoiceAgentTransferRouting(strategy, ringTimeout, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Sends literal or templated keypad digits. </summary>
         /// <param name="description"> An optional description of the system tool. </param>
-        /// <param name="timeoutSeconds"> The execution timeout in seconds, from 1 to 300. If omitted, the service defaults to 60 seconds. </param>
+        /// <param name="timeout"> The execution timeout in seconds, from 1 to 300. If omitted, the service defaults to 60 seconds. </param>
         /// <returns> A new <see cref="Agents.VoiceAgentSendDtmfSystemTool"/> instance for mocking. </returns>
-        public static VoiceAgentSendDtmfSystemTool VoiceAgentSendDtmfSystemTool(string description = default, TimeSpan? timeoutSeconds = default)
+        public static VoiceAgentSendDtmfSystemTool VoiceAgentSendDtmfSystemTool(string description = default, TimeSpan? timeout = default)
         {
-            return new VoiceAgentSendDtmfSystemTool(VoiceAgentToolType.System, additionalBinaryDataProperties: null, VoiceAgentSystemToolName.SendDtmf, description, timeoutSeconds);
+            return new VoiceAgentSendDtmfSystemTool(VoiceAgentToolType.System, additionalBinaryDataProperties: null, VoiceAgentSystemToolName.SendDtmf, description, timeout);
         }
 
         /// <summary> Sends a text message from the Agent's SMS-capable number. </summary>
         /// <param name="description"> An optional description of the system tool. </param>
-        /// <param name="timeoutSeconds"> The execution timeout in seconds, from 1 to 300. If omitted, the service defaults to 60 seconds. </param>
+        /// <param name="timeout"> The execution timeout in seconds, from 1 to 300. If omitted, the service defaults to 60 seconds. </param>
         /// <returns> A new <see cref="Agents.VoiceAgentSendSmsSystemTool"/> instance for mocking. </returns>
-        public static VoiceAgentSendSmsSystemTool VoiceAgentSendSmsSystemTool(string description = default, TimeSpan? timeoutSeconds = default)
+        public static VoiceAgentSendSmsSystemTool VoiceAgentSendSmsSystemTool(string description = default, TimeSpan? timeout = default)
         {
-            return new VoiceAgentSendSmsSystemTool(VoiceAgentToolType.System, additionalBinaryDataProperties: null, VoiceAgentSystemToolName.SendSms, description, timeoutSeconds);
+            return new VoiceAgentSendSmsSystemTool(VoiceAgentToolType.System, additionalBinaryDataProperties: null, VoiceAgentSystemToolName.SendSms, description, timeout);
         }
 
         /// <summary> A reference to a Foundry toolbox, which is a versioned bundle of tools executed through its MCP endpoint. </summary>
@@ -1265,7 +1405,6 @@ namespace Azure.AI.Projects.Agents
         /// </summary>
         /// <param name="subagentType"> The subagent mode. </param>
         /// <returns> A new <see cref="Agents.VoiceAgentSubagentConfiguration"/> instance for mocking. </returns>
-        [Experimental("AAIP001")]
         public static VoiceAgentSubagentConfiguration VoiceAgentSubagentConfiguration(string subagentType = default)
         {
             return new UnknownVoiceAgentSubagentConfiguration(new VoiceAgentSubagentType(subagentType), additionalBinaryDataProperties: null);
@@ -1274,7 +1413,6 @@ namespace Azure.AI.Projects.Agents
         /// <summary> Configuration for referenced Foundry agents invoked as delegated background specialists. </summary>
         /// <param name="subagents"> The sibling Foundry text agents, in the same project, that this Voice Agent may consult. </param>
         /// <returns> A new <see cref="Agents.VoiceAgentDelegateSubagentConfig"/> instance for mocking. </returns>
-        [Experimental("AAIP001")]
         public static VoiceAgentDelegateSubagentConfig VoiceAgentDelegateSubagentConfig(IEnumerable<VoiceAgentSubagent> subagents = default)
         {
             subagents ??= new ChangeTrackingList<VoiceAgentSubagent>();
@@ -1356,7 +1494,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="handoffConditions"> Outgoing handoffs from this subagent. The containing subagent supplies each condition's source. The service permits at most 128 conditions across the entire Agent. </param>
         /// <returns> A new <see cref="Agents.InlineVoiceSubagent"/> instance for mocking. </returns>
         [Experimental("AAIP001")]
-        public static InlineVoiceSubagent InlineVoiceSubagent(string id = default, string displayDescription = default, string model = default, string instructions = default, bool? inheritBaseInstructions = default, IEnumerable<VoiceAgentTool> tools = default, BinaryData toolChoice = default, VoiceAgentVoiceConfig audioOutput = default, float? temperature = default, BinaryData maxResponseOutputTokens = default, VoiceAgentHandoffReasoningEffort? reasoningEffort = default, VoiceAgentHandoffVoiceAdaptation voiceAdaptation = default, VoiceAgentInterimResponseConfiguration interimResponse = default, bool? parallelToolCalls = default, IEnumerable<VoiceAgentHandoffCondition> handoffConditions = default)
+        public static InlineVoiceSubagent InlineVoiceSubagent(string id = default, string displayDescription = default, string model = default, string instructions = default, bool? inheritBaseInstructions = default, IEnumerable<VoiceAgentTool> tools = default, BinaryData toolChoice = default, VoiceAgentVoiceConfiguration audioOutput = default, float? temperature = default, BinaryData maxResponseOutputTokens = default, VoiceAgentHandoffReasoningEffort? reasoningEffort = default, VoiceAgentHandoffVoiceAdaptation voiceAdaptation = default, VoiceAgentInterimResponseConfiguration interimResponse = default, bool? parallelToolCalls = default, IEnumerable<VoiceAgentHandoffCondition> handoffConditions = default)
         {
             tools ??= new ChangeTrackingList<VoiceAgentTool>();
             handoffConditions ??= new ChangeTrackingList<VoiceAgentHandoffCondition>();
@@ -1813,11 +1951,58 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <summary> The LiveMCPToolInputParam. </summary>
+        /// <param name="serverLabel"> A label used to identify the MCP server. </param>
+        /// <param name="serverUrl"></param>
+        /// <param name="serverDescription"></param>
+        /// <param name="authorization"> This value is omitted from returned Live session data. </param>
+        /// <param name="headers"> This value is omitted from returned Live session data. </param>
+        /// <param name="allowedTools"></param>
+        /// <param name="requireApproval"></param>
+        /// <param name="connectorId"></param>
+        /// <param name="tunnelId"></param>
+        /// <param name="allowedCallers"></param>
+        /// <param name="deferLoading"></param>
         /// <returns> A new <see cref="Agents.LiveMCPToolInputParam"/> instance for mocking. </returns>
         [Experimental("AAIP001")]
-        public static LiveMCPToolInputParam LiveMCPToolInputParam()
+        public static LiveMCPToolInputParam LiveMCPToolInputParam(string serverLabel = default, Uri serverUrl = default, string serverDescription = default, string authorization = default, IDictionary<string, string> headers = default, BinaryData allowedTools = default, BinaryData requireApproval = default, string connectorId = default, string tunnelId = default, IEnumerable<LiveCallableToolAllowedCaller> allowedCallers = default, bool? deferLoading = default)
         {
-            return new LiveMCPToolInputParam("mcp", additionalBinaryDataProperties: null);
+            headers ??= new ChangeTrackingDictionary<string, string>();
+            allowedCallers ??= new ChangeTrackingList<LiveCallableToolAllowedCaller>();
+
+            return new LiveMCPToolInputParam(
+                "mcp",
+                serverLabel,
+                serverUrl,
+                serverDescription,
+                authorization,
+                headers,
+                allowedTools,
+                requireApproval,
+                connectorId,
+                tunnelId,
+                allowedCallers.ToList(),
+                deferLoading,
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The LiveMCPToolFilterParam. </summary>
+        /// <param name="toolNames"></param>
+        /// <param name="readOnly"></param>
+        /// <returns> A new <see cref="Agents.LiveMCPToolFilterParam"/> instance for mocking. </returns>
+        public static LiveMCPToolFilterParam LiveMCPToolFilterParam(IEnumerable<string> toolNames = default, bool? readOnly = default)
+        {
+            toolNames ??= new ChangeTrackingList<string>();
+
+            return new LiveMCPToolFilterParam(toolNames.ToList(), readOnly, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The LiveMCPRequireApprovalFilterParam. </summary>
+        /// <param name="always"></param>
+        /// <param name="never"></param>
+        /// <returns> A new <see cref="Agents.LiveMCPRequireApprovalFilterParam"/> instance for mocking. </returns>
+        public static LiveMCPRequireApprovalFilterParam LiveMCPRequireApprovalFilterParam(LiveMCPToolFilterParam always = default, LiveMCPToolFilterParam never = default)
+        {
+            return new LiveMCPRequireApprovalFilterParam(always, never, additionalBinaryDataProperties: null);
         }
 
         /// <summary> The LiveCustomToolInputParam. </summary>
@@ -2131,7 +2316,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary>
         /// The AgentEndpointAuthorizationScheme.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Agents.BotServiceAuthorizationScheme"/>, <see cref="Agents.BotServiceRbacAuthorizationScheme"/>, <see cref="Agents.BotServiceTenantAuthorizationScheme"/>, and <see cref="Agents.EntraAuthorizationScheme"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Agents.AccessBoundaryAuthorizationScheme"/>, <see cref="Agents.BotServiceAuthorizationScheme"/>, <see cref="Agents.BotServiceRbacAuthorizationScheme"/>, <see cref="Agents.BotServiceTenantAuthorizationScheme"/>, and <see cref="Agents.EntraAuthorizationScheme"/>.
         /// </summary>
         /// <param name="type"></param>
         /// <returns> A new <see cref="Agents.AgentEndpointAuthorizationScheme"/> instance for mocking. </returns>
@@ -2166,6 +2351,36 @@ namespace Azure.AI.Projects.Agents
         public static BotServiceTenantAuthorizationScheme BotServiceTenantAuthorizationScheme()
         {
             return new BotServiceTenantAuthorizationScheme(AgentEndpointAuthorizationSchemeType.BotServiceTenant, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary>
+        /// Authorizes inbound Activity Protocol messages using the Autopilot's instance read policy.
+        /// Supported only for M365 digital workers or agents published as Autopilots, with a native Activity Protocol endpoint.
+        /// Configure this scheme at creation with digital_worker_type set to m365, or after Autopilot publication.
+        /// It must be the sole authorization scheme, without legacy activity access_boundaries.
+        /// Channel authentication and the project tenant check still apply. This policy does not restrict outbound messages or chat recipients.
+        /// </summary>
+        /// <param name="read"> The policy for delivering inbound messages to the Autopilot. No write policy is supported. </param>
+        /// <returns> A new <see cref="Agents.AccessBoundaryAuthorizationScheme"/> instance for mocking. </returns>
+        [Experimental("AAIP001")]
+        public static AccessBoundaryAuthorizationScheme AccessBoundaryAuthorizationScheme(ReadAccessPolicy read = default)
+        {
+            return new AccessBoundaryAuthorizationScheme(AgentEndpointAuthorizationSchemeType.AccessBoundary, additionalBinaryDataProperties: null, read);
+        }
+
+        /// <summary> A conversation-independent policy for delivering inbound messages to an Autopilot. </summary>
+        /// <param name="respondsTo">
+        /// The senders allowed to prompt the Autopilot. Currently, only `allowlisted` is supported in requests: it uses the instance's existing interaction allowlist,
+        /// which implicitly includes the instance manager. An empty array denies user messages.
+        /// Trusted lifecycle events are not governed by this policy. Clients must handle unrecognized values in responses.
+        /// </param>
+        /// <returns> A new <see cref="Agents.ReadAccessPolicy"/> instance for mocking. </returns>
+        [Experimental("AAIP001")]
+        public static ReadAccessPolicy ReadAccessPolicy(IEnumerable<ReadAccessResponder> respondsTo = default)
+        {
+            respondsTo ??= new ChangeTrackingList<ReadAccessResponder>();
+
+            return new ReadAccessPolicy(respondsTo.ToList(), additionalBinaryDataProperties: null);
         }
 
         /// <summary> The AgentCard. </summary>
@@ -2648,13 +2863,15 @@ namespace Azure.AI.Projects.Agents
                 additionalBinaryDataProperties: null);
         }
 
-        /// <summary> Cumulative audio duration for a Live session. Values are totals for the session, not increments to sum across usage events. </summary>
-        /// <param name="seconds"> The cumulative Live audio duration in seconds. Do not sum this value across usage events. </param>
+        /// <summary> Cumulative billable duration for a Live session. Eligible WebRTC sessions also report the active and paused breakdown. Do not sum values across usage events. </summary>
+        /// <param name="seconds"> The cumulative billable duration in whole seconds. When present, the active and paused breakdown adds up to this total. </param>
+        /// <param name="activeSeconds"> The remaining billable seconds attributed to active audio and any unused prepaid duration. </param>
+        /// <param name="pausedSeconds"> Billable time attributed to paused inference at the configured rate, rounded down to whole seconds. </param>
         /// <returns> A new <see cref="Agents.LiveSessionUsage"/> instance for mocking. </returns>
         [Experimental("AAIP001")]
-        public static LiveSessionUsage LiveSessionUsage(double seconds = default)
+        public static LiveSessionUsage LiveSessionUsage(long seconds = default, long? activeSeconds = default, long? pausedSeconds = default)
         {
-            return new LiveSessionUsage(seconds, additionalBinaryDataProperties: null);
+            return new LiveSessionUsage(seconds, activeSeconds, pausedSeconds, additionalBinaryDataProperties: null);
         }
 
         /// <summary>
@@ -3604,7 +3821,7 @@ namespace Azure.AI.Projects.Agents
         /// <summary> An automatically provisioned container environment for a shell tool stored in a toolbox. </summary>
         /// <param name="fileIds"> An optional list of uploaded files to make available to your code. </param>
         /// <param name="memoryLimit"></param>
-        /// <param name="skills"> An optional list of skills referenced by id or inline data. </param>
+        /// <param name="skills"> An optional list of skills referenced by id or inline data. Across all inline skills in this list, decoded ZIP data must total at most 50 MiB and Base64 text must total at most 70,254,592 characters, including line breaks. Skill references do not count toward these limits. </param>
         /// <param name="networkPolicy"> The network access policy for the container. When omitted, the service defaults to disabled outbound network access. </param>
         /// <returns> A new <see cref="Agents.ToolboxShellContainerAutoEnvironment"/> instance for mocking. </returns>
         [Experimental("AAIP002")]
@@ -4137,7 +4354,6 @@ namespace Azure.AI.Projects.Agents
         /// <param name="defaultVersion"> The default version for the skill. Can be changed via updateSkill. </param>
         /// <param name="latestVersion"> The latest version for the skill. </param>
         /// <returns> A new <see cref="Agents.AgentsSkill"/> instance for mocking. </returns>
-        [Experimental("AAIP001")]
         public static AgentsSkill AgentsSkill(string id = default, string name = default, string description = default, DateTimeOffset createdAt = default, string defaultVersion = default, string latestVersion = default)
         {
             return new AgentsSkill(
@@ -4155,7 +4371,6 @@ namespace Azure.AI.Projects.Agents
         /// <param name="name"> The unique name of the skill. </param>
         /// <param name="deleted"> Whether the skill was successfully deleted. </param>
         /// <returns> A new <see cref="Agents.SkillDeletionResult"/> instance for mocking. </returns>
-        [Experimental("AAIP001")]
         public static SkillDeletionResult SkillDeletionResult(string id = default, string name = default, bool deleted = default)
         {
             return new SkillDeletionResult(id, name, deleted, additionalBinaryDataProperties: null);
@@ -4169,7 +4384,6 @@ namespace Azure.AI.Projects.Agents
         /// <param name="metadata"> Arbitrary key-value metadata for additional properties. </param>
         /// <param name="allowedTools"> List of pre-approved tools the skill may use. Experimental. </param>
         /// <returns> A new <see cref="Agents.SkillInlineContent"/> instance for mocking. </returns>
-        [Experimental("AAIP001")]
         public static SkillInlineContent SkillInlineContent(string description = default, string instructions = default, string license = default, string compatibility = default, IDictionary<string, string> metadata = default, IEnumerable<string> allowedTools = default)
         {
             metadata ??= new ChangeTrackingDictionary<string, string>();
@@ -4193,7 +4407,6 @@ namespace Azure.AI.Projects.Agents
         /// <param name="description"> A human-readable description of the skill version. </param>
         /// <param name="createdAt"> The Unix timestamp (seconds) when the skill version was created. </param>
         /// <returns> A new <see cref="Agents.SkillVersion"/> instance for mocking. </returns>
-        [Experimental("AAIP001")]
         public static SkillVersion SkillVersion(string id = default, string skillId = default, string name = default, string version = default, string description = default, DateTimeOffset createdAt = default)
         {
             return new SkillVersion(
@@ -4212,7 +4425,6 @@ namespace Azure.AI.Projects.Agents
         /// <param name="deleted"> Whether the skill version was successfully deleted. </param>
         /// <param name="version"> The version that was deleted. </param>
         /// <returns> A new <see cref="Agents.SkillVersionDeletionResult"/> instance for mocking. </returns>
-        [Experimental("AAIP001")]
         public static SkillVersionDeletionResult SkillVersionDeletionResult(string id = default, string name = default, bool deleted = default, string version = default)
         {
             return new SkillVersionDeletionResult(id, name, deleted, version, additionalBinaryDataProperties: null);
@@ -4526,15 +4738,17 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <summary> Configures the number, length, audio effects, and simulated user behavior of conversations. </summary>
+        /// <param name="simulatorType"> Simulator strategy used to drive the simulated user turns (`default` or `adversarial`). When set on a test case's `simulation_configuration`, overrides the run-level `default_simulation_configuration.simulator_type`. </param>
         /// <param name="maxTurnCount"> Hard limit on turns in each conversation. When omitted, the service defaults to 20. </param>
         /// <param name="conversationRepetitions"> Number of independent conversation repetitions for each test case. Defaults to 1 when not specified at either the data-source or test-case level. </param>
         /// <param name="desiredTurnCount"> Target number of turns in each conversation. The effective value cannot exceed the effective `max_num_turns`. When omitted, no target is set and the simulation model determines the conversation length dynamically from the scenario. </param>
         /// <param name="audioEffects"> Audio effects applied to voice conversation simulations. This property is ignored for text-only simulations. </param>
         /// <param name="userBehavior"> Conversation behavior of the simulated user. </param>
         /// <returns> A new <see cref="Agents.UserConversationSimulationConfiguration"/> instance for mocking. </returns>
-        public static UserConversationSimulationConfiguration UserConversationSimulationConfiguration(int? maxTurnCount = default, int? conversationRepetitions = default, int? desiredTurnCount = default, UserConversationSimulationAudioEffectsConfiguration audioEffects = default, UserConversationSimulationUserBehaviorConfiguration userBehavior = default)
+        public static UserConversationSimulationConfiguration UserConversationSimulationConfiguration(UserConversationSimulationSimulatorType? simulatorType = default, int? maxTurnCount = default, int? conversationRepetitions = default, int? desiredTurnCount = default, UserConversationSimulationAudioEffectsConfiguration audioEffects = default, UserConversationSimulationUserBehaviorConfiguration userBehavior = default)
         {
             return new UserConversationSimulationConfiguration(
+                simulatorType,
                 maxTurnCount,
                 conversationRepetitions,
                 desiredTurnCount,
@@ -5282,6 +5496,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Initial configuration for a Live session, including its model, conversation instructions, audio, and delegated task handling. </summary>
         /// <param name="model"></param>
+        /// <param name="safetyIdentifier"></param>
         /// <param name="instructions"></param>
         /// <param name="input"> Ordered text-only history supplied before startup. Supports developer, user, and assistant messages with one text part each; at most 128 messages and a configured rendered-token limit (8,192 by default). </param>
         /// <param name="audio"> Startup audio configuration. Only primary WebSockets accept audio.format; WebRTC and SIP negotiate their media format. Voice and format are immutable after startup. </param>
@@ -5291,13 +5506,14 @@ namespace Azure.AI.Projects.Agents
         /// <param name="client"> Startup-only capabilities for an untrusted frontend attached to a unified WebRTC session. Trusted sideband connections are unaffected. </param>
         /// <returns> A new <see cref="Agents.LiveSessionCreateParams"/> instance for mocking. </returns>
         [Experimental("AAIP001")]
-        public static LiveSessionCreateParams LiveSessionCreateParams(ModelIdsLive model = default, string instructions = default, IEnumerable<LiveInitialItem> input = default, LiveInitialSessionAudioParam audio = default, LiveSessionCreateParamsDelegation delegation = default, IEnumerable<LiveDecisionTriggerInputParam> triggers = default, bool? store = default, LiveClientConfigParam client = default)
+        public static LiveSessionCreateParams LiveSessionCreateParams(ModelIdsLive model = default, string safetyIdentifier = default, string instructions = default, IEnumerable<LiveInitialItem> input = default, LiveInitialSessionAudioParam audio = default, LiveSessionCreateParamsDelegation delegation = default, IEnumerable<LiveDecisionTriggerInputParam> triggers = default, bool? store = default, LiveClientConfigParam client = default)
         {
             input ??= new ChangeTrackingList<LiveInitialItem>();
             triggers ??= new ChangeTrackingList<LiveDecisionTriggerInputParam>();
 
             return new LiveSessionCreateParams(
                 model,
+                safetyIdentifier,
                 instructions,
                 input.ToList(),
                 audio,
@@ -5955,7 +6171,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary>
         /// An event sent by the Live API on a primary WebSocket or sideband connection.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Agents.LiveInputAudioAppend"/>, <see cref="Agents.LiveOutputAudioDelta"/>, <see cref="Agents.LiveServerEventLiveCommentaryAppended"/>, <see cref="Agents.LiveServerEventLiveDecisionEvent"/>, <see cref="Agents.LiveServerEventLiveDecisionItemCreated"/>, <see cref="Agents.LiveServerEventLiveDecisionItemDeleted"/>, <see cref="Agents.LiveServerEventLiveDelegationCreated"/>, <see cref="Agents.LiveServerEventLiveErrorEvent"/>, <see cref="Agents.LiveServerEventLiveInfoEvent"/>, <see cref="Agents.LiveServerEventLiveInputAudioMuted"/>, <see cref="Agents.LiveServerEventLiveInputAudioUnmuted"/>, <see cref="Agents.LiveServerEventLiveInputTranscriptDelta"/>, <see cref="Agents.LiveServerEventLiveInstructionsAppended"/>, <see cref="Agents.LiveServerEventLiveOutputAudioFixturePlayed"/>, <see cref="Agents.LiveServerEventLiveOutputAudioFixturePlaying"/>, <see cref="Agents.LiveServerEventLiveOutputTranscriptDelta"/>, <see cref="Agents.LiveServerEventLiveResponseEvent"/>, <see cref="Agents.LiveServerEventLiveSessionClosed"/>, <see cref="Agents.LiveServerEventLiveSessionStarted"/>, <see cref="Agents.LiveServerEventLiveSessionUpdated"/>, <see cref="Agents.LiveServerEventLiveSessionUsageUpdated"/>, <see cref="Agents.LiveServerEventLiveThinkingAppended"/>, <see cref="Agents.LiveServerEventLiveTransportAnswered"/>, <see cref="Agents.LiveServerEventLiveTransportDtmfReceived"/>, <see cref="Agents.LiveServerEventLiveTransportDtmfSent"/>, <see cref="Agents.LiveServerEventLiveTransportFailed"/>, and <see cref="Agents.LiveServerEventLiveTransportRinging"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Agents.LiveInputAudioAppend"/>, <see cref="Agents.LiveOutputAudioDelta"/>, <see cref="Agents.LiveServerEventLiveCommentaryAppended"/>, <see cref="Agents.LiveServerEventLiveDecisionEvent"/>, <see cref="Agents.LiveServerEventLiveDecisionItemCreated"/>, <see cref="Agents.LiveServerEventLiveDecisionItemDeleted"/>, <see cref="Agents.LiveServerEventLiveDelegationCreated"/>, <see cref="Agents.LiveServerEventLiveErrorEvent"/>, <see cref="Agents.LiveServerEventLiveInfoEvent"/>, <see cref="Agents.LiveServerEventLiveInputAudioMuted"/>, <see cref="Agents.LiveServerEventLiveInputAudioUnmuted"/>, <see cref="Agents.LiveServerEventLiveInputTranscriptDelta"/>, <see cref="Agents.LiveServerEventLiveInstructionsAppended"/>, <see cref="Agents.LiveServerEventLiveOutputAudioFixturePlayed"/>, <see cref="Agents.LiveServerEventLiveOutputAudioFixturePlaying"/>, <see cref="Agents.LiveServerEventLiveOutputTranscriptDelta"/>, <see cref="Agents.LiveServerEventLiveResponseEvent"/>, <see cref="Agents.LiveServerEventLiveSessionClosed"/>, <see cref="Agents.LiveServerEventLiveSessionPaused"/>, <see cref="Agents.LiveServerEventLiveSessionResumed"/>, <see cref="Agents.LiveServerEventLiveSessionStarted"/>, <see cref="Agents.LiveServerEventLiveSessionUpdated"/>, <see cref="Agents.LiveServerEventLiveSessionUsageUpdated"/>, <see cref="Agents.LiveServerEventLiveThinkingAppended"/>, <see cref="Agents.LiveServerEventLiveTransportAnswered"/>, <see cref="Agents.LiveServerEventLiveTransportDtmfReceived"/>, <see cref="Agents.LiveServerEventLiveTransportDtmfSent"/>, <see cref="Agents.LiveServerEventLiveTransportFailed"/>, and <see cref="Agents.LiveServerEventLiveTransportRinging"/>.
         /// </summary>
         /// <param name="type"></param>
         /// <returns> A new <see cref="Agents.LiveServerEvent"/> instance for mocking. </returns>
@@ -6005,6 +6221,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Live session resource reported to Foundry clients. GPT Live runs native client delegation for foundry_managed_agent sessions; Foundry reports the effective owner. </summary>
         /// <param name="model"></param>
+        /// <param name="safetyIdentifier"></param>
         /// <param name="instructions"></param>
         /// <param name="input"> Ordered text-only history supplied before startup. Supports developer, user, and assistant messages with one text part each; at most 128 messages and a configured rendered-token limit (8,192 by default). </param>
         /// <param name="audio"> Startup audio configuration. Only primary WebSockets accept audio.format; WebRTC and SIP negotiate their media format. Voice and format are immutable after startup. </param>
@@ -6016,13 +6233,14 @@ namespace Azure.AI.Projects.Agents
         /// <param name="delegation"> Delegation owner. foundry_managed_agent sessions report the pinned target, including the resolved agent_version. </param>
         /// <returns> A new <see cref="Agents.VoiceAgentLiveSessionResource"/> instance for mocking. </returns>
         [Experimental("AAIP001")]
-        public static VoiceAgentLiveSessionResource VoiceAgentLiveSessionResource(ModelIdsLive model = default, string instructions = default, IEnumerable<LiveInitialItem> input = default, LiveInitialSessionAudioParam audio = default, IEnumerable<LiveDecisionTriggerInputParam> triggers = default, bool? store = default, LiveClientConfigParam client = default, string id = default, long expiresAt = default, VoiceAgentLiveDelegation delegation = default)
+        public static VoiceAgentLiveSessionResource VoiceAgentLiveSessionResource(ModelIdsLive model = default, string safetyIdentifier = default, string instructions = default, IEnumerable<LiveInitialItem> input = default, LiveInitialSessionAudioParam audio = default, IEnumerable<LiveDecisionTriggerInputParam> triggers = default, bool? store = default, LiveClientConfigParam client = default, string id = default, long expiresAt = default, VoiceAgentLiveDelegation delegation = default)
         {
             input ??= new ChangeTrackingList<LiveInitialItem>();
             triggers ??= new ChangeTrackingList<LiveDecisionTriggerInputParam>();
 
             return new VoiceAgentLiveSessionResource(
                 model,
+                safetyIdentifier,
                 instructions,
                 input.ToList(),
                 audio,
@@ -6045,6 +6263,26 @@ namespace Azure.AI.Projects.Agents
         public static LiveServerEventLiveSessionUpdated LiveServerEventLiveSessionUpdated(string eventId = default, string clientEventId = default, VoiceAgentLiveSessionResource session = default)
         {
             return new LiveServerEventLiveSessionUpdated(LiveServerEventType.SessionUpdated, additionalBinaryDataProperties: null, eventId, clientEventId, session);
+        }
+
+        /// <summary> Sent when speech wakes inference and it is ready for audio in a Live WebRTC session. This occurs on the first wake and after each later wake. Delivered to the sideband and, when permitted by its event settings, the data channel. </summary>
+        /// <param name="eventId"> The unique ID of the Live server event. </param>
+        /// <param name="clientEventId"> The event_id of the client command associated with this server event, when supplied. </param>
+        /// <returns> A new <see cref="Agents.LiveServerEventLiveSessionResumed"/> instance for mocking. </returns>
+        [Experimental("AAIP001")]
+        public static LiveServerEventLiveSessionResumed LiveServerEventLiveSessionResumed(string eventId = default, string clientEventId = default)
+        {
+            return new LiveServerEventLiveSessionResumed(LiveServerEventType.SessionResumed, additionalBinaryDataProperties: null, eventId, clientEventId);
+        }
+
+        /// <summary> Sent when the idle timeout pauses inference in a Live WebRTC session. The WebRTC connection, sideband, and session ID persist. Delivered to the sideband and, when permitted by its event settings, the data channel. </summary>
+        /// <param name="eventId"> The unique ID of the Live server event. </param>
+        /// <param name="clientEventId"> The event_id of the client command associated with this server event, when supplied. </param>
+        /// <returns> A new <see cref="Agents.LiveServerEventLiveSessionPaused"/> instance for mocking. </returns>
+        [Experimental("AAIP001")]
+        public static LiveServerEventLiveSessionPaused LiveServerEventLiveSessionPaused(string eventId = default, string clientEventId = default)
+        {
+            return new LiveServerEventLiveSessionPaused(LiveServerEventType.SessionPaused, additionalBinaryDataProperties: null, eventId, clientEventId);
         }
 
         /// <summary> Acknowledges a session.input_audio.mute command. An independent input mute sends silence to the model and preserves sideband audio reflection. Fixture playback does not emit this event. </summary>
@@ -6682,6 +6920,37 @@ namespace Azure.AI.Projects.Agents
         public static LiveTransportCallError LiveTransportCallError(string code = default, string message = default, string @param = default)
         {
             return new LiveTransportCallError("call_error", code, message, @param, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The hosted agent definition. </summary>
+        /// <param name="contentFilterConfiguration"> Configuration for Responsible AI (RAI) content filtering and safety features. </param>
+        /// <param name="cpu"> The CPU configuration for the hosted agent. </param>
+        /// <param name="memory"> The memory configuration for the hosted agent. </param>
+        /// <param name="environmentVariables"> Environment variables to set in the hosted agent container. </param>
+        /// <param name="containerConfiguration"> Container-based deployment configuration. Provide this for image-based deployments. Mutually exclusive with code_configuration — the service validates that exactly one is set. </param>
+        /// <param name="versions"> The protocols that the agent supports for ingress communication. </param>
+        /// <param name="codeConfiguration"> Code-based deployment configuration. Provide this for code-based deployments. Mutually exclusive with container_configuration — the service validates that exactly one is set. </param>
+        /// <param name="telemetryConfig"> Optional customer-supplied telemetry configuration for exporting container logs, traces, and metrics. </param>
+        /// <param name="sessionConfiguration"> Optional session defaults (for example, the idle timeout) applied to sessions created for this agent version. </param>
+        /// <param name="enableMemorySnapshot"> Whether this agent version uses memory snapshots. Sessions for a snapshot-enabled version start from a snapshot of the agent's initialized process rather than starting the process from its image. Defaults to false. </param>
+        /// <returns> A new <see cref="Agents.HostedAgentDefinition"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static HostedAgentDefinition HostedAgentDefinition(ContentFilterConfiguration contentFilterConfiguration, string cpu, string memory, IDictionary<string, string> environmentVariables, ContainerConfiguration containerConfiguration, IEnumerable<ProtocolVersionRecord> versions, CodeConfiguration codeConfiguration, TelemetryConfiguration telemetryConfig, SessionConfiguration sessionConfiguration, bool? enableMemorySnapshot)
+        {
+            return HostedAgentDefinition(contentFilterConfiguration: contentFilterConfiguration, cpu: cpu, memory: memory, environmentVariables: environmentVariables, containerConfiguration: containerConfiguration, versions: versions, codeConfiguration: codeConfiguration, telemetryConfig: telemetryConfig, sessionConfiguration: sessionConfiguration, enableMemorySnapshot: enableMemorySnapshot, egressPolicy: default);
+        }
+
+        /// <summary> Configures the number, length, audio effects, and simulated user behavior of conversations. </summary>
+        /// <param name="maxTurnCount"> Hard limit on turns in each conversation. When omitted, the service defaults to 20. </param>
+        /// <param name="conversationRepetitions"> Number of independent conversation repetitions for each test case. Defaults to 1 when not specified at either the data-source or test-case level. </param>
+        /// <param name="desiredTurnCount"> Target number of turns in each conversation. The effective value cannot exceed the effective `max_num_turns`. When omitted, no target is set and the simulation model determines the conversation length dynamically from the scenario. </param>
+        /// <param name="audioEffects"> Audio effects applied to voice conversation simulations. This property is ignored for text-only simulations. </param>
+        /// <param name="userBehavior"> Conversation behavior of the simulated user. </param>
+        /// <returns> A new <see cref="Agents.UserConversationSimulationConfiguration"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static UserConversationSimulationConfiguration UserConversationSimulationConfiguration(int? maxTurnCount, int? conversationRepetitions, int? desiredTurnCount, UserConversationSimulationAudioEffectsConfiguration audioEffects, UserConversationSimulationUserBehaviorConfiguration userBehavior)
+        {
+            return UserConversationSimulationConfiguration(simulatorType: default, maxTurnCount: maxTurnCount, conversationRepetitions: conversationRepetitions, desiredTurnCount: desiredTurnCount, audioEffects: audioEffects, userBehavior: userBehavior);
         }
 
         /// <summary> A candidate generated by an optimization job. </summary>

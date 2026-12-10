@@ -4,6 +4,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.AI.Projects.Evaluation;
 
 namespace Azure.AI.Projects
 {
@@ -16,7 +17,7 @@ namespace Azure.AI.Projects
         /// <summary> Initializes a new instance of <see cref="ChatCompletionTool"/>. </summary>
         /// <param name="function"></param>
         /// <exception cref="ArgumentNullException"> <paramref name="function"/> is null. </exception>
-        public ChatCompletionTool(FunctionObject function)
+        public ChatCompletionTool(FunctionDefinition function)
         {
             Argument.AssertNotNull(function, nameof(function));
 
@@ -27,7 +28,7 @@ namespace Azure.AI.Projects
         /// <param name="type"> The type of the tool. Currently, only `function` is supported. </param>
         /// <param name="function"></param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ChatCompletionTool(string @type, FunctionObject function, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ChatCompletionTool(string @type, FunctionDefinition function, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Type = @type;
             Function = function;
@@ -38,6 +39,6 @@ namespace Azure.AI.Projects
         public string Type { get; } = "function";
 
         /// <summary> Gets or sets the Function. </summary>
-        public FunctionObject Function { get; set; }
+        public FunctionDefinition Function { get; set; }
     }
 }

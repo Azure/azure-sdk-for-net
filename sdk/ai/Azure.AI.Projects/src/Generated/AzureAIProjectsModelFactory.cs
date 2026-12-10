@@ -31,7 +31,7 @@ namespace Azure.AI.Projects
         /// <param name="priorities"> Analysis priorities. Omitted when not configured. </param>
         /// <param name="updatedAt"> The time when this monitor was last updated. </param>
         /// <returns> A new <see cref="Projects.AgentInsightMonitorListItem"/> instance for mocking. </returns>
-        public static AgentInsightMonitorListItem AgentInsightMonitorListItem(string id = default, string agentName = default, bool enabled = default, double runIntervalHours = default, string modelDeploymentName = default, DateTimeOffset? nextScheduledRunAt = default, AgentInsightEstimatedCost estimatedCost = default, AgentInsightSuspension suspension = default, AgentInsightPrioritiesRead priorities = default, DateTimeOffset updatedAt = default)
+        public static AgentInsightMonitorListItem AgentInsightMonitorListItem(string id = default, string agentName = default, bool enabled = default, double runIntervalHours = default, string modelDeploymentName = default, DateTimeOffset? nextScheduledRunAt = default, AgentInsightEstimatedCost estimatedCost = default, AgentInsightSuspension suspension = default, AgentInsightPrioritiesDetails priorities = default, DateTimeOffset updatedAt = default)
         {
             return new AgentInsightMonitorListItem(
                 id,
@@ -71,12 +71,12 @@ namespace Azure.AI.Projects
         /// <summary> Monitor analysis priorities returned by the service. </summary>
         /// <param name="categories"> Up to 20 distinct normalized category identifiers. Can include legacy names containing commas. Empty uses defaults. </param>
         /// <param name="instructions"> Analysis guidance. Omitted when unavailable. </param>
-        /// <returns> A new <see cref="Projects.AgentInsightPrioritiesRead"/> instance for mocking. </returns>
-        public static AgentInsightPrioritiesRead AgentInsightPrioritiesRead(IEnumerable<string> categories = default, string instructions = default)
+        /// <returns> A new <see cref="Projects.AgentInsightPrioritiesDetails"/> instance for mocking. </returns>
+        public static AgentInsightPrioritiesDetails AgentInsightPrioritiesDetails(IEnumerable<string> categories = default, string instructions = default)
         {
             categories ??= new ChangeTrackingList<string>();
 
-            return new AgentInsightPrioritiesRead(categories.ToList(), instructions, additionalBinaryDataProperties: null);
+            return new AgentInsightPrioritiesDetails(categories.ToList(), instructions, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Monitor analysis priorities. </summary>
@@ -103,7 +103,7 @@ namespace Azure.AI.Projects
         /// <param name="priorities"> Analysis priorities. Omitted when not configured. </param>
         /// <param name="updatedAt"> The time when this monitor was last updated. </param>
         /// <returns> A new <see cref="Projects.AgentInsightMonitor"/> instance for mocking. </returns>
-        public static AgentInsightMonitor AgentInsightMonitor(string id = default, string agentName = default, bool enabled = default, double runIntervalHours = default, string modelDeploymentName = default, DateTimeOffset? nextScheduledRunAt = default, AgentInsightEstimatedCost estimatedCost = default, AgentInsightSuspension suspension = default, AgentInsightSummary agentSummary = default, AgentInsightPrioritiesRead priorities = default, DateTimeOffset updatedAt = default)
+        public static AgentInsightMonitor AgentInsightMonitor(string id = default, string agentName = default, bool enabled = default, double runIntervalHours = default, string modelDeploymentName = default, DateTimeOffset? nextScheduledRunAt = default, AgentInsightEstimatedCost estimatedCost = default, AgentInsightSuspension suspension = default, AgentInsightSummary agentSummary = default, AgentInsightPrioritiesDetails priorities = default, DateTimeOffset updatedAt = default)
         {
             return new AgentInsightMonitor(
                 id,
@@ -372,7 +372,7 @@ namespace Azure.AI.Projects
         /// <param name="details"> An array of details about specific errors that led to this reported error. </param>
         /// <param name="innererror"> An object containing more specific information than the current object about the error. </param>
         /// <returns> A new <see cref="Projects.ProjectsError"/> instance for mocking. </returns>
-        public static ProjectsError ProjectsError(string code = default, string message = default, string target = default, IEnumerable<ProjectsError> details = default, InnerError innererror = default)
+        public static ProjectsError ProjectsError(string code = default, string message = default, string target = default, IEnumerable<ProjectsError> details = default, ProjectsInnerError innererror = default)
         {
             details ??= new ChangeTrackingList<ProjectsError>();
 
@@ -388,10 +388,10 @@ namespace Azure.AI.Projects
         /// <summary> An object containing more specific information about the error. As per Azure REST API guidelines - https://aka.ms/AzureRestApiGuidelines#handling-errors. </summary>
         /// <param name="code"> One of a server-defined set of error codes. </param>
         /// <param name="innererror"> Inner error. </param>
-        /// <returns> A new <see cref="Projects.InnerError"/> instance for mocking. </returns>
-        public static InnerError InnerError(string code = default, InnerError innererror = default)
+        /// <returns> A new <see cref="Projects.ProjectsInnerError"/> instance for mocking. </returns>
+        public static ProjectsInnerError ProjectsInnerError(string code = default, ProjectsInnerError innererror = default)
         {
-            return new InnerError(code, innererror, additionalBinaryDataProperties: null);
+            return new ProjectsInnerError(code, innererror, additionalBinaryDataProperties: null);
         }
 
         /// <summary>
@@ -990,9 +990,9 @@ namespace Azure.AI.Projects
         /// </param>
         /// <param name="endsAt"> Unix timestamp (in seconds) marking the end of the trace query window. Defaults to the current time. </param>
         /// <param name="maxTraces"> Sampling limit applied to traces retrieved for evaluation. </param>
-        /// <param name="ingestionDelaySeconds"> The delay to apply for ingestion when querying traces. </param>
+        /// <param name="ingestionDelay"> The delay to apply for ingestion when querying traces. </param>
         /// <returns> A new <see cref="Projects.TracesEvalRunDataSource"/> instance for mocking. </returns>
-        public static TracesEvalRunDataSource TracesEvalRunDataSource(IEnumerable<string> traceIds = default, IEnumerable<string> conversationIds = default, string agentId = default, string agentName = default, int? lookbackHours = default, DateTimeOffset? endsAt = default, int? maxTraces = default, TimeSpan? ingestionDelaySeconds = default)
+        public static TracesEvalRunDataSource TracesEvalRunDataSource(IEnumerable<string> traceIds = default, IEnumerable<string> conversationIds = default, string agentId = default, string agentName = default, int? lookbackHours = default, DateTimeOffset? endsAt = default, int? maxTraces = default, TimeSpan? ingestionDelay = default)
         {
             traceIds ??= new ChangeTrackingList<string>();
             conversationIds ??= new ChangeTrackingList<string>();
@@ -1007,7 +1007,7 @@ namespace Azure.AI.Projects
                 lookbackHours,
                 endsAt,
                 maxTraces,
-                ingestionDelaySeconds);
+                ingestionDelay);
         }
 
         /// <summary>
@@ -1032,10 +1032,10 @@ namespace Azure.AI.Projects
         /// </param>
         /// <param name="endsAt"> Unix timestamp (in seconds) marking the end of the trace query window. Defaults to the current time. </param>
         /// <param name="maxTraces"> Sampling limit applied to traces retrieved for evaluation. </param>
-        /// <param name="ingestionDelaySeconds"> The delay to apply for ingestion when querying traces. </param>
+        /// <param name="ingestionDelay"> The delay to apply for ingestion when querying traces. </param>
         /// <returns> A new <see cref="Projects.TracesPreviewEvalRunDataSource"/> instance for mocking. </returns>
         [Experimental("AAIP001")]
-        public static TracesPreviewEvalRunDataSource TracesPreviewEvalRunDataSource(IEnumerable<string> traceIds = default, IEnumerable<string> conversationIds = default, string agentId = default, string agentName = default, int? lookbackHours = default, DateTimeOffset? endsAt = default, int? maxTraces = default, TimeSpan? ingestionDelaySeconds = default)
+        public static TracesPreviewEvalRunDataSource TracesPreviewEvalRunDataSource(IEnumerable<string> traceIds = default, IEnumerable<string> conversationIds = default, string agentId = default, string agentName = default, int? lookbackHours = default, DateTimeOffset? endsAt = default, int? maxTraces = default, TimeSpan? ingestionDelay = default)
         {
             traceIds ??= new ChangeTrackingList<string>();
             conversationIds ??= new ChangeTrackingList<string>();
@@ -1050,7 +1050,7 @@ namespace Azure.AI.Projects
                 lookbackHours,
                 endsAt,
                 maxTraces,
-                ingestionDelaySeconds);
+                ingestionDelay);
         }
 
         /// <summary>
@@ -1097,7 +1097,10 @@ namespace Azure.AI.Projects
 
         /// <summary> A trace source that selects traces by agent reference with time-based filtering. </summary>
         /// <param name="agentId"> The identifier of the agent to filter traces by. </param>
-        /// <param name="agentName"> The name of the agent to filter traces by. </param>
+        /// <param name="agentName">
+        /// The name of the agent to filter traces by.
+        /// When omitted and the evaluation's `testing_criteria` references a rubric evaluator generated from an agent source (`generation_agent_source`), the service automatically infers `agent_name` from that rubric evaluator.
+        /// </param>
         /// <param name="agentVersion"> The version of the agent to filter traces by. </param>
         /// <param name="startsAt"> Start time for the trace query window, expressed as a Unix timestamp (seconds). </param>
         /// <param name="endsAt"> End time for the trace query window, expressed as a Unix timestamp (seconds). </param>
@@ -1191,72 +1194,6 @@ namespace Azure.AI.Projects
             return new UserConversationSimulationInlineTestCasesSource("inline_user_conversation_simulation", testCases.ToList(), additionalBinaryDataProperties: null);
         }
 
-        /// <summary> Defines one test scenario. Simulation configuration properties specified here override the corresponding data-source defaults. </summary>
-        /// <param name="testCaseId"> Identifier for the test case. When omitted, the service generates a random identifier. </param>
-        /// <param name="testCaseCategory"> Category used to group related test cases. When omitted, the service leaves the category null. </param>
-        /// <param name="testCaseDescription"> Scenario, simulated user goal, and behavioral constraints that guide the conversation. The length must be from 1 through 2,500 characters. </param>
-        /// <param name="simulationConfiguration"> Configuration for conversations generated from this test case. Each specified property overrides the corresponding property in `default_simulation_configuration`. </param>
-        /// <returns> A new <see cref="Projects.UserConversationSimulationTestCase"/> instance for mocking. </returns>
-        public static UserConversationSimulationTestCase UserConversationSimulationTestCase(string testCaseId = default, string testCaseCategory = default, string testCaseDescription = default, UserConversationSimulationConfiguration simulationConfiguration = default)
-        {
-            return new UserConversationSimulationTestCase(testCaseId, testCaseCategory, testCaseDescription, simulationConfiguration, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Configures the number, length, audio effects, and simulated user behavior of conversations. </summary>
-        /// <param name="maxNumTurns"> Hard limit on turns in each conversation. When omitted, the service defaults to 20. </param>
-        /// <param name="conversationRepetitions"> Number of independent conversation repetitions for each test case. Defaults to 1 when not specified at either the data-source or test-case level. </param>
-        /// <param name="desiredNumTurns"> Target number of turns in each conversation. The effective value cannot exceed the effective `max_num_turns`. When omitted, no target is set and the simulation model determines the conversation length dynamically from the scenario. </param>
-        /// <param name="audioEffects"> Audio effects applied to voice conversation simulations. This property is ignored for text-only simulations. </param>
-        /// <param name="userBehavior"> Conversation behavior of the simulated user. </param>
-        /// <returns> A new <see cref="Projects.UserConversationSimulationConfiguration"/> instance for mocking. </returns>
-        public static UserConversationSimulationConfiguration UserConversationSimulationConfiguration(int? maxNumTurns = default, int? conversationRepetitions = default, int? desiredNumTurns = default, UserConversationSimulationAudioEffectsConfiguration audioEffects = default, UserConversationSimulationUserBehaviorConfiguration userBehavior = default)
-        {
-            return new UserConversationSimulationConfiguration(
-                maxNumTurns,
-                conversationRepetitions,
-                desiredNumTurns,
-                audioEffects,
-                userBehavior,
-                additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Configures effects applied to simulated conversation audio. </summary>
-        /// <param name="effects"> Effects to apply to simulated audio. </param>
-        /// <param name="volumePercentage"> Volume of the configured audio effects, as a percentage from 1 through 100. When omitted, the service defaults to 15. </param>
-        /// <returns> A new <see cref="Projects.UserConversationSimulationAudioEffectsConfiguration"/> instance for mocking. </returns>
-        public static UserConversationSimulationAudioEffectsConfiguration UserConversationSimulationAudioEffectsConfiguration(IEnumerable<UserConversationSimulationAudioEffect> effects = default, int? volumePercentage = default)
-        {
-            effects ??= new ChangeTrackingList<UserConversationSimulationAudioEffect>();
-
-            return new UserConversationSimulationAudioEffectsConfiguration(effects.ToList(), volumePercentage, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Configures conversation behavior for the simulated user. </summary>
-        /// <param name="interruption"> Configures how the simulated user interrupts the target while it is speaking. Omit to disable interruption. </param>
-        /// <returns> A new <see cref="Projects.UserConversationSimulationUserBehaviorConfiguration"/> instance for mocking. </returns>
-        public static UserConversationSimulationUserBehaviorConfiguration UserConversationSimulationUserBehaviorConfiguration(UserConversationSimulationInterruptionConfiguration interruption = default)
-        {
-            return new UserConversationSimulationUserBehaviorConfiguration(interruption, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary>
-        /// Configuration for simulated user interruption behavior.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Projects.UserConversationSimulationDefaultInterruptionConfiguration"/>.
-        /// </summary>
-        /// <param name="type"> The interruption type. </param>
-        /// <returns> A new <see cref="Projects.UserConversationSimulationInterruptionConfiguration"/> instance for mocking. </returns>
-        public static UserConversationSimulationInterruptionConfiguration UserConversationSimulationInterruptionConfiguration(string @type = default)
-        {
-            return new UnknownUserConversationSimulationInterruptionConfiguration(@type, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Configures the default interruption behavior for the simulated user. </summary>
-        /// <returns> A new <see cref="Projects.UserConversationSimulationDefaultInterruptionConfiguration"/> instance for mocking. </returns>
-        public static UserConversationSimulationDefaultInterruptionConfiguration UserConversationSimulationDefaultInterruptionConfiguration()
-        {
-            return new UserConversationSimulationDefaultInterruptionConfiguration("default", additionalBinaryDataProperties: null);
-        }
-
         /// <summary>
         /// Base class for targets with discriminator support.
         /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Evaluation.AzureAIAgentTarget"/> and <see cref="Evaluation.AzureAIModelTarget"/>.
@@ -1311,36 +1248,6 @@ namespace Azure.AI.Projects
         public static ToolDescription ToolDescription(string name = default, string description = default)
         {
             return new ToolDescription(name, description, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Configures the model that plays the simulated user. This model is separate from the evaluated `target`. </summary>
-        /// <param name="model"> Model deployment that generates simulated user turns, in the format `{connectionName}/modelDeploymentName`. </param>
-        /// <param name="samplingParams"> Sampling parameters applied when the simulation model produces user turns. </param>
-        /// <param name="voiceModel"> Voice configuration used to convert simulated user text to speech. Currently, only Azure standard voices are supported. Omit for text-only simulation. </param>
-        /// <returns> A new <see cref="Projects.EvaluationModelConfiguration"/> instance for mocking. </returns>
-        public static EvaluationModelConfiguration EvaluationModelConfiguration(string model = default, ModelSamplingParams samplingParams = default, EvaluationVoiceModelConfiguration voiceModel = default)
-        {
-            return new EvaluationModelConfiguration(model, samplingParams, voiceModel, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary>
-        /// Voice configuration used to convert text to speech for evaluation through the Voice Live endpoint.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Projects.EvaluationAzureStandardVoiceModelConfiguration"/>.
-        /// </summary>
-        /// <param name="type"> The voice kind. </param>
-        /// <returns> A new <see cref="Projects.EvaluationVoiceModelConfiguration"/> instance for mocking. </returns>
-        public static EvaluationVoiceModelConfiguration EvaluationVoiceModelConfiguration(string @type = default)
-        {
-            return new UnknownEvaluationVoiceModelConfiguration(@type, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Configures an Azure standard neural voice used to convert text to speech for evaluation through the Voice Live endpoint. </summary>
-        /// <param name="name"> The Azure neural voice name. </param>
-        /// <param name="temperature"> The synthesis temperature, from 0 to 1. When omitted, the service defaults to the underlying voice model's default temperature. </param>
-        /// <returns> A new <see cref="Projects.EvaluationAzureStandardVoiceModelConfiguration"/> instance for mocking. </returns>
-        public static EvaluationAzureStandardVoiceModelConfiguration EvaluationAzureStandardVoiceModelConfiguration(string name = default, float? temperature = default)
-        {
-            return new EvaluationAzureStandardVoiceModelConfiguration("azure-standard", additionalBinaryDataProperties: null, name, temperature);
         }
 
         /// <summary> Configures default conversation behavior and optional run-wide persistence of generated conversations. </summary>
@@ -1415,7 +1322,7 @@ namespace Azure.AI.Projects
         /// <param name="target"> The target configuration for the evaluation. </param>
         /// <param name="itemGenerationParams"> The parameters for item generation. </param>
         /// <returns> A new <see cref="Projects.TargetCompletionEvalRunDataSource"/> instance for mocking. </returns>
-        public static TargetCompletionEvalRunDataSource TargetCompletionEvalRunDataSource(CreateEvalCompletionsRunDataSourceInputMessagesItemReference inputMessages = default, BinaryData source = default, EvaluationTarget target = default, ItemGenerationParams itemGenerationParams = default)
+        public static TargetCompletionEvalRunDataSource TargetCompletionEvalRunDataSource(CompletionsEvalRunInputMessagesItemReference inputMessages = default, BinaryData source = default, EvaluationTarget target = default, ItemGenerationConfiguration itemGenerationParams = default)
         {
             return new TargetCompletionEvalRunDataSource(
                 "azure_ai_target_completions",
@@ -1426,24 +1333,24 @@ namespace Azure.AI.Projects
                 itemGenerationParams);
         }
 
-        /// <summary> The CreateEvalCompletionsRunDataSourceInputMessagesItemReference. </summary>
+        /// <summary> The CompletionsEvalRunInputMessagesItemReference. </summary>
         /// <param name="itemReference"></param>
-        /// <returns> A new <see cref="Projects.CreateEvalCompletionsRunDataSourceInputMessagesItemReference"/> instance for mocking. </returns>
-        public static CreateEvalCompletionsRunDataSourceInputMessagesItemReference CreateEvalCompletionsRunDataSourceInputMessagesItemReference(string itemReference = default)
+        /// <returns> A new <see cref="Evaluation.CompletionsEvalRunInputMessagesItemReference"/> instance for mocking. </returns>
+        public static CompletionsEvalRunInputMessagesItemReference CompletionsEvalRunInputMessagesItemReference(string itemReference = default)
         {
-            return new CreateEvalCompletionsRunDataSourceInputMessagesItemReference("item_reference", itemReference, additionalBinaryDataProperties: null);
+            return new CompletionsEvalRunInputMessagesItemReference("item_reference", itemReference, additionalBinaryDataProperties: null);
         }
 
         /// <summary>
         /// Configures how the service prepares input items for an evaluation run before applying testing criteria.
         /// Depending on `type`, preparation can generate new inputs, retrieve existing responses, transform source data, or simulate conversations. Each `type` selects a workflow-specific model with the parameters required by that preparation workflow. These parameters do not define the evaluated target or the testing criteria.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Projects.RedTeamItemGenerationParams"/>, <see cref="Projects.RedTeamSeedPromptsItemGenerationParams"/>, <see cref="Projects.RedTeamTaxonomyItemGenerationParams"/>, <see cref="Projects.ResponseRetrievalItemGenerationParams"/>, <see cref="Projects.SyntheticDataGenerationItemGenerationParams"/>, and <see cref="Projects.TargetCompletionItemGenerationParams"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Projects.RedTeamItemGenerationParams"/>, <see cref="Projects.RedTeamSeedPromptsItemGenerationParams"/>, <see cref="Projects.RedTeamTaxonomyItemGenerationParams"/>, <see cref="Projects.ResponseRetrievalItemGenerationConfiguration"/>, <see cref="Projects.SyntheticDataItemGenerationConfiguration"/>, and <see cref="Projects.TargetCompletionItemGenerationConfiguration"/>.
         /// </summary>
         /// <param name="type"> Preparation workflow to use. This discriminator determines which additional parameters are available. </param>
-        /// <returns> A new <see cref="Projects.ItemGenerationParams"/> instance for mocking. </returns>
-        public static ItemGenerationParams ItemGenerationParams(string @type = default)
+        /// <returns> A new <see cref="Projects.ItemGenerationConfiguration"/> instance for mocking. </returns>
+        public static ItemGenerationConfiguration ItemGenerationConfiguration(string @type = default)
         {
-            return new UnknownItemGenerationParams(new ItemGenerationParamsType(@type), additionalBinaryDataProperties: null);
+            return new UnknownItemGenerationConfiguration(new ItemGenerationParamsType(@type), additionalBinaryDataProperties: null);
         }
 
         /// <summary> Represents the parameters for red team item generation. </summary>
@@ -1499,12 +1406,12 @@ namespace Azure.AI.Projects
         /// The `azure_ai_responses` data source supports `file_content` only;
         /// providing a `file_id` results in a `400 Bad Request` response.
         /// </param>
-        /// <returns> A new <see cref="Projects.ResponseRetrievalItemGenerationParams"/> instance for mocking. </returns>
-        public static ResponseRetrievalItemGenerationParams ResponseRetrievalItemGenerationParams(int maxNumTurns = default, IDictionary<string, string> dataMapping = default, BinaryData source = default)
+        /// <returns> A new <see cref="Projects.ResponseRetrievalItemGenerationConfiguration"/> instance for mocking. </returns>
+        public static ResponseRetrievalItemGenerationConfiguration ResponseRetrievalItemGenerationConfiguration(int maxNumTurns = default, IDictionary<string, string> dataMapping = default, BinaryData source = default)
         {
             dataMapping ??= new ChangeTrackingDictionary<string, string>();
 
-            return new ResponseRetrievalItemGenerationParams(ItemGenerationParamsType.ResponseRetrieval, additionalBinaryDataProperties: null, maxNumTurns, dataMapping, source);
+            return new ResponseRetrievalItemGenerationConfiguration(ItemGenerationParamsType.ResponseRetrieval, additionalBinaryDataProperties: null, maxNumTurns, dataMapping, source);
         }
 
         /// <summary> Represents the parameters for synthetic data generation item generation. </summary>
@@ -1514,12 +1421,12 @@ namespace Azure.AI.Projects
         /// <param name="outputDatasetName"> The name of the output dataset where generated synthetic data will be stored. If not provided, service generates dataset name automatically. </param>
         /// <param name="outputDatasetId"> The identifier of the output dataset where generated synthetic data is stored. The generated data is a jsonl file with columns id, query and test_description. </param>
         /// <param name="sources"> The optional seed data content source files for data generation. </param>
-        /// <returns> A new <see cref="Projects.SyntheticDataGenerationItemGenerationParams"/> instance for mocking. </returns>
-        public static SyntheticDataGenerationItemGenerationParams SyntheticDataGenerationItemGenerationParams(int samplesCount = default, string prompt = default, string modelDeploymentName = default, string outputDatasetName = default, string outputDatasetId = default, IEnumerable<EvalJsonlFileIdSource> sources = default)
+        /// <returns> A new <see cref="Projects.SyntheticDataItemGenerationConfiguration"/> instance for mocking. </returns>
+        public static SyntheticDataItemGenerationConfiguration SyntheticDataItemGenerationConfiguration(int samplesCount = default, string prompt = default, string modelDeploymentName = default, string outputDatasetName = default, string outputDatasetId = default, IEnumerable<EvalJsonlFileIdSource> sources = default)
         {
             sources ??= new ChangeTrackingList<EvalJsonlFileIdSource>();
 
-            return new SyntheticDataGenerationItemGenerationParams(
+            return new SyntheticDataItemGenerationConfiguration(
                 ItemGenerationParamsType.SyntheticDataGeneration,
                 additionalBinaryDataProperties: null,
                 samplesCount,
@@ -1535,10 +1442,10 @@ namespace Azure.AI.Projects
         /// See [simulate conversations](https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/cloud-evaluation-simulate-conversations?tabs=python).
         /// </summary>
         /// <param name="maxConcurrency"> The maximum number of target completions to execute concurrently. The services defaults to 1 if a value is not specified by the caller, which invokes the target sequentially. </param>
-        /// <returns> A new <see cref="Projects.TargetCompletionItemGenerationParams"/> instance for mocking. </returns>
-        public static TargetCompletionItemGenerationParams TargetCompletionItemGenerationParams(int? maxConcurrency = default)
+        /// <returns> A new <see cref="Projects.TargetCompletionItemGenerationConfiguration"/> instance for mocking. </returns>
+        public static TargetCompletionItemGenerationConfiguration TargetCompletionItemGenerationConfiguration(int? maxConcurrency = default)
         {
-            return new TargetCompletionItemGenerationParams(ItemGenerationParamsType.TargetCompletion, additionalBinaryDataProperties: null, maxConcurrency);
+            return new TargetCompletionItemGenerationConfiguration(ItemGenerationParamsType.TargetCompletion, additionalBinaryDataProperties: null, maxConcurrency);
         }
 
         /// <summary> Configures a scheduled evaluation of dataset inputs. </summary>
@@ -1553,37 +1460,37 @@ namespace Azure.AI.Projects
 
         /// <summary> JsonlRunDataSource. </summary>
         /// <param name="source"> Determines what populates the `item` namespace in the data source. </param>
-        /// <returns> A new <see cref="Projects.CreateEvalJsonlRunDataSource"/> instance for mocking. </returns>
-        public static CreateEvalJsonlRunDataSource CreateEvalJsonlRunDataSource(BinaryData source = default)
+        /// <returns> A new <see cref="Evaluation.JsonlEvalRunDataSource"/> instance for mocking. </returns>
+        public static JsonlEvalRunDataSource JsonlEvalRunDataSource(BinaryData source = default)
         {
-            return new CreateEvalJsonlRunDataSource("jsonl", source, additionalBinaryDataProperties: null);
+            return new JsonlEvalRunDataSource("jsonl", source, additionalBinaryDataProperties: null);
         }
 
         /// <summary> CompletionsRunDataSource. </summary>
         /// <param name="inputMessages"> Used when sampling from a model. Dictates the structure of the messages passed into the model. Can either be a reference to a prebuilt trajectory (ie, `item.input_trajectory`), or a template with variable references to the `item` namespace. </param>
-        /// <param name="samplingParams"></param>
-        /// <param name="model"> The name of the model to use for generating completions (e.g. "o3-mini"). </param>
+        /// <param name="samplingParameters"></param>
+        /// <param name="model"> The model to use to sample outputs with the Chat Completions API. </param>
         /// <param name="source"> Determines what populates the `item` namespace in this run's data source. </param>
-        /// <returns> A new <see cref="Projects.CreateEvalCompletionsRunDataSource"/> instance for mocking. </returns>
-        public static CreateEvalCompletionsRunDataSource CreateEvalCompletionsRunDataSource(BinaryData inputMessages = default, CreateEvalCompletionsRunDataSourceSamplingParams samplingParams = default, string model = default, BinaryData source = default)
+        /// <returns> A new <see cref="Evaluation.CompletionsEvalRunDataSource"/> instance for mocking. </returns>
+        public static CompletionsEvalRunDataSource CompletionsEvalRunDataSource(BinaryData inputMessages = default, CompletionsEvalRunSamplingParameters samplingParameters = default, string model = default, BinaryData source = default)
         {
-            return new CreateEvalCompletionsRunDataSource(
+            return new CompletionsEvalRunDataSource(
                 "completions",
                 inputMessages,
-                samplingParams,
+                samplingParameters,
                 model,
                 source,
                 additionalBinaryDataProperties: null);
         }
 
-        /// <summary> The CreateEvalCompletionsRunDataSourceInputMessagesTemplate. </summary>
+        /// <summary> The CompletionsEvalRunInputMessagesTemplate. </summary>
         /// <param name="template"></param>
-        /// <returns> A new <see cref="Projects.CreateEvalCompletionsRunDataSourceInputMessagesTemplate"/> instance for mocking. </returns>
-        public static CreateEvalCompletionsRunDataSourceInputMessagesTemplate CreateEvalCompletionsRunDataSourceInputMessagesTemplate(IEnumerable<BinaryData> template = default)
+        /// <returns> A new <see cref="Evaluation.CompletionsEvalRunInputMessagesTemplate"/> instance for mocking. </returns>
+        public static CompletionsEvalRunInputMessagesTemplate CompletionsEvalRunInputMessagesTemplate(IEnumerable<BinaryData> template = default)
         {
             template ??= new ChangeTrackingList<BinaryData>();
 
-            return new CreateEvalCompletionsRunDataSourceInputMessagesTemplate("template", template.ToList(), additionalBinaryDataProperties: null);
+            return new CompletionsEvalRunInputMessagesTemplate("template", template.ToList(), additionalBinaryDataProperties: null);
         }
 
         /// <summary> Eval message object. </summary>
@@ -1593,13 +1500,13 @@ namespace Azure.AI.Projects
         /// </param>
         /// <param name="content"></param>
         /// <param name="type"> The type of the message input. Always `message`. </param>
-        /// <returns> A new <see cref="Projects.EvalItem"/> instance for mocking. </returns>
-        public static EvalItem EvalItem(CreateEvalResponsesRunDataSourceInputMessagesTemplateTemplateRole role = default, BinaryData content = default, EvalItemType? @type = default)
+        /// <returns> A new <see cref="Evaluation.EvalMessage"/> instance for mocking. </returns>
+        public static EvalMessage EvalMessage(CreateEvalResponsesRunDataSourceInputMessagesTemplateTemplateRole role = default, BinaryData content = default, EvalMessageType? @type = default)
         {
-            return new EvalItem(role, content, @type, additionalBinaryDataProperties: null);
+            return new EvalMessage(role, content, @type, additionalBinaryDataProperties: null);
         }
 
-        /// <summary> The CreateEvalCompletionsRunDataSourceSamplingParams. </summary>
+        /// <summary> The CompletionsEvalRunSamplingParameters. </summary>
         /// <param name="reasoningEffort"></param>
         /// <param name="temperature"></param>
         /// <param name="maxCompletionTokens"></param>
@@ -1607,12 +1514,12 @@ namespace Azure.AI.Projects
         /// <param name="seed"></param>
         /// <param name="responseFormat"></param>
         /// <param name="tools"></param>
-        /// <returns> A new <see cref="Projects.CreateEvalCompletionsRunDataSourceSamplingParams"/> instance for mocking. </returns>
-        public static CreateEvalCompletionsRunDataSourceSamplingParams CreateEvalCompletionsRunDataSourceSamplingParams(ReasoningEffort? reasoningEffort = default, double? temperature = default, long? maxCompletionTokens = default, double? topP = default, long? seed = default, BinaryData responseFormat = default, IEnumerable<ChatCompletionTool> tools = default)
+        /// <returns> A new <see cref="Evaluation.CompletionsEvalRunSamplingParameters"/> instance for mocking. </returns>
+        public static CompletionsEvalRunSamplingParameters CompletionsEvalRunSamplingParameters(ReasoningEffort? reasoningEffort = default, double? temperature = default, long? maxCompletionTokens = default, double? topP = default, long? seed = default, BinaryData responseFormat = default, IEnumerable<ChatCompletionTool> tools = default)
         {
             tools ??= new ChangeTrackingList<ChatCompletionTool>();
 
-            return new CreateEvalCompletionsRunDataSourceSamplingParams(
+            return new CompletionsEvalRunSamplingParameters(
                 reasoningEffort,
                 temperature,
                 maxCompletionTokens,
@@ -1624,29 +1531,29 @@ namespace Azure.AI.Projects
         }
 
         /// <summary> Text. </summary>
-        /// <returns> A new <see cref="Projects.ResponseFormatText"/> instance for mocking. </returns>
-        public static ResponseFormatText ResponseFormatText()
+        /// <returns> A new <see cref="Evaluation.TextResponseFormat"/> instance for mocking. </returns>
+        public static TextResponseFormat TextResponseFormat()
         {
-            return new ResponseFormatText("text", additionalBinaryDataProperties: null);
+            return new TextResponseFormat("text", additionalBinaryDataProperties: null);
         }
 
         /// <summary> JSON schema. </summary>
         /// <param name="jsonSchema"> Structured Outputs configuration options, including a JSON Schema. </param>
-        /// <returns> A new <see cref="Projects.ResponseFormatJsonSchema"/> instance for mocking. </returns>
-        public static ResponseFormatJsonSchema ResponseFormatJsonSchema(ResponseFormatJsonSchemaJsonSchema jsonSchema = default)
+        /// <returns> A new <see cref="Evaluation.JsonSchemaResponseFormat"/> instance for mocking. </returns>
+        public static JsonSchemaResponseFormat JsonSchemaResponseFormat(JsonSchemaDefinition jsonSchema = default)
         {
-            return new ResponseFormatJsonSchema(CreateChatCompletionRequestResponseFormatType.JsonSchema, additionalBinaryDataProperties: null, jsonSchema);
+            return new JsonSchemaResponseFormat(CreateChatCompletionRequestResponseFormatType.JsonSchema, additionalBinaryDataProperties: null, jsonSchema);
         }
 
-        /// <summary> The ResponseFormatJsonSchemaJsonSchema. </summary>
+        /// <summary> The JsonSchemaDefinition. </summary>
         /// <param name="description"></param>
         /// <param name="name"></param>
         /// <param name="schema"></param>
         /// <param name="strict"></param>
-        /// <returns> A new <see cref="Projects.ResponseFormatJsonSchemaJsonSchema"/> instance for mocking. </returns>
-        public static ResponseFormatJsonSchemaJsonSchema ResponseFormatJsonSchemaJsonSchema(string description = default, string name = default, object schema = default, bool? strict = default)
+        /// <returns> A new <see cref="Evaluation.JsonSchemaDefinition"/> instance for mocking. </returns>
+        public static JsonSchemaDefinition JsonSchemaDefinition(string description = default, string name = default, object schema = default, bool? strict = default)
         {
-            return new ResponseFormatJsonSchemaJsonSchema(description, name, schema, strict, additionalBinaryDataProperties: null);
+            return new JsonSchemaDefinition(description, name, schema, strict, additionalBinaryDataProperties: null);
         }
 
         /// <summary>
@@ -1658,39 +1565,39 @@ namespace Azure.AI.Projects
         /// Setting to `{ "type": "json_object" }` enables the older JSON mode, which
         /// ensures the message the model generates is valid JSON. Using `json_schema`
         /// is preferred for models that support it.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Projects.ResponseFormatJsonSchema"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Evaluation.JsonSchemaResponseFormat"/>.
         /// </summary>
         /// <param name="type"></param>
-        /// <returns> A new <see cref="Projects.CreateChatCompletionRequestResponseFormat"/> instance for mocking. </returns>
-        public static CreateChatCompletionRequestResponseFormat CreateChatCompletionRequestResponseFormat(string @type = default)
+        /// <returns> A new <see cref="Evaluation.ChatCompletionResponseFormat"/> instance for mocking. </returns>
+        public static ChatCompletionResponseFormat ChatCompletionResponseFormat(string @type = default)
         {
-            return new UnknownCreateChatCompletionRequestResponseFormat(new CreateChatCompletionRequestResponseFormatType(@type), additionalBinaryDataProperties: null);
+            return new UnknownChatCompletionResponseFormat(new CreateChatCompletionRequestResponseFormatType(@type), additionalBinaryDataProperties: null);
         }
 
         /// <summary> JSON object. </summary>
-        /// <returns> A new <see cref="Projects.ResponseFormatJsonObject"/> instance for mocking. </returns>
-        public static ResponseFormatJsonObject ResponseFormatJsonObject()
+        /// <returns> A new <see cref="Evaluation.JsonObjectResponseFormat"/> instance for mocking. </returns>
+        public static JsonObjectResponseFormat JsonObjectResponseFormat()
         {
-            return new ResponseFormatJsonObject("json_object", additionalBinaryDataProperties: null);
+            return new JsonObjectResponseFormat("json_object", additionalBinaryDataProperties: null);
         }
 
         /// <summary> Function tool. </summary>
         /// <param name="function"></param>
         /// <returns> A new <see cref="Projects.ChatCompletionTool"/> instance for mocking. </returns>
-        public static ChatCompletionTool ChatCompletionTool(FunctionObject function = default)
+        public static ChatCompletionTool ChatCompletionTool(FunctionDefinition function = default)
         {
             return new ChatCompletionTool("function", function, additionalBinaryDataProperties: null);
         }
 
-        /// <summary> The FunctionObject. </summary>
+        /// <summary> The FunctionDefinition. </summary>
         /// <param name="description"> A description of what the function does, used by the model to choose when and how to call the function. </param>
         /// <param name="name"> The name of the function to be called. Must be a-z, A-Z, 0-9, or contain underscores and dashes, with a maximum length of 64. </param>
         /// <param name="parameters"></param>
         /// <param name="strict"></param>
-        /// <returns> A new <see cref="Projects.FunctionObject"/> instance for mocking. </returns>
-        public static FunctionObject FunctionObject(string description = default, string name = default, FunctionParameters parameters = default, bool? strict = default)
+        /// <returns> A new <see cref="Evaluation.FunctionDefinition"/> instance for mocking. </returns>
+        public static FunctionDefinition FunctionDefinition(string description = default, string name = default, FunctionParameters parameters = default, bool? strict = default)
         {
-            return new FunctionObject(description, name, parameters, strict, additionalBinaryDataProperties: null);
+            return new FunctionDefinition(description, name, parameters, strict, additionalBinaryDataProperties: null);
         }
 
         /// <summary>
@@ -1728,7 +1635,7 @@ namespace Azure.AI.Projects
         /// <summary>
         /// Set of 16 key-value pairs that can be attached to an object. This can be
         /// useful for storing additional information about the object in a structured
-        /// format, and querying for objects via API or the dashboard.
+        /// format.
         /// Keys are strings with a maximum length of 64 characters. Values are strings
         /// with a maximum length of 512 characters.
         /// </summary>
@@ -2428,7 +2335,6 @@ namespace Azure.AI.Projects
         /// <param name="metrics"> List of output metrics produced by this evaluator. </param>
         /// <param name="promptText"> The prompt text used for evaluation. </param>
         /// <returns> A new <see cref="Evaluation.PromptBasedEvaluatorDefinition"/> instance for mocking. </returns>
-        [Experimental("AAIP001")]
         public static PromptBasedEvaluatorDefinition PromptBasedEvaluatorDefinition(BinaryData initParameters = default, BinaryData dataSchema = default, IDictionary<string, EvaluatorMetric> metrics = default, string promptText = default)
         {
             metrics ??= new ChangeTrackingDictionary<string, EvaluatorMetric>();

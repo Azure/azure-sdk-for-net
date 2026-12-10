@@ -14,6 +14,8 @@ namespace Azure.AI.Projects.Agents
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private string _safetyIdentifier;
+        private bool _safetyIdentifierIsDefined;
         private string _instructions;
         private bool _instructionsIsDefined;
         private VoiceAgentLiveDelegation _delegation;
@@ -34,6 +36,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Initializes a new instance of <see cref="VoiceAgentLiveSessionResource"/>. </summary>
         /// <param name="model"></param>
+        /// <param name="safetyIdentifier"></param>
         /// <param name="instructions"></param>
         /// <param name="input"> Ordered text-only history supplied before startup. Supports developer, user, and assistant messages with one text part each; at most 128 messages and a configured rendered-token limit (8,192 by default). </param>
         /// <param name="audio"> Startup audio configuration. Only primary WebSockets accept audio.format; WebRTC and SIP negotiate their media format. Voice and format are immutable after startup. </param>
@@ -45,9 +48,10 @@ namespace Azure.AI.Projects.Agents
         /// <param name="status"> The status of the session snapshot. Always `active`, including the final snapshot in session.closed; use the event type to determine that the session has closed. </param>
         /// <param name="delegation"> Delegation owner. foundry_managed_agent sessions report the pinned target, including the resolved agent_version. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal VoiceAgentLiveSessionResource(ModelIdsLive model, string instructions, IList<LiveInitialItem> input, LiveInitialSessionAudioParam audio, IList<LiveDecisionTriggerInputParam> triggers, bool? store, LiveClientConfigParam client, string id, long expiresAt, string status, VoiceAgentLiveDelegation delegation, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal VoiceAgentLiveSessionResource(ModelIdsLive model, string safetyIdentifier, string instructions, IList<LiveInitialItem> input, LiveInitialSessionAudioParam audio, IList<LiveDecisionTriggerInputParam> triggers, bool? store, LiveClientConfigParam client, string id, long expiresAt, string status, VoiceAgentLiveDelegation delegation, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Model = model;
+            _safetyIdentifier = safetyIdentifier;
             _instructions = instructions;
             Input = input;
             Audio = audio;
@@ -63,6 +67,15 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Gets the Model. </summary>
         public ModelIdsLive Model { get; }
+
+        /// <summary> Gets the SafetyIdentifier. </summary>
+        public string SafetyIdentifier
+        {
+            get
+            {
+                return _safetyIdentifier;
+            }
+        }
 
         /// <summary> Gets the Instructions. </summary>
         public string Instructions

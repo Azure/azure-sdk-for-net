@@ -14,6 +14,7 @@ namespace Azure.AI.Projects.Agents
     {
         private readonly string _value;
         private const string GptLive1Value = "gpt-live-1";
+        private const string GptLive11Value = "gpt-live-1.1";
 
         /// <summary> Initializes a new instance of <see cref="ModelIdsLive"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -27,6 +28,9 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Gets the GptLive1. </summary>
         public static ModelIdsLive GptLive1 { get; } = new ModelIdsLive(GptLive1Value);
+
+        /// <summary> Gets the GptLive11. </summary>
+        public static ModelIdsLive GptLive11 { get; } = new ModelIdsLive(GptLive11Value);
 
         /// <summary> Determines if two <see cref="ModelIdsLive"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

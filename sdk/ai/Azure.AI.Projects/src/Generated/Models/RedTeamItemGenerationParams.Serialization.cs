@@ -11,7 +11,7 @@ using Azure.AI.Projects.Evaluation;
 namespace Azure.AI.Projects
 {
     /// <summary> Represents the parameters for red team item generation. </summary>
-    public partial class RedTeamItemGenerationParams : ItemGenerationParams, IJsonModel<RedTeamItemGenerationParams>
+    public partial class RedTeamItemGenerationParams : ItemGenerationConfiguration, IJsonModel<RedTeamItemGenerationParams>
     {
         /// <summary> Initializes a new instance of <see cref="RedTeamItemGenerationParams"/> for deserialization. </summary>
         internal RedTeamItemGenerationParams()
@@ -20,7 +20,7 @@ namespace Azure.AI.Projects
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override ItemGenerationParams PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected override ItemGenerationConfiguration PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<RedTeamItemGenerationParams>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
@@ -94,7 +94,7 @@ namespace Azure.AI.Projects
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override ItemGenerationParams JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected override ItemGenerationConfiguration JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<RedTeamItemGenerationParams>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")

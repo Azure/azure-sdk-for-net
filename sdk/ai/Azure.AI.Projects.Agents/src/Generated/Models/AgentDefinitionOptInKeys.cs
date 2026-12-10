@@ -23,6 +23,8 @@ namespace Azure.AI.Projects.Agents
         GithubCopilotV1Preview,
         /// <summary> SkillsV1Preview. </summary>
         SkillsV1Preview,
+        /// <summary> Egress credential rules for hosted agents. </summary>
+        EgressCredentialRulesV1Preview,
         /// <summary> The Microsoft Copilot V1 preview feature opt-in. </summary>
         MicrosoftCopilotV1Preview
     }

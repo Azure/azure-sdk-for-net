@@ -412,13 +412,13 @@ public class VoiceAgentContractCompatibilityTests
     {
         VoiceAgentTransferRouting routing = new(VoiceAgentTransferStrategy.Sequential)
         {
-            RingTimeoutSeconds = TimeSpan.FromSeconds(seconds)
+            RingTimeout = TimeSpan.FromSeconds(seconds)
         };
         BinaryData data = ModelReaderWriter.Write(routing, new("W"));
         using JsonDocument document = JsonDocument.Parse(data);
         Assert.That(document.RootElement.GetProperty("ring_timeout_seconds").GetDouble(), Is.EqualTo(seconds));
         VoiceAgentTransferRouting restored = ModelReaderWriter.Read<VoiceAgentTransferRouting>(data);
-        Assert.That(restored.RingTimeoutSeconds, Is.EqualTo(TimeSpan.FromSeconds(seconds)));
+        Assert.That(restored.RingTimeout, Is.EqualTo(TimeSpan.FromSeconds(seconds)));
     }
 
     [TestCase(null)]
@@ -427,7 +427,7 @@ public class VoiceAgentContractCompatibilityTests
     {
         VoiceAgentEndConversationSystemTool tool = new()
         {
-            TimeoutSeconds = timeoutSeconds.HasValue ? TimeSpan.FromSeconds(timeoutSeconds.Value) : null
+            Timeout = timeoutSeconds.HasValue ? TimeSpan.FromSeconds(timeoutSeconds.Value) : null
         };
         using JsonDocument document = JsonDocument.Parse(ModelReaderWriter.Write(tool, new("W")));
 

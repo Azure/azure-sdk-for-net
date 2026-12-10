@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.DevCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DevCenterImageData, DevCenterImageResource>(new ImagesGetImagesAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DevCenterImageData, DevCenterImageResource>(new Images.GetImagesAsyncCollectionResultOfT(
                 _imagesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.DevCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DevCenterImageData, DevCenterImageResource>(new ImagesGetImagesCollectionResultOfT(
+            return new PageableWrapper<DevCenterImageData, DevCenterImageResource>(new Images.GetImagesCollectionResultOfT(
                 _imagesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

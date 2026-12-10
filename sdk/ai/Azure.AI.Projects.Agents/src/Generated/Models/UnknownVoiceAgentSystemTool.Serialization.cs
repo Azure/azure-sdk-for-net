@@ -106,7 +106,7 @@ namespace Azure.AI.Projects.Agents
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             VoiceAgentSystemToolName name = default;
             string description = default;
-            TimeSpan? timeoutSeconds = default;
+            TimeSpan? timeout = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("type"u8))
@@ -130,7 +130,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    timeoutSeconds = TimeSpan.FromSeconds(prop.Value.GetInt32());
+                    timeout = TimeSpan.FromSeconds(prop.Value.GetInt32());
                     continue;
                 }
                 if (options.Format != "W")
@@ -138,7 +138,7 @@ namespace Azure.AI.Projects.Agents
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new UnknownVoiceAgentSystemTool(@type, additionalBinaryDataProperties, name, description, timeoutSeconds);
+            return new UnknownVoiceAgentSystemTool(@type, additionalBinaryDataProperties, name, description, timeout);
         }
     }
 }

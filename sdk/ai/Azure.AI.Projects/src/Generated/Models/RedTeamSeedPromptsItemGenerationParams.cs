@@ -12,7 +12,7 @@ namespace Azure.AI.Projects
 {
     /// <summary> Represents the parameters for red team seed prompts item generation. </summary>
     [Experimental("AAIP001")]
-    public partial class RedTeamSeedPromptsItemGenerationParams : ItemGenerationParams
+    public partial class RedTeamSeedPromptsItemGenerationParams : ItemGenerationConfiguration
     {
         /// <summary> Initializes a new instance of <see cref="RedTeamSeedPromptsItemGenerationParams"/>. </summary>
         /// <param name="attackStrategies"> The collection of attack strategies to be used. </param>

@@ -15,6 +15,8 @@ namespace Azure.AI.Projects.Agents
         private readonly string _value;
         private const string SessionStartedValue = "session.started";
         private const string SessionUpdatedValue = "session.updated";
+        private const string SessionResumedValue = "session.resumed";
+        private const string SessionPausedValue = "session.paused";
         private const string SessionInputAudioMutedValue = "session.input_audio.muted";
         private const string SessionInputAudioUnmutedValue = "session.input_audio.unmuted";
         private const string SessionOutputAudioFixturePlayingValue = "session.output_audio.fixture.playing";
@@ -56,6 +58,12 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Gets the SessionUpdated. </summary>
         public static LiveServerEventType SessionUpdated { get; } = new LiveServerEventType(SessionUpdatedValue);
+
+        /// <summary> Gets the SessionResumed. </summary>
+        public static LiveServerEventType SessionResumed { get; } = new LiveServerEventType(SessionResumedValue);
+
+        /// <summary> Gets the SessionPaused. </summary>
+        public static LiveServerEventType SessionPaused { get; } = new LiveServerEventType(SessionPausedValue);
 
         /// <summary> Gets the SessionInputAudioMuted. </summary>
         public static LiveServerEventType SessionInputAudioMuted { get; } = new LiveServerEventType(SessionInputAudioMutedValue);

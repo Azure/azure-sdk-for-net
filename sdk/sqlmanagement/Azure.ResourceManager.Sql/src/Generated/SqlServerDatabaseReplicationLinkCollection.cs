@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SqlServerDatabaseReplicationLinkData, SqlServerDatabaseReplicationLinkResource>(new SqlServerDatabaseReplicationLinkDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SqlServerDatabaseReplicationLinkData, SqlServerDatabaseReplicationLinkResource>(new ReplicationLinks.GetByDatabaseAsyncCollectionResultOfT(
                 _replicationLinksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SqlServerDatabaseReplicationLinkData, SqlServerDatabaseReplicationLinkResource>(new SqlServerDatabaseReplicationLinkDataCollectionResultOfT(
+            return new PageableWrapper<SqlServerDatabaseReplicationLinkData, SqlServerDatabaseReplicationLinkResource>(new ReplicationLinks.GetByDatabaseCollectionResultOfT(
                 _replicationLinksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

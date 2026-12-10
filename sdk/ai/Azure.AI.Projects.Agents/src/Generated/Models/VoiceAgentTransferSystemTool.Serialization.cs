@@ -119,7 +119,7 @@ namespace Azure.AI.Projects.Agents
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             VoiceAgentSystemToolName name = default;
             string description = default;
-            TimeSpan? timeoutSeconds = default;
+            TimeSpan? timeout = default;
             bool? requireHandoff = default;
             IList<VoiceAgentTransferTarget> targets = default;
             foreach (var prop in element.EnumerateObject())
@@ -145,7 +145,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    timeoutSeconds = TimeSpan.FromSeconds(prop.Value.GetInt32());
+                    timeout = TimeSpan.FromSeconds(prop.Value.GetInt32());
                     continue;
                 }
                 if (prop.NameEquals("require_handoff"u8))
@@ -177,7 +177,7 @@ namespace Azure.AI.Projects.Agents
                 additionalBinaryDataProperties,
                 name,
                 description,
-                timeoutSeconds,
+                timeout,
                 requireHandoff,
                 targets ?? new ChangeTrackingList<VoiceAgentTransferTarget>());
         }

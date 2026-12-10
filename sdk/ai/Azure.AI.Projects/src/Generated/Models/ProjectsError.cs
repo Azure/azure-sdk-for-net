@@ -30,7 +30,7 @@ namespace Azure.AI.Projects
         /// <param name="details"> An array of details about specific errors that led to this reported error. </param>
         /// <param name="innererror"> An object containing more specific information than the current object about the error. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ProjectsError(string code, string message, string target, IList<ProjectsError> details, InnerError innererror, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ProjectsError(string code, string message, string target, IList<ProjectsError> details, ProjectsInnerError innererror, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Code = code;
             Message = message;
@@ -53,6 +53,6 @@ namespace Azure.AI.Projects
         public IList<ProjectsError> Details { get; }
 
         /// <summary> An object containing more specific information than the current object about the error. </summary>
-        public InnerError Innererror { get; }
+        public ProjectsInnerError Innererror { get; }
     }
 }

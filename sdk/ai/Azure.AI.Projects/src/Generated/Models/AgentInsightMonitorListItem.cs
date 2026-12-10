@@ -30,7 +30,7 @@ namespace Azure.AI.Projects
         /// <param name="priorities"> Analysis priorities. Omitted when not configured. </param>
         /// <param name="updatedAt"> The time when this monitor was last updated. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AgentInsightMonitorListItem(string id, string agentName, bool enabled, double runIntervalHours, string modelDeploymentName, DateTimeOffset? nextScheduledRunAt, AgentInsightEstimatedCost estimatedCost, AgentInsightSuspension suspension, AgentInsightPrioritiesRead priorities, DateTimeOffset updatedAt, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AgentInsightMonitorListItem(string id, string agentName, bool enabled, double runIntervalHours, string modelDeploymentName, DateTimeOffset? nextScheduledRunAt, AgentInsightEstimatedCost estimatedCost, AgentInsightSuspension suspension, AgentInsightPrioritiesDetails priorities, DateTimeOffset updatedAt, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
             AgentName = agentName;
@@ -70,7 +70,7 @@ namespace Azure.AI.Projects
         public AgentInsightSuspension Suspension { get; }
 
         /// <summary> Analysis priorities. Omitted when not configured. </summary>
-        public AgentInsightPrioritiesRead Priorities { get; }
+        public AgentInsightPrioritiesDetails Priorities { get; }
 
         /// <summary> The time when this monitor was last updated. </summary>
         public DateTimeOffset UpdatedAt { get; }

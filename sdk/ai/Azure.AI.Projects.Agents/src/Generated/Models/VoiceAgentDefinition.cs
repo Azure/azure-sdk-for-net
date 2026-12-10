@@ -121,10 +121,11 @@ namespace Azure.AI.Projects.Agents
         /// </param>
         /// <param name="parallelToolCalls"> Whether the model may call multiple tools in parallel. </param>
         /// <param name="subagentConfig"> Optional subagent configuration. Set `subagent_type` to `delegate` for delegated background specialists or `inline` for inline voice subagents. </param>
-        [Experimental("AAIP001")]
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         internal VoiceAgentDefinition(ProjectsAgentKind kind, ContentFilterConfiguration contentFilterConfiguration, IDictionary<string, BinaryData> additionalBinaryDataProperties, VoiceAgentSubProtocol subProtocol, string instructions, IDictionary<string, StructuredInputDefinition> structuredInputs, bool? store, VoiceModelType? modelType, string model, VoiceConversationEngine conversationEngine, VoiceAgentGreetingConfiguration greeting, VoiceAgentAudioConfiguration audio, VoiceAgentSoundscapeConfiguration soundscape, IList<VoiceOutputModality> outputModalities, BinaryData internalMaxOutputTokens, IList<VoiceAgentSessionIncludeOption> include, VoiceAgentInterimResponseConfiguration interimResponse, VoiceAgentAvatarConfiguration avatar, IList<VoiceAgentTool> tools, BinaryData internalToolChoice, bool? parallelToolCalls, VoiceAgentSubagentConfiguration subagentConfig) : this(kind, contentFilterConfiguration, additionalBinaryDataProperties, subProtocol, instructions, structuredInputs, store, modelType, model, conversationEngine, greeting, audio, soundscape, outputModalities, internalMaxOutputTokens, include, interimResponse, avatar, tools, internalToolChoice, parallelToolCalls, subagentConfig, null)
         {
         }
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <summary> How the model backing this voice agent is served. Required with `model` for a model-backed voice agent and omitted when `conversation_engine` is provided. This is independent of the architecture (realtime or cascaded), which the service derives from the selected model. </summary>
         public VoiceModelType? ModelType { get; set; }
@@ -173,7 +174,6 @@ namespace Azure.AI.Projects.Agents
         public bool? ParallelToolCalls { get; set; }
 
         /// <summary> Optional subagent configuration. Set `subagent_type` to `delegate` for delegated background specialists or `inline` for inline voice subagents. </summary>
-        [Experimental("AAIP001")]
         public VoiceAgentSubagentConfiguration SubagentConfig { get; set; }
 
         /// <summary> Optional post-call delivery configuration. After each session ends, the service notifies the configured destinations. Post-call delivery is in preview and requires `VoiceAgents=V1Preview`. </summary>

@@ -14,6 +14,8 @@ namespace Azure.AI.Projects.Agents
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private string _safetyIdentifier;
+        private bool _safetyIdentifierIsDefined;
         private string _instructions;
         private bool _instructionsIsDefined;
         private LiveSessionCreateParamsDelegation _delegation;
@@ -30,6 +32,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Initializes a new instance of <see cref="LiveSessionCreateParams"/>. </summary>
         /// <param name="model"></param>
+        /// <param name="safetyIdentifier"></param>
         /// <param name="instructions"></param>
         /// <param name="input"> Ordered text-only history supplied before startup. Supports developer, user, and assistant messages with one text part each; at most 128 messages and a configured rendered-token limit (8,192 by default). </param>
         /// <param name="audio"> Startup audio configuration. Only primary WebSockets accept audio.format; WebRTC and SIP negotiate their media format. Voice and format are immutable after startup. </param>
@@ -38,9 +41,10 @@ namespace Azure.AI.Projects.Agents
         /// <param name="store"> Whether to store the session for later forking and recording download. Defaults to false for new sessions. </param>
         /// <param name="client"> Startup-only capabilities for an untrusted frontend attached to a unified WebRTC session. Trusted sideband connections are unaffected. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal LiveSessionCreateParams(ModelIdsLive model, string instructions, IList<LiveInitialItem> input, LiveInitialSessionAudioParam audio, LiveSessionCreateParamsDelegation delegation, IList<LiveDecisionTriggerInputParam> triggers, bool? store, LiveClientConfigParam client, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal LiveSessionCreateParams(ModelIdsLive model, string safetyIdentifier, string instructions, IList<LiveInitialItem> input, LiveInitialSessionAudioParam audio, LiveSessionCreateParamsDelegation delegation, IList<LiveDecisionTriggerInputParam> triggers, bool? store, LiveClientConfigParam client, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Model = model;
+            _safetyIdentifier = safetyIdentifier;
             _instructions = instructions;
             Input = input;
             Audio = audio;
@@ -53,6 +57,20 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Gets the Model. </summary>
         public ModelIdsLive Model { get; }
+
+        /// <summary> Gets or sets the SafetyIdentifier. </summary>
+        public string SafetyIdentifier
+        {
+            get
+            {
+                return _safetyIdentifier;
+            }
+            set
+            {
+                _safetyIdentifier = value;
+                _safetyIdentifierIsDefined = true;
+            }
+        }
 
         /// <summary> Gets or sets the Instructions. </summary>
         public string Instructions

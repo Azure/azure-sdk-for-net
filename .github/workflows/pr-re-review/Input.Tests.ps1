@@ -315,6 +315,14 @@ Describe 'Get-PrReReviewHeadContent' {
         Get-PrReReviewHeadContent -Repository 'Azure/azure-sdk-for-net' -HeadSha 'abc1234' -Path 'binary.dat' | Should -BeNullOrEmpty
     }
 
+    # For a +json content type, gh sanitizes the body as JSON text and exits 1 on binary bytes
+    # ("transform: short source buffer"), which failed every re-review of #64917 on a .wav file.
+    It 'asks for the plain raw media type, which gh writes out byte for byte' {
+        Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi { throw "gh api $($Arguments -join ' ') failed with exit code 1." }
+        Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi -ParameterFilter { $Raw -and $Arguments -ccontains 'Accept: application/vnd.github.raw' } { $null }
+        Get-PrReReviewHeadContent -Repository 'Azure/azure-sdk-for-net' -HeadSha 'abc1234' -Path 'tests/TestData/conversation.wav' | Should -BeNullOrEmpty
+    }
+
     It 'fails closed for NUL-free native output containing invalid UTF-8' -ForEach @(
         @{ Encoded = 'YYBi'; Label = '0x80' }
         @{ Encoded = 'YYFi'; Label = '0x81' }
@@ -456,6 +464,90 @@ Describe 'Get-PrReReviewPullRequestInput' {
             '{"changed_files":2,"head":{"sha":"abc1234"},"base":{"sha":"base"}}'
         }
         { Get-PrReReviewPullRequestInput -Repository 'Azure/azure-sdk-for-net' -Number 1 -ExpectedHeadSha 'abc1234' -ExpectedBaseSha 'base' } | Should -Throw -ExpectedMessage '*1 of*2*'
+    }
+}
+
+Describe 'Get-PrReReviewSdkOwners' {
+    It 'names the .NET SDK owners, without the pull request''s author' {
+        $owners = @(Get-PrReReviewSdkOwners)
+        $owners.Count | Should -BeGreaterThan 1
+        @(Get-PrReReviewSdkOwners -Author $owners[0].ToUpperInvariant()) | Should -Be @($owners | Select-Object -Skip 1)
+    }
+}
+
+Describe 'Export-PrReReviewSdkOwners' {
+    It 'asks every .NET SDK owner when it cannot look up the pull request''s author' {
+        Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi { throw 'gh api repos/Azure/azure-sdk-for-net/pulls/1 failed with exit code 1.' }
+        $root = Join-Path $TestDrive ([guid]::NewGuid())
+        $owners = Export-PrReReviewSdkOwners -Repository 'Azure/azure-sdk-for-net' -Number 1 -InputDirectory (Join-Path $root 'input') -MarkersPath (Join-Path $root 'private' 'markers.json') 6>$null
+        @($owners) | Should -Be @(Get-PrReReviewSdkOwners)
+        (ConvertFrom-Json ([IO.File]::ReadAllText((Join-Path $root 'private' 'sdk-owners.json')))) -join ',' | Should -BeExactly ((Get-PrReReviewSdkOwners) -join ',')
+    }
+}
+
+Describe 'Export-PrReReviewConversation' {
+    BeforeAll {
+        function New-IssueComment {
+            param([long]$Id, [string]$Login, [string]$Association, [string]$Created = '2026-11-10T10:00:00Z')
+
+            return [ordered]@{
+                id = $Id; user = [ordered]@{ login = $Login }; author_association = $Association; body = "comment $Id"; created_at = $Created
+                html_url = "https://github.com/Azure/azure-sdk-for-net/pull/1#issuecomment-$Id"
+            }
+        }
+
+        function ConvertTo-PagesJson {
+            param([object[]]$Pages)
+
+            return '[' + (@(foreach ($page in $Pages) { ConvertTo-Json -Depth 5 -Compress -InputObject @($page) }) -join ',') + ']'
+        }
+
+        function Invoke-ConversationExport {
+            param([Nullable[DateTimeOffset]]$Cutoff)
+
+            $directory = Join-Path $TestDrive ([guid]::NewGuid())
+            $cutoffArgument = if ($Cutoff) { @{ Cutoff = $Cutoff } } else { @{} }
+            $null = Export-PrReReviewConversation -Repository 'Azure/azure-sdk-for-net' -Number 1 -InputDirectory $directory @cutoffArgument 6>$null
+            return ConvertFrom-Json ([IO.File]::ReadAllText((Join-Path $directory 'conversation-comments.json'))) -AsHashtable
+        }
+    }
+
+    BeforeEach {
+        # A permission lookup that fails, like a 404 for someone who is not a collaborator, lands here.
+        Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi { throw "gh api $($Arguments -join ' ') failed with exit code 1." }
+    }
+
+    It 'keeps the text of comments whose authors the gateway trusts, and lists the others without it' {
+        Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi -ParameterFilter { $Arguments -contains 'repos/Azure/azure-sdk-for-net/issues/1/comments?per_page=100' } {
+            ConvertTo-PagesJson @(
+                @((New-IssueComment 1 'JonathanGiles' 'MEMBER'), (New-IssueComment 2 'azure-pipelines[bot]' 'NONE'), (New-IssueComment 3 'GitHub-Actions[bot]' 'NONE'))
+                @((New-IssueComment 4 'reader' 'CONTRIBUTOR'), (New-IssueComment 5 'writer' 'CONTRIBUTOR'), (New-IssueComment 6 'writer' 'CONTRIBUTOR'), (New-IssueComment 7 'newcomer' 'FIRST_TIMER'))
+            )
+        }
+        Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi -ParameterFilter { $Arguments -contains 'repos/Azure/azure-sdk-for-net/collaborators/reader/permission' } { '{"permission":"read"}' }
+        Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi -ParameterFilter { $Arguments -contains 'repos/Azure/azure-sdk-for-net/collaborators/writer/permission' } { '{"permission":"write"}' }
+
+        $conversation = Invoke-ConversationExport
+
+        @($conversation.comments.id) | Should -Be @(1, 3, 5, 6)
+        @($conversation.comments.body) | Should -Be @('comment 1', 'comment 3', 'comment 5', 'comment 6')
+        @($conversation.withheld.id) | Should -Be @(2, 4, 7)
+        @($conversation.withheld.author) | Should -Be @('azure-pipelines[bot]', 'reader', 'newcomer')
+        @($conversation.withheld | Where-Object { $_.ContainsKey('body') }) | Should -BeNullOrEmpty
+        $conversation.withheld[0].html_url | Should -BeExactly 'https://github.com/Azure/azure-sdk-for-net/pull/1#issuecomment-2'
+        Assert-MockCalled Invoke-PrReReviewGhApi -ModuleName PrReReviewInput -Times 1 -Exactly -ParameterFilter { $Arguments -contains 'repos/Azure/azure-sdk-for-net/collaborators/writer/permission' }
+        Assert-MockCalled Invoke-PrReReviewGhApi -ModuleName PrReReviewInput -Times 0 -Exactly -ParameterFilter { $Arguments -like '*/collaborators/JonathanGiles/*' -or $Arguments -like '*/collaborators/GitHub-Actions*' }
+    }
+
+    It 'leaves out comments published after a replay''s cutoff' {
+        Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi -ParameterFilter { $Arguments -contains 'repos/Azure/azure-sdk-for-net/issues/1/comments?per_page=100' } {
+            ConvertTo-PagesJson @(, @((New-IssueComment 10 'JonathanGiles' 'MEMBER'), (New-IssueComment 11 'JonathanGiles' 'MEMBER' '2026-11-12T10:00:00Z'), (New-IssueComment 12 'azure-pipelines[bot]' 'NONE' '2026-11-12T10:00:00Z')))
+        }
+
+        $conversation = Invoke-ConversationExport -Cutoff ([DateTimeOffset]::Parse('2026-11-10T19:43:40Z', [Globalization.CultureInfo]::InvariantCulture))
+
+        @($conversation.comments.id) | Should -Be @(10)
+        @($conversation.withheld) | Should -BeNullOrEmpty
     }
 }
 
@@ -735,6 +827,41 @@ Describe 'Export-PrReReviewDependencyReport' {
         $conditional | Should -Match ([regex]::Escape("Microsoft.Bcl.AsyncInterfaces 8.0.0 in ``$path``"))
         $conditional | Should -Match ([regex]::Escape("System.Memory.Data 8.0.1 in ``$path``"))
     }
+
+    It 'looks up every package a changed line pins' {
+        $patch = "@@ -1,2 +1,2 @@`n <Project>`n" +
+            "-    <PackageVersion Include=`"OpenAI`" Version=`"2.14.0`" /><PackageVersion Include=`"Azure.AI.Extensions.OpenAI`" Version=`"3.0.0-alpha.20261027.4`" />`n" +
+            "+    <PackageVersion Include=`"OpenAI`" Version=`"2.15.0`" /><PackageVersion Include=`"Azure.AI.Extensions.OpenAI`" Version=`"3.0.0-alpha.20261110.1`" />"
+
+        $report = Invoke-DependencyReport @(New-ChangedFile 'eng/centralpackagemanagement/overrides/Azure.AI.Projects.Agents.Packages.props' -Patch $patch)
+
+        $report | Should -Match '(?m)^## OpenAI 2\.15\.0$'
+        $report | Should -Match '(?m)^## Azure\.AI\.Extensions\.OpenAI 3\.0\.0-alpha\.20261110\.1$'
+        $report | Should -Match ([regex]::Escape('`eng/centralpackagemanagement/overrides/Azure.AI.Projects.Agents.Packages.props` line 2 (was 3.0.0-alpha.20261027.4)'))
+    }
+
+    It 'reads a changed line of unfinished package items within seconds' {
+        $patch = "@@ -0,0 +1 @@`n+" + ('<PackageReference ' * 10000)
+
+        $stopwatch = [Diagnostics.Stopwatch]::StartNew()
+        $null = Invoke-DependencyReport @(New-ChangedFile 'eng/centralpackagemanagement/Directory.Packages.props' -Patch $patch)
+
+        $stopwatch.Elapsed.TotalSeconds | Should -BeLessThan 5
+    }
+
+    It 'reads a file of <Label> within seconds' -ForEach @(
+        @{ Label = 'package items that never close'; Head = '<PackageVersion Include="A" Version="1.0.0" ' * 60000 }
+        @{ Label = 'unclosed comments'; Head = '<!-- ' * 20000 }
+        @{ Label = 'item groups that never close'; Head = '<ItemGroup ' * 6000 }
+    ) {
+        Mock -ModuleName PrReReviewInput Get-PrReReviewHeadContent { $Head }
+
+        $stopwatch = [Diagnostics.Stopwatch]::StartNew()
+        $null = Invoke-DependencyReport @(New-ChangedFile 'eng/centralpackagemanagement/overrides/Azure.AI.Projects.Agents.Packages.props' -Patch (Get-AgentsPinsPatch))
+
+        $stopwatch.Elapsed.TotalSeconds | Should -BeLessThan 5
+        Assert-MockCalled Get-PrReReviewHeadContent -ModuleName PrReReviewInput -Times 1 -Exactly
+    }
 }
 
 Describe 'Invoke-PrReReviewInputExport.ps1' {
@@ -743,11 +870,60 @@ Describe 'Invoke-PrReReviewInputExport.ps1' {
         foreach ($envName in 'GITHUB_REPOSITORY', 'PR_NUMBER', 'PR_HEAD_SHA', 'PR_BASE_SHA', 'REVIEW_INPUT_DIR', 'REVIEW_INPUT_MARKERS') {
             $script:PreviousExportEnvironment[$envName] = [Environment]::GetEnvironmentVariable($envName)
         }
+        # A call no test expects fails here instead of reaching GitHub.
+        Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi { throw "Unexpected gh api $($Arguments -join ' ')" }
+        Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi -ParameterFilter { $Arguments -contains 'repos/Azure/azure-sdk-for-net/issues/1/comments?per_page=100' } { '[[]]' }
     }
 
     AfterEach {
         foreach ($envName in $script:PreviousExportEnvironment.Keys) {
             [Environment]::SetEnvironmentVariable($envName, $script:PreviousExportEnvironment[$envName])
+        }
+    }
+
+    It 'writes the conversation comments beside the patches, so the agent never reads them through the integrity filter' {
+        Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi -ParameterFilter { $Arguments -like '*/files*' } {
+            '[[{"filename":"src/Changed.cs","status":"modified","additions":1,"deletions":1,"patch":"@@ -1 +1 @@\n-old\n+new"}]]'
+        }
+        Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi -ParameterFilter { $Arguments -contains 'repos/Azure/azure-sdk-for-net/pulls/1' } {
+            '{"changed_files":1,"head":{"sha":"abc1234"},"base":{"sha":"base"},"user":{"login":"m-nash"}}'
+        }
+        Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi -ParameterFilter { $Arguments -contains 'repos/Azure/azure-sdk-for-net/issues/1/comments?per_page=100' } {
+            '[[{"id":5,"user":{"login":"JonathanGiles"},"author_association":"MEMBER","body":"Please add a test.","created_at":"2026-12-01T00:00:00Z","html_url":"https://github.com/Azure/azure-sdk-for-net/pull/1#issuecomment-5"}]]'
+        }
+        $root = Join-Path $TestDrive ([guid]::NewGuid())
+        $env:GITHUB_REPOSITORY = 'Azure/azure-sdk-for-net'
+        $env:PR_NUMBER = '1'
+        $env:PR_HEAD_SHA = 'abc1234'
+        $env:PR_BASE_SHA = 'base'
+        $env:REVIEW_INPUT_DIR = Join-Path $root 'input'
+        $env:REVIEW_INPUT_MARKERS = Join-Path $root 'private' 'markers.json'
+
+        & (Join-Path $PSScriptRoot 'Invoke-PrReReviewInputExport.ps1') 6>$null
+
+        $conversation = ConvertFrom-Json ([IO.File]::ReadAllText((Join-Path $env:REVIEW_INPUT_DIR 'conversation-comments.json')))
+        @($conversation.comments.body) | Should -Be @('Please add a test.')
+    }
+
+    It 'writes the .NET SDK owners for the agent and, beside the markers, for the publication guard' {
+        Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi -ParameterFilter { $Arguments -like '*/files*' } {
+            '[[{"filename":"src/Changed.cs","status":"modified","additions":1,"deletions":1,"patch":"@@ -1 +1 @@\n-old\n+new"}]]'
+        }
+        Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi -ParameterFilter { $Arguments -contains 'repos/Azure/azure-sdk-for-net/pulls/1' } {
+            '{"changed_files":1,"head":{"sha":"abc1234"},"base":{"sha":"base"},"user":{"login":"m-nash"}}'
+        }
+        $root = Join-Path $TestDrive ([guid]::NewGuid())
+        $env:GITHUB_REPOSITORY = 'Azure/azure-sdk-for-net'
+        $env:PR_NUMBER = '1'
+        $env:PR_HEAD_SHA = 'abc1234'
+        $env:PR_BASE_SHA = 'base'
+        $env:REVIEW_INPUT_DIR = Join-Path $root 'input'
+        $env:REVIEW_INPUT_MARKERS = Join-Path $root 'private' 'markers.json'
+
+        & (Join-Path $PSScriptRoot 'Invoke-PrReReviewInputExport.ps1')
+
+        foreach ($path in (Join-Path $env:REVIEW_INPUT_DIR 'sdk-owners.json'), (Join-Path $root 'private' 'sdk-owners.json')) {
+            (ConvertFrom-Json ([IO.File]::ReadAllText($path))) -join ',' | Should -BeExactly ((Get-PrReReviewSdkOwners -Author 'm-nash') -join ',')
         }
     }
 
@@ -934,15 +1110,86 @@ Describe 'Invoke-PrReReviewSizeGate.ps1' {
         Get-Content $env:GITHUB_OUTPUT | Should -Be @("characters=$characters", "within_cap=$WithinCap")
     }
 
-    It 'measures the read set without looking up package versions' {
+    It 'measures the read set without looking up package versions or conversation comments' {
         Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi -ParameterFilter { $Arguments -like '*/files*' } {
             "[[$(ConvertTo-Json -Compress -InputObject ([ordered]@{ filename = 'eng/centralpackagemanagement/overrides/Azure.AI.Projects.Agents.Packages.props'; status = 'modified'; additions = 2; deletions = 2; patch = (Get-AgentsPinsPatch) }))]]"
         }
+        Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi -ParameterFilter { $Arguments -like '*/comments*' } { throw 'unexpected conversation lookup' }
         Mock -ModuleName PrReReviewInput Get-PrReReviewFeedText { throw 'unexpected package lookup' }
 
         & (Join-Path $PSScriptRoot 'Invoke-PrReReviewSizeGate.ps1')
 
         (Get-Content $env:GITHUB_OUTPUT)[-1] | Should -Be 'within_cap=true'
         Assert-MockCalled Get-PrReReviewFeedText -ModuleName PrReReviewInput -Times 0 -Exactly
+        Assert-MockCalled Invoke-PrReReviewGhApi -ModuleName PrReReviewInput -Times 0 -Exactly -ParameterFilter { $Arguments -like '*/comments*' }
+    }
+}
+
+Describe 'Invoke-PrReReviewReadyGate.ps1' {
+    BeforeEach {
+        $script:PreviousReadyEnvironment = @{}
+        foreach ($envName in 'GITHUB_REPOSITORY', 'GITHUB_OUTPUT', 'GITHUB_STEP_SUMMARY', 'PR_NUMBER', 'PR_HEAD_SHA') {
+            $script:PreviousReadyEnvironment[$envName] = [Environment]::GetEnvironmentVariable($envName)
+        }
+        Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi { throw "Unexpected gh api $($Arguments -join ' ')" }
+        $env:GITHUB_REPOSITORY = 'Azure/azure-sdk-for-net'
+        $env:PR_NUMBER = '1'
+        $env:PR_HEAD_SHA = 'head1234'
+        $env:GITHUB_OUTPUT = Join-Path $TestDrive "output-$([guid]::NewGuid())"
+        $env:GITHUB_STEP_SUMMARY = Join-Path $TestDrive "summary-$([guid]::NewGuid())"
+    }
+
+    AfterEach {
+        foreach ($envName in $script:PreviousReadyEnvironment.Keys) {
+            [Environment]::SetEnvironmentVariable($envName, $script:PreviousReadyEnvironment[$envName])
+        }
+    }
+
+    It '<Label>' -ForEach @(
+        @{ Label = 'defers to a Copilot review that is running'; Review = 'false'; Requested = @('User', 'Bot:copilot-pull-request-reviewer'); Reviews = @(
+            @('a-reviewer', 'old1234', 'Looks good.'),
+            @('copilot-swe-agent[bot]', 'head1234', ''))
+        }
+        @{ Label = 'defers to a Copilot review requested again after Copilot reviewed an older commit'; Review = 'false'; Requested = @('Bot:copilot-pull-request-reviewer'); Reviews = @(
+            , @('copilot-pull-request-reviewer[bot]', 'old1234', '<!-- ccr-overview-v2 -->'))
+        }
+        @{ Label = 're-reviews a pull request Copilot is not reviewing and never reviewed'; Review = 'true'; Requested = @('User', 'Team'); Reviews = @(
+            @('a-reviewer', 'old1234', 'Looks good.'),
+            @('copilot-swe-agent[bot]', 'head1234', ''))
+        }
+        @{ Label = 'skips a head Copilot already reviewed'; Review = 'false'; Requested = @(); Reviews = @(
+            , @('copilot-pull-request-reviewer[bot]', 'head1234', '<!-- ccr-overview-v2 -->'))
+        }
+        @{ Label = 'skips a head an earlier re-review already reviewed'; Review = 'false'; Requested = @(); Reviews = @(
+            @('copilot-pull-request-reviewer[bot]', 'old1234', '<!-- ccr-overview-v2 -->'),
+            @('github-actions[bot]', 'head1234', '<!-- gh-aw-agentic-workflow: Pull Request Re-Review, engine: copilot, workflow_id: pr-re-review, run: https://github.com/Azure/azure-sdk-for-net/actions/runs/1 -->'))
+        }
+        @{ Label = 're-reviews commits pushed after the last review by Copilot or a re-review'; Review = 'true'; Requested = @(); Reviews = @(
+            @('copilot-pull-request-reviewer[bot]', 'old1234', '<!-- ccr-overview-v2 -->'),
+            @('copilot-swe-agent[bot]', 'head1234', ''),
+            @('github-actions[bot]', 'head1234', '<!-- gh-aw-agentic-workflow: SDK Build Repair, engine: copilot, workflow_id: sdk-build-repair, run: https://github.com/Azure/azure-sdk-for-net/actions/runs/2 -->'))
+        }
+        @{ Label = 're-reviews a head whose only re-review marker is in another user''s review'; Review = 'true'; Requested = @(); Reviews = @(
+            @('copilot-pull-request-reviewer[bot]', 'old1234', '<!-- ccr-overview-v2 -->'),
+            @('a-reviewer', 'head1234', '<!-- gh-aw-agentic-workflow: Pull Request Re-Review, engine: copilot, workflow_id: pr-re-review, run: https://github.com/Azure/azure-sdk-for-net/actions/runs/1 -->'))
+        }
+    ) {
+        Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi -ParameterFilter { $Arguments -contains 'graphql' } {
+            # The gate's query selects login only on Bot, so other requested reviewers return just their type.
+            $nodes = @(foreach ($reviewer in $Requested) {
+                $type, $login = $reviewer -split ':', 2
+                $requestedReviewer = [ordered]@{ __typename = $type }
+                if ($login) { $requestedReviewer.login = $login }
+                [ordered]@{ requestedReviewer = $requestedReviewer }
+            })
+            ConvertTo-Json -Compress -Depth 8 -InputObject ([ordered]@{ data = [ordered]@{ repository = [ordered]@{ pullRequest = [ordered]@{ reviewRequests = [ordered]@{ pageInfo = [ordered]@{ hasNextPage = $false }; nodes = $nodes } } } } })
+        }
+        Mock -ModuleName PrReReviewInput Invoke-PrReReviewGhApi -ParameterFilter { $Arguments -contains 'repos/Azure/azure-sdk-for-net/pulls/1/reviews?per_page=100' } {
+            # One review per page, so a review only counts if every page is read.
+            $pages = @(foreach ($review in $Reviews) { , @([ordered]@{ user = [ordered]@{ login = $review[0] }; commit_id = $review[1]; body = $review[2] }) })
+            ConvertTo-Json -Compress -Depth 5 -InputObject $pages
+        }
+        & (Join-Path $PSScriptRoot 'Invoke-PrReReviewReadyGate.ps1')
+        Get-Content $env:GITHUB_OUTPUT | Should -Be @("review=$Review")
     }
 }

@@ -33,8 +33,8 @@ namespace Azure.AI.Projects
         /// </param>
         /// <param name="endsAt"> Unix timestamp (in seconds) marking the end of the trace query window. Defaults to the current time. </param>
         /// <param name="maxTraces"> Sampling limit applied to traces retrieved for evaluation. </param>
-        /// <param name="ingestionDelaySeconds"> The delay to apply for ingestion when querying traces. </param>
-        internal TracesEvalRunDataSource(string @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, IList<string> traceIds, IList<string> conversationIds, string agentId, string agentName, int? lookbackHours, DateTimeOffset? endsAt, int? maxTraces, TimeSpan? ingestionDelaySeconds) : base(@type, additionalBinaryDataProperties)
+        /// <param name="ingestionDelay"> The delay to apply for ingestion when querying traces. </param>
+        internal TracesEvalRunDataSource(string @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, IList<string> traceIds, IList<string> conversationIds, string agentId, string agentName, int? lookbackHours, DateTimeOffset? endsAt, int? maxTraces, TimeSpan? ingestionDelay) : base(@type, additionalBinaryDataProperties)
         {
             TraceIds = traceIds;
             ConversationIds = conversationIds;
@@ -43,7 +43,7 @@ namespace Azure.AI.Projects
             LookbackHours = lookbackHours;
             EndsAt = endsAt;
             MaxTraces = maxTraces;
-            IngestionDelaySeconds = ingestionDelaySeconds;
+            IngestionDelay = ingestionDelay;
         }
 
         /// <summary> Collection of Agent trace identifiers that should be evaluated. </summary>
@@ -71,6 +71,6 @@ namespace Azure.AI.Projects
         public int? MaxTraces { get; set; }
 
         /// <summary> The delay to apply for ingestion when querying traces. </summary>
-        public TimeSpan? IngestionDelaySeconds { get; set; }
+        public TimeSpan? IngestionDelay { get; set; }
     }
 }

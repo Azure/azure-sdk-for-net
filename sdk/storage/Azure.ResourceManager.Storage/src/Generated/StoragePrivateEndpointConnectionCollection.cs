@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.Storage
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<StoragePrivateEndpointConnectionData, StoragePrivateEndpointConnectionResource>(new StoragePrivateEndpointConnectionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<StoragePrivateEndpointConnectionData, StoragePrivateEndpointConnectionResource>(new PrivateEndpointConnections.GetAllAsyncCollectionResultOfT(
                 _privateEndpointConnectionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.Storage
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<StoragePrivateEndpointConnectionData, StoragePrivateEndpointConnectionResource>(new StoragePrivateEndpointConnectionDataCollectionResultOfT(
+            return new PageableWrapper<StoragePrivateEndpointConnectionData, StoragePrivateEndpointConnectionResource>(new PrivateEndpointConnections.GetAllCollectionResultOfT(
                 _privateEndpointConnectionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

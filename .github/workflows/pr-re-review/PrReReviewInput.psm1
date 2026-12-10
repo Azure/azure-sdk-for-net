@@ -97,7 +97,7 @@ function Get-PrReReviewHeadContent {
     param([Parameter(Mandatory)][string]$Repository, [Parameter(Mandatory)][string]$HeadSha, [Parameter(Mandatory)][string]$Path)
 
     $encodedPath = ($Path -split '/' | ForEach-Object { [uri]::EscapeDataString($_) }) -join '/'
-    $content = Invoke-PrReReviewGhApi -Raw -Arguments @('-H', 'Accept: application/vnd.github.raw+json', "repos/$Repository/contents/${encodedPath}?ref=$HeadSha")
+    $content = Invoke-PrReReviewGhApi -Raw -Arguments @('-H', 'Accept: application/vnd.github.raw', "repos/$Repository/contents/${encodedPath}?ref=$HeadSha")
     if ($null -eq $content -or $content.Contains([char]0)) {
         return $null
     }
@@ -298,6 +298,7 @@ query($owner: String!, $repo: String!, $number: Int!, $cursor: String) {
               author { login }
               body
               createdAt
+              databaseId
               publishedAt
               url
               path
@@ -353,11 +354,51 @@ function Test-PrReReviewVisibleBy {
     return $times.Count -gt 0 -and ($times | Sort-Object -Descending | Select-Object -First 1) -le $Cutoff
 }
 
-function Get-PrReReviewReplayPages {
+function Get-PrReReviewPages {
     param([Parameter(Mandatory)][string]$Path)
 
     $pages = ConvertFrom-Json -DateKind String -NoEnumerate (Invoke-PrReReviewGhApi @('--paginate', '--slurp', $Path))
     return ,@(foreach ($page in $pages) { foreach ($item in $page) { $item } })
+}
+
+$script:ReviewRequestsQuery = @'
+query($owner: String!, $repo: String!, $number: Int!) {
+  repository(owner: $owner, name: $repo) {
+    pullRequest(number: $number) {
+      reviewRequests(first: 100) {
+        pageInfo { hasNextPage }
+        nodes { requestedReviewer { __typename ... on Bot { login } } }
+      }
+    }
+  }
+}
+'@
+
+function Get-PrReReviewReadyGate {
+    param(
+        [Parameter(Mandatory)][string]$Repository,
+        [Parameter(Mandatory)][int]$Number,
+        [Parameter(Mandatory)][string]$HeadSha
+    )
+
+    $owner, $name = $Repository -split '/', 2
+    $requests = (ConvertFrom-Json (Invoke-PrReReviewGhApi @('graphql', '-f', "query=$script:ReviewRequestsQuery", '-F', "owner=$owner", '-F', "repo=$name", '-F', "number=$Number"))).data.repository.pullRequest.reviewRequests
+    if ($null -eq $requests) { throw "Pull request #$Number was not found in $Repository." }
+    if ($requests.pageInfo.hasNextPage) { throw "Pull request #$Number has more review requests than the gate reads." }
+    # A running Copilot review is a pending review request, which REST requested_reviewers omits. GitHub requests
+    # Copilot's automatic review within seconds of the event, before this gate runs.
+    if (@($requests.nodes | Where-Object { $_.requestedReviewer.__typename -ceq 'Bot' -and $_.requestedReviewer.login -ceq 'copilot-pull-request-reviewer' }).Count -gt 0) {
+        return [pscustomobject]@{ Review = $false; Reason = "Copilot is reviewing #$Number, so a re-review now would race it." }
+    }
+    $reviews = Get-PrReReviewPages "repos/$Repository/pulls/$Number/reviews?per_page=100"
+    $copilot = @($reviews | Where-Object { $_.user.login -ceq 'copilot-pull-request-reviewer[bot]' })
+    # Anyone can copy the marker into a review, but only this repository's workflows publish as github-actions[bot].
+    # Re-reviews published with GH_AW_GITHUB_TOKEN would go unrecognized, costing a redundant re-review, not a skipped one.
+    $reReviews = @($reviews | Where-Object { $_.user.login -ceq 'github-actions[bot]' -and $_.body -cmatch '<!-- gh-aw-agentic-workflow:[^\n]*\bworkflow_id: pr-re-review(?=[,\s])' })
+    if (@($copilot + $reReviews | Where-Object { $_.commit_id -ceq $HeadSha }).Count -gt 0) {
+        return [pscustomobject]@{ Review = $false; Reason = "Copilot or an earlier re-review already reviewed head $HeadSha." }
+    }
+    return [pscustomobject]@{ Review = $true; Reason = "Copilot is not reviewing #$Number, and no review by Copilot or an earlier re-review covers head $HeadSha." }
 }
 
 function Export-PrReReviewHistory {
@@ -373,6 +414,7 @@ function Export-PrReReviewHistory {
 
     $owner, $name = $Repository -split '/', 2
     $threads = [System.Collections.Generic.List[object]]::new()
+    $firstComments = [System.Collections.Generic.List[object]]::new()
     $cursor = $null
     for ($page = 1; ; $page++) {
         if ($page -gt 100) { throw "Pull request #$Number has more review-thread pages than a replay reads." }
@@ -390,19 +432,15 @@ function Export-PrReReviewHistory {
             })
             if ($nodes.Count -eq 0 -or $comments.Count -eq 0 -or $comments[0].html_url -cne $nodes[0].url) { continue }
             $threads.Add([ordered]@{ id = $thread.id; is_resolved = $thread.isResolved; is_outdated = $thread.isOutdated; is_collapsed = $thread.isCollapsed; total_count = $comments.Count; comments = $comments })
+            $firstComments.Add([ordered]@{ id = [long]$nodes[0].databaseId; body = [string]$nodes[0].body })
         }
         if (!$connection.pageInfo.hasNextPage) { break }
         $cursor = $connection.pageInfo.endCursor
     }
 
-    $reviews = @(foreach ($review in (Get-PrReReviewReplayPages "repos/$Repository/pulls/$Number/reviews?per_page=100")) {
+    $reviews = @(foreach ($review in (Get-PrReReviewPages "repos/$Repository/pulls/$Number/reviews?per_page=100")) {
         if ($review.state -cne 'PENDING' -and (Test-PrReReviewVisibleBy @($review.submitted_at) $Cutoff)) {
             [ordered]@{ id = $review.id; user = [ordered]@{ login = $review.user.login }; state = $review.state; body = $review.body; submitted_at = $review.submitted_at; commit_id = $review.commit_id; html_url = $review.html_url }
-        }
-    })
-    $comments = @(foreach ($comment in (Get-PrReReviewReplayPages "repos/$Repository/issues/$Number/comments?per_page=100")) {
-        if (Test-PrReReviewVisibleBy @($comment.created_at) $Cutoff) {
-            [ordered]@{ id = $comment.id; user = [ordered]@{ login = $comment.user.login }; body = $comment.body; created_at = $comment.created_at; html_url = $comment.html_url }
         }
     })
     $pullRequest = ConvertFrom-Json -DateKind String (Invoke-PrReReviewGhApi @("repos/$Repository/pulls/$Number"))
@@ -426,14 +464,97 @@ function Export-PrReReviewHistory {
     [IO.File]::WriteAllText((Join-Path $directory 'pull-request.json'), (ConvertTo-Json -InputObject $snapshot -Depth 5))
     [IO.File]::WriteAllText((Join-Path $directory 'review-threads.json'), (ConvertTo-Json -InputObject ([ordered]@{ totalCount = $threads.Count; pageInfo = [ordered]@{ hasNextPage = $false }; review_threads = $threads.ToArray() }) -Depth 10))
     [IO.File]::WriteAllText((Join-Path $directory 'reviews.json'), (ConvertTo-Json -InputObject $reviews -Depth 5))
-    [IO.File]::WriteAllText((Join-Path $directory 'issue-comments.json'), (ConvertTo-Json -InputObject $comments -Depth 5))
-    return $threads.Count
+    # The replay guard checks re-raises against the first comment of each thread visible at the cutoff.
+    return $firstComments.ToArray()
+}
+
+# GitHub's own bots, which the MCP gateway's integrity policy trusts whatever their author_association
+# (TRUSTED_FIRST_PARTY_BOTS in gh-aw-mcpg's github-guard).
+$script:TrustedBots = @('dependabot[bot]', 'github-actions[bot]', 'github-actions', 'app/github-actions', 'github-merge-queue[bot]', 'copilot', 'copilot-swe-agent[bot]', 'copilot-swe-agent', 'app/copilot-swe-agent')
+
+# The MCP gateway blocks a whole issue_read get_comments response when its integrity policy rejects one comment's author, and
+# most pull requests have a comment from a bot it doesn't trust, so the agent reads the conversation from this file instead.
+# Like the gateway, the file keeps the text only of comments by GitHub's own bots, owners, members, collaborators, and people
+# with write access.
+function Export-PrReReviewConversation {
+    param(
+        [Parameter(Mandatory)][string]$Repository,
+        [Parameter(Mandatory)][int]$Number,
+        [Parameter(Mandatory)][string]$InputDirectory,
+        [Nullable[DateTimeOffset]]$Cutoff
+    )
+
+    $permissions = @{}
+    $comments = [System.Collections.Generic.List[object]]::new()
+    $withheld = [System.Collections.Generic.List[object]]::new()
+    foreach ($comment in (Get-PrReReviewPages "repos/$Repository/issues/$Number/comments?per_page=100")) {
+        if ($Cutoff -and !(Test-PrReReviewVisibleBy @($comment.created_at) $Cutoff)) { continue }
+        $login = [string]$comment.user.login
+        $association = [string]$comment.author_association
+        $trusted = $script:TrustedBots -contains $login -or $association -in 'OWNER', 'MEMBER', 'COLLABORATOR'
+        if (!$trusted -and $login) {
+            if (!$permissions.ContainsKey($login)) {
+                $permissions[$login] = try {
+                    [string](ConvertFrom-Json (Invoke-PrReReviewGhApi @("repos/$Repository/collaborators/$([uri]::EscapeDataString($login))/permission"))).permission
+                } catch {
+                    ''
+                }
+            }
+            $trusted = $permissions[$login] -in 'admin', 'maintain', 'write'
+        }
+        $entry = [ordered]@{ id = $comment.id; author = $login; author_association = $association; created_at = $comment.created_at; html_url = $comment.html_url }
+        if ($trusted) {
+            $entry.body = [string]$comment.body
+            $comments.Add($entry)
+        } else {
+            $withheld.Add($entry)
+        }
+    }
+    [void][IO.Directory]::CreateDirectory($InputDirectory)
+    [IO.File]::WriteAllText((Join-Path $InputDirectory 'conversation-comments.json'), (ConvertTo-Json -Depth 5 -InputObject ([ordered]@{ comments = $comments.ToArray(); withheld = $withheld.ToArray() })))
+    return [pscustomobject]@{ Comments = $comments.Count; Withheld = $withheld.Count }
+}
+
+# The .NET SDK owners a re-review asks to weigh in on a concern that was dismissed twice. gh-aw escapes @mentions of anyone
+# but the pull request's author and assignees, so safe-outputs.mentions.allowed in pr-re-review.md must list the same logins.
+$script:SdkOwners = @('m-nash', 'ArthurMa1978')
+
+function Get-PrReReviewSdkOwners {
+    param([AllowEmptyString()][string]$Author)
+
+    return [string[]]@($script:SdkOwners | Where-Object { $_ -ine $Author })
+}
+
+function Export-PrReReviewSdkOwners {
+    param(
+        [Parameter(Mandatory)][string]$Repository,
+        [Parameter(Mandatory)][int]$Number,
+        [Parameter(Mandatory)][string]$InputDirectory,
+        [Parameter(Mandatory)][string]$MarkersPath
+    )
+
+    try {
+        $author = [string](ConvertFrom-Json (Invoke-PrReReviewGhApi @("repos/$Repository/pulls/$Number"))).user.login
+    } catch {
+        # Asking no one would let the next dismissal be final without the owners ever seeing it.
+        Write-Host "::warning::Could not look up the author of #$Number, so a second re-raise asks every .NET SDK owner: $($_.Exception.Message)"
+        $author = ''
+    }
+    $owners = @(Get-PrReReviewSdkOwners -Author $author)
+    $json = ConvertTo-Json -InputObject $owners -Compress
+    # The agent reads one copy; the publication guard reads the other from the exported-patch markers artifact.
+    foreach ($directory in $InputDirectory, [IO.Path]::GetDirectoryName([IO.Path]::GetFullPath($MarkersPath))) {
+        [void][IO.Directory]::CreateDirectory($directory)
+        [IO.File]::WriteAllText((Join-Path $directory 'sdk-owners.json'), $json)
+    }
+    return $owners
 }
 
 # This repository's package source in NuGet.Config, which also proxies the nuget.org packages it uses.
 $script:PackageFeedIndex = 'https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-net/nuget/v3/index.json'
-# Package items as this repository writes them, one per line, with attributes in any order.
-$script:PackagePinPattern = '<\s*(?:PackageVersion|PackageReference|GlobalPackageReference)\b(?=[^>]*\s(?:Include|Update)\s*=\s*"(?<id>[^"]*)")(?=[^>]*\s(?:Version|VersionOverride)\s*=\s*"(?<version>[^"]*)")'
+# Package items as this repository writes them, with attributes in any order. A scan stops at the next '<', which XML doesn't
+# allow in an attribute value, so the time it takes grows only linearly with the text.
+$script:PackagePinPattern = '<\s*(?:PackageVersion|PackageReference|GlobalPackageReference)\b(?=[^<>]*\s(?:Include|Update)\s*=\s*"(?<id>[^"]*)")(?=[^<>]*\s(?:Version|VersionOverride)\s*=\s*"(?<version>[^"]*)")'
 
 function Get-PrReReviewFeedText {
     param([Parameter(Mandatory)][string]$Uri, [double]$TimeLimitSec = 32)
@@ -482,8 +603,7 @@ function Get-PrReReviewChangedPins {
         }
         $kind = if ($text.Length -gt 0) { $text[0] } else { ' ' }
         if ($kind -ceq '\') { continue }
-        $match = [regex]::Match($text, $script:PackagePinPattern)
-        if ($match.Success) {
+        foreach ($match in [regex]::Matches($text, $script:PackagePinPattern)) {
             $pin = [pscustomobject]@{ Id = $match.Groups['id'].Value; Version = $match.Groups['version'].Value; Line = $line; Previous = $null }
             if ($kind -ceq '+') { $added.Add($pin) } elseif ($kind -ceq '-') { $removed.Add($pin) }
         }
@@ -510,11 +630,13 @@ function Get-PrReReviewFilePins {
     param([Parameter(Mandatory)][AllowEmptyString()][string]$Text)
 
     # MSBuild conditions aren't evaluated, so a pin under one is only marked as conditional. Tags can span lines, so the
-    # whole text is scanned in order, skipping comments.
-    $pattern = '<!--.*?-->|<\s*(?<open>ItemGroup|When|Otherwise)\b(?<attributes>[^>]*?)(?<self>/?)>|<\s*/\s*(?<close>ItemGroup|When|Otherwise)\s*>|' +
-        $script:PackagePinPattern + '[^>]*>'
+    # whole text is scanned in order once comments are removed. NonBacktracking keeps the removal linear when a '<!--'
+    # is never closed.
+    $uncommented = [regex]::Replace($Text, '<!--.*?-->', ' ', [Text.RegularExpressions.RegexOptions]'Singleline, NonBacktracking')
+    $pattern = '<\s*(?<open>ItemGroup|When|Otherwise)\b(?<attributes>[^<>]*?)(?<self>/?)>|<\s*/\s*(?<close>ItemGroup|When|Otherwise)\s*>|' +
+        $script:PackagePinPattern + '[^<>]*>'
     $scopes = [System.Collections.Generic.List[object]]::new()
-    $pins = @(foreach ($token in [regex]::Matches($Text, $pattern, [Text.RegularExpressions.RegexOptions]::Singleline)) {
+    $pins = @(foreach ($token in [regex]::Matches($uncommented, $pattern, [Text.RegularExpressions.RegexOptions]::Singleline)) {
         if ($token.Groups['open'].Success) {
             if (!$token.Groups['self'].Value) {
                 $scopes.Add([pscustomobject]@{
@@ -806,4 +928,4 @@ function Export-PrReReviewDependencyReport {
     return $pins.Count
 }
 
-Export-ModuleMember -Function Invoke-PrReReviewGhApi, Get-PrReReviewPullRequestInput, Assert-PrReReviewCurrentState, Get-PrReReviewHeadContent, Export-PrReReviewInput, ConvertTo-PrReReviewReplayCutoff, Get-PrReReviewReplayInput, Export-PrReReviewHistory, Export-PrReReviewDependencyReport
+Export-ModuleMember -Function Invoke-PrReReviewGhApi, Get-PrReReviewPullRequestInput, Assert-PrReReviewCurrentState, Get-PrReReviewHeadContent, Export-PrReReviewInput, ConvertTo-PrReReviewReplayCutoff, Get-PrReReviewReplayInput, Export-PrReReviewHistory, Export-PrReReviewConversation, Get-PrReReviewSdkOwners, Export-PrReReviewSdkOwners, Get-PrReReviewReadyGate, Export-PrReReviewDependencyReport

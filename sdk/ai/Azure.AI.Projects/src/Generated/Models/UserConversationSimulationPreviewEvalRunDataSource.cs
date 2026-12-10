@@ -6,6 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
+using Azure.AI.Projects.Agents;
 using Azure.AI.Projects.Evaluation;
 
 namespace Azure.AI.Projects

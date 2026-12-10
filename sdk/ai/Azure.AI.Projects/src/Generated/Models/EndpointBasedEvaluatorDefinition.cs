@@ -10,18 +10,19 @@ using Azure.AI.Projects;
 namespace Azure.AI.Projects.Evaluation
 {
     /// <summary> Endpoint-based evaluator definition. The customer owns and hosts an HTTP endpoint that implements the evaluation contract. The evaluator references a Project Connection by name; the connection stores the endpoint URL and credentials (API Key or Entra ID). At execution time, the service resolves the connection to obtain the endpoint URL and authentication details, then calls the endpoint for each evaluation row. </summary>
-    [Experimental("AAIP001")]
     public partial class EndpointBasedEvaluatorDefinition : EvaluatorDefinition
     {
         /// <summary> Initializes a new instance of <see cref="EndpointBasedEvaluatorDefinition"/>. </summary>
         /// <param name="connectionName"> Name of the Project Connection that stores the endpoint URL and credentials. The connection must exist on the project and have a non-empty target URL. Supported auth types: ApiKey (sends `api-key` header) and AAD/Entra ID (acquires a bearer token via the project's Managed Identity). </param>
         /// <exception cref="ArgumentNullException"> <paramref name="connectionName"/> is null. </exception>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         public EndpointBasedEvaluatorDefinition(string connectionName) : base(EvaluatorDefinitionType.Endpoint)
         {
             Argument.AssertNotNull(connectionName, nameof(connectionName));
 
             ConnectionName = connectionName;
         }
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <summary> Initializes a new instance of <see cref="EndpointBasedEvaluatorDefinition"/>. </summary>
         /// <param name="type"> The type of evaluator definition. </param>
@@ -31,6 +32,7 @@ namespace Azure.AI.Projects.Evaluation
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="connectionName"> Name of the Project Connection that stores the endpoint URL and credentials. The connection must exist on the project and have a non-empty target URL. Supported auth types: ApiKey (sends `api-key` header) and AAD/Entra ID (acquires a bearer token via the project's Managed Identity). </param>
         /// <param name="schemaVersion"> Version of the contract between the service and the evaluator endpoint. Optional on create; if omitted, the service uses `0.0.1`, so existing clients that do not send this property are unaffected. Stored evaluator versions keep the value they were created with. Registration rejects values the service does not support; the type stays extensible so responses can return newer versions. Version `0.0.2` requires `metrics` to contain exactly one metric, of type `ordinal` or `continuous`. </param>
+        [Experimental("AAIP001")]
         internal EndpointBasedEvaluatorDefinition(EvaluatorDefinitionType @type, BinaryData initParameters, BinaryData dataSchema, IDictionary<string, EvaluatorMetric> metrics, IDictionary<string, BinaryData> additionalBinaryDataProperties, string connectionName, EndpointEvaluatorSchemaVersion? schemaVersion) : base(@type, initParameters, dataSchema, metrics, additionalBinaryDataProperties)
         {
             ConnectionName = connectionName;
@@ -41,6 +43,7 @@ namespace Azure.AI.Projects.Evaluation
         public string ConnectionName { get; set; }
 
         /// <summary> Version of the contract between the service and the evaluator endpoint. Optional on create; if omitted, the service uses `0.0.1`, so existing clients that do not send this property are unaffected. Stored evaluator versions keep the value they were created with. Registration rejects values the service does not support; the type stays extensible so responses can return newer versions. Version `0.0.2` requires `metrics` to contain exactly one metric, of type `ordinal` or `continuous`. </summary>
+        [Experimental("AAIP001")]
         public EndpointEvaluatorSchemaVersion? SchemaVersion { get; set; }
     }
 }

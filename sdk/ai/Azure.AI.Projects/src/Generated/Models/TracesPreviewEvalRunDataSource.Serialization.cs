@@ -126,10 +126,10 @@ namespace Azure.AI.Projects
                 writer.WritePropertyName("max_traces"u8);
                 writer.WriteNumberValue(MaxTraces.Value);
             }
-            if (Optional.IsDefined(IngestionDelaySeconds))
+            if (Optional.IsDefined(IngestionDelay))
             {
                 writer.WritePropertyName("ingestion_delay_seconds"u8);
-                writer.WriteNumberValue(Convert.ToInt32(Math.Round(IngestionDelaySeconds.Value.TotalSeconds)));
+                writer.WriteNumberValue(Convert.ToInt32(Math.Round(IngestionDelay.Value.TotalSeconds)));
             }
         }
 
@@ -167,7 +167,7 @@ namespace Azure.AI.Projects
             int? lookbackHours = default;
             DateTimeOffset? endsAt = default;
             int? maxTraces = default;
-            TimeSpan? ingestionDelaySeconds = default;
+            TimeSpan? ingestionDelay = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("type"u8))
@@ -260,7 +260,7 @@ namespace Azure.AI.Projects
                     {
                         continue;
                     }
-                    ingestionDelaySeconds = TimeSpan.FromSeconds(prop.Value.GetInt32());
+                    ingestionDelay = TimeSpan.FromSeconds(prop.Value.GetInt32());
                     continue;
                 }
                 if (options.Format != "W")
@@ -278,7 +278,7 @@ namespace Azure.AI.Projects
                 lookbackHours,
                 endsAt,
                 maxTraces,
-                ingestionDelaySeconds);
+                ingestionDelay);
         }
     }
 }

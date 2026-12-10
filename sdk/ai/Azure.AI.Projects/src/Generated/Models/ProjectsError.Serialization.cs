@@ -145,7 +145,7 @@ namespace Azure.AI.Projects
             string message = default;
             string target = default;
             IList<ProjectsError> details = default;
-            InnerError innererror = default;
+            ProjectsInnerError innererror = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -184,7 +184,7 @@ namespace Azure.AI.Projects
                     {
                         continue;
                     }
-                    innererror = InnerError.DeserializeInnerError(prop.Value, options);
+                    innererror = ProjectsInnerError.DeserializeProjectsInnerError(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

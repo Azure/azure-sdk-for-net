@@ -5,6 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
+using System.Text.Json;
 
 namespace Azure.AI.Projects.Agents
 {
@@ -14,22 +15,259 @@ namespace Azure.AI.Projects.Agents
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private Uri _serverUrl;
+        private bool _serverUrlIsDefined;
+        private string _serverDescription;
+        private bool _serverDescriptionIsDefined;
+        private string _authorization;
+        private bool _authorizationIsDefined;
+        private BinaryData _allowedTools;
+        private bool _allowedToolsIsDefined;
+        private BinaryData _requireApproval;
+        private bool _requireApprovalIsDefined;
+        private string _connectorId;
+        private bool _connectorIdIsDefined;
+        private string _tunnelId;
+        private bool _tunnelIdIsDefined;
+        private bool? _deferLoading;
+        private bool _deferLoadingIsDefined;
 
         /// <summary> Initializes a new instance of <see cref="LiveMCPToolInputParam"/>. </summary>
         public LiveMCPToolInputParam()
         {
+            Headers = new ChangeTrackingDictionary<string, string>();
+            AllowedCallers = new ChangeTrackingList<LiveCallableToolAllowedCaller>();
         }
 
         /// <summary> Initializes a new instance of <see cref="LiveMCPToolInputParam"/>. </summary>
         /// <param name="type"></param>
+        /// <param name="serverLabel"> A label used to identify the MCP server. </param>
+        /// <param name="serverUrl"></param>
+        /// <param name="serverDescription"></param>
+        /// <param name="authorization"> This value is omitted from returned Live session data. </param>
+        /// <param name="headers"> This value is omitted from returned Live session data. </param>
+        /// <param name="allowedTools"></param>
+        /// <param name="requireApproval"></param>
+        /// <param name="connectorId"></param>
+        /// <param name="tunnelId"></param>
+        /// <param name="allowedCallers"></param>
+        /// <param name="deferLoading"></param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal LiveMCPToolInputParam(string @type, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal LiveMCPToolInputParam(string @type, string serverLabel, Uri serverUrl, string serverDescription, string authorization, IDictionary<string, string> headers, BinaryData allowedTools, BinaryData requireApproval, string connectorId, string tunnelId, IList<LiveCallableToolAllowedCaller> allowedCallers, bool? deferLoading, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Type = @type;
+            ServerLabel = serverLabel;
+            _serverUrl = serverUrl;
+            _serverDescription = serverDescription;
+            _authorization = authorization;
+            Headers = headers;
+            _allowedTools = allowedTools;
+            _requireApproval = requireApproval;
+            _connectorId = connectorId;
+            _tunnelId = tunnelId;
+            AllowedCallers = allowedCallers;
+            _deferLoading = deferLoading;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Gets the Type. </summary>
         public string Type { get; } = "mcp";
+
+        /// <summary> A label used to identify the MCP server. </summary>
+        public string ServerLabel { get; set; }
+
+        /// <summary> Gets or sets the ServerUrl. </summary>
+        public Uri ServerUrl
+        {
+            get
+            {
+                return _serverUrl;
+            }
+            set
+            {
+                _serverUrl = value;
+                _serverUrlIsDefined = true;
+            }
+        }
+
+        /// <summary> Gets or sets the ServerDescription. </summary>
+        public string ServerDescription
+        {
+            get
+            {
+                return _serverDescription;
+            }
+            set
+            {
+                _serverDescription = value;
+                _serverDescriptionIsDefined = true;
+            }
+        }
+
+        /// <summary> This value is omitted from returned Live session data. </summary>
+        public string Authorization
+        {
+            get
+            {
+                return _authorization;
+            }
+            set
+            {
+                _authorization = value;
+                _authorizationIsDefined = true;
+            }
+        }
+
+        /// <summary> This value is omitted from returned Live session data. </summary>
+        public IDictionary<string, string> Headers { get; set; }
+
+        /// <summary>
+        /// Gets or sets the AllowedTools.
+        /// <para> To assign an object to this property use <see cref="BinaryData.FromObjectAsJson{T}(T, JsonSerializerOptions?)"/>. </para>
+        /// <para> To assign an already formatted json string to this property use <see cref="BinaryData.FromString(string)"/>. </para>
+        /// <para>
+        /// <remarks>
+        /// Supported types:
+        /// <list type="bullet">
+        /// <item>
+        /// <description> <see cref="IList{T}"/> where <c>T</c> is of type <see cref="string"/>. </description>
+        /// </item>
+        /// <item>
+        /// <description> <see cref="LiveMCPToolFilterParam"/>. </description>
+        /// </item>
+        /// </list>
+        /// </remarks>
+        /// </para>
+        /// <para>
+        /// Examples:
+        /// <list type="bullet">
+        /// <item>
+        /// <term> BinaryData.FromObjectAsJson("foo"). </term>
+        /// <description> Creates a payload of "foo". </description>
+        /// </item>
+        /// <item>
+        /// <term> BinaryData.FromString("\"foo\""). </term>
+        /// <description> Creates a payload of "foo". </description>
+        /// </item>
+        /// <item>
+        /// <term> BinaryData.FromObjectAsJson(new { key = "value" }). </term>
+        /// <description> Creates a payload of { "key": "value" }. </description>
+        /// </item>
+        /// <item>
+        /// <term> BinaryData.FromString("{\"key\": \"value\"}"). </term>
+        /// <description> Creates a payload of { "key": "value" }. </description>
+        /// </item>
+        /// </list>
+        /// </para>
+        /// </summary>
+        public BinaryData AllowedTools
+        {
+            get
+            {
+                return _allowedTools;
+            }
+            set
+            {
+                _allowedTools = value;
+                _allowedToolsIsDefined = true;
+            }
+        }
+
+        /// <summary>
+        /// Gets or sets the RequireApproval.
+        /// <para> To assign an object to this property use <see cref="BinaryData.FromObjectAsJson{T}(T, JsonSerializerOptions?)"/>. </para>
+        /// <para> To assign an already formatted json string to this property use <see cref="BinaryData.FromString(string)"/>. </para>
+        /// <para>
+        /// <remarks>
+        /// Supported types:
+        /// <list type="bullet">
+        /// <item>
+        /// <description> <see cref="LiveMCPRequireApprovalFilterParam"/>. </description>
+        /// </item>
+        /// <item>
+        /// <description> <see cref="LiveMCPRequireApprovalApiEnum"/>. </description>
+        /// </item>
+        /// </list>
+        /// </remarks>
+        /// </para>
+        /// <para>
+        /// Examples:
+        /// <list type="bullet">
+        /// <item>
+        /// <term> BinaryData.FromObjectAsJson("foo"). </term>
+        /// <description> Creates a payload of "foo". </description>
+        /// </item>
+        /// <item>
+        /// <term> BinaryData.FromString("\"foo\""). </term>
+        /// <description> Creates a payload of "foo". </description>
+        /// </item>
+        /// <item>
+        /// <term> BinaryData.FromObjectAsJson(new { key = "value" }). </term>
+        /// <description> Creates a payload of { "key": "value" }. </description>
+        /// </item>
+        /// <item>
+        /// <term> BinaryData.FromString("{\"key\": \"value\"}"). </term>
+        /// <description> Creates a payload of { "key": "value" }. </description>
+        /// </item>
+        /// </list>
+        /// </para>
+        /// </summary>
+        public BinaryData RequireApproval
+        {
+            get
+            {
+                return _requireApproval;
+            }
+            set
+            {
+                _requireApproval = value;
+                _requireApprovalIsDefined = true;
+            }
+        }
+
+        /// <summary> Gets or sets the ConnectorId. </summary>
+        public string ConnectorId
+        {
+            get
+            {
+                return _connectorId;
+            }
+            set
+            {
+                _connectorId = value;
+                _connectorIdIsDefined = true;
+            }
+        }
+
+        /// <summary> Gets or sets the TunnelId. </summary>
+        public string TunnelId
+        {
+            get
+            {
+                return _tunnelId;
+            }
+            set
+            {
+                _tunnelId = value;
+                _tunnelIdIsDefined = true;
+            }
+        }
+
+        /// <summary> Gets or sets the AllowedCallers. </summary>
+        public IList<LiveCallableToolAllowedCaller> AllowedCallers { get; set; }
+
+        /// <summary> Gets or sets the DeferLoading. </summary>
+        public bool? DeferLoading
+        {
+            get
+            {
+                return _deferLoading;
+            }
+            set
+            {
+                _deferLoading = value;
+                _deferLoadingIsDefined = true;
+            }
+        }
     }
 }

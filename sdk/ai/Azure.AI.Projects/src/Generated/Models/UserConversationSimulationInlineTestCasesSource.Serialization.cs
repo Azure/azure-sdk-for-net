@@ -6,6 +6,7 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
+using Azure.AI.Projects.Agents;
 
 namespace Azure.AI.Projects
 {
@@ -81,6 +82,11 @@ namespace Azure.AI.Projects
             writer.WriteStartArray();
             foreach (UserConversationSimulationTestCase item in TestCases)
             {
+                if (item == null)
+                {
+                    writer.WriteNullValue();
+                    continue;
+                }
                 writer.WriteObjectValue(item, options);
             }
             writer.WriteEndArray();
@@ -141,7 +147,14 @@ namespace Azure.AI.Projects
                     List<UserConversationSimulationTestCase> array = new List<UserConversationSimulationTestCase>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(UserConversationSimulationTestCase.DeserializeUserConversationSimulationTestCase(item, options));
+                        if (item.ValueKind == JsonValueKind.Null)
+                        {
+                            array.Add(null);
+                        }
+                        else
+                        {
+                            array.Add(ModelReaderWriter.Read<UserConversationSimulationTestCase>(item.GetUtf8Bytes(), options, AzureAIProjectsContext.Default));
+                        }
                     }
                     testCases = array;
                     continue;

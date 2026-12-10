@@ -11,7 +11,7 @@ using Azure.AI.Projects.Evaluation;
 namespace Azure.AI.Projects
 {
     /// <summary> Represents the parameters for red team seed prompts item generation. </summary>
-    public partial class RedTeamSeedPromptsItemGenerationParams : ItemGenerationParams, IJsonModel<RedTeamSeedPromptsItemGenerationParams>
+    public partial class RedTeamSeedPromptsItemGenerationParams : ItemGenerationConfiguration, IJsonModel<RedTeamSeedPromptsItemGenerationParams>
     {
         /// <summary> Initializes a new instance of <see cref="RedTeamSeedPromptsItemGenerationParams"/> for deserialization. </summary>
         internal RedTeamSeedPromptsItemGenerationParams()
@@ -20,7 +20,7 @@ namespace Azure.AI.Projects
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override ItemGenerationParams PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected override ItemGenerationConfiguration PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<RedTeamSeedPromptsItemGenerationParams>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
@@ -96,7 +96,7 @@ namespace Azure.AI.Projects
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override ItemGenerationParams JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected override ItemGenerationConfiguration JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<RedTeamSeedPromptsItemGenerationParams>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")

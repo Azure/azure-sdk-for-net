@@ -35,7 +35,7 @@ namespace Azure.AI.Projects
         /// <param name="source"> The source configuration for inline or file data. </param>
         /// <param name="target"> The target configuration for the evaluation. </param>
         /// <param name="itemGenerationParams"> The parameters for item generation. </param>
-        internal TargetCompletionEvalRunDataSource(string @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, CreateEvalCompletionsRunDataSourceInputMessagesItemReference inputMessages, BinaryData source, EvaluationTarget target, ItemGenerationParams itemGenerationParams) : base(@type, additionalBinaryDataProperties)
+        internal TargetCompletionEvalRunDataSource(string @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, CompletionsEvalRunInputMessagesItemReference inputMessages, BinaryData source, EvaluationTarget target, ItemGenerationConfiguration itemGenerationParams) : base(@type, additionalBinaryDataProperties)
         {
             InputMessages = inputMessages;
             Source = source;
@@ -44,7 +44,7 @@ namespace Azure.AI.Projects
         }
 
         /// <summary> Input messages configuration. </summary>
-        public CreateEvalCompletionsRunDataSourceInputMessagesItemReference InputMessages { get; set; }
+        public CompletionsEvalRunInputMessagesItemReference InputMessages { get; set; }
 
         /// <summary>
         /// The source configuration for inline or file data.
@@ -91,6 +91,6 @@ namespace Azure.AI.Projects
         public EvaluationTarget Target { get; set; }
 
         /// <summary> The parameters for item generation. </summary>
-        public ItemGenerationParams ItemGenerationParams { get; set; }
+        public ItemGenerationConfiguration ItemGenerationParams { get; set; }
     }
 }

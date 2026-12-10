@@ -38,7 +38,8 @@ namespace Azure.AI.Projects.Agents
         /// <param name="telemetryConfig"> Optional customer-supplied telemetry configuration for exporting container logs, traces, and metrics. </param>
         /// <param name="sessionConfiguration"> Optional session defaults (for example, the idle timeout) applied to sessions created for this agent version. </param>
         /// <param name="enableMemorySnapshot"> Whether this agent version uses memory snapshots. Sessions for a snapshot-enabled version start from a snapshot of the agent's initialized process rather than starting the process from its image. Defaults to false. </param>
-        internal HostedAgentDefinition(ProjectsAgentKind kind, ContentFilterConfiguration contentFilterConfiguration, IDictionary<string, BinaryData> additionalBinaryDataProperties, string cpu, string memory, IDictionary<string, string> environmentVariables, ContainerConfiguration containerConfiguration, IList<ProtocolVersionRecord> versions, CodeConfiguration codeConfiguration, TelemetryConfiguration telemetryConfig, SessionConfiguration sessionConfiguration, bool? enableMemorySnapshot) : base(kind, contentFilterConfiguration, additionalBinaryDataProperties)
+        /// <param name="egressPolicy"> Egress settings for this agent version. `credential_rules` say which credential Foundry may deliver and where egress may use it. Requires `Foundry-Features: EgressCredentialRules=V1Preview`. </param>
+        internal HostedAgentDefinition(ProjectsAgentKind kind, ContentFilterConfiguration contentFilterConfiguration, IDictionary<string, BinaryData> additionalBinaryDataProperties, string cpu, string memory, IDictionary<string, string> environmentVariables, ContainerConfiguration containerConfiguration, IList<ProtocolVersionRecord> versions, CodeConfiguration codeConfiguration, TelemetryConfiguration telemetryConfig, SessionConfiguration sessionConfiguration, bool? enableMemorySnapshot, EgressPolicy egressPolicy) : base(kind, contentFilterConfiguration, additionalBinaryDataProperties)
         {
             Cpu = cpu;
             Memory = memory;
@@ -49,6 +50,7 @@ namespace Azure.AI.Projects.Agents
             TelemetryConfig = telemetryConfig;
             SessionConfiguration = sessionConfiguration;
             EnableMemorySnapshot = enableMemorySnapshot;
+            EgressPolicy = egressPolicy;
         }
 
         /// <summary> The CPU configuration for the hosted agent. </summary>
@@ -77,5 +79,8 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Whether this agent version uses memory snapshots. Sessions for a snapshot-enabled version start from a snapshot of the agent's initialized process rather than starting the process from its image. Defaults to false. </summary>
         public bool? EnableMemorySnapshot { get; set; }
+
+        /// <summary> Egress settings for this agent version. `credential_rules` say which credential Foundry may deliver and where egress may use it. Requires `Foundry-Features: EgressCredentialRules=V1Preview`. </summary>
+        public EgressPolicy EgressPolicy { get; set; }
     }
 }

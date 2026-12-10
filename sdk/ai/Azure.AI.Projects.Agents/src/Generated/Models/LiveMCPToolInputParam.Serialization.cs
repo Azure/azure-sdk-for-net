@@ -72,6 +72,161 @@ namespace Azure.AI.Projects.Agents
             }
             writer.WritePropertyName("type"u8);
             writer.WriteStringValue(Type);
+            if (Optional.IsDefined(ServerLabel))
+            {
+                writer.WritePropertyName("server_label"u8);
+                writer.WriteStringValue(ServerLabel);
+            }
+            if (Optional.IsDefined(ServerUrl, _serverUrlIsDefined))
+            {
+                if (ServerUrl != null)
+                {
+                    writer.WritePropertyName("server_url"u8);
+                    writer.WriteStringValue(ServerUrl.AbsoluteUri);
+                }
+                else
+                {
+                    writer.WriteNull("server_url"u8);
+                }
+            }
+            if (Optional.IsDefined(ServerDescription, _serverDescriptionIsDefined))
+            {
+                if (ServerDescription != null)
+                {
+                    writer.WritePropertyName("server_description"u8);
+                    writer.WriteStringValue(ServerDescription);
+                }
+                else
+                {
+                    writer.WriteNull("server_description"u8);
+                }
+            }
+            if (Optional.IsDefined(Authorization, _authorizationIsDefined))
+            {
+                if (Authorization != null)
+                {
+                    writer.WritePropertyName("authorization"u8);
+                    writer.WriteStringValue(Authorization);
+                }
+                else
+                {
+                    writer.WriteNull("authorization"u8);
+                }
+            }
+            if (Optional.IsCollectionDefined(Headers))
+            {
+                if (Headers != null)
+                {
+                    writer.WritePropertyName("headers"u8);
+                    writer.WriteStartObject();
+                    foreach (var item in Headers)
+                    {
+                        writer.WritePropertyName(item.Key);
+                        if (item.Value == null)
+                        {
+                            writer.WriteNullValue();
+                            continue;
+                        }
+                        writer.WriteStringValue(item.Value);
+                    }
+                    writer.WriteEndObject();
+                }
+                else
+                {
+                    writer.WriteNull("headers"u8);
+                }
+            }
+            if (Optional.IsDefined(AllowedTools, _allowedToolsIsDefined))
+            {
+                if (AllowedTools != null)
+                {
+                    writer.WritePropertyName("allowed_tools"u8);
+#if NET6_0_OR_GREATER
+                    writer.WriteRawValue(AllowedTools);
+#else
+                    using (JsonDocument document = JsonDocument.Parse(AllowedTools))
+                    {
+                        JsonSerializer.Serialize(writer, document.RootElement);
+                    }
+#endif
+                }
+                else
+                {
+                    writer.WriteNull("allowed_tools"u8);
+                }
+            }
+            if (Optional.IsDefined(RequireApproval, _requireApprovalIsDefined))
+            {
+                if (RequireApproval != null)
+                {
+                    writer.WritePropertyName("require_approval"u8);
+#if NET6_0_OR_GREATER
+                    writer.WriteRawValue(RequireApproval);
+#else
+                    using (JsonDocument document = JsonDocument.Parse(RequireApproval))
+                    {
+                        JsonSerializer.Serialize(writer, document.RootElement);
+                    }
+#endif
+                }
+                else
+                {
+                    writer.WriteNull("require_approval"u8);
+                }
+            }
+            if (Optional.IsDefined(ConnectorId, _connectorIdIsDefined))
+            {
+                if (ConnectorId != null)
+                {
+                    writer.WritePropertyName("connector_id"u8);
+                    writer.WriteStringValue(ConnectorId);
+                }
+                else
+                {
+                    writer.WriteNull("connector_id"u8);
+                }
+            }
+            if (Optional.IsDefined(TunnelId, _tunnelIdIsDefined))
+            {
+                if (TunnelId != null)
+                {
+                    writer.WritePropertyName("tunnel_id"u8);
+                    writer.WriteStringValue(TunnelId);
+                }
+                else
+                {
+                    writer.WriteNull("tunnel_id"u8);
+                }
+            }
+            if (Optional.IsCollectionDefined(AllowedCallers))
+            {
+                if (AllowedCallers != null)
+                {
+                    writer.WritePropertyName("allowed_callers"u8);
+                    writer.WriteStartArray();
+                    foreach (LiveCallableToolAllowedCaller item in AllowedCallers)
+                    {
+                        writer.WriteStringValue(item.ToSerialString());
+                    }
+                    writer.WriteEndArray();
+                }
+                else
+                {
+                    writer.WriteNull("allowed_callers"u8);
+                }
+            }
+            if (Optional.IsDefined(DeferLoading, _deferLoadingIsDefined))
+            {
+                if (DeferLoading != null)
+                {
+                    writer.WritePropertyName("defer_loading"u8);
+                    writer.WriteBooleanValue(DeferLoading.Value);
+                }
+                else
+                {
+                    writer.WriteNull("defer_loading"u8);
+                }
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -115,6 +270,25 @@ namespace Azure.AI.Projects.Agents
                 return null;
             }
             string @type = default;
+            string serverLabel = default;
+            bool serverUrlIsDefined = false;
+            Uri serverUrl = default;
+            bool serverDescriptionIsDefined = false;
+            string serverDescription = default;
+            bool authorizationIsDefined = false;
+            string authorization = default;
+            IDictionary<string, string> headers = new ChangeTrackingDictionary<string, string>();
+            bool allowedToolsIsDefined = false;
+            BinaryData allowedTools = default;
+            bool requireApprovalIsDefined = false;
+            BinaryData requireApproval = default;
+            bool connectorIdIsDefined = false;
+            string connectorId = default;
+            bool tunnelIdIsDefined = false;
+            string tunnelId = default;
+            IList<LiveCallableToolAllowedCaller> allowedCallers = new ChangeTrackingList<LiveCallableToolAllowedCaller>();
+            bool deferLoadingIsDefined = false;
+            bool? deferLoading = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -123,12 +297,165 @@ namespace Azure.AI.Projects.Agents
                     @type = prop.Value.GetString();
                     continue;
                 }
+                if (prop.NameEquals("server_label"u8))
+                {
+                    serverLabel = prop.Value.GetString();
+                    continue;
+                }
+                if (prop.NameEquals("server_url"u8))
+                {
+                    serverUrlIsDefined = true;
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        serverUrl = null;
+                        continue;
+                    }
+                    serverUrl = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    continue;
+                }
+                if (prop.NameEquals("server_description"u8))
+                {
+                    serverDescriptionIsDefined = true;
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        serverDescription = null;
+                        continue;
+                    }
+                    serverDescription = prop.Value.GetString();
+                    continue;
+                }
+                if (prop.NameEquals("authorization"u8))
+                {
+                    authorizationIsDefined = true;
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        authorization = null;
+                        continue;
+                    }
+                    authorization = prop.Value.GetString();
+                    continue;
+                }
+                if (prop.NameEquals("headers"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        headers = null;
+                        continue;
+                    }
+                    Dictionary<string, string> dictionary = new Dictionary<string, string>();
+                    foreach (var prop0 in prop.Value.EnumerateObject())
+                    {
+                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        {
+                            dictionary.Add(prop0.Name, null);
+                        }
+                        else
+                        {
+                            dictionary.Add(prop0.Name, prop0.Value.GetString());
+                        }
+                    }
+                    headers = dictionary;
+                    continue;
+                }
+                if (prop.NameEquals("allowed_tools"u8))
+                {
+                    allowedToolsIsDefined = true;
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        allowedTools = null;
+                        continue;
+                    }
+                    allowedTools = prop.Value.GetUtf8Bytes();
+                    continue;
+                }
+                if (prop.NameEquals("require_approval"u8))
+                {
+                    requireApprovalIsDefined = true;
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        requireApproval = null;
+                        continue;
+                    }
+                    requireApproval = prop.Value.GetUtf8Bytes();
+                    continue;
+                }
+                if (prop.NameEquals("connector_id"u8))
+                {
+                    connectorIdIsDefined = true;
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        connectorId = null;
+                        continue;
+                    }
+                    connectorId = prop.Value.GetString();
+                    continue;
+                }
+                if (prop.NameEquals("tunnel_id"u8))
+                {
+                    tunnelIdIsDefined = true;
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        tunnelId = null;
+                        continue;
+                    }
+                    tunnelId = prop.Value.GetString();
+                    continue;
+                }
+                if (prop.NameEquals("allowed_callers"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        allowedCallers = null;
+                        continue;
+                    }
+                    List<LiveCallableToolAllowedCaller> array = new List<LiveCallableToolAllowedCaller>();
+                    foreach (var item in prop.Value.EnumerateArray())
+                    {
+                        array.Add(item.GetString().ToLiveCallableToolAllowedCaller());
+                    }
+                    allowedCallers = array;
+                    continue;
+                }
+                if (prop.NameEquals("defer_loading"u8))
+                {
+                    deferLoadingIsDefined = true;
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        deferLoading = null;
+                        continue;
+                    }
+                    deferLoading = prop.Value.GetBoolean();
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new LiveMCPToolInputParam(@type, additionalBinaryDataProperties);
+            return new LiveMCPToolInputParam(
+                @type,
+                serverLabel,
+                serverUrl,
+                serverDescription,
+                authorization,
+                headers,
+                allowedTools,
+                requireApproval,
+                connectorId,
+                tunnelId,
+                allowedCallers,
+                deferLoading,
+                additionalBinaryDataProperties)
+            {
+                _serverUrlIsDefined = serverUrlIsDefined,
+                _serverDescriptionIsDefined = serverDescriptionIsDefined,
+                _authorizationIsDefined = authorizationIsDefined,
+                _allowedToolsIsDefined = allowedToolsIsDefined,
+                _requireApprovalIsDefined = requireApprovalIsDefined,
+                _connectorIdIsDefined = connectorIdIsDefined,
+                _tunnelIdIsDefined = tunnelIdIsDefined,
+                _deferLoadingIsDefined = deferLoadingIsDefined
+            };
         }
     }
 }

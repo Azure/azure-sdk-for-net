@@ -692,7 +692,7 @@ namespace Azure.ResourceManager.Monitor.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new MonitorIncidentAsyncCollectionResultOfT(
+            return new AlertRuleIncidents.GetByAlertRuleAsyncCollectionResultOfT(
                 AlertRuleIncidentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -731,7 +731,7 @@ namespace Azure.ResourceManager.Monitor.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new MonitorIncidentCollectionResultOfT(
+            return new AlertRuleIncidents.GetByAlertRuleCollectionResultOfT(
                 AlertRuleIncidentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

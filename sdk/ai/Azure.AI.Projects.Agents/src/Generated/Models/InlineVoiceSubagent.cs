@@ -65,7 +65,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="parallelToolCalls"> Whether this subagent may call customer tools in parallel. If omitted, the service defaults to false. Subagents with outgoing handoff conditions must use `false`. </param>
         /// <param name="handoffConditions"> Outgoing handoffs from this subagent. The containing subagent supplies each condition's source. The service permits at most 128 conditions across the entire Agent. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal InlineVoiceSubagent(string id, string source, string @interface, string displayDescription, string model, string instructions, bool? inheritBaseInstructions, IList<VoiceAgentTool> tools, BinaryData toolChoice, VoiceAgentVoiceConfig audioOutput, float? temperature, BinaryData maxResponseOutputTokens, VoiceAgentHandoffReasoningEffort? reasoningEffort, VoiceAgentHandoffVoiceAdaptation voiceAdaptation, VoiceAgentInterimResponseConfiguration interimResponse, bool? parallelToolCalls, IList<VoiceAgentHandoffCondition> handoffConditions, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal InlineVoiceSubagent(string id, string source, string @interface, string displayDescription, string model, string instructions, bool? inheritBaseInstructions, IList<VoiceAgentTool> tools, BinaryData toolChoice, VoiceAgentVoiceConfiguration audioOutput, float? temperature, BinaryData maxResponseOutputTokens, VoiceAgentHandoffReasoningEffort? reasoningEffort, VoiceAgentHandoffVoiceAdaptation voiceAdaptation, VoiceAgentInterimResponseConfiguration interimResponse, bool? parallelToolCalls, IList<VoiceAgentHandoffCondition> handoffConditions, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
             Source = source;
@@ -184,7 +184,7 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <summary> The output voice configuration activated for this subagent, using the same flat voice fields as the top-level audio output. Omission inherits the entrypoint configuration; a supplied object replaces the voice-specific settings. </summary>
-        public VoiceAgentVoiceConfig AudioOutput { get; set; }
+        public VoiceAgentVoiceConfiguration AudioOutput { get; set; }
 
         /// <summary> The sampling temperature for a compatible subagent model, from 0 through 2. </summary>
         public float? Temperature

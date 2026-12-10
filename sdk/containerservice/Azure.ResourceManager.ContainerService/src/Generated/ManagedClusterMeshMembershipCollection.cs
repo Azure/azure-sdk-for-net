@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.ContainerService
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ManagedClusterMeshMembershipData, ManagedClusterMeshMembershipResource>(new ManagedClusterMeshMembershipDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ManagedClusterMeshMembershipData, ManagedClusterMeshMembershipResource>(new MeshMemberships.GetByManagedClusterAsyncCollectionResultOfT(
                 _meshMembershipsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.ContainerService
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ManagedClusterMeshMembershipData, ManagedClusterMeshMembershipResource>(new ManagedClusterMeshMembershipDataCollectionResultOfT(
+            return new PageableWrapper<ManagedClusterMeshMembershipData, ManagedClusterMeshMembershipResource>(new MeshMemberships.GetByManagedClusterCollectionResultOfT(
                 _meshMembershipsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

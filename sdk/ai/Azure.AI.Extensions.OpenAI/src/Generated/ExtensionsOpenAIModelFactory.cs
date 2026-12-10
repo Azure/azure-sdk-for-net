@@ -614,7 +614,7 @@ namespace Azure.AI.Extensions.OpenAI
             return new GitHubCopilotToolsetConfig(name, enabled, additionalBinaryDataProperties: null);
         }
 
-        /// <summary> The AgentReference. </summary>
+        /// <summary> Identifies an agent by name and, optionally, a specific version. </summary>
         /// <param name="name"> The name of the agent. </param>
         /// <param name="version"> The version identifier of the agent. </param>
         /// <returns> A new <see cref="OpenAI.AgentReference"/> instance for mocking. </returns>

@@ -50,13 +50,13 @@ namespace Azure.AI.Projects
         /// Supported types:
         /// <list type="bullet">
         /// <item>
-        /// <description> <see cref="CreateEvalJsonlRunDataSource"/>. </description>
+        /// <description> <see cref="JsonlEvalRunDataSource"/>. </description>
         /// </item>
         /// <item>
         /// <description> <see cref="CsvEvalRunDataSource"/>. </description>
         /// </item>
         /// <item>
-        /// <description> <see cref="CreateEvalCompletionsRunDataSource"/>. </description>
+        /// <description> <see cref="CompletionsEvalRunDataSource"/>. </description>
         /// </item>
         /// <item>
         /// <description> <see cref="TargetCompletionEvalRunDataSource"/>. </description>

@@ -257,7 +257,6 @@ Describe 'Invoke-PrReReviewCoverageGuard.ps1' {
     It 'blocks a stale <Type> from an incomplete run' -ForEach @(
         @{ Type = 'reply_to_pull_request_review_comment' }
         @{ Type = 'resolve_pull_request_review_thread' }
-        @{ Type = 'unresolve_review_thread' }
     ) {
         $env:TEST_CURRENT_HEAD = 'new-head'
         $env:AGENT_OUTPUT = Join-Path $TestDrive 'stale-action.json'

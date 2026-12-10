@@ -6,6 +6,7 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
+using Azure.AI.Projects.Agents;
 
 namespace Azure.AI.Projects
 {
@@ -190,7 +191,7 @@ namespace Azure.AI.Projects
                     {
                         continue;
                     }
-                    audioEffects = UserConversationSimulationAudioEffectsConfiguration.DeserializeUserConversationSimulationAudioEffectsConfiguration(prop.Value, options);
+                    audioEffects = ModelReaderWriter.Read<UserConversationSimulationAudioEffectsConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default);
                     continue;
                 }
                 if (prop.NameEquals("user_behavior"u8))
@@ -199,7 +200,7 @@ namespace Azure.AI.Projects
                     {
                         continue;
                     }
-                    userBehavior = UserConversationSimulationUserBehaviorConfiguration.DeserializeUserConversationSimulationUserBehaviorConfiguration(prop.Value, options);
+                    userBehavior = ModelReaderWriter.Read<UserConversationSimulationUserBehaviorConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default);
                     continue;
                 }
                 if (prop.NameEquals("enable_conversation_dataset_generation"u8))

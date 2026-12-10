@@ -19,7 +19,10 @@ namespace Azure.AI.Projects
         /// <param name="type"> The discriminator that identifies which kind of trace source this is. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="agentId"> The identifier of the agent to filter traces by. </param>
-        /// <param name="agentName"> The name of the agent to filter traces by. </param>
+        /// <param name="agentName">
+        /// The name of the agent to filter traces by.
+        /// When omitted and the evaluation's `testing_criteria` references a rubric evaluator generated from an agent source (`generation_agent_source`), the service automatically infers `agent_name` from that rubric evaluator.
+        /// </param>
         /// <param name="agentVersion"> The version of the agent to filter traces by. </param>
         /// <param name="startsAt"> Start time for the trace query window, expressed as a Unix timestamp (seconds). </param>
         /// <param name="endsAt"> End time for the trace query window, expressed as a Unix timestamp (seconds). </param>
@@ -39,7 +42,10 @@ namespace Azure.AI.Projects
         /// <summary> The identifier of the agent to filter traces by. </summary>
         public string AgentId { get; set; }
 
-        /// <summary> The name of the agent to filter traces by. </summary>
+        /// <summary>
+        /// The name of the agent to filter traces by.
+        /// When omitted and the evaluation's `testing_criteria` references a rubric evaluator generated from an agent source (`generation_agent_source`), the service automatically infers `agent_name` from that rubric evaluator.
+        /// </summary>
         public string AgentName { get; set; }
 
         /// <summary> The version of the agent to filter traces by. </summary>

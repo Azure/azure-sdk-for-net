@@ -130,10 +130,10 @@ namespace Azure.AI.Projects
             }
             string @type = "azure_ai_target_completions";
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
-            CreateEvalCompletionsRunDataSourceInputMessagesItemReference inputMessages = default;
+            CompletionsEvalRunInputMessagesItemReference inputMessages = default;
             BinaryData source = default;
             EvaluationTarget target = default;
-            ItemGenerationParams itemGenerationParams = default;
+            ItemGenerationConfiguration itemGenerationParams = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("type"u8))
@@ -147,7 +147,7 @@ namespace Azure.AI.Projects
                     {
                         continue;
                     }
-                    inputMessages = CreateEvalCompletionsRunDataSourceInputMessagesItemReference.DeserializeCreateEvalCompletionsRunDataSourceInputMessagesItemReference(prop.Value, options);
+                    inputMessages = CompletionsEvalRunInputMessagesItemReference.DeserializeCompletionsEvalRunInputMessagesItemReference(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("source"u8))
@@ -166,7 +166,7 @@ namespace Azure.AI.Projects
                     {
                         continue;
                     }
-                    itemGenerationParams = ItemGenerationParams.DeserializeItemGenerationParams(prop.Value, options);
+                    itemGenerationParams = ItemGenerationConfiguration.DeserializeItemGenerationConfiguration(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

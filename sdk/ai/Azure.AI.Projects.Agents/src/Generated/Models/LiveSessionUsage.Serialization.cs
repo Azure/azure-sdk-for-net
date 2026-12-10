@@ -9,7 +9,7 @@ using System.Text.Json;
 
 namespace Azure.AI.Projects.Agents
 {
-    /// <summary> Cumulative audio duration for a Live session. Values are totals for the session, not increments to sum across usage events. </summary>
+    /// <summary> Cumulative billable duration for a Live session. Eligible WebRTC sessions also report the active and paused breakdown. Do not sum values across usage events. </summary>
     public partial class LiveSessionUsage : IJsonModel<LiveSessionUsage>
     {
         /// <summary> Initializes a new instance of <see cref="LiveSessionUsage"/> for deserialization. </summary>
@@ -77,6 +77,16 @@ namespace Azure.AI.Projects.Agents
             }
             writer.WritePropertyName("seconds"u8);
             writer.WriteNumberValue(Seconds);
+            if (Optional.IsDefined(ActiveSeconds))
+            {
+                writer.WritePropertyName("active_seconds"u8);
+                writer.WriteNumberValue(ActiveSeconds.Value);
+            }
+            if (Optional.IsDefined(PausedSeconds))
+            {
+                writer.WritePropertyName("paused_seconds"u8);
+                writer.WriteNumberValue(PausedSeconds.Value);
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -119,13 +129,33 @@ namespace Azure.AI.Projects.Agents
             {
                 return null;
             }
-            double seconds = default;
+            long seconds = default;
+            long? activeSeconds = default;
+            long? pausedSeconds = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("seconds"u8))
                 {
-                    seconds = prop.Value.GetDouble();
+                    seconds = prop.Value.GetInt64();
+                    continue;
+                }
+                if (prop.NameEquals("active_seconds"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    activeSeconds = prop.Value.GetInt64();
+                    continue;
+                }
+                if (prop.NameEquals("paused_seconds"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    pausedSeconds = prop.Value.GetInt64();
                     continue;
                 }
                 if (options.Format != "W")
@@ -133,7 +163,7 @@ namespace Azure.AI.Projects.Agents
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new LiveSessionUsage(seconds, additionalBinaryDataProperties);
+            return new LiveSessionUsage(seconds, activeSeconds, pausedSeconds, additionalBinaryDataProperties);
         }
     }
 }

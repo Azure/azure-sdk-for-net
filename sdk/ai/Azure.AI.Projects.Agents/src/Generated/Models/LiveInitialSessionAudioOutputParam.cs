@@ -60,16 +60,25 @@ namespace Azure.AI.Projects.Agents
         /// <description> "brise". </description>
         /// </item>
         /// <item>
+        /// <description> "calandria". </description>
+        /// </item>
+        /// <item>
         /// <description> "cedar". </description>
         /// </item>
         /// <item>
         /// <description> "cinder". </description>
         /// </item>
         /// <item>
+        /// <description> "compas". </description>
+        /// </item>
+        /// <item>
         /// <description> "coral". </description>
         /// </item>
         /// <item>
         /// <description> "delta". </description>
+        /// </item>
+        /// <item>
+        /// <description> "destello". </description>
         /// </item>
         /// <item>
         /// <description> "echo". </description>
@@ -81,10 +90,19 @@ namespace Azure.AI.Projects.Agents
         /// <description> "gleam". </description>
         /// </item>
         /// <item>
+        /// <description> "halo". </description>
+        /// </item>
+        /// <item>
         /// <description> "harema". </description>
         /// </item>
         /// <item>
+        /// <description> "hornero". </description>
+        /// </item>
+        /// <item>
         /// <description> "juni". </description>
+        /// </item>
+        /// <item>
+        /// <description> "luciernaga". </description>
         /// </item>
         /// <item>
         /// <description> "marin". </description>
@@ -100,6 +118,9 @@ namespace Azure.AI.Projects.Agents
         /// </item>
         /// <item>
         /// <description> "nuri". </description>
+        /// </item>
+        /// <item>
+        /// <description> "pearl". </description>
         /// </item>
         /// <item>
         /// <description> "quartz". </description>

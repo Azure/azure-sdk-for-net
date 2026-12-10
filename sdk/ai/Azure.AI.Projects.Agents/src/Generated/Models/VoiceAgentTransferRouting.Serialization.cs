@@ -77,10 +77,10 @@ namespace Azure.AI.Projects.Agents
             }
             writer.WritePropertyName("strategy"u8);
             writer.WriteStringValue(Strategy.ToString());
-            if (Optional.IsDefined(RingTimeoutSeconds))
+            if (Optional.IsDefined(RingTimeout))
             {
                 writer.WritePropertyName("ring_timeout_seconds"u8);
-                writer.WriteNumberValue(Convert.ToInt32(Math.Round(RingTimeoutSeconds.Value.TotalSeconds)));
+                writer.WriteNumberValue(Convert.ToInt32(Math.Round(RingTimeout.Value.TotalSeconds)));
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -125,7 +125,7 @@ namespace Azure.AI.Projects.Agents
                 return null;
             }
             VoiceAgentTransferStrategy strategy = default;
-            TimeSpan? ringTimeoutSeconds = default;
+            TimeSpan? ringTimeout = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -140,7 +140,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    ringTimeoutSeconds = TimeSpan.FromSeconds(prop.Value.GetInt32());
+                    ringTimeout = TimeSpan.FromSeconds(prop.Value.GetInt32());
                     continue;
                 }
                 if (options.Format != "W")
@@ -148,7 +148,7 @@ namespace Azure.AI.Projects.Agents
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new VoiceAgentTransferRouting(strategy, ringTimeoutSeconds, additionalBinaryDataProperties);
+            return new VoiceAgentTransferRouting(strategy, ringTimeout, additionalBinaryDataProperties);
         }
     }
 }

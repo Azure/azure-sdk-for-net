@@ -182,7 +182,7 @@ namespace Azure.ResourceManager.OracleDatabase
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<OracleSystemVersionData, OracleSystemVersionResource>(new OracleSystemVersionDataAsyncCollectionResultOfT(_systemVersionsRestClient, Guid.Parse(Id.SubscriptionId), _location, context, "OracleSystemVersionCollection.GetAll"), data => new OracleSystemVersionResource(Client, data));
+            return new AsyncPageableWrapper<OracleSystemVersionData, OracleSystemVersionResource>(new SystemVersions.GetByLocationAsyncCollectionResultOfT(_systemVersionsRestClient, Guid.Parse(Id.SubscriptionId), _location, context, "OracleSystemVersionCollection.GetAll"), data => new OracleSystemVersionResource(Client, data));
         }
 
         /// <summary>
@@ -210,7 +210,7 @@ namespace Azure.ResourceManager.OracleDatabase
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<OracleSystemVersionData, OracleSystemVersionResource>(new OracleSystemVersionDataCollectionResultOfT(_systemVersionsRestClient, Guid.Parse(Id.SubscriptionId), _location, context, "OracleSystemVersionCollection.GetAll"), data => new OracleSystemVersionResource(Client, data));
+            return new PageableWrapper<OracleSystemVersionData, OracleSystemVersionResource>(new SystemVersions.GetByLocationCollectionResultOfT(_systemVersionsRestClient, Guid.Parse(Id.SubscriptionId), _location, context, "OracleSystemVersionCollection.GetAll"), data => new OracleSystemVersionResource(Client, data));
         }
 
         /// <summary>

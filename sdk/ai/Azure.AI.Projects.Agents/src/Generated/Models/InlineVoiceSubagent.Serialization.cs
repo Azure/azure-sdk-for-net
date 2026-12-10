@@ -281,7 +281,7 @@ namespace Azure.AI.Projects.Agents
             IList<VoiceAgentTool> tools = new ChangeTrackingList<VoiceAgentTool>();
             bool toolChoiceIsDefined = false;
             BinaryData toolChoice = default;
-            VoiceAgentVoiceConfig audioOutput = default;
+            VoiceAgentVoiceConfiguration audioOutput = default;
             bool temperatureIsDefined = false;
             float? temperature = default;
             bool maxResponseOutputTokensIsDefined = false;
@@ -374,7 +374,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    audioOutput = VoiceAgentVoiceConfig.DeserializeVoiceAgentVoiceConfig(prop.Value, options);
+                    audioOutput = VoiceAgentVoiceConfiguration.DeserializeVoiceAgentVoiceConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("temperature"u8))

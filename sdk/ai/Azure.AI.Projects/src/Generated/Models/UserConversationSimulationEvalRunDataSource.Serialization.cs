@@ -6,6 +6,7 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
+using Azure.AI.Projects.Agents;
 using Azure.AI.Projects.Evaluation;
 
 namespace Azure.AI.Projects
@@ -167,7 +168,7 @@ namespace Azure.AI.Projects
                 }
                 if (prop.NameEquals("model_configuration"u8))
                 {
-                    modelConfiguration = EvaluationModelConfiguration.DeserializeEvaluationModelConfiguration(prop.Value, options);
+                    modelConfiguration = ModelReaderWriter.Read<EvaluationModelConfiguration>(prop.Value.GetUtf8Bytes(), options, AzureAIProjectsContext.Default);
                     continue;
                 }
                 if (prop.NameEquals("default_simulation_configuration"u8))

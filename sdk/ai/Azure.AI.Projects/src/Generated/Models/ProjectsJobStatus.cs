@@ -21,7 +21,7 @@ namespace Azure.AI.Projects
         private const string FailedValue = "failed";
         /// <summary> Job was cancelled by the caller. </summary>
         private const string CancelledValue = "cancelled";
-        /// <summary> Job was skipped. </summary>
+        /// <summary> Job was skipped. This is terminal, but does not indicate that the requested work was performed. </summary>
         private const string SkippedValue = "skipped";
 
         /// <summary> Initializes a new instance of <see cref="ProjectsJobStatus"/>. </summary>
@@ -49,7 +49,7 @@ namespace Azure.AI.Projects
         /// <summary> Job was cancelled by the caller. </summary>
         public static ProjectsJobStatus Cancelled { get; } = new ProjectsJobStatus(CancelledValue);
 
-        /// <summary> Job was skipped. </summary>
+        /// <summary> Job was skipped. This is terminal, but does not indicate that the requested work was performed. </summary>
         public static ProjectsJobStatus Skipped { get; } = new ProjectsJobStatus(SkippedValue);
 
         /// <summary> Determines if two <see cref="ProjectsJobStatus"/> values are the same. </summary>

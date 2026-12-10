@@ -182,7 +182,7 @@ namespace Azure.ResourceManager.LoadTesting
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<LoadTestingQuotaData, LoadTestingQuotaResource>(new LoadTestingQuotaDataAsyncCollectionResultOfT(_quotasRestClient, Guid.Parse(Id.SubscriptionId), _location, context, "LoadTestingQuotaCollection.GetAll"), data => new LoadTestingQuotaResource(Client, data));
+            return new AsyncPageableWrapper<LoadTestingQuotaData, LoadTestingQuotaResource>(new Quotas.GetAllAsyncCollectionResultOfT(_quotasRestClient, Guid.Parse(Id.SubscriptionId), _location, context, "LoadTestingQuotaCollection.GetAll"), data => new LoadTestingQuotaResource(Client, data));
         }
 
         /// <summary>
@@ -210,7 +210,7 @@ namespace Azure.ResourceManager.LoadTesting
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<LoadTestingQuotaData, LoadTestingQuotaResource>(new LoadTestingQuotaDataCollectionResultOfT(_quotasRestClient, Guid.Parse(Id.SubscriptionId), _location, context, "LoadTestingQuotaCollection.GetAll"), data => new LoadTestingQuotaResource(Client, data));
+            return new PageableWrapper<LoadTestingQuotaData, LoadTestingQuotaResource>(new Quotas.GetAllCollectionResultOfT(_quotasRestClient, Guid.Parse(Id.SubscriptionId), _location, context, "LoadTestingQuotaCollection.GetAll"), data => new LoadTestingQuotaResource(Client, data));
         }
 
         /// <summary>

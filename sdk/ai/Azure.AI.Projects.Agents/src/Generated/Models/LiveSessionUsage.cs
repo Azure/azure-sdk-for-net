@@ -8,7 +8,7 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects.Agents
 {
-    /// <summary> Cumulative audio duration for a Live session. Values are totals for the session, not increments to sum across usage events. </summary>
+    /// <summary> Cumulative billable duration for a Live session. Eligible WebRTC sessions also report the active and paused breakdown. Do not sum values across usage events. </summary>
     [Experimental("AAIP001")]
     public partial class LiveSessionUsage
     {
@@ -16,22 +16,32 @@ namespace Azure.AI.Projects.Agents
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="LiveSessionUsage"/>. </summary>
-        /// <param name="seconds"> The cumulative Live audio duration in seconds. Do not sum this value across usage events. </param>
-        internal LiveSessionUsage(double seconds)
+        /// <param name="seconds"> The cumulative billable duration in whole seconds. When present, the active and paused breakdown adds up to this total. </param>
+        internal LiveSessionUsage(long seconds)
         {
             Seconds = seconds;
         }
 
         /// <summary> Initializes a new instance of <see cref="LiveSessionUsage"/>. </summary>
-        /// <param name="seconds"> The cumulative Live audio duration in seconds. Do not sum this value across usage events. </param>
+        /// <param name="seconds"> The cumulative billable duration in whole seconds. When present, the active and paused breakdown adds up to this total. </param>
+        /// <param name="activeSeconds"> The remaining billable seconds attributed to active audio and any unused prepaid duration. </param>
+        /// <param name="pausedSeconds"> Billable time attributed to paused inference at the configured rate, rounded down to whole seconds. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal LiveSessionUsage(double seconds, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal LiveSessionUsage(long seconds, long? activeSeconds, long? pausedSeconds, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Seconds = seconds;
+            ActiveSeconds = activeSeconds;
+            PausedSeconds = pausedSeconds;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> The cumulative Live audio duration in seconds. Do not sum this value across usage events. </summary>
-        public double Seconds { get; }
+        /// <summary> The cumulative billable duration in whole seconds. When present, the active and paused breakdown adds up to this total. </summary>
+        public long Seconds { get; }
+
+        /// <summary> The remaining billable seconds attributed to active audio and any unused prepaid duration. </summary>
+        public long? ActiveSeconds { get; }
+
+        /// <summary> Billable time attributed to paused inference at the configured rate, rounded down to whole seconds. </summary>
+        public long? PausedSeconds { get; }
     }
 }

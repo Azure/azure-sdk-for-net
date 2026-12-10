@@ -12,7 +12,7 @@ namespace Azure.AI.Projects
 {
     /// <summary> Represents the parameters for red team taxonomy item generation. </summary>
     [Experimental("AAIP001")]
-    public partial class RedTeamTaxonomyItemGenerationParams : ItemGenerationParams
+    public partial class RedTeamTaxonomyItemGenerationParams : ItemGenerationConfiguration
     {
         /// <summary> Initializes a new instance of <see cref="RedTeamTaxonomyItemGenerationParams"/>. </summary>
         /// <param name="attackStrategies"> The collection of attack strategies to be used. </param>

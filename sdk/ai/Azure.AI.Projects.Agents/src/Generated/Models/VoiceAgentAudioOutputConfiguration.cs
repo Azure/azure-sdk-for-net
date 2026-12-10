@@ -13,7 +13,7 @@ namespace Azure.AI.Projects.Agents
     /// Output audio configuration for a voice agent. Extends the voice configuration with the session-level `format` and
     /// `output_audio_timestamp_types` settings, which apply to every voice type.
     /// </summary>
-    public partial class VoiceAgentAudioOutputConfiguration : VoiceAgentVoiceConfig
+    public partial class VoiceAgentAudioOutputConfiguration : VoiceAgentVoiceConfiguration
     {
         /// <summary> Initializes a new instance of <see cref="VoiceAgentAudioOutputConfiguration"/>. </summary>
 #pragma warning disable AAIP002 // Model initialization and serialization support experimental members and variants.
@@ -29,7 +29,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="voiceLocale"> The enforced BCP-47 output locale. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`. </param>
         /// <param name="speed"> The numeric output speed multiplier. Applies to all known `voice_type` values and defaults to 1. </param>
         /// <param name="voiceTemperature"> The voice variation temperature. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`. </param>
-        /// <param name="customLexiconUri"> The URL of a custom pronunciation lexicon. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`. </param>
+        /// <param name="customLexiconUri"> The URL of a custom pronunciation lexicon (PLS). Use an HTTPS URL or a base64 data URL, for example `data:application/pls+xml;base64,&lt;base64-encoded PLS&gt;`. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`. </param>
         /// <param name="customTextNormalizationUri"> The URL of a custom text-normalization configuration. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`. </param>
         /// <param name="preferLocales"> Preferred BCP-47 locales for multilingual synthesis. Applies to `azure-standard`, `azure-custom`, `azure-personal`, and `avatar-voice-sync`. </param>
         /// <param name="style"> The voice speaking style. Applies only when `voice_type` is `azure-standard`. </param>

@@ -22,12 +22,12 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Initializes a new instance of <see cref="VoiceAgentTransferRouting"/>. </summary>
         /// <param name="strategy"> The routing strategy. Current native Telephony transfer supports ACS sequential and random routing only. </param>
-        /// <param name="ringTimeoutSeconds"> The per-destination ring timeout in seconds, from 1 to 300. If omitted, the service defaults to 20 seconds. Must not exceed the tool's execution timeout. ACS allows at most 180 seconds. </param>
+        /// <param name="ringTimeout"> The per-destination ring timeout in seconds, from 1 to 300. If omitted, the service defaults to 20 seconds. Must not exceed the tool's execution timeout. ACS allows at most 180 seconds. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal VoiceAgentTransferRouting(VoiceAgentTransferStrategy strategy, TimeSpan? ringTimeoutSeconds, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal VoiceAgentTransferRouting(VoiceAgentTransferStrategy strategy, TimeSpan? ringTimeout, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Strategy = strategy;
-            RingTimeoutSeconds = ringTimeoutSeconds;
+            RingTimeout = ringTimeout;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -35,6 +35,6 @@ namespace Azure.AI.Projects.Agents
         public VoiceAgentTransferStrategy Strategy { get; set; }
 
         /// <summary> The per-destination ring timeout in seconds, from 1 to 300. If omitted, the service defaults to 20 seconds. Must not exceed the tool's execution timeout. ACS allows at most 180 seconds. </summary>
-        public TimeSpan? RingTimeoutSeconds { get; set; }
+        public TimeSpan? RingTimeout { get; set; }
     }
 }
