@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.Kusto.Models
     /// <summary> Class representing an iot hub data connection. </summary>
     public partial class KustoIotHubDataConnection : KustoDataConnectionData
     {
+        private IotHubConnectionProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="KustoIotHubDataConnection"/>. </summary>
         public KustoIotHubDataConnection() : base(DataConnectionKind.IotHub)
         {
@@ -37,7 +40,22 @@ namespace Azure.ResourceManager.Kusto.Models
 
         /// <summary> The Iot Hub data connection properties. </summary>
         [WirePath("properties")]
-        internal IotHubConnectionProperties Properties { get; set; }
+        internal IotHubConnectionProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.EventSystemProperties is not null && Optional.IsCollectionDefined(_flattenedProperties.EventSystemProperties))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The resource ID of the Iot hub to be used to create a data connection. </summary>
         [WirePath("properties.iotHubResourceId")]
@@ -49,6 +67,10 @@ namespace Azure.ResourceManager.Kusto.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new IotHubConnectionProperties();
@@ -67,6 +89,10 @@ namespace Azure.ResourceManager.Kusto.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new IotHubConnectionProperties();
@@ -85,6 +111,10 @@ namespace Azure.ResourceManager.Kusto.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new IotHubConnectionProperties();
@@ -103,6 +133,10 @@ namespace Azure.ResourceManager.Kusto.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new IotHubConnectionProperties();
@@ -121,6 +155,10 @@ namespace Azure.ResourceManager.Kusto.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new IotHubConnectionProperties();
@@ -135,11 +173,8 @@ namespace Azure.ResourceManager.Kusto.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new IotHubConnectionProperties();
-                }
-                return Properties.EventSystemProperties;
+                _flattenedProperties ??= new IotHubConnectionProperties();
+                return _flattenedProperties.EventSystemProperties;
             }
         }
 
@@ -153,6 +188,10 @@ namespace Azure.ResourceManager.Kusto.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new IotHubConnectionProperties();
@@ -171,6 +210,10 @@ namespace Azure.ResourceManager.Kusto.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new IotHubConnectionProperties();
@@ -189,6 +232,10 @@ namespace Azure.ResourceManager.Kusto.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new IotHubConnectionProperties();

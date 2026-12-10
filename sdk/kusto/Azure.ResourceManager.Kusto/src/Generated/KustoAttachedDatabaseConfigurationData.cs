@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Kusto
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AttachedDatabaseConfigurationProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="KustoAttachedDatabaseConfigurationData"/>. </summary>
         public KustoAttachedDatabaseConfigurationData()
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.Kusto
 
         /// <summary> The properties of the attached database configuration. </summary>
         [WirePath("properties")]
-        internal AttachedDatabaseConfigurationProperties Properties { get; set; }
+        internal AttachedDatabaseConfigurationProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.AttachedDatabaseNames is not null && Optional.IsCollectionDefined(_flattenedProperties.AttachedDatabaseNames))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Resource location. </summary>
         [WirePath("location")]
@@ -67,6 +84,10 @@ namespace Azure.ResourceManager.Kusto
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AttachedDatabaseConfigurationProperties();
@@ -85,6 +106,10 @@ namespace Azure.ResourceManager.Kusto
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AttachedDatabaseConfigurationProperties();
@@ -99,11 +124,8 @@ namespace Azure.ResourceManager.Kusto
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AttachedDatabaseConfigurationProperties();
-                }
-                return Properties.AttachedDatabaseNames;
+                _flattenedProperties ??= new AttachedDatabaseConfigurationProperties();
+                return _flattenedProperties.AttachedDatabaseNames;
             }
         }
 
@@ -117,6 +139,13 @@ namespace Azure.ResourceManager.Kusto
             }
             set
             {
+                if (value.HasValue)
+                {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
                 if (value.HasValue)
                 {
                     if (Properties is null)
@@ -138,6 +167,10 @@ namespace Azure.ResourceManager.Kusto
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AttachedDatabaseConfigurationProperties();
@@ -156,6 +189,10 @@ namespace Azure.ResourceManager.Kusto
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AttachedDatabaseConfigurationProperties();
@@ -174,6 +211,10 @@ namespace Azure.ResourceManager.Kusto
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AttachedDatabaseConfigurationProperties();

@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.Kusto.Models
     /// <summary> Class representing an event hub data connection with required managed identity. </summary>
     public partial class EventHubDataConnectionWithManagedIdentity : KustoDataConnectionData
     {
+        private EventHubConnectionWithManagedIdentityProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="EventHubDataConnectionWithManagedIdentity"/>. </summary>
         public EventHubDataConnectionWithManagedIdentity() : base(DataConnectionKind.EventHubWithManagedIdentity)
         {
@@ -37,7 +40,22 @@ namespace Azure.ResourceManager.Kusto.Models
 
         /// <summary> The Event Hub data connection properties to validate. </summary>
         [WirePath("properties")]
-        internal EventHubConnectionWithManagedIdentityProperties Properties { get; set; }
+        internal EventHubConnectionWithManagedIdentityProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.EventSystemProperties is not null && Optional.IsCollectionDefined(_flattenedProperties.EventSystemProperties))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The resource ID of the event hub to be used to create a data connection. </summary>
         [WirePath("properties.eventHubResourceIdForManagedIdentity")]
@@ -49,6 +67,10 @@ namespace Azure.ResourceManager.Kusto.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EventHubConnectionWithManagedIdentityProperties();
@@ -67,6 +89,10 @@ namespace Azure.ResourceManager.Kusto.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EventHubConnectionWithManagedIdentityProperties();
@@ -85,6 +111,10 @@ namespace Azure.ResourceManager.Kusto.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EventHubConnectionWithManagedIdentityProperties();
@@ -103,6 +133,10 @@ namespace Azure.ResourceManager.Kusto.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EventHubConnectionWithManagedIdentityProperties();
@@ -121,6 +155,10 @@ namespace Azure.ResourceManager.Kusto.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EventHubConnectionWithManagedIdentityProperties();
@@ -135,11 +173,8 @@ namespace Azure.ResourceManager.Kusto.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new EventHubConnectionWithManagedIdentityProperties();
-                }
-                return Properties.EventSystemProperties;
+                _flattenedProperties ??= new EventHubConnectionWithManagedIdentityProperties();
+                return _flattenedProperties.EventSystemProperties;
             }
         }
 
@@ -153,6 +188,10 @@ namespace Azure.ResourceManager.Kusto.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EventHubConnectionWithManagedIdentityProperties();
@@ -181,6 +220,10 @@ namespace Azure.ResourceManager.Kusto.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EventHubConnectionWithManagedIdentityProperties();
@@ -209,6 +252,10 @@ namespace Azure.ResourceManager.Kusto.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EventHubConnectionWithManagedIdentityProperties();
@@ -227,6 +274,10 @@ namespace Azure.ResourceManager.Kusto.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EventHubConnectionWithManagedIdentityProperties();

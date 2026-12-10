@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.Kusto
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ClusterProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="KustoClusterData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -57,7 +59,22 @@ namespace Azure.ResourceManager.Kusto
 
         /// <summary> The cluster properties. </summary>
         [WirePath("properties")]
-        internal ClusterProperties Properties { get; set; }
+        internal ClusterProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.TrustedExternalTenants is not null && Optional.IsCollectionDefined(_flattenedProperties.TrustedExternalTenants) || _flattenedProperties.AllowedIPRangeList is not null && Optional.IsCollectionDefined(_flattenedProperties.AllowedIPRangeList) || _flattenedProperties.AcceptedAudiences is not null && Optional.IsCollectionDefined(_flattenedProperties.AcceptedAudiences) || _flattenedProperties.AllowedFqdnList is not null && Optional.IsCollectionDefined(_flattenedProperties.AllowedFqdnList) || _flattenedProperties.CalloutPolicies is not null && Optional.IsCollectionDefined(_flattenedProperties.CalloutPolicies) || _flattenedProperties.PrivateEndpointConnections is not null && Optional.IsCollectionDefined(_flattenedProperties.PrivateEndpointConnections) || _flattenedProperties.Value is not null && Optional.IsCollectionDefined(_flattenedProperties.Value)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The SKU of the cluster. </summary>
         [WirePath("sku")]
@@ -131,11 +148,8 @@ namespace Azure.ResourceManager.Kusto
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ClusterProperties();
-                }
-                return Properties.TrustedExternalTenants;
+                _flattenedProperties ??= new ClusterProperties();
+                return _flattenedProperties.TrustedExternalTenants;
             }
         }
 
@@ -149,6 +163,10 @@ namespace Azure.ResourceManager.Kusto
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();
@@ -167,6 +185,10 @@ namespace Azure.ResourceManager.Kusto
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();
@@ -185,6 +207,10 @@ namespace Azure.ResourceManager.Kusto
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();
@@ -203,6 +229,10 @@ namespace Azure.ResourceManager.Kusto
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();
@@ -221,6 +251,10 @@ namespace Azure.ResourceManager.Kusto
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();
@@ -239,6 +273,10 @@ namespace Azure.ResourceManager.Kusto
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();
@@ -257,6 +295,10 @@ namespace Azure.ResourceManager.Kusto
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();
@@ -275,6 +317,10 @@ namespace Azure.ResourceManager.Kusto
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();
@@ -289,11 +335,8 @@ namespace Azure.ResourceManager.Kusto
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ClusterProperties();
-                }
-                return Properties.AllowedIPRangeList;
+                _flattenedProperties ??= new ClusterProperties();
+                return _flattenedProperties.AllowedIPRangeList;
             }
         }
 
@@ -307,6 +350,10 @@ namespace Azure.ResourceManager.Kusto
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();
@@ -321,11 +368,8 @@ namespace Azure.ResourceManager.Kusto
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ClusterProperties();
-                }
-                return Properties.AcceptedAudiences;
+                _flattenedProperties ??= new ClusterProperties();
+                return _flattenedProperties.AcceptedAudiences;
             }
         }
 
@@ -339,6 +383,10 @@ namespace Azure.ResourceManager.Kusto
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();
@@ -357,6 +405,10 @@ namespace Azure.ResourceManager.Kusto
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();
@@ -371,11 +423,8 @@ namespace Azure.ResourceManager.Kusto
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ClusterProperties();
-                }
-                return Properties.AllowedFqdnList;
+                _flattenedProperties ??= new ClusterProperties();
+                return _flattenedProperties.AllowedFqdnList;
             }
         }
 
@@ -385,11 +434,8 @@ namespace Azure.ResourceManager.Kusto
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ClusterProperties();
-                }
-                return Properties.CalloutPolicies;
+                _flattenedProperties ??= new ClusterProperties();
+                return _flattenedProperties.CalloutPolicies;
             }
         }
 
@@ -403,6 +449,10 @@ namespace Azure.ResourceManager.Kusto
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();
@@ -421,6 +471,10 @@ namespace Azure.ResourceManager.Kusto
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();
@@ -435,11 +489,8 @@ namespace Azure.ResourceManager.Kusto
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ClusterProperties();
-                }
-                return Properties.PrivateEndpointConnections;
+                _flattenedProperties ??= new ClusterProperties();
+                return _flattenedProperties.PrivateEndpointConnections;
             }
         }
 
@@ -469,11 +520,8 @@ namespace Azure.ResourceManager.Kusto
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ClusterProperties();
-                }
-                return Properties.Value;
+                _flattenedProperties ??= new ClusterProperties();
+                return _flattenedProperties.Value;
             }
         }
 
@@ -487,6 +535,10 @@ namespace Azure.ResourceManager.Kusto
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();

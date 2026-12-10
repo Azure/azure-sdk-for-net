@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.KubernetesConfiguration.FluxConfigurations;
 
 namespace Azure.ResourceManager.KubernetesConfiguration.FluxConfigurations.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.KubernetesConfiguration.FluxConfigurations.Model
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private FluxConfigurationPatchProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="FluxConfigurationPatch"/>. </summary>
         public FluxConfigurationPatch()
@@ -31,7 +34,22 @@ namespace Azure.ResourceManager.KubernetesConfiguration.FluxConfigurations.Model
         }
 
         /// <summary> Updatable properties of an Flux Configuration Patch Request. </summary>
-        internal FluxConfigurationPatchProperties Properties { get; set; }
+        internal FluxConfigurationPatchProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Kustomizations is not null && Optional.IsCollectionDefined(_flattenedProperties.Kustomizations) || _flattenedProperties.ConfigurationProtectedSettings is not null && Optional.IsCollectionDefined(_flattenedProperties.ConfigurationProtectedSettings)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Source Kind to pull the configuration data from. </summary>
         public FluxConfigurationSourceKindType? SourceKind
@@ -42,6 +60,10 @@ namespace Azure.ResourceManager.KubernetesConfiguration.FluxConfigurations.Model
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FluxConfigurationPatchProperties();
@@ -59,6 +81,10 @@ namespace Azure.ResourceManager.KubernetesConfiguration.FluxConfigurations.Model
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FluxConfigurationPatchProperties();
@@ -76,6 +102,10 @@ namespace Azure.ResourceManager.KubernetesConfiguration.FluxConfigurations.Model
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FluxConfigurationPatchProperties();
@@ -93,6 +123,10 @@ namespace Azure.ResourceManager.KubernetesConfiguration.FluxConfigurations.Model
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FluxConfigurationPatchProperties();
@@ -110,6 +144,10 @@ namespace Azure.ResourceManager.KubernetesConfiguration.FluxConfigurations.Model
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FluxConfigurationPatchProperties();
@@ -127,6 +165,10 @@ namespace Azure.ResourceManager.KubernetesConfiguration.FluxConfigurations.Model
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FluxConfigurationPatchProperties();
@@ -140,11 +182,8 @@ namespace Azure.ResourceManager.KubernetesConfiguration.FluxConfigurations.Model
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new FluxConfigurationPatchProperties();
-                }
-                return Properties.Kustomizations;
+                _flattenedProperties ??= new FluxConfigurationPatchProperties();
+                return _flattenedProperties.Kustomizations;
             }
         }
 
@@ -153,11 +192,8 @@ namespace Azure.ResourceManager.KubernetesConfiguration.FluxConfigurations.Model
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new FluxConfigurationPatchProperties();
-                }
-                return Properties.ConfigurationProtectedSettings;
+                _flattenedProperties ??= new FluxConfigurationPatchProperties();
+                return _flattenedProperties.ConfigurationProtectedSettings;
             }
         }
     }

@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.IotOperations;
 
 namespace Azure.ResourceManager.IotOperations.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.IotOperations.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private BrokerAuthenticatorMethodSat _flattenedServiceAccountTokenSettings;
+        private bool _hasFlattenedServiceAccountTokenSettings;
 
         /// <summary> Initializes a new instance of <see cref="BrokerAuthenticatorMethods"/>. </summary>
         /// <param name="method"> Custom authentication configuration. </param>
@@ -45,7 +48,22 @@ namespace Azure.ResourceManager.IotOperations.Models
         public BrokerAuthenticatorMethodCustom CustomSettings { get; set; }
 
         /// <summary> ServiceAccountToken authentication configuration. </summary>
-        internal BrokerAuthenticatorMethodSat ServiceAccountTokenSettings { get; set; }
+        internal BrokerAuthenticatorMethodSat ServiceAccountTokenSettings
+        {
+            get
+            {
+                if (_hasFlattenedServiceAccountTokenSettings || _flattenedServiceAccountTokenSettings is not null && _flattenedServiceAccountTokenSettings.Audiences is not null && Optional.IsCollectionDefined(_flattenedServiceAccountTokenSettings.Audiences))
+                {
+                    return _flattenedServiceAccountTokenSettings;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedServiceAccountTokenSettings = value;
+                _hasFlattenedServiceAccountTokenSettings = value is not null;
+            }
+        }
 
         /// <summary> X.509 authentication configuration. </summary>
         public BrokerAuthenticatorMethodX509 X509Settings { get; set; }

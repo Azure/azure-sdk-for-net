@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.Kusto.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private KustoLanguageExtensionList _flattenedLanguageExtensions;
+        private bool _hasFlattenedLanguageExtensions;
 
         /// <summary> Initializes a new instance of <see cref="ClusterProperties"/>. </summary>
         public ClusterProperties()
@@ -139,7 +141,22 @@ namespace Azure.ResourceManager.Kusto.Models
 
         /// <summary> List of the cluster's language extensions. </summary>
         [WirePath("languageExtensions")]
-        internal KustoLanguageExtensionList LanguageExtensions { get; set; }
+        internal KustoLanguageExtensionList LanguageExtensions
+        {
+            get
+            {
+                if (_hasFlattenedLanguageExtensions || _flattenedLanguageExtensions is not null && _flattenedLanguageExtensions.Value is not null && Optional.IsCollectionDefined(_flattenedLanguageExtensions.Value))
+                {
+                    return _flattenedLanguageExtensions;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedLanguageExtensions = value;
+                _hasFlattenedLanguageExtensions = value is not null;
+            }
+        }
 
         /// <summary> A boolean value that indicates if double encryption is enabled. </summary>
         [WirePath("enableDoubleEncryption")]
@@ -203,11 +220,8 @@ namespace Azure.ResourceManager.Kusto.Models
         {
             get
             {
-                if (LanguageExtensions is null)
-                {
-                    LanguageExtensions = new KustoLanguageExtensionList();
-                }
-                return LanguageExtensions.Value;
+                _flattenedLanguageExtensions ??= new KustoLanguageExtensionList();
+                return _flattenedLanguageExtensions.Value;
             }
         }
 
@@ -221,6 +235,10 @@ namespace Azure.ResourceManager.Kusto.Models
             }
             set
             {
+                if (!_hasFlattenedLanguageExtensions && _flattenedLanguageExtensions is not null)
+                {
+                    _hasFlattenedLanguageExtensions = true;
+                }
                 if (LanguageExtensions is null)
                 {
                     LanguageExtensions = new KustoLanguageExtensionList();
