@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.NetworkCloud.Models
 
         /// <summary> Converts a string to a <see cref="SecretArchiveProviderType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator SecretArchiveProviderType?(string value) => value == null ? null : new SecretArchiveProviderType(value);
+        public static implicit operator SecretArchiveProviderType?(string value) => value == null ? (SecretArchiveProviderType?)null : new SecretArchiveProviderType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

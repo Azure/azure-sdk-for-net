@@ -11,7 +11,7 @@
 
 ### Other Changes
 
-- Upgraded dependent Azure.Core to 1.63.0.
+- Upgraded dependent Azure.Core to 1.65.0.
 
 ## 1.4.0 (2026-10-08)
 

@@ -73,6 +73,7 @@ namespace Azure.ResourceManager.NetworkCloud.Models
                 edgeManagementServiceCACertificate: default);
         }
 
+        // Match the renamed RolloutRing property on NetworkCloudClusterManagerPatch instead of the generated flattened name.
         /// <summary> Initializes a new instance of <see cref="Azure.ResourceManager.NetworkCloud.Models.NetworkCloudClusterManagerPatch"/>. </summary>
         /// <param name="identity"> The identity for the resource. </param>
         /// <param name="tags"> Resource tags. </param>
@@ -87,6 +88,7 @@ namespace Azure.ResourceManager.NetworkCloud.Models
                 default);
         }
 
+        // Preserve the GA (associatedIdentity, vaultUri) prefix so callers passing null arguments do not become ambiguous.
         /// <summary> Initializes a new instance of <see cref="Azure.ResourceManager.NetworkCloud.Models.SecretArchiveSettings"/>. </summary>
         /// <param name="associatedIdentity"> The selection of the managed identity to use with this vault URI. The identity type must be either system assigned or user assigned. </param>
         /// <param name="vaultUri"> The URI of the secret archive endpoint. The URI must use the `https://` scheme. </param>
@@ -98,6 +100,7 @@ namespace Azure.ResourceManager.NetworkCloud.Models
             return new SecretArchiveSettings(associatedIdentity, encryptionPublicKey, providerConfiguration, vaultUri, default);
         }
 
+        // Append rolloutRing after the released 20-parameter prefix to preserve GA positional and optional-argument compatibility.
         /// <summary> Initializes a new instance of <see cref="Azure.ResourceManager.NetworkCloud.NetworkCloudClusterManagerData"/>. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
@@ -150,6 +153,7 @@ namespace Azure.ResourceManager.NetworkCloud.Models
                 default);
         }
 
+        // Append edgeManagementServiceCACertificate after the released 43-parameter prefix to preserve GA positional and optional-argument compatibility.
         /// <summary> Initializes a new instance of <see cref="Azure.ResourceManager.NetworkCloud.NetworkCloudClusterData"/>. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>

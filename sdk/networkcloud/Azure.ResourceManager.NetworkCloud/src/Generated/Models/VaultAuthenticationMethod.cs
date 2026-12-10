@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.NetworkCloud.Models
 
         /// <summary> Converts a string to a <see cref="VaultAuthenticationMethod"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VaultAuthenticationMethod?(string value) => value == null ? null : new VaultAuthenticationMethod(value);
+        public static implicit operator VaultAuthenticationMethod?(string value) => value == null ? (VaultAuthenticationMethod?)null : new VaultAuthenticationMethod(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

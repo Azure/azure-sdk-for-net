@@ -66,6 +66,7 @@ namespace Azure.ResourceManager.NetworkCloud
     [ModelReaderWriterBuildable(typeof(ClusterDeployContent))]
     [ModelReaderWriterBuildable(typeof(ClusterList))]
     [ModelReaderWriterBuildable(typeof(ClusterManagerList))]
+    [ModelReaderWriterBuildable(typeof(ClusterManagerPatchProperties))]
     [ModelReaderWriterBuildable(typeof(ClusterManagerProperties))]
     [ModelReaderWriterBuildable(typeof(ClusterManagerRelayConfiguration))]
     [ModelReaderWriterBuildable(typeof(ClusterMetricsConfigurationList))]

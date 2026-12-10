@@ -55,7 +55,7 @@ namespace Azure.ResourceManager.NetworkCloud.Models
 
         /// <summary> Converts a string to a <see cref="KeyValueVersion"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator KeyValueVersion?(string value) => value == null ? null : new KeyValueVersion(value);
+        public static implicit operator KeyValueVersion?(string value) => value == null ? (KeyValueVersion?)null : new KeyValueVersion(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
