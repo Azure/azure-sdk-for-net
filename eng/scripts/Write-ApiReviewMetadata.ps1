@@ -41,7 +41,7 @@ foreach ($key in $target.Keys) {
     } elseif ($target[$key].type -eq 'project' -and $directProjects) {
         $projectDirectory = Split-Path -Parent $assets.project.restore.projectPath
         $referencePath = [IO.Path]::GetFullPath($assets.libraries[$key].msbuildProject, $projectDirectory)
-        if ($directProjects.Contains($referencePath)) {
+        if ($directProjects.Contains($referencePath) -and $directProjects[$referencePath]['privateAssets'] -ne 'all') {
             [void]$dependencies.Add($id)
         }
     }

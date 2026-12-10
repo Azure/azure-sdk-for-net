@@ -120,4 +120,32 @@ Describe 'Write-ApiReviewMetadata' -Tag 'UnitTest' {
         (Get-Content $metadata)[0] | Should -Not -BeExactly $changed
     }
 
+    It 'excludes private project references without dropping public ones' {
+        $data = Get-Content -LiteralPath $assets -Raw | ConvertFrom-Json -AsHashtable
+        $restore = $data.project.restore
+        $restore['projectPath'] = Join-Path $root 'Example.csproj'
+        $references = $restore.frameworks['net10.0'].projectReferences
+        $library = 'Azure.Public/1.0.0'
+        $publicPath = Join-Path $root 'Public.csproj'
+        $references[$publicPath] = @{ projectPath = $publicPath }
+        $data['libraries'] = @{ $library = @{ msbuildProject = 'Public.csproj' } }
+        $data.targets['net10.0'][$library] = @{ type = 'project' }
+        $data | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath $assets
+
+        $params.PackageVersion = '1.2.0'
+        & $metadataScript @params
+        $yamlPath = Join-Path $output 'api.metadata.yml'
+        $initialHash = (Get-Content -LiteralPath $yamlPath)[0]
+
+        $privatePath = Join-Path $root 'Private.csproj'
+        $references[$privatePath] = @{ projectPath = $privatePath; privateAssets = 'all' }
+        $data.libraries['Azure.Private/1.0.0'] = @{ msbuildProject = 'Private.csproj' }
+        $data.targets['net10.0']['Azure.Private/1.0.0'] = @{ type = 'project' }
+        $data | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath $assets
+
+        & $metadataScript @params
+        Get-Content -LiteralPath (Join-Path $output 'metadata.md') -Raw |
+            Should -BeExactly "dependencies:`n- Azure.Core`n- Azure.Public`n- Azure.Storage.Blobs`n"
+        (Get-Content -LiteralPath $yamlPath)[0] | Should -BeExactly $initialHash
+    }
 }
