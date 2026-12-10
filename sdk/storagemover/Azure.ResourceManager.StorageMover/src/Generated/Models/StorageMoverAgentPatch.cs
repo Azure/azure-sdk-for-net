@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.StorageMover;
 
 namespace Azure.ResourceManager.StorageMover.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.StorageMover.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AgentUpdateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="StorageMoverAgentPatch"/>. </summary>
         public StorageMoverAgentPatch()
@@ -31,7 +34,22 @@ namespace Azure.ResourceManager.StorageMover.Models
         }
 
         /// <summary> Gets or sets the Properties. </summary>
-        internal AgentUpdateProperties Properties { get; set; }
+        internal AgentUpdateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.UploadLimitScheduleWeeklyRecurrences is not null && Optional.IsCollectionDefined(_flattenedProperties.UploadLimitScheduleWeeklyRecurrences))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A description for the Agent. </summary>
         public string Description
@@ -42,6 +60,10 @@ namespace Azure.ResourceManager.StorageMover.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AgentUpdateProperties();
@@ -55,11 +77,8 @@ namespace Azure.ResourceManager.StorageMover.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AgentUpdateProperties();
-                }
-                return Properties.UploadLimitScheduleWeeklyRecurrences;
+                _flattenedProperties ??= new AgentUpdateProperties();
+                return _flattenedProperties.UploadLimitScheduleWeeklyRecurrences;
             }
         }
     }

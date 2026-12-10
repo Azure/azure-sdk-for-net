@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.AppService.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private RoutingRuleExperiments _flattenedExperiments;
+        private bool _hasFlattenedExperiments;
 
         /// <summary> Initializes a new instance of <see cref="SiteConfigProperties"/>. </summary>
         public SiteConfigProperties()
@@ -322,7 +324,22 @@ namespace Azure.ResourceManager.AppService.Models
 
         /// <summary> This is work around for polymorphic types. </summary>
         [WirePath("experiments")]
-        internal RoutingRuleExperiments Experiments { get; set; }
+        internal RoutingRuleExperiments Experiments
+        {
+            get
+            {
+                if (_hasFlattenedExperiments || _flattenedExperiments is not null && _flattenedExperiments.RampUpRules is not null && Optional.IsCollectionDefined(_flattenedExperiments.RampUpRules))
+                {
+                    return _flattenedExperiments;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedExperiments = value;
+                _hasFlattenedExperiments = value is not null;
+            }
+        }
 
         /// <summary> Site limits. </summary>
         [WirePath("limits")]
@@ -478,11 +495,8 @@ namespace Azure.ResourceManager.AppService.Models
         {
             get
             {
-                if (Experiments is null)
-                {
-                    Experiments = new RoutingRuleExperiments();
-                }
-                return Experiments.RampUpRules;
+                _flattenedExperiments ??= new RoutingRuleExperiments();
+                return _flattenedExperiments.RampUpRules;
             }
         }
 

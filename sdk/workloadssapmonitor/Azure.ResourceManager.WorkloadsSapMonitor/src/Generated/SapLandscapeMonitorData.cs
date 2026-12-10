@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.WorkloadsSapMonitor
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private SapLandscapeMonitorProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SapLandscapeMonitorData"/>. </summary>
         public SapLandscapeMonitorData()
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.WorkloadsSapMonitor
         }
 
         /// <summary> The resource-specific properties for this resource. </summary>
-        internal SapLandscapeMonitorProperties Properties { get; set; }
+        internal SapLandscapeMonitorProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.TopMetricsThresholds is not null && Optional.IsCollectionDefined(_flattenedProperties.TopMetricsThresholds))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> State of provisioning of the SAP monitor. </summary>
         public SapLandscapeMonitorProvisioningState? ProvisioningState
@@ -58,6 +75,10 @@ namespace Azure.ResourceManager.WorkloadsSapMonitor
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SapLandscapeMonitorProperties();
@@ -71,11 +92,8 @@ namespace Azure.ResourceManager.WorkloadsSapMonitor
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SapLandscapeMonitorProperties();
-                }
-                return Properties.TopMetricsThresholds;
+                _flattenedProperties ??= new SapLandscapeMonitorProperties();
+                return _flattenedProperties.TopMetricsThresholds;
             }
         }
     }

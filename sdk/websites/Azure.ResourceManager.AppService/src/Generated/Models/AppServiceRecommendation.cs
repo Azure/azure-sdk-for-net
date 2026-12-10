@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.AppService.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private RecommendationProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="AppServiceRecommendation"/>. </summary>
         public AppServiceRecommendation()
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.AppService.Models
 
         /// <summary> Recommendation resource specific properties. </summary>
         [WirePath("properties")]
-        internal RecommendationProperties Properties { get; set; }
+        internal RecommendationProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.CategoryTags is not null && Optional.IsCollectionDefined(_flattenedProperties.CategoryTags) || _flattenedProperties.States is not null && Optional.IsCollectionDefined(_flattenedProperties.States)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Kind of resource. </summary>
         [WirePath("kind")]
@@ -57,6 +74,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RecommendationProperties();
@@ -75,6 +96,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RecommendationProperties();
@@ -93,6 +118,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RecommendationProperties();
@@ -111,6 +140,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RecommendationProperties();
@@ -129,6 +162,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RecommendationProperties();
@@ -147,6 +184,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RecommendationProperties();
@@ -165,6 +206,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RecommendationProperties();
@@ -183,6 +228,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RecommendationProperties();
@@ -201,6 +250,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RecommendationProperties();
@@ -215,11 +268,8 @@ namespace Azure.ResourceManager.AppService.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new RecommendationProperties();
-                }
-                return Properties.CategoryTags;
+                _flattenedProperties ??= new RecommendationProperties();
+                return _flattenedProperties.CategoryTags;
             }
         }
 
@@ -233,6 +283,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RecommendationProperties();
@@ -251,6 +305,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RecommendationProperties();
@@ -265,11 +323,8 @@ namespace Azure.ResourceManager.AppService.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new RecommendationProperties();
-                }
-                return Properties.States;
+                _flattenedProperties ??= new RecommendationProperties();
+                return _flattenedProperties.States;
             }
         }
 
@@ -283,6 +338,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RecommendationProperties();
@@ -301,6 +360,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RecommendationProperties();
@@ -319,6 +382,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RecommendationProperties();
@@ -337,6 +404,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RecommendationProperties();
@@ -355,6 +426,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RecommendationProperties();
@@ -373,6 +448,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RecommendationProperties();
@@ -391,6 +470,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RecommendationProperties();
@@ -409,6 +492,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RecommendationProperties();
@@ -427,6 +514,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RecommendationProperties();
@@ -445,6 +536,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RecommendationProperties();

@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.WebPubSub.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ResourceLogConfiguration _flattenedResourceLogConfiguration;
+        private bool _hasFlattenedResourceLogConfiguration;
 
         /// <summary> Initializes a new instance of <see cref="WebPubSubProperties"/>. </summary>
         public WebPubSubProperties()
@@ -137,7 +139,22 @@ namespace Azure.ResourceManager.WebPubSub.Models
 
         /// <summary> Resource log configuration of a Microsoft.SignalRService resource. </summary>
         [WirePath("resourceLogConfiguration")]
-        internal ResourceLogConfiguration ResourceLogConfiguration { get; set; }
+        internal ResourceLogConfiguration ResourceLogConfiguration
+        {
+            get
+            {
+                if (_hasFlattenedResourceLogConfiguration || _flattenedResourceLogConfiguration is not null && _flattenedResourceLogConfiguration.Categories is not null && Optional.IsCollectionDefined(_flattenedResourceLogConfiguration.Categories))
+                {
+                    return _flattenedResourceLogConfiguration;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedResourceLogConfiguration = value;
+                _hasFlattenedResourceLogConfiguration = value is not null;
+            }
+        }
 
         /// <summary> Network ACLs for the resource. </summary>
         [WirePath("networkACLs")]
@@ -215,11 +232,8 @@ namespace Azure.ResourceManager.WebPubSub.Models
         {
             get
             {
-                if (ResourceLogConfiguration is null)
-                {
-                    ResourceLogConfiguration = new ResourceLogConfiguration();
-                }
-                return ResourceLogConfiguration.Categories;
+                _flattenedResourceLogConfiguration ??= new ResourceLogConfiguration();
+                return _flattenedResourceLogConfiguration.Categories;
             }
         }
 

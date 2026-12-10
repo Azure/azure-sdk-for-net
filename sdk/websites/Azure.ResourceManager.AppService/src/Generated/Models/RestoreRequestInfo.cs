@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.AppService.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private RestoreRequestProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="RestoreRequestInfo"/>. </summary>
         public RestoreRequestInfo()
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.AppService.Models
 
         /// <summary> RestoreRequest resource specific properties. </summary>
         [WirePath("properties")]
-        internal RestoreRequestProperties Properties { get; set; }
+        internal RestoreRequestProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Databases is not null && Optional.IsCollectionDefined(_flattenedProperties.Databases))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Kind of resource. </summary>
         [WirePath("kind")]
@@ -57,6 +74,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RestoreRequestProperties();
@@ -75,6 +96,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RestoreRequestProperties();
@@ -93,6 +118,13 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (value.HasValue)
+                {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
                 if (value.HasValue)
                 {
                     if (Properties is null)
@@ -114,6 +146,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RestoreRequestProperties();
@@ -128,11 +164,8 @@ namespace Azure.ResourceManager.AppService.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new RestoreRequestProperties();
-                }
-                return Properties.Databases;
+                _flattenedProperties ??= new RestoreRequestProperties();
+                return _flattenedProperties.Databases;
             }
         }
 
@@ -146,6 +179,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RestoreRequestProperties();
@@ -164,6 +201,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RestoreRequestProperties();
@@ -182,6 +223,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RestoreRequestProperties();
@@ -200,6 +245,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RestoreRequestProperties();
@@ -218,6 +267,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RestoreRequestProperties();
@@ -236,6 +289,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RestoreRequestProperties();

@@ -15,6 +15,9 @@ namespace Azure.ResourceManager.TrafficManager
     /// <summary> Class representing a Traffic Manager profile. </summary>
     public partial class TrafficManagerProfileData : TrafficManagerTrackedResourceData
     {
+        private ProfileProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="TrafficManagerProfileData"/>. </summary>
         public TrafficManagerProfileData()
         {
@@ -34,7 +37,22 @@ namespace Azure.ResourceManager.TrafficManager
         }
 
         /// <summary> The properties of the Traffic Manager profile. </summary>
-        internal ProfileProperties Properties { get; set; }
+        internal ProfileProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Endpoints is not null && Optional.IsCollectionDefined(_flattenedProperties.Endpoints) || _flattenedProperties.AllowedEndpointRecordTypes is not null && Optional.IsCollectionDefined(_flattenedProperties.AllowedEndpointRecordTypes)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The status of the Traffic Manager profile. </summary>
         public TrafficManagerProfileStatus? ProfileStatus
@@ -45,6 +63,10 @@ namespace Azure.ResourceManager.TrafficManager
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ProfileProperties();
@@ -62,6 +84,10 @@ namespace Azure.ResourceManager.TrafficManager
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ProfileProperties();
@@ -79,6 +105,10 @@ namespace Azure.ResourceManager.TrafficManager
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ProfileProperties();
@@ -96,6 +126,10 @@ namespace Azure.ResourceManager.TrafficManager
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ProfileProperties();
@@ -109,11 +143,8 @@ namespace Azure.ResourceManager.TrafficManager
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ProfileProperties();
-                }
-                return Properties.Endpoints;
+                _flattenedProperties ??= new ProfileProperties();
+                return _flattenedProperties.Endpoints;
             }
         }
 
@@ -126,6 +157,10 @@ namespace Azure.ResourceManager.TrafficManager
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ProfileProperties();
@@ -139,11 +174,8 @@ namespace Azure.ResourceManager.TrafficManager
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ProfileProperties();
-                }
-                return Properties.AllowedEndpointRecordTypes;
+                _flattenedProperties ??= new ProfileProperties();
+                return _flattenedProperties.AllowedEndpointRecordTypes;
             }
         }
 
@@ -156,6 +188,10 @@ namespace Azure.ResourceManager.TrafficManager
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ProfileProperties();
@@ -173,6 +209,10 @@ namespace Azure.ResourceManager.TrafficManager
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ProfileProperties();

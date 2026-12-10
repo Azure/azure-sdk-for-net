@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.AppService.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private CustomHostnameAnalysisResultProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="CustomHostnameAnalysisResult"/>. </summary>
         public CustomHostnameAnalysisResult()
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.AppService.Models
 
         /// <summary> CustomHostnameAnalysisResult resource specific properties. </summary>
         [WirePath("properties")]
-        internal CustomHostnameAnalysisResultProperties Properties { get; set; }
+        internal CustomHostnameAnalysisResultProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.CNameRecords is not null && Optional.IsCollectionDefined(_flattenedProperties.CNameRecords) || _flattenedProperties.TxtRecords is not null && Optional.IsCollectionDefined(_flattenedProperties.TxtRecords) || _flattenedProperties.ARecords is not null && Optional.IsCollectionDefined(_flattenedProperties.ARecords) || _flattenedProperties.AlternateCNameRecords is not null && Optional.IsCollectionDefined(_flattenedProperties.AlternateCNameRecords) || _flattenedProperties.AlternateTxtRecords is not null && Optional.IsCollectionDefined(_flattenedProperties.AlternateTxtRecords)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Kind of resource. </summary>
         [WirePath("kind")]
@@ -103,11 +120,8 @@ namespace Azure.ResourceManager.AppService.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CustomHostnameAnalysisResultProperties();
-                }
-                return Properties.CNameRecords;
+                _flattenedProperties ??= new CustomHostnameAnalysisResultProperties();
+                return _flattenedProperties.CNameRecords;
             }
         }
 
@@ -117,11 +131,8 @@ namespace Azure.ResourceManager.AppService.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CustomHostnameAnalysisResultProperties();
-                }
-                return Properties.TxtRecords;
+                _flattenedProperties ??= new CustomHostnameAnalysisResultProperties();
+                return _flattenedProperties.TxtRecords;
             }
         }
 
@@ -131,11 +142,8 @@ namespace Azure.ResourceManager.AppService.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CustomHostnameAnalysisResultProperties();
-                }
-                return Properties.ARecords;
+                _flattenedProperties ??= new CustomHostnameAnalysisResultProperties();
+                return _flattenedProperties.ARecords;
             }
         }
 
@@ -145,11 +153,8 @@ namespace Azure.ResourceManager.AppService.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CustomHostnameAnalysisResultProperties();
-                }
-                return Properties.AlternateCNameRecords;
+                _flattenedProperties ??= new CustomHostnameAnalysisResultProperties();
+                return _flattenedProperties.AlternateCNameRecords;
             }
         }
 
@@ -159,11 +164,8 @@ namespace Azure.ResourceManager.AppService.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CustomHostnameAnalysisResultProperties();
-                }
-                return Properties.AlternateTxtRecords;
+                _flattenedProperties ??= new CustomHostnameAnalysisResultProperties();
+                return _flattenedProperties.AlternateTxtRecords;
             }
         }
     }

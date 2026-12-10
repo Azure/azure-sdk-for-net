@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private SapCentralServerProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SapCentralServerInstanceData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance
         }
 
         /// <summary> The resource-specific properties for this resource. </summary>
-        internal SapCentralServerProperties Properties { get; set; }
+        internal SapCentralServerProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.VmDetails is not null && Optional.IsCollectionDefined(_flattenedProperties.VmDetails))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The central services instance number. </summary>
         public string InstanceNo
@@ -70,6 +87,10 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SapCentralServerProperties();
@@ -87,6 +108,10 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SapCentralServerProperties();
@@ -104,6 +129,10 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SapCentralServerProperties();
@@ -121,6 +150,10 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SapCentralServerProperties();
@@ -152,11 +185,8 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SapCentralServerProperties();
-                }
-                return Properties.VmDetails;
+                _flattenedProperties ??= new SapCentralServerProperties();
+                return _flattenedProperties.VmDetails;
             }
         }
 

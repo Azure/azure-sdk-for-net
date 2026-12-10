@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.AppService
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private WorkerPool _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="AppServiceWorkerPoolData"/>. </summary>
         public AppServiceWorkerPoolData()
@@ -43,7 +45,22 @@ namespace Azure.ResourceManager.AppService
 
         /// <summary> Core resource properties. </summary>
         [WirePath("properties")]
-        internal WorkerPool Properties { get; set; }
+        internal WorkerPool Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.InstanceNames is not null && Optional.IsCollectionDefined(_flattenedProperties.InstanceNames))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Description of a SKU for a scalable resource. </summary>
         [WirePath("sku")]
@@ -63,6 +80,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkerPool();
@@ -81,6 +102,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkerPool();
@@ -99,6 +124,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkerPool();
@@ -117,6 +146,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkerPool();
@@ -131,11 +164,8 @@ namespace Azure.ResourceManager.AppService
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new WorkerPool();
-                }
-                return Properties.InstanceNames;
+                _flattenedProperties ??= new WorkerPool();
+                return _flattenedProperties.InstanceNames;
             }
         }
     }

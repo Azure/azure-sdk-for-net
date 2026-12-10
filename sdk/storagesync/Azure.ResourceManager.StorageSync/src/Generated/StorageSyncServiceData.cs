@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.StorageSync
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private StorageSyncServiceProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="StorageSyncServiceData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -43,7 +45,22 @@ namespace Azure.ResourceManager.StorageSync
         }
 
         /// <summary> Storage Sync Service properties. </summary>
-        internal StorageSyncServiceProperties Properties { get; set; }
+        internal StorageSyncServiceProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.PrivateEndpointConnections is not null && Optional.IsCollectionDefined(_flattenedProperties.PrivateEndpointConnections))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The managed service identities assigned to this resource. </summary>
         public ManagedServiceIdentity Identity { get; set; }
@@ -57,6 +74,10 @@ namespace Azure.ResourceManager.StorageSync
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new StorageSyncServiceProperties();
@@ -124,11 +145,8 @@ namespace Azure.ResourceManager.StorageSync
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new StorageSyncServiceProperties();
-                }
-                return Properties.PrivateEndpointConnections;
+                _flattenedProperties ??= new StorageSyncServiceProperties();
+                return _flattenedProperties.PrivateEndpointConnections;
             }
         }
     }

@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.AppService
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private SlotConfigNamesProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SlotConfigNamesResourceData"/>. </summary>
         public SlotConfigNamesResourceData()
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.AppService
 
         /// <summary> Core resource properties. </summary>
         [WirePath("properties")]
-        internal SlotConfigNamesProperties Properties { get; set; }
+        internal SlotConfigNamesProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.ConnectionStringNames is not null && Optional.IsCollectionDefined(_flattenedProperties.ConnectionStringNames) || _flattenedProperties.AppSettingNames is not null && Optional.IsCollectionDefined(_flattenedProperties.AppSettingNames) || _flattenedProperties.AzureStorageConfigNames is not null && Optional.IsCollectionDefined(_flattenedProperties.AzureStorageConfigNames)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Kind of resource. </summary>
         [WirePath("kind")]
@@ -53,11 +70,8 @@ namespace Azure.ResourceManager.AppService
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SlotConfigNamesProperties();
-                }
-                return Properties.ConnectionStringNames;
+                _flattenedProperties ??= new SlotConfigNamesProperties();
+                return _flattenedProperties.ConnectionStringNames;
             }
         }
 
@@ -67,11 +81,8 @@ namespace Azure.ResourceManager.AppService
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SlotConfigNamesProperties();
-                }
-                return Properties.AppSettingNames;
+                _flattenedProperties ??= new SlotConfigNamesProperties();
+                return _flattenedProperties.AppSettingNames;
             }
         }
 
@@ -81,11 +92,8 @@ namespace Azure.ResourceManager.AppService
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SlotConfigNamesProperties();
-                }
-                return Properties.AzureStorageConfigNames;
+                _flattenedProperties ??= new SlotConfigNamesProperties();
+                return _flattenedProperties.AzureStorageConfigNames;
             }
         }
     }

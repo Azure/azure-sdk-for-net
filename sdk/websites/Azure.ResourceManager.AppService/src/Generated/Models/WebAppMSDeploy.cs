@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.AppService.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private MSDeployProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="WebAppMSDeploy"/>. </summary>
         public WebAppMSDeploy()
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.AppService.Models
 
         /// <summary> Core resource properties. </summary>
         [WirePath("properties")]
-        internal MSDeployProperties Properties { get; set; }
+        internal MSDeployProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.SetParameters is not null && Optional.IsCollectionDefined(_flattenedProperties.SetParameters) || _flattenedProperties.AddOnPackages is not null && Optional.IsCollectionDefined(_flattenedProperties.AddOnPackages)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Kind of resource. </summary>
         [WirePath("kind")]
@@ -57,6 +74,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MSDeployProperties();
@@ -75,6 +96,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MSDeployProperties();
@@ -93,6 +118,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MSDeployProperties();
@@ -111,6 +140,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MSDeployProperties();
@@ -125,11 +158,8 @@ namespace Azure.ResourceManager.AppService.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MSDeployProperties();
-                }
-                return Properties.SetParameters;
+                _flattenedProperties ??= new MSDeployProperties();
+                return _flattenedProperties.SetParameters;
             }
         }
 
@@ -148,6 +178,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MSDeployProperties();
@@ -169,6 +203,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MSDeployProperties();
@@ -183,11 +221,8 @@ namespace Azure.ResourceManager.AppService.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MSDeployProperties();
-                }
-                return Properties.AddOnPackages;
+                _flattenedProperties ??= new MSDeployProperties();
+                return _flattenedProperties.AddOnPackages;
             }
         }
     }

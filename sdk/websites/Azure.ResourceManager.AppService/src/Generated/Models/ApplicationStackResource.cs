@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.AppService.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ApplicationStack _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ApplicationStackResource"/>. </summary>
         public ApplicationStackResource()
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.AppService.Models
 
         /// <summary> Core resource properties. </summary>
         [WirePath("properties")]
-        internal ApplicationStack Properties { get; set; }
+        internal ApplicationStack Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.MajorVersions is not null && Optional.IsCollectionDefined(_flattenedProperties.MajorVersions) || _flattenedProperties.Frameworks is not null && Optional.IsCollectionDefined(_flattenedProperties.Frameworks) || _flattenedProperties.IsDeprecated is not null && Optional.IsCollectionDefined(_flattenedProperties.IsDeprecated)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Kind of resource. </summary>
         [WirePath("kind")]
@@ -57,6 +74,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationStack();
@@ -75,6 +96,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationStack();
@@ -93,6 +118,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationStack();
@@ -107,11 +136,8 @@ namespace Azure.ResourceManager.AppService.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ApplicationStack();
-                }
-                return Properties.MajorVersions;
+                _flattenedProperties ??= new ApplicationStack();
+                return _flattenedProperties.MajorVersions;
             }
         }
 
@@ -121,11 +147,8 @@ namespace Azure.ResourceManager.AppService.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ApplicationStack();
-                }
-                return Properties.Frameworks;
+                _flattenedProperties ??= new ApplicationStack();
+                return _flattenedProperties.Frameworks;
             }
         }
 
@@ -135,11 +158,8 @@ namespace Azure.ResourceManager.AppService.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ApplicationStack();
-                }
-                return Properties.IsDeprecated;
+                _flattenedProperties ??= new ApplicationStack();
+                return _flattenedProperties.IsDeprecated;
             }
         }
     }

@@ -15,6 +15,9 @@ namespace Azure.ResourceManager.TrafficManager
     /// <summary> Class representing a Traffic Manager HeatMap. </summary>
     public partial class TrafficManagerHeatMapData : TrafficManagerProxyResourceData
     {
+        private HeatMapProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="TrafficManagerHeatMapData"/>. </summary>
         public TrafficManagerHeatMapData()
         {
@@ -32,7 +35,22 @@ namespace Azure.ResourceManager.TrafficManager
         }
 
         /// <summary> The properties of the Traffic Manager HeatMap. </summary>
-        internal HeatMapProperties Properties { get; set; }
+        internal HeatMapProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Endpoints is not null && Optional.IsCollectionDefined(_flattenedProperties.Endpoints) || _flattenedProperties.TrafficFlows is not null && Optional.IsCollectionDefined(_flattenedProperties.TrafficFlows)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The beginning of the time window for this HeatMap, inclusive. </summary>
         public DateTimeOffset? StartOn
@@ -43,6 +61,10 @@ namespace Azure.ResourceManager.TrafficManager
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new HeatMapProperties();
@@ -60,6 +82,10 @@ namespace Azure.ResourceManager.TrafficManager
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new HeatMapProperties();
@@ -73,11 +99,8 @@ namespace Azure.ResourceManager.TrafficManager
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new HeatMapProperties();
-                }
-                return Properties.Endpoints;
+                _flattenedProperties ??= new HeatMapProperties();
+                return _flattenedProperties.Endpoints;
             }
         }
 
@@ -86,11 +109,8 @@ namespace Azure.ResourceManager.TrafficManager
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new HeatMapProperties();
-                }
-                return Properties.TrafficFlows;
+                _flattenedProperties ??= new HeatMapProperties();
+                return _flattenedProperties.TrafficFlows;
             }
         }
     }

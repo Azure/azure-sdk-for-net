@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.AppService.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AseRegionProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="AppServiceAseRegion"/>. </summary>
         public AppServiceAseRegion()
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.AppService.Models
 
         /// <summary> ASE region resource specific properties. </summary>
         [WirePath("properties")]
-        internal AseRegionProperties Properties { get; set; }
+        internal AseRegionProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.AvailableSku is not null && Optional.IsCollectionDefined(_flattenedProperties.AvailableSku) || _flattenedProperties.AvailableOS is not null && Optional.IsCollectionDefined(_flattenedProperties.AvailableOS)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Kind of resource. </summary>
         [WirePath("kind")]
@@ -93,11 +110,8 @@ namespace Azure.ResourceManager.AppService.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AseRegionProperties();
-                }
-                return Properties.AvailableSku;
+                _flattenedProperties ??= new AseRegionProperties();
+                return _flattenedProperties.AvailableSku;
             }
         }
 
@@ -107,11 +121,8 @@ namespace Azure.ResourceManager.AppService.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AseRegionProperties();
-                }
-                return Properties.AvailableOS;
+                _flattenedProperties ??= new AseRegionProperties();
+                return _flattenedProperties.AvailableOS;
             }
         }
     }

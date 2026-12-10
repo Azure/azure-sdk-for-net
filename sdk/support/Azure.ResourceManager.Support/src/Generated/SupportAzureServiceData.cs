@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Support
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ServiceProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SupportAzureServiceData"/>. </summary>
         public SupportAzureServiceData()
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.Support
         }
 
         /// <summary> Properties of the resource. </summary>
-        internal ServiceProperties Properties { get; set; }
+        internal ServiceProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.ArmResourceTypes is not null && Optional.IsCollectionDefined(_flattenedProperties.ArmResourceTypes))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Localized name of the Azure service. </summary>
         public string DisplayName
@@ -49,6 +66,10 @@ namespace Azure.ResourceManager.Support
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceProperties();
@@ -62,11 +83,8 @@ namespace Azure.ResourceManager.Support
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ServiceProperties();
-                }
-                return Properties.ArmResourceTypes;
+                _flattenedProperties ??= new ServiceProperties();
+                return _flattenedProperties.ArmResourceTypes;
             }
         }
     }

@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.AppService.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private McpSettings _flattenedMcp;
+        private bool _hasFlattenedMcp;
 
         /// <summary> Initializes a new instance of <see cref="AiIntegration"/>. </summary>
         public AiIntegration()
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.AppService.Models
 
         /// <summary> MCP configuration. </summary>
         [WirePath("mcp")]
-        internal McpSettings Mcp { get; set; }
+        internal McpSettings Mcp
+        {
+            get
+            {
+                if (_hasFlattenedMcp || _flattenedMcp is not null && _flattenedMcp.Servers is not null && Optional.IsCollectionDefined(_flattenedMcp.Servers))
+                {
+                    return _flattenedMcp;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedMcp = value;
+                _hasFlattenedMcp = value is not null;
+            }
+        }
 
         /// <summary> External auth configuration for the MCP endpoint (used when EasyAuth is not enabled). </summary>
         [WirePath("siteAuth")]
@@ -53,11 +70,8 @@ namespace Azure.ResourceManager.AppService.Models
         {
             get
             {
-                if (Mcp is null)
-                {
-                    Mcp = new McpSettings();
-                }
-                return Mcp.Servers;
+                _flattenedMcp ??= new McpSettings();
+                return _flattenedMcp.Servers;
             }
         }
     }

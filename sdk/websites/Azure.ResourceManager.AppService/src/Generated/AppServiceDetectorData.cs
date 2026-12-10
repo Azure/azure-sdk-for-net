@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.AppService
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DetectorResponseProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="AppServiceDetectorData"/>. </summary>
         public AppServiceDetectorData()
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.AppService
 
         /// <summary> DetectorResponse resource specific properties. </summary>
         [WirePath("properties")]
-        internal DetectorResponseProperties Properties { get; set; }
+        internal DetectorResponseProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Dataset is not null && Optional.IsCollectionDefined(_flattenedProperties.Dataset) || _flattenedProperties.DataProvidersMetadata is not null && Optional.IsCollectionDefined(_flattenedProperties.DataProvidersMetadata)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Kind of resource. </summary>
         [WirePath("kind")]
@@ -57,6 +74,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DetectorResponseProperties();
@@ -71,11 +92,8 @@ namespace Azure.ResourceManager.AppService
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DetectorResponseProperties();
-                }
-                return Properties.Dataset;
+                _flattenedProperties ??= new DetectorResponseProperties();
+                return _flattenedProperties.Dataset;
             }
         }
 
@@ -89,6 +107,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DetectorResponseProperties();
@@ -103,11 +125,8 @@ namespace Azure.ResourceManager.AppService
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DetectorResponseProperties();
-                }
-                return Properties.DataProvidersMetadata;
+                _flattenedProperties ??= new DetectorResponseProperties();
+                return _flattenedProperties.DataProvidersMetadata;
             }
         }
 
@@ -121,6 +140,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DetectorResponseProperties();

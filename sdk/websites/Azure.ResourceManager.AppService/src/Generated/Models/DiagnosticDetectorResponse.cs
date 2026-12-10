@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.AppService.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DiagnosticDetectorResponseProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="DiagnosticDetectorResponse"/>. </summary>
         public DiagnosticDetectorResponse()
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.AppService.Models
 
         /// <summary> DiagnosticDetectorResponse resource specific properties. </summary>
         [WirePath("properties")]
-        internal DiagnosticDetectorResponseProperties Properties { get; set; }
+        internal DiagnosticDetectorResponseProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Metrics is not null && Optional.IsCollectionDefined(_flattenedProperties.Metrics) || _flattenedProperties.AbnormalTimePeriods is not null && Optional.IsCollectionDefined(_flattenedProperties.AbnormalTimePeriods) || _flattenedProperties.Data is not null && Optional.IsCollectionDefined(_flattenedProperties.Data)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Kind of resource. </summary>
         [WirePath("kind")]
@@ -57,6 +74,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DiagnosticDetectorResponseProperties();
@@ -75,6 +96,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DiagnosticDetectorResponseProperties();
@@ -93,6 +118,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DiagnosticDetectorResponseProperties();
@@ -111,6 +140,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DiagnosticDetectorResponseProperties();
@@ -125,11 +158,8 @@ namespace Azure.ResourceManager.AppService.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DiagnosticDetectorResponseProperties();
-                }
-                return Properties.Metrics;
+                _flattenedProperties ??= new DiagnosticDetectorResponseProperties();
+                return _flattenedProperties.Metrics;
             }
         }
 
@@ -139,11 +169,8 @@ namespace Azure.ResourceManager.AppService.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DiagnosticDetectorResponseProperties();
-                }
-                return Properties.AbnormalTimePeriods;
+                _flattenedProperties ??= new DiagnosticDetectorResponseProperties();
+                return _flattenedProperties.AbnormalTimePeriods;
             }
         }
 
@@ -153,11 +180,8 @@ namespace Azure.ResourceManager.AppService.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DiagnosticDetectorResponseProperties();
-                }
-                return Properties.Data;
+                _flattenedProperties ??= new DiagnosticDetectorResponseProperties();
+                return _flattenedProperties.Data;
             }
         }
 
@@ -171,6 +195,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DiagnosticDetectorResponseProperties();

@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.StorageMover;
 
 namespace Azure.ResourceManager.StorageMover.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.StorageMover.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private UploadLimitSchedule _flattenedUploadLimitSchedule;
+        private bool _hasFlattenedUploadLimitSchedule;
 
         /// <summary> Initializes a new instance of <see cref="AgentUpdateProperties"/>. </summary>
         public AgentUpdateProperties()
@@ -36,18 +39,30 @@ namespace Azure.ResourceManager.StorageMover.Models
         public string Description { get; set; }
 
         /// <summary> The WAN-link upload limit schedule that applies to any Job Run the agent executes. Data plane operations (migrating files) are affected. Control plane operations ensure seamless migration functionality and are not limited by this schedule. The schedule is interpreted with the agent's local time. </summary>
-        internal UploadLimitSchedule UploadLimitSchedule { get; set; }
+        internal UploadLimitSchedule UploadLimitSchedule
+        {
+            get
+            {
+                if (_hasFlattenedUploadLimitSchedule || _flattenedUploadLimitSchedule is not null && _flattenedUploadLimitSchedule.WeeklyRecurrences is not null && Optional.IsCollectionDefined(_flattenedUploadLimitSchedule.WeeklyRecurrences))
+                {
+                    return _flattenedUploadLimitSchedule;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedUploadLimitSchedule = value;
+                _hasFlattenedUploadLimitSchedule = value is not null;
+            }
+        }
 
         /// <summary> The set of weekly repeating recurrences of the WAN-link upload limit schedule. </summary>
         public IList<UploadLimitWeeklyRecurrence> UploadLimitScheduleWeeklyRecurrences
         {
             get
             {
-                if (UploadLimitSchedule is null)
-                {
-                    UploadLimitSchedule = new UploadLimitSchedule();
-                }
-                return UploadLimitSchedule.WeeklyRecurrences;
+                _flattenedUploadLimitSchedule ??= new UploadLimitSchedule();
+                return _flattenedUploadLimitSchedule.WeeklyRecurrences;
             }
         }
     }

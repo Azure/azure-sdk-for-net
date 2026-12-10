@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DiskConfiguration _flattenedDiskConfiguration;
+        private bool _hasFlattenedDiskConfiguration;
 
         /// <summary> Initializes a new instance of <see cref="DatabaseConfiguration"/>. </summary>
         /// <param name="subnetId"> The subnet id. </param>
@@ -63,18 +65,30 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         public long InstanceCount { get; set; }
 
         /// <summary> Gets or sets the disk configuration. </summary>
-        internal DiskConfiguration DiskConfiguration { get; set; }
+        internal DiskConfiguration DiskConfiguration
+        {
+            get
+            {
+                if (_hasFlattenedDiskConfiguration || _flattenedDiskConfiguration is not null && _flattenedDiskConfiguration.DiskVolumeConfigurations is not null && Optional.IsCollectionDefined(_flattenedDiskConfiguration.DiskVolumeConfigurations))
+                {
+                    return _flattenedDiskConfiguration;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedDiskConfiguration = value;
+                _hasFlattenedDiskConfiguration = value is not null;
+            }
+        }
 
         /// <summary> The disk configuration for the db volume. For HANA, Required volumes are: ['hana/data', 'hana/log', hana/shared', 'usr/sap', 'os'], Optional volume : ['backup']. </summary>
         public IDictionary<string, DiskVolumeConfiguration> DiskVolumeConfigurations
         {
             get
             {
-                if (DiskConfiguration is null)
-                {
-                    DiskConfiguration = new DiskConfiguration();
-                }
-                return DiskConfiguration.DiskVolumeConfigurations;
+                _flattenedDiskConfiguration ??= new DiskConfiguration();
+                return _flattenedDiskConfiguration.DiskVolumeConfigurations;
             }
         }
     }

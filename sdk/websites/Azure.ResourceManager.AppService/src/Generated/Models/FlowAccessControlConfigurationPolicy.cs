@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.AppService.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private OpenAuthenticationAccessPolicies _flattenedOpenAuthenticationPolicies;
+        private bool _hasFlattenedOpenAuthenticationPolicies;
 
         /// <summary> Initializes a new instance of <see cref="FlowAccessControlConfigurationPolicy"/>. </summary>
         public FlowAccessControlConfigurationPolicy()
@@ -40,7 +42,22 @@ namespace Azure.ResourceManager.AppService.Models
 
         /// <summary> The authentication policies for workflow. </summary>
         [WirePath("openAuthenticationPolicies")]
-        internal OpenAuthenticationAccessPolicies OpenAuthenticationPolicies { get; set; }
+        internal OpenAuthenticationAccessPolicies OpenAuthenticationPolicies
+        {
+            get
+            {
+                if (_hasFlattenedOpenAuthenticationPolicies || _flattenedOpenAuthenticationPolicies is not null && _flattenedOpenAuthenticationPolicies.OpenAuthenticationPolicyList is not null && Optional.IsCollectionDefined(_flattenedOpenAuthenticationPolicies.OpenAuthenticationPolicyList))
+                {
+                    return _flattenedOpenAuthenticationPolicies;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedOpenAuthenticationPolicies = value;
+                _hasFlattenedOpenAuthenticationPolicies = value is not null;
+            }
+        }
 
         /// <summary> Open authentication policies. </summary>
         [WirePath("openAuthenticationPolicies.policies")]
@@ -48,11 +65,8 @@ namespace Azure.ResourceManager.AppService.Models
         {
             get
             {
-                if (OpenAuthenticationPolicies is null)
-                {
-                    OpenAuthenticationPolicies = new OpenAuthenticationAccessPolicies();
-                }
-                return OpenAuthenticationPolicies.OpenAuthenticationPolicyList;
+                _flattenedOpenAuthenticationPolicies ??= new OpenAuthenticationAccessPolicies();
+                return _flattenedOpenAuthenticationPolicies.OpenAuthenticationPolicyList;
             }
         }
     }
