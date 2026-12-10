@@ -1,5 +1,5 @@
 directory: specification/hybridcompute/resource-manager/Microsoft.HybridCompute/HybridCompute
-commit: 3eac4cd99c98a93a0a906fb432fb0acc0f5abaff
+commit: dc81ca53e0aeee5dd771e74f21145ff08042b783
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 
