@@ -14,6 +14,7 @@ using Microsoft.TypeSpec.Generator.Customizations;
 namespace Azure.ResourceManager.ContainerRegistry.Models
 {
     [CodeGenSuppress(nameof(ContainerRegistryNameAvailableResult), typeof(bool?), typeof(string), typeof(string), typeof(string))]
+    [CodeGenSuppress(nameof(ContainerRegistryWebhookCreateOrUpdateContent), typeof(IDictionary<string, string>), typeof(AzureLocation), typeof(Uri), typeof(IDictionary<string, string>), typeof(ContainerRegistryWebhookStatus?), typeof(string), typeof(IEnumerable<ContainerRegistryWebhookAction>))]
     public static partial class ArmContainerRegistryModelFactory
     {
         // Retain the GA 1.4.0 optional call shape without advertising fields absent from the current GA specification.
@@ -36,10 +37,44 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
         /// <param name="reason"> The reason the name is unavailable. </param>
         /// <param name="message"> Additional details about name availability. </param>
         /// <returns> A new <see cref="Models.ContainerRegistryNameAvailableResult"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
         public static ContainerRegistryNameAvailableResult ContainerRegistryNameAvailableResult(string availableLoginServerName = default, bool? isNameAvailable = default, string reason = default, string message = default)
         {
             return new ContainerRegistryNameAvailableResult(isNameAvailable, reason, message, availableLoginServerName, null);
+        }
+
+        // Restore the GA 1.4.0 optional arguments lost by flattened compatibility factory generation.
+        // See the secondary issue in https://github.com/Azure/azure-sdk-for-net/issues/57525.
+        /// <summary> Initializes a new instance of <see cref="Models.ContainerRegistryWebhookCreateOrUpdateContent"/>. </summary>
+        /// <param name="tags"> The tags for the webhook. </param>
+        /// <param name="location"> The location of the webhook. </param>
+        /// <param name="serviceUri"> The service URI for webhook notifications. </param>
+        /// <param name="customHeaders"> Custom headers added to webhook notifications. </param>
+        /// <param name="status"> The webhook status. </param>
+        /// <param name="scope"> The repository scope that triggers webhook notifications. </param>
+        /// <param name="actions"> The actions that trigger webhook notifications. </param>
+        /// <returns> A new <see cref="Models.ContainerRegistryWebhookCreateOrUpdateContent"/> instance for mocking. </returns>
+        public static ContainerRegistryWebhookCreateOrUpdateContent ContainerRegistryWebhookCreateOrUpdateContent(
+            IDictionary<string, string> tags = default,
+            AzureLocation location = default,
+            Uri serviceUri = default,
+            IDictionary<string, string> customHeaders = default,
+            ContainerRegistryWebhookStatus? status = default,
+            string scope = default,
+            IEnumerable<ContainerRegistryWebhookAction> actions = default)
+        {
+            return new ContainerRegistryWebhookCreateOrUpdateContent(
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                serviceUri is null && customHeaders is null && status is null && scope is null && actions is null
+                    ? default
+                    : new WebhookPropertiesCreateParameters(
+                        serviceUri,
+                        customHeaders ?? new ChangeTrackingDictionary<string, string>(),
+                        status,
+                        scope,
+                        (actions ?? new ChangeTrackingList<ContainerRegistryWebhookAction>()).ToList(),
+                        null),
+                null);
         }
 
         // Generated compatibility overloads require every argument. Preserve GA optional calls and the restored flattened field.

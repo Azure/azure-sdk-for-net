@@ -3,6 +3,7 @@
 
 using System;
 using System.ClientModel.Primitives;
+using System.Collections.Generic;
 using System.Text.Json;
 using Azure.Core;
 using Azure.ResourceManager.ContainerRegistry.Models;
@@ -175,6 +176,37 @@ namespace Azure.ResourceManager.ContainerRegistry.Tests
             Assert.That(data.RegionalEndpoints.ToString(), Is.EqualTo("Enabled"));
             Assert.That(data.RegionalEndpointHostNames, Is.EqualTo(new[] { "registry.westus.geo.azurecr.io" }));
             Assert.That(data.EndpointProtocol.ToString(), Is.EqualTo("IPv4AndIPv6"));
+        }
+
+        [Test]
+        public void LegacyWebhookFactoryRetainsOptionalArguments()
+        {
+            var empty = ArmContainerRegistryModelFactory.ContainerRegistryWebhookCreateOrUpdateContent();
+            var content = ArmContainerRegistryModelFactory.ContainerRegistryWebhookCreateOrUpdateContent(scope: "repository:*");
+
+            Assert.That(empty.Tags, Is.Empty);
+            Assert.That(empty.CustomHeaders, Is.Empty);
+            Assert.That(empty.Actions, Is.Empty);
+            Assert.That(content.Scope, Is.EqualTo("repository:*"));
+        }
+
+        [Test]
+        public void LegacyWebhookFactoryPreservesArguments()
+        {
+            var tags = new Dictionary<string, string> { ["environment"] = "test" };
+            var uri = new Uri("https://example.com/webhook");
+            var headers = new Dictionary<string, string> { ["X-Example"] = "value" };
+            var actions = new[] { ContainerRegistryWebhookAction.Push };
+            var content = ArmContainerRegistryModelFactory.ContainerRegistryWebhookCreateOrUpdateContent(
+                tags, AzureLocation.WestUS, uri, headers, ContainerRegistryWebhookStatus.Enabled, "repository:*", actions);
+
+            Assert.That(content.Tags, Is.EqualTo(tags));
+            Assert.That(content.Location, Is.EqualTo(AzureLocation.WestUS));
+            Assert.That(content.ServiceUri, Is.EqualTo(uri));
+            Assert.That(content.CustomHeaders, Is.EqualTo(headers));
+            Assert.That(content.Status, Is.EqualTo(ContainerRegistryWebhookStatus.Enabled));
+            Assert.That(content.Scope, Is.EqualTo("repository:*"));
+            Assert.That(content.Actions, Is.EqualTo(actions));
         }
     }
 }

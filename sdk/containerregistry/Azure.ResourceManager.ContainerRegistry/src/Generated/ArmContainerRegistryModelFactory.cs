@@ -1068,27 +1068,6 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
                 default);
         }
 
-        /// <summary> The parameters for creating a webhook. </summary>
-        /// <param name="tags"> The tags for the webhook. </param>
-        /// <param name="location"> The location of the webhook. This cannot be changed after the resource is created. </param>
-        /// <param name="serviceUri"> The service URI for the webhook to post notifications. </param>
-        /// <param name="customHeaders"> Custom headers that will be added to the webhook notifications. </param>
-        /// <param name="status"> The status of the webhook at the time the operation was called. </param>
-        /// <param name="scope"> The scope of repositories where the event can be triggered. For example, 'foo:*' means events for all tags under repository 'foo'. 'foo:bar' means events for 'foo:bar' only. 'foo' is equivalent to 'foo:latest'. Empty means all events. </param>
-        /// <param name="actions"> The list of actions that trigger the webhook to post notifications. </param>
-        /// <returns> A new <see cref="Models.ContainerRegistryWebhookCreateOrUpdateContent"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static ContainerRegistryWebhookCreateOrUpdateContent ContainerRegistryWebhookCreateOrUpdateContent(IDictionary<string, string> tags, AzureLocation location, Uri serviceUri, IDictionary<string, string> customHeaders, ContainerRegistryWebhookStatus? status, string scope, IEnumerable<ContainerRegistryWebhookAction> actions)
-        {
-            return new ContainerRegistryWebhookCreateOrUpdateContent(tags ?? new ChangeTrackingDictionary<string, string>(), location, serviceUri is null && customHeaders is null && status is null && scope is null && actions is null ? default : new WebhookPropertiesCreateParameters(
-                serviceUri,
-                customHeaders ?? new ChangeTrackingDictionary<string, string>(),
-                status,
-                scope,
-                (actions ?? new ChangeTrackingList<ContainerRegistryWebhookAction>()).ToList(),
-                default), default);
-        }
-
         /// <summary> A request to check whether a container registry name is available. </summary>
         /// <param name="name"> The name of the container registry. </param>
         /// <param name="resourceType"> The resource type of the container registry. This field must be set to 'Microsoft.ContainerRegistry/registries'. </param>

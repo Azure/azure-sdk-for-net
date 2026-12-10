@@ -7,7 +7,7 @@
 - Updated the default API version to `2026-11-01` for the stable release.
 - Added stable support for regional registry endpoints and IPv4/IPv6 dual-stack connectivity.
 
-### Breaking Changes
+### Other Changes
 
 - Removed preview-only archive, archive-version, import/export-pipeline, and pipeline-run APIs. Applications using these features must continue using `1.5.0-beta.5`.
 - Removed preview-only cache-rule managed identities and additional authentication models, including Google Artifact Registry, AWS Elastic Container Registry, and Microsoft Entra federated identity credential authentication. Applications using these features must continue using `1.5.0-beta.5`.
