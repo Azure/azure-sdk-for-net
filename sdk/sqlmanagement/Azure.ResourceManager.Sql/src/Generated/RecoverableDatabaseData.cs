@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Sql
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private RecoverableDatabaseProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="RecoverableDatabaseData"/>. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.Sql
 
         /// <summary> Resource properties. </summary>
         [WirePath("properties")]
-        internal RecoverableDatabaseProperties Properties { get; }
+        internal RecoverableDatabaseProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Keys is not null && Optional.IsCollectionDefined(_flattenedProperties.Keys))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The edition of the database. </summary>
         [WirePath("properties.edition")]
@@ -87,7 +104,8 @@ namespace Azure.ResourceManager.Sql
         {
             get
             {
-                return Properties is null ? default : Properties.Keys;
+                _flattenedProperties ??= new RecoverableDatabaseProperties();
+                return _flattenedProperties.Keys;
             }
         }
     }

@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Sql
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private RecommendedActionProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="RecommendedActionData"/>. </summary>
         public RecommendedActionData()
@@ -43,7 +45,22 @@ namespace Azure.ResourceManager.Sql
 
         /// <summary> Resource properties. </summary>
         [WirePath("properties")]
-        internal RecommendedActionProperties Properties { get; set; }
+        internal RecommendedActionProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.EstimatedImpact is not null && Optional.IsCollectionDefined(_flattenedProperties.EstimatedImpact) || _flattenedProperties.ObservedImpact is not null && Optional.IsCollectionDefined(_flattenedProperties.ObservedImpact) || _flattenedProperties.TimeSeries is not null && Optional.IsCollectionDefined(_flattenedProperties.TimeSeries) || _flattenedProperties.LinkedObjects is not null && Optional.IsCollectionDefined(_flattenedProperties.LinkedObjects) || _flattenedProperties.ActionDetails is not null && Optional.IsCollectionDefined(_flattenedProperties.ActionDetails)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Resource kind. </summary>
         [WirePath("kind")]
@@ -93,6 +110,10 @@ namespace Azure.ResourceManager.Sql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RecommendedActionProperties();
@@ -247,11 +268,8 @@ namespace Azure.ResourceManager.Sql
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new RecommendedActionProperties();
-                }
-                return Properties.EstimatedImpact;
+                _flattenedProperties ??= new RecommendedActionProperties();
+                return _flattenedProperties.EstimatedImpact;
             }
         }
 
@@ -261,11 +279,8 @@ namespace Azure.ResourceManager.Sql
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new RecommendedActionProperties();
-                }
-                return Properties.ObservedImpact;
+                _flattenedProperties ??= new RecommendedActionProperties();
+                return _flattenedProperties.ObservedImpact;
             }
         }
 
@@ -275,11 +290,8 @@ namespace Azure.ResourceManager.Sql
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new RecommendedActionProperties();
-                }
-                return Properties.TimeSeries;
+                _flattenedProperties ??= new RecommendedActionProperties();
+                return _flattenedProperties.TimeSeries;
             }
         }
 
@@ -289,11 +301,8 @@ namespace Azure.ResourceManager.Sql
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new RecommendedActionProperties();
-                }
-                return Properties.LinkedObjects;
+                _flattenedProperties ??= new RecommendedActionProperties();
+                return _flattenedProperties.LinkedObjects;
             }
         }
 
@@ -303,11 +312,8 @@ namespace Azure.ResourceManager.Sql
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new RecommendedActionProperties();
-                }
-                return Properties.ActionDetails;
+                _flattenedProperties ??= new RecommendedActionProperties();
+                return _flattenedProperties.ActionDetails;
             }
         }
     }

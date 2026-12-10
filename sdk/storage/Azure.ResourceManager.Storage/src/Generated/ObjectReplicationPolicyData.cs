@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Storage
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ObjectReplicationPolicyProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ObjectReplicationPolicyData"/>. </summary>
         public ObjectReplicationPolicyData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.Storage
 
         /// <summary> Returns the Storage Account Object Replication Policy. </summary>
         [WirePath("properties")]
-        internal ObjectReplicationPolicyProperties Properties { get; set; }
+        internal ObjectReplicationPolicyProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Rules is not null && Optional.IsCollectionDefined(_flattenedProperties.Rules))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique id for object replication policy. </summary>
         [WirePath("properties.policyId")]
@@ -71,6 +88,10 @@ namespace Azure.ResourceManager.Storage
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ObjectReplicationPolicyProperties();
@@ -89,6 +110,10 @@ namespace Azure.ResourceManager.Storage
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ObjectReplicationPolicyProperties();
@@ -103,11 +128,8 @@ namespace Azure.ResourceManager.Storage
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ObjectReplicationPolicyProperties();
-                }
-                return Properties.Rules;
+                _flattenedProperties ??= new ObjectReplicationPolicyProperties();
+                return _flattenedProperties.Rules;
             }
         }
 
@@ -121,6 +143,10 @@ namespace Azure.ResourceManager.Storage
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ObjectReplicationPolicyProperties();
@@ -139,6 +165,10 @@ namespace Azure.ResourceManager.Storage
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ObjectReplicationPolicyProperties();
@@ -157,6 +187,10 @@ namespace Azure.ResourceManager.Storage
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ObjectReplicationPolicyProperties();

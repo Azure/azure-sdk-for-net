@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Storage
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private NetworkSecurityPerimeterConfigurationProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="NetworkSecurityPerimeterConfigurationData"/>. </summary>
         internal NetworkSecurityPerimeterConfigurationData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.Storage
 
         /// <summary> Properties of the Network Security Perimeter Configuration. </summary>
         [WirePath("properties")]
-        internal NetworkSecurityPerimeterConfigurationProperties Properties { get; }
+        internal NetworkSecurityPerimeterConfigurationProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.ProvisioningIssues is not null && Optional.IsCollectionDefined(_flattenedProperties.ProvisioningIssues))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Provisioning state of Network Security Perimeter configuration propagation. </summary>
         [WirePath("properties.provisioningState")]
@@ -57,7 +74,8 @@ namespace Azure.ResourceManager.Storage
         {
             get
             {
-                return Properties is null ? default : Properties.ProvisioningIssues;
+                _flattenedProperties ??= new NetworkSecurityPerimeterConfigurationProperties();
+                return _flattenedProperties.ProvisioningIssues;
             }
         }
 

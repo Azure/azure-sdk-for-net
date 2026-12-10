@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.StorageCache
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private CacheProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="StorageCacheData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -46,7 +48,22 @@ namespace Azure.ResourceManager.StorageCache
         }
 
         /// <summary> Properties of the cache. </summary>
-        internal CacheProperties Properties { get; set; }
+        internal CacheProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.MountAddresses is not null && Optional.IsCollectionDefined(_flattenedProperties.MountAddresses) || _flattenedProperties.Zones is not null && Optional.IsCollectionDefined(_flattenedProperties.Zones) || _flattenedProperties.PrimingJobs is not null && Optional.IsCollectionDefined(_flattenedProperties.PrimingJobs) || _flattenedProperties.SpaceAllocation is not null && Optional.IsCollectionDefined(_flattenedProperties.SpaceAllocation) || _flattenedProperties.SecurityAccessPolicies is not null && Optional.IsCollectionDefined(_flattenedProperties.SecurityAccessPolicies)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The identity of the cache, if configured. </summary>
         public ManagedServiceIdentity Identity { get; set; }
@@ -63,6 +80,10 @@ namespace Azure.ResourceManager.StorageCache
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CacheProperties();
@@ -85,11 +106,8 @@ namespace Azure.ResourceManager.StorageCache
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CacheProperties();
-                }
-                return Properties.MountAddresses;
+                _flattenedProperties ??= new CacheProperties();
+                return _flattenedProperties.MountAddresses;
             }
         }
 
@@ -111,6 +129,10 @@ namespace Azure.ResourceManager.StorageCache
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CacheProperties();
@@ -137,6 +159,10 @@ namespace Azure.ResourceManager.StorageCache
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CacheProperties();
@@ -154,6 +180,10 @@ namespace Azure.ResourceManager.StorageCache
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CacheProperties();
@@ -171,6 +201,10 @@ namespace Azure.ResourceManager.StorageCache
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CacheProperties();
@@ -188,6 +222,10 @@ namespace Azure.ResourceManager.StorageCache
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CacheProperties();
@@ -201,11 +239,8 @@ namespace Azure.ResourceManager.StorageCache
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CacheProperties();
-                }
-                return Properties.Zones;
+                _flattenedProperties ??= new CacheProperties();
+                return _flattenedProperties.Zones;
             }
         }
 
@@ -214,11 +249,8 @@ namespace Azure.ResourceManager.StorageCache
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CacheProperties();
-                }
-                return Properties.SpaceAllocation;
+                _flattenedProperties ??= new CacheProperties();
+                return _flattenedProperties.SpaceAllocation;
             }
         }
 
@@ -227,11 +259,8 @@ namespace Azure.ResourceManager.StorageCache
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CacheProperties();
-                }
-                return Properties.SecurityAccessPolicies;
+                _flattenedProperties ??= new CacheProperties();
+                return _flattenedProperties.SecurityAccessPolicies;
             }
         }
 

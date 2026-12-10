@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Storage
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private QueueProperties _flattenedQueueProperties;
+        private bool _hasFlattenedQueueProperties;
 
         /// <summary> Initializes a new instance of <see cref="StorageQueueData"/>. </summary>
         public StorageQueueData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.Storage
 
         /// <summary> Queue resource properties. </summary>
         [WirePath("properties")]
-        internal QueueProperties QueueProperties { get; set; }
+        internal QueueProperties QueueProperties
+        {
+            get
+            {
+                if (_hasFlattenedQueueProperties || _flattenedQueueProperties is not null && _flattenedQueueProperties.Metadata is not null && Optional.IsCollectionDefined(_flattenedQueueProperties.Metadata))
+                {
+                    return _flattenedQueueProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedQueueProperties = value;
+                _hasFlattenedQueueProperties = value is not null;
+            }
+        }
 
         /// <summary> A name-value pair that represents queue metadata. </summary>
         [WirePath("properties.metadata")]
@@ -47,11 +64,8 @@ namespace Azure.ResourceManager.Storage
         {
             get
             {
-                if (QueueProperties is null)
-                {
-                    QueueProperties = new QueueProperties();
-                }
-                return QueueProperties.Metadata;
+                _flattenedQueueProperties ??= new QueueProperties();
+                return _flattenedQueueProperties.Metadata;
             }
         }
 

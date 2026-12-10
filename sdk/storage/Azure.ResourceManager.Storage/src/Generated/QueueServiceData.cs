@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Storage
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private QueueServicePropertiesProperties _flattenedQueueServiceProperties;
+        private bool _hasFlattenedQueueServiceProperties;
 
         /// <summary> Initializes a new instance of <see cref="QueueServiceData"/>. </summary>
         public QueueServiceData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.Storage
 
         /// <summary> The properties of a storage account’s Queue service. </summary>
         [WirePath("properties")]
-        internal QueueServicePropertiesProperties QueueServiceProperties { get; set; }
+        internal QueueServicePropertiesProperties QueueServiceProperties
+        {
+            get
+            {
+                if (_hasFlattenedQueueServiceProperties || _flattenedQueueServiceProperties is not null && _flattenedQueueServiceProperties.CorsRules is not null && Optional.IsCollectionDefined(_flattenedQueueServiceProperties.CorsRules))
+                {
+                    return _flattenedQueueServiceProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedQueueServiceProperties = value;
+                _hasFlattenedQueueServiceProperties = value is not null;
+            }
+        }
 
         /// <summary> The List of CORS rules. You can include up to five CorsRule elements in the request. </summary>
         [WirePath("properties.cors.corsRules")]
@@ -47,11 +64,8 @@ namespace Azure.ResourceManager.Storage
         {
             get
             {
-                if (QueueServiceProperties is null)
-                {
-                    QueueServiceProperties = new QueueServicePropertiesProperties();
-                }
-                return QueueServiceProperties.CorsRules;
+                _flattenedQueueServiceProperties ??= new QueueServicePropertiesProperties();
+                return _flattenedQueueServiceProperties.CorsRules;
             }
         }
     }

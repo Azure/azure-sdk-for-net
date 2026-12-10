@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Sql
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private VirtualClusterProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="VirtualClusterData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -42,7 +44,22 @@ namespace Azure.ResourceManager.Sql
 
         /// <summary> Resource properties. </summary>
         [WirePath("properties")]
-        internal VirtualClusterProperties Properties { get; set; }
+        internal VirtualClusterProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.ChildResources is not null && Optional.IsCollectionDefined(_flattenedProperties.ChildResources))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Subnet resource ID for the virtual cluster. </summary>
         [WirePath("properties.subnetId")]
@@ -64,6 +81,10 @@ namespace Azure.ResourceManager.Sql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualClusterProperties();
@@ -78,11 +99,8 @@ namespace Azure.ResourceManager.Sql
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VirtualClusterProperties();
-                }
-                return Properties.ChildResources;
+                _flattenedProperties ??= new VirtualClusterProperties();
+                return _flattenedProperties.ChildResources;
             }
         }
     }

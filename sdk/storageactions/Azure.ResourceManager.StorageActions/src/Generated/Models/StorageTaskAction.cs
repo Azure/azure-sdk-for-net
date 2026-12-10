@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.StorageActions.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private StorageTaskElseCondition _flattenedElse;
+        private bool _hasFlattenedElse;
 
         /// <summary> Initializes a new instance of <see cref="StorageTaskAction"/>. </summary>
         /// <param name="if"> The if block of storage task operation. </param>
@@ -42,6 +44,21 @@ namespace Azure.ResourceManager.StorageActions.Models
         public StorageTaskIfCondition If { get; set; }
 
         /// <summary> The else block of storage task operation. </summary>
-        internal StorageTaskElseCondition Else { get; set; }
+        internal StorageTaskElseCondition Else
+        {
+            get
+            {
+                if (_hasFlattenedElse || _flattenedElse is not null && _flattenedElse.Operations is not null && Optional.IsCollectionDefined(_flattenedElse.Operations))
+                {
+                    return _flattenedElse;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedElse = value;
+                _hasFlattenedElse = value is not null;
+            }
+        }
     }
 }

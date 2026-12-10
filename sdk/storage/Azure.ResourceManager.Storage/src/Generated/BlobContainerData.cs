@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.Storage
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ContainerProperties _flattenedContainerProperties;
+        private bool _hasFlattenedContainerProperties;
 
         /// <summary> Initializes a new instance of <see cref="BlobContainerData"/>. </summary>
         public BlobContainerData()
@@ -42,7 +44,22 @@ namespace Azure.ResourceManager.Storage
 
         /// <summary> Properties of the blob container. </summary>
         [WirePath("properties")]
-        internal ContainerProperties ContainerProperties { get; set; }
+        internal ContainerProperties ContainerProperties
+        {
+            get
+            {
+                if (_hasFlattenedContainerProperties || _flattenedContainerProperties is not null && _flattenedContainerProperties.Metadata is not null && Optional.IsCollectionDefined(_flattenedContainerProperties.Metadata))
+                {
+                    return _flattenedContainerProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedContainerProperties = value;
+                _hasFlattenedContainerProperties = value is not null;
+            }
+        }
 
         /// <summary> Resource Etag. </summary>
         [WirePath("etag")]
@@ -98,6 +115,10 @@ namespace Azure.ResourceManager.Storage
             }
             set
             {
+                if (!_hasFlattenedContainerProperties && _flattenedContainerProperties is not null)
+                {
+                    _hasFlattenedContainerProperties = true;
+                }
                 if (ContainerProperties is null)
                 {
                     ContainerProperties = new ContainerProperties();
@@ -116,6 +137,10 @@ namespace Azure.ResourceManager.Storage
             }
             set
             {
+                if (!_hasFlattenedContainerProperties && _flattenedContainerProperties is not null)
+                {
+                    _hasFlattenedContainerProperties = true;
+                }
                 if (ContainerProperties is null)
                 {
                     ContainerProperties = new ContainerProperties();
@@ -134,6 +159,10 @@ namespace Azure.ResourceManager.Storage
             }
             set
             {
+                if (!_hasFlattenedContainerProperties && _flattenedContainerProperties is not null)
+                {
+                    _hasFlattenedContainerProperties = true;
+                }
                 if (ContainerProperties is null)
                 {
                     ContainerProperties = new ContainerProperties();
@@ -188,11 +217,8 @@ namespace Azure.ResourceManager.Storage
         {
             get
             {
-                if (ContainerProperties is null)
-                {
-                    ContainerProperties = new ContainerProperties();
-                }
-                return ContainerProperties.Metadata;
+                _flattenedContainerProperties ??= new ContainerProperties();
+                return _flattenedContainerProperties.Metadata;
             }
         }
 
@@ -246,6 +272,10 @@ namespace Azure.ResourceManager.Storage
             }
             set
             {
+                if (!_hasFlattenedContainerProperties && _flattenedContainerProperties is not null)
+                {
+                    _hasFlattenedContainerProperties = true;
+                }
                 if (ContainerProperties is null)
                 {
                     ContainerProperties = new ContainerProperties();
@@ -264,6 +294,10 @@ namespace Azure.ResourceManager.Storage
             }
             set
             {
+                if (!_hasFlattenedContainerProperties && _flattenedContainerProperties is not null)
+                {
+                    _hasFlattenedContainerProperties = true;
+                }
                 if (ContainerProperties is null)
                 {
                     ContainerProperties = new ContainerProperties();
@@ -282,6 +316,10 @@ namespace Azure.ResourceManager.Storage
             }
             set
             {
+                if (!_hasFlattenedContainerProperties && _flattenedContainerProperties is not null)
+                {
+                    _hasFlattenedContainerProperties = true;
+                }
                 if (ContainerProperties is null)
                 {
                     ContainerProperties = new ContainerProperties();
@@ -300,6 +338,10 @@ namespace Azure.ResourceManager.Storage
             }
             set
             {
+                if (!_hasFlattenedContainerProperties && _flattenedContainerProperties is not null)
+                {
+                    _hasFlattenedContainerProperties = true;
+                }
                 if (ContainerProperties is null)
                 {
                     ContainerProperties = new ContainerProperties();

@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Sql
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private RestorableDroppedDatabaseProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="RestorableDroppedDatabaseData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -44,7 +46,22 @@ namespace Azure.ResourceManager.Sql
 
         /// <summary> Resource properties. </summary>
         [WirePath("properties")]
-        internal RestorableDroppedDatabaseProperties Properties { get; set; }
+        internal RestorableDroppedDatabaseProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Keys is not null && Optional.IsCollectionDefined(_flattenedProperties.Keys))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The name and tier of the SKU. </summary>
         [WirePath("sku")]
@@ -116,11 +133,8 @@ namespace Azure.ResourceManager.Sql
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new RestorableDroppedDatabaseProperties();
-                }
-                return Properties.Keys;
+                _flattenedProperties ??= new RestorableDroppedDatabaseProperties();
+                return _flattenedProperties.Keys;
             }
         }
     }

@@ -35,7 +35,7 @@ namespace Azure.ResourceManager.StandbyPool.Models
         }
 
         /// <summary> Displays the forecast information of the standby pool. </summary>
-        internal StandbyVirtualMachinePoolForecastValues ForecastValues { get; }
+        internal StandbyVirtualMachinePoolForecastValues ForecastValues { get; } = new StandbyVirtualMachinePoolForecastValues();
 
         /// <summary> Displays the UTC timestamp of when the prediction was retrieved for the standby pool. </summary>
         public DateTimeOffset ForecastStartOn { get; }

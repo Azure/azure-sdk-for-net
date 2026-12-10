@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Storage
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private LocalUserProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="StorageAccountLocalUserData"/>. </summary>
         public StorageAccountLocalUserData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.Storage
 
         /// <summary> Storage account local user properties. </summary>
         [WirePath("properties")]
-        internal LocalUserProperties Properties { get; set; }
+        internal LocalUserProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.PermissionScopes is not null && Optional.IsCollectionDefined(_flattenedProperties.PermissionScopes) || _flattenedProperties.SshAuthorizedKeys is not null && Optional.IsCollectionDefined(_flattenedProperties.SshAuthorizedKeys) || _flattenedProperties.ExtendedGroups is not null && Optional.IsCollectionDefined(_flattenedProperties.ExtendedGroups)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The permission scopes of the local user. </summary>
         [WirePath("properties.permissionScopes")]
@@ -47,11 +64,8 @@ namespace Azure.ResourceManager.Storage
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new LocalUserProperties();
-                }
-                return Properties.PermissionScopes;
+                _flattenedProperties ??= new LocalUserProperties();
+                return _flattenedProperties.PermissionScopes;
             }
         }
 
@@ -65,6 +79,10 @@ namespace Azure.ResourceManager.Storage
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new LocalUserProperties();
@@ -79,11 +97,8 @@ namespace Azure.ResourceManager.Storage
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new LocalUserProperties();
-                }
-                return Properties.SshAuthorizedKeys;
+                _flattenedProperties ??= new LocalUserProperties();
+                return _flattenedProperties.SshAuthorizedKeys;
             }
         }
 
@@ -107,6 +122,10 @@ namespace Azure.ResourceManager.Storage
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new LocalUserProperties();
@@ -125,6 +144,10 @@ namespace Azure.ResourceManager.Storage
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new LocalUserProperties();
@@ -143,6 +166,10 @@ namespace Azure.ResourceManager.Storage
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new LocalUserProperties();
@@ -171,6 +198,10 @@ namespace Azure.ResourceManager.Storage
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new LocalUserProperties();
@@ -189,6 +220,10 @@ namespace Azure.ResourceManager.Storage
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new LocalUserProperties();
@@ -203,11 +238,8 @@ namespace Azure.ResourceManager.Storage
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new LocalUserProperties();
-                }
-                return Properties.ExtendedGroups;
+                _flattenedProperties ??= new LocalUserProperties();
+                return _flattenedProperties.ExtendedGroups;
             }
         }
 
@@ -221,6 +253,10 @@ namespace Azure.ResourceManager.Storage
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new LocalUserProperties();

@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.StorageCache.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private UnknownTarget _flattenedUnknown;
+        private bool _hasFlattenedUnknown;
 
         /// <summary> Initializes a new instance of <see cref="StorageTargetProperties"/>. </summary>
         /// <param name="targetType"> Type of the Storage Target. </param>
@@ -70,7 +72,22 @@ namespace Azure.ResourceManager.StorageCache.Models
         internal ClfsTarget Clfs { get; set; }
 
         /// <summary> Properties when targetType is unknown. </summary>
-        internal UnknownTarget Unknown { get; set; }
+        internal UnknownTarget Unknown
+        {
+            get
+            {
+                if (_hasFlattenedUnknown || _flattenedUnknown is not null && _flattenedUnknown.Attributes is not null && Optional.IsCollectionDefined(_flattenedUnknown.Attributes))
+                {
+                    return _flattenedUnknown;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedUnknown = value;
+                _hasFlattenedUnknown = value is not null;
+            }
+        }
 
         /// <summary> Properties when targetType is blobNfs. </summary>
         public BlobNfsTarget BlobNfs { get; set; }
@@ -100,11 +117,8 @@ namespace Azure.ResourceManager.StorageCache.Models
         {
             get
             {
-                if (Unknown is null)
-                {
-                    Unknown = new UnknownTarget();
-                }
-                return Unknown.Attributes;
+                _flattenedUnknown ??= new UnknownTarget();
+                return _flattenedUnknown.Attributes;
             }
         }
     }

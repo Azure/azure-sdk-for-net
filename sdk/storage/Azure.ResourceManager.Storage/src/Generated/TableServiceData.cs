@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Storage
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private TableServicePropertiesProperties _flattenedTableServiceProperties;
+        private bool _hasFlattenedTableServiceProperties;
 
         /// <summary> Initializes a new instance of <see cref="TableServiceData"/>. </summary>
         public TableServiceData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.Storage
 
         /// <summary> The properties of a storage account’s Table service. </summary>
         [WirePath("properties")]
-        internal TableServicePropertiesProperties TableServiceProperties { get; set; }
+        internal TableServicePropertiesProperties TableServiceProperties
+        {
+            get
+            {
+                if (_hasFlattenedTableServiceProperties || _flattenedTableServiceProperties is not null && _flattenedTableServiceProperties.CorsRules is not null && Optional.IsCollectionDefined(_flattenedTableServiceProperties.CorsRules))
+                {
+                    return _flattenedTableServiceProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedTableServiceProperties = value;
+                _hasFlattenedTableServiceProperties = value is not null;
+            }
+        }
 
         /// <summary> The List of CORS rules. You can include up to five CorsRule elements in the request. </summary>
         [WirePath("properties.cors.corsRules")]
@@ -47,11 +64,8 @@ namespace Azure.ResourceManager.Storage
         {
             get
             {
-                if (TableServiceProperties is null)
-                {
-                    TableServiceProperties = new TableServicePropertiesProperties();
-                }
-                return TableServiceProperties.CorsRules;
+                _flattenedTableServiceProperties ??= new TableServicePropertiesProperties();
+                return _flattenedTableServiceProperties.CorsRules;
             }
         }
     }

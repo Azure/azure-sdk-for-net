@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Storage
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private BlobServicePropertiesProperties _flattenedBlobServiceProperties;
+        private bool _hasFlattenedBlobServiceProperties;
 
         /// <summary> Initializes a new instance of <see cref="BlobServiceData"/>. </summary>
         public BlobServiceData()
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.Storage
 
         /// <summary> The properties of a storage account’s Blob service. </summary>
         [WirePath("properties")]
-        internal BlobServicePropertiesProperties BlobServiceProperties { get; set; }
+        internal BlobServicePropertiesProperties BlobServiceProperties
+        {
+            get
+            {
+                if (_hasFlattenedBlobServiceProperties || _flattenedBlobServiceProperties is not null && _flattenedBlobServiceProperties.CorsRules is not null && Optional.IsCollectionDefined(_flattenedBlobServiceProperties.CorsRules))
+                {
+                    return _flattenedBlobServiceProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedBlobServiceProperties = value;
+                _hasFlattenedBlobServiceProperties = value is not null;
+            }
+        }
 
         /// <summary> Sku name and tier. </summary>
         [WirePath("sku")]
@@ -57,6 +74,10 @@ namespace Azure.ResourceManager.Storage
             }
             set
             {
+                if (!_hasFlattenedBlobServiceProperties && _flattenedBlobServiceProperties is not null)
+                {
+                    _hasFlattenedBlobServiceProperties = true;
+                }
                 if (BlobServiceProperties is null)
                 {
                     BlobServiceProperties = new BlobServicePropertiesProperties();
@@ -75,6 +96,10 @@ namespace Azure.ResourceManager.Storage
             }
             set
             {
+                if (!_hasFlattenedBlobServiceProperties && _flattenedBlobServiceProperties is not null)
+                {
+                    _hasFlattenedBlobServiceProperties = true;
+                }
                 if (BlobServiceProperties is null)
                 {
                     BlobServiceProperties = new BlobServicePropertiesProperties();
@@ -93,6 +118,10 @@ namespace Azure.ResourceManager.Storage
             }
             set
             {
+                if (!_hasFlattenedBlobServiceProperties && _flattenedBlobServiceProperties is not null)
+                {
+                    _hasFlattenedBlobServiceProperties = true;
+                }
                 if (BlobServiceProperties is null)
                 {
                     BlobServiceProperties = new BlobServicePropertiesProperties();
@@ -111,6 +140,10 @@ namespace Azure.ResourceManager.Storage
             }
             set
             {
+                if (!_hasFlattenedBlobServiceProperties && _flattenedBlobServiceProperties is not null)
+                {
+                    _hasFlattenedBlobServiceProperties = true;
+                }
                 if (BlobServiceProperties is null)
                 {
                     BlobServiceProperties = new BlobServicePropertiesProperties();
@@ -129,6 +162,10 @@ namespace Azure.ResourceManager.Storage
             }
             set
             {
+                if (!_hasFlattenedBlobServiceProperties && _flattenedBlobServiceProperties is not null)
+                {
+                    _hasFlattenedBlobServiceProperties = true;
+                }
                 if (BlobServiceProperties is null)
                 {
                     BlobServiceProperties = new BlobServicePropertiesProperties();
@@ -147,6 +184,10 @@ namespace Azure.ResourceManager.Storage
             }
             set
             {
+                if (!_hasFlattenedBlobServiceProperties && _flattenedBlobServiceProperties is not null)
+                {
+                    _hasFlattenedBlobServiceProperties = true;
+                }
                 if (BlobServiceProperties is null)
                 {
                     BlobServiceProperties = new BlobServicePropertiesProperties();
@@ -165,6 +206,10 @@ namespace Azure.ResourceManager.Storage
             }
             set
             {
+                if (!_hasFlattenedBlobServiceProperties && _flattenedBlobServiceProperties is not null)
+                {
+                    _hasFlattenedBlobServiceProperties = true;
+                }
                 if (BlobServiceProperties is null)
                 {
                     BlobServiceProperties = new BlobServicePropertiesProperties();
@@ -183,6 +228,10 @@ namespace Azure.ResourceManager.Storage
             }
             set
             {
+                if (!_hasFlattenedBlobServiceProperties && _flattenedBlobServiceProperties is not null)
+                {
+                    _hasFlattenedBlobServiceProperties = true;
+                }
                 if (BlobServiceProperties is null)
                 {
                     BlobServiceProperties = new BlobServicePropertiesProperties();
@@ -201,6 +250,10 @@ namespace Azure.ResourceManager.Storage
             }
             set
             {
+                if (!_hasFlattenedBlobServiceProperties && _flattenedBlobServiceProperties is not null)
+                {
+                    _hasFlattenedBlobServiceProperties = true;
+                }
                 if (BlobServiceProperties is null)
                 {
                     BlobServiceProperties = new BlobServicePropertiesProperties();
@@ -215,11 +268,8 @@ namespace Azure.ResourceManager.Storage
         {
             get
             {
-                if (BlobServiceProperties is null)
-                {
-                    BlobServiceProperties = new BlobServicePropertiesProperties();
-                }
-                return BlobServiceProperties.CorsRules;
+                _flattenedBlobServiceProperties ??= new BlobServicePropertiesProperties();
+                return _flattenedBlobServiceProperties.CorsRules;
             }
         }
     }

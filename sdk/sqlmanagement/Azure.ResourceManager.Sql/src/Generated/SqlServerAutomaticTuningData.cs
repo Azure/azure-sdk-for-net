@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Sql
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AutomaticTuningServerProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SqlServerAutomaticTuningData"/>. </summary>
         public SqlServerAutomaticTuningData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.Sql
 
         /// <summary> Resource properties. </summary>
         [WirePath("properties")]
-        internal AutomaticTuningServerProperties Properties { get; set; }
+        internal AutomaticTuningServerProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Options is not null && Optional.IsCollectionDefined(_flattenedProperties.Options))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Automatic tuning desired state. </summary>
         [WirePath("properties.desiredState")]
@@ -51,6 +68,10 @@ namespace Azure.ResourceManager.Sql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AutomaticTuningServerProperties();
@@ -75,11 +96,8 @@ namespace Azure.ResourceManager.Sql
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AutomaticTuningServerProperties();
-                }
-                return Properties.Options;
+                _flattenedProperties ??= new AutomaticTuningServerProperties();
+                return _flattenedProperties.Options;
             }
         }
     }

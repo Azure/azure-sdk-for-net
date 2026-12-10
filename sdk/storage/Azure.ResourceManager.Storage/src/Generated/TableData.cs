@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Storage
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private TableProperties _flattenedTableProperties;
+        private bool _hasFlattenedTableProperties;
 
         /// <summary> Initializes a new instance of <see cref="TableData"/>. </summary>
         public TableData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.Storage
 
         /// <summary> Table resource properties. </summary>
         [WirePath("properties")]
-        internal TableProperties TableProperties { get; set; }
+        internal TableProperties TableProperties
+        {
+            get
+            {
+                if (_hasFlattenedTableProperties || _flattenedTableProperties is not null && _flattenedTableProperties.SignedIdentifiers is not null && Optional.IsCollectionDefined(_flattenedTableProperties.SignedIdentifiers))
+                {
+                    return _flattenedTableProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedTableProperties = value;
+                _hasFlattenedTableProperties = value is not null;
+            }
+        }
 
         /// <summary> Table name under the specified account. </summary>
         [WirePath("properties.tableName")]
@@ -57,11 +74,8 @@ namespace Azure.ResourceManager.Storage
         {
             get
             {
-                if (TableProperties is null)
-                {
-                    TableProperties = new TableProperties();
-                }
-                return TableProperties.SignedIdentifiers;
+                _flattenedTableProperties ??= new TableProperties();
+                return _flattenedTableProperties.SignedIdentifiers;
             }
         }
     }

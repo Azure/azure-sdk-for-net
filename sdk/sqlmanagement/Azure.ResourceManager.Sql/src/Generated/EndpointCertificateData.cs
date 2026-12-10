@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Sql
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private EndpointCertificateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="EndpointCertificateData"/>. </summary>
         public EndpointCertificateData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.Sql
 
         /// <summary> Resource properties. </summary>
         [WirePath("properties")]
-        internal EndpointCertificateProperties Properties { get; set; }
+        internal EndpointCertificateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.TrustedRootCertificates is not null && Optional.IsCollectionDefined(_flattenedProperties.TrustedRootCertificates))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The certificate public blob. </summary>
         [WirePath("properties.publicBlob")]
@@ -51,6 +68,10 @@ namespace Azure.ResourceManager.Sql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EndpointCertificateProperties();
@@ -65,11 +86,8 @@ namespace Azure.ResourceManager.Sql
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new EndpointCertificateProperties();
-                }
-                return Properties.TrustedRootCertificates;
+                _flattenedProperties ??= new EndpointCertificateProperties();
+                return _flattenedProperties.TrustedRootCertificates;
             }
         }
     }

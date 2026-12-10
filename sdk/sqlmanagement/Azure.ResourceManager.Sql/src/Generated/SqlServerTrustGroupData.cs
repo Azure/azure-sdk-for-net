@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Sql
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ServerTrustGroupProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SqlServerTrustGroupData"/>. </summary>
         public SqlServerTrustGroupData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.Sql
 
         /// <summary> Resource properties. </summary>
         [WirePath("properties")]
-        internal ServerTrustGroupProperties Properties { get; set; }
+        internal ServerTrustGroupProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.GroupMembers is not null && Optional.IsCollectionDefined(_flattenedProperties.GroupMembers) || _flattenedProperties.TrustScopes is not null && Optional.IsCollectionDefined(_flattenedProperties.TrustScopes)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Group members information for the server trust group. </summary>
         [WirePath("properties.groupMembers")]
@@ -47,11 +64,8 @@ namespace Azure.ResourceManager.Sql
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ServerTrustGroupProperties();
-                }
-                return Properties.GroupMembers;
+                _flattenedProperties ??= new ServerTrustGroupProperties();
+                return _flattenedProperties.GroupMembers;
             }
         }
 
@@ -61,11 +75,8 @@ namespace Azure.ResourceManager.Sql
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ServerTrustGroupProperties();
-                }
-                return Properties.TrustScopes;
+                _flattenedProperties ??= new ServerTrustGroupProperties();
+                return _flattenedProperties.TrustScopes;
             }
         }
     }

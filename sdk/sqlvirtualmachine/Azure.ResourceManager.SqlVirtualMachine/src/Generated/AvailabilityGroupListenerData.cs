@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.SqlVirtualMachine
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AvailabilityGroupListenerProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="AvailabilityGroupListenerData"/>. </summary>
         public AvailabilityGroupListenerData()
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.SqlVirtualMachine
         }
 
         /// <summary> Resource properties. </summary>
-        internal AvailabilityGroupListenerProperties Properties { get; set; }
+        internal AvailabilityGroupListenerProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.LoadBalancerConfigurations is not null && Optional.IsCollectionDefined(_flattenedProperties.LoadBalancerConfigurations) || _flattenedProperties.MultiSubnetIPConfigurations is not null && Optional.IsCollectionDefined(_flattenedProperties.MultiSubnetIPConfigurations) || _flattenedProperties.AvailabilityGroupReplicas is not null && Optional.IsCollectionDefined(_flattenedProperties.AvailabilityGroupReplicas)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Provisioning state to track the async operation status. </summary>
         public string ProvisioningState
@@ -58,6 +75,10 @@ namespace Azure.ResourceManager.SqlVirtualMachine
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AvailabilityGroupListenerProperties();
@@ -71,11 +92,8 @@ namespace Azure.ResourceManager.SqlVirtualMachine
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AvailabilityGroupListenerProperties();
-                }
-                return Properties.LoadBalancerConfigurations;
+                _flattenedProperties ??= new AvailabilityGroupListenerProperties();
+                return _flattenedProperties.LoadBalancerConfigurations;
             }
         }
 
@@ -84,11 +102,8 @@ namespace Azure.ResourceManager.SqlVirtualMachine
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AvailabilityGroupListenerProperties();
-                }
-                return Properties.MultiSubnetIPConfigurations;
+                _flattenedProperties ??= new AvailabilityGroupListenerProperties();
+                return _flattenedProperties.MultiSubnetIPConfigurations;
             }
         }
 
@@ -101,6 +116,10 @@ namespace Azure.ResourceManager.SqlVirtualMachine
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AvailabilityGroupListenerProperties();
@@ -118,6 +137,10 @@ namespace Azure.ResourceManager.SqlVirtualMachine
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AvailabilityGroupListenerProperties();
@@ -131,11 +154,8 @@ namespace Azure.ResourceManager.SqlVirtualMachine
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AvailabilityGroupListenerProperties();
-                }
-                return Properties.AvailabilityGroupReplicas;
+                _flattenedProperties ??= new AvailabilityGroupListenerProperties();
+                return _flattenedProperties.AvailabilityGroupReplicas;
             }
         }
     }

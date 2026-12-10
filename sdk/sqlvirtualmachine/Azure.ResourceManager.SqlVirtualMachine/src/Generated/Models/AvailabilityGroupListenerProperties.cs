@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AvailabilityGroupConfiguration _flattenedAvailabilityGroupConfiguration;
+        private bool _hasFlattenedAvailabilityGroupConfiguration;
 
         /// <summary> Initializes a new instance of <see cref="AvailabilityGroupListenerProperties"/>. </summary>
         public AvailabilityGroupListenerProperties()
@@ -64,18 +66,30 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
         public int? Port { get; set; }
 
         /// <summary> Availability Group configuration. </summary>
-        internal AvailabilityGroupConfiguration AvailabilityGroupConfiguration { get; set; }
+        internal AvailabilityGroupConfiguration AvailabilityGroupConfiguration
+        {
+            get
+            {
+                if (_hasFlattenedAvailabilityGroupConfiguration || _flattenedAvailabilityGroupConfiguration is not null && _flattenedAvailabilityGroupConfiguration.Replicas is not null && Optional.IsCollectionDefined(_flattenedAvailabilityGroupConfiguration.Replicas))
+                {
+                    return _flattenedAvailabilityGroupConfiguration;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedAvailabilityGroupConfiguration = value;
+                _hasFlattenedAvailabilityGroupConfiguration = value is not null;
+            }
+        }
 
         /// <summary> Replica configurations. </summary>
         public IList<AvailabilityGroupReplica> AvailabilityGroupReplicas
         {
             get
             {
-                if (AvailabilityGroupConfiguration is null)
-                {
-                    AvailabilityGroupConfiguration = new AvailabilityGroupConfiguration();
-                }
-                return AvailabilityGroupConfiguration.Replicas;
+                _flattenedAvailabilityGroupConfiguration ??= new AvailabilityGroupConfiguration();
+                return _flattenedAvailabilityGroupConfiguration.Replicas;
             }
         }
     }

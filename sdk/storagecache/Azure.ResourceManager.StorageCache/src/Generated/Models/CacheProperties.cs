@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.StorageCache.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private StorageCacheSecuritySettings _flattenedSecuritySettings;
+        private bool _hasFlattenedSecuritySettings;
 
         /// <summary> Initializes a new instance of <see cref="CacheProperties"/>. </summary>
         public CacheProperties()
@@ -91,7 +93,22 @@ namespace Azure.ResourceManager.StorageCache.Models
         public StorageCacheEncryptionSettings EncryptionSettings { get; set; }
 
         /// <summary> Specifies security settings of the cache. </summary>
-        internal StorageCacheSecuritySettings SecuritySettings { get; set; }
+        internal StorageCacheSecuritySettings SecuritySettings
+        {
+            get
+            {
+                if (_hasFlattenedSecuritySettings || _flattenedSecuritySettings is not null && _flattenedSecuritySettings.AccessPolicies is not null && Optional.IsCollectionDefined(_flattenedSecuritySettings.AccessPolicies))
+                {
+                    return _flattenedSecuritySettings;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedSecuritySettings = value;
+                _hasFlattenedSecuritySettings = value is not null;
+            }
+        }
 
         /// <summary> Specifies Directory Services settings of the cache. </summary>
         public StorageCacheDirectorySettings DirectoryServicesSettings { get; set; }
@@ -110,11 +127,8 @@ namespace Azure.ResourceManager.StorageCache.Models
         {
             get
             {
-                if (SecuritySettings is null)
-                {
-                    SecuritySettings = new StorageCacheSecuritySettings();
-                }
-                return SecuritySettings.AccessPolicies;
+                _flattenedSecuritySettings ??= new StorageCacheSecuritySettings();
+                return _flattenedSecuritySettings.AccessPolicies;
             }
         }
     }
