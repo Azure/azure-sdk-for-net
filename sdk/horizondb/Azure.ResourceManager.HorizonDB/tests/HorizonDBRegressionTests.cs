@@ -104,29 +104,6 @@ namespace Azure.ResourceManager.HorizonDB.Tests
             Assert.That(json.RootElement.GetProperty("properties").GetProperty("principalType").GetString(), Is.EqualTo("User"));
         }
 
-        [TestCase("Provisioned")]
-        [TestCase("FutureComputeModel")]
-        public void CapabilityDiscriminatorIsPubliclyReadableAndRoundTrips(string type)
-        {
-            var capability = ModelReaderWriter.Read<HorizonDBComputeModelCapability>(BinaryData.FromString($"{{\"type\":\"{type}\"}}"));
-
-            Assert.That(capability.Type.ToString(), Is.EqualTo(type));
-            Assert.That(typeof(HorizonDBComputeModelCapability).GetProperty(nameof(HorizonDBComputeModelCapability.Type)).GetSetMethod(), Is.Null);
-            if (type == "Provisioned")
-            {
-                Assert.That(capability, Is.InstanceOf<HorizonDBProvisionedComputeModelCapability>());
-            }
-            using var json = JsonDocument.Parse(ModelReaderWriter.Write(capability));
-            Assert.That(json.RootElement.GetProperty("type").GetString(), Is.EqualTo(type));
-        }
-
-        [Test]
-        public void CapabilityFactoryInitializesKnownDiscriminator()
-        {
-            var capability = ArmHorizonDBModelFactory.HorizonDBProvisionedComputeModelCapability();
-            Assert.That(capability.Type, Is.EqualTo(PoolComputeModelType.Provisioned));
-        }
-
         [TestCase("00000000-0000-4000-8000-000000000001")]
         [TestCase("future-opaque-stream-id")]
         public void LogicalStreamIdPreservesStringContract(string logicalStreamId)

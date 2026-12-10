@@ -5,11 +5,10 @@
 ### Features Added
 
 - Upgraded Microsoft.HorizonDb from 2026-05-01-preview to 2026-10-01-preview
-- Renamed log download operations to `GetDownloadUri` and authentication paging methods to `GetHorizonDBAuthentications`.
-- Use `AzureLocation?` for `CreationSourceClusterLocation` and `ETag` for the `ActivateIdentity` operation's `ifMatch` parameter.
-- Renamed `MicrosoftEntraAdministratorPropertiesForAdd` to `MicrosoftEntraAdministratorContentProperties`.
 
-### Breaking Changes
+### Other Changes
+
+- Upgraded Azure.Core from 1.62.0 to 1.65.0
 
 The 2026-10-01-preview service contract changes several APIs from beta.2. When migrating:
 
@@ -23,15 +22,6 @@ The 2026-10-01-preview service contract changes several APIs from beta.2. When m
   - Omitting the entire identity property preserves existing assignments. When `UserAssignedIdentities` is supplied, PUT replaces the complete set and PATCH merges entries; a null PATCH entry removes that identity. Setting `Type` to `None` clears all assignments, but an identity referenced by a change data capture identity assignment cannot be removed until that referencing assignment is deleted.
 
 Firewall-rule access is unchanged: continue using `HorizonDBPoolResource.GetHorizonDBFirewallRules()`.
-
-### Bugs Fixed
-
-- Exposed the compute-capability discriminator as a publicly readable property, including unknown service values.
-
-### Other Changes
-
-- Upgraded Azure.Core from 1.62.0 to 1.65.0
-- Kept `ChangeDataCaptureConfigurationProperties.LogicalStreamId` as `string` to preserve its existing property and model-factory signatures. The service-generated identifier is returned unchanged; applications that require a GUID can use `Guid.TryParse`.
 
 ## 1.0.0-beta.2 (2026-08-27)
 

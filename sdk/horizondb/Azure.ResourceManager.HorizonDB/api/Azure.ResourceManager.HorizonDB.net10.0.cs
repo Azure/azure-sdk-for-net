@@ -2086,7 +2086,6 @@ namespace Azure.ResourceManager.HorizonDB.Models
     public abstract partial class HorizonDBComputeModelCapability : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.HorizonDB.Models.HorizonDBComputeModelCapability>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.HorizonDB.Models.HorizonDBComputeModelCapability>
     {
         internal HorizonDBComputeModelCapability() { }
-        public Azure.ResourceManager.HorizonDB.Models.PoolComputeModelType Type { get { throw null; } }
         protected virtual Azure.ResourceManager.HorizonDB.Models.HorizonDBComputeModelCapability JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.HorizonDB.Models.HorizonDBComputeModelCapability PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
