@@ -425,7 +425,7 @@ namespace Azure.ResourceManager.DesktopVirtualization
             {
                 CancellationToken = cancellationToken
             };
-            return new SessionHostsGetSingleSessionHostRegistrationTokensAsyncCollectionResultOfT(
+            return new SessionHosts.GetSingleSessionHostRegistrationTokensAsyncCollectionResultOfT(
                 _sessionHostsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -469,7 +469,7 @@ namespace Azure.ResourceManager.DesktopVirtualization
             {
                 CancellationToken = cancellationToken
             };
-            return new SessionHostsGetSingleSessionHostRegistrationTokensCollectionResultOfT(
+            return new SessionHosts.GetSingleSessionHostRegistrationTokensCollectionResultOfT(
                 _sessionHostsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

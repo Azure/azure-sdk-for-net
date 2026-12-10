@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.AppContainers
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ContainerAppManagedEnvironmentStorageData, ContainerAppManagedEnvironmentStorageResource>(new ManagedEnvironmentsStoragesGetAllAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ContainerAppManagedEnvironmentStorageData, ContainerAppManagedEnvironmentStorageResource>(new ManagedEnvironmentsStorages.GetAllAsyncCollectionResultOfT(
                 _managedEnvironmentsStoragesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.AppContainers
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ContainerAppManagedEnvironmentStorageData, ContainerAppManagedEnvironmentStorageResource>(new ManagedEnvironmentsStoragesGetAllCollectionResultOfT(
+            return new PageableWrapper<ContainerAppManagedEnvironmentStorageData, ContainerAppManagedEnvironmentStorageResource>(new ManagedEnvironmentsStorages.GetAllCollectionResultOfT(
                 _managedEnvironmentsStoragesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

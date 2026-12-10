@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EdgeDynamicSchemaVersionData, EdgeDynamicSchemaVersionResource>(new DynamicSchemaVersionsGetByDynamicSchemaAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<EdgeDynamicSchemaVersionData, EdgeDynamicSchemaVersionResource>(new DynamicSchemaVersions.GetByDynamicSchemaAsyncCollectionResultOfT(
                 _dynamicSchemaVersionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EdgeDynamicSchemaVersionData, EdgeDynamicSchemaVersionResource>(new DynamicSchemaVersionsGetByDynamicSchemaCollectionResultOfT(
+            return new PageableWrapper<EdgeDynamicSchemaVersionData, EdgeDynamicSchemaVersionResource>(new DynamicSchemaVersions.GetByDynamicSchemaCollectionResultOfT(
                 _dynamicSchemaVersionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

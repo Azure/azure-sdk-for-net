@@ -65,7 +65,7 @@ namespace Azure.ResourceManager.ResourceHealth.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AvailabilityStatusesGetAvailabilityStatusesByResourceGroupAsyncCollectionResultOfT(
+            return new AvailabilityStatuses.GetAvailabilityStatusesByResourceGroupAsyncCollectionResultOfT(
                 AvailabilityStatusesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -102,7 +102,7 @@ namespace Azure.ResourceManager.ResourceHealth.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AvailabilityStatusesGetAvailabilityStatusesByResourceGroupCollectionResultOfT(
+            return new AvailabilityStatuses.GetAvailabilityStatusesByResourceGroupCollectionResultOfT(
                 AvailabilityStatusesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

@@ -435,7 +435,7 @@ namespace Azure.ResourceManager.Quota
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<GroupQuotaRequestStatusData, GroupQuotaRequestStatusResource>(new GroupQuotasEntitiesGetGroupQuotaLimitsRequestsAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<GroupQuotaRequestStatusData, GroupQuotaRequestStatusResource>(new GroupQuotasEntities.GetGroupQuotaLimitsRequestsAsyncCollectionResultOfT(
                 _groupQuotasEntitiesRestClient,
                 Id.Parent.Name,
                 Id.Name,
@@ -481,7 +481,7 @@ namespace Azure.ResourceManager.Quota
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<GroupQuotaRequestStatusData, GroupQuotaRequestStatusResource>(new GroupQuotasEntitiesGetGroupQuotaLimitsRequestsCollectionResultOfT(
+            return new PageableWrapper<GroupQuotaRequestStatusData, GroupQuotaRequestStatusResource>(new GroupQuotasEntities.GetGroupQuotaLimitsRequestsCollectionResultOfT(
                 _groupQuotasEntitiesRestClient,
                 Id.Parent.Name,
                 Id.Name,
@@ -526,7 +526,7 @@ namespace Azure.ResourceManager.Quota
             {
                 CancellationToken = cancellationToken
             };
-            return new GroupQuotasEntitiesGetGroupQuotaUsagesAsyncCollectionResultOfT(
+            return new GroupQuotasEntities.GetGroupQuotaUsagesAsyncCollectionResultOfT(
                 _groupQuotasEntitiesRestClient,
                 Id.Parent.Name,
                 Id.Name,
@@ -571,7 +571,7 @@ namespace Azure.ResourceManager.Quota
             {
                 CancellationToken = cancellationToken
             };
-            return new GroupQuotasEntitiesGetGroupQuotaUsagesCollectionResultOfT(
+            return new GroupQuotasEntities.GetGroupQuotaUsagesCollectionResultOfT(
                 _groupQuotasEntitiesRestClient,
                 Id.Parent.Name,
                 Id.Name,

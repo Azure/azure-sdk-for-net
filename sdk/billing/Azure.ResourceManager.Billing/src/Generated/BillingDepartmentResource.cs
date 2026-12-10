@@ -219,7 +219,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new BillingDepartmentResourceCheckAccessBillingPermissionsAsyncCollectionResultOfT(
+            return new Departments.CheckAccessBillingPermissionsAsyncCollectionResultOfT(
                 _departmentsRestClient,
                 Id.Parent.Name,
                 Id.Name,
@@ -261,7 +261,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new BillingDepartmentResourceCheckAccessBillingPermissionsCollectionResultOfT(
+            return new Departments.CheckAccessBillingPermissionsCollectionResultOfT(
                 _departmentsRestClient,
                 Id.Parent.Name,
                 Id.Name,
@@ -299,7 +299,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new DepartmentsGetBillingPermissionsAsyncCollectionResultOfT(_departmentsRestClient, Id.Parent.Name, Id.Name, context, "BillingDepartmentResource.GetBillingPermissions");
+            return new Departments.GetBillingPermissionsAsyncCollectionResultOfT(_departmentsRestClient, Id.Parent.Name, Id.Name, context, "BillingDepartmentResource.GetBillingPermissions");
         }
 
         /// <summary>
@@ -331,7 +331,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new DepartmentsGetBillingPermissionsCollectionResultOfT(_departmentsRestClient, Id.Parent.Name, Id.Name, context, "BillingDepartmentResource.GetBillingPermissions");
+            return new Departments.GetBillingPermissionsCollectionResultOfT(_departmentsRestClient, Id.Parent.Name, Id.Name, context, "BillingDepartmentResource.GetBillingPermissions");
         }
 
         /// <summary> Gets a collection of BillingDepartmentRoleAssignments in the <see cref="BillingDepartmentResource"/>. </summary>

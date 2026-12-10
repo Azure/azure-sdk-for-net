@@ -14,7 +14,6 @@ namespace System.ClientModel;
 /// <summary>
 /// Static class containing extension methods for IConfiguration to get ClientSettings.
 /// </summary>
-[Experimental("SCME0002")]
 public static class ConfigurationExtensions
 {
     /// <summary>
@@ -33,6 +32,7 @@ public static class ConfigurationExtensions
     /// resolving <see cref="ClientSettings.CredentialProvider"/> from the
     /// supplied <see cref="CredentialResolver"/> chain.
     /// </summary>
+    [Experimental("SCME0002")]
     public static T GetClientSettings<T>(
         this IConfiguration configuration,
         string sectionName,
@@ -51,6 +51,7 @@ public static class ConfigurationExtensions
     /// supplied <see cref="CredentialResolver"/> chain after applying
     /// <paramref name="configureOverrides"/> to the credential section.
     /// </summary>
+    [Experimental("SCME0002")]
     public static T GetClientSettings<T>(
         this IConfiguration configuration,
         string sectionName,
@@ -86,6 +87,7 @@ public static class ConfigurationExtensions
     /// <see cref="CredentialSettings.TokenProvider"/> set to
     /// <see langword="null"/>. Never throws.
     /// </summary>
+    [Experimental("SCME0002")]
     public static CredentialSettings? GetCredentialSettings(
         this IConfiguration configuration,
         string sectionName)
@@ -104,6 +106,7 @@ public static class ConfigurationExtensions
     /// returns settings with <see cref="CredentialSettings.TokenProvider"/>
     /// set to <see langword="null"/>. Never throws.
     /// </summary>
+    [Experimental("SCME0002")]
     public static CredentialSettings? GetCredentialSettings(
         this IConfiguration configuration,
         string sectionName,
@@ -135,6 +138,7 @@ public static class ConfigurationExtensions
     /// does not exist; overrides cannot synthesize a credential into a
     /// missing section. Never throws.
     /// </summary>
+    [Experimental("SCME0002")]
     public static CredentialSettings? GetCredentialSettings(
         this IConfiguration configuration,
         string sectionName,
@@ -156,6 +160,7 @@ public static class ConfigurationExtensions
     /// same <typeparamref name="T"/> registers a single instance.
     /// </summary>
     /// <exception cref="ArgumentNullException">Thrown when <paramref name="services"/> is null.</exception>
+    [Experimental("SCME0002")]
     public static IServiceCollection AddCredentialResolver<T>(this IServiceCollection services)
         where T : CredentialResolver, new()
     {
@@ -173,6 +178,7 @@ public static class ConfigurationExtensions
     /// service on the host's service collection.
     /// </summary>
     /// <exception cref="ArgumentNullException">Thrown when <paramref name="builder"/> is null.</exception>
+    [Experimental("SCME0002")]
     public static IHostApplicationBuilder AddCredentialResolver<T>(this IHostApplicationBuilder builder)
         where T : CredentialResolver, new()
     {
@@ -288,9 +294,8 @@ public static class ConfigurationExtensions
     {
         TSettings settings = builder.ConfigurationSection.GetClientSettings<TSettings>();
         configureSettings?.Invoke(settings);
-        // TODO (Phase 5a removal): Remove this line when PostConfigure is removed.
-        builder.PostConfigureAction?.Invoke(settings);
 
+#pragma warning disable SCME0002 // Type is for evaluation purposes only and is subject to change or removal in future updates.
         if (settings.CredentialProvider is null)
         {
             IEnumerable<CredentialResolver> resolvers = serviceProvider.GetServices<CredentialResolver>();
@@ -299,6 +304,7 @@ public static class ConfigurationExtensions
                 .Resolve(credentialSection, resolvers, builder.ConfigureCredentialAction)
                 ?.TokenProvider;
         }
+#pragma warning restore SCME0002
 
         return settings;
     }

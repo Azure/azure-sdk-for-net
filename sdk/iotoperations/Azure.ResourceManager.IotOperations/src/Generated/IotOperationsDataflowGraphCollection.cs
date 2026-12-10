@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.IotOperations
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<IotOperationsDataflowGraphData, IotOperationsDataflowGraphResource>(new DataflowGraphGetByDataflowProfileAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<IotOperationsDataflowGraphData, IotOperationsDataflowGraphResource>(new DataflowGraph.GetByDataflowProfileAsyncCollectionResultOfT(
                 _dataflowGraphRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.IotOperations
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<IotOperationsDataflowGraphData, IotOperationsDataflowGraphResource>(new DataflowGraphGetByDataflowProfileCollectionResultOfT(
+            return new PageableWrapper<IotOperationsDataflowGraphData, IotOperationsDataflowGraphResource>(new DataflowGraph.GetByDataflowProfileCollectionResultOfT(
                 _dataflowGraphRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

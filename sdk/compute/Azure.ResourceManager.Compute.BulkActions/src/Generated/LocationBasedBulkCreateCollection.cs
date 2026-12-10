@@ -45,7 +45,13 @@ namespace Azure.ResourceManager.Compute.BulkActions
             TryGetApiVersion(LocationBasedBulkCreateResource.ResourceType, out string locationBasedBulkCreateApiVersion);
             _location = location;
             _bulkCreateClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Compute.BulkActions", LocationBasedBulkCreateResource.ResourceType.Namespace, Diagnostics);
-            _bulkCreateRestClient = new BulkCreate(_bulkCreateClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, locationBasedBulkCreateApiVersion ?? "2026-10-06-preview");
+            _bulkCreateRestClient = new BulkCreate(
+                _bulkCreateClientDiagnostics,
+                Pipeline,
+                Diagnostics.ApplicationId,
+                Endpoint,
+                locationBasedBulkCreateApiVersion ?? "2026-10-16",
+                resourceType => TryGetApiVersion(resourceType, out string apiVersion) ? apiVersion : null);
             ValidateResourceId(id);
         }
 
@@ -60,7 +66,7 @@ namespace Azure.ResourceManager.Compute.BulkActions
         }
 
         /// <summary>
-        /// Creates or updates BulkCreates.
+        /// Creates virtual machines in bulk.
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
@@ -68,11 +74,11 @@ namespace Azure.ResourceManager.Compute.BulkActions
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> BulkCreate_CreateOrUpdate. </description>
+        /// <description> BulkCreate_Create. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-06-preview. </description>
+        /// <description> 2026-10-16. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -95,7 +101,7 @@ namespace Azure.ResourceManager.Compute.BulkActions
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _bulkCreateRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, _location, name, LocationBasedBulkCreateData.ToRequestContent(data), context);
+                HttpMessage message = _bulkCreateRestClient.CreateCreateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, _location, name, LocationBasedBulkCreateData.ToRequestContent(data), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 BulkActionsArmOperation<LocationBasedBulkCreateResource> operation = new BulkActionsArmOperation<LocationBasedBulkCreateResource>(
                     new LocationBasedBulkCreateResourceOperationSource(Client),
@@ -118,7 +124,7 @@ namespace Azure.ResourceManager.Compute.BulkActions
         }
 
         /// <summary>
-        /// Creates or updates BulkCreates.
+        /// Creates virtual machines in bulk.
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
@@ -126,11 +132,11 @@ namespace Azure.ResourceManager.Compute.BulkActions
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> BulkCreate_CreateOrUpdate. </description>
+        /// <description> BulkCreate_Create. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-06-preview. </description>
+        /// <description> 2026-10-16. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -153,7 +159,7 @@ namespace Azure.ResourceManager.Compute.BulkActions
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _bulkCreateRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, _location, name, LocationBasedBulkCreateData.ToRequestContent(data), context);
+                HttpMessage message = _bulkCreateRestClient.CreateCreateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, _location, name, LocationBasedBulkCreateData.ToRequestContent(data), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 BulkActionsArmOperation<LocationBasedBulkCreateResource> operation = new BulkActionsArmOperation<LocationBasedBulkCreateResource>(
                     new LocationBasedBulkCreateResourceOperationSource(Client),
@@ -188,7 +194,7 @@ namespace Azure.ResourceManager.Compute.BulkActions
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-06-preview. </description>
+        /// <description> 2026-10-16. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -237,7 +243,7 @@ namespace Azure.ResourceManager.Compute.BulkActions
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-06-preview. </description>
+        /// <description> 2026-10-16. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -286,7 +292,7 @@ namespace Azure.ResourceManager.Compute.BulkActions
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-06-preview. </description>
+        /// <description> 2026-10-16. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -298,7 +304,7 @@ namespace Azure.ResourceManager.Compute.BulkActions
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<LocationBasedBulkCreateData, LocationBasedBulkCreateResource>(new BulkCreateGetByResourceGroupAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<LocationBasedBulkCreateData, LocationBasedBulkCreateResource>(new BulkCreate.GetByResourceGroupAsyncCollectionResultOfT(
                 _bulkCreateRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -320,7 +326,7 @@ namespace Azure.ResourceManager.Compute.BulkActions
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-06-preview. </description>
+        /// <description> 2026-10-16. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -332,7 +338,7 @@ namespace Azure.ResourceManager.Compute.BulkActions
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<LocationBasedBulkCreateData, LocationBasedBulkCreateResource>(new BulkCreateGetByResourceGroupCollectionResultOfT(
+            return new PageableWrapper<LocationBasedBulkCreateData, LocationBasedBulkCreateResource>(new BulkCreate.GetByResourceGroupCollectionResultOfT(
                 _bulkCreateRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -354,7 +360,7 @@ namespace Azure.ResourceManager.Compute.BulkActions
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-06-preview. </description>
+        /// <description> 2026-10-16. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -411,7 +417,7 @@ namespace Azure.ResourceManager.Compute.BulkActions
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-06-preview. </description>
+        /// <description> 2026-10-16. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -468,7 +474,7 @@ namespace Azure.ResourceManager.Compute.BulkActions
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-06-preview. </description>
+        /// <description> 2026-10-16. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -529,7 +535,7 @@ namespace Azure.ResourceManager.Compute.BulkActions
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-10-06-preview. </description>
+        /// <description> 2026-10-16. </description>
         /// </item>
         /// </list>
         /// </summary>

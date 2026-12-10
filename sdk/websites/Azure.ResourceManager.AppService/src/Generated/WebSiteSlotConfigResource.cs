@@ -433,7 +433,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new SiteConfigSlotResourceOperationGroupGetConfigurationSnapshotInfoSlotAsyncCollectionResultOfT(
+            return new SiteConfigSlotResourceOperationGroup.GetConfigurationSnapshotInfoSlotAsyncCollectionResultOfT(
                 _siteConfigSlotResourceOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -472,7 +472,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new SiteConfigSlotResourceOperationGroupGetConfigurationSnapshotInfoSlotCollectionResultOfT(
+            return new SiteConfigSlotResourceOperationGroup.GetConfigurationSnapshotInfoSlotCollectionResultOfT(
                 _siteConfigSlotResourceOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

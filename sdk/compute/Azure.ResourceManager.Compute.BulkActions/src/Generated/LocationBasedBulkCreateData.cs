@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using Azure.Core;
 using Azure.ResourceManager.Compute.BulkActions.Models;
 using Azure.ResourceManager.Models;
+using Azure.ResourceManager.Resources.Models;
 
 namespace Azure.ResourceManager.Compute.BulkActions
 {
@@ -23,7 +24,6 @@ namespace Azure.ResourceManager.Compute.BulkActions
         public LocationBasedBulkCreateData()
         {
             Zones = new ChangeTrackingList<string>();
-            Tags = new ChangeTrackingDictionary<string, string>();
         }
 
         /// <summary> Initializes a new instance of <see cref="LocationBasedBulkCreateData"/>. </summary>
@@ -34,16 +34,18 @@ namespace Azure.ResourceManager.Compute.BulkActions
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <param name="location"> The location name. </param>
         /// <param name="zones"> Zones in which the BulkCreate is available. </param>
-        /// <param name="tags"> Resource tags. </param>
+        /// <param name="extendedLocation"> The extended location of the virtual machines created by the BulkCreate operation. </param>
+        /// <param name="placement"> The availability zone placement constraints applied to the virtual machines created by the BulkCreate operation. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <param name="plan"> Details of the resource plan. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal LocationBasedBulkCreateData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BulkCreateProperties properties, AzureLocation location, IList<string> zones, IDictionary<string, string> tags, ManagedServiceIdentity identity, ArmPlan plan, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal LocationBasedBulkCreateData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BulkCreateProperties properties, AzureLocation location, IList<string> zones, ExtendedLocation extendedLocation, BulkActionsVirtualMachinePlacement placement, ManagedServiceIdentity identity, ArmPlan plan, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
         {
             Properties = properties;
             Location = location;
             Zones = zones;
-            Tags = tags;
+            ExtendedLocation = extendedLocation;
+            Placement = placement;
             Identity = identity;
             Plan = plan;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -58,8 +60,11 @@ namespace Azure.ResourceManager.Compute.BulkActions
         /// <summary> Zones in which the BulkCreate is available. </summary>
         public IList<string> Zones { get; }
 
-        /// <summary> Resource tags. </summary>
-        public IDictionary<string, string> Tags { get; }
+        /// <summary> The extended location of the virtual machines created by the BulkCreate operation. </summary>
+        public ExtendedLocation ExtendedLocation { get; set; }
+
+        /// <summary> The availability zone placement constraints applied to the virtual machines created by the BulkCreate operation. </summary>
+        public BulkActionsVirtualMachinePlacement Placement { get; set; }
 
         /// <summary> The managed service identities assigned to this resource. </summary>
         public ManagedServiceIdentity Identity { get; set; }

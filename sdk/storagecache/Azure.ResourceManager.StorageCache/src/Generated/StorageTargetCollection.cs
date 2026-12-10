@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.StorageCache
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<StorageTargetData, StorageTargetResource>(new StorageTargetsGetByCacheAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<StorageTargetData, StorageTargetResource>(new StorageTargets.GetByCacheAsyncCollectionResultOfT(
                 _storageTargetsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.StorageCache
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<StorageTargetData, StorageTargetResource>(new StorageTargetsGetByCacheCollectionResultOfT(
+            return new PageableWrapper<StorageTargetData, StorageTargetResource>(new StorageTargets.GetByCacheCollectionResultOfT(
                 _storageTargetsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

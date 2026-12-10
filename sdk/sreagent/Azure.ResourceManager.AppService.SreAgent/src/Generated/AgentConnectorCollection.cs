@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.AppService.SreAgent
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AgentConnectorData, AgentConnectorResource>(new AgentsConnectorsGetByAgentAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<AgentConnectorData, AgentConnectorResource>(new AgentsConnectors.GetByAgentAsyncCollectionResultOfT(
                 _agentsConnectorsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.AppService.SreAgent
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AgentConnectorData, AgentConnectorResource>(new AgentsConnectorsGetByAgentCollectionResultOfT(
+            return new PageableWrapper<AgentConnectorData, AgentConnectorResource>(new AgentsConnectors.GetByAgentCollectionResultOfT(
                 _agentsConnectorsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

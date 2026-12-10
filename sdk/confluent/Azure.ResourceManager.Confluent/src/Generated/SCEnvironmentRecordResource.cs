@@ -427,7 +427,7 @@ namespace Azure.ResourceManager.Confluent
             {
                 CancellationToken = cancellationToken
             };
-            return new SCEnvironmentRecordsGetSchemaRegistryClustersAsyncCollectionResultOfT(
+            return new SCEnvironmentRecords.GetSchemaRegistryClustersAsyncCollectionResultOfT(
                 _scEnvironmentRecordsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -470,7 +470,7 @@ namespace Azure.ResourceManager.Confluent
             {
                 CancellationToken = cancellationToken
             };
-            return new SCEnvironmentRecordsGetSchemaRegistryClustersCollectionResultOfT(
+            return new SCEnvironmentRecords.GetSchemaRegistryClustersCollectionResultOfT(
                 _scEnvironmentRecordsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

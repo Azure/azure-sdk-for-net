@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.StorageMover
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<JobDefinitionData, JobDefinitionResource>(new JobDefinitionsGetAllAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<JobDefinitionData, JobDefinitionResource>(new JobDefinitions.GetAllAsyncCollectionResultOfT(
                 _jobDefinitionsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -322,7 +322,7 @@ namespace Azure.ResourceManager.StorageMover
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<JobDefinitionData, JobDefinitionResource>(new JobDefinitionsGetAllCollectionResultOfT(
+            return new PageableWrapper<JobDefinitionData, JobDefinitionResource>(new JobDefinitions.GetAllCollectionResultOfT(
                 _jobDefinitionsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

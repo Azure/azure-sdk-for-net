@@ -494,7 +494,7 @@ namespace Azure.ResourceManager.Authorization
             {
                 CancellationToken = cancellationToken
             };
-            return new ScopeAccessReviewInstanceContactedReviewersGetAllAsyncCollectionResultOfT(
+            return new ScopeAccessReviewInstanceContactedReviewers.GetAllAsyncCollectionResultOfT(
                 _scopeAccessReviewInstanceContactedReviewersRestClient,
                 Id.Parent.Parent.ToString(),
                 Id.Parent.Name,
@@ -532,7 +532,7 @@ namespace Azure.ResourceManager.Authorization
             {
                 CancellationToken = cancellationToken
             };
-            return new ScopeAccessReviewInstanceContactedReviewersGetAllCollectionResultOfT(
+            return new ScopeAccessReviewInstanceContactedReviewers.GetAllCollectionResultOfT(
                 _scopeAccessReviewInstanceContactedReviewersRestClient,
                 Id.Parent.Parent.ToString(),
                 Id.Parent.Name,
@@ -571,7 +571,7 @@ namespace Azure.ResourceManager.Authorization
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AccessReviewDecisionData, AccessReviewDecisionResource>(new ScopeAccessReviewInstanceDecisionsGetAllAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<AccessReviewDecisionData, AccessReviewDecisionResource>(new ScopeAccessReviewInstanceDecisions.GetAllAsyncCollectionResultOfT(
                 _scopeAccessReviewInstanceDecisionsRestClient,
                 Id.Parent.Parent.ToString(),
                 Id.Parent.Name,
@@ -611,7 +611,7 @@ namespace Azure.ResourceManager.Authorization
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AccessReviewDecisionData, AccessReviewDecisionResource>(new ScopeAccessReviewInstanceDecisionsGetAllCollectionResultOfT(
+            return new PageableWrapper<AccessReviewDecisionData, AccessReviewDecisionResource>(new ScopeAccessReviewInstanceDecisions.GetAllCollectionResultOfT(
                 _scopeAccessReviewInstanceDecisionsRestClient,
                 Id.Parent.Parent.ToString(),
                 Id.Parent.Name,

@@ -24,7 +24,6 @@ namespace Azure.ResourceManager.ScVmm
     [ModelReaderWriterBuildable(typeof(CloudProperties))]
     [ModelReaderWriterBuildable(typeof(ExtendedLocation))]
     [ModelReaderWriterBuildable(typeof(GuestAgentProperties))]
-    [ModelReaderWriterBuildable(typeof(InventoryItemListResult))]
     [ModelReaderWriterBuildable(typeof(OSProfileForVmInstance))]
     [ModelReaderWriterBuildable(typeof(ResponseError))]
     [ModelReaderWriterBuildable(typeof(ScVmmAvailabilitySetData))]

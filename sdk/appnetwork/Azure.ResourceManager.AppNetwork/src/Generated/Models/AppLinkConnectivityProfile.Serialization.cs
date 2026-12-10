@@ -84,6 +84,16 @@ namespace Azure.ResourceManager.AppNetwork.Models
                 writer.WritePropertyName("privateConnect"u8);
                 writer.WriteObjectValue(PrivateConnect, options);
             }
+            if (Optional.IsDefined(Network))
+            {
+                writer.WritePropertyName("network"u8);
+                writer.WriteStringValue(Network);
+            }
+            if (options.Format != "W" && Optional.IsDefined(ControlPlaneFqdn))
+            {
+                writer.WritePropertyName("controlPlaneFqdn"u8);
+                writer.WriteStringValue(ControlPlaneFqdn);
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -128,6 +138,8 @@ namespace Azure.ResourceManager.AppNetwork.Models
             }
             EastWestGatewayProfile eastWestGateway = default;
             PrivateConnectProfile privateConnect = default;
+            string network = default;
+            string controlPlaneFqdn = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -149,12 +161,22 @@ namespace Azure.ResourceManager.AppNetwork.Models
                     privateConnect = PrivateConnectProfile.DeserializePrivateConnectProfile(prop.Value, options);
                     continue;
                 }
+                if (prop.NameEquals("network"u8))
+                {
+                    network = prop.Value.GetString();
+                    continue;
+                }
+                if (prop.NameEquals("controlPlaneFqdn"u8))
+                {
+                    controlPlaneFqdn = prop.Value.GetString();
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AppLinkConnectivityProfile(eastWestGateway, privateConnect, additionalBinaryDataProperties);
+            return new AppLinkConnectivityProfile(eastWestGateway, privateConnect, network, controlPlaneFqdn, additionalBinaryDataProperties);
         }
     }
 }

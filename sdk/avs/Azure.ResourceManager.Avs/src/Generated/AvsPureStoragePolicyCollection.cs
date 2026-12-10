@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Avs
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AvsPureStoragePolicyData, AvsPureStoragePolicyResource>(new PureStoragePoliciesGetAllAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<AvsPureStoragePolicyData, AvsPureStoragePolicyResource>(new PureStoragePolicies.GetAllAsyncCollectionResultOfT(
                 _pureStoragePoliciesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Avs
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AvsPureStoragePolicyData, AvsPureStoragePolicyResource>(new PureStoragePoliciesGetAllCollectionResultOfT(
+            return new PageableWrapper<AvsPureStoragePolicyData, AvsPureStoragePolicyResource>(new PureStoragePolicies.GetAllCollectionResultOfT(
                 _pureStoragePoliciesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

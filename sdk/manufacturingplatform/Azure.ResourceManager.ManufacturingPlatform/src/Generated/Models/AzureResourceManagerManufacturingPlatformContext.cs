@@ -35,7 +35,6 @@ namespace Azure.ResourceManager.ManufacturingPlatform
     [ModelReaderWriterBuildable(typeof(ManufacturingDataServiceResource))]
     [ModelReaderWriterBuildable(typeof(ManufacturingDataServiceUpdateProperties))]
     [ModelReaderWriterBuildable(typeof(ManufacturingPlatformSku))]
-    [ModelReaderWriterBuildable(typeof(MdsResourceListResult))]
     [ModelReaderWriterBuildable(typeof(MonitoringProfile))]
     [ModelReaderWriterBuildable(typeof(OpenAIProfile))]
     [ModelReaderWriterBuildable(typeof(RedisProfile))]

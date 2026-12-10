@@ -186,7 +186,7 @@ namespace Azure.ResourceManager.BotService
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<BotChannelData, BotChannelResource>(new BotChannelsGetByResourceGroupAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<BotChannelData, BotChannelResource>(new BotChannels.GetByResourceGroupAsyncCollectionResultOfT(
                 _botChannelsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -220,7 +220,7 @@ namespace Azure.ResourceManager.BotService
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<BotChannelData, BotChannelResource>(new BotChannelsGetByResourceGroupCollectionResultOfT(
+            return new PageableWrapper<BotChannelData, BotChannelResource>(new BotChannels.GetByResourceGroupCollectionResultOfT(
                 _botChannelsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
