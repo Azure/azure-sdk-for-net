@@ -2,8 +2,6 @@
 
 The Azure Monitor Health Models data-plane client library lets .NET applications query health model status, inspect entity health and diagnoses, retrieve historical health data, and submit external health reports.
 
-This preview uses data-plane API version `2026-10-01-preview`.
-
 ## Documentation
 
 | Resource | Description |
