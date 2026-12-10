@@ -7,17 +7,14 @@
 - Upgraded the service API version to `2026-10-21-preview`.
 - Added Confluent monitor resources and tag rules for selecting Azure logs sent to Confluent.
 
-### Breaking Changes
-
-- Renamed preview connector models with Confluent-specific names.
-- Changed the preview `ActivateSaaSParameterContent.SaasGuid` property and its constructor and model factory parameters from `string` to `Guid`.
-- Renamed preview monitor and tag-rule resource types, patch models, and related methods with the `Confluent` prefix.
-
 ### Bugs Fixed
 
 - Restored JSON serialization and deserialization for the backward-compatible `SCClusterRecord` and `SCEnvironmentRecord` models.
 
 ### Other Changes
+
+- Updated preview connector model names from `1.3.0-beta.2` with Confluent-specific names.
+- Updated preview `ActivateSaaSParameterContent.SaasGuid` (and its constructor and model factory parameters) from `string` to `Guid`.
 
 ## 1.3.0-beta.2 (2026-09-04)
 
