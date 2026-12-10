@@ -12,6 +12,25 @@ namespace Azure.ResourceManager.ContainerService.Tests
 {
     public class ContainerServiceModelFactoryTests
     {
+        [TestCase(false, false)]
+        [TestCase(false, true)]
+        [TestCase(true, false)]
+        [TestCase(true, true)]
+        public void DelegatedIdentityConstructorPreservesOptionalParameters(bool hasResourceId, bool hasReferralResource)
+        {
+            var resourceId = hasResourceId
+                ? new Azure.Core.ResourceIdentifier("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/identity")
+                : null;
+            var referralResource = hasReferralResource ? "delegation-id" : null;
+            var identity = new ManagedClusterDelegatedIdentity(resourceId, referralResource);
+
+            Assert.AreEqual(resourceId, identity.ResourceId);
+            Assert.AreEqual(referralResource, identity.ReferralResource);
+            var roundTrip = ModelReaderWriter.Read<ManagedClusterDelegatedIdentity>(ModelReaderWriter.Write(identity));
+            Assert.AreEqual(resourceId, roundTrip.ResourceId);
+            Assert.AreEqual(referralResource, roundTrip.ReferralResource);
+        }
+
         [Test]
         public void ManagedClusterAccessProfilePreservesOptionalFactoryParameters()
         {
