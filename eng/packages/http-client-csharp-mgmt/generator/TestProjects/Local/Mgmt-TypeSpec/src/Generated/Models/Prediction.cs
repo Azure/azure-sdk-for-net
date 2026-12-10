@@ -33,7 +33,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
 
         /// <summary> Gets the PredictionInput. </summary>
         [WirePath("predictionInput")]
-        internal PredictionInput PredictionInput { get; }
+        internal PredictionInput PredictionInput { get; } = new PredictionInput();
 
         /// <summary> Gets the HistoricalData. </summary>
         [WirePath("predictionInput.historicalData")]

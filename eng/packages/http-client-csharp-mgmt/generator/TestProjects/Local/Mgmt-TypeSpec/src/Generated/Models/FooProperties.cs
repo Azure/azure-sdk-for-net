@@ -25,6 +25,10 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
     {
         [Experimental("SCME0001")]
         private JsonPatch _patch;
+        private SafeFlattenModel _flattenedOptionalProperty;
+        private bool _hasFlattenedOptionalProperty;
+        private VmProfile _flattenedVmProfile;
+        private bool _hasFlattenedVmProfile;
 
         /// <summary> Initializes a new instance of <see cref="FooProperties"/>. </summary>
         /// <param name="something"> something. </param>
@@ -122,11 +126,41 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
 
         /// <summary> Gets or sets the OptionalProperty. </summary>
         [WirePath("optionalProperty")]
-        internal SafeFlattenModel OptionalProperty { get; set; }
+        internal SafeFlattenModel OptionalProperty
+        {
+            get
+            {
+                if (_hasFlattenedOptionalProperty || _flattenedOptionalProperty is not null && _flattenedOptionalProperty.FlattenedProperty is not null && Optional.IsCollectionDefined(_flattenedOptionalProperty.FlattenedProperty))
+                {
+                    return _flattenedOptionalProperty;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedOptionalProperty = value;
+                _hasFlattenedOptionalProperty = value is not null;
+            }
+        }
 
         /// <summary> Test ApplicationProfile flattening scenario. </summary>
         [WirePath("vmProfile")]
-        internal VmProfile VmProfile { get; set; }
+        internal VmProfile VmProfile
+        {
+            get
+            {
+                if (_hasFlattenedVmProfile || _flattenedVmProfile is not null && _flattenedVmProfile.GalleryApplications is not null && Optional.IsCollectionDefined(_flattenedVmProfile.GalleryApplications))
+                {
+                    return _flattenedVmProfile;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedVmProfile = value;
+                _hasFlattenedVmProfile = value is not null;
+            }
+        }
 
         /// <summary> ETag property for testing etag parameter name generation. </summary>
         [WirePath("etag")]
@@ -160,11 +194,8 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         {
             get
             {
-                if (OptionalProperty is null)
-                {
-                    OptionalProperty = new SafeFlattenModel();
-                }
-                return OptionalProperty.FlattenedProperty;
+                _flattenedOptionalProperty ??= new SafeFlattenModel();
+                return _flattenedOptionalProperty.FlattenedProperty;
             }
         }
 
@@ -174,11 +205,8 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         {
             get
             {
-                if (VmProfile is null)
-                {
-                    VmProfile = new VmProfile();
-                }
-                return VmProfile.GalleryApplications;
+                _flattenedVmProfile ??= new VmProfile();
+                return _flattenedVmProfile.GalleryApplications;
             }
         }
 
