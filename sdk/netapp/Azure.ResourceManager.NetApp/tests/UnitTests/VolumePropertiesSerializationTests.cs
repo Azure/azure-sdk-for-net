@@ -17,7 +17,7 @@ namespace Azure.ResourceManager.NetApp.Tests
 
         [TestCase("W")]
         [TestCase("J")]
-        public void SerializeVolumeIncludesLanguageAndLargeVolumeType(string format)
+        public void SerializeVolumeOmitsLegacyLanguageAndLargeVolumeType(string format)
         {
             var volume = new NetAppVolumeData(AzureLocation.WestUS2, "volume", 100, new ResourceIdentifier(SubnetId))
             {
@@ -27,24 +27,26 @@ namespace Azure.ResourceManager.NetApp.Tests
 
             BinaryData data = ModelReaderWriter.Write(volume, new ModelReaderWriterOptions(format), AzureResourceManagerNetAppContext.Default);
 
-            AssertSerializedProperties(data);
-        }
-
-        [TestCase("W")]
-        [TestCase("J")]
-        public void DeserializeVolumeExposesLanguageAndLargeVolumeType(string format)
-        {
-            BinaryData data = BinaryData.FromString("{\"location\":\"westus2\",\"properties\":" + PropertiesJson + "}");
-
-            var volume = ModelReaderWriter.Read<NetAppVolumeData>(data, new ModelReaderWriterOptions(format), AzureResourceManagerNetAppContext.Default);
-
+            AssertLegacyPropertiesOmitted(data);
             Assert.That(volume.Language, Is.EqualTo(new NetAppVolumeLanguage("utf8mb4")));
             Assert.That(volume.LargeVolumeType, Is.EqualTo(LargeVolumeType.ExtraLargeVolume7Dot2PiB));
         }
 
         [TestCase("W")]
         [TestCase("J")]
-        public void SerializeVolumeGroupVolumeIncludesLanguageAndLargeVolumeType(string format)
+        public void DeserializeVolumeDoesNotPopulateLegacyLanguageAndLargeVolumeType(string format)
+        {
+            BinaryData data = BinaryData.FromString("{\"location\":\"westus2\",\"properties\":" + PropertiesJson + "}");
+
+            var volume = ModelReaderWriter.Read<NetAppVolumeData>(data, new ModelReaderWriterOptions(format), AzureResourceManagerNetAppContext.Default);
+
+            Assert.That(volume.Language, Is.Null);
+            Assert.That(volume.LargeVolumeType, Is.Null);
+        }
+
+        [TestCase("W")]
+        [TestCase("J")]
+        public void SerializeVolumeGroupVolumeOmitsLegacyLanguageAndLargeVolumeType(string format)
         {
             var volume = new NetAppVolumeGroupVolume("volume", 100, new ResourceIdentifier(SubnetId))
             {
@@ -54,27 +56,29 @@ namespace Azure.ResourceManager.NetApp.Tests
 
             BinaryData data = ModelReaderWriter.Write(volume, new ModelReaderWriterOptions(format), AzureResourceManagerNetAppContext.Default);
 
-            AssertSerializedProperties(data);
+            AssertLegacyPropertiesOmitted(data);
+            Assert.That(volume.Language, Is.EqualTo(new NetAppVolumeLanguage("utf8mb4")));
+            Assert.That(volume.LargeVolumeType, Is.EqualTo(LargeVolumeType.ExtraLargeVolume7Dot2PiB));
         }
 
         [TestCase("W")]
         [TestCase("J")]
-        public void DeserializeVolumeGroupVolumeExposesLanguageAndLargeVolumeType(string format)
+        public void DeserializeVolumeGroupVolumeDoesNotPopulateLegacyLanguageAndLargeVolumeType(string format)
         {
             BinaryData data = BinaryData.FromString("{\"properties\":" + PropertiesJson + "}");
 
             var volume = ModelReaderWriter.Read<NetAppVolumeGroupVolume>(data, new ModelReaderWriterOptions(format), AzureResourceManagerNetAppContext.Default);
 
-            Assert.That(volume.Language, Is.EqualTo(new NetAppVolumeLanguage("utf8mb4")));
-            Assert.That(volume.LargeVolumeType, Is.EqualTo(LargeVolumeType.ExtraLargeVolume7Dot2PiB));
+            Assert.That(volume.Language, Is.Null);
+            Assert.That(volume.LargeVolumeType, Is.Null);
         }
 
-        private static void AssertSerializedProperties(BinaryData data)
+        private static void AssertLegacyPropertiesOmitted(BinaryData data)
         {
             using JsonDocument document = JsonDocument.Parse(data);
             JsonElement properties = document.RootElement.GetProperty("properties");
-            Assert.That(properties.GetProperty("language").GetString(), Is.EqualTo("utf8mb4"));
-            Assert.That(properties.GetProperty("largeVolumeType").GetString(), Is.EqualTo("ExtraLargeVolume7Dot2PiB"));
+            Assert.That(properties.TryGetProperty("language", out _), Is.False);
+            Assert.That(properties.TryGetProperty("largeVolumeType", out _), Is.False);
         }
     }
 }
