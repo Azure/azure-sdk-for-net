@@ -16,6 +16,8 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private FooSettingsPropertiesMetaData _flattenedMetaDataActual;
+        private FooSettingsPropertiesMetaData _flattenedMetaDataCandidate;
 
         /// <summary> Initializes a new instance of <see cref="FooSettingsProperties"/>. </summary>
         /// <param name="marketplace"> Marketplace details of the resource. </param>
@@ -63,9 +65,31 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         [WirePath("accessControlEnabled")]
         public bool? AccessControlEnabled { get; set; }
 
-        /// <summary> Gets the MetaData. </summary>
+        /// <summary> Gets or sets the MetaData. </summary>
         [WirePath("metaData")]
-        internal FooSettingsPropertiesMetaData MetaData { get; }
+        internal FooSettingsPropertiesMetaData MetaData
+        {
+            get
+            {
+                if (_flattenedMetaDataActual is not null)
+                {
+                    return _flattenedMetaDataActual;
+                }
+                if (_flattenedMetaDataCandidate is not null && _flattenedMetaDataCandidate.MetaDatas is not null && Optional.IsCollectionDefined(_flattenedMetaDataCandidate.MetaDatas))
+                {
+                    return _flattenedMetaDataCandidate;
+                }
+                return null;
+            }
+            private set
+            {
+                if (!ReferenceEquals(value, _flattenedMetaDataCandidate))
+                {
+                    _flattenedMetaDataCandidate = null;
+                }
+                _flattenedMetaDataActual = value;
+            }
+        }
 
         /// <summary> Gets the MetaDatas. </summary>
         [WirePath("metaData.metaDatas")]
@@ -73,7 +97,11 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         {
             get
             {
-                return MetaData is null ? default : MetaData.MetaDatas;
+                if (MetaData is null)
+                {
+                    _flattenedMetaDataCandidate ??= new FooSettingsPropertiesMetaData();
+                }
+                return MetaData is null ? _flattenedMetaDataCandidate.MetaDatas : MetaData.MetaDatas;
             }
         }
     }

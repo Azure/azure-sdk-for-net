@@ -16,6 +16,8 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AllocatedQuotaToSubscriptionList _flattenedAllocatedToSubscriptionsActual;
+        private AllocatedQuotaToSubscriptionList _flattenedAllocatedToSubscriptionsCandidate;
 
         /// <summary> Initializes a new instance of <see cref="GroupQuotaDetails"/>. </summary>
         internal GroupQuotaDetails()
@@ -63,7 +65,29 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
 
         /// <summary> Quota allocated to subscriptions. </summary>
         [WirePath("allocatedToSubscriptions")]
-        internal AllocatedQuotaToSubscriptionList AllocatedToSubscriptions { get; }
+        internal AllocatedQuotaToSubscriptionList AllocatedToSubscriptions
+        {
+            get
+            {
+                if (_flattenedAllocatedToSubscriptionsActual is not null)
+                {
+                    return _flattenedAllocatedToSubscriptionsActual;
+                }
+                if (_flattenedAllocatedToSubscriptionsCandidate is not null && _flattenedAllocatedToSubscriptionsCandidate.Value is not null && Optional.IsCollectionDefined(_flattenedAllocatedToSubscriptionsCandidate.Value))
+                {
+                    return _flattenedAllocatedToSubscriptionsCandidate;
+                }
+                return null;
+            }
+            private set
+            {
+                if (!ReferenceEquals(value, _flattenedAllocatedToSubscriptionsCandidate))
+                {
+                    _flattenedAllocatedToSubscriptionsCandidate = null;
+                }
+                _flattenedAllocatedToSubscriptionsActual = value;
+            }
+        }
 
         /// <summary> List of Group Quota Limit allocated to subscriptions. </summary>
         [WirePath("allocatedToSubscriptions.value")]
@@ -71,7 +95,11 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         {
             get
             {
-                return AllocatedToSubscriptions is null ? default : AllocatedToSubscriptions.Value;
+                if (AllocatedToSubscriptions is null)
+                {
+                    _flattenedAllocatedToSubscriptionsCandidate ??= new AllocatedQuotaToSubscriptionList();
+                }
+                return AllocatedToSubscriptions is null ? _flattenedAllocatedToSubscriptionsCandidate.Value : AllocatedToSubscriptions.Value;
             }
         }
     }

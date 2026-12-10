@@ -18,6 +18,8 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ClusterCreateProperties _flattenedPropertiesActual;
+        private ClusterCreateProperties _flattenedPropertiesCandidate;
 
         /// <summary> Initializes a new instance of <see cref="ClusterData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -42,7 +44,29 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
 
         /// <summary> The resource-specific properties for this resource. </summary>
         [WirePath("properties")]
-        internal ClusterCreateProperties Properties { get; set; }
+        internal ClusterCreateProperties Properties
+        {
+            get
+            {
+                if (_flattenedPropertiesActual is not null)
+                {
+                    return _flattenedPropertiesActual;
+                }
+                if (_flattenedPropertiesCandidate is not null && (_flattenedPropertiesCandidate.PrivateEndpointConnections is not null && Optional.IsCollectionDefined(_flattenedPropertiesCandidate.PrivateEndpointConnections) || _flattenedPropertiesCandidate.MaintenanceWindows is not null && Optional.IsCollectionDefined(_flattenedPropertiesCandidate.MaintenanceWindows)))
+                {
+                    return _flattenedPropertiesCandidate;
+                }
+                return null;
+            }
+            set
+            {
+                if (!ReferenceEquals(value, _flattenedPropertiesCandidate))
+                {
+                    _flattenedPropertiesCandidate = null;
+                }
+                _flattenedPropertiesActual = value;
+            }
+        }
 
         /// <summary> Enabled by default. If highAvailability is disabled, the data set is not replicated. </summary>
         [WirePath("properties.highAvailability")]
@@ -54,6 +78,10 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
             }
             set
             {
+                if (Properties is null && _flattenedPropertiesCandidate is not null)
+                {
+                    Properties = _flattenedPropertiesCandidate;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterCreateProperties();
@@ -72,6 +100,10 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
             }
             set
             {
+                if (Properties is null && _flattenedPropertiesCandidate is not null)
+                {
+                    Properties = _flattenedPropertiesCandidate;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterCreateProperties();
@@ -138,9 +170,9 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
             {
                 if (Properties is null)
                 {
-                    Properties = new ClusterCreateProperties();
+                    _flattenedPropertiesCandidate ??= new ClusterCreateProperties();
                 }
-                return Properties.PrivateEndpointConnections;
+                return Properties is null ? _flattenedPropertiesCandidate.PrivateEndpointConnections : Properties.PrivateEndpointConnections;
             }
         }
 
@@ -154,6 +186,10 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
             }
             set
             {
+                if (Properties is null && _flattenedPropertiesCandidate is not null)
+                {
+                    Properties = _flattenedPropertiesCandidate;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterCreateProperties();
@@ -170,9 +206,9 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
             {
                 if (Properties is null)
                 {
-                    Properties = new ClusterCreateProperties();
+                    _flattenedPropertiesCandidate ??= new ClusterCreateProperties();
                 }
-                return Properties.MaintenanceWindows;
+                return Properties is null ? _flattenedPropertiesCandidate.MaintenanceWindows : Properties.MaintenanceWindows;
             }
         }
 
@@ -186,6 +222,10 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
             }
             set
             {
+                if (Properties is null && _flattenedPropertiesCandidate is not null)
+                {
+                    Properties = _flattenedPropertiesCandidate;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterCreateProperties();

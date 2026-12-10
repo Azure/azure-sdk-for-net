@@ -29,6 +29,418 @@ namespace Azure.Generator.Mgmt.Tests
 {
     internal class FlattenedCompatibilityTests
     {
+        [TestCase("J")]
+        [TestCase("W")]
+        public void OptionalReadOnlyFlattenedCollectionIsNotNull(string format)
+        {
+            const InputModelTypeUsage usage = InputModelTypeUsage.Output | InputModelTypeUsage.Json;
+            var inner = InputFactory.Model("CollectionProperties", usage: usage, properties:
+                [InputFactory.Property("items", InputFactory.Array(InputPrimitiveType.String), isReadOnly: true)]);
+            var wrapper = InputFactory.Property("collectionProperties", inner, isReadOnly: true);
+            Flatten(wrapper);
+            var input = InputFactory.Model("CollectionContent", usage: usage, properties: [wrapper]);
+            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [input, inner]);
+            var model = plugin.Object.TypeFactory.CreateModel(input)!;
+            Visit(model);
+            var assembly = Compile(plugin.Object);
+            var type = assembly.GetType("Samples.Models.CollectionContent")!;
+            var instance = ModelReaderWriter.Read(new BinaryData("{}"), type, new ModelReaderWriterOptions(format))!;
+
+            Assert.That(type.GetProperty("Items")!.GetValue(instance), Is.Not.Null);
+        }
+
+        [Test]
+        public void OptionalReadOnlyFlattenedCollectionPreservesWireState(
+            [Values] bool safeFlatten, [Values] bool dictionary, [Values("J", "W")] string format)
+        {
+            const InputModelTypeUsage usage = InputModelTypeUsage.Output | InputModelTypeUsage.Json;
+            InputType collectionType = dictionary
+                ? new InputDictionaryType("dictionary", InputPrimitiveType.String, InputPrimitiveType.String)
+                : InputFactory.Array(InputPrimitiveType.String);
+            // Output-only usage makes the wrapper getter-only without marking the wire properties read-only.
+            var inner = InputFactory.Model("CollectionProperties", usage: usage, properties:
+                [InputFactory.Property("items", collectionType)]);
+            var wrapper = InputFactory.Property("collectionProperties", inner);
+            if (!safeFlatten)
+            {
+                Flatten(wrapper);
+            }
+            var input = InputFactory.Model("CollectionContent", usage: usage, properties: [wrapper]);
+            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [input, inner]);
+            var model = plugin.Object.TypeFactory.CreateModel(input)!;
+            Visit(model);
+            var type = Compile(plugin.Object).GetType("Samples.Models.CollectionContent")!;
+            var property = type.GetProperty(safeFlatten ? "CollectionItems" : "Items")!;
+            var options = new ModelReaderWriterOptions(format);
+
+            foreach (var payload in new[] { "{}", "{\"collectionProperties\":null}" })
+            {
+                var instance = ModelReaderWriter.Read(new BinaryData(payload), type, options)!;
+                var collection = property.GetValue(instance);
+                Assert.That(collection, Is.Not.Null, payload);
+                Assert.That(property.GetValue(instance), Is.SameAs(collection), payload);
+                using (var json = JsonDocument.Parse(ModelReaderWriter.Write(instance, options)))
+                {
+                    Assert.That(json.RootElement.TryGetProperty("collectionProperties", out _), Is.False, payload);
+                }
+                if (dictionary)
+                {
+                    ((IDictionary<string, string>)collection!).Add("key", "value");
+                }
+                else
+                {
+                    ((IList<string>)collection!).Add("value");
+                }
+                var serialized = ModelReaderWriter.Write(instance, options);
+                using var output = JsonDocument.Parse(serialized);
+                var items = output.RootElement.GetProperty("collectionProperties").GetProperty("items");
+                Assert.That(dictionary ? items.GetProperty("key").GetString() : items[0].GetString(), Is.EqualTo("value"));
+                var roundTrip = ModelReaderWriter.Read(serialized, type, options)!;
+                var roundTripItems = property.GetValue(roundTrip);
+                Assert.That(dictionary ? ((IDictionary<string, string>)roundTripItems!)["key"] : ((IList<string>)roundTripItems!)[0],
+                    Is.EqualTo("value"));
+            }
+        }
+
+        [Test]
+        public void ClearingAbsentFlattenedCollectionMakesWrapperPresent([Values] bool dictionary)
+        {
+            var (plugin, model) = CreateCollectionWrapperModel(safeFlatten: false, dictionary: dictionary, wrapperRequired: false);
+            Visit(model);
+            var type = Compile(plugin.Object).GetType("Samples.Models.CollectionContent")!;
+            var instance = Activator.CreateInstance(type)!;
+            var collection = type.GetProperty("Items")!.GetValue(instance);
+            if (dictionary)
+                ((IDictionary<string, string>)collection!).Clear();
+            else
+                ((IList<string>)collection!).Clear();
+            using var output = JsonDocument.Parse(ModelReaderWriter.Write(instance, new ModelReaderWriterOptions("W")));
+            Assert.That(output.RootElement.GetProperty("collectionProperties").TryGetProperty("items", out _), Is.True);
+        }
+
+        [TestCase("J")]
+        [TestCase("W")]
+        public void OptionalWrapperWithRequiredNestedWrapperReturnsEmptyCollection(string format)
+        {
+            var instance = new Azure.Generator.MgmtTypeSpec.Tests.Models.JooProperties("name");
+            var collection = instance.PredictionInputHistoricalData;
+            Assert.That(collection, Is.Not.Null);
+            Assert.That(collection, Is.Empty);
+            Assert.That(instance.PredictionInputHistoricalData, Is.SameAs(collection));
+            using var json = JsonDocument.Parse(ModelReaderWriter.Write(instance, new ModelReaderWriterOptions(format)));
+            Assert.That(json.RootElement.TryGetProperty("prediction", out _), Is.False);
+        }
+
+        [Test]
+        public void NestedFlattenedCollectionDoesNotMaterializeWrapperOnRead()
+        {
+            var options = new ModelReaderWriterOptions("J");
+            var instance = ModelReaderWriter.Read<Azure.Generator.MgmtTypeSpec.Tests.Models.FooProperties>(
+                new BinaryData("""{"something":{"type":"None"},"prop1":[],"nestedProperty":null}"""), options)!;
+            var items = instance.VmGalleryApplications;
+            Assert.That(items, Is.Not.Null);
+            using (var before = JsonDocument.Parse(ModelReaderWriter.Write(instance, options)))
+                Assert.That(before.RootElement.TryGetProperty("vmProfile", out _), Is.False);
+            items.Add("item");
+            using var after = JsonDocument.Parse(ModelReaderWriter.Write(instance, options));
+            Assert.That(after.RootElement.GetProperty("vmProfile").GetProperty("applicationProfile")
+                .GetProperty("galleryApplications")[0].GetString(), Is.EqualTo("item"));
+        }
+
+#pragma warning disable SCME0001 // JsonPatch is experimental.
+        [Test]
+        public void NestedFlattenedCollectionRetainsPatch([Values] bool patchFirst)
+        {
+            var options = new ModelReaderWriterOptions("J");
+            var instance = ModelReaderWriter.Read<Azure.Generator.MgmtTypeSpec.Tests.Models.FooProperties>(
+                new BinaryData("""{"something":{"type":"None"},"prop1":[],"nestedProperty":null}"""), options)!;
+            var items = instance.VmGalleryApplications;
+            if (!patchFirst)
+                items.Add("item");
+            instance.Patch.Set("$.vmProfile.extra"u8, "patched");
+            if (patchFirst)
+                items.Add("item");
+            using var json = JsonDocument.Parse(ModelReaderWriter.Write(instance, options));
+            var profile = json.RootElement.GetProperty("vmProfile");
+            Assert.That(profile.GetProperty("extra").GetString(), Is.EqualTo("patched"));
+            Assert.That(profile.GetProperty("applicationProfile").GetProperty("galleryApplications")[0].GetString(), Is.EqualTo("item"));
+        }
+#pragma warning restore SCME0001
+
+        [Test]
+        public void MultipleFlattenedCollectionsShareAbsentWrapper()
+        {
+            const InputModelTypeUsage usage = InputModelTypeUsage.Output | InputModelTypeUsage.Json;
+            var inner = InputFactory.Model("CollectionProperties", usage: usage, properties:
+                [InputFactory.Property("first", InputFactory.Array(InputPrimitiveType.String)),
+                 InputFactory.Property("second", new InputDictionaryType("dictionary", InputPrimitiveType.String, InputPrimitiveType.String))]);
+            var wrapper = InputFactory.Property("collectionProperties", inner);
+            Flatten(wrapper);
+            var input = InputFactory.Model("CollectionContent", usage: usage, properties: [wrapper]);
+            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [input, inner]);
+            var model = plugin.Object.TypeFactory.CreateModel(input)!;
+            Visit(model);
+            var type = Compile(plugin.Object).GetType("Samples.Models.CollectionContent")!;
+            var options = new ModelReaderWriterOptions("J");
+            var instance = ModelReaderWriter.Read(new BinaryData("{}"), type, options)!;
+            var first = (IList<string>)type.GetProperty("First")!.GetValue(instance)!;
+            var second = (IDictionary<string, string>)type.GetProperty("Second")!.GetValue(instance)!;
+            Assert.That(first, Is.Not.Null);
+            Assert.That(second, Is.Not.Null);
+            using (var before = JsonDocument.Parse(ModelReaderWriter.Write(instance, options)))
+                Assert.That(before.RootElement.TryGetProperty("collectionProperties", out _), Is.False);
+            second.Add("key", "value");
+            first.Add("item");
+            Assert.That(type.GetProperty("First")!.GetValue(instance), Is.SameAs(first));
+            Assert.That(type.GetProperty("Second")!.GetValue(instance), Is.SameAs(second));
+            using var after = JsonDocument.Parse(ModelReaderWriter.Write(instance, options));
+            var properties = after.RootElement.GetProperty("collectionProperties");
+            Assert.That(properties.GetProperty("first")[0].GetString(), Is.EqualTo("item"));
+            Assert.That(properties.GetProperty("second").GetProperty("key").GetString(), Is.EqualTo("value"));
+        }
+
+        [Test]
+        public void CompatibilityCollectionSetterPreservesOtherCachedCollection()
+        {
+            const InputModelTypeUsage usage = InputModelTypeUsage.Input | InputModelTypeUsage.Output | InputModelTypeUsage.Json;
+            var strategy = InputFactory.Model("TestUpdateRunStrategy", usage: usage, properties:
+                [InputFactory.Property("stages", InputFactory.Array(InputPrimitiveType.String), isRequired: true)]);
+            var properties = InputFactory.Model("TestUpdateRunProperties", usage: usage, properties:
+                [InputFactory.Property("items", InputFactory.Array(InputPrimitiveType.String)),
+                 InputFactory.Property("strategy", strategy)]);
+            var wrapper = InputFactory.Property("properties", properties);
+            Flatten(wrapper);
+            var input = InputFactory.Model("TestUpdateRunData", usage: usage, properties: [wrapper]);
+            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [input, properties, strategy]);
+            var model = plugin.Object.TypeFactory.CreateModel(input)!;
+            var previous = new ContractView(model.Name);
+            previous.ContractProperties =
+            [
+                new PropertyProvider(null, MethodSignatureModifiers.Public, typeof(IList<string>), "StrategyStages",
+                    new AutoPropertyBody(true), previous)
+            ];
+            ModelTestHelper.SetLastContractView(model, previous);
+            Visit(model);
+            var type = Compile(plugin.Object).GetType("Samples.Models.TestUpdateRunData")!;
+            var instance = Activator.CreateInstance(type)!;
+            var items = (IList<string>)type.GetProperty("Items")!.GetValue(instance)!;
+            var stages = type.GetProperty("StrategyStages")!;
+            Assert.That(stages.SetMethod, Is.Not.Null);
+            stages.SetValue(instance, new List<string> { "stage" });
+            items.Add("item");
+            using var json = JsonDocument.Parse(ModelReaderWriter.Write(instance, new ModelReaderWriterOptions("W")));
+            var serialized = json.RootElement.GetProperty("properties");
+            Assert.That(serialized.GetProperty("items")[0].GetString(), Is.EqualTo("item"));
+            Assert.That(serialized.GetProperty("strategy").GetProperty("stages")[0].GetString(), Is.EqualTo("stage"));
+        }
+
+        [Test]
+        public void FlattenedReadOnlyMemoryPropertyDoesNotEmitOptionalIsCollectionDefined()
+        {
+            const InputModelTypeUsage usage = InputModelTypeUsage.Output | InputModelTypeUsage.Json;
+            var vector = new InputArrayType("EmbeddingVector", "Azure.Core.EmbeddingVector", InputPrimitiveType.Float32);
+            var inner = InputFactory.Model("VectorProperties", usage: usage, properties:
+                [InputFactory.Property("vector", vector)]);
+            var wrapper = InputFactory.Property("vectorProperties", inner);
+            Flatten(wrapper);
+            var input = InputFactory.Model("VectorContent", usage: usage, properties: [wrapper]);
+            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [input, inner]);
+            var model = plugin.Object.TypeFactory.CreateModel(input)!;
+            Visit(model);
+            var rendered = plugin.Object.GetWriter(model).Write().Content;
+            Assert.That(rendered, Does.Not.Contain("IsCollectionDefined"));
+            Assert.That(rendered, Does.Not.Contain("_flattenedVectorPropertiesCandidate"));
+        }
+
+        [Test]
+        public void WireReadOnlyCollectionRetainsWireSerializationPolicy()
+        {
+            const InputModelTypeUsage usage = InputModelTypeUsage.Input | InputModelTypeUsage.Output | InputModelTypeUsage.Json;
+            var inner = InputFactory.Model("CollectionProperties", usage: usage, properties:
+                [InputFactory.Property("items", InputFactory.Array(InputPrimitiveType.String), isReadOnly: true)]);
+            var wrapper = InputFactory.Property("collectionProperties", inner);
+            Flatten(wrapper);
+            var input = InputFactory.Model("CollectionContent", usage: usage, properties: [wrapper]);
+            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [input, inner]);
+            var model = plugin.Object.TypeFactory.CreateModel(input)!;
+            Visit(model);
+            var type = Compile(plugin.Object).GetType("Samples.Models.CollectionContent")!;
+            var instance = ModelReaderWriter.Read(new BinaryData("""{"collectionProperties":{"items":["existing"]}}"""),
+                type, new ModelReaderWriterOptions("J"))!;
+            using var json = JsonDocument.Parse(ModelReaderWriter.Write(instance, new ModelReaderWriterOptions("W")));
+            Assert.That(json.RootElement.GetProperty("collectionProperties").TryGetProperty("items", out _), Is.False);
+        }
+
+        [Test]
+        public void OptionalWritableFlattenedCollectionReadDoesNotMaterializeWrapper()
+        {
+            const InputModelTypeUsage usage = InputModelTypeUsage.Input | InputModelTypeUsage.Output | InputModelTypeUsage.Json;
+            var inner = InputFactory.Model("CollectionProperties", usage: usage, properties:
+                [InputFactory.Property("items", InputFactory.Array(InputPrimitiveType.String)),
+                 InputFactory.Property("label", InputPrimitiveType.String)]);
+            var wrapper = InputFactory.Property("collectionProperties", inner);
+            Flatten(wrapper);
+            var input = InputFactory.Model("CollectionContent", usage: usage, properties: [wrapper]);
+            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [input, inner]);
+            var model = plugin.Object.TypeFactory.CreateModel(input)!;
+            Visit(model);
+            var type = Compile(plugin.Object).GetType("Samples.Models.CollectionContent")!;
+            var instance = Activator.CreateInstance(type)!;
+            var options = new ModelReaderWriterOptions("W");
+            using (var before = JsonDocument.Parse(ModelReaderWriter.Write(instance, options)))
+                Assert.That(before.RootElement.TryGetProperty("collectionProperties", out _), Is.False);
+
+            var items = (IList<string>)type.GetProperty("Items")!.GetValue(instance)!;
+            Assert.That(type.GetProperty("Items")!.GetValue(instance), Is.SameAs(items));
+            using (var afterRead = JsonDocument.Parse(ModelReaderWriter.Write(instance, options)))
+                Assert.That(afterRead.RootElement.TryGetProperty("collectionProperties", out _), Is.False);
+
+            type.GetProperty("Label")!.SetValue(instance, "label");
+            items.Add("item");
+            using var afterMutation = JsonDocument.Parse(ModelReaderWriter.Write(instance, options));
+            var properties = afterMutation.RootElement.GetProperty("collectionProperties");
+            Assert.That(properties.GetProperty("label").GetString(), Is.EqualTo("label"));
+            Assert.That(properties.GetProperty("items")[0].GetString(), Is.EqualTo("item"));
+        }
+
+        [Test]
+        public void FlattenedCollectionPreservesRequiredSiblingAssignedAfterRead()
+        {
+            const InputModelTypeUsage usage = InputModelTypeUsage.Input | InputModelTypeUsage.Output | InputModelTypeUsage.Json;
+            var inner = InputFactory.Model("CollectionProperties", usage: usage, properties:
+                [InputFactory.Property("name", InputPrimitiveType.String, isRequired: true),
+                 InputFactory.Property("items", InputFactory.Array(InputPrimitiveType.String))]);
+            var wrapper = InputFactory.Property("collectionProperties", inner);
+            Flatten(wrapper);
+            var input = InputFactory.Model("CollectionContent", usage: usage, properties: [wrapper]);
+            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [input, inner]);
+            var model = plugin.Object.TypeFactory.CreateModel(input)!;
+            Visit(model);
+            var type = Compile(plugin.Object).GetType("Samples.Models.CollectionContent")!;
+            var options = new ModelReaderWriterOptions("J");
+            var instance = ModelReaderWriter.Read(new BinaryData("{}"), type, options)!;
+            var items = (IList<string>)type.GetProperty("Items")!.GetValue(instance)!;
+            Assert.That(items, Is.Not.Null);
+            using (var before = JsonDocument.Parse(ModelReaderWriter.Write(instance, options)))
+                Assert.That(before.RootElement.TryGetProperty("collectionProperties", out _), Is.False);
+            type.GetProperty("Name")!.SetValue(instance, "required-value");
+            items.Add("item");
+            using var after = JsonDocument.Parse(ModelReaderWriter.Write(instance, options));
+            var properties = after.RootElement.GetProperty("collectionProperties");
+            Assert.That(properties.GetProperty("name").GetString(), Is.EqualTo("required-value"));
+            Assert.That(properties.GetProperty("items")[0].GetString(), Is.EqualTo("item"));
+        }
+
+        [Test]
+        public void ReplacingOptionalWrapperDoesNotRestoreOldCandidate()
+        {
+            var (plugin, model) = CreateCollectionWrapperModel(safeFlatten: false, dictionary: false, wrapperRequired: false);
+            Visit(model);
+            var type = Compile(plugin.Object).GetType("Samples.Models.CollectionContent")!;
+            var instance = Activator.CreateInstance(type)!;
+            var items = (IList<string>)type.GetProperty("Items")!.GetValue(instance)!;
+            items.Add("item");
+            var wrapper = type.GetProperty("CollectionProperties", BindingFlags.Instance | BindingFlags.NonPublic)!;
+            wrapper.SetValue(instance, null);
+            using var json = JsonDocument.Parse(ModelReaderWriter.Write(instance, new ModelReaderWriterOptions("W")));
+            Assert.That(json.RootElement.TryGetProperty("collectionProperties", out _), Is.False);
+        }
+
+        [Test]
+        public void PresentOutputFlattenedCollectionPreservesState(
+            [Values] bool safeFlatten, [Values] bool dictionary, [Values("J", "W")] string format)
+        {
+            const InputModelTypeUsage usage = InputModelTypeUsage.Output | InputModelTypeUsage.Json;
+            InputType collectionType = dictionary
+                ? new InputDictionaryType("dictionary", InputPrimitiveType.String, InputPrimitiveType.String)
+                : InputFactory.Array(InputPrimitiveType.String);
+            var inner = InputFactory.Model("CollectionProperties", usage: usage, properties:
+                [InputFactory.Property("items", collectionType)]);
+            var wrapper = InputFactory.Property("collectionProperties", inner);
+            if (!safeFlatten)
+            {
+                Flatten(wrapper);
+            }
+            var input = InputFactory.Model("CollectionContent", usage: usage, properties: [wrapper]);
+            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [input, inner]);
+            var model = plugin.Object.TypeFactory.CreateModel(input)!;
+            Visit(model);
+            var type = Compile(plugin.Object).GetType("Samples.Models.CollectionContent")!;
+            var property = type.GetProperty(safeFlatten ? "CollectionItems" : "Items")!;
+            var options = new ModelReaderWriterOptions(format);
+            var populated = dictionary
+                ? """{"collectionProperties":{"items":{"existing":"value"}}}"""
+                : """{"collectionProperties":{"items":["existing"]}}""";
+            foreach (var payload in new[] { """{"collectionProperties":{}}""", populated })
+            {
+                var instance = ModelReaderWriter.Read(new BinaryData(payload), type, options)!;
+                var collection = property.GetValue(instance);
+                Assert.That(collection, Is.Not.Null, payload);
+                Assert.That(property.GetValue(instance), Is.SameAs(collection), payload);
+                if (dictionary)
+                {
+                    ((IDictionary<string, string>)collection!).Add("new", "added");
+                }
+                else
+                {
+                    ((IList<string>)collection!).Add("added");
+                }
+                using var output = JsonDocument.Parse(ModelReaderWriter.Write(instance, options));
+                var items = output.RootElement.GetProperty("collectionProperties").GetProperty("items");
+                if (dictionary)
+                {
+                    Assert.That(items.GetProperty("new").GetString(), Is.EqualTo("added"));
+                    if (payload == populated)
+                        Assert.That(items.GetProperty("existing").GetString(), Is.EqualTo("value"));
+                }
+                else
+                {
+                    Assert.That(items[items.GetArrayLength() - 1].GetString(), Is.EqualTo("added"));
+                    if (payload == populated)
+                        Assert.That(items[0].GetString(), Is.EqualTo("existing"));
+                }
+            }
+        }
+
+        [Test]
+        public void OptionalReadOnlyFlattenedCollectionFromFactoryIsNotNull(
+            [Values] bool safeFlatten, [Values] bool dictionary, [Values("J", "W")] string format)
+        {
+            const InputModelTypeUsage usage = InputModelTypeUsage.Output | InputModelTypeUsage.Json;
+            InputType collectionType = dictionary
+                ? new InputDictionaryType("dictionary", InputPrimitiveType.String, InputPrimitiveType.String)
+                : InputFactory.Array(InputPrimitiveType.String);
+            var inner = InputFactory.Model("CollectionProperties", usage: usage, properties:
+                [InputFactory.Property("items", collectionType)]);
+            var wrapper = InputFactory.Property("collectionProperties", inner);
+            if (!safeFlatten)
+                Flatten(wrapper);
+            var input = InputFactory.Model("CollectionContent", usage: usage, properties: [wrapper]);
+            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [input, inner],
+                configurationJson: """{"package-name":"Samples"}""");
+            var model = plugin.Object.TypeFactory.CreateModel(input)!;
+            Visit(model);
+            var factory = plugin.Object.OutputLibrary.TypeProviders.OfType<ModelFactoryProvider>().Single();
+            var assembly = Compile(plugin.Object, includeFactory: true);
+            var method = assembly.GetType(factory.Type.FullyQualifiedName)!.GetMethod("CollectionContent")!;
+            var instance = method.Invoke(null, method.GetParameters().Select(_ => Type.Missing).ToArray())!;
+
+            var property = instance.GetType().GetProperty(safeFlatten ? "CollectionItems" : "Items")!;
+            var items = property.GetValue(instance);
+            Assert.That(items, Is.Not.Null);
+            Assert.That(property.GetValue(instance), Is.SameAs(items));
+            var options = new ModelReaderWriterOptions(format);
+            using (var before = JsonDocument.Parse(ModelReaderWriter.Write(instance, options)))
+                Assert.That(before.RootElement.TryGetProperty("collectionProperties", out _), Is.False);
+            if (dictionary)
+                ((IDictionary<string, string>)items!).Add("key", "value");
+            else
+                ((IList<string>)items!).Add("value");
+            using var after = JsonDocument.Parse(ModelReaderWriter.Write(instance, options));
+            var serializedItems = after.RootElement.GetProperty("collectionProperties").GetProperty("items");
+            Assert.That(dictionary ? serializedItems.GetProperty("key").GetString() : serializedItems[0].GetString(), Is.EqualTo("value"));
+        }
+
         // Regression for #63717: a required, getter-only outer wrapper must not
         // hide the mutable collection exposed by the inner model's lazy getter.
         [Test]
@@ -94,8 +506,8 @@ namespace Azure.Generator.Mgmt.Tests
             var model = plugin.Object.TypeFactory.CreateModel(input)!;
             Visit(model);
 
-            var wrapperBody = (AutoPropertyBody)model.Properties.Single(p => p.Name == "ReprotectProperties").Body;
-            Assert.That(wrapperBody.InitializationExpression is not null, Is.EqualTo(wrapperRequired));
+            var wrapperBody = model.Properties.Single(p => p.Name == "ReprotectProperties").Body;
+            Assert.That(wrapperBody is AutoPropertyBody { InitializationExpression: not null }, Is.EqualTo(wrapperRequired));
             var assembly = Compile(plugin.Object);
             var outerType = assembly.GetType("Samples.Models.DrillRunReprotectContent")!;
             var innerType = assembly.GetType("Samples.Models.ReprotectContent")!;

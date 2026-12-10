@@ -18,6 +18,8 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private OptionalFlattenPropertyType _flattenedOptionalFlattenPropertyActual;
+        private OptionalFlattenPropertyType _flattenedOptionalFlattenPropertyCandidate;
 
         /// <summary> Initializes a new instance of <see cref="BarSettingsResourceData"/>. </summary>
         /// <param name="propertyLeft"> enabled. </param>
@@ -98,7 +100,29 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
         /// getters initialize the nested collection wrapper instead of returning null.
         /// </summary>
         [WirePath("optionalFlattenProperty")]
-        internal OptionalFlattenPropertyType OptionalFlattenProperty { get; set; }
+        internal OptionalFlattenPropertyType OptionalFlattenProperty
+        {
+            get
+            {
+                if (_flattenedOptionalFlattenPropertyActual is not null)
+                {
+                    return _flattenedOptionalFlattenPropertyActual;
+                }
+                if (_flattenedOptionalFlattenPropertyCandidate is not null && _flattenedOptionalFlattenPropertyCandidate.RandomCollectionProp is not null && Optional.IsCollectionDefined(_flattenedOptionalFlattenPropertyCandidate.RandomCollectionProp))
+                {
+                    return _flattenedOptionalFlattenPropertyCandidate;
+                }
+                return null;
+            }
+            set
+            {
+                if (!ReferenceEquals(value, _flattenedOptionalFlattenPropertyCandidate))
+                {
+                    _flattenedOptionalFlattenPropertyCandidate = null;
+                }
+                _flattenedOptionalFlattenPropertyActual = value;
+            }
+        }
 
         /// <summary> Gets or sets the DiscriminatorProperty. </summary>
         [WirePath("discriminatorProperty")]
@@ -250,9 +274,9 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
             {
                 if (OptionalFlattenProperty is null)
                 {
-                    OptionalFlattenProperty = new OptionalFlattenPropertyType();
+                    _flattenedOptionalFlattenPropertyCandidate ??= new OptionalFlattenPropertyType();
                 }
-                return OptionalFlattenProperty.RandomCollectionProp;
+                return OptionalFlattenProperty is null ? _flattenedOptionalFlattenPropertyCandidate.RandomCollectionProp : OptionalFlattenProperty.RandomCollectionProp;
             }
         }
     }

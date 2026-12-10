@@ -19,6 +19,8 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
     {
         [Experimental("SCME0001")]
         private JsonPatch _patch;
+        private ApplicationProfile _flattenedApplicationProfileActual;
+        private ApplicationProfile _flattenedApplicationProfileCandidate;
 
         /// <summary> Initializes a new instance of <see cref="VmProfile"/>. </summary>
 #pragma warning disable SCME0001 // Type is for evaluation purposes only and is subject to change or removal in future updates.
@@ -48,7 +50,29 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
 
         /// <summary> Application profile. </summary>
         [WirePath("applicationProfile")]
-        internal ApplicationProfile ApplicationProfile { get; set; }
+        internal ApplicationProfile ApplicationProfile
+        {
+            get
+            {
+                if (_flattenedApplicationProfileActual is not null)
+                {
+                    return _flattenedApplicationProfileActual;
+                }
+                if (_flattenedApplicationProfileCandidate is not null && _flattenedApplicationProfileCandidate.GalleryApplications is not null && Optional.IsCollectionDefined(_flattenedApplicationProfileCandidate.GalleryApplications))
+                {
+                    return _flattenedApplicationProfileCandidate;
+                }
+                return null;
+            }
+            set
+            {
+                if (!ReferenceEquals(value, _flattenedApplicationProfileCandidate))
+                {
+                    _flattenedApplicationProfileCandidate = null;
+                }
+                _flattenedApplicationProfileActual = value;
+            }
+        }
 
         /// <summary> Specifies the gallery applications that should be made available. </summary>
         [WirePath("applicationProfile.galleryApplications")]
@@ -58,9 +82,9 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
             {
                 if (ApplicationProfile is null)
                 {
-                    ApplicationProfile = new ApplicationProfile();
+                    _flattenedApplicationProfileCandidate ??= new ApplicationProfile();
                 }
-                return ApplicationProfile.GalleryApplications;
+                return ApplicationProfile is null ? _flattenedApplicationProfileCandidate.GalleryApplications : ApplicationProfile.GalleryApplications;
             }
         }
     }

@@ -560,7 +560,7 @@ namespace Azure.Generator.Mgmt.Tests
             }
 
             var renderedProperties = new TypeProviderWriter(propertiesProvider!).Write().Content;
-            Assert.That(renderedProperties, Does.Not.Match(@"set\s*\{"));
+            Assert.That(propertiesProvider!.Properties.Single(p => p.Name == "StrategyStages").Body.HasSetter, Is.False);
             Assert.That(renderedProperties, Does.Not.Contain("Strategy = new global::Samples.Models.TestUpdateRunStrategy(value)"));
         }
 

@@ -16,6 +16,8 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private Prediction _flattenedPredictionActual;
+        private Prediction _flattenedPredictionCandidate;
 
         /// <summary> Initializes a new instance of <see cref="JooProperties"/>. </summary>
         /// <param name="name"></param>
@@ -42,9 +44,31 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         [WirePath("name")]
         public string Name { get; set; }
 
-        /// <summary> Gets the Prediction. </summary>
+        /// <summary> Gets or sets the Prediction. </summary>
         [WirePath("prediction")]
-        internal Prediction Prediction { get; }
+        internal Prediction Prediction
+        {
+            get
+            {
+                if (_flattenedPredictionActual is not null)
+                {
+                    return _flattenedPredictionActual;
+                }
+                if (_flattenedPredictionCandidate is not null && _flattenedPredictionCandidate.PredictionInputHistoricalData is not null && Optional.IsCollectionDefined(_flattenedPredictionCandidate.PredictionInputHistoricalData))
+                {
+                    return _flattenedPredictionCandidate;
+                }
+                return null;
+            }
+            private set
+            {
+                if (!ReferenceEquals(value, _flattenedPredictionCandidate))
+                {
+                    _flattenedPredictionCandidate = null;
+                }
+                _flattenedPredictionActual = value;
+            }
+        }
 
         /// <summary> Gets the HistoricalData. </summary>
         [WirePath("prediction.predictionInput.historicalData")]
@@ -52,7 +76,11 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         {
             get
             {
-                return Prediction is null ? default : Prediction.PredictionInputHistoricalData;
+                if (Prediction is null)
+                {
+                    _flattenedPredictionCandidate ??= new Prediction();
+                }
+                return Prediction is null ? _flattenedPredictionCandidate.PredictionInputHistoricalData : Prediction.PredictionInputHistoricalData;
             }
         }
     }

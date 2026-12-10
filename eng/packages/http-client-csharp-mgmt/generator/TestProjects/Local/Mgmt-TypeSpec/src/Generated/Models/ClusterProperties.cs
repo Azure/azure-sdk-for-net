@@ -16,6 +16,8 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private MaintenanceConfiguration _flattenedMaintenanceConfigurationActual;
+        private MaintenanceConfiguration _flattenedMaintenanceConfigurationCandidate;
 
         /// <summary> Initializes a new instance of <see cref="ClusterProperties"/>. </summary>
         public ClusterProperties()
@@ -76,7 +78,29 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         /// This nested object was missing in the factory constructor call.
         /// </summary>
         [WirePath("maintenanceConfiguration")]
-        internal MaintenanceConfiguration MaintenanceConfiguration { get; set; }
+        internal MaintenanceConfiguration MaintenanceConfiguration
+        {
+            get
+            {
+                if (_flattenedMaintenanceConfigurationActual is not null)
+                {
+                    return _flattenedMaintenanceConfigurationActual;
+                }
+                if (_flattenedMaintenanceConfigurationCandidate is not null && _flattenedMaintenanceConfigurationCandidate.MaintenanceWindows is not null && Optional.IsCollectionDefined(_flattenedMaintenanceConfigurationCandidate.MaintenanceWindows))
+                {
+                    return _flattenedMaintenanceConfigurationCandidate;
+                }
+                return null;
+            }
+            set
+            {
+                if (!ReferenceEquals(value, _flattenedMaintenanceConfigurationCandidate))
+                {
+                    _flattenedMaintenanceConfigurationCandidate = null;
+                }
+                _flattenedMaintenanceConfigurationActual = value;
+            }
+        }
 
         /// <summary> DNS name of the cluster endpoint. </summary>
         [WirePath("hostName")]
@@ -128,9 +152,9 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
             {
                 if (MaintenanceConfiguration is null)
                 {
-                    MaintenanceConfiguration = new MaintenanceConfiguration();
+                    _flattenedMaintenanceConfigurationCandidate ??= new MaintenanceConfiguration();
                 }
-                return MaintenanceConfiguration.MaintenanceWindows;
+                return MaintenanceConfiguration is null ? _flattenedMaintenanceConfigurationCandidate.MaintenanceWindows : MaintenanceConfiguration.MaintenanceWindows;
             }
         }
     }
