@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.DomainRegistration
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DomainProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="AppServiceDomainData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -43,7 +45,22 @@ namespace Azure.ResourceManager.DomainRegistration
         }
 
         /// <summary> Domain resource specific properties. </summary>
-        internal DomainProperties Properties { get; set; }
+        internal DomainProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.NameServers is not null && Optional.IsCollectionDefined(_flattenedProperties.NameServers) || _flattenedProperties.ManagedHostNames is not null && Optional.IsCollectionDefined(_flattenedProperties.ManagedHostNames) || _flattenedProperties.DomainNotRenewableReasons is not null && Optional.IsCollectionDefined(_flattenedProperties.DomainNotRenewableReasons)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Kind of resource. </summary>
         public string Kind { get; set; }
@@ -57,6 +74,10 @@ namespace Azure.ResourceManager.DomainRegistration
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DomainProperties();
@@ -74,6 +95,10 @@ namespace Azure.ResourceManager.DomainRegistration
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DomainProperties();
@@ -91,6 +116,10 @@ namespace Azure.ResourceManager.DomainRegistration
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DomainProperties();
@@ -108,6 +137,10 @@ namespace Azure.ResourceManager.DomainRegistration
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DomainProperties();
@@ -139,11 +172,8 @@ namespace Azure.ResourceManager.DomainRegistration
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DomainProperties();
-                }
-                return Properties.NameServers;
+                _flattenedProperties ??= new DomainProperties();
+                return _flattenedProperties.NameServers;
             }
         }
 
@@ -156,6 +186,10 @@ namespace Azure.ResourceManager.DomainRegistration
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DomainProperties();
@@ -200,6 +234,10 @@ namespace Azure.ResourceManager.DomainRegistration
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DomainProperties();
@@ -222,11 +260,8 @@ namespace Azure.ResourceManager.DomainRegistration
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DomainProperties();
-                }
-                return Properties.ManagedHostNames;
+                _flattenedProperties ??= new DomainProperties();
+                return _flattenedProperties.ManagedHostNames;
             }
         }
 
@@ -239,6 +274,10 @@ namespace Azure.ResourceManager.DomainRegistration
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DomainProperties();
@@ -252,11 +291,8 @@ namespace Azure.ResourceManager.DomainRegistration
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DomainProperties();
-                }
-                return Properties.DomainNotRenewableReasons;
+                _flattenedProperties ??= new DomainProperties();
+                return _flattenedProperties.DomainNotRenewableReasons;
             }
         }
 
@@ -269,6 +305,10 @@ namespace Azure.ResourceManager.DomainRegistration
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DomainProperties();
@@ -286,6 +326,10 @@ namespace Azure.ResourceManager.DomainRegistration
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DomainProperties();
@@ -303,6 +347,10 @@ namespace Azure.ResourceManager.DomainRegistration
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DomainProperties();
@@ -320,6 +368,10 @@ namespace Azure.ResourceManager.DomainRegistration
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DomainProperties();

@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.Dns
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DnssecProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="DnssecConfigData"/>. </summary>
         internal DnssecConfigData()
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.Dns
         }
 
         /// <summary> The DNSSEC properties. </summary>
-        internal DnssecProperties Properties { get; }
+        internal DnssecProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.SigningKeys is not null && Optional.IsCollectionDefined(_flattenedProperties.SigningKeys))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The etag of the DNSSEC configuration. </summary>
         public ETag? ETag { get; }
@@ -60,7 +77,8 @@ namespace Azure.ResourceManager.Dns
         {
             get
             {
-                return Properties is null ? default : Properties.SigningKeys;
+                _flattenedProperties ??= new DnssecProperties();
+                return _flattenedProperties.SigningKeys;
             }
         }
     }

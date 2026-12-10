@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.DnsResolver;
 
 namespace Azure.ResourceManager.DnsResolver.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.DnsResolver.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ForwardingRulePatchProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="DnsForwardingRulePatch"/>. </summary>
         public DnsForwardingRulePatch()
@@ -31,18 +34,30 @@ namespace Azure.ResourceManager.DnsResolver.Models
         }
 
         /// <summary> Updatable properties of the forwarding rule. </summary>
-        internal ForwardingRulePatchProperties Properties { get; set; }
+        internal ForwardingRulePatchProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.TargetDnsServers is not null && Optional.IsCollectionDefined(_flattenedProperties.TargetDnsServers) || _flattenedProperties.Metadata is not null && Optional.IsCollectionDefined(_flattenedProperties.Metadata)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> DNS servers to forward the DNS query to. </summary>
         public IList<TargetDnsServer> TargetDnsServers
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ForwardingRulePatchProperties();
-                }
-                return Properties.TargetDnsServers;
+                _flattenedProperties ??= new ForwardingRulePatchProperties();
+                return _flattenedProperties.TargetDnsServers;
             }
         }
 
@@ -51,11 +66,8 @@ namespace Azure.ResourceManager.DnsResolver.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ForwardingRulePatchProperties();
-                }
-                return Properties.Metadata;
+                _flattenedProperties ??= new ForwardingRulePatchProperties();
+                return _flattenedProperties.Metadata;
             }
         }
 
@@ -68,6 +80,10 @@ namespace Azure.ResourceManager.DnsResolver.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ForwardingRulePatchProperties();

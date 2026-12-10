@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.EdgeOrder;
 
 namespace Azure.ResourceManager.EdgeOrder.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.EdgeOrder.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ChildConfigurationProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="EdgeOrderChildConfiguration"/>. </summary>
         internal EdgeOrderChildConfiguration()
@@ -31,7 +34,22 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         }
 
         /// <summary> Properties of child configuration. </summary>
-        internal ChildConfigurationProperties Properties { get; }
+        internal ChildConfigurationProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Specifications is not null && Optional.IsCollectionDefined(_flattenedProperties.Specifications) || _flattenedProperties.ChildConfigurationTypes is not null && Optional.IsCollectionDefined(_flattenedProperties.ChildConfigurationTypes) || _flattenedProperties.GroupedChildConfigurations is not null && Optional.IsCollectionDefined(_flattenedProperties.GroupedChildConfigurations) || _flattenedProperties.SupportedTermCommitmentDurations is not null && Optional.IsCollectionDefined(_flattenedProperties.SupportedTermCommitmentDurations) || _flattenedProperties.FilterableProperties is not null && Optional.IsCollectionDefined(_flattenedProperties.FilterableProperties) || _flattenedProperties.ImageInformation is not null && Optional.IsCollectionDefined(_flattenedProperties.ImageInformation)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Child configuration type. </summary>
         public EdgeOrderChildConfigurationType? ChildConfigurationType
@@ -74,7 +92,8 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         {
             get
             {
-                return Properties is null ? default : Properties.Specifications;
+                _flattenedProperties ??= new ChildConfigurationProperties();
+                return _flattenedProperties.Specifications;
             }
         }
 
@@ -101,7 +120,8 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         {
             get
             {
-                return Properties is null ? default : Properties.ChildConfigurationTypes;
+                _flattenedProperties ??= new ChildConfigurationProperties();
+                return _flattenedProperties.ChildConfigurationTypes;
             }
         }
 
@@ -110,7 +130,8 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         {
             get
             {
-                return Properties is null ? default : Properties.GroupedChildConfigurations;
+                _flattenedProperties ??= new ChildConfigurationProperties();
+                return _flattenedProperties.GroupedChildConfigurations;
             }
         }
 
@@ -119,7 +140,8 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         {
             get
             {
-                return Properties is null ? default : Properties.SupportedTermCommitmentDurations;
+                _flattenedProperties ??= new ChildConfigurationProperties();
+                return _flattenedProperties.SupportedTermCommitmentDurations;
             }
         }
 
@@ -128,7 +150,8 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         {
             get
             {
-                return Properties is null ? default : Properties.FilterableProperties;
+                _flattenedProperties ??= new ChildConfigurationProperties();
+                return _flattenedProperties.FilterableProperties;
             }
         }
 
@@ -155,7 +178,8 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         {
             get
             {
-                return Properties is null ? default : Properties.ImageInformation;
+                _flattenedProperties ??= new ChildConfigurationProperties();
+                return _flattenedProperties.ImageInformation;
             }
         }
 

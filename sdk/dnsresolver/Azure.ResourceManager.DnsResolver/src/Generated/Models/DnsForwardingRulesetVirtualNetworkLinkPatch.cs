@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.DnsResolver;
 
 namespace Azure.ResourceManager.DnsResolver.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.DnsResolver.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private VirtualNetworkLinkPatchProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="DnsForwardingRulesetVirtualNetworkLinkPatch"/>. </summary>
         public DnsForwardingRulesetVirtualNetworkLinkPatch()
@@ -31,18 +34,30 @@ namespace Azure.ResourceManager.DnsResolver.Models
         }
 
         /// <summary> Updatable properties of the virtual network link. </summary>
-        internal VirtualNetworkLinkPatchProperties Properties { get; set; }
+        internal VirtualNetworkLinkPatchProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Metadata is not null && Optional.IsCollectionDefined(_flattenedProperties.Metadata))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Metadata attached to the virtual network link. </summary>
         public IDictionary<string, string> Metadata
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VirtualNetworkLinkPatchProperties();
-                }
-                return Properties.Metadata;
+                _flattenedProperties ??= new VirtualNetworkLinkPatchProperties();
+                return _flattenedProperties.Metadata;
             }
         }
     }

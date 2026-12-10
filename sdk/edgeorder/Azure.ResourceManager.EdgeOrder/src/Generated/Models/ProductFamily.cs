@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.EdgeOrder;
 
 namespace Azure.ResourceManager.EdgeOrder.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.EdgeOrder.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ProductFamilyProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ProductFamily"/>. </summary>
         internal ProductFamily()
@@ -31,7 +34,22 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         }
 
         /// <summary> Properties of product family. </summary>
-        internal ProductFamilyProperties Properties { get; }
+        internal ProductFamilyProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.ImageInformation is not null && Optional.IsCollectionDefined(_flattenedProperties.ImageInformation) || _flattenedProperties.FilterableProperties is not null && Optional.IsCollectionDefined(_flattenedProperties.FilterableProperties) || _flattenedProperties.ProductLines is not null && Optional.IsCollectionDefined(_flattenedProperties.ProductLines) || _flattenedProperties.ResourceProviderDetailsList is not null && Optional.IsCollectionDefined(_flattenedProperties.ResourceProviderDetailsList)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Display Name for the product system. </summary>
         public string DisplayName
@@ -56,7 +74,8 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         {
             get
             {
-                return Properties is null ? default : Properties.ImageInformation;
+                _flattenedProperties ??= new ProductFamilyProperties();
+                return _flattenedProperties.ImageInformation;
             }
         }
 
@@ -101,7 +120,8 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         {
             get
             {
-                return Properties is null ? default : Properties.FilterableProperties;
+                _flattenedProperties ??= new ProductFamilyProperties();
+                return _flattenedProperties.FilterableProperties;
             }
         }
 
@@ -110,7 +130,8 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         {
             get
             {
-                return Properties is null ? default : Properties.ProductLines;
+                _flattenedProperties ??= new ProductFamilyProperties();
+                return _flattenedProperties.ProductLines;
             }
         }
 
@@ -119,7 +140,8 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         {
             get
             {
-                return Properties is null ? default : Properties.ResourceProviderDetailsList;
+                _flattenedProperties ??= new ProductFamilyProperties();
+                return _flattenedProperties.ResourceProviderDetailsList;
             }
         }
     }

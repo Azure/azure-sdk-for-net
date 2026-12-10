@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.DomainServices
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private OuContainerProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="OuContainerData"/>. </summary>
         internal OuContainerData()
@@ -46,7 +48,22 @@ namespace Azure.ResourceManager.DomainServices
         }
 
         /// <summary> OuContainer properties. </summary>
-        internal OuContainerProperties Properties { get; }
+        internal OuContainerProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Accounts is not null && Optional.IsCollectionDefined(_flattenedProperties.Accounts))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Resource tags. </summary>
         public IDictionary<string, string> Tags { get; }
@@ -98,7 +115,8 @@ namespace Azure.ResourceManager.DomainServices
         {
             get
             {
-                return Properties is null ? default : Properties.Accounts;
+                _flattenedProperties ??= new OuContainerProperties();
+                return _flattenedProperties.Accounts;
             }
         }
 

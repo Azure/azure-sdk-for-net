@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.DomainRegistration.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DomainPatchResourceProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="AppServiceDomainPatch"/>. </summary>
         public AppServiceDomainPatch()
@@ -43,7 +45,22 @@ namespace Azure.ResourceManager.DomainRegistration.Models
         }
 
         /// <summary> DomainPatchResource resource specific properties. </summary>
-        internal DomainPatchResourceProperties Properties { get; set; }
+        internal DomainPatchResourceProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.NameServers is not null && Optional.IsCollectionDefined(_flattenedProperties.NameServers) || _flattenedProperties.ManagedHostNames is not null && Optional.IsCollectionDefined(_flattenedProperties.ManagedHostNames) || _flattenedProperties.DomainNotRenewableReasons is not null && Optional.IsCollectionDefined(_flattenedProperties.DomainNotRenewableReasons)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Kind of resource. </summary>
         public string Kind { get; set; }
@@ -110,11 +127,8 @@ namespace Azure.ResourceManager.DomainRegistration.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DomainPatchResourceProperties();
-                }
-                return Properties.NameServers;
+                _flattenedProperties ??= new DomainPatchResourceProperties();
+                return _flattenedProperties.NameServers;
             }
         }
 
@@ -127,6 +141,10 @@ namespace Azure.ResourceManager.DomainRegistration.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DomainPatchResourceProperties();
@@ -171,6 +189,10 @@ namespace Azure.ResourceManager.DomainRegistration.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DomainPatchResourceProperties();
@@ -193,11 +215,8 @@ namespace Azure.ResourceManager.DomainRegistration.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DomainPatchResourceProperties();
-                }
-                return Properties.ManagedHostNames;
+                _flattenedProperties ??= new DomainPatchResourceProperties();
+                return _flattenedProperties.ManagedHostNames;
             }
         }
 
@@ -215,11 +234,8 @@ namespace Azure.ResourceManager.DomainRegistration.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DomainPatchResourceProperties();
-                }
-                return Properties.DomainNotRenewableReasons;
+                _flattenedProperties ??= new DomainPatchResourceProperties();
+                return _flattenedProperties.DomainNotRenewableReasons;
             }
         }
 
@@ -232,6 +248,10 @@ namespace Azure.ResourceManager.DomainRegistration.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DomainPatchResourceProperties();
@@ -249,6 +269,10 @@ namespace Azure.ResourceManager.DomainRegistration.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DomainPatchResourceProperties();
@@ -266,6 +290,10 @@ namespace Azure.ResourceManager.DomainRegistration.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DomainPatchResourceProperties();
@@ -283,6 +311,10 @@ namespace Azure.ResourceManager.DomainRegistration.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DomainPatchResourceProperties();

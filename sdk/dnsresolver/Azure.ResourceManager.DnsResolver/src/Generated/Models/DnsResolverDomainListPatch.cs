@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.DnsResolver.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DnsResolverDomainListPatchProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="DnsResolverDomainListPatch"/>. </summary>
         public DnsResolverDomainListPatch()
@@ -35,7 +37,22 @@ namespace Azure.ResourceManager.DnsResolver.Models
         }
 
         /// <summary> Updatable properties of the DNS resolver domain list. </summary>
-        internal DnsResolverDomainListPatchProperties Properties { get; set; }
+        internal DnsResolverDomainListPatchProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Domains is not null && Optional.IsCollectionDefined(_flattenedProperties.Domains))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Tags for DNS resolver domain list. </summary>
         public IDictionary<string, string> Tags { get; }
@@ -45,11 +62,8 @@ namespace Azure.ResourceManager.DnsResolver.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DnsResolverDomainListPatchProperties();
-                }
-                return Properties.Domains;
+                _flattenedProperties ??= new DnsResolverDomainListPatchProperties();
+                return _flattenedProperties.Domains;
             }
         }
     }
