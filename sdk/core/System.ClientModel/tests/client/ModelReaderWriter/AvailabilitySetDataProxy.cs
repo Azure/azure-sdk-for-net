@@ -237,14 +237,6 @@ namespace System.ClientModel.Tests.Client.Models.ResourceManager.Compute
             return new AvailabilitySetData(id, name, type, systemData.Value, OptionalProperty.ToDictionary(tags), location, sku.Value, OptionalProperty.ToNullable(platformUpdateDomainCount), OptionalProperty.ToNullable(platformFaultDomainCount), OptionalProperty.ToList(virtualMachines), proximityPlacementGroup, OptionalProperty.ToList(statuses), rawDataDictionary, default);
         }
 
-        public override AvailabilitySetData Create(BinaryData data, ModelReaderWriterOptions options)
-        {
-            ModelReaderWriterHelper.ValidateFormat(this, options.Format);
-
-            using var doc = JsonDocument.Parse(data);
-            return DeserializeAvailabilitySetData(doc.RootElement, options);
-        }
-
         public override AvailabilitySetData Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             ModelReaderWriterHelper.ValidateFormat(this, options.Format);
@@ -252,14 +244,5 @@ namespace System.ClientModel.Tests.Client.Models.ResourceManager.Compute
             using var doc = JsonDocument.ParseValue(ref reader);
             return DeserializeAvailabilitySetData(doc.RootElement, options);
         }
-
-        public override BinaryData Write(ModelReaderWriterOptions options)
-        {
-            ModelReaderWriterHelper.ValidateFormat(this, options.Format);
-
-            return ModelReaderWriter.Write(this, options);
-        }
-
-        public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
     }
 }

@@ -254,20 +254,5 @@ namespace System.ClientModel.Tests.Client.Models.ResourceManager.Resources
             using var doc = JsonDocument.ParseValue(ref reader);
             return DeserializeProviderResourceType(doc.RootElement, options);
         }
-
-        public override ProviderResourceType Create(BinaryData data, ModelReaderWriterOptions options)
-        {
-            using var doc = JsonDocument.Parse(data);
-            return DeserializeProviderResourceType(doc.RootElement, options);
-        }
-
-        public override BinaryData Write(ModelReaderWriterOptions options)
-        {
-            ModelReaderWriterHelper.ValidateFormat(this, options.Format);
-
-            return ModelReaderWriter.Write(this, options);
-        }
-
-        public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
     }
 }

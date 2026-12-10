@@ -19,8 +19,6 @@ namespace System.ClientModel.Primitives;
 /// </summary>
 public class ClientPipelineOptions
 {
-    private const string FrozenMessage = "Cannot change a ClientPipelineOptions instance after it has been used to create a ClientPipeline.";
-
     private static readonly ClientPipelineOptions _defaultOptions = new();
     internal static ClientPipelineOptions Default => _defaultOptions;
 
@@ -374,7 +372,7 @@ public class ClientPipelineOptions
     {
         if (_frozen)
         {
-            throw new InvalidOperationException(FrozenMessage);
+            throw new InvalidOperationException("Cannot change a ClientPipelineOptions instance after it has been used to create a ClientPipeline.");
         }
     }
 

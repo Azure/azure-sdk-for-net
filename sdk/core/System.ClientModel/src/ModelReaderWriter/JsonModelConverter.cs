@@ -20,8 +20,8 @@ namespace System.ClientModel.Primitives;
 public class JsonModelConverter : JsonConverter<IJsonModel<object>>
 #pragma warning restore AZC0014 // Avoid using banned types in public API
 {
-    private readonly ModelReaderWriterOptions _options;
-    private readonly ModelReaderWriterContext? _context;
+    private ModelReaderWriterOptions _options;
+    private ModelReaderWriterContext? _context;
 
     /// <summary>
     /// Initializes a new instance of <see cref="JsonModelConverter"/> with a default options of <see cref="ModelReaderWriterOptions.Json"/>.
@@ -37,7 +37,6 @@ public class JsonModelConverter : JsonConverter<IJsonModel<object>>
     [RequiresUnreferencedCode("The constructors of the type being deserialized are dynamically accessed and may be trimmed.  Use the constructor which takes ModelReaderWriterContext to be compatible with AOT.")]
     public JsonModelConverter(ModelReaderWriterOptions options)
     {
-        Argument.AssertNotNull(options, nameof(options));
         _options = options;
     }
 

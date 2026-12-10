@@ -84,13 +84,10 @@ public class ModelReaderWriterOptions
     }
 
     // Adds registrations collected elsewhere, such as the proxies added to client options, keeping their order.
-    internal void AddProxies(IEnumerable<ProxyEntry>? proxies)
+    internal void AddProxies(IEnumerable<ProxyEntry> proxies)
     {
         AssertCanAddProxies();
-        if (proxies is not null)
-        {
-            (_proxies ??= []).AddRange(proxies);
-        }
+        (_proxies ??= []).AddRange(proxies);
     }
 
     private void AssertCanAddProxies()
@@ -204,12 +201,12 @@ public class ModelReaderWriterOptions
         return null;
     }
 
-    internal T? ReadWithChain<T>(IPersistableModel<T> model, BinaryData data)
-        => TryReadWithProxy(typeof(T), model, data, out object? result) ? (T?)result : model.Create(data, this);
-
     internal object? ReadWithChain(IPersistableModel<object> model, BinaryData data, Type requestedType)
         => TryReadWithProxy(requestedType, model, data, out object? result) ? result : model.Create(data, this);
 
+    // Reads from a reader have no payload to compare, so unlike TryReadWithProxy, this path can't detect a proxy that
+    // reads the value it's handling again. Through a JsonModelConverter with these options, that recurses until the
+    // stack overflows; the samples guide warns proxies not to do it.
     internal object? ReadWithChain(Type modelType, IJsonModel<object> model, ref Utf8JsonReader reader)
     {
         foreach (ProxyEntry entry in GetCandidates(modelType))

@@ -212,8 +212,6 @@ namespace System.ClientModel.SourceGeneration.Tests
             }
 
             public override BinaryData Write(ModelReaderWriterOptions options) => BinaryData.FromString("{\"kind\":\"Y\"}");
-
-            public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
         }
 
         /// <summary>
@@ -259,8 +257,6 @@ namespace System.ClientModel.SourceGeneration.Tests
                 CreateCalled = true;
                 return new JsonModel();
             }
-
-            public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
             public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
             {

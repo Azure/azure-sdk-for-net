@@ -62,7 +62,5 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies.Support
             CallbackOptions = options;
             return BinaryData.FromString("{}");
         }
-
-        public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
     }
 }

@@ -141,8 +141,6 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
 
             public override BinaryData Write(ModelReaderWriterOptions options)
                 => throw new NotSupportedException();
-
-            public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
         }
 
         private sealed class ProxiedValueProxy : PersistableModelProxy<PlainTextModel>
@@ -162,8 +160,6 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
 
             public override BinaryData Write(ModelReaderWriterOptions options)
                 => throw new NotSupportedException();
-
-            public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
         }
 
         private sealed class ConcurrentWriteProxy : PersistableModelProxy<PlainTextModel>
@@ -194,8 +190,6 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
 
             public override BinaryData Write(ModelReaderWriterOptions options)
                 => BinaryData.FromString("{}");
-
-            public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
         }
 
         private sealed class ConcurrentReadProxy : PersistableModelProxy<SimpleModel>

@@ -135,6 +135,8 @@ options.AddProxy(new InputModelProxy());
 BinaryData data = ModelReaderWriter.Write(model, options);
 ```
 
+To fall back to a model's own serialization, call the model's methods directly; while a proxy writes, `options.ProxiedModel` is the original model. Passing the model or payload a proxy is handling back to `ModelReaderWriter` with the same options throws an `InvalidOperationException`, because it would select the same proxy again. A `JsonModelConverter` that uses the same options can't detect this, so reading the value again through it recurses until the stack overflows.
+
 ### Conditional proxy
 
 A conditional proxy inspects the data or model before deciding whether to handle it. Override the `CanHandle` methods of `PersistableModelProxy<T>`, which return `true` by default. `CanHandle(T, …)` selects the models the proxy writes. For JSON, `CanHandle(Utf8JsonReader, …)` selects the payloads it reads, on every read path. Override `CanHandle(ReadOnlyMemory<byte>, …)` only to inspect payloads in another format. On writes, `options.ProxiedModel` is the original model being serialized, not the proxy.

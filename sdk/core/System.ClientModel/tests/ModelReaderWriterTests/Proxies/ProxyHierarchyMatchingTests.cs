@@ -267,7 +267,6 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             }
 
             public override BaseNode Create(BinaryData data, ModelReaderWriterOptions options) => new BaseNode();
-            public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
             public override BinaryData Write(ModelReaderWriterOptions options) => BinaryData.FromString("{\"handleAll\":true}");
             public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
             {
@@ -286,7 +285,6 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             }
 
             public override DerivedNode Create(BinaryData data, ModelReaderWriterOptions options) => new DerivedNode { Extra = "derived" };
-            public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
             public override BinaryData Write(ModelReaderWriterOptions options) => BinaryData.FromString("{\"selected\":\"derived\"}");
             public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
             {
@@ -307,7 +305,6 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             }
 
             public override DerivedNode Create(BinaryData data, ModelReaderWriterOptions options) => throw new NotSupportedException();
-            public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
             public override BinaryData Write(ModelReaderWriterOptions options) => throw new NotSupportedException();
             public override DerivedNode Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => throw new NotSupportedException();
             public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => throw new NotSupportedException();
@@ -334,7 +331,6 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
                 return _handles(model);
             }
 
-            public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
             public override BaseNode Create(BinaryData data, ModelReaderWriterOptions options)
                 => _createOther ? new OtherNode() : new DerivedNode { Extra = "created" };
             public override BinaryData Write(ModelReaderWriterOptions options)

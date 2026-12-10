@@ -22,7 +22,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
 
             var model = new SimpleModel();
             var data = BinaryData.FromString("{}");
-            var result = options.ReadWithChain<SimpleModel>((IPersistableModel<SimpleModel>)model, data);
+            var result = options.ReadWithChain((IPersistableModel<object>)model, data, typeof(SimpleModel));
             Assert.IsNotNull(result);
             Assert.IsTrue(proxy.CreateWasCalled);
         }
@@ -41,7 +41,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
 
             var model = new SimpleModel();
             var data = BinaryData.FromString("{}");
-            var result = options.ReadWithChain<SimpleModel>((IPersistableModel<SimpleModel>)model, data);
+            var result = options.ReadWithChain((IPersistableModel<object>)model, data, typeof(SimpleModel));
 
             Assert.IsNotNull(result);
             Assert.That(proxies, Has.None.Matches<ChainProxy>(p => p.CreateWasCalled));
@@ -61,7 +61,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
 
             var model = new SimpleModel();
             var data = BinaryData.FromString("{}");
-            var result = options.ReadWithChain<SimpleModel>((IPersistableModel<SimpleModel>)model, data);
+            var result = options.ReadWithChain((IPersistableModel<object>)model, data, typeof(SimpleModel));
 
             Assert.IsNotNull(result);
             // proxy1 was tried first (first added, FIFO), declined via CanHandle
@@ -77,7 +77,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             var model = new SimpleModel();
             var data = BinaryData.FromString("{}");
 
-            var result = options.ReadWithChain<SimpleModel>((IPersistableModel<SimpleModel>)model, data);
+            var result = options.ReadWithChain((IPersistableModel<object>)model, data, typeof(SimpleModel));
             Assert.IsNotNull(result);
         }
 
@@ -97,7 +97,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
 
             // Data with discriminator — discriminatorProxy handles
             var specialData = BinaryData.FromString("{\"type\":\"special\"}");
-            var result = options.ReadWithChain<SimpleModel>((IPersistableModel<SimpleModel>)model, specialData);
+            var result = options.ReadWithChain((IPersistableModel<object>)model, specialData, typeof(SimpleModel));
             Assert.IsNotNull(result);
             Assert.IsTrue(discriminatorProxy.CreateWasCalled);
             Assert.IsFalse(defaultProxy.CreateWasCalled);
@@ -108,7 +108,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
 
             // Data without discriminator — discriminatorProxy declines via CanHandle, defaultProxy handles
             var normalData = BinaryData.FromString("{\"type\":\"standard\"}");
-            result = options.ReadWithChain<SimpleModel>((IPersistableModel<SimpleModel>)model, normalData);
+            result = options.ReadWithChain((IPersistableModel<object>)model, normalData, typeof(SimpleModel));
             Assert.IsNotNull(result);
             Assert.IsFalse(discriminatorProxy.CreateWasCalled); // CanHandle returned false, Create not called
             Assert.IsTrue(defaultProxy.CreateWasCalled); // handled it

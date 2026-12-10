@@ -35,7 +35,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
 
             var model = new SimpleModel();
             var data = BinaryData.FromString("{}");
-            options.ReadWithChain<SimpleModel>((IPersistableModel<SimpleModel>)model, data);
+            options.ReadWithChain((IPersistableModel<object>)model, data, typeof(SimpleModel));
 
             Assert.AreSame(model, proxy.CapturedProxiedModelOnBinaryCreate,
                 "ProxiedModel must be set to the original model when proxy.Create(BinaryData) is called, " +
@@ -82,7 +82,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
 
             var model = new SimpleModel();
             var data = BinaryData.FromString("{}");
-            options.ReadWithChain<SimpleModel>((IPersistableModel<SimpleModel>)model, data);
+            options.ReadWithChain((IPersistableModel<object>)model, data, typeof(SimpleModel));
 
             Assert.AreSame(model, proxy.CapturedProxiedModelOnBinaryCreate);
             Assert.IsNull(options.ProxiedModel,
@@ -101,7 +101,7 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
 
             var model = new SimpleModel();
             var data = BinaryData.FromString("{}");
-            options.ReadWithChain<SimpleModel>((IPersistableModel<SimpleModel>)model, data);
+            options.ReadWithChain((IPersistableModel<object>)model, data, typeof(SimpleModel));
 
             Assert.IsNull(proxy2.CapturedProxiedModelOnCreate,
                 "proxy2 was never reached because proxy1 handled — CapturedProxiedModelOnCreate must be null.");

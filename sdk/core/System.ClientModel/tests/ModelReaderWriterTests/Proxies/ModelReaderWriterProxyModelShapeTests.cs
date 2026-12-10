@@ -307,9 +307,10 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         }
 
         /// <summary>
-        /// A value-type (struct) model used to verify proxies work for structs (no where T : class).
+        /// A value-type (struct) model used to verify proxies work for structs (no where T : class). Like generated
+        /// struct models, it also implements <see cref="IJsonModel{T}"/> of object, which non-generic reads require.
         /// </summary>
-        private struct StructModel : IJsonModel<StructModel>
+        private struct StructModel : IJsonModel<StructModel>, IJsonModel<object>
         {
             public int Number { get; set; }
 
@@ -336,6 +337,20 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
 
             BinaryData IPersistableModel<StructModel>.Write(ModelReaderWriterOptions options)
                 => BinaryData.FromString($"{{\"number\":{Number}}}");
+
+            void IJsonModel<object>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+                => ((IJsonModel<StructModel>)this).Write(writer, options);
+
+            object IJsonModel<object>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+                => ((IJsonModel<StructModel>)this).Create(ref reader, options);
+
+            BinaryData IPersistableModel<object>.Write(ModelReaderWriterOptions options)
+                => ((IPersistableModel<StructModel>)this).Write(options);
+
+            object IPersistableModel<object>.Create(BinaryData data, ModelReaderWriterOptions options)
+                => ((IPersistableModel<StructModel>)this).Create(data, options);
+
+            string IPersistableModel<object>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
         }
 
         /// <summary>
@@ -362,8 +377,6 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
 
             public override StructModel Create(BinaryData data, ModelReaderWriterOptions options)
                 => new StructModel { Number = 999 };
-
-            public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
             public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
             {

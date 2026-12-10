@@ -216,8 +216,6 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
             public override BinaryData Write(ModelReaderWriterOptions options)
                 => throw new NotSupportedException();
 
-            public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
-
             public override NestedNode Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
                 => throw new NotSupportedException();
 
@@ -325,8 +323,6 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
 
             public override BinaryData Write(ModelReaderWriterOptions options)
                 => BinaryData.FromString("{}");
-
-            public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
         }
     }
 }

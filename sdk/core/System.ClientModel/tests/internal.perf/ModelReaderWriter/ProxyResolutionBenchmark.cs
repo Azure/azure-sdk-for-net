@@ -268,7 +268,6 @@ public class ProxyResolutionBenchmark
         public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
             => ((BenchmarkModel)options.ProxiedModel).Serialize(writer);
         public override BinaryData Write(ModelReaderWriterOptions options) => throw new InvalidOperationException("Expected the JSON writer path.");
-        public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
     }
 
     private sealed class CountingJsonProxy : JsonProxy

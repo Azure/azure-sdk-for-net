@@ -2,7 +2,6 @@
 // Licensed under the MIT License.
 
 using System.ClientModel.Primitives;
-using System.IO;
 using System.Text.Json;
 
 namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
@@ -21,12 +20,6 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
         public override bool CanHandle(TestTool model, ModelReaderWriterOptions options)
             => model is DerivedTestTool;
 
-        public override bool CanHandle(ReadOnlyMemory<byte> data, ModelReaderWriterOptions options)
-        {
-            using JsonDocument document = JsonDocument.Parse(data);
-            return HasDiscriminator(document.RootElement);
-        }
-
         public override bool CanHandle(Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
@@ -44,23 +37,5 @@ namespace System.ClientModel.Tests.ModelReaderWriterTests.Proxies
 
         public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
             => ((IJsonModel<TestTool>)options.ProxiedModel!).Write(writer, options);
-
-        public override TestTool Create(BinaryData data, ModelReaderWriterOptions options)
-        {
-            using JsonDocument document = JsonDocument.Parse(data);
-            return DerivedTestTool.Deserialize(document.RootElement);
-        }
-
-        public override BinaryData Write(ModelReaderWriterOptions options)
-        {
-            using var stream = new MemoryStream();
-            using (var writer = new Utf8JsonWriter(stream))
-            {
-                ((IJsonModel<TestTool>)options.ProxiedModel!).Write(writer, options);
-            }
-            return BinaryData.FromBytes(stream.ToArray());
-        }
-
-        public override string GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
     }
 }
