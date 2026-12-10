@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.PrivateDns.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private PrivateDnsResourceReferenceResultProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="PrivateDnsResourceReferenceResult"/>. </summary>
         internal PrivateDnsResourceReferenceResult()
@@ -33,7 +35,22 @@ namespace Azure.ResourceManager.PrivateDns.Models
 
         /// <summary> The result of private dns resource reference request. Returns a list of private dns resource references for each of the azure resource in the request. </summary>
         [WirePath("properties")]
-        internal PrivateDnsResourceReferenceResultProperties Properties { get; }
+        internal PrivateDnsResourceReferenceResultProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.PrivateDnsResourceReferences is not null && Optional.IsCollectionDefined(_flattenedProperties.PrivateDnsResourceReferences))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The result of private dns resource reference request. A list of private dns resource references for each of the azure resource in the request. </summary>
         [WirePath("properties.privateDnsResourceReferences")]
@@ -41,7 +58,8 @@ namespace Azure.ResourceManager.PrivateDns.Models
         {
             get
             {
-                return Properties is null ? default : Properties.PrivateDnsResourceReferences;
+                _flattenedProperties ??= new PrivateDnsResourceReferenceResultProperties();
+                return _flattenedProperties.PrivateDnsResourceReferences;
             }
         }
     }

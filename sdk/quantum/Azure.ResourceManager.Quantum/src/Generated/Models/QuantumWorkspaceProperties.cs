@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.Quantum.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ManagedOnBehalfOfConfiguration _flattenedManagedOnBehalfOfConfiguration;
+        private bool _hasFlattenedManagedOnBehalfOfConfiguration;
 
         /// <summary> Initializes a new instance of <see cref="QuantumWorkspaceProperties"/>. </summary>
         public QuantumWorkspaceProperties()
@@ -71,7 +73,22 @@ namespace Azure.ResourceManager.Quantum.Models
         public bool? IsApiKeyEnabled { get; set; }
 
         /// <summary> Managed On Behalf Of configuration. </summary>
-        internal ManagedOnBehalfOfConfiguration ManagedOnBehalfOfConfiguration { get; }
+        internal ManagedOnBehalfOfConfiguration ManagedOnBehalfOfConfiguration
+        {
+            get
+            {
+                if (_hasFlattenedManagedOnBehalfOfConfiguration || _flattenedManagedOnBehalfOfConfiguration is not null && _flattenedManagedOnBehalfOfConfiguration.MoboBrokerResources is not null && Optional.IsCollectionDefined(_flattenedManagedOnBehalfOfConfiguration.MoboBrokerResources))
+                {
+                    return _flattenedManagedOnBehalfOfConfiguration;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedManagedOnBehalfOfConfiguration = value;
+                _hasFlattenedManagedOnBehalfOfConfiguration = value is not null;
+            }
+        }
 
         /// <summary> ARM Resource Id of the managed storage account associated with this workspace. </summary>
         public ResourceIdentifier ManagedStorageAccount { get; }
@@ -81,7 +98,8 @@ namespace Azure.ResourceManager.Quantum.Models
         {
             get
             {
-                return ManagedOnBehalfOfConfiguration is null ? default : ManagedOnBehalfOfConfiguration.MoboBrokerResources;
+                _flattenedManagedOnBehalfOfConfiguration ??= new ManagedOnBehalfOfConfiguration();
+                return _flattenedManagedOnBehalfOfConfiguration.MoboBrokerResources;
             }
         }
     }

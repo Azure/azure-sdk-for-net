@@ -19,6 +19,10 @@ namespace Azure.ResourceManager.ProviderHub.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
         private bool? _enableTenantLinkedNotification;
         private protected bool _enableTenantLinkedNotificationIsDefined;
+        private ResourceProviderAuthentication _flattenedProviderAuthentication;
+        private bool _hasFlattenedProviderAuthentication;
+        private ResourceProviderManifestNotificationSettings _flattenedNotificationSettings;
+        private bool _hasFlattenedNotificationSettings;
 
         /// <summary> Initializes a new instance of <see cref="ResourceProviderManifestProperties"/>. </summary>
         public ResourceProviderManifestProperties()
@@ -106,7 +110,22 @@ namespace Azure.ResourceManager.ProviderHub.Models
         }
 
         /// <summary> The provider authentication. </summary>
-        internal ResourceProviderAuthentication ProviderAuthentication { get; set; }
+        internal ResourceProviderAuthentication ProviderAuthentication
+        {
+            get
+            {
+                if (_hasFlattenedProviderAuthentication || _flattenedProviderAuthentication is not null && _flattenedProviderAuthentication.ProviderAuthenticationAllowedAudiences is not null && Optional.IsCollectionDefined(_flattenedProviderAuthentication.ProviderAuthenticationAllowedAudiences))
+                {
+                    return _flattenedProviderAuthentication;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProviderAuthentication = value;
+                _hasFlattenedProviderAuthentication = value is not null;
+            }
+        }
 
         /// <summary> The provider authorizations. </summary>
         public IList<ResourceProviderAuthorization> ProviderAuthorizations { get; }
@@ -208,7 +227,22 @@ namespace Azure.ResourceManager.ProviderHub.Models
         public IList<ResourceHydrationAccount> ResourceHydrationAccounts { get; }
 
         /// <summary> Notification settings. </summary>
-        internal ResourceProviderManifestNotificationSettings NotificationSettings { get; set; }
+        internal ResourceProviderManifestNotificationSettings NotificationSettings
+        {
+            get
+            {
+                if (_hasFlattenedNotificationSettings || _flattenedNotificationSettings is not null && _flattenedNotificationSettings.NotificationSubscriberSettings is not null && Optional.IsCollectionDefined(_flattenedNotificationSettings.NotificationSubscriberSettings))
+                {
+                    return _flattenedNotificationSettings;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedNotificationSettings = value;
+                _hasFlattenedNotificationSettings = value is not null;
+            }
+        }
 
         /// <summary> Management groups global notification endpoints. </summary>
         public IList<ResourceProviderEndpoint> ManagementGroupGlobalNotificationEndpoints { get; }
@@ -253,11 +287,8 @@ namespace Azure.ResourceManager.ProviderHub.Models
         {
             get
             {
-                if (NotificationSettings is null)
-                {
-                    NotificationSettings = new ResourceProviderManifestNotificationSettings();
-                }
-                return NotificationSettings.NotificationSubscriberSettings;
+                _flattenedNotificationSettings ??= new ResourceProviderManifestNotificationSettings();
+                return _flattenedNotificationSettings.NotificationSubscriberSettings;
             }
         }
 

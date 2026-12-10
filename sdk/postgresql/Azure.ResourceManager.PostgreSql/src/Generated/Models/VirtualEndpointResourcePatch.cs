@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private VirtualEndpointResourceProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="VirtualEndpointResourcePatch"/>. </summary>
         public VirtualEndpointResourcePatch()
@@ -33,7 +35,22 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
 
         /// <summary> Properties of the pair of virtual endpoints. </summary>
         [WirePath("properties")]
-        internal VirtualEndpointResourceProperties Properties { get; set; }
+        internal VirtualEndpointResourceProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Members is not null && Optional.IsCollectionDefined(_flattenedProperties.Members) || _flattenedProperties.VirtualEndpoints is not null && Optional.IsCollectionDefined(_flattenedProperties.VirtualEndpoints)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Type of endpoint for the virtual endpoints. </summary>
         [WirePath("properties.endpointType")]
@@ -45,6 +62,10 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualEndpointResourceProperties();
@@ -59,11 +80,8 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VirtualEndpointResourceProperties();
-                }
-                return Properties.Members;
+                _flattenedProperties ??= new VirtualEndpointResourceProperties();
+                return _flattenedProperties.Members;
             }
         }
 
@@ -73,11 +91,8 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VirtualEndpointResourceProperties();
-                }
-                return Properties.VirtualEndpoints;
+                _flattenedProperties ??= new VirtualEndpointResourceProperties();
+                return _flattenedProperties.VirtualEndpoints;
             }
         }
     }

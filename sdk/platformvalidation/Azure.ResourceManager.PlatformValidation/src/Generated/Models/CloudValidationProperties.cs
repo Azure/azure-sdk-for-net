@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure;
+using Azure.ResourceManager.PlatformValidation;
 
 namespace Azure.ResourceManager.PlatformValidation.Models
 {
@@ -16,6 +17,8 @@ namespace Azure.ResourceManager.PlatformValidation.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ManagedOnBehalfOfConfiguration _flattenedManagedOnBehalfOfConfiguration;
+        private bool _hasFlattenedManagedOnBehalfOfConfiguration;
 
         /// <summary> Initializes a new instance of <see cref="CloudValidationProperties"/>. </summary>
         public CloudValidationProperties()
@@ -47,14 +50,30 @@ namespace Azure.ResourceManager.PlatformValidation.Models
         public ResponseError Error { get; }
 
         /// <summary> Managed On Behalf Of Configuration. </summary>
-        internal ManagedOnBehalfOfConfiguration ManagedOnBehalfOfConfiguration { get; }
+        internal ManagedOnBehalfOfConfiguration ManagedOnBehalfOfConfiguration
+        {
+            get
+            {
+                if (_hasFlattenedManagedOnBehalfOfConfiguration || _flattenedManagedOnBehalfOfConfiguration is not null && _flattenedManagedOnBehalfOfConfiguration.MoboBrokerResources is not null && Optional.IsCollectionDefined(_flattenedManagedOnBehalfOfConfiguration.MoboBrokerResources))
+                {
+                    return _flattenedManagedOnBehalfOfConfiguration;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedManagedOnBehalfOfConfiguration = value;
+                _hasFlattenedManagedOnBehalfOfConfiguration = value is not null;
+            }
+        }
 
         /// <summary> Managed-On-Behalf-Of broker resources. </summary>
         public IReadOnlyList<PlatformValidationMoboBrokerResourceInfo> ManagedOnBehalfOfMoboBrokerResources
         {
             get
             {
-                return ManagedOnBehalfOfConfiguration is null ? default : ManagedOnBehalfOfConfiguration.MoboBrokerResources;
+                _flattenedManagedOnBehalfOfConfiguration ??= new ManagedOnBehalfOfConfiguration();
+                return _flattenedManagedOnBehalfOfConfiguration.MoboBrokerResources;
             }
         }
     }

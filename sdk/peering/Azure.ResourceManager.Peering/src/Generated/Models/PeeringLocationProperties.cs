@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.Peering;
 
 namespace Azure.ResourceManager.Peering.Models
 {
@@ -16,6 +17,8 @@ namespace Azure.ResourceManager.Peering.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private PeeringLocationPropertiesExchange _flattenedExchange;
+        private bool _hasFlattenedExchange;
 
         /// <summary> Initializes a new instance of <see cref="PeeringLocationProperties"/>. </summary>
         public PeeringLocationProperties()
@@ -43,7 +46,22 @@ namespace Azure.ResourceManager.Peering.Models
         public DirectPeeringLocationProperties Direct { get; set; }
 
         /// <summary> The properties that define an exchange peering location. </summary>
-        internal PeeringLocationPropertiesExchange Exchange { get; set; }
+        internal PeeringLocationPropertiesExchange Exchange
+        {
+            get
+            {
+                if (_hasFlattenedExchange || _flattenedExchange is not null && _flattenedExchange.PeeringFacilities is not null && Optional.IsCollectionDefined(_flattenedExchange.PeeringFacilities))
+                {
+                    return _flattenedExchange;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedExchange = value;
+                _hasFlattenedExchange = value is not null;
+            }
+        }
 
         /// <summary> The name of the peering location. </summary>
         public string PeeringLocationValue { get; set; }
@@ -59,11 +77,8 @@ namespace Azure.ResourceManager.Peering.Models
         {
             get
             {
-                if (Exchange is null)
-                {
-                    Exchange = new PeeringLocationPropertiesExchange();
-                }
-                return Exchange.PeeringFacilities;
+                _flattenedExchange ??= new PeeringLocationPropertiesExchange();
+                return _flattenedExchange.PeeringFacilities;
             }
         }
     }

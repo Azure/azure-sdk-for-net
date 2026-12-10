@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.PrivateDns.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private PrivateDnsResourceReferenceRequestProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="PrivateDnsResourceReferenceContent"/>. </summary>
         public PrivateDnsResourceReferenceContent()
@@ -33,7 +35,22 @@ namespace Azure.ResourceManager.PrivateDns.Models
 
         /// <summary> The properties of the Resource Reference Request. </summary>
         [WirePath("properties")]
-        internal PrivateDnsResourceReferenceRequestProperties Properties { get; set; }
+        internal PrivateDnsResourceReferenceRequestProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.TargetResources is not null && Optional.IsCollectionDefined(_flattenedProperties.TargetResources))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A list of references to azure resources for which referencing private DNS records need to be queried. </summary>
         [WirePath("properties.targetResources")]
@@ -41,11 +58,8 @@ namespace Azure.ResourceManager.PrivateDns.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PrivateDnsResourceReferenceRequestProperties();
-                }
-                return Properties.TargetResources;
+                _flattenedProperties ??= new PrivateDnsResourceReferenceRequestProperties();
+                return _flattenedProperties.TargetResources;
             }
         }
     }

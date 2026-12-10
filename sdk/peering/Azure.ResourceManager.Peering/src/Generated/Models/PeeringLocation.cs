@@ -9,6 +9,7 @@ using System;
 using System.Collections.Generic;
 using Azure.Core;
 using Azure.ResourceManager.Models;
+using Azure.ResourceManager.Peering;
 
 namespace Azure.ResourceManager.Peering.Models
 {
@@ -17,6 +18,8 @@ namespace Azure.ResourceManager.Peering.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private PeeringLocationProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="PeeringLocation"/>. </summary>
         public PeeringLocation()
@@ -42,7 +45,22 @@ namespace Azure.ResourceManager.Peering.Models
         public PeeringKind? Kind { get; set; }
 
         /// <summary> The properties that define a peering location. </summary>
-        internal PeeringLocationProperties Properties { get; set; }
+        internal PeeringLocationProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.ExchangePeeringFacilities is not null && Optional.IsCollectionDefined(_flattenedProperties.ExchangePeeringFacilities))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The properties that define a direct peering location. </summary>
         public DirectPeeringLocationProperties Direct
@@ -53,6 +71,10 @@ namespace Azure.ResourceManager.Peering.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PeeringLocationProperties();
@@ -70,6 +92,10 @@ namespace Azure.ResourceManager.Peering.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PeeringLocationProperties();
@@ -87,6 +113,10 @@ namespace Azure.ResourceManager.Peering.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PeeringLocationProperties();
@@ -104,6 +134,10 @@ namespace Azure.ResourceManager.Peering.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PeeringLocationProperties();
@@ -117,11 +151,8 @@ namespace Azure.ResourceManager.Peering.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PeeringLocationProperties();
-                }
-                return Properties.ExchangePeeringFacilities;
+                _flattenedProperties ??= new PeeringLocationProperties();
+                return _flattenedProperties.ExchangePeeringFacilities;
             }
         }
     }

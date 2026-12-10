@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Peering
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private PeeringServicePrefixProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="PeeringServicePrefixData"/>. </summary>
         public PeeringServicePrefixData()
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.Peering
         }
 
         /// <summary> Gets or sets the peering prefix properties. </summary>
-        internal PeeringServicePrefixProperties Properties { get; set; }
+        internal PeeringServicePrefixProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Events is not null && Optional.IsCollectionDefined(_flattenedProperties.Events))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The prefix from which your traffic originates. </summary>
         public string Prefix
@@ -49,6 +66,10 @@ namespace Azure.ResourceManager.Peering
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PeeringServicePrefixProperties();
@@ -89,11 +110,8 @@ namespace Azure.ResourceManager.Peering
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PeeringServicePrefixProperties();
-                }
-                return Properties.Events;
+                _flattenedProperties ??= new PeeringServicePrefixProperties();
+                return _flattenedProperties.Events;
             }
         }
 
@@ -106,6 +124,10 @@ namespace Azure.ResourceManager.Peering
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PeeringServicePrefixProperties();

@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.PowerBIDedicated
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DedicatedCapacityProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="DedicatedCapacityData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -48,7 +50,22 @@ namespace Azure.ResourceManager.PowerBIDedicated
         }
 
         /// <summary> Properties of the provision operation request. </summary>
-        internal DedicatedCapacityProperties Properties { get; set; }
+        internal DedicatedCapacityProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.AdministrationMembers is not null && Optional.IsCollectionDefined(_flattenedProperties.AdministrationMembers))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The SKU of the PowerBI Dedicated capacity resource. </summary>
         public CapacitySku Sku { get; set; }
@@ -62,6 +79,10 @@ namespace Azure.ResourceManager.PowerBIDedicated
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DedicatedCapacityProperties();
@@ -93,11 +114,8 @@ namespace Azure.ResourceManager.PowerBIDedicated
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DedicatedCapacityProperties();
-                }
-                return Properties.AdministrationMembers;
+                _flattenedProperties ??= new DedicatedCapacityProperties();
+                return _flattenedProperties.AdministrationMembers;
             }
         }
 
