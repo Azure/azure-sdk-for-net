@@ -289,7 +289,7 @@ namespace Azure.ResourceManager.IotHub
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<IotHubCertificateDescriptionData, IotHubCertificateDescriptionResource>(new IotHubCertificateDescriptionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<IotHubCertificateDescriptionData, IotHubCertificateDescriptionResource>(new Certificates.GetByIotHubAsyncCollectionResultOfT(
                 _certificatesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -323,7 +323,7 @@ namespace Azure.ResourceManager.IotHub
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<IotHubCertificateDescriptionData, IotHubCertificateDescriptionResource>(new IotHubCertificateDescriptionDataCollectionResultOfT(
+            return new PageableWrapper<IotHubCertificateDescriptionData, IotHubCertificateDescriptionResource>(new Certificates.GetByIotHubCollectionResultOfT(
                 _certificatesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

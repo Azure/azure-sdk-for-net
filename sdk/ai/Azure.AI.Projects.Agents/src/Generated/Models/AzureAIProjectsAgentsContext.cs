@@ -88,11 +88,9 @@ namespace Azure.AI.Projects.Agents
     [ModelReaderWriterBuildable(typeof(BotServiceAuthorizationScheme))]
     [ModelReaderWriterBuildable(typeof(BotServiceRbacAuthorizationScheme))]
     [ModelReaderWriterBuildable(typeof(BotServiceTenantAuthorizationScheme))]
-#pragma warning disable CS0618 // global::Azure.AI.Projects.Agents.BrowserAutomationPreviewToolboxTool is obsolete and may be removed in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Agents.BrowserAutomationPreviewToolboxTool is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(BrowserAutomationPreviewToolboxTool))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Agents.BrowserAutomationPreviewToolboxTool is experimental and may change in future versions.
-#pragma warning restore CS0618 // global::Azure.AI.Projects.Agents.BrowserAutomationPreviewToolboxTool is obsolete and may be removed in future versions.
     [ModelReaderWriterBuildable(typeof(BrowserAutomationToolboxTool))]
     [ModelReaderWriterBuildable(typeof(BrowserAutomationToolConnectionOptions))]
     [ModelReaderWriterBuildable(typeof(BrowserAutomationToolOptions))]
@@ -115,6 +113,9 @@ namespace Azure.AI.Projects.Agents
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Agents.CreateTwilioTelephonyBindingContent is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(CreateTwilioTelephonyBindingContent))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Agents.CreateTwilioTelephonyBindingContent is experimental and may change in future versions.
+#pragma warning disable OPENAI001 // global::OpenAI.Responses.CustomMcpToolCallApprovalPolicy is experimental and may change in future versions.
+    [ModelReaderWriterBuildable(typeof(CustomMcpToolCallApprovalPolicy))]
+#pragma warning restore OPENAI001 // global::OpenAI.Responses.CustomMcpToolCallApprovalPolicy is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(DeclarativeAgentDefinition))]
     [ModelReaderWriterBuildable(typeof(EntraAuthorizationScheme))]
     [ModelReaderWriterBuildable(typeof(EvaluationAzureStandardVoiceModelConfiguration))]
@@ -149,6 +150,9 @@ namespace Azure.AI.Projects.Agents
     [ModelReaderWriterBuildable(typeof(ManagedAgentIdentityBlueprintReference))]
     [ModelReaderWriterBuildable(typeof(McpProtocolConfiguration))]
     [ModelReaderWriterBuildable(typeof(McpToolboxTool))]
+#pragma warning disable OPENAI001 // global::OpenAI.Responses.McpToolCallApprovalPolicy is experimental and may change in future versions.
+    [ModelReaderWriterBuildable(typeof(McpToolCallApprovalPolicy))]
+#pragma warning restore OPENAI001 // global::OpenAI.Responses.McpToolCallApprovalPolicy is experimental and may change in future versions.
 #pragma warning disable OPENAI001 // global::OpenAI.Responses.McpToolFilter is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(McpToolFilter))]
 #pragma warning restore OPENAI001 // global::OpenAI.Responses.McpToolFilter is experimental and may change in future versions.
@@ -204,7 +208,19 @@ namespace Azure.AI.Projects.Agents
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Agents.ReminderPreviewToolboxTool is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(ReminderPreviewToolboxTool))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Agents.ReminderPreviewToolboxTool is experimental and may change in future versions.
+#pragma warning disable OPENAI001 // global::OpenAI.Responses.ResponseReasoningOptions is experimental and may change in future versions.
+    [ModelReaderWriterBuildable(typeof(ResponseReasoningOptions))]
+#pragma warning restore OPENAI001 // global::OpenAI.Responses.ResponseReasoningOptions is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(ResponsesProtocolConfiguration))]
+#pragma warning disable OPENAI001 // global::OpenAI.Responses.ResponseTextFormat is experimental and may change in future versions.
+    [ModelReaderWriterBuildable(typeof(ResponseTextFormat))]
+#pragma warning restore OPENAI001 // global::OpenAI.Responses.ResponseTextFormat is experimental and may change in future versions.
+#pragma warning disable OPENAI001 // global::OpenAI.Responses.ResponseTextOptions is experimental and may change in future versions.
+    [ModelReaderWriterBuildable(typeof(ResponseTextOptions))]
+#pragma warning restore OPENAI001 // global::OpenAI.Responses.ResponseTextOptions is experimental and may change in future versions.
+#pragma warning disable OPENAI001 // global::OpenAI.Responses.ResponseTool is experimental and may change in future versions.
+    [ModelReaderWriterBuildable(typeof(ResponseTool))]
+#pragma warning restore OPENAI001 // global::OpenAI.Responses.ResponseTool is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(SessionConfiguration))]
     [ModelReaderWriterBuildable(typeof(SessionDirectoryEntry))]
     [ModelReaderWriterBuildable(typeof(SessionFileWriteResult))]
@@ -496,11 +512,9 @@ namespace Azure.AI.Projects.Agents
 #pragma warning disable OPENAI001 // global::OpenAI.Responses.WebSearchToolLocation is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(WebSearchToolLocation))]
 #pragma warning restore OPENAI001 // global::OpenAI.Responses.WebSearchToolLocation is experimental and may change in future versions.
-#pragma warning disable CS0618 // global::Azure.AI.Projects.Agents.WorkflowAgentDefinition is obsolete and may be removed in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Agents.WorkflowAgentDefinition is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(WorkflowAgentDefinition))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Agents.WorkflowAgentDefinition is experimental and may change in future versions.
-#pragma warning restore CS0618 // global::Azure.AI.Projects.Agents.WorkflowAgentDefinition is obsolete and may be removed in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Agents.WorkIQPreviewToolboxTool is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(WorkIQPreviewToolboxTool))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Agents.WorkIQPreviewToolboxTool is experimental and may change in future versions.

@@ -92,7 +92,7 @@ namespace Azure.ResourceManager.ArcData.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SqlManagedInstanceData, SqlManagedInstanceResource>(new SqlManagedInstanceDataAsync0CollectionResultOfT(SqlManagedInstancesRestClient, Id.SubscriptionId, context, "MockableArcDataSubscriptionResource.GetSqlManagedInstances"), data => new SqlManagedInstanceResource(Client, data));
+            return new AsyncPageableWrapper<SqlManagedInstanceData, SqlManagedInstanceResource>(new SqlManagedInstances.GetAllAsyncCollectionResultOfT(SqlManagedInstancesRestClient, Id.SubscriptionId, context, "MockableArcDataSubscriptionResource.GetSqlManagedInstances"), data => new SqlManagedInstanceResource(Client, data));
         }
 
         /// <summary>
@@ -120,7 +120,7 @@ namespace Azure.ResourceManager.ArcData.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SqlManagedInstanceData, SqlManagedInstanceResource>(new SqlManagedInstanceData0CollectionResultOfT(SqlManagedInstancesRestClient, Id.SubscriptionId, context, "MockableArcDataSubscriptionResource.GetSqlManagedInstances"), data => new SqlManagedInstanceResource(Client, data));
+            return new PageableWrapper<SqlManagedInstanceData, SqlManagedInstanceResource>(new SqlManagedInstances.GetAllCollectionResultOfT(SqlManagedInstancesRestClient, Id.SubscriptionId, context, "MockableArcDataSubscriptionResource.GetSqlManagedInstances"), data => new SqlManagedInstanceResource(Client, data));
         }
 
         /// <summary>
@@ -148,7 +148,7 @@ namespace Azure.ResourceManager.ArcData.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SqlServerInstanceData, SqlServerInstanceResource>(new SqlServerInstanceDataAsync0CollectionResultOfT(SqlServerInstancesRestClient, Id.SubscriptionId, context, "MockableArcDataSubscriptionResource.GetSqlServerInstances"), data => new SqlServerInstanceResource(Client, data));
+            return new AsyncPageableWrapper<SqlServerInstanceData, SqlServerInstanceResource>(new SqlServerInstances.GetAllAsyncCollectionResultOfT(SqlServerInstancesRestClient, Id.SubscriptionId, context, "MockableArcDataSubscriptionResource.GetSqlServerInstances"), data => new SqlServerInstanceResource(Client, data));
         }
 
         /// <summary>
@@ -176,7 +176,7 @@ namespace Azure.ResourceManager.ArcData.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SqlServerInstanceData, SqlServerInstanceResource>(new SqlServerInstanceData0CollectionResultOfT(SqlServerInstancesRestClient, Id.SubscriptionId, context, "MockableArcDataSubscriptionResource.GetSqlServerInstances"), data => new SqlServerInstanceResource(Client, data));
+            return new PageableWrapper<SqlServerInstanceData, SqlServerInstanceResource>(new SqlServerInstances.GetAllCollectionResultOfT(SqlServerInstancesRestClient, Id.SubscriptionId, context, "MockableArcDataSubscriptionResource.GetSqlServerInstances"), data => new SqlServerInstanceResource(Client, data));
         }
 
         /// <summary>
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.ArcData.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SqlServerLicenseData, SqlServerLicenseResource>(new SqlServerLicenseDataAsync0CollectionResultOfT(SqlServerLicensesRestClient, Id.SubscriptionId, context, "MockableArcDataSubscriptionResource.GetSqlServerLicenses"), data => new SqlServerLicenseResource(Client, data));
+            return new AsyncPageableWrapper<SqlServerLicenseData, SqlServerLicenseResource>(new SqlServerLicenses.GetAllAsyncCollectionResultOfT(SqlServerLicensesRestClient, Id.SubscriptionId, context, "MockableArcDataSubscriptionResource.GetSqlServerLicenses"), data => new SqlServerLicenseResource(Client, data));
         }
 
         /// <summary>
@@ -232,7 +232,7 @@ namespace Azure.ResourceManager.ArcData.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SqlServerLicenseData, SqlServerLicenseResource>(new SqlServerLicenseData0CollectionResultOfT(SqlServerLicensesRestClient, Id.SubscriptionId, context, "MockableArcDataSubscriptionResource.GetSqlServerLicenses"), data => new SqlServerLicenseResource(Client, data));
+            return new PageableWrapper<SqlServerLicenseData, SqlServerLicenseResource>(new SqlServerLicenses.GetAllCollectionResultOfT(SqlServerLicensesRestClient, Id.SubscriptionId, context, "MockableArcDataSubscriptionResource.GetSqlServerLicenses"), data => new SqlServerLicenseResource(Client, data));
         }
 
         /// <summary>
@@ -260,7 +260,7 @@ namespace Azure.ResourceManager.ArcData.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PostgresInstanceData, PostgresInstanceResource>(new PostgresInstanceDataAsync0CollectionResultOfT(PostgresInstancesRestClient, Id.SubscriptionId, context, "MockableArcDataSubscriptionResource.GetPostgresInstances"), data => new PostgresInstanceResource(Client, data));
+            return new AsyncPageableWrapper<PostgresInstanceData, PostgresInstanceResource>(new PostgresInstances.GetAllAsyncCollectionResultOfT(PostgresInstancesRestClient, Id.SubscriptionId, context, "MockableArcDataSubscriptionResource.GetPostgresInstances"), data => new PostgresInstanceResource(Client, data));
         }
 
         /// <summary>
@@ -288,7 +288,7 @@ namespace Azure.ResourceManager.ArcData.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PostgresInstanceData, PostgresInstanceResource>(new PostgresInstanceData0CollectionResultOfT(PostgresInstancesRestClient, Id.SubscriptionId, context, "MockableArcDataSubscriptionResource.GetPostgresInstances"), data => new PostgresInstanceResource(Client, data));
+            return new PageableWrapper<PostgresInstanceData, PostgresInstanceResource>(new PostgresInstances.GetAllCollectionResultOfT(PostgresInstancesRestClient, Id.SubscriptionId, context, "MockableArcDataSubscriptionResource.GetPostgresInstances"), data => new PostgresInstanceResource(Client, data));
         }
 
         /// <summary>
@@ -316,7 +316,7 @@ namespace Azure.ResourceManager.ArcData.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SqlServerEsuLicenseData, SqlServerEsuLicenseResource>(new SqlServerEsuLicenseDataAsync0CollectionResultOfT(SqlServerEsuLicensesRestClient, Id.SubscriptionId, context, "MockableArcDataSubscriptionResource.GetSqlServerEsuLicenses"), data => new SqlServerEsuLicenseResource(Client, data));
+            return new AsyncPageableWrapper<SqlServerEsuLicenseData, SqlServerEsuLicenseResource>(new SqlServerEsuLicenses.GetAllAsyncCollectionResultOfT(SqlServerEsuLicensesRestClient, Id.SubscriptionId, context, "MockableArcDataSubscriptionResource.GetSqlServerEsuLicenses"), data => new SqlServerEsuLicenseResource(Client, data));
         }
 
         /// <summary>
@@ -344,7 +344,7 @@ namespace Azure.ResourceManager.ArcData.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SqlServerEsuLicenseData, SqlServerEsuLicenseResource>(new SqlServerEsuLicenseData0CollectionResultOfT(SqlServerEsuLicensesRestClient, Id.SubscriptionId, context, "MockableArcDataSubscriptionResource.GetSqlServerEsuLicenses"), data => new SqlServerEsuLicenseResource(Client, data));
+            return new PageableWrapper<SqlServerEsuLicenseData, SqlServerEsuLicenseResource>(new SqlServerEsuLicenses.GetAllCollectionResultOfT(SqlServerEsuLicensesRestClient, Id.SubscriptionId, context, "MockableArcDataSubscriptionResource.GetSqlServerEsuLicenses"), data => new SqlServerEsuLicenseResource(Client, data));
         }
 
         /// <summary>
@@ -372,7 +372,7 @@ namespace Azure.ResourceManager.ArcData.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DataControllerData, DataControllerResource>(new DataControllerDataAsync0CollectionResultOfT(DataControllersRestClient, Id.SubscriptionId, context, "MockableArcDataSubscriptionResource.GetDataControllers"), data => new DataControllerResource(Client, data));
+            return new AsyncPageableWrapper<DataControllerData, DataControllerResource>(new DataControllers.GetInSubscriptionAsyncCollectionResultOfT(DataControllersRestClient, Id.SubscriptionId, context, "MockableArcDataSubscriptionResource.GetDataControllers"), data => new DataControllerResource(Client, data));
         }
 
         /// <summary>
@@ -400,7 +400,7 @@ namespace Azure.ResourceManager.ArcData.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DataControllerData, DataControllerResource>(new DataControllerData0CollectionResultOfT(DataControllersRestClient, Id.SubscriptionId, context, "MockableArcDataSubscriptionResource.GetDataControllers"), data => new DataControllerResource(Client, data));
+            return new PageableWrapper<DataControllerData, DataControllerResource>(new DataControllers.GetInSubscriptionCollectionResultOfT(DataControllersRestClient, Id.SubscriptionId, context, "MockableArcDataSubscriptionResource.GetDataControllers"), data => new DataControllerResource(Client, data));
         }
     }
 }

@@ -624,7 +624,7 @@ namespace Azure.ResourceManager.Sql.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new LongTermRetentionBackupDataAsync3CollectionResultOfT(
+            return new LongTermRetentionBackups.GetLongTermRetentionBackupsWithResourceGroupLocationAsyncCollectionResultOfT(
                 LongTermRetentionBackupsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -667,7 +667,7 @@ namespace Azure.ResourceManager.Sql.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new LongTermRetentionBackupData3CollectionResultOfT(
+            return new LongTermRetentionBackups.GetLongTermRetentionBackupsWithResourceGroupLocationCollectionResultOfT(
                 LongTermRetentionBackupsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -715,7 +715,7 @@ namespace Azure.ResourceManager.Sql.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new LongTermRetentionBackupDataAsync4CollectionResultOfT(
+            return new LongTermRetentionBackups.GetLongTermRetentionBackupsWithResourceGroupServerAsyncCollectionResultOfT(
                 LongTermRetentionBackupsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -764,7 +764,7 @@ namespace Azure.ResourceManager.Sql.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new LongTermRetentionBackupData4CollectionResultOfT(
+            return new LongTermRetentionBackups.GetLongTermRetentionBackupsWithResourceGroupServerCollectionResultOfT(
                 LongTermRetentionBackupsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -809,7 +809,7 @@ namespace Azure.ResourceManager.Sql.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ManagedInstanceLongTermRetentionBackupDataAsync3CollectionResultOfT(
+            return new LongTermRetentionManagedInstanceBackups.GetLongTermRetentionManagedInstanceBackupsWithResourceGroupLocationAsyncCollectionResultOfT(
                 LongTermRetentionManagedInstanceBackupsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -854,7 +854,7 @@ namespace Azure.ResourceManager.Sql.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ManagedInstanceLongTermRetentionBackupData3CollectionResultOfT(
+            return new LongTermRetentionManagedInstanceBackups.GetLongTermRetentionManagedInstanceBackupsWithResourceGroupLocationCollectionResultOfT(
                 LongTermRetentionManagedInstanceBackupsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -901,7 +901,7 @@ namespace Azure.ResourceManager.Sql.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ManagedInstanceLongTermRetentionBackupDataAsync4CollectionResultOfT(
+            return new LongTermRetentionManagedInstanceBackups.GetLongTermRetentionManagedInstanceBackupsWithResourceGroupInstanceAsyncCollectionResultOfT(
                 LongTermRetentionManagedInstanceBackupsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -946,7 +946,7 @@ namespace Azure.ResourceManager.Sql.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ManagedInstanceLongTermRetentionBackupData4CollectionResultOfT(
+            return new LongTermRetentionManagedInstanceBackups.GetLongTermRetentionManagedInstanceBackupsWithResourceGroupInstanceCollectionResultOfT(
                 LongTermRetentionManagedInstanceBackupsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

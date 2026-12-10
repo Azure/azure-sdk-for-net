@@ -300,7 +300,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<IpamPoolData, IpamPoolResource>(new IpamPoolDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<IpamPoolData, IpamPoolResource>(new IpamPools.GetAllAsyncCollectionResultOfT(
                 _ipamPoolsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -344,7 +344,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<IpamPoolData, IpamPoolResource>(new IpamPoolDataCollectionResultOfT(
+            return new PageableWrapper<IpamPoolData, IpamPoolResource>(new IpamPools.GetAllCollectionResultOfT(
                 _ipamPoolsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

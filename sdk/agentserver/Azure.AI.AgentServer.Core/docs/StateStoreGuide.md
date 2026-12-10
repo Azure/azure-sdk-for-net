@@ -13,7 +13,7 @@
 ## Prerequisites
 
 ```dotnetcli
-dotnet add package Azure.AI.AgentServer.Core --prerelease
+dotnet add package Azure.AI.AgentServer.Core
 dotnet add package Azure.Identity
 ```
 

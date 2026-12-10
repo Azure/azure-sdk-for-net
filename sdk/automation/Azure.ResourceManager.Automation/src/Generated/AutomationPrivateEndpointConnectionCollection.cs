@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Automation
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AutomationPrivateEndpointConnectionData, AutomationPrivateEndpointConnectionResource>(new AutomationPrivateEndpointConnectionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<AutomationPrivateEndpointConnectionData, AutomationPrivateEndpointConnectionResource>(new PrivateEndpointConnections.GetByAutomationAccountAsyncCollectionResultOfT(
                 _privateEndpointConnectionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Automation
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AutomationPrivateEndpointConnectionData, AutomationPrivateEndpointConnectionResource>(new AutomationPrivateEndpointConnectionDataCollectionResultOfT(
+            return new PageableWrapper<AutomationPrivateEndpointConnectionData, AutomationPrivateEndpointConnectionResource>(new PrivateEndpointConnections.GetByAutomationAccountCollectionResultOfT(
                 _privateEndpointConnectionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

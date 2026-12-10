@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.ContainerService
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ContainerServiceMaintenanceConfigurationData, ContainerServiceMaintenanceConfigurationResource>(new ContainerServiceMaintenanceConfigurationDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ContainerServiceMaintenanceConfigurationData, ContainerServiceMaintenanceConfigurationResource>(new MaintenanceConfigurations.GetByManagedClusterAsyncCollectionResultOfT(
                 _maintenanceConfigurationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.ContainerService
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ContainerServiceMaintenanceConfigurationData, ContainerServiceMaintenanceConfigurationResource>(new ContainerServiceMaintenanceConfigurationDataCollectionResultOfT(
+            return new PageableWrapper<ContainerServiceMaintenanceConfigurationData, ContainerServiceMaintenanceConfigurationResource>(new MaintenanceConfigurations.GetByManagedClusterCollectionResultOfT(
                 _maintenanceConfigurationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -186,8 +186,9 @@ foreach ($packageInfoFile in $packageInfoPaths) {
             throw "Package-info file does not contain a package Version."
         }
 
+        $fullPackageName = Get-FullPackageName -PackageInfo $packageInfo -UseColonSeparator
         try {
-            Test-PackageApproval $packageName $packageVersion $apiHash
+            Test-PackageApproval $fullPackageName $packageVersion $apiHash
         }
         catch {
             if ($releaseStatus -eq "Unreleased") {

@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.DigitalAssets
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ZkpRollupPartitionData, ZkpRollupPartitionResource>(new ZkpRollupPartitionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ZkpRollupPartitionData, ZkpRollupPartitionResource>(new Partitions.GetByParentAsyncCollectionResultOfT(
                 _partitionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.DigitalAssets
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ZkpRollupPartitionData, ZkpRollupPartitionResource>(new ZkpRollupPartitionDataCollectionResultOfT(
+            return new PageableWrapper<ZkpRollupPartitionData, ZkpRollupPartitionResource>(new Partitions.GetByParentCollectionResultOfT(
                 _partitionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

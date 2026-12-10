@@ -31,6 +31,7 @@ $summary = @(
     '| --- | --- | --- |'
     "| Coverage line | $($result.coverage.passed) | $(Format-Cell $result.coverage.message) |"
     "| Read coverage | $($result.readCoverage.passed) | $(Format-Cell $result.readCoverage.message) |"
+    "| Re-raise limits | $($result.reRaises.passed) | $(Format-Cell $result.reRaises.message) |"
     "| No reads of the current pull request | $(!$result.contaminated) | $($result.contamination.Count) found |"
 ) + @($result.contamination | Select-Object -First 20 | ForEach-Object { "- $(Format-Cell ($_.Substring(0, [Math]::Min(300, $_.Length))))" })
 if ($env:GITHUB_STEP_SUMMARY) {
