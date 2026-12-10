@@ -3,6 +3,7 @@
 
 using System.Diagnostics;
 using Azure.AI.AgentServer.Core;
+using Azure.AI.AgentServer.Invocations.Internal;
 using Microsoft.AspNetCore.Http;
 
 namespace Azure.AI.AgentServer.Invocations;
@@ -55,7 +56,7 @@ internal class InvocationsActivitySource
         }
 
         activity.AddBaggage("azure.ai.agentserver.invocation_id", baggage.InvocationId);
-        activity.AddBaggage("azure.ai.agentserver.session_id", baggage.SessionId);
+        activity.SetBaggage("azure.ai.agentserver.session_id", baggage.SessionId);
         if (baggage.RequestId is not null)
         {
             activity.AddBaggage(PlatformHeaders.RequestId, baggage.RequestId);
@@ -93,6 +94,7 @@ internal readonly record struct InvocationCorrelationBaggage(
             }
         }
 
-        return new(context.InvocationId, context.SessionId ?? string.Empty, requestId);
+        var sessionId = InvocationTelemetrySession.Resolve(headers, context.SessionId ?? string.Empty);
+        return new(context.InvocationId, sessionId, requestId);
     }
 }

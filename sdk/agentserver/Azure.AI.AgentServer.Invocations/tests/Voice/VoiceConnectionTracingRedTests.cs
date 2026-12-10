@@ -1221,6 +1221,8 @@ public class VoiceConnectionTracingRedTests
             Assert.That(customerObserved, Is.True);
             Assert.That(TargetTurnVoiceHandler.InvocationId, Is.Not.Null.And.Not.Empty);
             Assert.That(TargetTurnVoiceHandler.SessionId, Is.Not.Null.And.Not.Empty);
+            Assert.That(TargetTurnVoiceHandler.SessionId, Is.Not.EqualTo("inbound-session"),
+                "Handler-visible operational SessionId must remain unchanged by inbound baggage");
             foreach (var activity in hierarchy)
             {
                 var baggage = activity.Baggage.ToArray();
@@ -1231,7 +1233,7 @@ public class VoiceConnectionTracingRedTests
                     activity.OperationName);
                 Assert.That(
                     baggage.Single(item => item.Key == "azure.ai.agentserver.session_id").Value,
-                    Is.EqualTo(TargetTurnVoiceHandler.SessionId),
+                    Is.EqualTo("inbound-session"),
                     activity.OperationName);
                 Assert.That(
                     baggage.Single(item => item.Key == PlatformHeaders.RequestId).Value,
@@ -1243,6 +1245,62 @@ public class VoiceConnectionTracingRedTests
                     activity.OperationName);
             }
         });
+    }
+
+    [Test]
+    public async Task VoiceHierarchy_PooledHeaderAndBaggage_ReportsPublicSessionOnSpansAndCloseTag_WhileHandlerKeepsNative()
+    {
+        const string publicSessionId = "cust-public-01";
+        const string nativeEnvSessionId = "wp-native-01";
+        var previousSession = Environment.GetEnvironmentVariable("FOUNDRY_AGENT_SESSION_ID");
+        Environment.SetEnvironmentVariable("FOUNDRY_AGENT_SESSION_ID", nativeEnvSessionId);
+        FoundryEnvironment.Reload();
+
+        try
+        {
+            TargetTurnVoiceHandler.Reset();
+            var exporter = new CapturingActivityExporter();
+            await using var server = await StartVoiceServerAsync<TargetTurnVoiceHandler>(
+                exporter,
+                configureTracing: tracing => tracing.AddProcessor(new FoundryEnrichmentProcessor()));
+
+            await ConnectSendAndCloseAsync(
+                server.WebSocketUri,
+                SessionStartPayload,
+                sessionIdHeader: publicSessionId,
+                baggage: "azure.ai.agentserver.session_id=other-value-01");
+
+            var connectionObserved = await exporter.TryWaitForAsync(IsSemanticConnection, ObservationTimeout);
+            var callbackObserved = await exporter.TryWaitForAsync(IsCallbackDispatch, ObservationTimeout);
+            var targetObserved = await exporter.TryWaitForAsync(IsTargetTurn, ObservationTimeout);
+            var customerObserved = await exporter.TryWaitForAsync(IsTargetCustomerSpan, ObservationTimeout);
+
+            var activities = exporter.GetFinishedActivities();
+            var connection = activities.Single(IsSemanticConnection);
+            var callback = activities.Single(IsCallbackDispatch);
+            var target = activities.Single(IsTargetTurn);
+            var customer = activities.Single(IsTargetCustomerSpan);
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(connectionObserved, Is.True);
+                Assert.That(callbackObserved, Is.True);
+                Assert.That(targetObserved, Is.True);
+                Assert.That(customerObserved, Is.True);
+                Assert.That(TargetTurnVoiceHandler.SessionId, Is.EqualTo(nativeEnvSessionId));
+                Assert.That(connection.GetTagItem(InvocationsWebSocketConstants.AttrSpanSessionId), Is.EqualTo(publicSessionId));
+                foreach (var activity in new[] { connection, callback, target, customer })
+                {
+                    Assert.That(activity.GetTagItem("microsoft.session.id"), Is.EqualTo(publicSessionId), activity.OperationName);
+                    Assert.That(activity.GetBaggageItem("azure.ai.agentserver.session_id"), Is.EqualTo(publicSessionId), activity.OperationName);
+                }
+            });
+        }
+        finally
+        {
+            Environment.SetEnvironmentVariable("FOUNDRY_AGENT_SESSION_ID", previousSession);
+            FoundryEnvironment.Reload();
+        }
     }
 
     [TestCase("session_on_start", "session_on_start")]
@@ -1592,7 +1650,7 @@ public class VoiceConnectionTracingRedTests
         {
             Assert.That(ContextCapturingVoiceHandler.TraceFlags, Is.EqualTo(ActivityTraceFlags.None));
             Assert.That(ContextCapturingVoiceHandler.InvocationBaggage, Is.Not.Null.And.Not.Empty);
-            Assert.That(ContextCapturingVoiceHandler.SessionBaggage, Is.Not.Null.And.Not.Empty);
+            Assert.That(ContextCapturingVoiceHandler.SessionBaggage, Is.EqualTo("inbound-session"));
             Assert.That(ContextCapturingVoiceHandler.RequestBaggage, Is.EqualTo(requestId));
             Assert.That(ContextCapturingVoiceHandler.ArbitraryBaggage, Is.Null);
             Assert.That(exporter.GetFinishedActivities().Any(IsSemanticConnection), Is.False);
@@ -3107,7 +3165,8 @@ public class VoiceConnectionTracingRedTests
         ActivitySpanId? parentSpanId = null,
         bool recorded = true,
         string? requestId = null,
-        string? baggage = null)
+        string? baggage = null,
+        string? sessionIdHeader = null)
     {
         using var client = new ClientWebSocket();
         if (traceId is { } propagatedTraceId && parentSpanId is { } propagatedParentSpanId)
@@ -3123,6 +3182,10 @@ public class VoiceConnectionTracingRedTests
         if (baggage is not null)
         {
             client.Options.SetRequestHeader("baggage", baggage);
+        }
+        if (sessionIdHeader is not null)
+        {
+            client.Options.SetRequestHeader(PlatformHeaders.SessionId, sessionIdHeader);
         }
         await client.ConnectAsync(uri, CancellationToken.None).WaitAsync(TestTimeout);
         await client.SendAsync(
