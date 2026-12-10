@@ -12,8 +12,9 @@ using Microsoft.Extensions.Configuration;
 
 namespace Azure.Messaging.WebPubSub.Chat
 {
+    /// <summary> Represents the settings used to configure a <see cref="WebPubSubChatServiceClient"/> that can be loaded from an <see cref="IConfigurationSection"/>. </summary>
     [Experimental("SCME0002")]
-    internal partial class WebPubSubChatServiceClientSettings : ClientSettings
+    public partial class WebPubSubChatServiceClientSettings : ClientSettings
     {
         /// <summary> Gets or sets the Endpoint. </summary>
         public Uri Endpoint { get; set; }

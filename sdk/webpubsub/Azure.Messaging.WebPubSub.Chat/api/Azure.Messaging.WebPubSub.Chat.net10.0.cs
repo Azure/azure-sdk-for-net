@@ -181,6 +181,8 @@ namespace Azure.Messaging.WebPubSub.Chat
     public partial class WebPubSubChatServiceClient
     {
         protected WebPubSubChatServiceClient() { }
+        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("SCME0002")]
+        public WebPubSubChatServiceClient(Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClientSettings settings) { }
         public WebPubSubChatServiceClient(string connectionString, string hub) { }
         public WebPubSubChatServiceClient(string connectionString, string hub, Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClientOptions options) { }
         public WebPubSubChatServiceClient(System.Uri endpoint, string hub, Azure.AzureKeyCredential credential) { }
@@ -292,6 +294,14 @@ namespace Azure.Messaging.WebPubSub.Chat
         public virtual System.Threading.Tasks.Task<Azure.Response> UpdateTopicAsync(string roomId, string topicId, Azure.Core.RequestContent content, Azure.MatchConditions matchConditions = null, Azure.RequestContext context = null) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.Response<Azure.Messaging.WebPubSub.Chat.WebPubSubChatTopic>> UpdateTopicAsync(string roomId, string topicId, Azure.Messaging.WebPubSub.Chat.UpdateTopicOptions options, Azure.MatchConditions matchConditions = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
     }
+    [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("SCME0002")]
+    public static partial class WebPubSubChatServiceClientHostExtensions
+    {
+        public static System.ClientModel.Primitives.IClientBuilder AddKeyedWebPubSubChatServiceClient(this Microsoft.Extensions.Hosting.IHostApplicationBuilder host, string key, string sectionName) { throw null; }
+        public static System.ClientModel.Primitives.IClientBuilder AddKeyedWebPubSubChatServiceClient(this Microsoft.Extensions.Hosting.IHostApplicationBuilder host, string key, string sectionName, System.Action<Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClientSettings> configureSettings) { throw null; }
+        public static System.ClientModel.Primitives.IClientBuilder AddWebPubSubChatServiceClient(this Microsoft.Extensions.Hosting.IHostApplicationBuilder host, string sectionName) { throw null; }
+        public static System.ClientModel.Primitives.IClientBuilder AddWebPubSubChatServiceClient(this Microsoft.Extensions.Hosting.IHostApplicationBuilder host, string sectionName, System.Action<Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClientSettings> configureSettings) { throw null; }
+    }
     public partial class WebPubSubChatServiceClientOptions : Azure.Core.ClientOptions
     {
         public WebPubSubChatServiceClientOptions(Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClientOptions.ServiceVersion version = Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClientOptions.ServiceVersion.V2026_11_01) { }
@@ -300,6 +310,16 @@ namespace Azure.Messaging.WebPubSub.Chat
         {
             V2026_11_01 = 1,
         }
+    }
+    [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("SCME0002")]
+    public partial class WebPubSubChatServiceClientSettings : System.ClientModel.Primitives.ClientSettings
+    {
+        public WebPubSubChatServiceClientSettings() { }
+        public string ConnectionString { get { throw null; } set { } }
+        public System.Uri Endpoint { get { throw null; } set { } }
+        public string Hub { get { throw null; } set { } }
+        public Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClientOptions Options { get { throw null; } set { } }
+        protected override void BindCore(Microsoft.Extensions.Configuration.IConfigurationSection section) { }
     }
     public partial class WebPubSubChatTopic : System.ClientModel.Primitives.IJsonModel<Azure.Messaging.WebPubSub.Chat.WebPubSubChatTopic>, System.ClientModel.Primitives.IPersistableModel<Azure.Messaging.WebPubSub.Chat.WebPubSubChatTopic>
     {
