@@ -52,7 +52,9 @@ public class FoundryTaskStore : ITaskStore, IDisposable
     /// </param>
     /// <param name="itemTtlSeconds">
     /// Retention in seconds for items in a newly created store. Use <c>-1</c> for no expiration;
-    /// otherwise the value must be positive. The default is 30 days.
+    /// otherwise the value must be positive. The default is 30 days. This deliberately mirrors
+    /// the <c>itemTtlSeconds</c> parameter and <see cref="FoundryStateStore.DefaultItemTtlSeconds"/>
+    /// of Core's <see cref="FoundryStateStore"/>, which this value is passed to unchanged.
     /// </param>
     /// <remarks>
     /// Non-hosted execution uses Core's local file-backed state store. The local backend does not
