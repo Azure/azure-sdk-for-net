@@ -1,14 +1,10 @@
 # Release History
 
-## 1.11.0-beta.2 (Unreleased)
+## 1.11.0 (Unreleased)
 
 ### Features Added
 
-### Breaking Changes
-
-### Bugs Fixed
-
-### Other Changes
+- Upgraded api-version to 2026-10-01.
 
 ## 1.11.0-beta.1 (2026-11-18)
 

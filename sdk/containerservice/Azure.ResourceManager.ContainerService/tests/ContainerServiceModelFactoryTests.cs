@@ -3,6 +3,7 @@
 
 using System;
 using System.ClientModel.Primitives;
+using System.Linq;
 using System.Text.Json;
 using Azure.ResourceManager.ContainerService.Models;
 using NUnit.Framework;
@@ -38,36 +39,38 @@ namespace Azure.ResourceManager.ContainerService.Tests
 
         [TestCase(true)]
         [TestCase(false)]
-        public void PreviewBooleanNamesPreserveWireNames(bool enabled)
+        public void LegacyBooleanNamesPreserveWireNames(bool enabled)
         {
             var cluster = new ContainerServiceManagedClusterData(Azure.Core.AzureLocation.EastUS)
             {
-                IsAgentSandboxProfileEnabled = enabled,
-                IsPodSnapshotProfileEnabled = enabled
+                EnableRbac = enabled,
+                DisableLocalAccounts = enabled
             };
             using var json = JsonDocument.Parse(ModelReaderWriter.Write(cluster).ToString());
             var properties = json.RootElement.GetProperty("properties");
 
-            Assert.AreEqual(enabled, properties.GetProperty("agentSandboxProfile").GetProperty("enabled").GetBoolean());
-            Assert.AreEqual(enabled, properties.GetProperty("podSnapshotProfile").GetProperty("enabled").GetBoolean());
+            Assert.AreEqual(enabled, properties.GetProperty("enableRBAC").GetBoolean());
+            Assert.AreEqual(enabled, properties.GetProperty("disableLocalAccounts").GetBoolean());
             var roundTrip = ModelReaderWriter.Read<ContainerServiceManagedClusterData>(BinaryData.FromString(json.RootElement.GetRawText()));
-            Assert.AreEqual(enabled, roundTrip.IsAgentSandboxProfileEnabled);
-            Assert.AreEqual(enabled, roundTrip.IsPodSnapshotProfileEnabled);
+            Assert.AreEqual(enabled, roundTrip.EnableRbac);
+            Assert.AreEqual(enabled, roundTrip.DisableLocalAccounts);
         }
 
         [Test]
-        public void PreviewNamingOverridesPreserveWireValues()
+        public void LegacyLinuxProfilePreservesWireValues()
         {
-            Assert.AreEqual("APIBreakingChange", ContainerServiceUpgradeIssueType.ApiBreakingChange.ToString());
-            Assert.AreEqual(
-                "Microsoft.ContainerService/maintenanceWindows",
-                ContainerServiceManagedMaintenanceWindowResource.ResourceType.ToString());
-            var location = ModelReaderWriter.Read<ContainerServiceVmSkuLocationInfo>(
-                BinaryData.FromString("{\"location\":\"eastus\"}"));
+            var profile = ModelReaderWriter.Read<ContainerServiceLinuxProfile>(
+                BinaryData.FromString("{\"adminUsername\":\"azureuser\",\"ssh\":{\"publicKeys\":[{\"keyData\":\"ssh-rsa test\"}]}}"));
+            var cluster = new ContainerServiceManagedClusterData(Azure.Core.AzureLocation.EastUS)
+            {
+                LinuxProfile = profile
+            };
 
-            Assert.AreEqual(Azure.Core.AzureLocation.EastUS, location.Location);
-            using var json = JsonDocument.Parse(ModelReaderWriter.Write(location).ToString());
-            Assert.AreEqual("eastus", json.RootElement.GetProperty("location").GetString());
+            Assert.AreSame(profile, cluster.LinuxProfile);
+            using var json = JsonDocument.Parse(ModelReaderWriter.Write(cluster).ToString());
+            var linux = json.RootElement.GetProperty("properties").GetProperty("linuxProfile");
+            Assert.AreEqual("azureuser", linux.GetProperty("adminUsername").GetString());
+            Assert.AreEqual("ssh-rsa test", linux.GetProperty("ssh").GetProperty("publicKeys")[0].GetProperty("keyData").GetString());
         }
 
         [Test]
@@ -76,7 +79,6 @@ namespace Azure.ResourceManager.ContainerService.Tests
             var profile = ArmContainerServiceModelFactory.AgentPoolUpgradeProfileData();
 
             Assert.IsEmpty(profile.Upgrades);
-            Assert.IsEmpty(profile.ComponentsByReleases);
             Assert.IsEmpty(profile.RecentlyUsedVersions);
         }
 
@@ -96,7 +98,6 @@ namespace Azure.ResourceManager.ContainerService.Tests
             Assert.AreEqual(ContainerServiceOSType.Linux, profile.OSType);
             CollectionAssert.AreEqual(new[] { upgrade }, profile.Upgrades);
             CollectionAssert.AreEqual(new[] { recentlyUsedVersion }, profile.RecentlyUsedVersions);
-            Assert.IsEmpty(profile.ComponentsByReleases);
             Assert.AreEqual("AKSUbuntu-2204gen2containerd-202610.20.0", profile.LatestNodeImageVersion);
         }
 
@@ -115,27 +116,25 @@ namespace Azure.ResourceManager.ContainerService.Tests
         }
 
         [Test]
-        public void LegacyUpgradeOverrideSettingsUsesPreviewUpgradeSettings()
+        public void LegacyUpgradeOverrideSettingsUsesStableProperties()
         {
             var cluster = new ContainerServiceManagedClusterData(Azure.Core.AzureLocation.EastUS);
             var settings = new UpgradeOverrideSettings();
 
             Assert.IsNull(cluster.UpgradeOverrideSettings);
             cluster.UpgradeOverrideSettings = settings;
-            Assert.AreSame(settings, cluster.UpgradeSettings.OverrideSettings);
+            Assert.AreSame(settings, cluster.Properties.UpgradeOverrideSettings);
             Assert.AreSame(settings, cluster.UpgradeOverrideSettings);
             cluster.UpgradeOverrideSettings = null;
-            Assert.IsNull(cluster.UpgradeSettings.OverrideSettings);
+            Assert.IsNull(cluster.Properties.UpgradeOverrideSettings);
         }
 
         [TestCase(true)]
         [TestCase(false)]
         public void LegacyVpaEnabledPreservesAddonAutoscaling(bool enabled)
         {
-            var verticalPodAutoscaler = new ManagedClusterVerticalPodAutoscaler(true)
-            {
-                AddonAutoscaling = ManagedClusterAddonAutoscaling.Enabled
-            };
+            var verticalPodAutoscaler = ModelReaderWriter.Read<ManagedClusterVerticalPodAutoscaler>(
+                BinaryData.FromString("{\"enabled\":true,\"addonAutoscaling\":\"Enabled\"}"));
             var profile = new ManagedClusterWorkloadAutoScalerProfile
             {
                 VerticalPodAutoscaler = verticalPodAutoscaler
@@ -145,7 +144,8 @@ namespace Azure.ResourceManager.ContainerService.Tests
 
             Assert.AreSame(verticalPodAutoscaler, profile.VerticalPodAutoscaler);
             Assert.AreEqual(enabled, profile.VerticalPodAutoscaler.IsVpaEnabled);
-            Assert.AreEqual(ManagedClusterAddonAutoscaling.Enabled, profile.VerticalPodAutoscaler.AddonAutoscaling);
+            using var json = JsonDocument.Parse(ModelReaderWriter.Write(profile.VerticalPodAutoscaler).ToString());
+            Assert.AreEqual("Enabled", json.RootElement.GetProperty("addonAutoscaling").GetString());
         }
 
         [Test]
@@ -164,10 +164,8 @@ namespace Azure.ResourceManager.ContainerService.Tests
         {
             var profile = new ManagedClusterWorkloadAutoScalerProfile
             {
-                VerticalPodAutoscaler = new ManagedClusterVerticalPodAutoscaler(true)
-                {
-                    AddonAutoscaling = ManagedClusterAddonAutoscaling.Enabled
-                }
+                VerticalPodAutoscaler = ModelReaderWriter.Read<ManagedClusterVerticalPodAutoscaler>(
+                    BinaryData.FromString("{\"enabled\":true,\"addonAutoscaling\":\"Enabled\"}"))
             };
 
             profile.IsVpaEnabled = null;
@@ -177,74 +175,59 @@ namespace Azure.ResourceManager.ContainerService.Tests
         }
 
         [Test]
-        public void CSharpNamingOverridesPreserveWireNames()
+        public void UpgradeOverrideSettingsPreservesWireNames()
         {
-            var costs = ArmContainerServiceModelFactory.ContainerServiceVmSkuCosts(meterId: "meter");
-            using var costsJson = JsonDocument.Parse(ModelReaderWriter.Write(costs).ToString());
-            Assert.AreEqual("meter", costs.MeterId);
-            Assert.AreEqual("meter", costsJson.RootElement.GetProperty("meterID").GetString());
-
-            var kubelet = ArmContainerServiceModelFactory.BootstrapKubeletConfig(clusterFqdn: "cluster.example.test");
-            using var kubeletJson = JsonDocument.Parse(ModelReaderWriter.Write(kubelet).ToString());
-            Assert.AreEqual("cluster.example.test", kubelet.ClusterFqdn);
-            Assert.AreEqual("cluster.example.test", kubeletJson.RootElement.GetProperty("clusterFQDN").GetString());
-
-            var network = new ContainerServiceNetworkProfile
+            var settings = ModelReaderWriter.Read<UpgradeOverrideSettings>(
+                BinaryData.FromString("{\"forceUpgrade\":true,\"until\":\"2026-12-31T00:00:00Z\"}"));
+            var cluster = new ContainerServiceManagedClusterData(Azure.Core.AzureLocation.EastUS)
             {
-                ClusterApiConnectivityProfile = new ClusterApiConnectivityProfile()
+                UpgradeOverrideSettings = settings
             };
-            using var networkJson = JsonDocument.Parse(ModelReaderWriter.Write(network).ToString());
-            Assert.IsTrue(networkJson.RootElement.TryGetProperty("clusterAPIConnectivityProfile", out _));
 
-            var disk = new ManagedClusterStorageProfileDiskCsiDriver
-            {
-                QuickAttachDetach = new ManagedClusterStorageProfileDiskCsiDriverQuickAttachDetach
-                {
-                    IsEnabled = true
-                }
-            };
-            using var diskJson = JsonDocument.Parse(ModelReaderWriter.Write(disk).ToString());
-            Assert.IsTrue(diskJson.RootElement.GetProperty("quickAttachDetach").GetProperty("enabled").GetBoolean());
+            using var json = JsonDocument.Parse(ModelReaderWriter.Write(cluster).ToString());
+            var overrides = json.RootElement.GetProperty("properties").GetProperty("upgradeSettings").GetProperty("overrideSettings");
+            Assert.IsTrue(overrides.GetProperty("forceUpgrade").GetBoolean());
+            var roundTrip = ModelReaderWriter.Read<ContainerServiceManagedClusterData>(BinaryData.FromString(json.RootElement.GetRawText()));
+            Assert.IsTrue(roundTrip.UpgradeOverrideSettings.ForceUpgrade);
         }
 
-        [TestCase("Arm", typeof(UpgradeInsightArmImpactedResourceInfo))]
-        [TestCase("Kubernetes", typeof(UpgradeInsightKubernetesImpactedResourceInfo))]
-        public void UpgradeInsightPayloadNamesPreserveDiscriminator(string kind, Type expectedType)
+        [TestCase(nameof(ArmContainerServiceModelFactory.ContainerServiceAgentPoolData))]
+        [TestCase(nameof(ArmContainerServiceModelFactory.ManagedClusterAgentPoolProfileProperties))]
+        [TestCase(nameof(ArmContainerServiceModelFactory.ManagedClusterAgentPoolProfile))]
+        public void LegacyAgentPoolFactoriesPreserveGpuProfile(string factoryName)
         {
-            var resourceId = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg/providers/Microsoft.Compute/virtualMachines/vm";
-            var json = BinaryData.FromString(
-                $"{{\"kind\":\"{kind}\",\"resourceType\":\"Pod\",\"resourceId\":\"{resourceId}\",\"namespace\":\"default\",\"name\":\"pod\"}}");
-            var payload = ModelReaderWriter.Read<UpgradeInsightImpactedResourceInfo>(json);
+            var gpuProfile = ArmContainerServiceModelFactory.AgentPoolGpuProfile(
+                AgentPoolGpuDriver.Install, GpuManagementMode.Managed);
+            var method = typeof(ArmContainerServiceModelFactory).GetMethods()
+                .Single(candidate => candidate.Name == factoryName && candidate.GetParameters().Any(parameter => parameter.Name == "gpuProfile"));
+            var arguments = method.GetParameters()
+                .Select(parameter => parameter.Name == "gpuProfile" ? (object)gpuProfile : null).ToArray();
+            var result = method.Invoke(null, arguments);
+            var actual = result switch
+            {
+                ContainerServiceAgentPoolData pool => pool.Properties.GpuProfile,
+                ManagedClusterAgentPoolProfileProperties profile => profile.GpuProfile,
+                _ => throw new InvalidOperationException("Unexpected factory result")
+            };
 
-            Assert.IsInstanceOf(expectedType, payload);
-            using var result = JsonDocument.Parse(ModelReaderWriter.Write(payload).ToString());
-            Assert.AreEqual(kind, result.RootElement.GetProperty("kind").GetString());
-            Assert.AreEqual("Pod", result.RootElement.GetProperty("resourceType").GetString());
-            if (payload is UpgradeInsightArmImpactedResourceInfo arm)
-            {
-                Assert.AreEqual(resourceId, arm.ResourceId.ToString());
-                Assert.AreEqual(resourceId, result.RootElement.GetProperty("resourceId").GetString());
-            }
-            else
-            {
-                var kubernetes = (UpgradeInsightKubernetesImpactedResourceInfo)payload;
-                Assert.AreEqual("default", kubernetes.Namespace);
-                Assert.AreEqual("pod", kubernetes.Name);
-                Assert.AreEqual("default", result.RootElement.GetProperty("namespace").GetString());
-                Assert.AreEqual("pod", result.RootElement.GetProperty("name").GetString());
-            }
+            Assert.AreSame(gpuProfile, actual);
+            Assert.AreEqual(AgentPoolGpuDriver.Install, actual.Driver);
+            Assert.AreEqual(GpuManagementMode.Managed, actual.NvidiaManagementMode);
         }
 
         [Test]
-        public void UpgradeInsightPayloadPreservesUnknownDiscriminator()
+        public void UpgradeOverrideSettingsPreservesUnknownFields()
         {
-            var payload = ModelReaderWriter.Read<UpgradeInsightImpactedResourceInfo>(
-                BinaryData.FromString("{\"kind\":\"Future\",\"resourceType\":\"Custom\",\"futureField\":\"value\"}"));
+            var settings = ModelReaderWriter.Read<UpgradeOverrideSettings>(
+                BinaryData.FromString("{\"forceUpgrade\":true,\"futureField\":\"value\"}"));
+            var cluster = new ContainerServiceManagedClusterData(Azure.Core.AzureLocation.EastUS)
+            {
+                UpgradeOverrideSettings = settings
+            };
 
-            using var result = JsonDocument.Parse(ModelReaderWriter.Write(payload).ToString());
-            Assert.AreEqual("Future", result.RootElement.GetProperty("kind").GetString());
-            Assert.AreEqual("Custom", result.RootElement.GetProperty("resourceType").GetString());
-            Assert.AreEqual("value", result.RootElement.GetProperty("futureField").GetString());
+            using var result = JsonDocument.Parse(ModelReaderWriter.Write(cluster).ToString());
+            var overrides = result.RootElement.GetProperty("properties").GetProperty("upgradeSettings").GetProperty("overrideSettings");
+            Assert.AreEqual("value", overrides.GetProperty("futureField").GetString());
         }
     }
 }
