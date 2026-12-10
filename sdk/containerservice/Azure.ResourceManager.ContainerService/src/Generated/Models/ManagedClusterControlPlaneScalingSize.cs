@@ -21,6 +21,8 @@ namespace Azure.ResourceManager.ContainerService.Models
         private const string H4Value = "H4";
         /// <summary> H8 scaling size provides increased guaranteed performance over H4. </summary>
         private const string H8Value = "H8";
+        /// <summary> Disables control plane scaling profile on a cluster where it is enabled. </summary>
+        private const string DisabledValue = "Disabled";
 
         /// <summary> Initializes a new instance of <see cref="ManagedClusterControlPlaneScalingSize"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -40,6 +42,9 @@ namespace Azure.ResourceManager.ContainerService.Models
 
         /// <summary> H8 scaling size provides increased guaranteed performance over H4. </summary>
         public static ManagedClusterControlPlaneScalingSize H8 { get; } = new ManagedClusterControlPlaneScalingSize(H8Value);
+
+        /// <summary> Disables control plane scaling profile on a cluster where it is enabled. </summary>
+        public static ManagedClusterControlPlaneScalingSize Disabled { get; } = new ManagedClusterControlPlaneScalingSize(DisabledValue);
 
         /// <summary> Determines if two <see cref="ManagedClusterControlPlaneScalingSize"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
