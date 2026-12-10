@@ -357,6 +357,23 @@ namespace Azure.ResourceManager.HorizonDB.Models
             return new HorizonDBPoolPatch(properties, default);
         }
 
+        /// <param name="computeModel"> The compute model properties to update. Omitted properties preserve their current values. To change the compute model type, supply the complete target compute model, including type, computeProcessor, computeGeneration, and all properties required by the target type. </param>
+        /// <param name="nodeCount"> The number of nodes to allocate and assign to the pool. Allowed values are 1 through 16. Omission preserves the current configured value. To deallocate runtime compute without changing the configured node count, stop the pool. </param>
+        /// <param name="highAvailabilityMode"> The high-availability mode. Omission preserves the current mode before the service validates it with the effective nodeCount. </param>
+        /// <param name="parameterGroup"> The corresponding default or a customer-created parameter group to associate with the existing pool. Customers can switch in either direction between these group types. Omission preserves the current association. </param>
+        /// <param name="maintenanceManagementType"> Specifies whether scheduled maintenance is managed by the system or by the user. When scheduledMaintenance is supplied, this property is required by the service. </param>
+        /// <returns> A new <see cref="Models.HorizonDBPoolPatchProperties"/> instance for mocking. </returns>
+        public static HorizonDBPoolPatchProperties HorizonDBPoolPatchProperties(HorizonDBPoolComputeModelPatch computeModel = default, int? nodeCount = default, PoolHighAvailabilityMode? highAvailabilityMode = default, PoolParameterGroupReferencePatch parameterGroup = default, HorizonDBScheduledMaintenanceManagementType? maintenanceManagementType = default)
+        {
+            return new HorizonDBPoolPatchProperties(
+                computeModel,
+                nodeCount,
+                highAvailabilityMode is null ? default : new PoolHighAvailabilityPatch(highAvailabilityMode, default),
+                parameterGroup,
+                maintenanceManagementType is null ? default : new ScheduledMaintenancePropertiesForPatchUpdate(maintenanceManagementType, default),
+                default);
+        }
+
         /// <summary> The compute model properties of a HorizonDB pool that can be updated. The object is recursively mergeable: omitted properties preserve their current values. Properties that do not apply to the current or target compute model type are rejected. When type changes, the request must include the complete target compute model. Subtype-specific constraints are validated against the effective merged configuration; invalid requests are rejected without changing the resource. </summary>
         /// <param name="type"> The compute model type. Omit this property to retain the current type. Resubmitting the current type succeeds as an idempotent no-op. To change the type, supply all common properties and all properties required by the target type. </param>
         /// <param name="computeProcessor"> The processor type for the compute model. Omission preserves the current processor type. </param>
@@ -759,6 +776,13 @@ namespace Azure.ResourceManager.HorizonDB.Models
             return new MicrosoftEntraAuthenticationProperties(state, provisioningState, default);
         }
 
+        /// <param name="microsoftEntraAuthenticationPropertiesForPatchUpdateState"> The target Microsoft Entra authentication state. Omission preserves the current state. </param>
+        /// <returns> A new <see cref="Models.MicrosoftEntraAuthenticationPatch"/> instance for mocking. </returns>
+        public static MicrosoftEntraAuthenticationPatch MicrosoftEntraAuthenticationPatch(HorizonDBAuthenticationState? microsoftEntraAuthenticationPropertiesForPatchUpdateState = default)
+        {
+            return new MicrosoftEntraAuthenticationPatch(microsoftEntraAuthenticationPropertiesForPatchUpdateState is null ? default : new MicrosoftEntraAuthenticationPropertiesForPatchUpdate(microsoftEntraAuthenticationPropertiesForPatchUpdateState, default), default);
+        }
+
         /// <summary> The singleton change data capture capability for a HorizonDB cluster. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
@@ -915,6 +939,13 @@ namespace Azure.ResourceManager.HorizonDB.Models
             return new FabricDestinationDetails(ChangeDataCaptureDestinationType.Fabric, protocol, default, workspaceId);
         }
 
+        /// <param name="changeDataCaptureDestinationPropertiesForPatchUpdateDesiredState"> The requested destination state. </param>
+        /// <returns> A new <see cref="Models.ChangeDataCaptureDestinationPatch"/> instance for mocking. </returns>
+        public static ChangeDataCaptureDestinationPatch ChangeDataCaptureDestinationPatch(ChangeDataCaptureDesiredState? changeDataCaptureDestinationPropertiesForPatchUpdateDesiredState = default)
+        {
+            return new ChangeDataCaptureDestinationPatch(changeDataCaptureDestinationPropertiesForPatchUpdateDesiredState is null ? default : new ChangeDataCaptureDestinationPropertiesForPatchUpdate(changeDataCaptureDestinationPropertiesForPatchUpdateDesiredState, default), default);
+        }
+
         /// <summary> The request to activate an identity assignment for a change data capture destination. </summary>
         /// <param name="identityAssignmentResourceId"> The resource ID of an inactive, successfully validated identity assignment under the destination receiving the action. </param>
         /// <param name="shouldDrainExistingSessions"> Whether existing destination sessions should drain before the identity cutover. The default is false. </param>
@@ -1056,6 +1087,13 @@ namespace Azure.ResourceManager.HorizonDB.Models
         public static ChangeDataCaptureTopologyBindingStatus ChangeDataCaptureTopologyBindingStatus(ChangeDataCaptureTopologyBindingState state = default, long generation = default, ResourceIdentifier activeClusterResourceId = default, ResourceIdentifier replacementConfigurationResourceId = default)
         {
             return new ChangeDataCaptureTopologyBindingStatus(state, generation, activeClusterResourceId, replacementConfigurationResourceId, default);
+        }
+
+        /// <param name="changeDataCaptureConfigurationPropertiesForPatchUpdateDesiredState"> The requested configuration state. </param>
+        /// <returns> A new <see cref="Models.ChangeDataCaptureConfigurationPatch"/> instance for mocking. </returns>
+        public static ChangeDataCaptureConfigurationPatch ChangeDataCaptureConfigurationPatch(ChangeDataCaptureDesiredState? changeDataCaptureConfigurationPropertiesForPatchUpdateDesiredState = default)
+        {
+            return new ChangeDataCaptureConfigurationPatch(changeDataCaptureConfigurationPropertiesForPatchUpdateDesiredState is null ? default : new ChangeDataCaptureConfigurationPropertiesForPatchUpdate(changeDataCaptureConfigurationPropertiesForPatchUpdateDesiredState, default), default);
         }
 
         /// <summary> Represents a service-generated, service-managed HorizonDB endpoint. The Cluster-scoped Endpoint is created and deleted with its parent Cluster. A Pool-scoped Endpoint is created and deleted with the Pool identified by associatedResourceId. Endpoints cannot be created or deleted independently from their lifecycle owner. </summary>

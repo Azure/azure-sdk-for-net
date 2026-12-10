@@ -508,6 +508,23 @@ namespace Azure.ResourceManager.HorizonDB
         }
 
         /// <summary>
+        /// Gets an object representing a <see cref="HorizonDBCapabilityResource"/> along with the instance operations that can be performed on it in the <see cref="SubscriptionResource"/>.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableHorizonDBSubscriptionResource.GetHorizonDBCapability()"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
+        /// <returns> Returns a <see cref="HorizonDBCapabilityResource"/> object. </returns>
+        public static HorizonDBCapabilityResource GetHorizonDBCapability(this SubscriptionResource subscriptionResource)
+        {
+            Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
+
+            return GetMockableHorizonDBSubscriptionResource(subscriptionResource).GetHorizonDBCapability();
+        }
+
+        /// <summary>
         /// Gets a collection of HorizonDBDefaultParameterGroups in the <see cref="SubscriptionResource"/>
         /// <item>
         /// <term> Mocking. </term>

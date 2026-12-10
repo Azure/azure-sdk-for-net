@@ -69,5 +69,22 @@ namespace Azure.ResourceManager.HorizonDB.Models
                 HighAvailability.Mode = value;
             }
         }
+
+        /// <summary> Specifies whether scheduled maintenance is managed by the system or by the user. When scheduledMaintenance is supplied, this property is required by the service. </summary>
+        public HorizonDBScheduledMaintenanceManagementType? MaintenanceManagementType
+        {
+            get
+            {
+                return ScheduledMaintenance is null ? default : ScheduledMaintenance.MaintenanceManagementType;
+            }
+            set
+            {
+                if (ScheduledMaintenance is null)
+                {
+                    ScheduledMaintenance = new ScheduledMaintenancePropertiesForPatchUpdate();
+                }
+                ScheduledMaintenance.MaintenanceManagementType = value;
+            }
+        }
     }
 }

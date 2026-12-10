@@ -26,10 +26,6 @@ Firewall-rule access is unchanged: continue using `HorizonDBPoolResource.GetHori
 
 ### Bugs Fixed
 
-- Require an explicit `AzureLocation` in the subscription's `GetHorizonDBCapability` accessor so regional capability requests use the correct resource identifier.
-- Return null from `DesignatedPoolResourceId` when no read-write pool is designated.
-- Omit empty scheduled-maintenance PATCH wrappers after null assignments while preserving unknown wrapper properties.
-- Expose the change data capture configuration and destination patch properties as `DesiredState` and the Microsoft Entra authentication patch property as `State`, with matching model-factory parameters.
 - Exposed the compute-capability discriminator as a publicly readable property, including unknown service values.
 
 ### Other Changes

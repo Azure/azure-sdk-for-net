@@ -105,5 +105,14 @@ namespace Azure.ResourceManager.HorizonDB.Models
                 Network.PublicAccess = value;
             }
         }
+
+        /// <summary> The Azure resource ID of the pool designated to host the cluster's read-write node. The pool is a child resource of this cluster. When a pool is created while the cluster currently has no pools, the service automatically sets this property to the new pool's resource ID, including when all pools that existed earlier in the cluster's lifetime were deleted. This property is absent when no pool is designated, such as after clearReadWritePool succeeds. </summary>
+        public ResourceIdentifier DesignatedPoolResourceId
+        {
+            get
+            {
+                return ReadWritePool.DesignatedPoolResourceId;
+            }
+        }
     }
 }

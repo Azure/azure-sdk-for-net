@@ -32,5 +32,22 @@ namespace Azure.ResourceManager.HorizonDB.Models
 
         /// <summary> The configuration properties to update. </summary>
         internal ChangeDataCaptureConfigurationPropertiesForPatchUpdate Properties { get; set; }
+
+        /// <summary> The requested configuration state. </summary>
+        public ChangeDataCaptureDesiredState? ChangeDataCaptureConfigurationPropertiesForPatchUpdateDesiredState
+        {
+            get
+            {
+                return Properties is null ? default : Properties.DesiredState;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new ChangeDataCaptureConfigurationPropertiesForPatchUpdate();
+                }
+                Properties.DesiredState = value;
+            }
+        }
     }
 }

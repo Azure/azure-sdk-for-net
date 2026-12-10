@@ -45,6 +45,33 @@ namespace Azure.ResourceManager.HorizonDB.Mocking
 
         private HorizonDBParameterGroups HorizonDBParameterGroupsRestClient => _horizonDBParameterGroupsRestClient ??= new HorizonDBParameterGroups(HorizonDBParameterGroupsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.HorizonDb/parameterGroups", out string apiVersion0) ? apiVersion0 : "2026-10-01-preview");
 
+        /// <summary>
+        /// Gets the singleton HorizonDB capability catalog entry available to a subscription in a specific region.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.HorizonDb/locations/{location}/capabilities/default. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> Capabilities_Get. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-10-01-preview. </description>
+        /// </item>
+        /// <item>
+        /// <term> Resource. </term>
+        /// <description> <see cref="HorizonDBCapabilityResource"/>. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <returns> Returns a <see cref="HorizonDBCapabilityResource"/> object. </returns>
+        public virtual HorizonDBCapabilityResource GetHorizonDBCapability()
+        {
+            return new HorizonDBCapabilityResource(Client, Id.AppendProviderResource("Microsoft.HorizonDb", "locations", "default"));
+        }
+
         /// <summary> Gets a collection of HorizonDBDefaultParameterGroups in the <see cref="SubscriptionResource"/>. </summary>
         /// <param name="location"> The location for the resource. </param>
         /// <returns> An object representing collection of HorizonDBDefaultParameterGroups and their operations over a HorizonDBDefaultParameterGroupResource. </returns>
