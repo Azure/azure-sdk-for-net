@@ -12,7 +12,7 @@ using Azure.ResourceManager.AppService;
 namespace Azure.ResourceManager.AppService.Models
 {
     /// <summary> Object with a list of the resources that need to be moved and the resource group they should be moved to. </summary>
-    internal partial class CsmMoveResourceEnvelope
+    public partial class CsmMoveResourceEnvelope
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;

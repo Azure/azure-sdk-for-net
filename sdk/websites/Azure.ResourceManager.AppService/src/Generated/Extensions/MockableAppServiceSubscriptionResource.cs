@@ -1373,8 +1373,12 @@ namespace Azure.ResourceManager.AppService.Mocking
         /// <param name="location"> The name of the Azure region. </param>
         /// <param name="operationId"> The ID of an ongoing async operation. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        internal virtual async Task<Response<StaticSitesOperationStatus>> GetOperationStatusAsync(AzureLocation location, string operationId, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual async Task<Response<StaticSitesOperationStatus>> GetOperationStatusAsync(AzureLocation location, string operationId, CancellationToken cancellationToken = default)
         {
+            Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
+
             using DiagnosticScope scope = StaticSitesAsyncOperationsClientDiagnostics.CreateScope("MockableAppServiceSubscriptionResource.GetOperationStatus");
             scope.Start();
             try
@@ -1419,8 +1423,12 @@ namespace Azure.ResourceManager.AppService.Mocking
         /// <param name="location"> The name of the Azure region. </param>
         /// <param name="operationId"> The ID of an ongoing async operation. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        internal virtual Response<StaticSitesOperationStatus> GetOperationStatus(AzureLocation location, string operationId, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual Response<StaticSitesOperationStatus> GetOperationStatus(AzureLocation location, string operationId, CancellationToken cancellationToken = default)
         {
+            Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
+
             using DiagnosticScope scope = StaticSitesAsyncOperationsClientDiagnostics.CreateScope("MockableAppServiceSubscriptionResource.GetOperationStatus");
             scope.Start();
             try
@@ -1466,8 +1474,12 @@ namespace Azure.ResourceManager.AppService.Mocking
         /// <param name="location"> The name of the Azure region. </param>
         /// <param name="operationId"> The ID of an ongoing async operation. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        internal virtual async Task<ArmOperation> GetOperationResultAsync(WaitUntil waitUntil, AzureLocation location, string operationId, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual async Task<ArmOperation> GetOperationResultAsync(WaitUntil waitUntil, AzureLocation location, string operationId, CancellationToken cancellationToken = default)
         {
+            Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
+
             using DiagnosticScope scope = StaticSitesAsyncOperationsClientDiagnostics.CreateScope("MockableAppServiceSubscriptionResource.GetOperationResult");
             scope.Start();
             try
@@ -1513,8 +1525,12 @@ namespace Azure.ResourceManager.AppService.Mocking
         /// <param name="location"> The name of the Azure region. </param>
         /// <param name="operationId"> The ID of an ongoing async operation. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        internal virtual ArmOperation GetOperationResult(WaitUntil waitUntil, AzureLocation location, string operationId, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual ArmOperation GetOperationResult(WaitUntil waitUntil, AzureLocation location, string operationId, CancellationToken cancellationToken = default)
         {
+            Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
+
             using DiagnosticScope scope = StaticSitesAsyncOperationsClientDiagnostics.CreateScope("MockableAppServiceSubscriptionResource.GetOperationResult");
             scope.Start();
             try
@@ -1559,8 +1575,12 @@ namespace Azure.ResourceManager.AppService.Mocking
         /// <param name="location"> The name of the Azure region. </param>
         /// <param name="operationId"> Operation Id. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        internal virtual async Task<Response> GetSubscriptionOperationWithAsyncResponseAsync(AzureLocation location, string operationId, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual async Task<Response> GetSubscriptionOperationWithAsyncResponseAsync(AzureLocation location, string operationId, CancellationToken cancellationToken = default)
         {
+            Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
+
             using DiagnosticScope scope = GlobalOperationGroupClientDiagnostics.CreateScope("MockableAppServiceSubscriptionResource.GetSubscriptionOperationWithAsyncResponse");
             scope.Start();
             try
@@ -1600,8 +1620,12 @@ namespace Azure.ResourceManager.AppService.Mocking
         /// <param name="location"> The name of the Azure region. </param>
         /// <param name="operationId"> Operation Id. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        internal virtual Response GetSubscriptionOperationWithAsyncResponse(AzureLocation location, string operationId, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual Response GetSubscriptionOperationWithAsyncResponse(AzureLocation location, string operationId, CancellationToken cancellationToken = default)
         {
+            Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
+
             using DiagnosticScope scope = GlobalOperationGroupClientDiagnostics.CreateScope("MockableAppServiceSubscriptionResource.GetSubscriptionOperationWithAsyncResponse");
             scope.Start();
             try

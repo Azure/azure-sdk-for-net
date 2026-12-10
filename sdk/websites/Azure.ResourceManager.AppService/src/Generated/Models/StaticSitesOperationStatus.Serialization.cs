@@ -15,7 +15,7 @@ using Azure.ResourceManager.AppService;
 namespace Azure.ResourceManager.AppService.Models
 {
     /// <summary> Status object for a static sites asynchronous operation. </summary>
-    internal partial class StaticSitesOperationStatus : IJsonModel<StaticSitesOperationStatus>
+    public partial class StaticSitesOperationStatus : IJsonModel<StaticSitesOperationStatus>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>

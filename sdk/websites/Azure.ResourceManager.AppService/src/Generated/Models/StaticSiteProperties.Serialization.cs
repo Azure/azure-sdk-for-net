@@ -14,7 +14,7 @@ using Azure.ResourceManager.AppService;
 namespace Azure.ResourceManager.AppService.Models
 {
     /// <summary> A static site. </summary>
-    internal partial class StaticSiteProperties : IJsonModel<StaticSiteProperties>
+    public partial class StaticSiteProperties : IJsonModel<StaticSiteProperties>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>

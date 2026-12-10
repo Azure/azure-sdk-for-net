@@ -159,8 +159,13 @@ namespace Azure.ResourceManager.AppService.Mocking
         /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
         /// <param name="moveResourceEnvelope"> Object that represents the resource to move. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        internal virtual async Task<Response> ValidateMoveAsync(string resourceGroupName, Guid subscriptionId, CsmMoveResourceEnvelope moveResourceEnvelope, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupName"/> or <paramref name="moveResourceEnvelope"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="resourceGroupName"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual async Task<Response> ValidateMoveAsync(string resourceGroupName, Guid subscriptionId, CsmMoveResourceEnvelope moveResourceEnvelope, CancellationToken cancellationToken = default)
         {
+            Argument.AssertNotNullOrEmpty(resourceGroupName, nameof(resourceGroupName));
+            Argument.AssertNotNull(moveResourceEnvelope, nameof(moveResourceEnvelope));
+
             using DiagnosticScope scope = WebClientClientDiagnostics.CreateScope("MockableAppServiceTenantResource.ValidateMove");
             scope.Start();
             try
@@ -201,8 +206,13 @@ namespace Azure.ResourceManager.AppService.Mocking
         /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
         /// <param name="moveResourceEnvelope"> Object that represents the resource to move. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        internal virtual Response ValidateMove(string resourceGroupName, Guid subscriptionId, CsmMoveResourceEnvelope moveResourceEnvelope, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupName"/> or <paramref name="moveResourceEnvelope"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="resourceGroupName"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual Response ValidateMove(string resourceGroupName, Guid subscriptionId, CsmMoveResourceEnvelope moveResourceEnvelope, CancellationToken cancellationToken = default)
         {
+            Argument.AssertNotNullOrEmpty(resourceGroupName, nameof(resourceGroupName));
+            Argument.AssertNotNull(moveResourceEnvelope, nameof(moveResourceEnvelope));
+
             using DiagnosticScope scope = WebClientClientDiagnostics.CreateScope("MockableAppServiceTenantResource.ValidateMove");
             scope.Start();
             try
@@ -243,8 +253,13 @@ namespace Azure.ResourceManager.AppService.Mocking
         /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
         /// <param name="moveResourceEnvelope"> Object that represents the resource to move. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        internal virtual async Task<Response> MoveAsync(string resourceGroupName, Guid subscriptionId, CsmMoveResourceEnvelope moveResourceEnvelope, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupName"/> or <paramref name="moveResourceEnvelope"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="resourceGroupName"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual async Task<Response> MoveAsync(string resourceGroupName, Guid subscriptionId, CsmMoveResourceEnvelope moveResourceEnvelope, CancellationToken cancellationToken = default)
         {
+            Argument.AssertNotNullOrEmpty(resourceGroupName, nameof(resourceGroupName));
+            Argument.AssertNotNull(moveResourceEnvelope, nameof(moveResourceEnvelope));
+
             using DiagnosticScope scope = WebClientClientDiagnostics.CreateScope("MockableAppServiceTenantResource.Move");
             scope.Start();
             try
@@ -285,8 +300,13 @@ namespace Azure.ResourceManager.AppService.Mocking
         /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
         /// <param name="moveResourceEnvelope"> Object that represents the resource to move. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        internal virtual Response Move(string resourceGroupName, Guid subscriptionId, CsmMoveResourceEnvelope moveResourceEnvelope, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupName"/> or <paramref name="moveResourceEnvelope"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="resourceGroupName"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual Response Move(string resourceGroupName, Guid subscriptionId, CsmMoveResourceEnvelope moveResourceEnvelope, CancellationToken cancellationToken = default)
         {
+            Argument.AssertNotNullOrEmpty(resourceGroupName, nameof(resourceGroupName));
+            Argument.AssertNotNull(moveResourceEnvelope, nameof(moveResourceEnvelope));
+
             using DiagnosticScope scope = WebClientClientDiagnostics.CreateScope("MockableAppServiceTenantResource.Move");
             scope.Start();
             try

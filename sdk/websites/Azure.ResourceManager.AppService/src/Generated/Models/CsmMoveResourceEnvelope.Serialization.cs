@@ -15,7 +15,7 @@ using Azure.ResourceManager.AppService;
 namespace Azure.ResourceManager.AppService.Models
 {
     /// <summary> Object with a list of the resources that need to be moved and the resource group they should be moved to. </summary>
-    internal partial class CsmMoveResourceEnvelope : IJsonModel<CsmMoveResourceEnvelope>
+    public partial class CsmMoveResourceEnvelope : IJsonModel<CsmMoveResourceEnvelope>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
