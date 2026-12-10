@@ -4,11 +4,19 @@
 
 ### Features Added
 
-### Breaking Changes
-
-### Bugs Fixed
+- Updated the default API version for `Microsoft.ManagedOps` to `2026-01-06-preview`.
+- Added `ErrorDetails` and exposed `ErrorDetails` on service information models (`ManagedOpsAzureMonitorInformation`, `ManagedOpsChangeTrackingInformation`, `UpdateManagerInformation`, `GuestConfigurationInformation`, `DefenderForServersInformation`, and `DefenderCspmInformation`).
+- Added `ManagedOpsProvisioningState.Accepted`.
+- Added `ManagedOpsSkuName` and `ManagedOpsSkuTier` extensible enums, public constructor `ManagedOpsSku(ManagedOpsSkuName, ManagedOpsSkuTier)`, and setter on `ManagedOpsProperties.Sku`.
+- Exposed `UpdateManagerInformation`, `GuestConfigurationInformation`, `DefenderForServersInformation`, and `DefenderCspmInformation` publicly and added corresponding factory methods on `ArmManagedOpsModelFactory`.
 
 ### Other Changes
+
+- Updated preview APIs from `1.0.0-beta.1`:
+  - Changed `ManagedOpsSku.Name` and `ManagedOpsSku.Tier` from `string` to `ManagedOpsSkuName` and `ManagedOpsSkuTier`, and updated `ArmManagedOpsModelFactory.ManagedOpsSku` accordingly.
+  - Replaced flattened enablement-status properties on `ManagedOpsServiceInformation` (`AzureUpdateManagerEnablementStatus`, `AzurePolicyAndMachineEnablementStatus`, `DefenderForServersEnablementStatus`, and `DefenderCspmEnablementStatus`) with the service information properties (`AzureUpdateManager`, `AzurePolicyAndMachineConfiguration`, `DefenderForServers`, and `DefenderCspm`), and updated `ArmManagedOpsModelFactory.ManagedOpsServiceInformation`.
+  - Renamed `ManagedOpsDesiredConfigurationUpdate` to `ManagedOpsDesiredConfigurationPatch` and updated `ManagedOpPatch.ManagedOpUpdateDesiredConfiguration` accordingly.
+- Updated `Azure.Core` dependency to `1.65.0`.
 
 ## 1.0.0-beta.1 (2026-03-02)
 

@@ -79,6 +79,7 @@ namespace Azure.ResourceManager.ManagedOps.Models
                 default);
         }
 
+        /// <summary> Services provisioned by this resource. </summary>
         /// <param name="changeTrackingAndInventory"> Change Tracking and Inventory service information. </param>
         /// <param name="azureMonitorInsights"> Azure Monitor Insights service information. </param>
         /// <param name="azureUpdateManager"> Azure Update Manager service information. </param>
@@ -108,6 +109,7 @@ namespace Azure.ResourceManager.ManagedOps.Models
             return new ManagedOpsChangeTrackingInformation(dcrId, enablementStatus, errorDetails, default);
         }
 
+        /// <summary> Details of an error encountered during enabling a service. </summary>
         /// <param name="code"> Error code. </param>
         /// <param name="message"> Detailed error message. </param>
         /// <returns> A new <see cref="Models.ErrorDetails"/> instance for mocking. </returns>
@@ -126,6 +128,7 @@ namespace Azure.ResourceManager.ManagedOps.Models
             return new ManagedOpsAzureMonitorInformation(dcrId, enablementStatus, errorDetails, default);
         }
 
+        /// <summary> Azure Update Manager service information. </summary>
         /// <param name="enablementStatus"> Indicates whether the service is enabled. </param>
         /// <param name="errorDetails"> Optional error message if the service is in Failed state. </param>
         /// <returns> A new <see cref="Models.UpdateManagerInformation"/> instance for mocking. </returns>
@@ -134,6 +137,7 @@ namespace Azure.ResourceManager.ManagedOps.Models
             return new UpdateManagerInformation(enablementStatus, errorDetails, default);
         }
 
+        /// <summary> Azure Policy and Machine Configuration service information. </summary>
         /// <param name="enablementStatus"> Indicates whether the service is enabled. </param>
         /// <param name="errorDetails"> Optional error message if the service is in Failed state. </param>
         /// <returns> A new <see cref="Models.GuestConfigurationInformation"/> instance for mocking. </returns>
@@ -142,6 +146,7 @@ namespace Azure.ResourceManager.ManagedOps.Models
             return new GuestConfigurationInformation(enablementStatus, errorDetails, default);
         }
 
+        /// <summary> Defender for Servers service information. </summary>
         /// <param name="enablementStatus"> Indicates whether the service is enabled. </param>
         /// <param name="errorDetails"> Optional error message if the service is in Failed state. </param>
         /// <returns> A new <see cref="Models.DefenderForServersInformation"/> instance for mocking. </returns>
@@ -150,6 +155,7 @@ namespace Azure.ResourceManager.ManagedOps.Models
             return new DefenderForServersInformation(enablementStatus, errorDetails, default);
         }
 
+        /// <summary> Defender Cloud Security Posture Management (CSPM) service information. </summary>
         /// <param name="enablementStatus"> Indicates whether the service is enabled. </param>
         /// <param name="errorDetails"> Optional error message if the service is in Failed state. </param>
         /// <returns> A new <see cref="Models.DefenderCspmInformation"/> instance for mocking. </returns>

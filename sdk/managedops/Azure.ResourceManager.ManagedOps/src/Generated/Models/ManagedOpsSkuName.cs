@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.ManagedOps.Models
 
         /// <summary> Converts a string to a <see cref="ManagedOpsSkuName"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ManagedOpsSkuName?(string value) => value == null ? null : new ManagedOpsSkuName(value);
+        public static implicit operator ManagedOpsSkuName?(string value) => value == null ? (ManagedOpsSkuName?)null : new ManagedOpsSkuName(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

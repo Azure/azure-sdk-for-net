@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.ManagedOps.Models
 
         /// <summary> Converts a string to a <see cref="ManagedOpsSkuTier"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ManagedOpsSkuTier?(string value) => value == null ? null : new ManagedOpsSkuTier(value);
+        public static implicit operator ManagedOpsSkuTier?(string value) => value == null ? (ManagedOpsSkuTier?)null : new ManagedOpsSkuTier(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
