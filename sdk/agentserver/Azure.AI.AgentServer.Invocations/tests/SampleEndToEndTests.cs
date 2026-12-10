@@ -29,6 +29,8 @@ using NUnit.Framework;
 using OpenAI;
 using OpenAI.Responses;
 
+#pragma warning disable AAAS001 // The typed Voice relay is experimental.
+
 #pragma warning disable OPENAI001 // The OpenAI Responses API is experimental.
 
 namespace Azure.AI.AgentServer.Invocations.Tests;
