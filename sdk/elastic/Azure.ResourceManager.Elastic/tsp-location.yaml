@@ -1,5 +1,5 @@
 directory: specification/elastic/resource-manager/Microsoft.Elastic/Elastic
-commit: 6f1450e65a18557be029ab4377fe9f82badc75cc
+commit: 290c184e117a1366307a5917700ccf0cb697d005
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 
