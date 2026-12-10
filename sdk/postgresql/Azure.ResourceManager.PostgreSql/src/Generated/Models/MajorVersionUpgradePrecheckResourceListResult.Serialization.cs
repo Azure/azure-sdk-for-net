@@ -90,7 +90,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (MajorVersionUpgradePrecheckData item in Value)
+            foreach (PostgreSqlFlexibleServerMajorVersionUpgradePrecheckData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -142,17 +142,17 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
             {
                 return null;
             }
-            IList<MajorVersionUpgradePrecheckData> value = default;
+            IList<PostgreSqlFlexibleServerMajorVersionUpgradePrecheckData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<MajorVersionUpgradePrecheckData> array = new List<MajorVersionUpgradePrecheckData>();
+                    List<PostgreSqlFlexibleServerMajorVersionUpgradePrecheckData> array = new List<PostgreSqlFlexibleServerMajorVersionUpgradePrecheckData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(MajorVersionUpgradePrecheckData.DeserializeMajorVersionUpgradePrecheckData(item, options));
+                        array.Add(PostgreSqlFlexibleServerMajorVersionUpgradePrecheckData.DeserializePostgreSqlFlexibleServerMajorVersionUpgradePrecheckData(item, options));
                     }
                     value = array;
                     continue;
@@ -171,7 +171,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new MajorVersionUpgradePrecheckResourceListResult(value ?? new ChangeTrackingList<MajorVersionUpgradePrecheckData>(), nextLink, additionalBinaryDataProperties);
+            return new MajorVersionUpgradePrecheckResourceListResult(value ?? new ChangeTrackingList<PostgreSqlFlexibleServerMajorVersionUpgradePrecheckData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

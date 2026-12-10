@@ -1,16 +1,27 @@
 # Release History
 
-## 1.5.0 (2026-12-04)
+## 1.5.0 (2026-12-10)
 
 ### Features Added
 
 - Upgraded API version to `2026-10-01`.
-- Added FIPS mode, immutable backups, and storage auto-grow threshold and increment settings.
+- Added FIPS mode, immutable backups, and storage auto-grow maximum size (`AutoGrowMaxSizeInMB`) and increment settings.
+
+### Breaking Changes
+
+Changes from `1.5.0-beta.2` preview APIs (no breaking changes from GA `1.4.2`):
+
+- Prefixed `MaintenanceEvent` and `MajorVersionUpgradePrecheck` resources, collections, data types, and supporting models with `PostgreSqlFlexibleServer`.
+- Renamed `DBMigrateNetworkStatus` to `PostgreSqlFlexibleServerNetworkMigrationStatus` and `DBNetworkMigrationState` to `PostgreSqlFlexibleServerNetworkMigrationState`.
+- Renamed `CreateOn` to `CreatedOn` on `PostgreSqlFlexibleServerMajorVersionUpgradePrecheckProperties` and `PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckResult`.
+- Renamed `ErrorInfo` to `Errors` on `PostgreSqlFlexibleServerMajorVersionUpgradePrecheckResult` and renamed its element type to `PostgreSqlFlexibleServerMajorVersionUpgradePrecheckError`.
+- Changed `PostgreSqlFlexibleServerMaintenanceEventProperties.EstimatedDowntime` from `string` to `TimeSpan?`.
 
 ### Bugs Fixed
 
 - Preserved PostgreSQL version types and JSON string serialization when upgrading the service API.
-- Restored optional arguments on the server data model factory for compatibility with existing mocking code.
+- Restored optional arguments on `PostgreSqlFlexibleServerData` and `PostgreSqlMigrationData` model factory methods for compatibility with existing mocking code.
+- Fixed recursive calls in `PostgreSqlFlexibleServerTuningOptionData` and `PostgreSqlFlexibleServerDatabaseData` model factory methods.
 - Fixed an `ArgumentNullException` when converting null strings to nullable FIPS and immutable backup modes.
 
 ## 1.5.0-beta.2 (2026-06-28)
