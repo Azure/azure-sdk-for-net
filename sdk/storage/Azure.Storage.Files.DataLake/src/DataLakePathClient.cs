@@ -585,7 +585,7 @@ namespace Azure.Storage.Files.DataLake
             {
                 HttpPipelinePolicy blobAuthentication = DataLakeServiceClient.BlobServiceClientInternals.CreateSessionPolicy(
                     _blobUri,
-                    CreateBlobClientOptions(options, clientDiagnostics, options.CustomerProvidedKey, options.RequestPriority),
+                    CreateBlobClientOptions(options, clientDiagnostics, options.CustomerProvidedKey, options.DefaultRequestPriority),
                     authentication,
                     dfsPipeline, // Sessions are created over the bearer-authenticated pipeline.
                     tokenCredential,
@@ -601,7 +601,7 @@ namespace Azure.Storage.Files.DataLake
                 clientDiagnostics: clientDiagnostics,
                 clientOptions: options,
                 customerProvidedKey: options.CustomerProvidedKey,
-                requestPriority: options.RequestPriority)
+                requestPriority: options.DefaultRequestPriority)
             {
                 BlobPipeline = blobPipeline,
             };
@@ -718,7 +718,7 @@ namespace Azure.Storage.Files.DataLake
             {
                 Diagnostics = { IsDistributedTracingEnabled = clientDiagnostics.IsActivityEnabled },
                 CustomerProvidedKey = customerProvidedKey.ToBlobCustomerProvidedKey(),
-                RequestPriority = requestPriority,
+                DefaultRequestPriority = requestPriority,
             };
             clientOptions.TransferValidation.CopyTo(options.TransferValidation);
             return options;
@@ -738,7 +738,7 @@ namespace Azure.Storage.Files.DataLake
                     clientConfiguration.ClientOptions,
                     clientConfiguration.ClientDiagnostics,
                     clientConfiguration.CustomerProvidedKey,
-                    clientConfiguration.RequestPriority);
+                    clientConfiguration.DefaultRequestPriority);
                 return BlockBlobClient.CreateClient(
                     uri,
                     options,
@@ -1246,7 +1246,7 @@ namespace Azure.Storage.Files.DataLake
                     if (async)
                     {
                         response = await PathRestClient.CreateAsync(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             resource: resourceType,
                             cacheControl: httpHeaders?.CacheControl,
                             contentEncoding: httpHeaders?.ContentEncoding,
@@ -1275,7 +1275,7 @@ namespace Azure.Storage.Files.DataLake
                     else
                     {
                         response = PathRestClient.Create(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             resource: resourceType,
                             cacheControl: httpHeaders?.CacheControl,
                             contentEncoding: httpHeaders?.ContentEncoding,
@@ -1941,7 +1941,7 @@ namespace Azure.Storage.Files.DataLake
                         if (async)
                         {
                             response = await PathRestClient.DeleteAsync(
-                                requestPriority: ClientConfiguration.RequestPriority,
+                                requestPriority: ClientConfiguration.DefaultRequestPriority,
                                 recursive: recursive,
                                 continuation: continuation,
                                 leaseId: conditions?.LeaseId,
@@ -1953,7 +1953,7 @@ namespace Azure.Storage.Files.DataLake
                         else
                         {
                             response = PathRestClient.Delete(
-                                requestPriority: ClientConfiguration.RequestPriority,
+                                requestPriority: ClientConfiguration.DefaultRequestPriority,
                                 recursive: recursive,
                                 continuation: continuation,
                                 leaseId: conditions?.LeaseId,
@@ -2362,7 +2362,7 @@ namespace Azure.Storage.Files.DataLake
                     if (async)
                     {
                         response = await destPathClient.PathRestClient.CreateAsync(
-                            requestPriority: destPathClient.ClientConfiguration.RequestPriority,
+                            requestPriority: destPathClient.ClientConfiguration.DefaultRequestPriority,
                             mode: PathRenameMode.Legacy,
                             renameSource: renameSource,
                             leaseId: destinationConditions?.LeaseId,
@@ -2378,7 +2378,7 @@ namespace Azure.Storage.Files.DataLake
                     else
                     {
                         response = destPathClient.PathRestClient.Create(
-                            requestPriority: destPathClient.ClientConfiguration.RequestPriority,
+                            requestPriority: destPathClient.ClientConfiguration.DefaultRequestPriority,
                             mode: PathRenameMode.Legacy,
                             renameSource: renameSource,
                             leaseId: destinationConditions?.LeaseId,
@@ -2565,7 +2565,7 @@ namespace Azure.Storage.Files.DataLake
                     if (async)
                     {
                         response = await PathRestClient.GetPropertiesAsync(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             action: PathGetPropertiesAction.GetAccessControl,
                              upn: userPrincipalName,
                              leaseId: conditions?.LeaseId,
@@ -2576,7 +2576,7 @@ namespace Azure.Storage.Files.DataLake
                     else
                     {
                         response = PathRestClient.GetProperties(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             action: PathGetPropertiesAction.GetAccessControl,
                              upn: userPrincipalName,
                              leaseId: conditions?.LeaseId,
@@ -2777,7 +2777,7 @@ namespace Azure.Storage.Files.DataLake
                     if (async)
                     {
                         response = await PathRestClient.SetAccessControlAsync(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             leaseId: conditions?.LeaseId,
                             owner: owner,
                             group: group,
@@ -2789,7 +2789,7 @@ namespace Azure.Storage.Files.DataLake
                     else
                     {
                         response = PathRestClient.SetAccessControl(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             leaseId: conditions?.LeaseId,
                             owner: owner,
                             group: group,
@@ -3189,7 +3189,7 @@ namespace Azure.Storage.Files.DataLake
                                 if (async)
                                 {
                                     response = await PathRestClient.SetAccessControlRecursiveAsync(
-                                        requestPriority: ClientConfiguration.RequestPriority,
+                                        requestPriority: ClientConfiguration.DefaultRequestPriority,
                                         mode: mode.ToSerialString(),
                                         continuation: continuationToken,
                                         forceFlag: options?.ContinueOnFailure,
@@ -3201,7 +3201,7 @@ namespace Azure.Storage.Files.DataLake
                                 else
                                 {
                                     response = PathRestClient.SetAccessControlRecursive(
-                                        requestPriority: ClientConfiguration.RequestPriority,
+                                        requestPriority: ClientConfiguration.DefaultRequestPriority,
                                         mode: mode.ToSerialString(),
                                         continuation: continuationToken,
                                         forceFlag: options?.ContinueOnFailure,
@@ -3495,7 +3495,7 @@ namespace Azure.Storage.Files.DataLake
                     if (async)
                     {
                         response = await PathRestClient.SetAccessControlAsync(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             leaseId: conditions?.LeaseId,
                             owner: owner,
                             group: group,
@@ -3507,7 +3507,7 @@ namespace Azure.Storage.Files.DataLake
                     else
                     {
                         response = PathRestClient.SetAccessControl(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             leaseId: conditions?.LeaseId,
                             owner: owner,
                             group: group,
@@ -3658,7 +3658,7 @@ namespace Azure.Storage.Files.DataLake
                     if (async)
                     {
                         response = await PathRestClient.GetPropertiesAsync(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             action: PathGetPropertiesAction.GetStatus,
                             leaseId: options?.RequestConditions?.LeaseId,
                             requestConditions: options?.RequestConditions,
@@ -3668,7 +3668,7 @@ namespace Azure.Storage.Files.DataLake
                     else
                     {
                         response = PathRestClient.GetProperties(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             action: PathGetPropertiesAction.GetStatus,
                             leaseId: options?.RequestConditions?.LeaseId,
                             requestConditions: options?.RequestConditions,

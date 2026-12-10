@@ -447,7 +447,7 @@ namespace Azure.Storage.Files.DataLake
             {
                 HttpPipelinePolicy blobAuthentication = DataLakeServiceClient.BlobServiceClientInternals.CreateSessionPolicy(
                     _blobUri,
-                    CreateBlobClientOptions(options, clientDiagnostics, options.RequestPriority),
+                    CreateBlobClientOptions(options, clientDiagnostics, options.DefaultRequestPriority),
                     authentication,
                     dfsPipeline, // Sessions are created over the bearer-authenticated pipeline.
                     tokenCredential,
@@ -463,7 +463,7 @@ namespace Azure.Storage.Files.DataLake
                 clientDiagnostics: clientDiagnostics,
                 clientOptions: options,
                 customerProvidedKey: options.CustomerProvidedKey,
-                requestPriority: options.RequestPriority)
+                requestPriority: options.DefaultRequestPriority)
             {
                 BlobPipeline = blobPipeline,
             };
@@ -539,7 +539,7 @@ namespace Azure.Storage.Files.DataLake
             BlobClientOptions options = new BlobClientOptions(clientOptions.Version.AsBlobsVersion())
             {
                 Diagnostics = { IsDistributedTracingEnabled = clientDiagnostics.IsActivityEnabled },
-                RequestPriority = requestPriority,
+                DefaultRequestPriority = requestPriority,
             };
             clientOptions.TransferValidation.CopyTo(options.TransferValidation);
             return options;
@@ -558,7 +558,7 @@ namespace Azure.Storage.Files.DataLake
                 BlobClientOptions options = CreateBlobClientOptions(
                     clientConfiguration.ClientOptions,
                     clientConfiguration.ClientDiagnostics,
-                    clientConfiguration.RequestPriority);
+                    clientConfiguration.DefaultRequestPriority);
                 return BlobContainerClient.CreateClient(
                     uri,
                     options,
@@ -2088,7 +2088,7 @@ namespace Azure.Storage.Files.DataLake
                     if (async)
                     {
                         response = await FileSystemRestClient.GetPathsAsync(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             recursive: recursive,
                             continuation: continuation,
                             path: path,
@@ -2101,7 +2101,7 @@ namespace Azure.Storage.Files.DataLake
                     else
                     {
                         response = FileSystemRestClient.GetPaths(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             recursive: recursive,
                             continuation: continuation,
                             path: path,
@@ -3769,7 +3769,7 @@ namespace Azure.Storage.Files.DataLake
                     if (async)
                     {
                         response = await BlobFileSystemRestClient.GetBlobHierarchySegmentAsync(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             delimiter: null,
                             prefix: pathPrefix,
                             marker: continuation,
@@ -3783,7 +3783,7 @@ namespace Azure.Storage.Files.DataLake
                     else
                     {
                         response = BlobFileSystemRestClient.GetBlobHierarchySegment(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             delimiter: null,
                             prefix: pathPrefix,
                             marker: continuation,
@@ -3904,7 +3904,7 @@ namespace Azure.Storage.Files.DataLake
                     if (async)
                     {
                         response = await pathClient.BlobPathRestClient.UndeleteAsync(
-                            requestPriority: pathClient.ClientConfiguration.RequestPriority,
+                            requestPriority: pathClient.ClientConfiguration.DefaultRequestPriority,
                             timeout: null,
                             undeleteSource: undeleteSource,
                             cancellationToken: cancellationToken)
@@ -3913,7 +3913,7 @@ namespace Azure.Storage.Files.DataLake
                     else
                     {
                         response = pathClient.BlobPathRestClient.Undelete(
-                            requestPriority: pathClient.ClientConfiguration.RequestPriority,
+                            requestPriority: pathClient.ClientConfiguration.DefaultRequestPriority,
                             timeout: null,
                             undeleteSource: undeleteSource,
                             cancellationToken: cancellationToken);

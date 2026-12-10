@@ -18,9 +18,9 @@ namespace Azure.Storage.Files.DataLake
 
         /// <summary>
         /// The priority sent in the x-ms-request-priority header on every request.
-        /// Captured from <see cref="DataLakeClientOptions.RequestPriority"/> when the configuration is created.
+        /// Captured from <see cref="DataLakeClientOptions.DefaultRequestPriority"/> when the configuration is created.
         /// </summary>
-        public int? RequestPriority { get; internal set; }
+        public int? DefaultRequestPriority { get; internal set; }
 
         private HttpPipeline _blobPipeline;
 
@@ -54,7 +54,7 @@ namespace Azure.Storage.Files.DataLake
             ClientOptions = clientOptions;
             CustomerProvidedKey = customerProvidedKey;
             TransferValidation = clientOptions.TransferValidation;
-            RequestPriority = clientOptions.RequestPriority;
+            DefaultRequestPriority = clientOptions.DefaultRequestPriority;
         }
 
         /// <summary>
@@ -71,7 +71,7 @@ namespace Azure.Storage.Files.DataLake
             ClientOptions = clientOptions;
             CustomerProvidedKey = customerProvidedKey;
             TransferValidation = clientOptions.TransferValidation;
-            RequestPriority = clientOptions.RequestPriority;
+            DefaultRequestPriority = clientOptions.DefaultRequestPriority;
         }
 
         /// <summary>
@@ -88,7 +88,7 @@ namespace Azure.Storage.Files.DataLake
             ClientOptions = clientOptions;
             CustomerProvidedKey = customerProvidedKey;
             TransferValidation = clientOptions.TransferValidation;
-            RequestPriority = clientOptions.RequestPriority;
+            DefaultRequestPriority = clientOptions.DefaultRequestPriority;
         }
 
         /// <summary>
@@ -105,7 +105,7 @@ namespace Azure.Storage.Files.DataLake
             ClientOptions = clientOptions;
             CustomerProvidedKey = customerProvidedKey;
             TransferValidation = clientOptions.TransferValidation;
-            RequestPriority = clientOptions.RequestPriority;
+            DefaultRequestPriority = clientOptions.DefaultRequestPriority;
         }
 
         /// <summary>
@@ -125,7 +125,7 @@ namespace Azure.Storage.Files.DataLake
             ClientOptions = clientOptions;
             CustomerProvidedKey = customerProvidedKey;
             TransferValidation = clientOptions.TransferValidation;
-            RequestPriority = requestPriority;
+            DefaultRequestPriority = requestPriority;
         }
 
         internal static DataLakeClientConfiguration DeepCopy(DataLakeClientConfiguration originalClientConfiguration)
@@ -138,7 +138,7 @@ namespace Azure.Storage.Files.DataLake
                 clientDiagnostics: originalClientConfiguration.ClientDiagnostics,
                 clientOptions: originalClientConfiguration.ClientOptions,
                 customerProvidedKey: originalClientConfiguration.CustomerProvidedKey,
-                requestPriority: originalClientConfiguration.RequestPriority);
+                requestPriority: originalClientConfiguration.DefaultRequestPriority);
             copy._blobPipeline = originalClientConfiguration._blobPipeline;
             return copy;
         }

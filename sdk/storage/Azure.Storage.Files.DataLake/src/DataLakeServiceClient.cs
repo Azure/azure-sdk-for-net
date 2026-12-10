@@ -405,7 +405,7 @@ namespace Azure.Storage.Files.DataLake
             {
                 blobAuthentication = BlobServiceClientInternals.CreateSessionPolicy(
                     _blobUri,
-                    CreateBlobClientOptions(options, clientDiagnostics, options.RequestPriority),
+                    CreateBlobClientOptions(options, clientDiagnostics, options.DefaultRequestPriority),
                     authentication,
                     dfsPipeline, // Sessions are created over the bearer-authenticated pipeline.
                     tokenCredential,
@@ -421,7 +421,7 @@ namespace Azure.Storage.Files.DataLake
                 clientDiagnostics: clientDiagnostics,
                 clientOptions: options,
                 customerProvidedKey: options.CustomerProvidedKey,
-                requestPriority: options.RequestPriority)
+                requestPriority: options.DefaultRequestPriority)
             {
                 BlobPipeline = blobPipeline,
             };
@@ -442,7 +442,7 @@ namespace Azure.Storage.Files.DataLake
             return new BlobClientOptions(clientOptions.Version.AsBlobsVersion())
             {
                 Diagnostics = { IsDistributedTracingEnabled = clientDiagnostics.IsActivityEnabled },
-                RequestPriority = requestPriority,
+                DefaultRequestPriority = requestPriority,
             };
         }
 
@@ -459,7 +459,7 @@ namespace Azure.Storage.Files.DataLake
             {
                 return BlobServiceClient.CreateClient(
                     uri,
-                    CreateBlobClientOptions(clientConfiguration.ClientOptions, clientConfiguration.ClientDiagnostics, clientConfiguration.RequestPriority),
+                    CreateBlobClientOptions(clientConfiguration.ClientOptions, clientConfiguration.ClientDiagnostics, clientConfiguration.DefaultRequestPriority),
                     authentication,
                     clientConfiguration.BlobPipeline,
                     clientConfiguration.SharedKeyCredential,

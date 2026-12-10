@@ -38,7 +38,7 @@ namespace Azure.Storage.Blobs
         /// <summary>
         /// The priority sent in the x-ms-request-priority header on every request.
         /// </summary>
-        public int? RequestPriority { get; internal set; }
+        public int? DefaultRequestPriority { get; internal set; }
 
         /// <summary>
         /// Create a <see cref="BlobClientConfiguration"/> with token authentication.
@@ -61,7 +61,7 @@ namespace Azure.Storage.Blobs
             TransferValidation = transferValidation;
             EncryptionScope = encryptionScope;
             TrimBlobNameSlashes = trimBlobNameSlashes;
-            RequestPriority = requestPriority;
+            DefaultRequestPriority = requestPriority;
         }
 
         /// <summary>
@@ -84,7 +84,7 @@ namespace Azure.Storage.Blobs
             TransferValidation = transferValidation;
             EncryptionScope = encryptionScope;
             TrimBlobNameSlashes = trimBlobNameSlashes;
-            RequestPriority = requestPriority;
+            DefaultRequestPriority = requestPriority;
         }
 
         /// <summary>
@@ -107,7 +107,7 @@ namespace Azure.Storage.Blobs
             TransferValidation = transferValidation;
             EncryptionScope = encryptionScope;
             TrimBlobNameSlashes = trimBlobNameSlashes;
-            RequestPriority = requestPriority;
+            DefaultRequestPriority = requestPriority;
         }
 
         /// <summary>
@@ -131,7 +131,7 @@ namespace Azure.Storage.Blobs
             TransferValidation = transferValidation;
             EncryptionScope = encryptionScope;
             TrimBlobNameSlashes = trimBlobNameSlashes;
-            RequestPriority = requestPriority;
+            DefaultRequestPriority = requestPriority;
         }
 
         /// <summary>
@@ -156,7 +156,7 @@ namespace Azure.Storage.Blobs
             TransferValidation = transferValidation;
             EncryptionScope = encryptionScope;
             TrimBlobNameSlashes = trimBlobNameSlashes;
-            RequestPriority = requestPriority;
+            DefaultRequestPriority = requestPriority;
         }
 
         internal static BlobClientConfiguration DeepCopy(BlobClientConfiguration originalClientConfiguration)
@@ -171,6 +171,6 @@ namespace Azure.Storage.Blobs
                 transferValidation: originalClientConfiguration.TransferValidation,
                 encryptionScope: originalClientConfiguration.EncryptionScope,
                 trimBlobNameSlashes: originalClientConfiguration.TrimBlobNameSlashes,
-                requestPriority: originalClientConfiguration.RequestPriority);
+                requestPriority: originalClientConfiguration.DefaultRequestPriority);
     }
 }

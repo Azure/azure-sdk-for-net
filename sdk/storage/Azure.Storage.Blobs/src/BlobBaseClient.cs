@@ -221,7 +221,7 @@ namespace Azure.Storage.Blobs.Specialized
                 transferValidation: options.TransferValidation,
                 encryptionScope: options.EncryptionScope,
                 trimBlobNameSlashes: options.TrimBlobNameSlashes,
-                requestPriority: options.RequestPriority);
+                requestPriority: options.DefaultRequestPriority);
 
             _clientSideEncryption = options._clientSideEncryptionOptions?.Clone();
             _blobRestClient = BuildBlobRestClient(_uri);
@@ -435,7 +435,7 @@ namespace Azure.Storage.Blobs.Specialized
                 transferValidation: options.TransferValidation,
                 encryptionScope: options.EncryptionScope,
                 trimBlobNameSlashes: options.TrimBlobNameSlashes,
-                requestPriority: options.RequestPriority);
+                requestPriority: options.DefaultRequestPriority);
 
             _clientSideEncryption = options._clientSideEncryptionOptions?.Clone();
             _blobRestClient = BuildBlobRestClient(blobUri);
@@ -1895,7 +1895,7 @@ namespace Azure.Storage.Blobs.Specialized
             if (async)
             {
                 response = await BlobRestClient.DownloadAsync(
-                    requestPriority: ClientConfiguration.RequestPriority,
+                    requestPriority: ClientConfiguration.DefaultRequestPriority,
                     snapshot: default,
                     versionId: default,
                     timeout: default,
@@ -1916,7 +1916,7 @@ namespace Azure.Storage.Blobs.Specialized
             else
             {
                 response = BlobRestClient.Download(
-                    requestPriority: ClientConfiguration.RequestPriority,
+                    requestPriority: ClientConfiguration.DefaultRequestPriority,
                     snapshot: default,
                     versionId: default,
                     timeout: default,
@@ -4082,7 +4082,7 @@ namespace Azure.Storage.Blobs.Specialized
                     if (async)
                     {
                         response = await BlobRestClient.StartCopyFromUriAsync(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             copySource: source.AbsoluteUri,
                             metadata: metadata,
                             tier: accessTier,
@@ -4106,7 +4106,7 @@ namespace Azure.Storage.Blobs.Specialized
                     else
                     {
                         response = BlobRestClient.StartCopyFromUri(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             copySource: source.AbsoluteUri,
                             metadata: metadata,
                             tier: accessTier,
@@ -4297,7 +4297,7 @@ namespace Azure.Storage.Blobs.Specialized
                     if (async)
                     {
                         response = await BlobRestClient.AbortCopyFromUriAsync(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             copyId: copyId,
                             leaseId: conditions?.LeaseId,
                             cancellationToken: cancellationToken)
@@ -4306,7 +4306,7 @@ namespace Azure.Storage.Blobs.Specialized
                     else
                     {
                         response = BlobRestClient.AbortCopyFromUri(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             copyId: copyId,
                             leaseId: conditions?.LeaseId,
                             cancellationToken: cancellationToken);
@@ -4570,7 +4570,7 @@ namespace Azure.Storage.Blobs.Specialized
                     if (async)
                     {
                         response = await BlobRestClient.CopyFromUriAsync(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             copySource: source.AbsoluteUri,
                             metadata: metadata,
                             tier: accessTier,
@@ -4595,7 +4595,7 @@ namespace Azure.Storage.Blobs.Specialized
                     else
                     {
                         response = BlobRestClient.CopyFromUri(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             copySource: source.AbsoluteUri,
                             metadata: metadata,
                             tier: accessTier,
@@ -4964,7 +4964,7 @@ namespace Azure.Storage.Blobs.Specialized
                     if (async)
                     {
                         response = await BlobRestClient.DeleteAsync(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             leaseId: conditions?.LeaseId,
                             deleteSnapshots: snapshotsOption == DeleteSnapshotsOption.None ? null : (DeleteSnapshotsOption?)snapshotsOption,
                             requestConditions: conditions,
@@ -4977,7 +4977,7 @@ namespace Azure.Storage.Blobs.Specialized
                     else
                     {
                         response = BlobRestClient.Delete(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             leaseId: conditions?.LeaseId,
                             deleteSnapshots: snapshotsOption == DeleteSnapshotsOption.None ? null : (DeleteSnapshotsOption?)snapshotsOption,
                             requestConditions: conditions,
@@ -5229,14 +5229,14 @@ namespace Azure.Storage.Blobs.Specialized
                     if (async)
                     {
                         response = await BlobRestClient.UndeleteAsync(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             cancellationToken: cancellationToken)
                             .ConfigureAwait(false);
                     }
                     else
                     {
                         response = BlobRestClient.Undelete(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             cancellationToken: cancellationToken);
                     }
 
@@ -5399,7 +5399,7 @@ namespace Azure.Storage.Blobs.Specialized
                     if (async)
                     {
                         rawResponse = await BlobRestClient.GetPropertiesAsync(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             snapshot: default,
                             versionId: default,
                             timeout: default,
@@ -5415,7 +5415,7 @@ namespace Azure.Storage.Blobs.Specialized
                     else
                     {
                         rawResponse = BlobRestClient.GetProperties(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             snapshot: default,
                             versionId: default,
                             timeout: default,
@@ -5589,7 +5589,7 @@ namespace Azure.Storage.Blobs.Specialized
                     if (async)
                     {
                         return await BlobRestClient.GetLayoutAsync(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             marker: marker,
                             maxresults: maxResults,
                             range: range.ToString(),
@@ -5605,7 +5605,7 @@ namespace Azure.Storage.Blobs.Specialized
                     else
                     {
                         return BlobRestClient.GetLayout(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             marker: marker,
                             maxresults: maxResults,
                             range: range.ToString(),
@@ -5833,7 +5833,7 @@ namespace Azure.Storage.Blobs.Specialized
                     if (async)
                     {
                         response = await BlobRestClient.SetHttpHeadersAsync(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             blobCacheControl: httpHeaders?.CacheControl,
                             blobContentType: httpHeaders?.ContentType,
                             blobContentMd5: httpHeaders?.ContentHash != null
@@ -5851,7 +5851,7 @@ namespace Azure.Storage.Blobs.Specialized
                     else
                     {
                         response = BlobRestClient.SetHttpHeaders(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             blobCacheControl: httpHeaders?.CacheControl,
                             blobContentType: httpHeaders?.ContentType,
                             blobContentMd5: httpHeaders?.ContentHash != null
@@ -6029,7 +6029,7 @@ namespace Azure.Storage.Blobs.Specialized
                     if (async)
                     {
                         response = await BlobRestClient.SetMetadataAsync(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             metadata: metadata,
                             leaseId: conditions?.LeaseId,
                             encryptionKey: ClientConfiguration.CustomerProvidedKey?.EncryptionKey,
@@ -6044,7 +6044,7 @@ namespace Azure.Storage.Blobs.Specialized
                     else
                     {
                         response = BlobRestClient.SetMetadata(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             metadata: metadata,
                             leaseId: conditions?.LeaseId,
                             encryptionKey: ClientConfiguration.CustomerProvidedKey?.EncryptionKey,
@@ -6219,7 +6219,7 @@ namespace Azure.Storage.Blobs.Specialized
                     if (async)
                     {
                         response = await BlobRestClient.CreateSnapshotAsync(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             metadata: metadata,
                             encryptionKey: ClientConfiguration.CustomerProvidedKey?.EncryptionKey,
                             encryptionKeySha256: ClientConfiguration.CustomerProvidedKey?.EncryptionKeyHash,
@@ -6234,7 +6234,7 @@ namespace Azure.Storage.Blobs.Specialized
                     else
                     {
                         response = BlobRestClient.CreateSnapshot(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             metadata: metadata,
                             encryptionKey: ClientConfiguration.CustomerProvidedKey?.EncryptionKey,
                             encryptionKeySha256: ClientConfiguration.CustomerProvidedKey?.EncryptionKeyHash,
@@ -6455,7 +6455,7 @@ namespace Azure.Storage.Blobs.Specialized
                     if (async)
                     {
                         response = await BlobRestClient.SetTierAsync(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             tier: accessTier,
                             rehydratePriority: rehydratePriority,
                             leaseId: conditions?.LeaseId,
@@ -6466,7 +6466,7 @@ namespace Azure.Storage.Blobs.Specialized
                     else
                     {
                         response = BlobRestClient.SetTier(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             tier: accessTier,
                             rehydratePriority: rehydratePriority,
                             leaseId: conditions?.LeaseId,
@@ -6617,7 +6617,7 @@ namespace Azure.Storage.Blobs.Specialized
                     if (async)
                     {
                         response = await BlobRestClient.GetTagsAsync(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             ifTags: conditions?.TagConditions,
                             leaseId: conditions?.LeaseId,
                             ifModifiedSince: conditions?.IfModifiedSince,
@@ -6630,7 +6630,7 @@ namespace Azure.Storage.Blobs.Specialized
                     else
                     {
                         response = BlobRestClient.GetTags(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             ifTags: conditions?.TagConditions,
                             leaseId: conditions?.LeaseId,
                             ifModifiedSince: conditions?.IfModifiedSince,
@@ -6815,7 +6815,7 @@ namespace Azure.Storage.Blobs.Specialized
                     if (async)
                     {
                         response = await BlobRestClient.SetTagsAsync(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             ifTags: conditions?.TagConditions,
                             leaseId: conditions?.LeaseId,
                             ifModifiedSince: conditions?.IfModifiedSince,
@@ -6829,7 +6829,7 @@ namespace Azure.Storage.Blobs.Specialized
                     else
                     {
                         response = BlobRestClient.SetTags(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             ifTags: conditions?.TagConditions,
                             leaseId: conditions?.LeaseId,
                             ifModifiedSince: conditions?.IfModifiedSince,
@@ -7005,7 +7005,7 @@ namespace Azure.Storage.Blobs.Specialized
                     if (async)
                     {
                         response = await BlobRestClient.SetImmutabilityPolicyAsync(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             timeout: null,
                             requestConditions: conditions,
                             immutabilityPolicyExpiry: immutabilityPolicy.ExpiresOn,
@@ -7016,7 +7016,7 @@ namespace Azure.Storage.Blobs.Specialized
                     else
                     {
                         response = BlobRestClient.SetImmutabilityPolicy(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             timeout: null,
                             requestConditions: conditions,
                             immutabilityPolicyExpiry: immutabilityPolicy.ExpiresOn,
@@ -7139,14 +7139,14 @@ namespace Azure.Storage.Blobs.Specialized
                     if (async)
                     {
                         response = await BlobRestClient.DeleteImmutabilityPolicyAsync(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             cancellationToken: cancellationToken)
                             .ConfigureAwait(false);
                     }
                     else
                     {
                         response = BlobRestClient.DeleteImmutabilityPolicy(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             cancellationToken: cancellationToken);
                     }
 
@@ -7281,7 +7281,7 @@ namespace Azure.Storage.Blobs.Specialized
                     if (async)
                     {
                         response = await BlobRestClient.SetLegalHoldAsync(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             legalHold: hasLegalHold,
                             timeout: null,
                             cancellationToken: cancellationToken)
@@ -7290,7 +7290,7 @@ namespace Azure.Storage.Blobs.Specialized
                     else
                     {
                         response = BlobRestClient.SetLegalHold(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             legalHold: hasLegalHold,
                             timeout: null,
                             cancellationToken: cancellationToken);
@@ -7414,14 +7414,14 @@ namespace Azure.Storage.Blobs.Specialized
                     if (async)
                     {
                         response = await BlobRestClient.GetAccountInfoAsync(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             cancellationToken: cancellationToken)
                             .ConfigureAwait(false);
                     }
                     else
                     {
                         response = BlobRestClient.GetAccountInfo(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             cancellationToken: cancellationToken);
                     }
 

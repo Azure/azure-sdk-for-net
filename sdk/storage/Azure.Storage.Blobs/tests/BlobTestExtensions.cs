@@ -36,7 +36,7 @@ namespace Azure.Storage
                 transferValidation: clientConfiguration.TransferValidation,
                 encryptionScope: encryptionScope,
                 trimBlobNameSlashes: clientConfiguration.TrimBlobNameSlashes,
-                requestPriority: clientConfiguration.RequestPriority);
+                requestPriority: clientConfiguration.DefaultRequestPriority);
 
         private static BlobClientConfiguration BuildClientConfigurationWithCpk(
             BlobClientConfiguration clientConfiguration,
@@ -50,7 +50,7 @@ namespace Azure.Storage
                 transferValidation: clientConfiguration.TransferValidation,
                 encryptionScope: null,
                 trimBlobNameSlashes: clientConfiguration.TrimBlobNameSlashes,
-                requestPriority: clientConfiguration.RequestPriority);
+                requestPriority: clientConfiguration.DefaultRequestPriority);
 
         /// <summary>
         /// Convert a base RequestConditions to BlobRequestConditions.

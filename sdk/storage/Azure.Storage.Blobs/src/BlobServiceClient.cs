@@ -161,7 +161,7 @@ namespace Azure.Storage.Blobs
                 transferValidation: options.TransferValidation,
                 encryptionScope: options.EncryptionScope,
                 trimBlobNameSlashes: options.TrimBlobNameSlashes,
-                requestPriority: options.RequestPriority);
+                requestPriority: options.DefaultRequestPriority);
 
             _clientSideEncryption = options._clientSideEncryptionOptions?.Clone();
             _serviceRestClient = BuildServiceRestClient(_uri);
@@ -300,7 +300,7 @@ namespace Azure.Storage.Blobs
                       transferValidation: options.TransferValidation,
                       encryptionScope: options?.EncryptionScope,
                       trimBlobNameSlashes: options?.TrimBlobNameSlashes ?? false,
-                      requestPriority: options?.RequestPriority),
+                      requestPriority: options?.DefaultRequestPriority),
                   authentication,
                   options?._clientSideEncryptionOptions?.Clone())
         {
@@ -340,7 +340,7 @@ namespace Azure.Storage.Blobs
                       transferValidation: options.TransferValidation,
                       encryptionScope: options?.EncryptionScope,
                       trimBlobNameSlashes: options?.TrimBlobNameSlashes ?? false,
-                      requestPriority: options?.RequestPriority),
+                      requestPriority: options?.DefaultRequestPriority),
                   authentication,
                   options?._clientSideEncryptionOptions?.Clone())
         {
@@ -395,7 +395,7 @@ namespace Azure.Storage.Blobs
                 transferValidation: options.TransferValidation,
                 encryptionScope: options?.EncryptionScope,
                 trimBlobNameSlashes: options?.TrimBlobNameSlashes ?? false,
-                requestPriority: options?.RequestPriority);
+                requestPriority: options?.DefaultRequestPriority);
             _authenticationPolicy = authentication;
             _clientSideEncryption = options?._clientSideEncryptionOptions?.Clone();
             _serviceRestClient = BuildServiceRestClient(serviceUri);
@@ -437,7 +437,7 @@ namespace Azure.Storage.Blobs
                       transferValidation: options.TransferValidation,
                       encryptionScope: options?.EncryptionScope,
                       trimBlobNameSlashes: options?.TrimBlobNameSlashes ?? false,
-                      requestPriority: options?.RequestPriority),
+                      requestPriority: options?.DefaultRequestPriority),
                   authentication,
                   options?._clientSideEncryptionOptions?.Clone())
         {
@@ -532,7 +532,7 @@ namespace Azure.Storage.Blobs
                     transferValidation: options.TransferValidation,
                     encryptionScope: null,
                     trimBlobNameSlashes: options.TrimBlobNameSlashes,
-                    requestPriority: options.RequestPriority),
+                    requestPriority: options.DefaultRequestPriority),
                 authentication,
                 clientSideEncryption: null);
         }
@@ -580,7 +580,7 @@ namespace Azure.Storage.Blobs
                     transferValidation: options.TransferValidation,
                     encryptionScope: null,
                     trimBlobNameSlashes: options.TrimBlobNameSlashes,
-                    requestPriority: options.RequestPriority),
+                    requestPriority: options.DefaultRequestPriority),
                 authentication,
                 clientSideEncryption: null);
         }
@@ -937,7 +937,7 @@ namespace Azure.Storage.Blobs
                     if (async)
                     {
                         response = await ServiceRestClient.GetContainersSegmentAsync(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             prefix: prefix,
                             marker: continuationToken,
                             maxresults: pageSizeHint,
@@ -948,7 +948,7 @@ namespace Azure.Storage.Blobs
                     else
                     {
                         response = ServiceRestClient.GetContainersSegment(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             prefix: prefix,
                             marker: continuationToken,
                             maxresults: pageSizeHint,
@@ -1095,14 +1095,14 @@ namespace Azure.Storage.Blobs
                     if (async)
                     {
                         response = await ServiceRestClient.GetAccountInfoAsync(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             cancellationToken: cancellationToken)
                             .ConfigureAwait(false);
                     }
                     else
                     {
                         response = ServiceRestClient.GetAccountInfo(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             cancellationToken: cancellationToken);
                     }
 
@@ -1230,14 +1230,14 @@ namespace Azure.Storage.Blobs
                     if (async)
                     {
                         response = await ServiceRestClient.GetPropertiesAsync(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             cancellationToken: cancellationToken)
                             .ConfigureAwait(false);
                     }
                     else
                     {
                         response = ServiceRestClient.GetProperties(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             cancellationToken: cancellationToken);
                     }
 
@@ -1389,7 +1389,7 @@ namespace Azure.Storage.Blobs
                     if (async)
                     {
                         response = await ServiceRestClient.SetPropertiesAsync(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             storageServiceProperties: properties,
                             cancellationToken: cancellationToken)
                             .ConfigureAwait(false);
@@ -1397,7 +1397,7 @@ namespace Azure.Storage.Blobs
                     else
                     {
                         response = ServiceRestClient.SetProperties(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             storageServiceProperties: properties,
                             cancellationToken: cancellationToken);
                     }
@@ -1530,14 +1530,14 @@ namespace Azure.Storage.Blobs
                     if (async)
                     {
                         response = await ServiceRestClient.GetStatisticsAsync(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             cancellationToken: cancellationToken)
                             .ConfigureAwait(false);
                     }
                     else
                     {
                         response = ServiceRestClient.GetStatistics(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             cancellationToken: cancellationToken);
                     }
 
@@ -1803,7 +1803,7 @@ namespace Azure.Storage.Blobs
                     if (async)
                     {
                         response = await ServiceRestClient.GetUserDelegationKeyAsync(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             keyInfo: keyInfo,
                             cancellationToken: cancellationToken)
                             .ConfigureAwait(false);
@@ -1811,7 +1811,7 @@ namespace Azure.Storage.Blobs
                     else
                     {
                         response = ServiceRestClient.GetUserDelegationKey(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             keyInfo: keyInfo,
                             cancellationToken: cancellationToken);
                     }
@@ -2269,7 +2269,7 @@ namespace Azure.Storage.Blobs
                     if (async)
                     {
                         response = await containerClient.ContainerRestClient.RestoreAsync(
-                            requestPriority: containerClient.ClientConfiguration.RequestPriority,
+                            requestPriority: containerClient.ClientConfiguration.DefaultRequestPriority,
                             deletedContainerName: deletedContainerName,
                             deletedContainerVersion: deletedContainerVersion,
                             cancellationToken: cancellationToken)
@@ -2278,7 +2278,7 @@ namespace Azure.Storage.Blobs
                     else
                     {
                         response = containerClient.ContainerRestClient.Restore(
-                            requestPriority: containerClient.ClientConfiguration.RequestPriority,
+                            requestPriority: containerClient.ClientConfiguration.DefaultRequestPriority,
                             deletedContainerName: deletedContainerName,
                             deletedContainerVersion: deletedContainerVersion,
                             cancellationToken: cancellationToken);
@@ -2452,7 +2452,7 @@ namespace Azure.Storage.Blobs
                     if (async)
                     {
                         response = await containerClient.ContainerRestClient.RenameAsync(
-                            requestPriority: containerClient.ClientConfiguration.RequestPriority,
+                            requestPriority: containerClient.ClientConfiguration.DefaultRequestPriority,
                             sourceContainerName: sourceContainerName,
                             sourceLeaseId: sourceConditions?.LeaseId,
                             cancellationToken: cancellationToken)
@@ -2461,7 +2461,7 @@ namespace Azure.Storage.Blobs
                     else
                     {
                         response = containerClient.ContainerRestClient.Rename(
-                            requestPriority: containerClient.ClientConfiguration.RequestPriority,
+                            requestPriority: containerClient.ClientConfiguration.DefaultRequestPriority,
                             sourceContainerName: sourceContainerName,
                             sourceLeaseId: sourceConditions?.LeaseId,
                             cancellationToken: cancellationToken);
@@ -2580,7 +2580,7 @@ namespace Azure.Storage.Blobs
                     if (async)
                     {
                         response = await ServiceRestClient.FilterBlobsAsync(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             filterExpression: expression,
                             marker: marker,
                             maxresults: pageSizeHint,
@@ -2590,7 +2590,7 @@ namespace Azure.Storage.Blobs
                     else
                     {
                         response = ServiceRestClient.FilterBlobs(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             filterExpression: expression,
                             marker: marker,
                             maxresults: pageSizeHint,

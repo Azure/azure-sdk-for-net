@@ -29,7 +29,7 @@ namespace Azure.Storage.Files.DataLake.Tests
 		private DataLakeServiceClient GetServiceClient(int? requestPriority, AssertMessageContentsPolicy policy)
 		{
 			DataLakeClientOptions options = GetOptions();
-			options.RequestPriority = requestPriority;
+			options.DefaultRequestPriority = requestPriority;
 			options.AddPolicy(policy, HttpPipelinePosition.BeforeTransport);
 			return InstrumentClient(new DataLakeServiceClient(
 				new Uri(TestConfigHierarchicalNamespace.BlobServiceEndpoint),
@@ -89,7 +89,7 @@ namespace Azure.Storage.Files.DataLake.Tests
 			};
 			if (configuredValue != null)
 			{
-				values["Options:RequestPriority"] = configuredValue;
+				values["Options:DefaultRequestPriority"] = configuredValue;
 			}
 			IConfigurationSection section = new ConfigurationBuilder()
 				.AddInMemoryCollection(values)
@@ -102,7 +102,7 @@ namespace Azure.Storage.Files.DataLake.Tests
 #pragma warning restore SCME0002 // Experimental
 
 			// Assert
-			Assert.AreEqual(expected, options.RequestPriority);
+			Assert.AreEqual(expected, options.DefaultRequestPriority);
 		}
 
 		[RecordedTest]

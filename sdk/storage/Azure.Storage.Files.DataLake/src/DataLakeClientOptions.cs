@@ -281,9 +281,9 @@ namespace Azure.Storage.Files.DataLake
             {
                 Audience = new DataLakeAudience(audience);
             }
-            if (int.TryParse(section["RequestPriority"], NumberStyles.Integer, CultureInfo.InvariantCulture, out int requestPriority))
+            if (int.TryParse(section["DefaultRequestPriority"], NumberStyles.Integer, CultureInfo.InvariantCulture, out int requestPriority))
             {
-                RequestPriority = requestPriority;
+                DefaultRequestPriority = requestPriority;
             }
             this.Initialize();
             AddHeadersAndQueryParameters();
@@ -311,15 +311,16 @@ namespace Azure.Storage.Files.DataLake
         public TransferValidationOptions TransferValidation { get; } = new();
 
         /// <summary>
-        /// Gets or sets the priority, from 0 through 7, that the service should apply to
+        /// Gets or sets the default priority, from 0 through 7, that the service should apply to
         /// every request sent by clients created with these options.
+        /// Priority <c>0</c> is the highest priority, <c>3</c> is the service default, and <c>7</c> is the lowest priority.
         /// Values outside this range do not cause requests to fail; the service uses
         /// a default priority of 3 instead.
         /// If not set, no priority is sent and the service default applies.
         /// To send requests with different priorities, create separate clients with
         /// different options.
         /// </summary>
-        public int? RequestPriority { get; set; }
+        public int? DefaultRequestPriority { get; set; }
 
         /// <summary>
         /// Add headers and query parameters in <see cref="DiagnosticsOptions.LoggedHeaderNames"/> and <see cref="DiagnosticsOptions.LoggedQueryParameters"/>

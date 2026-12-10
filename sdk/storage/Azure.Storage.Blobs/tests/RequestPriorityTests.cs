@@ -28,7 +28,7 @@ namespace Azure.Storage.Blobs.Tests
 		private BlobServiceClient GetServiceClient(int? requestPriority, AssertMessageContentsPolicy policy)
 		{
 			BlobClientOptions options = GetOptions();
-			options.RequestPriority = requestPriority;
+			options.DefaultRequestPriority = requestPriority;
 			options.AddPolicy(policy, HttpPipelinePosition.BeforeTransport);
 			return InstrumentClient(new BlobServiceClient(
 				new Uri(TestConfigDefault.BlobServiceEndpoint),
@@ -88,7 +88,7 @@ namespace Azure.Storage.Blobs.Tests
 			};
 			if (configuredValue != null)
 			{
-				values["Options:RequestPriority"] = configuredValue;
+				values["Options:DefaultRequestPriority"] = configuredValue;
 			}
 			IConfigurationSection section = new ConfigurationBuilder()
 				.AddInMemoryCollection(values)
@@ -101,7 +101,7 @@ namespace Azure.Storage.Blobs.Tests
 #pragma warning restore SCME0002 // Experimental
 
 			// Assert
-			Assert.AreEqual(expected, options.RequestPriority);
+			Assert.AreEqual(expected, options.DefaultRequestPriority);
 		}
 
 		[RecordedTest]

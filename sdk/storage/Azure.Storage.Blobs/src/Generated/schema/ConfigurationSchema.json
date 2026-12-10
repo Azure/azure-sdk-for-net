@@ -71,7 +71,7 @@
             "SessionOptions": {
               "type": "object"
             },
-            "RequestPriority": {
+            "DefaultRequestPriority": {
               "type": "integer"
             },
             "EnableTenantDiscovery": {

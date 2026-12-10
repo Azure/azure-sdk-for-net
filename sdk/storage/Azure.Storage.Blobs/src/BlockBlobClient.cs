@@ -378,7 +378,7 @@ namespace Azure.Storage.Blobs.Specialized
                     transferValidation: options.TransferValidation,
                     encryptionScope: null,
                     trimBlobNameSlashes: options.TrimBlobNameSlashes,
-                    requestPriority: options.RequestPriority));
+                    requestPriority: options.DefaultRequestPriority));
         }
 
         private static void AssertNoClientSideEncryption(BlobClientOptions options)
@@ -922,7 +922,7 @@ namespace Azure.Storage.Blobs.Specialized
                     if (async)
                     {
                         response = await BlockBlobRestClient.UploadAsync(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             contentLength: (content?.Length - content?.Position) ?? 0,
                             content: RequestContent.Create(content),
                             blobContentType: blobHttpHeaders?.ContentType,
@@ -960,7 +960,7 @@ namespace Azure.Storage.Blobs.Specialized
                     else
                     {
                         response = BlockBlobRestClient.Upload(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             contentLength: (content?.Length - content?.Position) ?? 0,
                             content: RequestContent.Create(content),
                             blobContentType: blobHttpHeaders?.ContentType,
@@ -1382,7 +1382,7 @@ namespace Azure.Storage.Blobs.Specialized
                     if (async)
                     {
                         response = await BlockBlobRestClient.StageBlockAsync(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             blockId: base64BlockId,
                             contentLength: contentLength,
                             content: RequestContent.Create(content),
@@ -1405,7 +1405,7 @@ namespace Azure.Storage.Blobs.Specialized
                     else
                     {
                         response = BlockBlobRestClient.StageBlock(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             blockId: base64BlockId,
                             contentLength: contentLength,
                             content: RequestContent.Create(content),
@@ -1867,7 +1867,7 @@ namespace Azure.Storage.Blobs.Specialized
                     if (async)
                     {
                         response = await BlockBlobRestClient.StageBlockFromUriAsync(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             blockId: base64BlockId,
                             contentLength: 0,
                             sourceUrl: sourceUri.AbsoluteUri,
@@ -1897,7 +1897,7 @@ namespace Azure.Storage.Blobs.Specialized
                     else
                     {
                         response = BlockBlobRestClient.StageBlockFromUri(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             blockId: base64BlockId,
                             contentLength: 0,
                             sourceUrl: sourceUri.AbsoluteUri,
@@ -2344,7 +2344,7 @@ namespace Azure.Storage.Blobs.Specialized
                     if (async)
                     {
                         response = await BlockBlobRestClient.CommitBlockListAsync(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             blocks: blocks,
                             blobCacheControl: blobHttpHeaders?.CacheControl,
                             blobContentType: blobHttpHeaders?.ContentType,
@@ -2373,7 +2373,7 @@ namespace Azure.Storage.Blobs.Specialized
                     else
                     {
                         response = BlockBlobRestClient.CommitBlockList(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             blocks: blocks,
                             blobCacheControl: blobHttpHeaders?.CacheControl,
                             blobContentType: blobHttpHeaders?.ContentType,
@@ -2606,7 +2606,7 @@ namespace Azure.Storage.Blobs.Specialized
                     if (async)
                     {
                         response = await BlockBlobRestClient.GetBlockListAsync(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             listType: blockListTypes.ToBlockListType(),
                             snapshot: snapshot,
                             leaseId: conditions?.LeaseId,
@@ -2617,7 +2617,7 @@ namespace Azure.Storage.Blobs.Specialized
                     else
                     {
                         response = BlockBlobRestClient.GetBlockList(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             listType: blockListTypes.ToBlockListType(),
                             snapshot: snapshot,
                             leaseId: conditions?.LeaseId,
@@ -2787,7 +2787,7 @@ namespace Azure.Storage.Blobs.Specialized
                     if (async)
                     {
                         response = await BlockBlobRestClient.QueryAsync(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             leaseId: options?.Conditions?.LeaseId,
                             encryptionKey: ClientConfiguration.CustomerProvidedKey?.EncryptionKey,
                             encryptionKeySha256: ClientConfiguration.CustomerProvidedKey?.EncryptionKeyHash,
@@ -2801,7 +2801,7 @@ namespace Azure.Storage.Blobs.Specialized
                     else
                     {
                         response = BlockBlobRestClient.Query(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             leaseId: options?.Conditions?.LeaseId,
                             encryptionKey: ClientConfiguration.CustomerProvidedKey?.EncryptionKey,
                             encryptionKeySha256: ClientConfiguration.CustomerProvidedKey?.EncryptionKeyHash,
@@ -3268,7 +3268,7 @@ namespace Azure.Storage.Blobs.Specialized
                     if (async)
                     {
                         response = await BlockBlobRestClient.UploadBlobFromUriAsync(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             copySource: copySource.AbsoluteUri,
                             blobContentType: options?.HttpHeaders?.ContentType,
                             blobContentEncoding: options?.HttpHeaders?.ContentEncoding,
@@ -3309,7 +3309,7 @@ namespace Azure.Storage.Blobs.Specialized
                     else
                     {
                         response = BlockBlobRestClient.UploadBlobFromUri(
-                            requestPriority: ClientConfiguration.RequestPriority,
+                            requestPriority: ClientConfiguration.DefaultRequestPriority,
                             copySource: copySource.AbsoluteUri,
                             blobContentType: options?.HttpHeaders?.ContentType,
                             blobContentEncoding: options?.HttpHeaders?.ContentEncoding,
