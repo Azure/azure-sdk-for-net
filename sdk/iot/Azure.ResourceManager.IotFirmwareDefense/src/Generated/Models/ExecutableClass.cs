@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.IotFirmwareDefense.Models
 
         /// <summary> Converts a string to a <see cref="ExecutableClass"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ExecutableClass?(string value) => value == null ? null : new ExecutableClass(value);
+        public static implicit operator ExecutableClass?(string value) => value == null ? (ExecutableClass?)null : new ExecutableClass(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

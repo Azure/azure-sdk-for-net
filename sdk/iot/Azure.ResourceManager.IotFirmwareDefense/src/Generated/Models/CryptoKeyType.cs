@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.IotFirmwareDefense.Models
 
         /// <summary> Converts a string to a <see cref="CryptoKeyType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator CryptoKeyType?(string value) => value == null ? null : new CryptoKeyType(value);
+        public static implicit operator CryptoKeyType?(string value) => value == null ? (CryptoKeyType?)null : new CryptoKeyType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

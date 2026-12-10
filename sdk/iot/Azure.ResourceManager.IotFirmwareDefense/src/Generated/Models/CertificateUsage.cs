@@ -122,7 +122,7 @@ namespace Azure.ResourceManager.IotFirmwareDefense.Models
 
         /// <summary> Converts a string to a <see cref="CertificateUsage"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator CertificateUsage?(string value) => value == null ? null : new CertificateUsage(value);
+        public static implicit operator CertificateUsage?(string value) => value == null ? (CertificateUsage?)null : new CertificateUsage(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

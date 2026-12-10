@@ -451,7 +451,7 @@ namespace Azure.ResourceManager.IotFirmwareDefense
             {
                 CancellationToken = cancellationToken
             };
-            return new BinaryHardeningResultAsyncCollectionResultOfT(
+            return new BinaryHardening.GetBinaryHardeningResultsAsyncCollectionResultOfT(
                 _binaryHardeningRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -490,7 +490,7 @@ namespace Azure.ResourceManager.IotFirmwareDefense
             {
                 CancellationToken = cancellationToken
             };
-            return new BinaryHardeningResultCollectionResultOfT(
+            return new BinaryHardening.GetBinaryHardeningResultsCollectionResultOfT(
                 _binaryHardeningRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -529,7 +529,7 @@ namespace Azure.ResourceManager.IotFirmwareDefense
             {
                 CancellationToken = cancellationToken
             };
-            return new CryptoCertificateResultAsyncCollectionResultOfT(
+            return new CryptoCertificates.GetCryptoCertificatesAsyncCollectionResultOfT(
                 _cryptoCertificatesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -568,7 +568,7 @@ namespace Azure.ResourceManager.IotFirmwareDefense
             {
                 CancellationToken = cancellationToken
             };
-            return new CryptoCertificateResultCollectionResultOfT(
+            return new CryptoCertificates.GetCryptoCertificatesCollectionResultOfT(
                 _cryptoCertificatesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -607,7 +607,7 @@ namespace Azure.ResourceManager.IotFirmwareDefense
             {
                 CancellationToken = cancellationToken
             };
-            return new CryptoKeyResultAsyncCollectionResultOfT(
+            return new CryptoKeys.GetCryptoKeysAsyncCollectionResultOfT(
                 _cryptoKeysRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -646,7 +646,7 @@ namespace Azure.ResourceManager.IotFirmwareDefense
             {
                 CancellationToken = cancellationToken
             };
-            return new CryptoKeyResultCollectionResultOfT(
+            return new CryptoKeys.GetCryptoKeysCollectionResultOfT(
                 _cryptoKeysRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -685,7 +685,7 @@ namespace Azure.ResourceManager.IotFirmwareDefense
             {
                 CancellationToken = cancellationToken
             };
-            return new CveResultAsyncCollectionResultOfT(
+            return new Cves.GetCvesAsyncCollectionResultOfT(
                 _cvesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -724,7 +724,7 @@ namespace Azure.ResourceManager.IotFirmwareDefense
             {
                 CancellationToken = cancellationToken
             };
-            return new CveResultCollectionResultOfT(
+            return new Cves.GetCvesCollectionResultOfT(
                 _cvesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -763,7 +763,7 @@ namespace Azure.ResourceManager.IotFirmwareDefense
             {
                 CancellationToken = cancellationToken
             };
-            return new PasswordHashResultAsyncCollectionResultOfT(
+            return new PasswordHashes.GetPasswordHashesAsyncCollectionResultOfT(
                 _passwordHashesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -802,7 +802,7 @@ namespace Azure.ResourceManager.IotFirmwareDefense
             {
                 CancellationToken = cancellationToken
             };
-            return new PasswordHashResultCollectionResultOfT(
+            return new PasswordHashes.GetPasswordHashesCollectionResultOfT(
                 _passwordHashesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -841,7 +841,7 @@ namespace Azure.ResourceManager.IotFirmwareDefense
             {
                 CancellationToken = cancellationToken
             };
-            return new SbomComponentResultAsyncCollectionResultOfT(
+            return new SbomComponents.GetSbomComponentsAsyncCollectionResultOfT(
                 _sbomComponentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -880,7 +880,7 @@ namespace Azure.ResourceManager.IotFirmwareDefense
             {
                 CancellationToken = cancellationToken
             };
-            return new SbomComponentResultCollectionResultOfT(
+            return new SbomComponents.GetSbomComponentsCollectionResultOfT(
                 _sbomComponentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -919,7 +919,7 @@ namespace Azure.ResourceManager.IotFirmwareDefense
             {
                 CancellationToken = cancellationToken
             };
-            return new UnsafeFunctionCallsResultAsyncCollectionResultOfT(
+            return new UnsafeFunctionCalls.GetUnsafeFunctionCallsAsyncCollectionResultOfT(
                 _unsafeFunctionCallsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -958,7 +958,7 @@ namespace Azure.ResourceManager.IotFirmwareDefense
             {
                 CancellationToken = cancellationToken
             };
-            return new UnsafeFunctionCallsResultCollectionResultOfT(
+            return new UnsafeFunctionCalls.GetUnsafeFunctionCallsCollectionResultOfT(
                 _unsafeFunctionCallsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

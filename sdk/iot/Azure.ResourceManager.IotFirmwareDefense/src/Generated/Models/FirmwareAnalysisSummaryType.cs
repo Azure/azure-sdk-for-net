@@ -87,7 +87,7 @@ namespace Azure.ResourceManager.IotFirmwareDefense.Models
 
         /// <summary> Converts a string to a <see cref="FirmwareAnalysisSummaryType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator FirmwareAnalysisSummaryType?(string value) => value == null ? null : new FirmwareAnalysisSummaryType(value);
+        public static implicit operator FirmwareAnalysisSummaryType?(string value) => value == null ? (FirmwareAnalysisSummaryType?)null : new FirmwareAnalysisSummaryType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

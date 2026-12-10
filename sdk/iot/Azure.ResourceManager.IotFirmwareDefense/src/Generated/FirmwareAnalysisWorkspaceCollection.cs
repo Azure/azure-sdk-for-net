@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.IotFirmwareDefense
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<FirmwareAnalysisWorkspaceData, FirmwareAnalysisWorkspaceResource>(new FirmwareAnalysisWorkspaceDataAsyncCollectionResultOfT(_workspacesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "FirmwareAnalysisWorkspaceCollection.GetAll"), data => new FirmwareAnalysisWorkspaceResource(Client, data));
+            return new AsyncPageableWrapper<FirmwareAnalysisWorkspaceData, FirmwareAnalysisWorkspaceResource>(new Workspaces.GetByResourceGroupAsyncCollectionResultOfT(_workspacesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "FirmwareAnalysisWorkspaceCollection.GetAll"), data => new FirmwareAnalysisWorkspaceResource(Client, data));
         }
 
         /// <summary>
@@ -315,7 +315,7 @@ namespace Azure.ResourceManager.IotFirmwareDefense
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<FirmwareAnalysisWorkspaceData, FirmwareAnalysisWorkspaceResource>(new FirmwareAnalysisWorkspaceDataCollectionResultOfT(_workspacesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "FirmwareAnalysisWorkspaceCollection.GetAll"), data => new FirmwareAnalysisWorkspaceResource(Client, data));
+            return new PageableWrapper<FirmwareAnalysisWorkspaceData, FirmwareAnalysisWorkspaceResource>(new Workspaces.GetByResourceGroupCollectionResultOfT(_workspacesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "FirmwareAnalysisWorkspaceCollection.GetAll"), data => new FirmwareAnalysisWorkspaceResource(Client, data));
         }
 
         /// <summary>

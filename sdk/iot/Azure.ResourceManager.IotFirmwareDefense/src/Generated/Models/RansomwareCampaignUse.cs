@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.IotFirmwareDefense.Models
 
         /// <summary> Converts a string to a <see cref="RansomwareCampaignUse"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator RansomwareCampaignUse?(string value) => value == null ? null : new RansomwareCampaignUse(value);
+        public static implicit operator RansomwareCampaignUse?(string value) => value == null ? (RansomwareCampaignUse?)null : new RansomwareCampaignUse(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

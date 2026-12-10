@@ -202,6 +202,34 @@ namespace Azure.ResourceManager.IotFirmwareDefense.Models
 
         // Keep the expanded factory optional: generated required parameters break historical forwarders and parameterless calls.
         /// <summary> Initializes a new instance of <see cref="Models.CveResult"/>. </summary>
+        /// <param name="id"> The id. </param>
+        /// <param name="name"> The name. </param>
+        /// <param name="resourceType"> The resourceType. </param>
+        /// <param name="systemData"> The systemData. </param>
+        /// <param name="cveId"> ID of the CVE result. </param>
+        /// <param name="componentId"> ID of the affected SBOM component. </param>
+        /// <param name="componentName"> Name of the affected SBOM component. </param>
+        /// <param name="componentVersion"> Version of the affected SBOM component. </param>
+        /// <param name="severity"> Severity of the CVE. </param>
+        /// <param name="cveName"> Name of the CVE. </param>
+        /// <param name="component"> The SBOM component for the CVE. </param>
+        /// <param name="cvssScore"> A single CVSS score to represent the CVE. </param>
+        /// <param name="cvssV2Score"> CVSS V2 score of the CVE. </param>
+        /// <param name="cvssV3Score"> CVSS V3 score of the CVE. </param>
+        /// <param name="cvssVersion"> CVSS version of the CVE. </param>
+        /// <param name="effectiveCvssScore"> The most recent CVSS score of the CVE. </param>
+        /// <param name="effectiveCvssVersion"> The version of the effective CVSS score. </param>
+        /// <param name="effectiveVectorString"> The vector string of the effective CVSS score. </param>
+        /// <param name="effectiveExploitMaturity"> The exploit maturity level of the CVE. </param>
+        /// <param name="cvssScores"> All known CVSS scores for the CVE. </param>
+        /// <param name="links"> The list of reference links for the CVE. </param>
+        /// <param name="description"> The CVE description. </param>
+        /// <param name="epss"> The EPSS properties for the CVE. </param>
+        /// <param name="cwes"> The list of CWE properties for the CVE. </param>
+        /// <param name="kev"> The CISA KEV properties for the CVE. </param>
+        /// <param name="fixedInVersions"> The list of versions in which the CVE is fixed. </param>
+        /// <param name="provisioningState"> The status of the last operation. </param>
+        /// <returns> A new <see cref="Models.CveResult"/> instance for mocking. </returns>
         public static CveResult CveResult(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string cveId = default, string componentId = default, string componentName = default, string componentVersion = default, string severity = default, string cveName = default, CveComponent component = default, string cvssScore = default, string cvssV2Score = default, string cvssV3Score = default, string cvssVersion = default, float? effectiveCvssScore = default, int? effectiveCvssVersion = default, string effectiveVectorString = default, ExploitMaturityLevel? effectiveExploitMaturity = default, IEnumerable<CvssScore> cvssScores = default, IEnumerable<CveLink> links = default, string description = default, EpssProperties epss = default, IEnumerable<CweProperties> cwes = default, KevProperties kev = default, IEnumerable<string> fixedInVersions = default, FirmwareProvisioningState? provisioningState = default)
         {
             return new CveResult(
@@ -239,21 +267,62 @@ namespace Azure.ResourceManager.IotFirmwareDefense.Models
 
         // Keep the legacy binary signature without optional arguments that conflict with the expanded factory.
         /// <summary> Initializes a new instance of <see cref="Models.CveResult"/>. </summary>
+        /// <param name="id"> The id. </param>
+        /// <param name="name"> The name. </param>
+        /// <param name="resourceType"> The resourceType. </param>
+        /// <param name="systemData"> The systemData. </param>
+        /// <param name="cveId"> ID of the CVE result. </param>
+        /// <param name="componentId"> ID of the affected SBOM component. </param>
+        /// <param name="componentName"> Name of the affected SBOM component. </param>
+        /// <param name="componentVersion"> Version of the affected SBOM component. </param>
+        /// <param name="severity"> Severity of the CVE. </param>
+        /// <param name="cveName"> Name of the CVE. </param>
+        /// <param name="component"> The SBOM component for the CVE. </param>
+        /// <param name="cvssScore"> A single CVSS score to represent the CVE. </param>
+        /// <param name="cvssV2Score"> CVSS V2 score of the CVE. </param>
+        /// <param name="cvssV3Score"> CVSS V3 score of the CVE. </param>
+        /// <param name="cvssVersion"> CVSS version of the CVE. </param>
+        /// <param name="effectiveCvssScore"> The most recent CVSS score of the CVE. </param>
+        /// <param name="effectiveCvssVersion"> The version of the effective CVSS score. </param>
+        /// <param name="cvssScores"> All known CVSS scores for the CVE. </param>
+        /// <param name="links"> The list of reference links for the CVE. </param>
+        /// <param name="description"> The CVE description. </param>
+        /// <param name="provisioningState"> The status of the last operation. </param>
+        /// <returns> A new <see cref="Models.CveResult"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static CveResult CveResult(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string cveId, string componentId, string componentName, string componentVersion, string severity, string cveName, CveComponent component, string cvssScore, string cvssV2Score, string cvssV3Score, string cvssVersion, float? effectiveCvssScore, int? effectiveCvssVersion, IEnumerable<CvssScore> cvssScores, IEnumerable<CveLink> links, string description, FirmwareProvisioningState? provisioningState) =>
             CveResult(id, name, resourceType, systemData, cveId, componentId, componentName, componentVersion, severity, cveName, component, cvssScore, cvssV2Score, cvssV3Score, cvssVersion, effectiveCvssScore, effectiveCvssVersion, default, default, cvssScores, links, description, default, default, default, default, provisioningState);
 
+        // Retain the shipped SKU/provisioning-state parameter order after suppressing the reversed generated overload.
         /// <summary> Initializes a new instance of <see cref="IotFirmwareDefense.FirmwareAnalysisWorkspaceData"/>. </summary>
+        /// <param name="id"> The id. </param>
+        /// <param name="name"> The name. </param>
+        /// <param name="resourceType"> The resourceType. </param>
+        /// <param name="systemData"> The systemData. </param>
+        /// <param name="tags"> The tags. </param>
+        /// <param name="location"> The location. </param>
+        /// <param name="sku"> The SKU assigned to this resource. </param>
+        /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <returns> A new <see cref="IotFirmwareDefense.FirmwareAnalysisWorkspaceData"/> instance for mocking. </returns>
         public static FirmwareAnalysisWorkspaceData FirmwareAnalysisWorkspaceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, IotFirmwareDefenseSku sku = default, FirmwareProvisioningState? provisioningState = default) =>
             new FirmwareAnalysisWorkspaceData(id, name, resourceType, systemData, tags ?? new Dictionary<string, string>(), location, new WorkspaceProperties(provisioningState, default), sku, default);
 
         // The separate optional SKU model is no longer emitted from TypeSpec; retain its shipped factory.
         /// <summary> Initializes a new instance of <see cref="Models.IotFirmwareDefenseSkuUpdate"/>. </summary>
+        /// <param name="name"> The name of the SKU. </param>
+        /// <param name="tier"> The tier of the SKU. </param>
+        /// <param name="size"> The SKU size. </param>
+        /// <param name="family"> The SKU family. </param>
+        /// <param name="capacity"> The SKU capacity. </param>
+        /// <returns> A new <see cref="Models.IotFirmwareDefenseSkuUpdate"/> instance for mocking. </returns>
         public static IotFirmwareDefenseSkuUpdate IotFirmwareDefenseSkuUpdate(string name = default, IotFirmwareDefenseSkuTier? tier = default, string size = default, string family = default, int? capacity = default) =>
             new IotFirmwareDefenseSkuUpdate { Name = name, Tier = tier, Size = size, Family = family, Capacity = capacity };
 
         // Preserve calls that specify only SKU or only tags; generated factory parameters otherwise become required.
         /// <summary> Initializes a new instance of <see cref="Models.FirmwareAnalysisWorkspacePatch"/>. </summary>
+        /// <param name="sku"> The SKU assigned to this resource. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <returns> A new <see cref="Models.FirmwareAnalysisWorkspacePatch"/> instance for mocking. </returns>
         public static FirmwareAnalysisWorkspacePatch FirmwareAnalysisWorkspacePatch(IotFirmwareDefenseSkuUpdate sku = default, IDictionary<string, string> tags = default) =>
             new FirmwareAnalysisWorkspacePatch(sku, tags ?? new ChangeTrackingDictionary<string, string>(), default);
 

@@ -31,7 +31,6 @@ namespace Azure.ResourceManager.IotFirmwareDefense.Mocking
         /// <returns> Returns a <see cref="IotFirmwareResource"/> object. </returns>
         public virtual IotFirmwareResource GetIotFirmwareResource(ResourceIdentifier id)
         {
-            IotFirmwareResource.ValidateResourceId(id);
             return new IotFirmwareResource(Client, id);
         }
 
@@ -40,7 +39,6 @@ namespace Azure.ResourceManager.IotFirmwareDefense.Mocking
         /// <returns> Returns a <see cref="FirmwareAnalysisWorkspaceResource"/> object. </returns>
         public virtual FirmwareAnalysisWorkspaceResource GetFirmwareAnalysisWorkspaceResource(ResourceIdentifier id)
         {
-            FirmwareAnalysisWorkspaceResource.ValidateResourceId(id);
             return new FirmwareAnalysisWorkspaceResource(Client, id);
         }
 
@@ -49,7 +47,6 @@ namespace Azure.ResourceManager.IotFirmwareDefense.Mocking
         /// <returns> Returns a <see cref="FirmwareAnalysisSummaryResource"/> object. </returns>
         public virtual FirmwareAnalysisSummaryResource GetFirmwareAnalysisSummaryResource(ResourceIdentifier id)
         {
-            FirmwareAnalysisSummaryResource.ValidateResourceId(id);
             return new FirmwareAnalysisSummaryResource(Client, id);
         }
 
@@ -58,7 +55,6 @@ namespace Azure.ResourceManager.IotFirmwareDefense.Mocking
         /// <returns> Returns a <see cref="UsageMetricResource"/> object. </returns>
         public virtual UsageMetricResource GetUsageMetricResource(ResourceIdentifier id)
         {
-            UsageMetricResource.ValidateResourceId(id);
             return new UsageMetricResource(Client, id);
         }
     }

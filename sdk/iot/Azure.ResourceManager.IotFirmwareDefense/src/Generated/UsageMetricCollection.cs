@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.IotFirmwareDefense
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<UsageMetricData, UsageMetricResource>(new UsageMetricDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<UsageMetricData, UsageMetricResource>(new UsageMetrics.GetByWorkspaceAsyncCollectionResultOfT(
                 _usageMetricsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.IotFirmwareDefense
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<UsageMetricData, UsageMetricResource>(new UsageMetricDataCollectionResultOfT(
+            return new PageableWrapper<UsageMetricData, UsageMetricResource>(new UsageMetrics.GetByWorkspaceCollectionResultOfT(
                 _usageMetricsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

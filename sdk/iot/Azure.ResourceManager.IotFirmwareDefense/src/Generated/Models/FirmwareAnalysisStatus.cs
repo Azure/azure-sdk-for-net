@@ -67,7 +67,7 @@ namespace Azure.ResourceManager.IotFirmwareDefense.Models
 
         /// <summary> Converts a string to a <see cref="FirmwareAnalysisStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator FirmwareAnalysisStatus?(string value) => value == null ? null : new FirmwareAnalysisStatus(value);
+        public static implicit operator FirmwareAnalysisStatus?(string value) => value == null ? (FirmwareAnalysisStatus?)null : new FirmwareAnalysisStatus(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

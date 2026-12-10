@@ -72,7 +72,7 @@ namespace Azure.ResourceManager.IotFirmwareDefense.Models
 
         /// <summary> Converts a string to a <see cref="FirmwareProvisioningState"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator FirmwareProvisioningState?(string value) => value == null ? null : new FirmwareProvisioningState(value);
+        public static implicit operator FirmwareProvisioningState?(string value) => value == null ? (FirmwareProvisioningState?)null : new FirmwareProvisioningState(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

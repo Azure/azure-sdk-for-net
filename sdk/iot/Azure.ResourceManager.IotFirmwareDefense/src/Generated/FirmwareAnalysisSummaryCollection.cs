@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.IotFirmwareDefense
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<FirmwareAnalysisSummaryData, FirmwareAnalysisSummaryResource>(new FirmwareAnalysisSummaryDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<FirmwareAnalysisSummaryData, FirmwareAnalysisSummaryResource>(new Summaries.GetByFirmwareAsyncCollectionResultOfT(
                 _summariesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -205,7 +205,7 @@ namespace Azure.ResourceManager.IotFirmwareDefense
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<FirmwareAnalysisSummaryData, FirmwareAnalysisSummaryResource>(new FirmwareAnalysisSummaryDataCollectionResultOfT(
+            return new PageableWrapper<FirmwareAnalysisSummaryData, FirmwareAnalysisSummaryResource>(new Summaries.GetByFirmwareCollectionResultOfT(
                 _summariesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -63,7 +63,7 @@ namespace Azure.ResourceManager.IotFirmwareDefense.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<FirmwareAnalysisWorkspaceData, FirmwareAnalysisWorkspaceResource>(new FirmwareAnalysisWorkspaceDataAsync0CollectionResultOfT(WorkspacesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableIotFirmwareDefenseSubscriptionResource.GetFirmwareAnalysisWorkspaces"), data => new FirmwareAnalysisWorkspaceResource(Client, data));
+            return new AsyncPageableWrapper<FirmwareAnalysisWorkspaceData, FirmwareAnalysisWorkspaceResource>(new Workspaces.GetBySubscriptionAsyncCollectionResultOfT(WorkspacesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableIotFirmwareDefenseSubscriptionResource.GetFirmwareAnalysisWorkspaces"), data => new FirmwareAnalysisWorkspaceResource(Client, data));
         }
 
         /// <summary>
@@ -91,7 +91,7 @@ namespace Azure.ResourceManager.IotFirmwareDefense.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<FirmwareAnalysisWorkspaceData, FirmwareAnalysisWorkspaceResource>(new FirmwareAnalysisWorkspaceData0CollectionResultOfT(WorkspacesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableIotFirmwareDefenseSubscriptionResource.GetFirmwareAnalysisWorkspaces"), data => new FirmwareAnalysisWorkspaceResource(Client, data));
+            return new PageableWrapper<FirmwareAnalysisWorkspaceData, FirmwareAnalysisWorkspaceResource>(new Workspaces.GetBySubscriptionCollectionResultOfT(WorkspacesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableIotFirmwareDefenseSubscriptionResource.GetFirmwareAnalysisWorkspaces"), data => new FirmwareAnalysisWorkspaceResource(Client, data));
         }
     }
 }
