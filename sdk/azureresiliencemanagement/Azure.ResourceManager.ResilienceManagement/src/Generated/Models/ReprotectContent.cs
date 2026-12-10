@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.ResilienceManagement;
 
 namespace Azure.ResourceManager.ResilienceManagement.Models
 {
@@ -16,6 +17,8 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ReprotectRequestProperties _flattenedReprotectRequestProperties;
+        private bool _hasFlattenedReprotectRequestProperties;
 
         /// <summary> Initializes a new instance of <see cref="ReprotectContent"/>. </summary>
         public ReprotectContent()
@@ -32,18 +35,30 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         }
 
         /// <summary> Additional properties for Reprotect. </summary>
-        internal ReprotectRequestProperties ReprotectRequestProperties { get; set; }
+        internal ReprotectRequestProperties ReprotectRequestProperties
+        {
+            get
+            {
+                if (_hasFlattenedReprotectRequestProperties || _flattenedReprotectRequestProperties is not null && _flattenedReprotectRequestProperties.SelectedResourceIds is not null && Optional.IsCollectionDefined(_flattenedReprotectRequestProperties.SelectedResourceIds))
+                {
+                    return _flattenedReprotectRequestProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedReprotectRequestProperties = value;
+                _hasFlattenedReprotectRequestProperties = value is not null;
+            }
+        }
 
         /// <summary> Selected recovery resource Ids to be processed. If not provided, all qualified resources will be processed. </summary>
         public IList<ResourceIdentifier> ReprotectRequestSelectedResourceIds
         {
             get
             {
-                if (ReprotectRequestProperties is null)
-                {
-                    ReprotectRequestProperties = new ReprotectRequestProperties();
-                }
-                return ReprotectRequestProperties.SelectedResourceIds;
+                _flattenedReprotectRequestProperties ??= new ReprotectRequestProperties();
+                return _flattenedReprotectRequestProperties.SelectedResourceIds;
             }
         }
     }

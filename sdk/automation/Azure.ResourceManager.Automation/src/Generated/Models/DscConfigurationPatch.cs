@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.Automation.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DscConfigurationCreateOrUpdateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="DscConfigurationPatch"/>. </summary>
         public DscConfigurationPatch()
@@ -37,7 +39,22 @@ namespace Azure.ResourceManager.Automation.Models
         }
 
         /// <summary> Gets or sets configuration create or update properties. </summary>
-        internal DscConfigurationCreateOrUpdateProperties Properties { get; set; }
+        internal DscConfigurationCreateOrUpdateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Parameters is not null && Optional.IsCollectionDefined(_flattenedProperties.Parameters))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Gets or sets name of the resource. </summary>
         public string Name { get; set; }
@@ -54,6 +71,10 @@ namespace Azure.ResourceManager.Automation.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DscConfigurationCreateOrUpdateProperties();
@@ -71,6 +92,10 @@ namespace Azure.ResourceManager.Automation.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DscConfigurationCreateOrUpdateProperties();
@@ -84,11 +109,8 @@ namespace Azure.ResourceManager.Automation.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DscConfigurationCreateOrUpdateProperties();
-                }
-                return Properties.Parameters;
+                _flattenedProperties ??= new DscConfigurationCreateOrUpdateProperties();
+                return _flattenedProperties.Parameters;
             }
         }
 
@@ -101,6 +123,10 @@ namespace Azure.ResourceManager.Automation.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DscConfigurationCreateOrUpdateProperties();

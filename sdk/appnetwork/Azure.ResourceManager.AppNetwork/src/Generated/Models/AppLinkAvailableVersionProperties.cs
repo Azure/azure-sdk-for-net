@@ -46,10 +46,10 @@ namespace Azure.ResourceManager.AppNetwork.Models
         public string KubernetesVersion { get; }
 
         /// <summary> Fully managed versions. </summary>
-        internal FullyManagedVersions FullyManagedVersions { get; }
+        internal FullyManagedVersions FullyManagedVersions { get; } = new FullyManagedVersions();
 
         /// <summary> Self managed versions. </summary>
-        internal SelfManagedVersions SelfManagedVersionDetail { get; }
+        internal SelfManagedVersions SelfManagedVersionDetail { get; } = new SelfManagedVersions();
 
         /// <summary> Provisioning state. </summary>
         public AppLinkProvisioningState? ProvisioningState { get; }

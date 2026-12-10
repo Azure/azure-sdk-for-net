@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Avs
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private WorkloadNetworkVmGroupProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="WorkloadNetworkVmGroupData"/>. </summary>
         public WorkloadNetworkVmGroupData()
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.Avs
         }
 
         /// <summary> The resource-specific properties for this resource. </summary>
-        internal WorkloadNetworkVmGroupProperties Properties { get; set; }
+        internal WorkloadNetworkVmGroupProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Members is not null && Optional.IsCollectionDefined(_flattenedProperties.Members))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Display name of the VM group. </summary>
         public string DisplayName
@@ -49,6 +66,10 @@ namespace Azure.ResourceManager.Avs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkloadNetworkVmGroupProperties();
@@ -62,11 +83,8 @@ namespace Azure.ResourceManager.Avs
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new WorkloadNetworkVmGroupProperties();
-                }
-                return Properties.Members;
+                _flattenedProperties ??= new WorkloadNetworkVmGroupProperties();
+                return _flattenedProperties.Members;
             }
         }
 
@@ -97,6 +115,10 @@ namespace Azure.ResourceManager.Avs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkloadNetworkVmGroupProperties();

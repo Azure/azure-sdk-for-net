@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.Hci.Vm.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private HciVmInterfaceDnsSettings _flattenedDnsSettings;
+        private bool _hasFlattenedDnsSettings;
 
         /// <summary> Initializes a new instance of <see cref="HciVmNetworkInterfaceProperties"/>. </summary>
         public HciVmNetworkInterfaceProperties()
@@ -54,7 +56,22 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         public string MacAddress { get; set; }
 
         /// <summary> DNS Settings for the interface. </summary>
-        internal HciVmInterfaceDnsSettings DnsSettings { get; set; }
+        internal HciVmInterfaceDnsSettings DnsSettings
+        {
+            get
+            {
+                if (_hasFlattenedDnsSettings || _flattenedDnsSettings is not null && _flattenedDnsSettings.DnsServers is not null && Optional.IsCollectionDefined(_flattenedDnsSettings.DnsServers))
+                {
+                    return _flattenedDnsSettings;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedDnsSettings = value;
+                _hasFlattenedDnsSettings = value is not null;
+            }
+        }
 
         /// <summary> Boolean indicating whether this is a existing local network interface or if one should be created. </summary>
         public bool? IsCreatingFromLocal { get; set; }
@@ -76,11 +93,8 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         {
             get
             {
-                if (DnsSettings is null)
-                {
-                    DnsSettings = new HciVmInterfaceDnsSettings();
-                }
-                return DnsSettings.DnsServers;
+                _flattenedDnsSettings ??= new HciVmInterfaceDnsSettings();
+                return _flattenedDnsSettings.DnsServers;
             }
         }
 

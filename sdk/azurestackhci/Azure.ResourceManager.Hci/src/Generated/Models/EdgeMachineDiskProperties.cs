@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.Hci.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DiskConfiguration _flattenedDiskConfiguration;
+        private bool _hasFlattenedDiskConfiguration;
 
         /// <summary> Initializes a new instance of <see cref="EdgeMachineDiskProperties"/>. </summary>
         public EdgeMachineDiskProperties()
@@ -37,7 +39,22 @@ namespace Azure.ResourceManager.Hci.Models
 
         /// <summary> The authoritative desired configuration for this disk. </summary>
         [WirePath("diskConfiguration")]
-        internal DiskConfiguration DiskConfiguration { get; set; }
+        internal DiskConfiguration DiskConfiguration
+        {
+            get
+            {
+                if (_hasFlattenedDiskConfiguration || _flattenedDiskConfiguration is not null && _flattenedDiskConfiguration.Volumes is not null && Optional.IsCollectionDefined(_flattenedDiskConfiguration.Volumes))
+                {
+                    return _flattenedDiskConfiguration;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedDiskConfiguration = value;
+                _hasFlattenedDiskConfiguration = value is not null;
+            }
+        }
 
         /// <summary> The actual state of the disk as reported by the device. </summary>
         [WirePath("reportedProperties")]
@@ -53,11 +70,8 @@ namespace Azure.ResourceManager.Hci.Models
         {
             get
             {
-                if (DiskConfiguration is null)
-                {
-                    DiskConfiguration = new DiskConfiguration();
-                }
-                return DiskConfiguration.Volumes;
+                _flattenedDiskConfiguration ??= new DiskConfiguration();
+                return _flattenedDiskConfiguration.Volumes;
             }
         }
     }

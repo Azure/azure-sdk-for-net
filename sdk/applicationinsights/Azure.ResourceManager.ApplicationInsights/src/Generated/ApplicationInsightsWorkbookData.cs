@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.ApplicationInsights
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private WorkbookProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ApplicationInsightsWorkbookData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -49,7 +51,22 @@ namespace Azure.ResourceManager.ApplicationInsights
 
         /// <summary> Metadata describing a workbook for an Azure resource. </summary>
         [WirePath("properties")]
-        internal WorkbookProperties Properties { get; set; }
+        internal WorkbookProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.TagsPropertiesTags is not null && Optional.IsCollectionDefined(_flattenedProperties.TagsPropertiesTags))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Identity used for BYOS. </summary>
         [WirePath("identity")]
@@ -73,6 +90,10 @@ namespace Azure.ResourceManager.ApplicationInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkbookProperties();
@@ -91,6 +112,10 @@ namespace Azure.ResourceManager.ApplicationInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkbookProperties();
@@ -109,6 +134,10 @@ namespace Azure.ResourceManager.ApplicationInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkbookProperties();
@@ -137,6 +166,10 @@ namespace Azure.ResourceManager.ApplicationInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkbookProperties();
@@ -151,11 +184,8 @@ namespace Azure.ResourceManager.ApplicationInsights
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new WorkbookProperties();
-                }
-                return Properties.TagsPropertiesTags;
+                _flattenedProperties ??= new WorkbookProperties();
+                return _flattenedProperties.TagsPropertiesTags;
             }
         }
 
@@ -179,6 +209,10 @@ namespace Azure.ResourceManager.ApplicationInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkbookProperties();
@@ -197,6 +231,10 @@ namespace Azure.ResourceManager.ApplicationInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkbookProperties();
@@ -215,6 +253,10 @@ namespace Azure.ResourceManager.ApplicationInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkbookProperties();

@@ -15,6 +15,8 @@ namespace Azure.ResourceManager.Hci.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private HciUpdateStep _flattenedProgress;
+        private bool _hasFlattenedProgress;
 
         /// <summary> Initializes a new instance of <see cref="UpdateRunProperties"/>. </summary>
         public UpdateRunProperties()
@@ -62,7 +64,22 @@ namespace Azure.ResourceManager.Hci.Models
 
         /// <summary> Progress representation of the update run steps. </summary>
         [WirePath("progress")]
-        internal HciUpdateStep Progress { get; set; }
+        internal HciUpdateStep Progress
+        {
+            get
+            {
+                if (_hasFlattenedProgress || _flattenedProgress is not null && _flattenedProgress.Steps is not null && Optional.IsCollectionDefined(_flattenedProgress.Steps))
+                {
+                    return _flattenedProgress;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProgress = value;
+                _hasFlattenedProgress = value is not null;
+            }
+        }
 
         /// <summary> Name of the step. </summary>
         [WirePath("progress.name")]
@@ -74,6 +91,10 @@ namespace Azure.ResourceManager.Hci.Models
             }
             set
             {
+                if (!_hasFlattenedProgress && _flattenedProgress is not null)
+                {
+                    _hasFlattenedProgress = true;
+                }
                 if (Progress is null)
                 {
                     Progress = new HciUpdateStep();
@@ -92,6 +113,10 @@ namespace Azure.ResourceManager.Hci.Models
             }
             set
             {
+                if (!_hasFlattenedProgress && _flattenedProgress is not null)
+                {
+                    _hasFlattenedProgress = true;
+                }
                 if (Progress is null)
                 {
                     Progress = new HciUpdateStep();
@@ -110,6 +135,10 @@ namespace Azure.ResourceManager.Hci.Models
             }
             set
             {
+                if (!_hasFlattenedProgress && _flattenedProgress is not null)
+                {
+                    _hasFlattenedProgress = true;
+                }
                 if (Progress is null)
                 {
                     Progress = new HciUpdateStep();
@@ -128,6 +157,10 @@ namespace Azure.ResourceManager.Hci.Models
             }
             set
             {
+                if (!_hasFlattenedProgress && _flattenedProgress is not null)
+                {
+                    _hasFlattenedProgress = true;
+                }
                 if (Progress is null)
                 {
                     Progress = new HciUpdateStep();
@@ -146,6 +179,10 @@ namespace Azure.ResourceManager.Hci.Models
             }
             set
             {
+                if (!_hasFlattenedProgress && _flattenedProgress is not null)
+                {
+                    _hasFlattenedProgress = true;
+                }
                 if (Progress is null)
                 {
                     Progress = new HciUpdateStep();
@@ -164,6 +201,10 @@ namespace Azure.ResourceManager.Hci.Models
             }
             set
             {
+                if (!_hasFlattenedProgress && _flattenedProgress is not null)
+                {
+                    _hasFlattenedProgress = true;
+                }
                 if (Progress is null)
                 {
                     Progress = new HciUpdateStep();
@@ -182,6 +223,10 @@ namespace Azure.ResourceManager.Hci.Models
             }
             set
             {
+                if (!_hasFlattenedProgress && _flattenedProgress is not null)
+                {
+                    _hasFlattenedProgress = true;
+                }
                 if (Progress is null)
                 {
                     Progress = new HciUpdateStep();
@@ -200,6 +245,10 @@ namespace Azure.ResourceManager.Hci.Models
             }
             set
             {
+                if (!_hasFlattenedProgress && _flattenedProgress is not null)
+                {
+                    _hasFlattenedProgress = true;
+                }
                 if (Progress is null)
                 {
                     Progress = new HciUpdateStep();
@@ -214,11 +263,8 @@ namespace Azure.ResourceManager.Hci.Models
         {
             get
             {
-                if (Progress is null)
-                {
-                    Progress = new HciUpdateStep();
-                }
-                return Progress.Steps;
+                _flattenedProgress ??= new HciUpdateStep();
+                return _flattenedProgress.Steps;
             }
         }
     }

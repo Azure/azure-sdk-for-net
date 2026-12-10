@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Automation
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private JobProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="AutomationJobData"/>. </summary>
         public AutomationJobData()
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.Automation
         }
 
         /// <summary> The properties of the job. </summary>
-        internal JobProperties Properties { get; set; }
+        internal JobProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Parameters is not null && Optional.IsCollectionDefined(_flattenedProperties.Parameters))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Gets or sets the job started by. </summary>
         public string StartedBy
@@ -49,6 +66,10 @@ namespace Azure.ResourceManager.Automation
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new JobProperties();
@@ -66,6 +87,10 @@ namespace Azure.ResourceManager.Automation
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new JobProperties();
@@ -83,6 +108,10 @@ namespace Azure.ResourceManager.Automation
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new JobProperties();
@@ -100,6 +129,10 @@ namespace Azure.ResourceManager.Automation
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new JobProperties();
@@ -117,6 +150,10 @@ namespace Azure.ResourceManager.Automation
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new JobProperties();
@@ -134,6 +171,10 @@ namespace Azure.ResourceManager.Automation
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new JobProperties();
@@ -151,6 +192,10 @@ namespace Azure.ResourceManager.Automation
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new JobProperties();
@@ -168,6 +213,10 @@ namespace Azure.ResourceManager.Automation
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new JobProperties();
@@ -185,6 +234,10 @@ namespace Azure.ResourceManager.Automation
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new JobProperties();
@@ -202,6 +255,10 @@ namespace Azure.ResourceManager.Automation
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new JobProperties();
@@ -219,6 +276,10 @@ namespace Azure.ResourceManager.Automation
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new JobProperties();
@@ -232,11 +293,8 @@ namespace Azure.ResourceManager.Automation
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new JobProperties();
-                }
-                return Properties.Parameters;
+                _flattenedProperties ??= new JobProperties();
+                return _flattenedProperties.Parameters;
             }
         }
 
@@ -249,6 +307,10 @@ namespace Azure.ResourceManager.Automation
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new JobProperties();
@@ -266,6 +328,10 @@ namespace Azure.ResourceManager.Automation
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new JobProperties();

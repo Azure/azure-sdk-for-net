@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.Hci.Vm.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private HciVmLogicalNetworkDhcpOptions _flattenedDhcpOptions;
+        private bool _hasFlattenedDhcpOptions;
 
         /// <summary> Initializes a new instance of <see cref="HciVmLogicalNetworkProperties"/>. </summary>
         public HciVmLogicalNetworkProperties()
@@ -46,7 +48,22 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         }
 
         /// <summary> DhcpOptions contains an array of DNS servers available to VMs deployed in the logical network. Standard DHCP option for a subnet overrides logical network DHCP options. </summary>
-        internal HciVmLogicalNetworkDhcpOptions DhcpOptions { get; set; }
+        internal HciVmLogicalNetworkDhcpOptions DhcpOptions
+        {
+            get
+            {
+                if (_hasFlattenedDhcpOptions || _flattenedDhcpOptions is not null && _flattenedDhcpOptions.DnsServers is not null && Optional.IsCollectionDefined(_flattenedDhcpOptions.DnsServers))
+                {
+                    return _flattenedDhcpOptions;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedDhcpOptions = value;
+                _hasFlattenedDhcpOptions = value is not null;
+            }
+        }
 
         /// <summary> Managed network fabric l2/l3 ISD for this logical network. If set empty, the logical network remains entirely local. </summary>
         internal ManagedNetworkFabricArmReference FabricNetworkConfiguration { get; set; }
@@ -71,11 +88,8 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         {
             get
             {
-                if (DhcpOptions is null)
-                {
-                    DhcpOptions = new HciVmLogicalNetworkDhcpOptions();
-                }
-                return DhcpOptions.DnsServers;
+                _flattenedDhcpOptions ??= new HciVmLogicalNetworkDhcpOptions();
+                return _flattenedDhcpOptions.DnsServers;
             }
         }
 

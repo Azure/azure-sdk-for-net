@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Avs
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ScriptExecutionProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ScriptExecutionData"/>. </summary>
         public ScriptExecutionData()
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.Avs
         }
 
         /// <summary> The resource-specific properties for this resource. </summary>
-        internal ScriptExecutionProperties Properties { get; set; }
+        internal ScriptExecutionProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Parameters is not null && Optional.IsCollectionDefined(_flattenedProperties.Parameters) || _flattenedProperties.HiddenParameters is not null && Optional.IsCollectionDefined(_flattenedProperties.HiddenParameters) || _flattenedProperties.Output is not null && Optional.IsCollectionDefined(_flattenedProperties.Output) || _flattenedProperties.Information is not null && Optional.IsCollectionDefined(_flattenedProperties.Information) || _flattenedProperties.Warnings is not null && Optional.IsCollectionDefined(_flattenedProperties.Warnings) || _flattenedProperties.Errors is not null && Optional.IsCollectionDefined(_flattenedProperties.Errors)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A reference to the script cmdlet resource if user is running a AVS script. </summary>
         public ResourceIdentifier ScriptCmdletId
@@ -49,6 +66,10 @@ namespace Azure.ResourceManager.Avs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScriptExecutionProperties();
@@ -62,11 +83,8 @@ namespace Azure.ResourceManager.Avs
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ScriptExecutionProperties();
-                }
-                return Properties.Parameters;
+                _flattenedProperties ??= new ScriptExecutionProperties();
+                return _flattenedProperties.Parameters;
             }
         }
 
@@ -78,11 +96,8 @@ namespace Azure.ResourceManager.Avs
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ScriptExecutionProperties();
-                }
-                return Properties.HiddenParameters;
+                _flattenedProperties ??= new ScriptExecutionProperties();
+                return _flattenedProperties.HiddenParameters;
             }
         }
 
@@ -98,6 +113,10 @@ namespace Azure.ResourceManager.Avs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScriptExecutionProperties();
@@ -115,6 +134,10 @@ namespace Azure.ResourceManager.Avs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScriptExecutionProperties();
@@ -132,6 +155,10 @@ namespace Azure.ResourceManager.Avs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScriptExecutionProperties();
@@ -181,11 +208,8 @@ namespace Azure.ResourceManager.Avs
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ScriptExecutionProperties();
-                }
-                return Properties.Output;
+                _flattenedProperties ??= new ScriptExecutionProperties();
+                return _flattenedProperties.Output;
             }
         }
 
@@ -198,6 +222,10 @@ namespace Azure.ResourceManager.Avs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScriptExecutionProperties();
@@ -211,11 +239,8 @@ namespace Azure.ResourceManager.Avs
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ScriptExecutionProperties();
-                }
-                return Properties.Information;
+                _flattenedProperties ??= new ScriptExecutionProperties();
+                return _flattenedProperties.Information;
             }
         }
 
@@ -224,11 +249,8 @@ namespace Azure.ResourceManager.Avs
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ScriptExecutionProperties();
-                }
-                return Properties.Warnings;
+                _flattenedProperties ??= new ScriptExecutionProperties();
+                return _flattenedProperties.Warnings;
             }
         }
 
@@ -237,11 +259,8 @@ namespace Azure.ResourceManager.Avs
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ScriptExecutionProperties();
-                }
-                return Properties.Errors;
+                _flattenedProperties ??= new ScriptExecutionProperties();
+                return _flattenedProperties.Errors;
             }
         }
     }

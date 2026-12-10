@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.ScVmm
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private CloudProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ScVmmCloudData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -49,7 +51,22 @@ namespace Azure.ResourceManager.ScVmm
         }
 
         /// <summary> The resource-specific properties for this resource. </summary>
-        internal CloudProperties Properties { get; set; }
+        internal CloudProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.StorageQosPolicies is not null && Optional.IsCollectionDefined(_flattenedProperties.StorageQosPolicies))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The extended location. </summary>
         public ExtendedLocation ExtendedLocation { get; set; }
@@ -63,6 +80,10 @@ namespace Azure.ResourceManager.ScVmm
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CloudProperties();
@@ -80,6 +101,10 @@ namespace Azure.ResourceManager.ScVmm
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CloudProperties();
@@ -97,6 +122,10 @@ namespace Azure.ResourceManager.ScVmm
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CloudProperties();
@@ -128,11 +157,8 @@ namespace Azure.ResourceManager.ScVmm
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CloudProperties();
-                }
-                return Properties.StorageQosPolicies;
+                _flattenedProperties ??= new CloudProperties();
+                return _flattenedProperties.StorageQosPolicies;
             }
         }
 

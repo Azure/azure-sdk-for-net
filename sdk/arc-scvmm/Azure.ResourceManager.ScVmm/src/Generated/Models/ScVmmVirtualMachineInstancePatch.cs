@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.ScVmm;
 
 namespace Azure.ResourceManager.ScVmm.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.ScVmm.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private VirtualMachineInstanceUpdateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ScVmmVirtualMachineInstancePatch"/>. </summary>
         public ScVmmVirtualMachineInstancePatch()
@@ -31,18 +34,30 @@ namespace Azure.ResourceManager.ScVmm.Models
         }
 
         /// <summary> The update properties of the VirtualMachineInstance. </summary>
-        internal VirtualMachineInstanceUpdateProperties Properties { get; set; }
+        internal VirtualMachineInstanceUpdateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.AvailabilitySets is not null && Optional.IsCollectionDefined(_flattenedProperties.AvailabilitySets) || _flattenedProperties.NetworkInterfaces is not null && Optional.IsCollectionDefined(_flattenedProperties.NetworkInterfaces) || _flattenedProperties.StorageDisks is not null && Optional.IsCollectionDefined(_flattenedProperties.StorageDisks)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Availability Sets in vm. </summary>
         public IList<ScVmmAvailabilitySetItem> AvailabilitySets
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VirtualMachineInstanceUpdateProperties();
-                }
-                return Properties.AvailabilitySets;
+                _flattenedProperties ??= new VirtualMachineInstanceUpdateProperties();
+                return _flattenedProperties.AvailabilitySets;
             }
         }
 
@@ -55,6 +70,10 @@ namespace Azure.ResourceManager.ScVmm.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualMachineInstanceUpdateProperties();
@@ -68,11 +87,8 @@ namespace Azure.ResourceManager.ScVmm.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VirtualMachineInstanceUpdateProperties();
-                }
-                return Properties.NetworkInterfaces;
+                _flattenedProperties ??= new VirtualMachineInstanceUpdateProperties();
+                return _flattenedProperties.NetworkInterfaces;
             }
         }
 
@@ -81,11 +97,8 @@ namespace Azure.ResourceManager.ScVmm.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VirtualMachineInstanceUpdateProperties();
-                }
-                return Properties.StorageDisks;
+                _flattenedProperties ??= new VirtualMachineInstanceUpdateProperties();
+                return _flattenedProperties.StorageDisks;
             }
         }
 
@@ -98,6 +111,10 @@ namespace Azure.ResourceManager.ScVmm.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualMachineInstanceUpdateProperties();

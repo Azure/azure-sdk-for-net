@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.Automation;
 using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.Automation.Models
@@ -16,6 +17,8 @@ namespace Azure.ResourceManager.Automation.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private RuntimeEnvironmentUpdateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="AutomationRuntimeEnvironmentPatch"/>. </summary>
         public AutomationRuntimeEnvironmentPatch()
@@ -34,7 +37,22 @@ namespace Azure.ResourceManager.Automation.Models
         }
 
         /// <summary> Gets or sets Runtime update properties. </summary>
-        internal RuntimeEnvironmentUpdateProperties Properties { get; set; }
+        internal RuntimeEnvironmentUpdateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.DefaultPackages is not null && Optional.IsCollectionDefined(_flattenedProperties.DefaultPackages))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Metadata pertaining to creation and last modification of the resource. </summary>
         public SystemData SystemData { get; set; }
@@ -44,11 +62,8 @@ namespace Azure.ResourceManager.Automation.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new RuntimeEnvironmentUpdateProperties();
-                }
-                return Properties.DefaultPackages;
+                _flattenedProperties ??= new RuntimeEnvironmentUpdateProperties();
+                return _flattenedProperties.DefaultPackages;
             }
         }
     }

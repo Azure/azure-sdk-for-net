@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.Hci.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private RawCertificateData _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="HciClusterCertificateContent"/>. </summary>
         public HciClusterCertificateContent()
@@ -33,6 +35,21 @@ namespace Azure.ResourceManager.Hci.Models
 
         /// <summary> Gets or sets the Properties. </summary>
         [WirePath("properties")]
-        internal RawCertificateData Properties { get; set; }
+        internal RawCertificateData Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Certificates is not null && Optional.IsCollectionDefined(_flattenedProperties.Certificates))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
     }
 }

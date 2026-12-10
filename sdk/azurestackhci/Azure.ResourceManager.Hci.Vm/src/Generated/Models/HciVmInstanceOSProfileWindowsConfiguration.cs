@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.Hci.Vm;
 
 namespace Azure.ResourceManager.Hci.Vm.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.Hci.Vm.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private HciVmOSProfileSshConfiguration _flattenedSsh;
+        private bool _hasFlattenedSsh;
 
         /// <summary> Initializes a new instance of <see cref="HciVmInstanceOSProfileWindowsConfiguration"/>. </summary>
         public HciVmInstanceOSProfileWindowsConfiguration()
@@ -42,7 +45,22 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         public bool? EnableAutomaticUpdates { get; set; }
 
         /// <summary> Specifies the ssh key configuration for Windows OS. </summary>
-        internal HciVmOSProfileSshConfiguration Ssh { get; set; }
+        internal HciVmOSProfileSshConfiguration Ssh
+        {
+            get
+            {
+                if (_hasFlattenedSsh || _flattenedSsh is not null && _flattenedSsh.PublicKeys is not null && Optional.IsCollectionDefined(_flattenedSsh.PublicKeys))
+                {
+                    return _flattenedSsh;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedSsh = value;
+                _hasFlattenedSsh = value is not null;
+            }
+        }
 
         /// <summary> TimeZone for the virtual machine instance. </summary>
         public string TimeZone { get; set; }
@@ -58,11 +76,8 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         {
             get
             {
-                if (Ssh is null)
-                {
-                    Ssh = new HciVmOSProfileSshConfiguration();
-                }
-                return Ssh.PublicKeys;
+                _flattenedSsh ??= new HciVmOSProfileSshConfiguration();
+                return _flattenedSsh.PublicKeys;
             }
         }
     }

@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.Hci.Vm;
 
 namespace Azure.ResourceManager.Hci.Vm.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.Hci.Vm.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private HciVmOSProfileSshConfiguration _flattenedSsh;
+        private bool _hasFlattenedSsh;
 
         /// <summary> Initializes a new instance of <see cref="HciVmInstanceOSProfileLinuxConfiguration"/>. </summary>
         public HciVmInstanceOSProfileLinuxConfiguration()
@@ -40,7 +43,22 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         public bool? DisablePasswordAuthentication { get; set; }
 
         /// <summary> Specifies the ssh key configuration for a Linux OS. </summary>
-        internal HciVmOSProfileSshConfiguration Ssh { get; set; }
+        internal HciVmOSProfileSshConfiguration Ssh
+        {
+            get
+            {
+                if (_hasFlattenedSsh || _flattenedSsh is not null && _flattenedSsh.PublicKeys is not null && Optional.IsCollectionDefined(_flattenedSsh.PublicKeys))
+                {
+                    return _flattenedSsh;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedSsh = value;
+                _hasFlattenedSsh = value is not null;
+            }
+        }
 
         /// <summary> Used to indicate whether Arc for Servers agent onboarding should be triggered during the virtual machine instance creation process. </summary>
         public bool? ShouldProvisionVmAgent { get; set; }
@@ -53,11 +71,8 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         {
             get
             {
-                if (Ssh is null)
-                {
-                    Ssh = new HciVmOSProfileSshConfiguration();
-                }
-                return Ssh.PublicKeys;
+                _flattenedSsh ??= new HciVmOSProfileSshConfiguration();
+                return _flattenedSsh.PublicKeys;
             }
         }
     }

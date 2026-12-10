@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure;
+using Azure.ResourceManager.Hci.Vm;
 
 namespace Azure.ResourceManager.Hci.Vm.Models
 {
@@ -16,6 +17,8 @@ namespace Azure.ResourceManager.Hci.Vm.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private RouteTableProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="HciVmNetworkingRouteTable"/>. </summary>
         public HciVmNetworkingRouteTable()
@@ -47,18 +50,30 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         public string Type { get; }
 
         /// <summary> Properties of the route table. </summary>
-        internal RouteTableProperties Properties { get; set; }
+        internal RouteTableProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Routes is not null && Optional.IsCollectionDefined(_flattenedProperties.Routes))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Collection of routes contained within a route table. </summary>
         public IList<HciVmNetworkingRoute> Routes
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new RouteTableProperties();
-                }
-                return Properties.Routes;
+                _flattenedProperties ??= new RouteTableProperties();
+                return _flattenedProperties.Routes;
             }
         }
     }

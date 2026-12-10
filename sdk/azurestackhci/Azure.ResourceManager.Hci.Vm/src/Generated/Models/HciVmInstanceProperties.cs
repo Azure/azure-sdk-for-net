@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.Hci.Vm;
 
 namespace Azure.ResourceManager.Hci.Vm.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.Hci.Vm.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private VirtualMachineInstancePropertiesNetworkProfile _flattenedNetworkProfile;
+        private bool _hasFlattenedNetworkProfile;
 
         /// <summary> Initializes a new instance of <see cref="HciVmInstanceProperties"/>. </summary>
         public HciVmInstanceProperties()
@@ -71,7 +74,22 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         public HciVmInstancePlacementProfile PlacementProfile { get; set; }
 
         /// <summary> NetworkProfile - describes the network configuration the virtual machine instance. </summary>
-        internal VirtualMachineInstancePropertiesNetworkProfile NetworkProfile { get; set; }
+        internal VirtualMachineInstancePropertiesNetworkProfile NetworkProfile
+        {
+            get
+            {
+                if (_hasFlattenedNetworkProfile || _flattenedNetworkProfile is not null && _flattenedNetworkProfile.NetworkInterfaces is not null && Optional.IsCollectionDefined(_flattenedNetworkProfile.NetworkInterfaces))
+                {
+                    return _flattenedNetworkProfile;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedNetworkProfile = value;
+                _hasFlattenedNetworkProfile = value is not null;
+            }
+        }
 
         /// <summary> OsProfile - describes the configuration of the operating system and sets login data. </summary>
         public HciVmInstanceOSProfile OSProfile { get; set; }
@@ -123,11 +141,8 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         {
             get
             {
-                if (NetworkProfile is null)
-                {
-                    NetworkProfile = new VirtualMachineInstancePropertiesNetworkProfile();
-                }
-                return NetworkProfile.NetworkInterfaces;
+                _flattenedNetworkProfile ??= new VirtualMachineInstancePropertiesNetworkProfile();
+                return _flattenedNetworkProfile.NetworkInterfaces;
             }
         }
 

@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.Automation
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private RunbookProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="AutomationRunbookData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -44,7 +46,22 @@ namespace Azure.ResourceManager.Automation
         }
 
         /// <summary> Gets or sets the runbook properties. </summary>
-        internal RunbookProperties Properties { get; set; }
+        internal RunbookProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Parameters is not null && Optional.IsCollectionDefined(_flattenedProperties.Parameters) || _flattenedProperties.OutputTypes is not null && Optional.IsCollectionDefined(_flattenedProperties.OutputTypes)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Gets or sets the etag of the resource. </summary>
         public ETag? ETag { get; set; }
@@ -58,6 +75,10 @@ namespace Azure.ResourceManager.Automation
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RunbookProperties();
@@ -75,6 +96,10 @@ namespace Azure.ResourceManager.Automation
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RunbookProperties();
@@ -92,6 +117,10 @@ namespace Azure.ResourceManager.Automation
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RunbookProperties();
@@ -109,6 +138,10 @@ namespace Azure.ResourceManager.Automation
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RunbookProperties();
@@ -126,6 +159,10 @@ namespace Azure.ResourceManager.Automation
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RunbookProperties();
@@ -143,6 +180,10 @@ namespace Azure.ResourceManager.Automation
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RunbookProperties();
@@ -160,6 +201,10 @@ namespace Azure.ResourceManager.Automation
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RunbookProperties();
@@ -177,6 +222,10 @@ namespace Azure.ResourceManager.Automation
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RunbookProperties();
@@ -190,11 +239,8 @@ namespace Azure.ResourceManager.Automation
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new RunbookProperties();
-                }
-                return Properties.Parameters;
+                _flattenedProperties ??= new RunbookProperties();
+                return _flattenedProperties.Parameters;
             }
         }
 
@@ -203,11 +249,8 @@ namespace Azure.ResourceManager.Automation
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new RunbookProperties();
-                }
-                return Properties.OutputTypes;
+                _flattenedProperties ??= new RunbookProperties();
+                return _flattenedProperties.OutputTypes;
             }
         }
 
@@ -220,6 +263,10 @@ namespace Azure.ResourceManager.Automation
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RunbookProperties();
@@ -237,6 +284,10 @@ namespace Azure.ResourceManager.Automation
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RunbookProperties();
@@ -254,6 +305,10 @@ namespace Azure.ResourceManager.Automation
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RunbookProperties();
@@ -271,6 +326,10 @@ namespace Azure.ResourceManager.Automation
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RunbookProperties();
@@ -288,6 +347,10 @@ namespace Azure.ResourceManager.Automation
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RunbookProperties();
@@ -305,6 +368,10 @@ namespace Azure.ResourceManager.Automation
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RunbookProperties();

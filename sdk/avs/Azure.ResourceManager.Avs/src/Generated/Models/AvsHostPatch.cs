@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.Avs;
 
 namespace Azure.ResourceManager.Avs.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.Avs.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private HostUpdateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="AvsHostPatch"/>. </summary>
         public AvsHostPatch()
@@ -31,6 +34,21 @@ namespace Azure.ResourceManager.Avs.Models
         }
 
         /// <summary> The properties of a host resource that may be updated. </summary>
-        internal HostUpdateProperties Properties { get; set; }
+        internal HostUpdateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Licenses is not null && Optional.IsCollectionDefined(_flattenedProperties.Licenses))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
     }
 }

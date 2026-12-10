@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.Avs;
 
 namespace Azure.ResourceManager.Avs.Models
 {
@@ -16,6 +17,8 @@ namespace Azure.ResourceManager.Avs.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private PlacementPolicyUpdateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="PlacementPolicyPatch"/>. </summary>
         public PlacementPolicyPatch()
@@ -32,7 +35,22 @@ namespace Azure.ResourceManager.Avs.Models
         }
 
         /// <summary> The properties of a placement policy resource that may be updated. </summary>
-        internal PlacementPolicyUpdateProperties Properties { get; set; }
+        internal PlacementPolicyUpdateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.VmMembers is not null && Optional.IsCollectionDefined(_flattenedProperties.VmMembers) || _flattenedProperties.HostMembers is not null && Optional.IsCollectionDefined(_flattenedProperties.HostMembers)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Whether the placement policy is enabled or disabled. </summary>
         public PlacementPolicyState? State
@@ -43,6 +61,10 @@ namespace Azure.ResourceManager.Avs.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PlacementPolicyUpdateProperties();
@@ -56,11 +78,8 @@ namespace Azure.ResourceManager.Avs.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PlacementPolicyUpdateProperties();
-                }
-                return Properties.VmMembers;
+                _flattenedProperties ??= new PlacementPolicyUpdateProperties();
+                return _flattenedProperties.VmMembers;
             }
         }
 
@@ -69,11 +88,8 @@ namespace Azure.ResourceManager.Avs.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PlacementPolicyUpdateProperties();
-                }
-                return Properties.HostMembers;
+                _flattenedProperties ??= new PlacementPolicyUpdateProperties();
+                return _flattenedProperties.HostMembers;
             }
         }
 
@@ -86,6 +102,10 @@ namespace Azure.ResourceManager.Avs.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PlacementPolicyUpdateProperties();
@@ -103,6 +123,10 @@ namespace Azure.ResourceManager.Avs.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PlacementPolicyUpdateProperties();

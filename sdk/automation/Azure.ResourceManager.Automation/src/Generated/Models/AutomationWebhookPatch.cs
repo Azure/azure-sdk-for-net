@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.Automation;
 
 namespace Azure.ResourceManager.Automation.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.Automation.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private WebhookUpdateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="AutomationWebhookPatch"/>. </summary>
         public AutomationWebhookPatch()
@@ -36,7 +39,22 @@ namespace Azure.ResourceManager.Automation.Models
         public string Name { get; set; }
 
         /// <summary> Gets or sets the value of the webhook. </summary>
-        internal WebhookUpdateProperties Properties { get; set; }
+        internal WebhookUpdateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Parameters is not null && Optional.IsCollectionDefined(_flattenedProperties.Parameters))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Gets or sets the value of the enabled flag of webhook. </summary>
         public bool? IsEnabled
@@ -47,6 +65,10 @@ namespace Azure.ResourceManager.Automation.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WebhookUpdateProperties();
@@ -64,6 +86,10 @@ namespace Azure.ResourceManager.Automation.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WebhookUpdateProperties();
@@ -77,11 +103,8 @@ namespace Azure.ResourceManager.Automation.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new WebhookUpdateProperties();
-                }
-                return Properties.Parameters;
+                _flattenedProperties ??= new WebhookUpdateProperties();
+                return _flattenedProperties.Parameters;
             }
         }
 
@@ -94,6 +117,10 @@ namespace Azure.ResourceManager.Automation.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WebhookUpdateProperties();

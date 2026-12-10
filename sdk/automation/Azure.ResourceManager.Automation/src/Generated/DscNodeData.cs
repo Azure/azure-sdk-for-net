@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.Automation
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DscNodeProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="DscNodeData"/>. </summary>
         public DscNodeData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.Automation
         }
 
         /// <summary> The properties of a DscNode. </summary>
-        internal DscNodeProperties Properties { get; set; }
+        internal DscNodeProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.ExtensionHandler is not null && Optional.IsCollectionDefined(_flattenedProperties.ExtensionHandler))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Gets or sets the last seen time of the node. </summary>
         public DateTimeOffset? LastSeenOn
@@ -50,6 +67,10 @@ namespace Azure.ResourceManager.Automation
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DscNodeProperties();
@@ -67,6 +88,10 @@ namespace Azure.ResourceManager.Automation
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DscNodeProperties();
@@ -84,6 +109,10 @@ namespace Azure.ResourceManager.Automation
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DscNodeProperties();
@@ -101,6 +130,10 @@ namespace Azure.ResourceManager.Automation
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DscNodeProperties();
@@ -118,6 +151,10 @@ namespace Azure.ResourceManager.Automation
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DscNodeProperties();
@@ -135,6 +172,10 @@ namespace Azure.ResourceManager.Automation
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DscNodeProperties();
@@ -152,6 +193,10 @@ namespace Azure.ResourceManager.Automation
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DscNodeProperties();
@@ -169,6 +214,10 @@ namespace Azure.ResourceManager.Automation
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DscNodeProperties();
@@ -182,11 +231,8 @@ namespace Azure.ResourceManager.Automation
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DscNodeProperties();
-                }
-                return Properties.ExtensionHandler;
+                _flattenedProperties ??= new DscNodeProperties();
+                return _flattenedProperties.ExtensionHandler;
             }
         }
 
@@ -199,6 +245,10 @@ namespace Azure.ResourceManager.Automation
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DscNodeProperties();

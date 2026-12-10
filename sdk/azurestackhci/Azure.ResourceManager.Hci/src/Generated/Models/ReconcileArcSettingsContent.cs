@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.Hci.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ReconcileArcSettingsRequestProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ReconcileArcSettingsContent"/>. </summary>
         public ReconcileArcSettingsContent()
@@ -33,7 +35,22 @@ namespace Azure.ResourceManager.Hci.Models
 
         /// <summary> List of Arc Nodes in the cluster. </summary>
         [WirePath("properties")]
-        internal ReconcileArcSettingsRequestProperties Properties { get; set; }
+        internal ReconcileArcSettingsRequestProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.ClusterNodes is not null && Optional.IsCollectionDefined(_flattenedProperties.ClusterNodes))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Gets the ClusterNodes. </summary>
         [WirePath("properties.clusterNodes")]
@@ -41,11 +58,8 @@ namespace Azure.ResourceManager.Hci.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ReconcileArcSettingsRequestProperties();
-                }
-                return Properties.ClusterNodes;
+                _flattenedProperties ??= new ReconcileArcSettingsRequestProperties();
+                return _flattenedProperties.ClusterNodes;
             }
         }
     }

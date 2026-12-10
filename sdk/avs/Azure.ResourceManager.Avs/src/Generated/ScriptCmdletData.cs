@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Avs
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ScriptCmdletProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ScriptCmdletData"/>. </summary>
         public ScriptCmdletData()
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.Avs
         }
 
         /// <summary> The resource-specific properties for this resource. </summary>
-        internal ScriptCmdletProperties Properties { get; set; }
+        internal ScriptCmdletProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Parameters is not null && Optional.IsCollectionDefined(_flattenedProperties.Parameters))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The provisioning state of the resource. </summary>
         public ScriptCmdletProvisioningState? ProvisioningState
@@ -81,11 +98,8 @@ namespace Azure.ResourceManager.Avs
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ScriptCmdletProperties();
-                }
-                return Properties.Parameters;
+                _flattenedProperties ??= new ScriptCmdletProperties();
+                return _flattenedProperties.Parameters;
             }
         }
     }

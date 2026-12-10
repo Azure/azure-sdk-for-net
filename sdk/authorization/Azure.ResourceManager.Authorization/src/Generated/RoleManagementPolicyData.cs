@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Authorization
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private RoleManagementPolicyResourceProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="RoleManagementPolicyData"/>. </summary>
         public RoleManagementPolicyData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.Authorization
 
         /// <summary> Role management policy properties. </summary>
         [WirePath("properties")]
-        internal RoleManagementPolicyResourceProperties Properties { get; set; }
+        internal RoleManagementPolicyResourceProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Rules is not null && Optional.IsCollectionDefined(_flattenedProperties.Rules) || _flattenedProperties.EffectiveRules is not null && Optional.IsCollectionDefined(_flattenedProperties.EffectiveRules)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The role management policy scope. </summary>
         [WirePath("properties.scope")]
@@ -51,6 +68,10 @@ namespace Azure.ResourceManager.Authorization
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RoleManagementPolicyResourceProperties();
@@ -69,6 +90,10 @@ namespace Azure.ResourceManager.Authorization
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RoleManagementPolicyResourceProperties();
@@ -87,6 +112,10 @@ namespace Azure.ResourceManager.Authorization
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RoleManagementPolicyResourceProperties();
@@ -105,6 +134,10 @@ namespace Azure.ResourceManager.Authorization
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RoleManagementPolicyResourceProperties();
@@ -139,11 +172,8 @@ namespace Azure.ResourceManager.Authorization
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new RoleManagementPolicyResourceProperties();
-                }
-                return Properties.Rules;
+                _flattenedProperties ??= new RoleManagementPolicyResourceProperties();
+                return _flattenedProperties.Rules;
             }
         }
 
@@ -153,11 +183,8 @@ namespace Azure.ResourceManager.Authorization
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new RoleManagementPolicyResourceProperties();
-                }
-                return Properties.EffectiveRules;
+                _flattenedProperties ??= new RoleManagementPolicyResourceProperties();
+                return _flattenedProperties.EffectiveRules;
             }
         }
 

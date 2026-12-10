@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.Hci.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ExtensionProfile _flattenedExtensionProfile;
+        private bool _hasFlattenedExtensionProfile;
 
         /// <summary> Initializes a new instance of <see cref="EdgeMachineReportedProperties"/>. </summary>
         internal EdgeMachineReportedProperties()
@@ -77,7 +79,22 @@ namespace Azure.ResourceManager.Hci.Models
 
         /// <summary> Extension details for edge machine. </summary>
         [WirePath("extensionProfile")]
-        internal ExtensionProfile ExtensionProfile { get; }
+        internal ExtensionProfile ExtensionProfile
+        {
+            get
+            {
+                if (_hasFlattenedExtensionProfile || _flattenedExtensionProfile is not null && _flattenedExtensionProfile.Extensions is not null && Optional.IsCollectionDefined(_flattenedExtensionProfile.Extensions))
+                {
+                    return _flattenedExtensionProfile;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedExtensionProfile = value;
+                _hasFlattenedExtensionProfile = value is not null;
+            }
+        }
 
         /// <summary> Read-only Hyper-V VM inventory reported by the device management extension for VMs visible on this node. </summary>
         [WirePath("workloadInventory")]
@@ -107,7 +124,8 @@ namespace Azure.ResourceManager.Hci.Models
         {
             get
             {
-                return ExtensionProfile is null ? default : ExtensionProfile.Extensions;
+                _flattenedExtensionProfile ??= new ExtensionProfile();
+                return _flattenedExtensionProfile.Extensions;
             }
         }
     }

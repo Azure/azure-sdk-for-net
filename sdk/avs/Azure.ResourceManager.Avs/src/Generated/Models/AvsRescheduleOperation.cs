@@ -14,6 +14,9 @@ namespace Azure.ResourceManager.Avs.Models
     /// <summary> Constraints for rescheduling maintenance. </summary>
     public partial class AvsRescheduleOperation : AvsMaintenanceManagementOperation
     {
+        private MaintenanceRecommendation _flattenedRecommendation;
+        private bool _hasFlattenedRecommendation;
+
         /// <summary> Initializes a new instance of <see cref="AvsRescheduleOperation"/>. </summary>
         internal AvsRescheduleOperation()
         {
@@ -45,14 +48,30 @@ namespace Azure.ResourceManager.Avs.Models
         public IReadOnlyList<AvsRescheduleOperationConstraint> Constraints { get; }
 
         /// <summary> Recommendations for rescheduling maintenance. </summary>
-        internal MaintenanceRecommendation Recommendation { get; }
+        internal MaintenanceRecommendation Recommendation
+        {
+            get
+            {
+                if (_hasFlattenedRecommendation || _flattenedRecommendation is not null && _flattenedRecommendation.MaintenanceWindows is not null && Optional.IsCollectionDefined(_flattenedRecommendation.MaintenanceWindows))
+                {
+                    return _flattenedRecommendation;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedRecommendation = value;
+                _hasFlattenedRecommendation = value is not null;
+            }
+        }
 
         /// <summary> List of recommended maintenance windows. </summary>
         public IReadOnlyList<MaintenanceWindowRecommendation> RecommendationMaintenanceWindows
         {
             get
             {
-                return Recommendation is null ? default : Recommendation.MaintenanceWindows;
+                _flattenedRecommendation ??= new MaintenanceRecommendation();
+                return _flattenedRecommendation.MaintenanceWindows;
             }
         }
     }

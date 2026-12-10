@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.ScVmm
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private VirtualMachineTemplateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ScVmmVirtualMachineTemplateData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -49,7 +51,22 @@ namespace Azure.ResourceManager.ScVmm
         }
 
         /// <summary> The resource-specific properties for this resource. </summary>
-        internal VirtualMachineTemplateProperties Properties { get; set; }
+        internal VirtualMachineTemplateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.NetworkInterfaces is not null && Optional.IsCollectionDefined(_flattenedProperties.NetworkInterfaces) || _flattenedProperties.Disks is not null && Optional.IsCollectionDefined(_flattenedProperties.Disks)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The extended location. </summary>
         public ExtendedLocation ExtendedLocation { get; set; }
@@ -63,6 +80,10 @@ namespace Azure.ResourceManager.ScVmm
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualMachineTemplateProperties();
@@ -80,6 +101,10 @@ namespace Azure.ResourceManager.ScVmm
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualMachineTemplateProperties();
@@ -97,6 +122,10 @@ namespace Azure.ResourceManager.ScVmm
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualMachineTemplateProperties();
@@ -218,11 +247,8 @@ namespace Azure.ResourceManager.ScVmm
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VirtualMachineTemplateProperties();
-                }
-                return Properties.NetworkInterfaces;
+                _flattenedProperties ??= new VirtualMachineTemplateProperties();
+                return _flattenedProperties.NetworkInterfaces;
             }
         }
 
@@ -231,11 +257,8 @@ namespace Azure.ResourceManager.ScVmm
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VirtualMachineTemplateProperties();
-                }
-                return Properties.Disks;
+                _flattenedProperties ??= new VirtualMachineTemplateProperties();
+                return _flattenedProperties.Disks;
             }
         }
 

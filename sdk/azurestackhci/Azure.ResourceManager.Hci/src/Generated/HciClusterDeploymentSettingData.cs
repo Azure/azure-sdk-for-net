@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Hci
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DeploymentSettingsProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="HciClusterDeploymentSettingData"/>. </summary>
         public HciClusterDeploymentSettingData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.Hci
 
         /// <summary> The resource-specific properties for this resource. </summary>
         [WirePath("properties")]
-        internal DeploymentSettingsProperties Properties { get; set; }
+        internal DeploymentSettingsProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.ArcNodeResourceIds is not null && Optional.IsCollectionDefined(_flattenedProperties.ArcNodeResourceIds))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> DeploymentSetting provisioning state. </summary>
         [WirePath("properties.provisioningState")]
@@ -57,11 +74,8 @@ namespace Azure.ResourceManager.Hci
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DeploymentSettingsProperties();
-                }
-                return Properties.ArcNodeResourceIds;
+                _flattenedProperties ??= new DeploymentSettingsProperties();
+                return _flattenedProperties.ArcNodeResourceIds;
             }
         }
 
@@ -75,6 +89,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DeploymentSettingsProperties();
@@ -93,6 +111,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DeploymentSettingsProperties();
@@ -111,6 +133,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DeploymentSettingsProperties();

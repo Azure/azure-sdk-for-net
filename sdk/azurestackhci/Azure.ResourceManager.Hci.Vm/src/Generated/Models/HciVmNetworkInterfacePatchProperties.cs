@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.Hci.Vm;
 
 namespace Azure.ResourceManager.Hci.Vm.Models
 {
@@ -16,6 +17,8 @@ namespace Azure.ResourceManager.Hci.Vm.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private HciVmInterfaceDnsSettings _flattenedDnsSettings;
+        private bool _hasFlattenedDnsSettings;
 
         /// <summary> Initializes a new instance of <see cref="HciVmNetworkInterfacePatchProperties"/>. </summary>
         public HciVmNetworkInterfacePatchProperties()
@@ -39,7 +42,22 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         internal NetworkSecurityGroupArmReference NetworkSecurityGroup { get; set; }
 
         /// <summary> DNS Settings for the interface. </summary>
-        internal HciVmInterfaceDnsSettings DnsSettings { get; set; }
+        internal HciVmInterfaceDnsSettings DnsSettings
+        {
+            get
+            {
+                if (_hasFlattenedDnsSettings || _flattenedDnsSettings is not null && _flattenedDnsSettings.DnsServers is not null && Optional.IsCollectionDefined(_flattenedDnsSettings.DnsServers))
+                {
+                    return _flattenedDnsSettings;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedDnsSettings = value;
+                _hasFlattenedDnsSettings = value is not null;
+            }
+        }
 
         /// <summary> This setting is applicable only when SDN is supported and enabled in the environment. Indicates whether SDN policies should be bypassed for this network interface. By default, SDN is enabled. Set this value to true only if you want to disable SDN for the network interface. </summary>
         public bool? IsSdnPoliciesBypassed { get; set; }
@@ -66,11 +84,8 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         {
             get
             {
-                if (DnsSettings is null)
-                {
-                    DnsSettings = new HciVmInterfaceDnsSettings();
-                }
-                return DnsSettings.DnsServers;
+                _flattenedDnsSettings ??= new HciVmInterfaceDnsSettings();
+                return _flattenedDnsSettings.DnsServers;
             }
         }
     }
