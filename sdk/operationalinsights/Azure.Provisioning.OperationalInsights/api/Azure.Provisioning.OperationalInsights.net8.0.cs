@@ -511,7 +511,7 @@ namespace Azure.Provisioning.OperationalInsights
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
         public Azure.Provisioning.OperationalInsights.OperationalInsightsWorkspace Parent { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.OperationalInsights.OperationalInsightsTablePlan> Plan { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<Azure.Provisioning.OperationalInsights.TableProtectionLevelEnum> ProtectionLevel { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.OperationalInsights.OperationalInsightsTableProtectionLevel> ProtectionLevel { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.OperationalInsights.OperationalInsightsTableProvisioningState> ProvisioningState { get { throw null; } }
         public Azure.Provisioning.OperationalInsights.OperationalInsightsTableRestoredLogs RestoredLogs { get { throw null; } set { } }
         public Azure.Provisioning.OperationalInsights.OperationalInsightsTableResultStatistics ResultStatistics { get { throw null; } }
@@ -545,6 +545,11 @@ namespace Azure.Provisioning.OperationalInsights
         Basic = 0,
         Analytics = 1,
         Auxiliary = 2,
+    }
+    public enum OperationalInsightsTableProtectionLevel
+    {
+        General = 0,
+        Protected = 1,
     }
     public enum OperationalInsightsTableProvisioningState
     {
@@ -828,11 +833,6 @@ namespace Azure.Provisioning.OperationalInsights
         public Azure.Provisioning.BicepValue<string> ClientId { get { throw null; } }
         public Azure.Provisioning.BicepValue<string> PrincipalId { get { throw null; } }
         protected override void DefineProvisionableProperties() { }
-    }
-    public enum TableProtectionLevelEnum
-    {
-        General = 0,
-        Protected = 1,
     }
     [System.ObsoleteAttribute("This type is deprecated and it will be removed in a future version.")]
     public enum TotalRetentionInDaysAsDefaultState

@@ -8,7 +8,7 @@
 namespace Azure.Provisioning.OperationalInsights
 {
     /// <summary> The protection level of the table. Determines the default data access isolation behavior. </summary>
-    public enum TableProtectionLevelEnum
+    public enum OperationalInsightsTableProtectionLevel
     {
         /// <summary> The default protection level. Table data is accessible through standard permissions. </summary>
         General = 0,

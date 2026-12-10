@@ -20,7 +20,7 @@ namespace Azure.Provisioning.OperationalInsights
         private OperationalInsightsTableRestoredLogs _restoredLogs;
         private OperationalInsightsTableResultStatistics _resultStatistics;
         private BicepValue<OperationalInsightsTablePlan> _plan;
-        private BicepValue<TableProtectionLevelEnum> _protectionLevel;
+        private BicepValue<OperationalInsightsTableProtectionLevel> _protectionLevel;
         private BicepValue<string> _lastPlanModifiedDate;
         private OperationalInsightsSchema _schema;
         private BicepValue<OperationalInsightsTableProvisioningState> _provisioningState;
@@ -128,7 +128,7 @@ namespace Azure.Provisioning.OperationalInsights
         }
 
         /// <summary> Gets or sets the ProtectionLevel. </summary>
-        public BicepValue<TableProtectionLevelEnum> ProtectionLevel
+        public BicepValue<OperationalInsightsTableProtectionLevel> ProtectionLevel
         {
             get
             {
@@ -208,7 +208,7 @@ namespace Azure.Provisioning.OperationalInsights
             _restoredLogs = DefineModelProperty<OperationalInsightsTableRestoredLogs>(nameof(RestoredLogs), new string[] { "restoredLogs" });
             _resultStatistics = DefineModelProperty<OperationalInsightsTableResultStatistics>(nameof(ResultStatistics), new string[] { "resultStatistics" }, isOutput: true);
             _plan = DefineProperty<OperationalInsightsTablePlan>(nameof(Plan), new string[] { "plan" });
-            _protectionLevel = DefineProperty<TableProtectionLevelEnum>(nameof(ProtectionLevel), new string[] { "protectionLevel" });
+            _protectionLevel = DefineProperty<OperationalInsightsTableProtectionLevel>(nameof(ProtectionLevel), new string[] { "protectionLevel" });
             _lastPlanModifiedDate = DefineProperty<string>(nameof(LastPlanModifiedDate), new string[] { "lastPlanModifiedDate" }, isOutput: true);
             _schema = DefineModelProperty<OperationalInsightsSchema>(nameof(Schema), new string[] { "schema" });
             _provisioningState = DefineProperty<OperationalInsightsTableProvisioningState>(nameof(ProvisioningState), new string[] { "provisioningState" }, isOutput: true);

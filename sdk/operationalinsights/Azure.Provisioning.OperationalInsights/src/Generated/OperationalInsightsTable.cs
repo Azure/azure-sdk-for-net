@@ -202,7 +202,7 @@ namespace Azure.Provisioning.OperationalInsights
         }
 
         /// <summary> Gets or sets the ProtectionLevel. </summary>
-        public BicepValue<TableProtectionLevelEnum> ProtectionLevel
+        public BicepValue<OperationalInsightsTableProtectionLevel> ProtectionLevel
         {
             get
             {
