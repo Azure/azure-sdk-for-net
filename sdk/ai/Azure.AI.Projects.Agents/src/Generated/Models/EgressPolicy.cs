@@ -4,10 +4,12 @@
 
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> The egress settings of a hosted agent version. </summary>
+    [Experimental("AAIP001")]
     public partial class EgressPolicy
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

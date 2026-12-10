@@ -140,15 +140,25 @@ namespace Azure.AI.Projects.Agents
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Agents.ChoiceProbabilityResource is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(CodeConfiguration))]
     [ModelReaderWriterBuildable(typeof(CodeInterpreterToolboxTool))]
+#pragma warning disable AAIP001 // global::Azure.AI.Projects.Agents.ConnectionCredentialRule is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(ConnectionCredentialRule))]
+#pragma warning restore AAIP001 // global::Azure.AI.Projects.Agents.ConnectionCredentialRule is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(ContainerConfiguration))]
     [ModelReaderWriterBuildable(typeof(ContainerSkill))]
     [ModelReaderWriterBuildable(typeof(ContentFilterConfiguration))]
     [ModelReaderWriterBuildable(typeof(CreateAgentVersionFromManifestRequest))]
+#pragma warning disable AAIP001 // global::Azure.AI.Projects.Agents.CredentialDestination is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(CredentialDestination))]
+#pragma warning restore AAIP001 // global::Azure.AI.Projects.Agents.CredentialDestination is experimental and may change in future versions.
+#pragma warning disable AAIP001 // global::Azure.AI.Projects.Agents.CredentialHeader is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(CredentialHeader))]
+#pragma warning restore AAIP001 // global::Azure.AI.Projects.Agents.CredentialHeader is experimental and may change in future versions.
+#pragma warning disable AAIP001 // global::Azure.AI.Projects.Agents.CredentialMatch is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(CredentialMatch))]
+#pragma warning restore AAIP001 // global::Azure.AI.Projects.Agents.CredentialMatch is experimental and may change in future versions.
+#pragma warning disable AAIP001 // global::Azure.AI.Projects.Agents.CredentialRule is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(CredentialRule))]
+#pragma warning restore AAIP001 // global::Azure.AI.Projects.Agents.CredentialRule is experimental and may change in future versions.
 #pragma warning disable OPENAI001 // global::OpenAI.Responses.CustomMcpToolCallApprovalPolicy is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(CustomMcpToolCallApprovalPolicy))]
 #pragma warning restore OPENAI001 // global::OpenAI.Responses.CustomMcpToolCallApprovalPolicy is experimental and may change in future versions.
@@ -157,10 +167,16 @@ namespace Azure.AI.Projects.Agents
     [ModelReaderWriterBuildable(typeof(DecisionResult))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Agents.DecisionResult is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(DeclarativeAgentDefinition))]
+#pragma warning disable AAIP001 // global::Azure.AI.Projects.Agents.EgressPolicy is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(EgressPolicy))]
+#pragma warning restore AAIP001 // global::Azure.AI.Projects.Agents.EgressPolicy is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(EntraAuthorizationScheme))]
+#pragma warning disable AAIP001 // global::Azure.AI.Projects.Agents.EntraCredentialRule is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(EntraCredentialRule))]
+#pragma warning restore AAIP001 // global::Azure.AI.Projects.Agents.EntraCredentialRule is experimental and may change in future versions.
+#pragma warning disable AAIP001 // global::Azure.AI.Projects.Agents.EntraWildcardCredentialRule is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(EntraWildcardCredentialRule))]
+#pragma warning restore AAIP001 // global::Azure.AI.Projects.Agents.EntraWildcardCredentialRule is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(EvaluationAzureStandardVoiceModelConfiguration))]
     [ModelReaderWriterBuildable(typeof(EvaluationModelConfiguration))]
     [ModelReaderWriterBuildable(typeof(EvaluationVoiceModelConfiguration))]
@@ -828,9 +844,7 @@ namespace Azure.AI.Projects.Agents
     [ModelReaderWriterBuildable(typeof(VoiceAgentCollectDtmfSystemTool))]
     [ModelReaderWriterBuildable(typeof(VoiceAgentCollectSmsSystemTool))]
     [ModelReaderWriterBuildable(typeof(VoiceAgentDefinition))]
-#pragma warning disable AAIP001 // global::Azure.AI.Projects.Agents.VoiceAgentDelegateSubagentConfig is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(VoiceAgentDelegateSubagentConfig))]
-#pragma warning restore AAIP001 // global::Azure.AI.Projects.Agents.VoiceAgentDelegateSubagentConfig is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(VoiceAgentDigitRecognitionSystemTool))]
     [ModelReaderWriterBuildable(typeof(VoiceAgentEchoCancellation))]
     [ModelReaderWriterBuildable(typeof(VoiceAgentEndConversationSystemTool))]
@@ -926,9 +940,7 @@ namespace Azure.AI.Projects.Agents
     [ModelReaderWriterBuildable(typeof(VoiceAgentSoundscapeWorkingTrackConfiguration))]
     [ModelReaderWriterBuildable(typeof(VoiceAgentStaticInterimResponseConfiguration))]
     [ModelReaderWriterBuildable(typeof(VoiceAgentSubagent))]
-#pragma warning disable AAIP001 // global::Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(VoiceAgentSubagentConfiguration))]
-#pragma warning restore AAIP001 // global::Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(VoiceAgentSubagentResponsePolicy))]
     [ModelReaderWriterBuildable(typeof(VoiceAgentSystemTool))]
     [ModelReaderWriterBuildable(typeof(VoiceAgentTemplateGreetingConfiguration))]

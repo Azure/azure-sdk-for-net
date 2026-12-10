@@ -2222,6 +2222,7 @@ namespace Azure.AI.Projects.Agents
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.CodeInterpreterToolboxTool>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.CodeInterpreterToolboxTool>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
+    [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
     public partial class ConnectionCredentialRule : Azure.AI.Projects.Agents.CredentialRule, System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.Agents.ConnectionCredentialRule>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.ConnectionCredentialRule>
     {
         public ConnectionCredentialRule(string name, string connectionId, System.Collections.Generic.IEnumerable<Azure.AI.Projects.Agents.CredentialDestination> destinations) { }
@@ -2312,6 +2313,7 @@ namespace Azure.AI.Projects.Agents
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.CreateAgentVersionFromManifestRequest>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.CreateAgentVersionFromManifestRequest>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
+    [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
     public partial class CredentialDestination : System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.Agents.CredentialDestination>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.CredentialDestination>
     {
         public CredentialDestination(System.Collections.Generic.IEnumerable<Azure.AI.Projects.Agents.CredentialMatch> match) { }
@@ -2328,6 +2330,7 @@ namespace Azure.AI.Projects.Agents
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.CredentialDestination>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.CredentialDestination>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
+    [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
     public partial class CredentialHeader : System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.Agents.CredentialHeader>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.CredentialHeader>
     {
         public CredentialHeader() { }
@@ -2344,6 +2347,7 @@ namespace Azure.AI.Projects.Agents
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.CredentialHeader>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.CredentialHeader>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
+    [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
     public readonly partial struct CredentialHeaderType : System.IEquatable<Azure.AI.Projects.Agents.CredentialHeaderType>
     {
@@ -2361,6 +2365,7 @@ namespace Azure.AI.Projects.Agents
         public static bool operator !=(Azure.AI.Projects.Agents.CredentialHeaderType left, Azure.AI.Projects.Agents.CredentialHeaderType right) { throw null; }
         public override string ToString() { throw null; }
     }
+    [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
     public partial class CredentialMatch : System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.Agents.CredentialMatch>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.CredentialMatch>
     {
         public CredentialMatch(string host) { }
@@ -2377,6 +2382,7 @@ namespace Azure.AI.Projects.Agents
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.CredentialMatch>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.CredentialMatch>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
+    [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
     public abstract partial class CredentialRule : System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.Agents.CredentialRule>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.CredentialRule>
     {
         internal CredentialRule() { }
@@ -2391,6 +2397,7 @@ namespace Azure.AI.Projects.Agents
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.CredentialRule>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.CredentialRule>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
+    [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
     public readonly partial struct CredentialRuleIdentity : System.IEquatable<Azure.AI.Projects.Agents.CredentialRuleIdentity>
     {
@@ -2408,6 +2415,7 @@ namespace Azure.AI.Projects.Agents
         public static bool operator !=(Azure.AI.Projects.Agents.CredentialRuleIdentity left, Azure.AI.Projects.Agents.CredentialRuleIdentity right) { throw null; }
         public override string ToString() { throw null; }
     }
+    [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
     public readonly partial struct CredentialRuleMode : System.IEquatable<Azure.AI.Projects.Agents.CredentialRuleMode>
     {
@@ -2499,6 +2507,7 @@ namespace Azure.AI.Projects.Agents
         public static bool operator !=(Azure.AI.Projects.Agents.DigitalWorkerType left, Azure.AI.Projects.Agents.DigitalWorkerType right) { throw null; }
         public override string ToString() { throw null; }
     }
+    [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
     public partial class EgressPolicy : System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.Agents.EgressPolicy>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.EgressPolicy>
     {
         public EgressPolicy() { }
@@ -2526,6 +2535,7 @@ namespace Azure.AI.Projects.Agents
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.EntraAuthorizationScheme>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.EntraAuthorizationScheme>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
+    [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
     public partial class EntraCredentialRule : Azure.AI.Projects.Agents.CredentialRule, System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.Agents.EntraCredentialRule>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.EntraCredentialRule>
     {
         public EntraCredentialRule(string name, string resource, Azure.AI.Projects.Agents.CredentialRuleIdentity identity, Azure.AI.Projects.Agents.CredentialRuleMode mode) { }
@@ -2544,6 +2554,7 @@ namespace Azure.AI.Projects.Agents
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.EntraCredentialRule>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.EntraCredentialRule>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
+    [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
     public partial class EntraWildcardCredentialRule : Azure.AI.Projects.Agents.CredentialRule, System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.Agents.EntraWildcardCredentialRule>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.EntraWildcardCredentialRule>
     {
         public EntraWildcardCredentialRule(string name, Azure.AI.Projects.Agents.CredentialRuleIdentity identity, Azure.AI.Projects.Agents.CredentialRuleMode mode) { }
@@ -2779,6 +2790,7 @@ namespace Azure.AI.Projects.Agents
         public Azure.AI.Projects.Agents.CodeConfiguration CodeConfiguration { get { throw null; } set { } }
         public Azure.AI.Projects.Agents.ContainerConfiguration ContainerConfiguration { get { throw null; } set { } }
         public string Cpu { get { throw null; } set { } }
+        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
         public Azure.AI.Projects.Agents.EgressPolicy EgressPolicy { get { throw null; } set { } }
         public bool? EnableMemorySnapshot { get { throw null; } set { } }
         public System.Collections.Generic.IDictionary<string, string> EnvironmentVariables { get { throw null; } }
@@ -6025,6 +6037,7 @@ namespace Azure.AI.Projects.Agents
         public static Azure.AI.Projects.Agents.ChoiceProbabilityResource ChoiceProbabilityResource(System.BinaryData value = null, double probability = 0) { throw null; }
         public static Azure.AI.Projects.Agents.CodeConfiguration CodeConfiguration(string runtime = null, System.Collections.Generic.IEnumerable<string> entryPoint = null, Azure.AI.Projects.Agents.CodeDependencyResolution dependencyResolution = default(Azure.AI.Projects.Agents.CodeDependencyResolution), string contentHash = null) { throw null; }
         public static Azure.AI.Projects.Agents.CodeInterpreterToolboxTool CodeInterpreterToolboxTool(string name = null, string description = null, System.Collections.Generic.IDictionary<string, Azure.AI.Extensions.OpenAI.ToolConfig> toolConfigs = null, System.Collections.Generic.IEnumerable<Azure.AI.Projects.Agents.CallableToolAllowedCaller> allowedCallers = null, OpenAI.Responses.CodeInterpreterToolContainer container = null) { throw null; }
+        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
         public static Azure.AI.Projects.Agents.ConnectionCredentialRule ConnectionCredentialRule(string name = null, string connectionId = null, Azure.AI.Projects.Agents.CredentialRuleMode? mode = default(Azure.AI.Projects.Agents.CredentialRuleMode?), System.Collections.Generic.IEnumerable<Azure.AI.Projects.Agents.CredentialDestination> destinations = null) { throw null; }
         public static Azure.AI.Projects.Agents.ContainerConfiguration ContainerConfiguration(string image = null, string registryConnectionId = null) { throw null; }
         public static Azure.AI.Projects.Agents.ContainerSkill ContainerSkill(string type = null) { throw null; }
@@ -6033,18 +6046,25 @@ namespace Azure.AI.Projects.Agents
         [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("SCME0004")]
         public static Azure.AI.Projects.Agents.CreateAgentVersionFromCodeContent CreateAgentVersionFromCodeContent(Azure.AI.Projects.Agents.AgentVersionFromCodeMetadata metadata = null, System.ClientModel.FileBinaryContent code = null) { throw null; }
         public static Azure.AI.Projects.Agents.CreateAgentVersionFromManifestRequest CreateAgentVersionFromManifestRequest(System.Collections.Generic.IDictionary<string, string> metadata = null, string description = null, string manifestId = null, System.Collections.Generic.IDictionary<string, System.BinaryData> parameterValues = null) { throw null; }
+        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
         public static Azure.AI.Projects.Agents.CredentialDestination CredentialDestination(System.Collections.Generic.IEnumerable<Azure.AI.Projects.Agents.CredentialMatch> match = null, System.Collections.Generic.IEnumerable<Azure.AI.Projects.Agents.CredentialHeader> headers = null, bool? inject = default(bool?)) { throw null; }
+        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
         public static Azure.AI.Projects.Agents.CredentialHeader CredentialHeader(string name = null, Azure.AI.Projects.Agents.CredentialHeaderType? type = default(Azure.AI.Projects.Agents.CredentialHeaderType?), string format = null) { throw null; }
+        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
         public static Azure.AI.Projects.Agents.CredentialMatch CredentialMatch(string host = null, string path = null, System.Collections.Generic.IEnumerable<string> methods = null) { throw null; }
+        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
         public static Azure.AI.Projects.Agents.CredentialRule CredentialRule(string name = null, string type = null) { throw null; }
         public static Azure.AI.Projects.Agents.DatasetReference DatasetReference(string name = null, string version = null) { throw null; }
         [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
         public static Azure.AI.Projects.Agents.DecisionResult DecisionResult(string model = null, System.Collections.Generic.IEnumerable<Azure.AI.Projects.Agents.AnswerResource> answers = null, Azure.AI.Projects.Agents.ResponseUsageResource usage = null) { throw null; }
         [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
         public static Azure.AI.Projects.Agents.DeclarativeAgentDefinition DeclarativeAgentDefinition(Azure.AI.Projects.Agents.ContentFilterConfiguration contentFilterConfiguration = null, Azure.AI.Projects.Agents.AgentHarness harness = null, string model = null, string instructions = null, System.Collections.Generic.IEnumerable<Azure.AI.Projects.Agents.AgentSkillReference> skills = null, float? temperature = default(float?), float? topP = default(float?), OpenAI.Responses.ResponseReasoningOptions reasoningOptions = null, System.Collections.Generic.IEnumerable<OpenAI.Responses.ResponseTool> tools = null, System.BinaryData toolChoice = null, OpenAI.Responses.ResponseTextOptions textOptions = null, System.Collections.Generic.IDictionary<string, Azure.AI.Projects.Agents.StructuredInputDefinition> structuredInputs = null) { throw null; }
+        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
         public static Azure.AI.Projects.Agents.EgressPolicy EgressPolicy(System.Collections.Generic.IEnumerable<Azure.AI.Projects.Agents.CredentialRule> credentialRules = null) { throw null; }
         public static Azure.AI.Projects.Agents.EntraAuthorizationScheme EntraAuthorizationScheme() { throw null; }
+        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
         public static Azure.AI.Projects.Agents.EntraCredentialRule EntraCredentialRule(string name = null, string resource = null, Azure.AI.Projects.Agents.CredentialRuleIdentity identity = default(Azure.AI.Projects.Agents.CredentialRuleIdentity), Azure.AI.Projects.Agents.CredentialRuleMode mode = default(Azure.AI.Projects.Agents.CredentialRuleMode), System.Collections.Generic.IEnumerable<string> scopes = null, System.Collections.Generic.IEnumerable<Azure.AI.Projects.Agents.CredentialDestination> destinations = null) { throw null; }
+        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
         public static Azure.AI.Projects.Agents.EntraWildcardCredentialRule EntraWildcardCredentialRule(string name = null, Azure.AI.Projects.Agents.CredentialRuleIdentity identity = default(Azure.AI.Projects.Agents.CredentialRuleIdentity), Azure.AI.Projects.Agents.CredentialRuleMode mode = default(Azure.AI.Projects.Agents.CredentialRuleMode), System.Collections.Generic.IEnumerable<Azure.AI.Projects.Agents.CredentialDestination> destinations = null) { throw null; }
         public static Azure.AI.Projects.Agents.EvaluationAzureStandardVoiceModelConfiguration EvaluationAzureStandardVoiceModelConfiguration(string name = null, float? temperature = default(float?)) { throw null; }
         public static Azure.AI.Projects.Agents.EvaluationModelConfiguration EvaluationModelConfiguration(string model = null, Azure.AI.Projects.Agents.ModelSamplingParams samplingParams = null, Azure.AI.Projects.Agents.EvaluationVoiceModelConfiguration voiceModel = null) { throw null; }
@@ -6062,6 +6082,7 @@ namespace Azure.AI.Projects.Agents
         public static Azure.AI.Projects.Agents.GitHubCopilotHarness GitHubCopilotHarness() { throw null; }
         public static Azure.AI.Projects.Agents.HeaderTelemetryEndpointAuthentication HeaderTelemetryEndpointAuthentication(string headerName = null, string secretId = null, string secretKey = null) { throw null; }
         public static Azure.AI.Projects.Agents.HostedAgentDefinition HostedAgentDefinition(Azure.AI.Projects.Agents.ContentFilterConfiguration contentFilterConfiguration, string cpu, string memory, System.Collections.Generic.IDictionary<string, string> environmentVariables, Azure.AI.Projects.Agents.ContainerConfiguration containerConfiguration, System.Collections.Generic.IEnumerable<Azure.AI.Projects.Agents.ProtocolVersionRecord> versions, Azure.AI.Projects.Agents.CodeConfiguration codeConfiguration, Azure.AI.Projects.Agents.TelemetryConfiguration telemetryConfig, Azure.AI.Projects.Agents.SessionConfiguration sessionConfiguration, bool? enableMemorySnapshot) { throw null; }
+        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
         public static Azure.AI.Projects.Agents.HostedAgentDefinition HostedAgentDefinition(Azure.AI.Projects.Agents.ContentFilterConfiguration contentFilterConfiguration = null, string cpu = null, string memory = null, System.Collections.Generic.IDictionary<string, string> environmentVariables = null, Azure.AI.Projects.Agents.ContainerConfiguration containerConfiguration = null, System.Collections.Generic.IEnumerable<Azure.AI.Projects.Agents.ProtocolVersionRecord> versions = null, Azure.AI.Projects.Agents.CodeConfiguration codeConfiguration = null, Azure.AI.Projects.Agents.TelemetryConfiguration telemetryConfig = null, Azure.AI.Projects.Agents.SessionConfiguration sessionConfiguration = null, bool? enableMemorySnapshot = default(bool?), Azure.AI.Projects.Agents.EgressPolicy egressPolicy = null) { throw null; }
         [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
         public static Azure.AI.Projects.Agents.ImmediateSchedule ImmediateSchedule(System.DateTimeOffset? expiresAt = default(System.DateTimeOffset?)) { throw null; }
@@ -6411,6 +6432,7 @@ namespace Azure.AI.Projects.Agents
         [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
         public static Azure.AI.Projects.Agents.SipTelephonyBindingListItem SipTelephonyBindingListItem(string id = null, string connectionName = null, string label = null, System.Uri incomingCallUri = null, string etag = null, string phoneNumber = null, System.Collections.Generic.IEnumerable<string> allowedCallingNumbers = null) { throw null; }
         public static Azure.AI.Projects.Agents.SkillDeletionResult SkillDeletionResult(string id = null, string name = null, bool deleted = false) { throw null; }
+        public static Azure.AI.Projects.Agents.SkillInlineContent SkillInlineContent(string description = null, string instructions = null, string license = null, string compatibility = null, System.Collections.Generic.IDictionary<string, string> metadata = null) { throw null; }
         public static Azure.AI.Projects.Agents.SkillInlineContent SkillInlineContent(string description = null, string instructions = null, string license = null, string compatibility = null, System.Collections.Generic.IDictionary<string, string> metadata = null, System.Collections.Generic.IEnumerable<string> allowedTools = null) { throw null; }
         public static Azure.AI.Projects.Agents.SkillOptimizationConfiguration SkillOptimizationConfiguration(System.Collections.Generic.IEnumerable<Azure.AI.Projects.Agents.OptimizationContext> context = null, double? trainingSplitRatio = default(double?), Azure.AI.Projects.Agents.SkillOptimizationEvaluationConfiguration evaluationConfiguration = null) { throw null; }
         public static Azure.AI.Projects.Agents.SkillOptimizationEvaluationConfiguration SkillOptimizationEvaluationConfiguration(Azure.AI.Projects.Agents.AgentOptimizationTargetCompletionEvaluationSet validationSet = null, System.Collections.Generic.IEnumerable<Azure.AI.Projects.Agents.AgentOptimizationEvaluator> evaluators = null, Azure.AI.Projects.Agents.EvaluationModelConfiguration evaluationModel = null, int? maxConcurrentAgentRuns = default(int?), Azure.AI.Projects.Agents.AgentOptimizationEvaluatorGenerationConfiguration evaluatorGenerationConfiguration = null) { throw null; }
@@ -6504,7 +6526,6 @@ namespace Azure.AI.Projects.Agents
         public static Azure.AI.Projects.Agents.VoiceAgentDefinition VoiceAgentDefinition(Azure.AI.Projects.Agents.ContentFilterConfiguration contentFilterConfiguration = null, Azure.AI.Projects.Agents.VoiceModelType? modelType = default(Azure.AI.Projects.Agents.VoiceModelType?), string model = null, Azure.AI.Projects.Agents.VoiceConversationEngine conversationEngine = null, string instructions = null, Azure.AI.Projects.Agents.VoiceAgentGreetingConfiguration greeting = null, Azure.AI.Projects.Agents.VoiceAgentAudioConfiguration audio = null, System.Collections.Generic.IEnumerable<Azure.AI.Projects.Agents.VoiceOutputModality> outputModalities = null, System.BinaryData maxOutputTokens = null, System.Collections.Generic.IEnumerable<Azure.AI.Projects.Agents.VoiceAgentSessionIncludeOption> include = null, Azure.AI.Projects.Agents.VoiceAgentInterimResponseConfiguration interimResponse = null, Azure.AI.Projects.Agents.VoiceAgentAvatarConfiguration avatar = null, System.Collections.Generic.IEnumerable<Azure.AI.Projects.Agents.VoiceAgentTool> tools = null, Azure.AI.Projects.Agents.ToolChoiceOption toolChoice = null, bool? parallelToolCalls = default(bool?), System.Collections.Generic.IDictionary<string, Azure.AI.Projects.Agents.StructuredInputDefinition> structuredInputs = null, Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration subagentConfig = null, bool? store = default(bool?), Azure.AI.Projects.Agents.VoiceAgentSoundscapeConfiguration soundscape = null) { throw null; }
         [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
         public static Azure.AI.Projects.Agents.VoiceAgentDefinition VoiceAgentDefinition(Azure.AI.Projects.Agents.ContentFilterConfiguration contentFilterConfiguration, Azure.AI.Projects.Agents.VoiceModelType? modelType, string model, Azure.AI.Projects.Agents.VoiceConversationEngine conversationEngine, string instructions, Azure.AI.Projects.Agents.VoiceAgentGreetingConfiguration greeting, Azure.AI.Projects.Agents.VoiceAgentAudioConfiguration audio, System.Collections.Generic.IEnumerable<Azure.AI.Projects.Agents.VoiceOutputModality> outputModalities, System.BinaryData maxOutputTokens, System.Collections.Generic.IEnumerable<Azure.AI.Projects.Agents.VoiceAgentSessionIncludeOption> include, Azure.AI.Projects.Agents.VoiceAgentInterimResponseConfiguration interimResponse, Azure.AI.Projects.Agents.VoiceAgentAvatarConfiguration avatar, System.Collections.Generic.IEnumerable<Azure.AI.Projects.Agents.VoiceAgentTool> tools, Azure.AI.Projects.Agents.ToolChoiceOption toolChoice, bool? parallelToolCalls, System.Collections.Generic.IDictionary<string, Azure.AI.Projects.Agents.StructuredInputDefinition> structuredInputs, Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration subagentConfig, bool? store, Azure.AI.Projects.Agents.VoiceAgentSoundscapeConfiguration soundscape, Azure.AI.Projects.Agents.VoiceAgentPostCallConfiguration postCall) { throw null; }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
         public static Azure.AI.Projects.Agents.VoiceAgentDelegateSubagentConfig VoiceAgentDelegateSubagentConfig(System.Collections.Generic.IEnumerable<Azure.AI.Projects.Agents.VoiceAgentSubagent> subagents = null) { throw null; }
         public static Azure.AI.Projects.Agents.VoiceAgentDigitRecognitionSystemTool VoiceAgentDigitRecognitionSystemTool(string description = null, System.TimeSpan? timeout = default(System.TimeSpan?)) { throw null; }
         public static Azure.AI.Projects.Agents.VoiceAgentEchoCancellation VoiceAgentEchoCancellation(Azure.AI.Projects.Agents.VoiceAgentEchoCancellationReferenceSource? referenceSource = default(Azure.AI.Projects.Agents.VoiceAgentEchoCancellationReferenceSource?), int? channels = default(int?)) { throw null; }
@@ -6581,7 +6602,6 @@ namespace Azure.AI.Projects.Agents
         public static Azure.AI.Projects.Agents.VoiceAgentSoundscapeWorkingTrackConfiguration VoiceAgentSoundscapeWorkingTrackConfiguration(Azure.AI.Projects.Agents.VoiceAgentSoundscapeSourceConfiguration source = null, double? gain = default(double?), System.TimeSpan? delay = default(System.TimeSpan?)) { throw null; }
         public static Azure.AI.Projects.Agents.VoiceAgentStaticInterimResponseConfiguration VoiceAgentStaticInterimResponseConfiguration(System.Collections.Generic.IEnumerable<Azure.AI.Projects.Agents.VoiceAgentInterimResponseTrigger> triggers = null, System.TimeSpan? latencyThreshold = default(System.TimeSpan?), System.Collections.Generic.IEnumerable<string> texts = null) { throw null; }
         public static Azure.AI.Projects.Agents.VoiceAgentSubagent VoiceAgentSubagent(string agentName = null, string agentVersion = null, string agentCapabilities = null, Azure.AI.Projects.Agents.VoiceAgentSubagentResponsePolicy responsePolicy = null, System.TimeSpan? invokeTimeout = default(System.TimeSpan?)) { throw null; }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
         public static Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration VoiceAgentSubagentConfiguration(string subagentType = null) { throw null; }
         public static Azure.AI.Projects.Agents.VoiceAgentSubagentResponsePolicy VoiceAgentSubagentResponsePolicy(bool? immediateAck = default(bool?), System.TimeSpan? gapFillingInterval = default(System.TimeSpan?), string ackInstructions = null, string gapFillingInstructions = null, bool? enableDeltaProgress = default(bool?), string progressInstructions = null, System.TimeSpan? progressUpdateInterval = default(System.TimeSpan?)) { throw null; }
         public static Azure.AI.Projects.Agents.VoiceAgentSystemTool VoiceAgentSystemTool(string description = null, System.TimeSpan? timeout = default(System.TimeSpan?)) { throw null; }
@@ -6814,6 +6834,7 @@ namespace Azure.AI.Projects.Agents
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.ReadAccessPolicy>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.ReadAccessPolicy>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
+    [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
     public readonly partial struct ReadAccessResponder : System.IEquatable<Azure.AI.Projects.Agents.ReadAccessResponder>
     {
@@ -9038,7 +9059,6 @@ namespace Azure.AI.Projects.Agents
         [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
         public Azure.AI.Projects.Agents.VoiceAgentPostCallConfiguration PostCall { get { throw null; } set { } }
         public Azure.AI.Projects.Agents.VoiceAgentSoundscapeConfiguration Soundscape { get { throw null; } set { } }
-        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
         public Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration SubagentConfig { get { throw null; } set { } }
         public Azure.AI.Projects.Agents.ToolChoiceOption ToolChoice { get { throw null; } set { } }
         public System.Collections.Generic.IList<Azure.AI.Projects.Agents.VoiceAgentTool> Tools { get { throw null; } }
@@ -9052,7 +9072,6 @@ namespace Azure.AI.Projects.Agents
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.VoiceAgentDefinition>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.VoiceAgentDefinition>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
-    [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
     public partial class VoiceAgentDelegateSubagentConfig : Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration, System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.Agents.VoiceAgentDelegateSubagentConfig>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.VoiceAgentDelegateSubagentConfig>
     {
         public VoiceAgentDelegateSubagentConfig(System.Collections.Generic.IEnumerable<Azure.AI.Projects.Agents.VoiceAgentSubagent> subagents) { }
@@ -10194,7 +10213,6 @@ namespace Azure.AI.Projects.Agents
         string System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.VoiceAgentSubagent>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.VoiceAgentSubagent>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
-    [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAIP001")]
     public abstract partial class VoiceAgentSubagentConfiguration : System.ClientModel.Primitives.IJsonModel<Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration>, System.ClientModel.Primitives.IPersistableModel<Azure.AI.Projects.Agents.VoiceAgentSubagentConfiguration>
     {
         internal VoiceAgentSubagentConfiguration() { }

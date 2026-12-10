@@ -4,10 +4,12 @@
 
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> A credential rule for every non-platform Entra resource without an `entra` rule of its own. </summary>
+    [Experimental("AAIP001")]
     public partial class EntraWildcardCredentialRule : CredentialRule
     {
         /// <summary> Initializes a new instance of <see cref="EntraWildcardCredentialRule"/>. </summary>

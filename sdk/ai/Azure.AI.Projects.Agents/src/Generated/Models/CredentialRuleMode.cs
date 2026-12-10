@@ -4,10 +4,12 @@
 
 using System;
 using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> How a credential is delivered to code in the hosted agent sandbox. </summary>
+    [Experimental("AAIP001")]
     public readonly partial struct CredentialRuleMode : IEquatable<CredentialRuleMode>
     {
         private readonly string _value;

@@ -71,6 +71,11 @@ namespace Azure.AI.Projects
             {
                 throw new FormatException($"The model {nameof(UserConversationSimulationDefaultConfiguration)} does not support writing '{format}' format.");
             }
+            if (Optional.IsDefined(SimulatorType))
+            {
+                writer.WritePropertyName("simulator_type"u8);
+                writer.WriteStringValue(SimulatorType.Value.ToString());
+            }
             if (Optional.IsDefined(MaxNumTurns))
             {
                 writer.WritePropertyName("max_num_turns"u8);
@@ -148,6 +153,7 @@ namespace Azure.AI.Projects
             {
                 return null;
             }
+            UserConversationSimulationSimulatorType? simulatorType = default;
             int? maxNumTurns = default;
             int? conversationRepetitions = default;
             int? desiredNumTurns = default;
@@ -158,6 +164,15 @@ namespace Azure.AI.Projects
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
+                if (prop.NameEquals("simulator_type"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    simulatorType = new UserConversationSimulationSimulatorType(prop.Value.GetString());
+                    continue;
+                }
                 if (prop.NameEquals("max_num_turns"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
@@ -223,6 +238,7 @@ namespace Azure.AI.Projects
                 }
             }
             return new UserConversationSimulationDefaultConfiguration(
+                simulatorType,
                 maxNumTurns,
                 conversationRepetitions,
                 desiredNumTurns,

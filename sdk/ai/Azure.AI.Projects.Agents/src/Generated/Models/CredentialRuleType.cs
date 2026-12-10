@@ -4,10 +4,12 @@
 
 using System;
 using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> The source of the credential that a credential rule delivers. </summary>
+    [Experimental("AAIP001")]
     internal readonly partial struct CredentialRuleType : IEquatable<CredentialRuleType>
     {
         private readonly string _value;

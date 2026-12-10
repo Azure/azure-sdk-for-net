@@ -142,6 +142,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="enableMemorySnapshot"> Whether this agent version uses memory snapshots. Sessions for a snapshot-enabled version start from a snapshot of the agent's initialized process rather than starting the process from its image. Defaults to false. </param>
         /// <param name="egressPolicy"> Egress settings for this agent version. `credential_rules` say which credential Foundry may deliver and where egress may use it. Requires `Foundry-Features: EgressCredentialRules=V1Preview`. </param>
         /// <returns> A new <see cref="Agents.HostedAgentDefinition"/> instance for mocking. </returns>
+        [Experimental("AAIP001")]
         public static HostedAgentDefinition HostedAgentDefinition(ContentFilterConfiguration contentFilterConfiguration = default, string cpu = default, string memory = default, IDictionary<string, string> environmentVariables = default, ContainerConfiguration containerConfiguration = default, IEnumerable<ProtocolVersionRecord> versions = default, CodeConfiguration codeConfiguration = default, TelemetryConfiguration telemetryConfig = default, SessionConfiguration sessionConfiguration = default, bool? enableMemorySnapshot = default, EgressPolicy egressPolicy = default)
         {
             environmentVariables ??= new ChangeTrackingDictionary<string, string>();
@@ -288,6 +289,7 @@ namespace Azure.AI.Projects.Agents
         /// by a rule or a platform audience. All rules together can declare at most 100 matches.
         /// </param>
         /// <returns> A new <see cref="Agents.EgressPolicy"/> instance for mocking. </returns>
+        [Experimental("AAIP001")]
         public static EgressPolicy EgressPolicy(IEnumerable<CredentialRule> credentialRules = default)
         {
             credentialRules ??= new ChangeTrackingList<CredentialRule>();
@@ -302,6 +304,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="name"> A unique name for the rule within the agent version. </param>
         /// <param name="type"> The credential source. </param>
         /// <returns> A new <see cref="Agents.CredentialRule"/> instance for mocking. </returns>
+        [Experimental("AAIP001")]
         public static CredentialRule CredentialRule(string name = default, string @type = default)
         {
             return new UnknownCredentialRule(name, new CredentialRuleType(@type), additionalBinaryDataProperties: null);
@@ -318,6 +321,7 @@ namespace Azure.AI.Projects.Agents
         /// `inject: true`.
         /// </param>
         /// <returns> A new <see cref="Agents.EntraCredentialRule"/> instance for mocking. </returns>
+        [Experimental("AAIP001")]
         public static EntraCredentialRule EntraCredentialRule(string name = default, string resource = default, CredentialRuleIdentity identity = default, CredentialRuleMode mode = default, IEnumerable<string> scopes = default, IEnumerable<CredentialDestination> destinations = default)
         {
             scopes ??= new ChangeTrackingList<string>();
@@ -342,6 +346,7 @@ namespace Azure.AI.Projects.Agents
         /// `false`, it replaces only this rule's placeholder or handle.
         /// </param>
         /// <returns> A new <see cref="Agents.CredentialDestination"/> instance for mocking. </returns>
+        [Experimental("AAIP001")]
         public static CredentialDestination CredentialDestination(IEnumerable<CredentialMatch> match = default, IEnumerable<CredentialHeader> headers = default, bool? inject = default)
         {
             match ??= new ChangeTrackingList<CredentialMatch>();
@@ -355,6 +360,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="path"> An exact path, or a prefix ending in `/*`. Compared case-insensitively. Omit to match every path. </param>
         /// <param name="methods"> HTTP methods, compared case-insensitively. Omit to match every method. </param>
         /// <returns> A new <see cref="Agents.CredentialMatch"/> instance for mocking. </returns>
+        [Experimental("AAIP001")]
         public static CredentialMatch CredentialMatch(string host = default, string path = default, IEnumerable<string> methods = default)
         {
             methods ??= new ChangeTrackingList<string>();
@@ -367,6 +373,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="type"> How the credential is written into the header. Defaults to `bearer` on `Authorization` and `raw` otherwise. </param>
         /// <param name="format"> For `raw`: a template with exactly one `{0}`, for example `token {0}`. Defaults to `{0}`. </param>
         /// <returns> A new <see cref="Agents.CredentialHeader"/> instance for mocking. </returns>
+        [Experimental("AAIP001")]
         public static CredentialHeader CredentialHeader(string name = default, CredentialHeaderType? @type = default, string format = default)
         {
             return new CredentialHeader(name, @type, format, additionalBinaryDataProperties: null);
@@ -384,6 +391,7 @@ namespace Azure.AI.Projects.Agents
         /// Not allowed for `real`.
         /// </param>
         /// <returns> A new <see cref="Agents.EntraWildcardCredentialRule"/> instance for mocking. </returns>
+        [Experimental("AAIP001")]
         public static EntraWildcardCredentialRule EntraWildcardCredentialRule(string name = default, CredentialRuleIdentity identity = default, CredentialRuleMode mode = default, IEnumerable<CredentialDestination> destinations = default)
         {
             destinations ??= new ChangeTrackingList<CredentialDestination>();
@@ -406,6 +414,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="mode"> How the credential is delivered to sandbox code. Only `mask` is supported. </param>
         /// <param name="destinations"> Where egress sets the connection credential. Every destination must set `inject: true`. </param>
         /// <returns> A new <see cref="Agents.ConnectionCredentialRule"/> instance for mocking. </returns>
+        [Experimental("AAIP001")]
         public static ConnectionCredentialRule ConnectionCredentialRule(string name = default, string connectionId = default, CredentialRuleMode? mode = default, IEnumerable<CredentialDestination> destinations = default)
         {
             destinations ??= new ChangeTrackingList<CredentialDestination>();
@@ -1405,7 +1414,6 @@ namespace Azure.AI.Projects.Agents
         /// </summary>
         /// <param name="subagentType"> The subagent mode. </param>
         /// <returns> A new <see cref="Agents.VoiceAgentSubagentConfiguration"/> instance for mocking. </returns>
-        [Experimental("AAIP001")]
         public static VoiceAgentSubagentConfiguration VoiceAgentSubagentConfiguration(string subagentType = default)
         {
             return new UnknownVoiceAgentSubagentConfiguration(new VoiceAgentSubagentType(subagentType), additionalBinaryDataProperties: null);
@@ -1414,7 +1422,6 @@ namespace Azure.AI.Projects.Agents
         /// <summary> Configuration for referenced Foundry agents invoked as delegated background specialists. </summary>
         /// <param name="subagents"> The sibling Foundry text agents, in the same project, that this Voice Agent may consult. </param>
         /// <returns> A new <see cref="Agents.VoiceAgentDelegateSubagentConfig"/> instance for mocking. </returns>
-        [Experimental("AAIP001")]
         public static VoiceAgentDelegateSubagentConfig VoiceAgentDelegateSubagentConfig(IEnumerable<VoiceAgentSubagent> subagents = default)
         {
             subagents ??= new ChangeTrackingList<VoiceAgentSubagent>();
@@ -4384,12 +4391,10 @@ namespace Azure.AI.Projects.Agents
         /// <param name="license"> License name or reference to a bundled license file. </param>
         /// <param name="compatibility"> Environment requirements or compatibility notes for the skill. </param>
         /// <param name="metadata"> Arbitrary key-value metadata for additional properties. </param>
-        /// <param name="allowedTools"> List of pre-approved tools the skill may use. Experimental. </param>
         /// <returns> A new <see cref="Agents.SkillInlineContent"/> instance for mocking. </returns>
-        public static SkillInlineContent SkillInlineContent(string description = default, string instructions = default, string license = default, string compatibility = default, IDictionary<string, string> metadata = default, IEnumerable<string> allowedTools = default)
+        public static SkillInlineContent SkillInlineContent(string description = default, string instructions = default, string license = default, string compatibility = default, IDictionary<string, string> metadata = default)
         {
             metadata ??= new ChangeTrackingDictionary<string, string>();
-            allowedTools ??= new ChangeTrackingList<string>();
 
             return new SkillInlineContent(
                 description,
@@ -4397,7 +4402,6 @@ namespace Azure.AI.Projects.Agents
                 license,
                 compatibility,
                 metadata,
-                allowedTools.ToList(),
                 additionalBinaryDataProperties: null);
         }
 
@@ -6922,24 +6926,6 @@ namespace Azure.AI.Projects.Agents
         public static LiveTransportCallError LiveTransportCallError(string code = default, string message = default, string @param = default)
         {
             return new LiveTransportCallError("call_error", code, message, @param, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> The hosted agent definition. </summary>
-        /// <param name="contentFilterConfiguration"> Configuration for Responsible AI (RAI) content filtering and safety features. </param>
-        /// <param name="cpu"> The CPU configuration for the hosted agent. </param>
-        /// <param name="memory"> The memory configuration for the hosted agent. </param>
-        /// <param name="environmentVariables"> Environment variables to set in the hosted agent container. </param>
-        /// <param name="containerConfiguration"> Container-based deployment configuration. Provide this for image-based deployments. Mutually exclusive with code_configuration — the service validates that exactly one is set. </param>
-        /// <param name="versions"> The protocols that the agent supports for ingress communication. </param>
-        /// <param name="codeConfiguration"> Code-based deployment configuration. Provide this for code-based deployments. Mutually exclusive with container_configuration — the service validates that exactly one is set. </param>
-        /// <param name="telemetryConfig"> Optional customer-supplied telemetry configuration for exporting container logs, traces, and metrics. </param>
-        /// <param name="sessionConfiguration"> Optional session defaults (for example, the idle timeout) applied to sessions created for this agent version. </param>
-        /// <param name="enableMemorySnapshot"> Whether this agent version uses memory snapshots. Sessions for a snapshot-enabled version start from a snapshot of the agent's initialized process rather than starting the process from its image. Defaults to false. </param>
-        /// <returns> A new <see cref="Agents.HostedAgentDefinition"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static HostedAgentDefinition HostedAgentDefinition(ContentFilterConfiguration contentFilterConfiguration, string cpu, string memory, IDictionary<string, string> environmentVariables, ContainerConfiguration containerConfiguration, IEnumerable<ProtocolVersionRecord> versions, CodeConfiguration codeConfiguration, TelemetryConfiguration telemetryConfig, SessionConfiguration sessionConfiguration, bool? enableMemorySnapshot)
-        {
-            return HostedAgentDefinition(contentFilterConfiguration: contentFilterConfiguration, cpu: cpu, memory: memory, environmentVariables: environmentVariables, containerConfiguration: containerConfiguration, versions: versions, codeConfiguration: codeConfiguration, telemetryConfig: telemetryConfig, sessionConfiguration: sessionConfiguration, enableMemorySnapshot: enableMemorySnapshot, egressPolicy: default);
         }
 
         /// <summary> Configures the number, length, audio effects, and simulated user behavior of conversations. </summary>

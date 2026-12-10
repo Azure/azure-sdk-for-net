@@ -4,10 +4,12 @@
 
 using System;
 using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> A category of senders allowed to prompt an Autopilot. Additional values may be returned in future responses. </summary>
+    [Experimental("AAIP001")]
     public readonly partial struct ReadAccessResponder : IEquatable<ReadAccessResponder>
     {
         private readonly string _value;

@@ -4,11 +4,13 @@
 
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> Where a credential may be used and how it is written into the request. </summary>
+    [Experimental("AAIP001")]
     public partial class CredentialDestination
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

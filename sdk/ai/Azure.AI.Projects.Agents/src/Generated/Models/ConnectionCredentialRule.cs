@@ -4,11 +4,13 @@
 
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> A credential rule for an egress-enabled project connection. </summary>
+    [Experimental("AAIP001")]
     public partial class ConnectionCredentialRule : CredentialRule
     {
         /// <summary> Initializes a new instance of <see cref="ConnectionCredentialRule"/>. </summary>

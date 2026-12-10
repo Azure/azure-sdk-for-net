@@ -4,10 +4,12 @@
 
 using System;
 using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> How a credential is written into a header. </summary>
+    [Experimental("AAIP001")]
     public readonly partial struct CredentialHeaderType : IEquatable<CredentialHeaderType>
     {
         private readonly string _value;

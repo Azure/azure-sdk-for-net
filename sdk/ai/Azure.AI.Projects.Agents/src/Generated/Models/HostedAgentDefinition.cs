@@ -4,6 +4,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects.Agents
 {
@@ -14,6 +15,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="cpu"> The CPU configuration for the hosted agent. </param>
         /// <param name="memory"> The memory configuration for the hosted agent. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="cpu"/> or <paramref name="memory"/> is null. </exception>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         public HostedAgentDefinition(string cpu, string memory) : base(ProjectsAgentKind.Hosted)
         {
             Argument.AssertNotNull(cpu, nameof(cpu));
@@ -24,6 +26,7 @@ namespace Azure.AI.Projects.Agents
             EnvironmentVariables = new ChangeTrackingDictionary<string, string>();
             Versions = new ChangeTrackingList<ProtocolVersionRecord>();
         }
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <summary> Initializes a new instance of <see cref="HostedAgentDefinition"/>. </summary>
         /// <param name="kind"></param>
@@ -39,6 +42,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="sessionConfiguration"> Optional session defaults (for example, the idle timeout) applied to sessions created for this agent version. </param>
         /// <param name="enableMemorySnapshot"> Whether this agent version uses memory snapshots. Sessions for a snapshot-enabled version start from a snapshot of the agent's initialized process rather than starting the process from its image. Defaults to false. </param>
         /// <param name="egressPolicy"> Egress settings for this agent version. `credential_rules` say which credential Foundry may deliver and where egress may use it. Requires `Foundry-Features: EgressCredentialRules=V1Preview`. </param>
+        [Experimental("AAIP001")]
         internal HostedAgentDefinition(ProjectsAgentKind kind, ContentFilterConfiguration contentFilterConfiguration, IDictionary<string, BinaryData> additionalBinaryDataProperties, string cpu, string memory, IDictionary<string, string> environmentVariables, ContainerConfiguration containerConfiguration, IList<ProtocolVersionRecord> versions, CodeConfiguration codeConfiguration, TelemetryConfiguration telemetryConfig, SessionConfiguration sessionConfiguration, bool? enableMemorySnapshot, EgressPolicy egressPolicy) : base(kind, contentFilterConfiguration, additionalBinaryDataProperties)
         {
             Cpu = cpu;
@@ -81,6 +85,7 @@ namespace Azure.AI.Projects.Agents
         public bool? EnableMemorySnapshot { get; set; }
 
         /// <summary> Egress settings for this agent version. `credential_rules` say which credential Foundry may deliver and where egress may use it. Requires `Foundry-Features: EgressCredentialRules=V1Preview`. </summary>
+        [Experimental("AAIP001")]
         public EgressPolicy EgressPolicy { get; set; }
     }
 }

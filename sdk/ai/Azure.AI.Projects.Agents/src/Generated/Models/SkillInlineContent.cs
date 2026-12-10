@@ -25,7 +25,6 @@ namespace Azure.AI.Projects.Agents
             Description = description;
             Instructions = instructions;
             Metadata = new ChangeTrackingDictionary<string, string>();
-            AllowedTools = new ChangeTrackingList<string>();
         }
 
         /// <summary> Initializes a new instance of <see cref="SkillInlineContent"/>. </summary>
@@ -34,16 +33,14 @@ namespace Azure.AI.Projects.Agents
         /// <param name="license"> License name or reference to a bundled license file. </param>
         /// <param name="compatibility"> Environment requirements or compatibility notes for the skill. </param>
         /// <param name="metadata"> Arbitrary key-value metadata for additional properties. </param>
-        /// <param name="allowedTools"> List of pre-approved tools the skill may use. Experimental. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SkillInlineContent(string description, string instructions, string license, string compatibility, IDictionary<string, string> metadata, IList<string> allowedTools, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SkillInlineContent(string description, string instructions, string license, string compatibility, IDictionary<string, string> metadata, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Description = description;
             Instructions = instructions;
             License = license;
             Compatibility = compatibility;
             Metadata = metadata;
-            AllowedTools = allowedTools;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -61,8 +58,5 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Arbitrary key-value metadata for additional properties. </summary>
         public IDictionary<string, string> Metadata { get; }
-
-        /// <summary> List of pre-approved tools the skill may use. Experimental. </summary>
-        public IList<string> AllowedTools { get; }
     }
 }

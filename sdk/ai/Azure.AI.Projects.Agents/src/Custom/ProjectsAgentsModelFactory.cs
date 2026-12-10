@@ -4,6 +4,7 @@
 using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Azure.AI.Extensions.OpenAI;
@@ -53,6 +54,49 @@ public static partial class ProjectsAgentsModelFactory
                 blueprintReference: blueprintReference,
                 agentCard: agentCard,
                 additionalBinaryDataProperties: null);
+    }
+
+    /// <summary> The hosted agent definition. </summary>
+    /// <param name="contentFilterConfiguration"> Configuration for Responsible AI (RAI) content filtering and safety features. </param>
+    /// <param name="cpu"> The CPU configuration for the hosted agent. </param>
+    /// <param name="memory"> The memory configuration for the hosted agent. </param>
+    /// <param name="environmentVariables"> Environment variables to set in the hosted agent container. </param>
+    /// <param name="containerConfiguration"> Container-based deployment configuration. Provide this for image-based deployments. Mutually exclusive with code_configuration — the service validates that exactly one is set. </param>
+    /// <param name="versions"> The protocols that the agent supports for ingress communication. </param>
+    /// <param name="codeConfiguration"> Code-based deployment configuration. Provide this for code-based deployments. Mutually exclusive with container_configuration — the service validates that exactly one is set. </param>
+    /// <param name="telemetryConfig"> Optional customer-supplied telemetry configuration for exporting container logs, traces, and metrics. </param>
+    /// <param name="sessionConfiguration"> Optional session defaults (for example, the idle timeout) applied to sessions created for this agent version. </param>
+    /// <param name="enableMemorySnapshot"> Whether this agent version uses memory snapshots. Sessions for a snapshot-enabled version start from a snapshot of the agent's initialized process rather than starting the process from its image. Defaults to false. </param>
+    /// <returns> A new <see cref="Agents.HostedAgentDefinition"/> instance for mocking. </returns>
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    public static HostedAgentDefinition HostedAgentDefinition(ContentFilterConfiguration contentFilterConfiguration, string cpu, string memory, IDictionary<string, string> environmentVariables, ContainerConfiguration containerConfiguration, IEnumerable<ProtocolVersionRecord> versions, CodeConfiguration codeConfiguration, TelemetryConfiguration telemetryConfig, SessionConfiguration sessionConfiguration, bool? enableMemorySnapshot)
+    {
+#pragma warning disable AAIP001
+        return HostedAgentDefinition(contentFilterConfiguration: contentFilterConfiguration, cpu: cpu, memory: memory, environmentVariables: environmentVariables, containerConfiguration: containerConfiguration, versions: versions, codeConfiguration: codeConfiguration, telemetryConfig: telemetryConfig, sessionConfiguration: sessionConfiguration, enableMemorySnapshot: enableMemorySnapshot, egressPolicy: default);
+#pragma warning restore AAIP001
+    }
+
+    /// <summary> Inline content for defining a simple skill without uploading files. Follows the agentskills.io SKILL.md specification. </summary>
+    /// <param name="description"> A human-readable description of what the skill does and when to use it. </param>
+    /// <param name="instructions"> The skill instructions in markdown format. This is the body content of the SKILL.md file. </param>
+    /// <param name="license"> License name or reference to a bundled license file. </param>
+    /// <param name="compatibility"> Environment requirements or compatibility notes for the skill. </param>
+    /// <param name="metadata"> Arbitrary key-value metadata for additional properties. </param>
+    /// <param name="allowedTools">List of pre-approved tools the skill may use. Experimental.</param>
+    /// <returns> A new <see cref="Agents.SkillInlineContent"/> instance for mocking. </returns>
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    public static SkillInlineContent SkillInlineContent(string description = default, string instructions = default, string license = default, string compatibility = default, IDictionary<string, string> metadata = default, IEnumerable<string> allowedTools = default)
+    {
+        metadata ??= new ChangeTrackingDictionary<string, string>();
+
+        return new SkillInlineContent(
+            description,
+            instructions,
+            license,
+            compatibility,
+            metadata,
+            [..allowedTools],
+            additionalBinaryDataProperties: null);
     }
 
     #region The next constructors are made to hide the factory methods with binary data.

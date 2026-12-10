@@ -4,10 +4,12 @@
 
 using System;
 using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> Who a credential rule acts as. </summary>
+    [Experimental("AAIP001")]
     public readonly partial struct CredentialRuleIdentity : IEquatable<CredentialRuleIdentity>
     {
         private readonly string _value;

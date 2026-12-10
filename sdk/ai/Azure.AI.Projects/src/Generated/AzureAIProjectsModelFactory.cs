@@ -1251,6 +1251,7 @@ namespace Azure.AI.Projects
         }
 
         /// <summary> Configures default conversation behavior and optional run-wide persistence of generated conversations. </summary>
+        /// <param name="simulatorType"> Simulator strategy used to drive the simulated user turns (`default` or `adversarial`). When set on a test case's `simulation_configuration`, overrides the run-level `default_simulation_configuration.simulator_type`. </param>
         /// <param name="maxNumTurns"> Hard limit on turns in each conversation. When omitted, the service defaults to 20. </param>
         /// <param name="conversationRepetitions"> Number of independent conversation repetitions for each test case. Defaults to 1 when not specified at either the data-source or test-case level. </param>
         /// <param name="desiredNumTurns"> Target number of turns in each conversation. The effective value cannot exceed the effective `max_num_turns`. When omitted, no target is set and the simulation model determines the conversation length dynamically from the scenario. </param>
@@ -1259,9 +1260,10 @@ namespace Azure.AI.Projects
         /// <param name="enableConversationDatasetGeneration"> Whether to write all generated conversations to a versioned Foundry dataset. When enabled, the completed run includes a `simulated_user_conversations` entry in `output_datasets`. When omitted, the service defaults to `false`. </param>
         /// <param name="outputConversationDatasetName"> Name of the dataset to which generated conversations are written. This property is used only when `enable_conversation_dataset_generation` is `true`. When omitted, the service generates a dataset name. </param>
         /// <returns> A new <see cref="Projects.UserConversationSimulationDefaultConfiguration"/> instance for mocking. </returns>
-        public static UserConversationSimulationDefaultConfiguration UserConversationSimulationDefaultConfiguration(int? maxNumTurns = default, int? conversationRepetitions = default, int? desiredNumTurns = default, UserConversationSimulationAudioEffectsConfiguration audioEffects = default, UserConversationSimulationUserBehaviorConfiguration userBehavior = default, bool? enableConversationDatasetGeneration = default, string outputConversationDatasetName = default)
+        public static UserConversationSimulationDefaultConfiguration UserConversationSimulationDefaultConfiguration(UserConversationSimulationSimulatorType? simulatorType = default, int? maxNumTurns = default, int? conversationRepetitions = default, int? desiredNumTurns = default, UserConversationSimulationAudioEffectsConfiguration audioEffects = default, UserConversationSimulationUserBehaviorConfiguration userBehavior = default, bool? enableConversationDatasetGeneration = default, string outputConversationDatasetName = default)
         {
             return new UserConversationSimulationDefaultConfiguration(
+                simulatorType,
                 maxNumTurns,
                 conversationRepetitions,
                 desiredNumTurns,
