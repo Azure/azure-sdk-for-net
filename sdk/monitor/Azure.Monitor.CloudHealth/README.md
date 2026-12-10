@@ -253,7 +253,7 @@ For request diagnostics, see [Azure SDK for .NET logging](https://learn.microsof
 
 ## Next steps
 
-Explore the [health models documentation](https://learn.microsoft.com/azure/azure-monitor/health-models/overview) and the [data-plane REST API reference](https://learn.microsoft.com/rest/api/health-models/data-plane/operation-groups). The README examples are maintained as [compiled sample tests](tests/Samples/ReadmeSamples.cs).
+Explore the [health models documentation](https://learn.microsoft.com/azure/azure-monitor/health-models/overview) and the [data-plane REST API reference](https://learn.microsoft.com/rest/api/health-models/data-plane/operation-groups).
 
 ## Contributing
 
