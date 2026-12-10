@@ -31,23 +31,24 @@ namespace Azure.ResourceManager.Confluent.Tests
 
         [TestCase("J")]
         [TestCase("W")]
-        public void DictionaryPreservesWireName(string format)
+        public void KeyValuePairsPreservesDictionaryWireName(string format)
         {
             var options = new ModelReaderWriterOptions(format);
             var properties = new ConfluentMonitorProperties("env-opaque", "lkc-opaque", "logs");
-            properties.Dictionary.Add(new ConfluentKeyValuePair("environment", "test"));
+            properties.KeyValuePairs.Add(new ConfluentKeyValuePair("environment", "test"));
 
             BinaryData json = ModelReaderWriter.Write(properties, options);
             using JsonDocument document = JsonDocument.Parse(json);
             Assert.AreEqual("environment", document.RootElement.GetProperty("dictionary")[0].GetProperty("key").GetString());
             Assert.AreEqual("test", document.RootElement.GetProperty("dictionary")[0].GetProperty("value").GetString());
+            Assert.IsFalse(document.RootElement.TryGetProperty("keyValuePairs", out _));
             Assert.IsFalse(document.RootElement.TryGetProperty("additionalProperties", out _));
 
             ConfluentMonitorProperties roundTrip = ModelReaderWriter.Read<ConfluentMonitorProperties>(
                 json, options, AzureResourceManagerConfluentContext.Default);
-            Assert.AreEqual(1, roundTrip.Dictionary.Count);
-            Assert.AreEqual("environment", roundTrip.Dictionary[0].Key);
-            Assert.AreEqual("test", roundTrip.Dictionary[0].Value);
+            Assert.AreEqual(1, roundTrip.KeyValuePairs.Count);
+            Assert.AreEqual("environment", roundTrip.KeyValuePairs[0].Key);
+            Assert.AreEqual("test", roundTrip.KeyValuePairs[0].Value);
         }
 
         [TestCase("J", true)]
