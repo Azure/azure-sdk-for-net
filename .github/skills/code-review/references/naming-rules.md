@@ -182,17 +182,20 @@ What they cover:
 
   It is **not** a generic replacement suffix for a body/wire payload model. A type that
   implements `IJsonModel<T>`/`IPersistableModel<T>` — i.e. it serializes as one request or
-  response body — must not be named `*Options`. For an otherwise invalid `*Options` model,
-  replace `Options` with `Config` in both management and data-plane libraries. Exception: for a
-  dedicated management PATCH partial-update model, use `Patch` instead of `Config`; the PATCH
-  role takes precedence. For other invalid `*Options` models, including dedicated management
-  PUT/POST wrappers, `Config` takes precedence over the transport suffix defaults. This is a
-  specific suffix convention, not permission to abbreviate `configuration` elsewhere. Do not
-  rename actual client options or method options bags. When cleaning up a bad suffix (`*Parameters`,
-  `*Resource`, `*Request`) on a payload model, do **not** land on `*Options` — use the default
-  payload suffix convention below. To tell them apart in the `api/*.cs` listing: payload models
-  spell out `: System.ClientModel.Primitives.IJsonModel<T>`; a real options bag appears as a
-  method parameter next to a `CancellationToken`. Renaming a payload model *to* `*Options` is a
+  response body — must not be named `*Options`. For an invalid serialized `*Options` model,
+  HTTP/transport body role takes precedence over configuration naming in both management and
+  data-plane libraries: use `Patch` for a dedicated management PATCH partial-update model,
+  `Content` for a dedicated PUT/POST or input/round-trip transport wrapper (or `Data` for
+  actual ARM resource data), and `Result` for a dedicated output-only transport wrapper. For a
+  non-body or reusable option/configuration model originally named `*Options`, prefer
+  `Configuration` (or a descriptive domain noun); `Config` is also accepted as a documented
+  `*Options`-replacement exception and should not be flagged under abbreviation expansion, but
+  it is not permission to abbreviate `configuration` elsewhere. Do not rename actual client
+  options or method options bags. When cleaning up a bad suffix (`*Parameters`, `*Resource`,
+  `*Request`) on a payload model, do **not** land on `*Options` — use the default payload
+  suffix convention below. To tell them apart in the `api/*.cs` listing: payload models spell
+  out `: System.ClientModel.Primitives.IJsonModel<T>`; a real options bag appears as a method
+  parameter next to a `CancellationToken`. Renaming a payload model *to* `*Options` is a
   regression even when the old suffix was also wrong.
 - <a name="naming-payload-suffix" href="#naming-payload-suffix">§</a> **Payload-model suffix defaults — only when the type is a *transport* type.** `Content` for
   an input/round-trip transport type, `Result` for an output-only one. A transport type exists
@@ -205,23 +208,24 @@ What they cover:
   - So "round-trip" alone never justifies `Content`. Ask first whether the type names a domain
     concept. Only reach for `Content`/`Result` when the answer is no and the type is a pure
     payload wrapper.
-  - These are soft defaults — use them *unless there is a significantly better option* or the
-    `Options`-to-`Config` convention above applies. What is **not** acceptable as a generic
-    transport suffix: `Options`, `Parameters`, `Request`, `Response`, `Resource`. This does not
-    prohibit `Parameter` or `Parameters` when the term names the actual domain concept above.
+  - These are soft defaults — use them *unless there is a significantly better option*. For a
+    dedicated transport wrapper originally named `*Options`, these payload suffixes (and `Patch`
+    for management PATCH bodies) take precedence over `Configuration`/`Config`. What is **not**
+    acceptable as a generic transport suffix: `Options`, `Parameters`, `Request`, `Response`,
+    `Resource`. This does not prohibit `Parameter` or `Parameters` when the term names the
+    actual domain concept above.
   - To classify usage from the `api/*.cs` listing: a **public constructor** means the type is
     used as input, a method on the package's `*ModelFactory` means it is used as output, and
     both together mean round-trip.
 - <a name="naming-management-request-body" href="#naming-management-request-body">§</a> **Management request-body models follow their actual role and HTTP contract.** Use `Patch`
-  for a dedicated PATCH partial-update model and `Content` for a dedicated PUT/POST wrapper.
-  For an invalid `*Options` model, the replacement rule above takes precedence for PUT/POST
-  wrappers, while `Patch` takes precedence for dedicated PATCH partial-update models.
-  Resource-data models retain `Data`. Do not infer the verb from a method name or rename a
-  reusable domain model merely because it is used as a request body. A model used as a property
-  inside a PATCH body is not itself a patch merely because of its parent. If the property is
-  replaced as a whole, name its model for its own role: retain a descriptive domain noun, or
-  use `Content` for a dedicated input wrapper; use `Patch` only for actual partial-update
-  semantics.
+  for a dedicated PATCH partial-update model and `Content` for a dedicated PUT/POST wrapper —
+  including when the original model is named `*Options` (the HTTP body role takes precedence
+  over `Configuration`/`Config`). Resource-data models retain `Data`. Do not infer the verb from
+  a method name or rename a reusable domain model merely because it is used as a request body. A
+  model used as a property inside a PATCH body is not itself a patch merely because of its
+  parent. If the property is replaced as a whole, name its model for its own role: retain a
+  descriptive domain noun, or use `Content` for a dedicated input wrapper; use `Patch` only for
+  actual partial-update semantics.
 - <a name="naming-arm-common-types" href="#naming-arm-common-types">§</a> **Do not redefine an ARM common type this PR is newly introducing on the public surface of an
   `Azure.ResourceManager.*` package.** Each of these names is reserved for the shared framework
   type; a new declaration using one of them is a duplication bug, not a coincidence. When the
@@ -266,10 +270,12 @@ What they cover:
 - <a name="naming-expand-abbreviations" href="#naming-expand-abbreviations">§</a> **Expand single-word and abbreviated names.** `AZC0012` only covers types — apply the same
   standard to public properties and parameters. Also expand abbreviations the analyzer never
   sees, on types *and* members: `auth` → `authentication`, `agentRef` → `agent`, `params` →
-  `parameters`, `config` → `configuration`, `spec` → `specification`, `info`, `args`, `props`,
-  `idx`. Highest-value case: a PR renames most of a type family to the expanded form
-  (`ResponsesOpenApiAuthDetails` → `OpenApiAuthenticationDetails`) but misses one sibling
-  (`OpenApiManagedAuthDetails`) or leaves the property/parameter carrying it abbreviated
+  `parameters`, `config` → `configuration` (except `*Config` used as the accepted
+  [`#naming-options-suffix`](#naming-options-suffix) replacement or matching an established
+  `*Config` family; still prefer `Configuration` for new names), `spec` → `specification`,
+  `info`, `args`, `props`, `idx`. Highest-value case: a PR renames most of a type family to the
+  expanded form (`ResponsesOpenApiAuthDetails` → `OpenApiAuthenticationDetails`) but misses one
+  sibling (`OpenApiManagedAuthDetails`) or leaves the property/parameter carrying it abbreviated
   (`Auth`/`auth`). **Always check the whole family, not just the type in front of you.**
   Apply [H1](review-quality.md#h1--no-breaking-changes) before recommending further renames; a
   naming cleanup does not waive GA compatibility
