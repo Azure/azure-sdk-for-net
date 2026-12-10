@@ -18,23 +18,23 @@ namespace Azure.ResourceManager.ContainerService.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="ManagedClusterControlPlaneScalingProfile"/>. </summary>
-        /// <param name="scalingSize"> The scaling size of the control plane. Scaling sizes offer guaranteed capacity and predictable Kubernetes performance beyond standard tier defaults. Higher H sizes provide increased performance guarantees. See https://aka.ms/aks/hyperscale for performance metrics details for each size. </param>
-        public ManagedClusterControlPlaneScalingProfile(ManagedClusterControlPlaneScalingSize scalingSize)
+        /// <param name="controlPlaneScalingSize"> The scaling size of the control plane. Scaling sizes offer guaranteed capacity and predictable Kubernetes performance beyond standard tier defaults. Higher H sizes provide increased performance guarantees. See https://aka.ms/aks/hyperscale for performance metrics details for each size. </param>
+        public ManagedClusterControlPlaneScalingProfile(ManagedClusterControlPlaneScalingSize controlPlaneScalingSize)
         {
-            ScalingSize = scalingSize;
+            ControlPlaneScalingSize = controlPlaneScalingSize;
         }
 
         /// <summary> Initializes a new instance of <see cref="ManagedClusterControlPlaneScalingProfile"/>. </summary>
-        /// <param name="scalingSize"> The scaling size of the control plane. Scaling sizes offer guaranteed capacity and predictable Kubernetes performance beyond standard tier defaults. Higher H sizes provide increased performance guarantees. See https://aka.ms/aks/hyperscale for performance metrics details for each size. </param>
+        /// <param name="controlPlaneScalingSize"> The scaling size of the control plane. Scaling sizes offer guaranteed capacity and predictable Kubernetes performance beyond standard tier defaults. Higher H sizes provide increased performance guarantees. See https://aka.ms/aks/hyperscale for performance metrics details for each size. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ManagedClusterControlPlaneScalingProfile(ManagedClusterControlPlaneScalingSize scalingSize, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ManagedClusterControlPlaneScalingProfile(ManagedClusterControlPlaneScalingSize controlPlaneScalingSize, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            ScalingSize = scalingSize;
+            ControlPlaneScalingSize = controlPlaneScalingSize;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The scaling size of the control plane. Scaling sizes offer guaranteed capacity and predictable Kubernetes performance beyond standard tier defaults. Higher H sizes provide increased performance guarantees. See https://aka.ms/aks/hyperscale for performance metrics details for each size. </summary>
         [WirePath("scalingSize")]
-        public ManagedClusterControlPlaneScalingSize ScalingSize { get; set; }
+        public ManagedClusterControlPlaneScalingSize ControlPlaneScalingSize { get; set; }
     }
 }

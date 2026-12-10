@@ -808,11 +808,11 @@ namespace Azure.ResourceManager.ContainerService
 
         /// <summary> The scaling size of the control plane. Scaling sizes offer guaranteed capacity and predictable Kubernetes performance beyond standard tier defaults. Higher H sizes provide increased performance guarantees. See https://aka.ms/aks/hyperscale for performance metrics details for each size. </summary>
         [WirePath("properties.controlPlaneScalingProfile.scalingSize")]
-        public ManagedClusterControlPlaneScalingSize? ScalingSize
+        public ManagedClusterControlPlaneScalingSize? ControlPlaneScalingSize
         {
             get
             {
-                return Properties is null ? default : Properties.ScalingSize;
+                return Properties is null ? default : Properties.ControlPlaneScalingSize;
             }
             set
             {
@@ -820,7 +820,7 @@ namespace Azure.ResourceManager.ContainerService
                 {
                     Properties = new ManagedClusterProperties();
                 }
-                Properties.ScalingSize = value;
+                Properties.ControlPlaneScalingSize = value;
             }
         }
 

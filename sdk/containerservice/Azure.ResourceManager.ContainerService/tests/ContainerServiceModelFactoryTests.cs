@@ -32,6 +32,31 @@ namespace Azure.ResourceManager.ContainerService.Tests
         }
 
         [Test]
+        public void ControlPlaneScalingSizePreservesFactoryAndWireValues()
+        {
+            var factory = typeof(ArmContainerServiceModelFactory).GetMethods()
+                .Single(method => method.Name == nameof(ArmContainerServiceModelFactory.ContainerServiceManagedClusterData)
+                    && method.GetParameters().Any(parameter => parameter.Name == "controlPlaneScalingSize"));
+            var arguments = factory.GetParameters().Select(parameter => parameter.Name switch
+            {
+                "location" => (object)Azure.Core.AzureLocation.EastUS,
+                "controlPlaneScalingSize" => ManagedClusterControlPlaneScalingSize.H4,
+                _ => parameter.HasDefaultValue ? parameter.DefaultValue : null
+            }).ToArray();
+            var cluster = (ContainerServiceManagedClusterData)factory.Invoke(null, arguments);
+
+            Assert.AreEqual(ManagedClusterControlPlaneScalingSize.H4, cluster.ControlPlaneScalingSize);
+            cluster.ControlPlaneScalingSize = ManagedClusterControlPlaneScalingSize.Disabled;
+            var data = ModelReaderWriter.Write(cluster);
+            using var json = JsonDocument.Parse(data.ToString());
+            var scalingProfile = json.RootElement.GetProperty("properties").GetProperty("controlPlaneScalingProfile");
+            Assert.AreEqual("Disabled", scalingProfile.GetProperty("scalingSize").GetString());
+            Assert.IsFalse(scalingProfile.TryGetProperty("controlPlaneScalingSize", out _));
+            var roundTrip = ModelReaderWriter.Read<ContainerServiceManagedClusterData>(data);
+            Assert.AreEqual(ManagedClusterControlPlaneScalingSize.Disabled, roundTrip.ControlPlaneScalingSize);
+        }
+
+        [Test]
         public void ManagedClusterAccessProfilePreservesOptionalFactoryParameters()
         {
             var profile = ArmContainerServiceModelFactory.ManagedClusterAccessProfile();
