@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.CostManagement.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DimensionProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="CostManagementDimension"/>. </summary>
         internal CostManagementDimension()
@@ -48,7 +50,22 @@ namespace Azure.ResourceManager.CostManagement.Models
         }
 
         /// <summary> Dimension properties. </summary>
-        internal DimensionProperties Properties { get; }
+        internal DimensionProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Data is not null && Optional.IsCollectionDefined(_flattenedProperties.Data))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Location of the resource. </summary>
         public AzureLocation? Location { get; }

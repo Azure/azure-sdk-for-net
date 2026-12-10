@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.CosmosDB
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private CosmosDBAccountProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="CosmosDBAccountData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -46,7 +48,22 @@ namespace Azure.ResourceManager.CosmosDB
 
         /// <summary> Properties for the database account. </summary>
         [WirePath("properties")]
-        internal CosmosDBAccountProperties Properties { get; set; }
+        internal CosmosDBAccountProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.IPRules is not null && Optional.IsCollectionDefined(_flattenedProperties.IPRules) || _flattenedProperties.Capabilities is not null && Optional.IsCollectionDefined(_flattenedProperties.Capabilities) || _flattenedProperties.WriteLocations is not null && Optional.IsCollectionDefined(_flattenedProperties.WriteLocations) || _flattenedProperties.ReadLocations is not null && Optional.IsCollectionDefined(_flattenedProperties.ReadLocations) || _flattenedProperties.Locations is not null && Optional.IsCollectionDefined(_flattenedProperties.Locations) || _flattenedProperties.FailoverPolicies is not null && Optional.IsCollectionDefined(_flattenedProperties.FailoverPolicies) || _flattenedProperties.VirtualNetworkRules is not null && Optional.IsCollectionDefined(_flattenedProperties.VirtualNetworkRules) || _flattenedProperties.PrivateEndpointConnections is not null && Optional.IsCollectionDefined(_flattenedProperties.PrivateEndpointConnections) || _flattenedProperties.Cors is not null && Optional.IsCollectionDefined(_flattenedProperties.Cors) || _flattenedProperties.NetworkAclBypassResourceIds is not null && Optional.IsCollectionDefined(_flattenedProperties.NetworkAclBypassResourceIds)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Identity for the resource. </summary>
         [WirePath("identity")]
@@ -92,11 +109,8 @@ namespace Azure.ResourceManager.CosmosDB
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CosmosDBAccountProperties();
-                }
-                return Properties.IPRules;
+                _flattenedProperties ??= new CosmosDBAccountProperties();
+                return _flattenedProperties.IPRules;
             }
         }
 
@@ -110,6 +124,10 @@ namespace Azure.ResourceManager.CosmosDB
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CosmosDBAccountProperties();
@@ -128,6 +146,10 @@ namespace Azure.ResourceManager.CosmosDB
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CosmosDBAccountProperties();
@@ -146,6 +168,10 @@ namespace Azure.ResourceManager.CosmosDB
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CosmosDBAccountProperties();
@@ -160,11 +186,8 @@ namespace Azure.ResourceManager.CosmosDB
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CosmosDBAccountProperties();
-                }
-                return Properties.Capabilities;
+                _flattenedProperties ??= new CosmosDBAccountProperties();
+                return _flattenedProperties.Capabilities;
             }
         }
 
@@ -174,11 +197,8 @@ namespace Azure.ResourceManager.CosmosDB
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CosmosDBAccountProperties();
-                }
-                return Properties.WriteLocations;
+                _flattenedProperties ??= new CosmosDBAccountProperties();
+                return _flattenedProperties.WriteLocations;
             }
         }
 
@@ -188,11 +208,8 @@ namespace Azure.ResourceManager.CosmosDB
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CosmosDBAccountProperties();
-                }
-                return Properties.ReadLocations;
+                _flattenedProperties ??= new CosmosDBAccountProperties();
+                return _flattenedProperties.ReadLocations;
             }
         }
 
@@ -202,11 +219,8 @@ namespace Azure.ResourceManager.CosmosDB
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CosmosDBAccountProperties();
-                }
-                return Properties.Locations;
+                _flattenedProperties ??= new CosmosDBAccountProperties();
+                return _flattenedProperties.Locations;
             }
         }
 
@@ -216,11 +230,8 @@ namespace Azure.ResourceManager.CosmosDB
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CosmosDBAccountProperties();
-                }
-                return Properties.FailoverPolicies;
+                _flattenedProperties ??= new CosmosDBAccountProperties();
+                return _flattenedProperties.FailoverPolicies;
             }
         }
 
@@ -230,11 +241,8 @@ namespace Azure.ResourceManager.CosmosDB
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CosmosDBAccountProperties();
-                }
-                return Properties.VirtualNetworkRules;
+                _flattenedProperties ??= new CosmosDBAccountProperties();
+                return _flattenedProperties.VirtualNetworkRules;
             }
         }
 
@@ -244,11 +252,8 @@ namespace Azure.ResourceManager.CosmosDB
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CosmosDBAccountProperties();
-                }
-                return Properties.PrivateEndpointConnections;
+                _flattenedProperties ??= new CosmosDBAccountProperties();
+                return _flattenedProperties.PrivateEndpointConnections;
             }
         }
 
@@ -262,6 +267,10 @@ namespace Azure.ResourceManager.CosmosDB
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CosmosDBAccountProperties();
@@ -280,6 +289,10 @@ namespace Azure.ResourceManager.CosmosDB
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CosmosDBAccountProperties();
@@ -298,6 +311,10 @@ namespace Azure.ResourceManager.CosmosDB
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CosmosDBAccountProperties();
@@ -316,6 +333,10 @@ namespace Azure.ResourceManager.CosmosDB
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CosmosDBAccountProperties();
@@ -334,6 +355,10 @@ namespace Azure.ResourceManager.CosmosDB
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CosmosDBAccountProperties();
@@ -352,6 +377,10 @@ namespace Azure.ResourceManager.CosmosDB
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CosmosDBAccountProperties();
@@ -370,6 +399,10 @@ namespace Azure.ResourceManager.CosmosDB
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CosmosDBAccountProperties();
@@ -388,6 +421,10 @@ namespace Azure.ResourceManager.CosmosDB
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CosmosDBAccountProperties();
@@ -406,6 +443,10 @@ namespace Azure.ResourceManager.CosmosDB
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CosmosDBAccountProperties();
@@ -434,6 +475,10 @@ namespace Azure.ResourceManager.CosmosDB
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CosmosDBAccountProperties();
@@ -452,6 +497,10 @@ namespace Azure.ResourceManager.CosmosDB
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CosmosDBAccountProperties();
@@ -470,6 +519,10 @@ namespace Azure.ResourceManager.CosmosDB
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CosmosDBAccountProperties();
@@ -484,11 +537,8 @@ namespace Azure.ResourceManager.CosmosDB
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CosmosDBAccountProperties();
-                }
-                return Properties.Cors;
+                _flattenedProperties ??= new CosmosDBAccountProperties();
+                return _flattenedProperties.Cors;
             }
         }
 
@@ -502,6 +552,10 @@ namespace Azure.ResourceManager.CosmosDB
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CosmosDBAccountProperties();
@@ -516,11 +570,8 @@ namespace Azure.ResourceManager.CosmosDB
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CosmosDBAccountProperties();
-                }
-                return Properties.NetworkAclBypassResourceIds;
+                _flattenedProperties ??= new CosmosDBAccountProperties();
+                return _flattenedProperties.NetworkAclBypassResourceIds;
             }
         }
 
@@ -534,6 +585,10 @@ namespace Azure.ResourceManager.CosmosDB
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CosmosDBAccountProperties();
@@ -552,6 +607,10 @@ namespace Azure.ResourceManager.CosmosDB
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CosmosDBAccountProperties();
@@ -570,6 +629,10 @@ namespace Azure.ResourceManager.CosmosDB
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CosmosDBAccountProperties();
@@ -588,6 +651,10 @@ namespace Azure.ResourceManager.CosmosDB
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CosmosDBAccountProperties();
@@ -616,6 +683,10 @@ namespace Azure.ResourceManager.CosmosDB
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CosmosDBAccountProperties();
@@ -634,6 +705,10 @@ namespace Azure.ResourceManager.CosmosDB
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CosmosDBAccountProperties();
@@ -652,6 +727,10 @@ namespace Azure.ResourceManager.CosmosDB
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CosmosDBAccountProperties();
@@ -670,6 +749,10 @@ namespace Azure.ResourceManager.CosmosDB
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CosmosDBAccountProperties();
@@ -698,6 +781,10 @@ namespace Azure.ResourceManager.CosmosDB
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CosmosDBAccountProperties();
@@ -716,6 +803,10 @@ namespace Azure.ResourceManager.CosmosDB
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CosmosDBAccountProperties();
@@ -734,6 +825,10 @@ namespace Azure.ResourceManager.CosmosDB
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CosmosDBAccountProperties();
@@ -752,6 +847,10 @@ namespace Azure.ResourceManager.CosmosDB
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CosmosDBAccountProperties();
@@ -770,6 +869,10 @@ namespace Azure.ResourceManager.CosmosDB
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CosmosDBAccountProperties();
@@ -788,6 +891,10 @@ namespace Azure.ResourceManager.CosmosDB
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CosmosDBAccountProperties();
@@ -806,6 +913,10 @@ namespace Azure.ResourceManager.CosmosDB
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CosmosDBAccountProperties();
@@ -824,6 +935,10 @@ namespace Azure.ResourceManager.CosmosDB
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CosmosDBAccountProperties();
@@ -842,6 +957,10 @@ namespace Azure.ResourceManager.CosmosDB
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CosmosDBAccountProperties();
@@ -860,6 +979,10 @@ namespace Azure.ResourceManager.CosmosDB
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CosmosDBAccountProperties();
@@ -878,6 +1001,10 @@ namespace Azure.ResourceManager.CosmosDB
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CosmosDBAccountProperties();
@@ -896,6 +1023,10 @@ namespace Azure.ResourceManager.CosmosDB
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CosmosDBAccountProperties();

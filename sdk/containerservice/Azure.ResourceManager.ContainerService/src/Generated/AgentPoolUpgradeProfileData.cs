@@ -41,7 +41,7 @@ namespace Azure.ResourceManager.ContainerService
 
         /// <summary> The properties of the agent pool upgrade profile. </summary>
         [WirePath("properties")]
-        internal AgentPoolUpgradeProfileProperties Properties { get; }
+        internal AgentPoolUpgradeProfileProperties Properties { get; } = new AgentPoolUpgradeProfileProperties();
 
         /// <summary> The Kubernetes version (major.minor.patch). </summary>
         [WirePath("properties.kubernetesVersion")]

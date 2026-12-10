@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.CosmosDB.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private PhysicalPartitionThroughputInfoResultPropertiesResource _flattenedResource;
+        private bool _hasFlattenedResource;
 
         /// <summary> Initializes a new instance of <see cref="PhysicalPartitionThroughputInfoResultProperties"/>. </summary>
         internal PhysicalPartitionThroughputInfoResultProperties()
@@ -33,7 +35,22 @@ namespace Azure.ResourceManager.CosmosDB.Models
 
         /// <summary> properties of physical partition throughput info. </summary>
         [WirePath("resource")]
-        internal PhysicalPartitionThroughputInfoResultPropertiesResource Resource { get; }
+        internal PhysicalPartitionThroughputInfoResultPropertiesResource Resource
+        {
+            get
+            {
+                if (_hasFlattenedResource || _flattenedResource is not null && _flattenedResource.PhysicalPartitionThroughputInfo is not null && Optional.IsCollectionDefined(_flattenedResource.PhysicalPartitionThroughputInfo))
+                {
+                    return _flattenedResource;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedResource = value;
+                _hasFlattenedResource = value is not null;
+            }
+        }
 
         /// <summary> Array of physical partition throughput info objects. </summary>
         [WirePath("resource.physicalPartitionThroughputInfo")]
@@ -41,7 +58,8 @@ namespace Azure.ResourceManager.CosmosDB.Models
         {
             get
             {
-                return Resource is null ? default : Resource.PhysicalPartitionThroughputInfo;
+                _flattenedResource ??= new PhysicalPartitionThroughputInfoResultPropertiesResource();
+                return _flattenedResource.PhysicalPartitionThroughputInfo;
             }
         }
     }

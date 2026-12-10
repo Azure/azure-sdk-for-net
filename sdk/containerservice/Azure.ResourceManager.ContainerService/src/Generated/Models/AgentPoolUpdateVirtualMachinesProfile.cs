@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.ContainerService.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AgentPoolUpdateScaleProfile _flattenedScale;
+        private bool _hasFlattenedScale;
 
         /// <summary> Initializes a new instance of <see cref="AgentPoolUpdateVirtualMachinesProfile"/>. </summary>
         public AgentPoolUpdateVirtualMachinesProfile()
@@ -33,7 +35,22 @@ namespace Azure.ResourceManager.ContainerService.Models
 
         /// <summary> Specifications on how to scale a VirtualMachines agent pool. </summary>
         [WirePath("scale")]
-        internal AgentPoolUpdateScaleProfile Scale { get; set; }
+        internal AgentPoolUpdateScaleProfile Scale
+        {
+            get
+            {
+                if (_hasFlattenedScale || _flattenedScale is not null && _flattenedScale.Manual is not null && Optional.IsCollectionDefined(_flattenedScale.Manual))
+                {
+                    return _flattenedScale;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedScale = value;
+                _hasFlattenedScale = value is not null;
+            }
+        }
 
         /// <summary> Specifications on how to scale the VirtualMachines agent pool to a fixed size. </summary>
         [WirePath("scale.manual")]
@@ -41,11 +58,8 @@ namespace Azure.ResourceManager.ContainerService.Models
         {
             get
             {
-                if (Scale is null)
-                {
-                    Scale = new AgentPoolUpdateScaleProfile();
-                }
-                return Scale.Manual;
+                _flattenedScale ??= new AgentPoolUpdateScaleProfile();
+                return _flattenedScale.Manual;
             }
         }
     }

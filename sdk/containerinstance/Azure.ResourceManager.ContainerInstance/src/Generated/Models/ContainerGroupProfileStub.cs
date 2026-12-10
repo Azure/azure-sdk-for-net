@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.ContainerInstance;
 
 namespace Azure.ResourceManager.ContainerInstance.Models
 {
@@ -16,6 +17,8 @@ namespace Azure.ResourceManager.ContainerInstance.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private StorageProfile _flattenedStorageProfile;
+        private bool _hasFlattenedStorageProfile;
 
         /// <summary> Initializes a new instance of <see cref="ContainerGroupProfileStub"/>. </summary>
         public ContainerGroupProfileStub()
@@ -49,7 +52,22 @@ namespace Azure.ResourceManager.ContainerInstance.Models
         public ContainerGroupNetworkProfile NetworkProfile { get; set; }
 
         /// <summary> Storage profile for storage related settings of a container group profile. </summary>
-        internal StorageProfile StorageProfile { get; set; }
+        internal StorageProfile StorageProfile
+        {
+            get
+            {
+                if (_hasFlattenedStorageProfile || _flattenedStorageProfile is not null && _flattenedStorageProfile.FileShares is not null && Optional.IsCollectionDefined(_flattenedStorageProfile.FileShares))
+                {
+                    return _flattenedStorageProfile;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedStorageProfile = value;
+                _hasFlattenedStorageProfile = value is not null;
+            }
+        }
 
         /// <summary> Container Group properties which can be set while creating or updating the NGroups. </summary>
         public NGroupContainerGroupProperties ContainerGroupProperties { get; set; }
@@ -76,11 +94,8 @@ namespace Azure.ResourceManager.ContainerInstance.Models
         {
             get
             {
-                if (StorageProfile is null)
-                {
-                    StorageProfile = new StorageProfile();
-                }
-                return StorageProfile.FileShares;
+                _flattenedStorageProfile ??= new StorageProfile();
+                return _flattenedStorageProfile.FileShares;
             }
         }
     }

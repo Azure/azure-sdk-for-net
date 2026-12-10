@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.ContainerInstance;
 
 namespace Azure.ResourceManager.ContainerInstance.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.ContainerInstance.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private LoadBalancer _flattenedLoadBalancer;
+        private bool _hasFlattenedLoadBalancer;
 
         /// <summary> Initializes a new instance of <see cref="ContainerGroupNetworkProfile"/>. </summary>
         public ContainerGroupNetworkProfile()
@@ -33,7 +36,22 @@ namespace Azure.ResourceManager.ContainerInstance.Models
         }
 
         /// <summary> LoadBalancer the CG profile will use to interact with CGs in a backend pool. </summary>
-        internal LoadBalancer LoadBalancer { get; set; }
+        internal LoadBalancer LoadBalancer
+        {
+            get
+            {
+                if (_hasFlattenedLoadBalancer || _flattenedLoadBalancer is not null && _flattenedLoadBalancer.BackendAddressPools is not null && Optional.IsCollectionDefined(_flattenedLoadBalancer.BackendAddressPools))
+                {
+                    return _flattenedLoadBalancer;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedLoadBalancer = value;
+                _hasFlattenedLoadBalancer = value is not null;
+            }
+        }
 
         /// <summary> Application Gateway the CG profile will use to interact with CGs in a backend pool. </summary>
         public ApplicationGateway ApplicationGateway { get; set; }
@@ -43,11 +61,8 @@ namespace Azure.ResourceManager.ContainerInstance.Models
         {
             get
             {
-                if (LoadBalancer is null)
-                {
-                    LoadBalancer = new LoadBalancer();
-                }
-                return LoadBalancer.BackendAddressPools;
+                _flattenedLoadBalancer ??= new LoadBalancer();
+                return _flattenedLoadBalancer.BackendAddressPools;
             }
         }
     }

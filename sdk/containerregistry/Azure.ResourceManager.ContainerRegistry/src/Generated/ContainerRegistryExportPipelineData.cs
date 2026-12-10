@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.ContainerRegistry
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ExportPipelineProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ContainerRegistryExportPipelineData"/>. </summary>
         public ContainerRegistryExportPipelineData()
@@ -43,7 +45,22 @@ namespace Azure.ResourceManager.ContainerRegistry
 
         /// <summary> The properties of the export pipeline. </summary>
         [WirePath("properties")]
-        internal ExportPipelineProperties Properties { get; set; }
+        internal ExportPipelineProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Options is not null && Optional.IsCollectionDefined(_flattenedProperties.Options))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The location of the export pipeline. </summary>
         [WirePath("location")]
@@ -63,6 +80,10 @@ namespace Azure.ResourceManager.ContainerRegistry
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExportPipelineProperties();
@@ -77,11 +98,8 @@ namespace Azure.ResourceManager.ContainerRegistry
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ExportPipelineProperties();
-                }
-                return Properties.Options;
+                _flattenedProperties ??= new ExportPipelineProperties();
+                return _flattenedProperties.Options;
             }
         }
 

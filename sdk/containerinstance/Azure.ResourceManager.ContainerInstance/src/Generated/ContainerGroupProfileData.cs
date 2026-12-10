@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.ContainerInstance
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ContainerGroupProfileProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ContainerGroupProfileData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -44,7 +46,22 @@ namespace Azure.ResourceManager.ContainerInstance
         }
 
         /// <summary> The container group profile properties. </summary>
-        internal ContainerGroupProfileProperties Properties { get; set; }
+        internal ContainerGroupProfileProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Containers is not null && Optional.IsCollectionDefined(_flattenedProperties.Containers) || _flattenedProperties.InitContainers is not null && Optional.IsCollectionDefined(_flattenedProperties.InitContainers) || _flattenedProperties.Extensions is not null && Optional.IsCollectionDefined(_flattenedProperties.Extensions) || _flattenedProperties.ImageRegistryCredentials is not null && Optional.IsCollectionDefined(_flattenedProperties.ImageRegistryCredentials) || _flattenedProperties.Volumes is not null && Optional.IsCollectionDefined(_flattenedProperties.Volumes) || _flattenedProperties.RegisteredRevisions is not null && Optional.IsCollectionDefined(_flattenedProperties.RegisteredRevisions)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The availability zones. </summary>
         public IList<string> Zones { get; }
@@ -58,6 +75,10 @@ namespace Azure.ResourceManager.ContainerInstance
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ContainerGroupProfileProperties();
@@ -75,6 +96,10 @@ namespace Azure.ResourceManager.ContainerInstance
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ContainerGroupProfileProperties();
@@ -88,11 +113,8 @@ namespace Azure.ResourceManager.ContainerInstance
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ContainerGroupProfileProperties();
-                }
-                return Properties.Containers;
+                _flattenedProperties ??= new ContainerGroupProfileProperties();
+                return _flattenedProperties.Containers;
             }
         }
 
@@ -101,11 +123,8 @@ namespace Azure.ResourceManager.ContainerInstance
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ContainerGroupProfileProperties();
-                }
-                return Properties.InitContainers;
+                _flattenedProperties ??= new ContainerGroupProfileProperties();
+                return _flattenedProperties.InitContainers;
             }
         }
 
@@ -114,11 +133,8 @@ namespace Azure.ResourceManager.ContainerInstance
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ContainerGroupProfileProperties();
-                }
-                return Properties.Extensions;
+                _flattenedProperties ??= new ContainerGroupProfileProperties();
+                return _flattenedProperties.Extensions;
             }
         }
 
@@ -127,11 +143,8 @@ namespace Azure.ResourceManager.ContainerInstance
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ContainerGroupProfileProperties();
-                }
-                return Properties.ImageRegistryCredentials;
+                _flattenedProperties ??= new ContainerGroupProfileProperties();
+                return _flattenedProperties.ImageRegistryCredentials;
             }
         }
 
@@ -147,6 +160,10 @@ namespace Azure.ResourceManager.ContainerInstance
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ContainerGroupProfileProperties();
@@ -164,6 +181,10 @@ namespace Azure.ResourceManager.ContainerInstance
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ContainerGroupProfileProperties();
@@ -181,6 +202,10 @@ namespace Azure.ResourceManager.ContainerInstance
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ContainerGroupProfileProperties();
@@ -198,6 +223,10 @@ namespace Azure.ResourceManager.ContainerInstance
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ContainerGroupProfileProperties();
@@ -217,6 +246,13 @@ namespace Azure.ResourceManager.ContainerInstance
             {
                 if (value.HasValue)
                 {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
+                if (value.HasValue)
+                {
                     if (Properties is null)
                     {
                         Properties = new ContainerGroupProfileProperties();
@@ -231,11 +267,8 @@ namespace Azure.ResourceManager.ContainerInstance
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ContainerGroupProfileProperties();
-                }
-                return Properties.Volumes;
+                _flattenedProperties ??= new ContainerGroupProfileProperties();
+                return _flattenedProperties.Volumes;
             }
         }
 
@@ -248,6 +281,10 @@ namespace Azure.ResourceManager.ContainerInstance
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ContainerGroupProfileProperties();
@@ -265,6 +302,10 @@ namespace Azure.ResourceManager.ContainerInstance
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ContainerGroupProfileProperties();
@@ -287,11 +328,8 @@ namespace Azure.ResourceManager.ContainerInstance
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ContainerGroupProfileProperties();
-                }
-                return Properties.RegisteredRevisions;
+                _flattenedProperties ??= new ContainerGroupProfileProperties();
+                return _flattenedProperties.RegisteredRevisions;
             }
         }
 
@@ -304,6 +342,10 @@ namespace Azure.ResourceManager.ContainerInstance
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ContainerGroupProfileProperties();
@@ -321,6 +363,10 @@ namespace Azure.ResourceManager.ContainerInstance
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ContainerGroupProfileProperties();
@@ -338,6 +384,10 @@ namespace Azure.ResourceManager.ContainerInstance
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ContainerGroupProfileProperties();

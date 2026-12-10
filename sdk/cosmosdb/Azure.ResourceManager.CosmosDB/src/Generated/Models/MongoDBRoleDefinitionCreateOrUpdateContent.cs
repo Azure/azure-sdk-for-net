@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.CosmosDB.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private MongoRoleDefinitionResource _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="MongoDBRoleDefinitionCreateOrUpdateContent"/>. </summary>
         public MongoDBRoleDefinitionCreateOrUpdateContent()
@@ -33,7 +35,22 @@ namespace Azure.ResourceManager.CosmosDB.Models
 
         /// <summary> Properties to create and update an Azure Cosmos DB Mongo Role Definition. </summary>
         [WirePath("properties")]
-        internal MongoRoleDefinitionResource Properties { get; set; }
+        internal MongoRoleDefinitionResource Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Privileges is not null && Optional.IsCollectionDefined(_flattenedProperties.Privileges) || _flattenedProperties.Roles is not null && Optional.IsCollectionDefined(_flattenedProperties.Roles)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A user-friendly name for the Role Definition. Must be unique for the database account. </summary>
         [WirePath("properties.roleName")]
@@ -45,6 +62,10 @@ namespace Azure.ResourceManager.CosmosDB.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MongoRoleDefinitionResource();
@@ -63,6 +84,10 @@ namespace Azure.ResourceManager.CosmosDB.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MongoRoleDefinitionResource();
@@ -81,6 +106,10 @@ namespace Azure.ResourceManager.CosmosDB.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MongoRoleDefinitionResource();
@@ -95,11 +124,8 @@ namespace Azure.ResourceManager.CosmosDB.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MongoRoleDefinitionResource();
-                }
-                return Properties.Privileges;
+                _flattenedProperties ??= new MongoRoleDefinitionResource();
+                return _flattenedProperties.Privileges;
             }
         }
 
@@ -109,11 +135,8 @@ namespace Azure.ResourceManager.CosmosDB.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MongoRoleDefinitionResource();
-                }
-                return Properties.Roles;
+                _flattenedProperties ??= new MongoRoleDefinitionResource();
+                return _flattenedProperties.Roles;
             }
         }
     }

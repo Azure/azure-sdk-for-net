@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.ContainerService.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AgentPoolUpdateVirtualMachinesProfile _flattenedVirtualMachinesProfile;
+        private bool _hasFlattenedVirtualMachinesProfile;
 
         /// <summary> Initializes a new instance of <see cref="AgentPoolUpdateProperties"/>. </summary>
         public AgentPoolUpdateProperties()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.ContainerService.Models
 
         /// <summary> Specifications on VirtualMachines agent pool. </summary>
         [WirePath("virtualMachinesProfile")]
-        internal AgentPoolUpdateVirtualMachinesProfile VirtualMachinesProfile { get; set; }
+        internal AgentPoolUpdateVirtualMachinesProfile VirtualMachinesProfile
+        {
+            get
+            {
+                if (_hasFlattenedVirtualMachinesProfile || _flattenedVirtualMachinesProfile is not null && _flattenedVirtualMachinesProfile.ScaleManual is not null && Optional.IsCollectionDefined(_flattenedVirtualMachinesProfile.ScaleManual))
+                {
+                    return _flattenedVirtualMachinesProfile;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedVirtualMachinesProfile = value;
+                _hasFlattenedVirtualMachinesProfile = value is not null;
+            }
+        }
 
         /// <summary> Specifications on how to scale the VirtualMachines agent pool to a fixed size. </summary>
         [WirePath("virtualMachinesProfile.scale.manual")]
@@ -47,11 +64,8 @@ namespace Azure.ResourceManager.ContainerService.Models
         {
             get
             {
-                if (VirtualMachinesProfile is null)
-                {
-                    VirtualMachinesProfile = new AgentPoolUpdateVirtualMachinesProfile();
-                }
-                return VirtualMachinesProfile.ScaleManual;
+                _flattenedVirtualMachinesProfile ??= new AgentPoolUpdateVirtualMachinesProfile();
+                return _flattenedVirtualMachinesProfile.ScaleManual;
             }
         }
     }

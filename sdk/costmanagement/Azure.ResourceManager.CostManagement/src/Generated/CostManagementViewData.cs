@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.CostManagement
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ViewProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="CostManagementViewData"/>. </summary>
         public CostManagementViewData()
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.CostManagement
         }
 
         /// <summary> The properties of the view. </summary>
-        internal ViewProperties Properties { get; set; }
+        internal ViewProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Kpis is not null && Optional.IsCollectionDefined(_flattenedProperties.Kpis) || _flattenedProperties.Pivots is not null && Optional.IsCollectionDefined(_flattenedProperties.Pivots)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> eTag of the resource. To handle concurrent update scenario, this field will be used to determine whether the user is updating the latest version or not. </summary>
         public ETag? ETag { get; set; }
@@ -55,6 +72,10 @@ namespace Azure.ResourceManager.CostManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ViewProperties();
@@ -72,6 +93,10 @@ namespace Azure.ResourceManager.CostManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ViewProperties();
@@ -98,6 +123,10 @@ namespace Azure.ResourceManager.CostManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ViewProperties();
@@ -115,6 +144,10 @@ namespace Azure.ResourceManager.CostManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ViewProperties();
@@ -141,6 +174,10 @@ namespace Azure.ResourceManager.CostManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ViewProperties();
@@ -158,6 +195,10 @@ namespace Azure.ResourceManager.CostManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ViewProperties();
@@ -175,6 +216,10 @@ namespace Azure.ResourceManager.CostManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ViewProperties();
@@ -188,11 +233,8 @@ namespace Azure.ResourceManager.CostManagement
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ViewProperties();
-                }
-                return Properties.Kpis;
+                _flattenedProperties ??= new ViewProperties();
+                return _flattenedProperties.Kpis;
             }
         }
 
@@ -201,11 +243,8 @@ namespace Azure.ResourceManager.CostManagement
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ViewProperties();
-                }
-                return Properties.Pivots;
+                _flattenedProperties ??= new ViewProperties();
+                return _flattenedProperties.Pivots;
             }
         }
 
@@ -218,6 +257,10 @@ namespace Azure.ResourceManager.CostManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ViewProperties();
@@ -235,6 +278,10 @@ namespace Azure.ResourceManager.CostManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ViewProperties();
@@ -252,6 +299,10 @@ namespace Azure.ResourceManager.CostManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ViewProperties();
@@ -269,6 +320,10 @@ namespace Azure.ResourceManager.CostManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ViewProperties();
@@ -286,6 +341,10 @@ namespace Azure.ResourceManager.CostManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ViewProperties();

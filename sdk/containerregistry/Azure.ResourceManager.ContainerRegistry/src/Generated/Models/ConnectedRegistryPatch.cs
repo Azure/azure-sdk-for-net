@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ConnectedRegistryUpdateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ConnectedRegistryPatch"/>. </summary>
         public ConnectedRegistryPatch()
@@ -37,7 +39,22 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
 
         /// <summary> The properties of the connected registry update parameters. </summary>
         [WirePath("properties")]
-        internal ConnectedRegistryUpdateProperties Properties { get; set; }
+        internal ConnectedRegistryUpdateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.ClientTokenIds is not null && Optional.IsCollectionDefined(_flattenedProperties.ClientTokenIds) || _flattenedProperties.NotificationsList is not null && Optional.IsCollectionDefined(_flattenedProperties.NotificationsList)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The user-assigned managed identity used to authenticate the connected registry with its parent during synchronization. Requires authType to be ManagedIdentity. </summary>
         [WirePath("identity")]
@@ -53,6 +70,10 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ConnectedRegistryUpdateProperties();
@@ -71,6 +92,10 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ConnectedRegistryUpdateProperties();
@@ -85,11 +110,8 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ConnectedRegistryUpdateProperties();
-                }
-                return Properties.ClientTokenIds;
+                _flattenedProperties ??= new ConnectedRegistryUpdateProperties();
+                return _flattenedProperties.ClientTokenIds;
             }
         }
 
@@ -99,11 +121,8 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ConnectedRegistryUpdateProperties();
-                }
-                return Properties.NotificationsList;
+                _flattenedProperties ??= new ConnectedRegistryUpdateProperties();
+                return _flattenedProperties.NotificationsList;
             }
         }
 
@@ -117,6 +136,10 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ConnectedRegistryUpdateProperties();

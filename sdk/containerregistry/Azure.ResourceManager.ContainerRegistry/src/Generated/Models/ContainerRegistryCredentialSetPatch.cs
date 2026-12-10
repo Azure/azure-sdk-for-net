@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private CredentialSetUpdateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ContainerRegistryCredentialSetPatch"/>. </summary>
         public ContainerRegistryCredentialSetPatch()
@@ -36,7 +38,22 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
 
         /// <summary> The properties of the credential set update parameters. </summary>
         [WirePath("properties")]
-        internal CredentialSetUpdateProperties Properties { get; set; }
+        internal CredentialSetUpdateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.AuthCredentials is not null && Optional.IsCollectionDefined(_flattenedProperties.AuthCredentials))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Identities associated with the resource. This is used to access the KeyVault secrets. </summary>
         [WirePath("identity")]
@@ -51,11 +68,8 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CredentialSetUpdateProperties();
-                }
-                return Properties.AuthCredentials;
+                _flattenedProperties ??= new CredentialSetUpdateProperties();
+                return _flattenedProperties.AuthCredentials;
             }
         }
     }

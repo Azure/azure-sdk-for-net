@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.ContainerInstance
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private NGroupProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="NGroupData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -46,7 +48,22 @@ namespace Azure.ResourceManager.ContainerInstance
         }
 
         /// <summary> Describes the properties of the NGroups resource. </summary>
-        internal NGroupProperties Properties { get; set; }
+        internal NGroupProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.ContainerGroupProfiles is not null && Optional.IsCollectionDefined(_flattenedProperties.ContainerGroupProfiles))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The availability zones. </summary>
         public IList<string> Zones { get; }
@@ -63,6 +80,10 @@ namespace Azure.ResourceManager.ContainerInstance
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NGroupProperties();
@@ -76,11 +97,8 @@ namespace Azure.ResourceManager.ContainerInstance
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NGroupProperties();
-                }
-                return Properties.ContainerGroupProfiles;
+                _flattenedProperties ??= new NGroupProperties();
+                return _flattenedProperties.ContainerGroupProfiles;
             }
         }
 
@@ -102,6 +120,10 @@ namespace Azure.ResourceManager.ContainerInstance
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NGroupProperties();
@@ -119,6 +141,10 @@ namespace Azure.ResourceManager.ContainerInstance
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NGroupProperties();

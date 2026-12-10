@@ -18,6 +18,10 @@ namespace Azure.ResourceManager.ContainerService.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ManagedClusterNATGatewayProfileOutboundIPPrefixes _flattenedOutboundIPPrefixes;
+        private bool _hasFlattenedOutboundIPPrefixes;
+        private ManagedClusterNATGatewayProfileOutboundIPs _flattenedOutboundIPs;
+        private bool _hasFlattenedOutboundIPs;
 
         /// <summary> Initializes a new instance of <see cref="ManagedClusterNatGatewayProfile"/>. </summary>
         public ManagedClusterNatGatewayProfile()
@@ -54,11 +58,41 @@ namespace Azure.ResourceManager.ContainerService.Models
 
         /// <summary> Desired outbound IP Prefix resources for the managed NAT Gateway. Only compatible with NAT Gateway V2. </summary>
         [WirePath("outboundIPPrefixes")]
-        internal ManagedClusterNATGatewayProfileOutboundIPPrefixes OutboundIPPrefixes { get; set; }
+        internal ManagedClusterNATGatewayProfileOutboundIPPrefixes OutboundIPPrefixes
+        {
+            get
+            {
+                if (_hasFlattenedOutboundIPPrefixes || _flattenedOutboundIPPrefixes is not null && _flattenedOutboundIPPrefixes.PublicIPPrefixes is not null && Optional.IsCollectionDefined(_flattenedOutboundIPPrefixes.PublicIPPrefixes))
+                {
+                    return _flattenedOutboundIPPrefixes;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedOutboundIPPrefixes = value;
+                _hasFlattenedOutboundIPPrefixes = value is not null;
+            }
+        }
 
         /// <summary> Desired outbound IP resources for the managed NAT Gateway. </summary>
         [WirePath("outboundIPs")]
-        internal ManagedClusterNATGatewayProfileOutboundIPs OutboundIPs { get; set; }
+        internal ManagedClusterNATGatewayProfileOutboundIPs OutboundIPs
+        {
+            get
+            {
+                if (_hasFlattenedOutboundIPs || _flattenedOutboundIPs is not null && _flattenedOutboundIPs.PublicIPs is not null && Optional.IsCollectionDefined(_flattenedOutboundIPs.PublicIPs))
+                {
+                    return _flattenedOutboundIPs;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedOutboundIPs = value;
+                _hasFlattenedOutboundIPs = value is not null;
+            }
+        }
 
         /// <summary> Desired outbound flow idle timeout in minutes. Allowed values are in the range of 4 to 120 (inclusive). The default value is 4 minutes. </summary>
         [WirePath("idleTimeoutInMinutes")]
@@ -70,11 +104,8 @@ namespace Azure.ResourceManager.ContainerService.Models
         {
             get
             {
-                if (OutboundIPPrefixes is null)
-                {
-                    OutboundIPPrefixes = new ManagedClusterNATGatewayProfileOutboundIPPrefixes();
-                }
-                return OutboundIPPrefixes.PublicIPPrefixes;
+                _flattenedOutboundIPPrefixes ??= new ManagedClusterNATGatewayProfileOutboundIPPrefixes();
+                return _flattenedOutboundIPPrefixes.PublicIPPrefixes;
             }
         }
 
@@ -84,11 +115,8 @@ namespace Azure.ResourceManager.ContainerService.Models
         {
             get
             {
-                if (OutboundIPs is null)
-                {
-                    OutboundIPs = new ManagedClusterNATGatewayProfileOutboundIPs();
-                }
-                return OutboundIPs.PublicIPs;
+                _flattenedOutboundIPs ??= new ManagedClusterNATGatewayProfileOutboundIPs();
+                return _flattenedOutboundIPs.PublicIPs;
             }
         }
     }

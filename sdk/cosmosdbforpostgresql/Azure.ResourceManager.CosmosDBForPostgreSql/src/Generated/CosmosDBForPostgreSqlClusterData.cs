@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ClusterProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="CosmosDBForPostgreSqlClusterData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -43,7 +45,22 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
         }
 
         /// <summary> Properties of the cluster. </summary>
-        internal ClusterProperties Properties { get; set; }
+        internal ClusterProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.ServerNames is not null && Optional.IsCollectionDefined(_flattenedProperties.ServerNames) || _flattenedProperties.ReadReplicas is not null && Optional.IsCollectionDefined(_flattenedProperties.ReadReplicas) || _flattenedProperties.PrivateEndpointConnections is not null && Optional.IsCollectionDefined(_flattenedProperties.PrivateEndpointConnections)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Describes the identity of the cluster. </summary>
         public IdentityProperties Identity { get; set; }
@@ -75,6 +92,10 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();
@@ -92,6 +113,10 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();
@@ -127,6 +152,10 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();
@@ -144,6 +173,10 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();
@@ -161,6 +194,10 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();
@@ -178,6 +215,10 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();
@@ -195,6 +236,10 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();
@@ -212,6 +257,10 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();
@@ -229,6 +278,10 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();
@@ -246,6 +299,10 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();
@@ -263,6 +320,10 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();
@@ -280,6 +341,10 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();
@@ -297,6 +362,10 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();
@@ -314,6 +383,10 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();
@@ -331,6 +404,10 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();
@@ -348,6 +425,10 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();
@@ -365,6 +446,10 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();
@@ -378,11 +463,8 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ClusterProperties();
-                }
-                return Properties.ServerNames;
+                _flattenedProperties ??= new ClusterProperties();
+                return _flattenedProperties.ServerNames;
             }
         }
 
@@ -395,6 +477,10 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();
@@ -412,6 +498,10 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();
@@ -438,6 +528,10 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();
@@ -451,11 +545,8 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ClusterProperties();
-                }
-                return Properties.ReadReplicas;
+                _flattenedProperties ??= new ClusterProperties();
+                return _flattenedProperties.ReadReplicas;
             }
         }
 
@@ -473,11 +564,8 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ClusterProperties();
-                }
-                return Properties.PrivateEndpointConnections;
+                _flattenedProperties ??= new ClusterProperties();
+                return _flattenedProperties.PrivateEndpointConnections;
             }
         }
 
@@ -490,6 +578,10 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();
@@ -507,6 +599,10 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();
@@ -524,6 +620,10 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();

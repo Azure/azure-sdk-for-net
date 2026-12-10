@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.CosmosDB.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private CosmosDBUniqueKeyPolicy _flattenedUniqueKeyPolicy;
+        private bool _hasFlattenedUniqueKeyPolicy;
 
         /// <summary> Initializes a new instance of <see cref="GremlinGraphResourceInfo"/>. </summary>
         /// <param name="graphName"> Name of the Cosmos DB Gremlin graph. </param>
@@ -70,7 +72,22 @@ namespace Azure.ResourceManager.CosmosDB.Models
 
         /// <summary> The unique key policy configuration for specifying uniqueness constraints on documents in the collection in the Azure Cosmos DB service. </summary>
         [WirePath("uniqueKeyPolicy")]
-        internal CosmosDBUniqueKeyPolicy UniqueKeyPolicy { get; set; }
+        internal CosmosDBUniqueKeyPolicy UniqueKeyPolicy
+        {
+            get
+            {
+                if (_hasFlattenedUniqueKeyPolicy || _flattenedUniqueKeyPolicy is not null && _flattenedUniqueKeyPolicy.UniqueKeys is not null && Optional.IsCollectionDefined(_flattenedUniqueKeyPolicy.UniqueKeys))
+                {
+                    return _flattenedUniqueKeyPolicy;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedUniqueKeyPolicy = value;
+                _hasFlattenedUniqueKeyPolicy = value is not null;
+            }
+        }
 
         /// <summary> The conflict resolution policy for the graph. </summary>
         [WirePath("conflictResolutionPolicy")]
@@ -94,11 +111,8 @@ namespace Azure.ResourceManager.CosmosDB.Models
         {
             get
             {
-                if (UniqueKeyPolicy is null)
-                {
-                    UniqueKeyPolicy = new CosmosDBUniqueKeyPolicy();
-                }
-                return UniqueKeyPolicy.UniqueKeys;
+                _flattenedUniqueKeyPolicy ??= new CosmosDBUniqueKeyPolicy();
+                return _flattenedUniqueKeyPolicy.UniqueKeys;
             }
         }
     }

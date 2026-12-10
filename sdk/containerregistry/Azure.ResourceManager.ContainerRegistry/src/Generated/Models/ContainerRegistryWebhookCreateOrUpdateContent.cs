@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private WebhookPropertiesCreateParameters _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ContainerRegistryWebhookCreateOrUpdateContent"/>. </summary>
         /// <param name="location"> The location of the webhook. This cannot be changed after the resource is created. </param>
@@ -49,7 +51,22 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
 
         /// <summary> The properties that the webhook will be created with. </summary>
         [WirePath("properties")]
-        internal WebhookPropertiesCreateParameters Properties { get; set; }
+        internal WebhookPropertiesCreateParameters Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.CustomHeaders is not null && Optional.IsCollectionDefined(_flattenedProperties.CustomHeaders) || _flattenedProperties.Actions is not null && Optional.IsCollectionDefined(_flattenedProperties.Actions)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The service URI for the webhook to post notifications. </summary>
         [WirePath("properties.serviceUri")]
@@ -61,6 +78,10 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WebhookPropertiesCreateParameters();
@@ -75,11 +96,8 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new WebhookPropertiesCreateParameters();
-                }
-                return Properties.CustomHeaders;
+                _flattenedProperties ??= new WebhookPropertiesCreateParameters();
+                return _flattenedProperties.CustomHeaders;
             }
         }
 
@@ -93,6 +111,10 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WebhookPropertiesCreateParameters();
@@ -111,6 +133,10 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WebhookPropertiesCreateParameters();
@@ -125,11 +151,8 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new WebhookPropertiesCreateParameters();
-                }
-                return Properties.Actions;
+                _flattenedProperties ??= new WebhookPropertiesCreateParameters();
+                return _flattenedProperties.Actions;
             }
         }
     }

@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.CosmosDB
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private TableRoleDefinitionResourceProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="CosmosDBTableRoleDefinitionData"/>. </summary>
         public CosmosDBTableRoleDefinitionData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.CosmosDB
 
         /// <summary> Properties to create and update an Azure Cosmos DB Table Role Definition. </summary>
         [WirePath("properties")]
-        internal TableRoleDefinitionResourceProperties Properties { get; set; }
+        internal TableRoleDefinitionResourceProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.AssignableScopes is not null && Optional.IsCollectionDefined(_flattenedProperties.AssignableScopes) || _flattenedProperties.Permissions is not null && Optional.IsCollectionDefined(_flattenedProperties.Permissions)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The path id for the Role Definition. </summary>
         [WirePath("properties.id")]
@@ -51,6 +68,10 @@ namespace Azure.ResourceManager.CosmosDB
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new TableRoleDefinitionResourceProperties();
@@ -69,6 +90,10 @@ namespace Azure.ResourceManager.CosmosDB
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new TableRoleDefinitionResourceProperties();
@@ -87,6 +112,10 @@ namespace Azure.ResourceManager.CosmosDB
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new TableRoleDefinitionResourceProperties();
@@ -101,11 +130,8 @@ namespace Azure.ResourceManager.CosmosDB
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new TableRoleDefinitionResourceProperties();
-                }
-                return Properties.AssignableScopes;
+                _flattenedProperties ??= new TableRoleDefinitionResourceProperties();
+                return _flattenedProperties.AssignableScopes;
             }
         }
 
@@ -115,11 +141,8 @@ namespace Azure.ResourceManager.CosmosDB
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new TableRoleDefinitionResourceProperties();
-                }
-                return Properties.Permissions;
+                _flattenedProperties ??= new TableRoleDefinitionResourceProperties();
+                return _flattenedProperties.Permissions;
             }
         }
     }

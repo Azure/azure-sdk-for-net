@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.CostManagement.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private FileDestination _flattenedFileDestination;
+        private bool _hasFlattenedFileDestination;
 
         /// <summary> Initializes a new instance of <see cref="ScheduledActionProperties"/>. </summary>
         /// <param name="displayName"> Scheduled action name. </param>
@@ -66,7 +68,22 @@ namespace Azure.ResourceManager.CostManagement.Models
         public string DisplayName { get; set; }
 
         /// <summary> Destination format of the view data. This is optional. </summary>
-        internal FileDestination FileDestination { get; set; }
+        internal FileDestination FileDestination
+        {
+            get
+            {
+                if (_hasFlattenedFileDestination || _flattenedFileDestination is not null && _flattenedFileDestination.FileFormats is not null && Optional.IsCollectionDefined(_flattenedFileDestination.FileFormats))
+                {
+                    return _flattenedFileDestination;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedFileDestination = value;
+                _hasFlattenedFileDestination = value is not null;
+            }
+        }
 
         /// <summary> Notification properties based on scheduled action kind. </summary>
         public NotificationProperties Notification { get; set; }
@@ -91,11 +108,8 @@ namespace Azure.ResourceManager.CostManagement.Models
         {
             get
             {
-                if (FileDestination is null)
-                {
-                    FileDestination = new FileDestination();
-                }
-                return FileDestination.FileFormats;
+                _flattenedFileDestination ??= new FileDestination();
+                return _flattenedFileDestination.FileFormats;
             }
         }
     }

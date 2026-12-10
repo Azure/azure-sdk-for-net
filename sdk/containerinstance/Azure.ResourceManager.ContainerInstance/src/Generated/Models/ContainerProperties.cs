@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.ContainerInstance.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ConfigMap _flattenedConfigMap;
+        private bool _hasFlattenedConfigMap;
 
         /// <summary> Initializes a new instance of <see cref="ContainerProperties"/>. </summary>
         public ContainerProperties()
@@ -86,18 +88,30 @@ namespace Azure.ResourceManager.ContainerInstance.Models
         public ContainerSecurityContextDefinition SecurityContext { get; set; }
 
         /// <summary> The config map. </summary>
-        internal ConfigMap ConfigMap { get; set; }
+        internal ConfigMap ConfigMap
+        {
+            get
+            {
+                if (_hasFlattenedConfigMap || _flattenedConfigMap is not null && _flattenedConfigMap.KeyValuePairs is not null && Optional.IsCollectionDefined(_flattenedConfigMap.KeyValuePairs))
+                {
+                    return _flattenedConfigMap;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedConfigMap = value;
+                _hasFlattenedConfigMap = value is not null;
+            }
+        }
 
         /// <summary> The key value pairs dictionary in the config map. </summary>
         public IDictionary<string, string> ConfigMapKeyValuePairs
         {
             get
             {
-                if (ConfigMap is null)
-                {
-                    ConfigMap = new ConfigMap();
-                }
-                return ConfigMap.KeyValuePairs;
+                _flattenedConfigMap ??= new ConfigMap();
+                return _flattenedConfigMap.KeyValuePairs;
             }
         }
     }

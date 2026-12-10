@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.ContainerRegistry.Tasks
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private RunProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ContainerRegistryRunData"/>. </summary>
         internal ContainerRegistryRunData()
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.ContainerRegistry.Tasks
         }
 
         /// <summary> The properties of a run. </summary>
-        internal RunProperties Properties { get; }
+        internal RunProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.OutputImages is not null && Optional.IsCollectionDefined(_flattenedProperties.OutputImages) || _flattenedProperties.CustomRegistries is not null && Optional.IsCollectionDefined(_flattenedProperties.CustomRegistries)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The unique identifier for the run. </summary>
         public string RunId
@@ -117,7 +134,8 @@ namespace Azure.ResourceManager.ContainerRegistry.Tasks
         {
             get
             {
-                return Properties is null ? default : Properties.OutputImages;
+                _flattenedProperties ??= new RunProperties();
+                return _flattenedProperties.OutputImages;
             }
         }
 
@@ -180,7 +198,8 @@ namespace Azure.ResourceManager.ContainerRegistry.Tasks
         {
             get
             {
-                return Properties is null ? default : Properties.CustomRegistries;
+                _flattenedProperties ??= new RunProperties();
+                return _flattenedProperties.CustomRegistries;
             }
         }
 

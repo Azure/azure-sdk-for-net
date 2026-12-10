@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.CostManagement;
 
 namespace Azure.ResourceManager.CostManagement.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.CostManagement.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ExportDatasetConfiguration _flattenedConfiguration;
+        private bool _hasFlattenedConfiguration;
 
         /// <summary> Initializes a new instance of <see cref="ExportDataset"/>. </summary>
         public ExportDataset()
@@ -36,18 +39,30 @@ namespace Azure.ResourceManager.CostManagement.Models
         public GranularityType? Granularity { get; set; }
 
         /// <summary> The export dataset configuration. </summary>
-        internal ExportDatasetConfiguration Configuration { get; set; }
+        internal ExportDatasetConfiguration Configuration
+        {
+            get
+            {
+                if (_hasFlattenedConfiguration || _flattenedConfiguration is not null && (_flattenedConfiguration.Columns is not null && Optional.IsCollectionDefined(_flattenedConfiguration.Columns) || _flattenedConfiguration.Filters is not null && Optional.IsCollectionDefined(_flattenedConfiguration.Filters)))
+                {
+                    return _flattenedConfiguration;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedConfiguration = value;
+                _hasFlattenedConfiguration = value is not null;
+            }
+        }
 
         /// <summary> Array of column names to be included in the export. If not provided then the export will include all available columns. The available columns can vary by customer channel (see examples). </summary>
         public IList<string> Columns
         {
             get
             {
-                if (Configuration is null)
-                {
-                    Configuration = new ExportDatasetConfiguration();
-                }
-                return Configuration.Columns;
+                _flattenedConfiguration ??= new ExportDatasetConfiguration();
+                return _flattenedConfiguration.Columns;
             }
         }
 
@@ -60,6 +75,10 @@ namespace Azure.ResourceManager.CostManagement.Models
             }
             set
             {
+                if (!_hasFlattenedConfiguration && _flattenedConfiguration is not null)
+                {
+                    _hasFlattenedConfiguration = true;
+                }
                 if (Configuration is null)
                 {
                     Configuration = new ExportDatasetConfiguration();
@@ -73,11 +92,8 @@ namespace Azure.ResourceManager.CostManagement.Models
         {
             get
             {
-                if (Configuration is null)
-                {
-                    Configuration = new ExportDatasetConfiguration();
-                }
-                return Configuration.Filters;
+                _flattenedConfiguration ??= new ExportDatasetConfiguration();
+                return _flattenedConfiguration.Filters;
             }
         }
     }
