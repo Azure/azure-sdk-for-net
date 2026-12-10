@@ -249,7 +249,7 @@ namespace Azure.Generator.Mgmt.Tests
             Visit(model);
             var rendered = plugin.Object.GetWriter(model).Write().Content;
             Assert.That(rendered, Does.Not.Contain("IsCollectionDefined"));
-            Assert.That(rendered, Does.Not.Contain("_flattenedVectorPropertiesCandidate"));
+            Assert.That(rendered, Does.Not.Contain("_flattenedVectorProperties"));
         }
 
         [Test]

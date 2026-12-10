@@ -182,8 +182,8 @@ namespace Azure.Generator.Mgmt.Tests
             }
 
             var rendered = new TypeProviderWriter(model!).Write().Content;
-            Assert.That(rendered, Does.Match(@"(?:this\.)?Data is null"));
-            Assert.That(rendered, Does.Contain("Data.Errors"));
+            Assert.That(rendered, Does.Contain("_flattenedData ??= new global::Samples.Models.AnalysisData()"));
+            Assert.That(rendered, Does.Contain("_flattenedData.Errors"));
             Assert.That(rendered, Does.Not.Match(@"\breturn\s+(?:this\.)?Data\.Errors;"));
         }
 

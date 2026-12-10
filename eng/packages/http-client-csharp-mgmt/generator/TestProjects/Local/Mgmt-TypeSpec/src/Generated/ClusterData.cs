@@ -18,8 +18,8 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
-        private ClusterCreateProperties _flattenedPropertiesActual;
-        private ClusterCreateProperties _flattenedPropertiesCandidate;
+        private ClusterCreateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ClusterData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -48,23 +48,16 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
         {
             get
             {
-                if (_flattenedPropertiesActual is not null)
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.PrivateEndpointConnections is not null && Optional.IsCollectionDefined(_flattenedProperties.PrivateEndpointConnections) || _flattenedProperties.MaintenanceWindows is not null && Optional.IsCollectionDefined(_flattenedProperties.MaintenanceWindows)))
                 {
-                    return _flattenedPropertiesActual;
-                }
-                if (_flattenedPropertiesCandidate is not null && (_flattenedPropertiesCandidate.PrivateEndpointConnections is not null && Optional.IsCollectionDefined(_flattenedPropertiesCandidate.PrivateEndpointConnections) || _flattenedPropertiesCandidate.MaintenanceWindows is not null && Optional.IsCollectionDefined(_flattenedPropertiesCandidate.MaintenanceWindows)))
-                {
-                    return _flattenedPropertiesCandidate;
+                    return _flattenedProperties;
                 }
                 return null;
             }
             set
             {
-                if (!ReferenceEquals(value, _flattenedPropertiesCandidate))
-                {
-                    _flattenedPropertiesCandidate = null;
-                }
-                _flattenedPropertiesActual = value;
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
             }
         }
 
@@ -78,9 +71,9 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
             }
             set
             {
-                if (Properties is null && _flattenedPropertiesCandidate is not null)
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
                 {
-                    Properties = _flattenedPropertiesCandidate;
+                    _hasFlattenedProperties = true;
                 }
                 if (Properties is null)
                 {
@@ -100,9 +93,9 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
             }
             set
             {
-                if (Properties is null && _flattenedPropertiesCandidate is not null)
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
                 {
-                    Properties = _flattenedPropertiesCandidate;
+                    _hasFlattenedProperties = true;
                 }
                 if (Properties is null)
                 {
@@ -168,11 +161,8 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
         {
             get
             {
-                if (Properties is null)
-                {
-                    _flattenedPropertiesCandidate ??= new ClusterCreateProperties();
-                }
-                return Properties is null ? _flattenedPropertiesCandidate.PrivateEndpointConnections : Properties.PrivateEndpointConnections;
+                _flattenedProperties ??= new ClusterCreateProperties();
+                return _flattenedProperties.PrivateEndpointConnections;
             }
         }
 
@@ -186,9 +176,9 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
             }
             set
             {
-                if (Properties is null && _flattenedPropertiesCandidate is not null)
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
                 {
-                    Properties = _flattenedPropertiesCandidate;
+                    _hasFlattenedProperties = true;
                 }
                 if (Properties is null)
                 {
@@ -204,11 +194,8 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
         {
             get
             {
-                if (Properties is null)
-                {
-                    _flattenedPropertiesCandidate ??= new ClusterCreateProperties();
-                }
-                return Properties is null ? _flattenedPropertiesCandidate.MaintenanceWindows : Properties.MaintenanceWindows;
+                _flattenedProperties ??= new ClusterCreateProperties();
+                return _flattenedProperties.MaintenanceWindows;
             }
         }
 
@@ -222,9 +209,9 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
             }
             set
             {
-                if (Properties is null && _flattenedPropertiesCandidate is not null)
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
                 {
-                    Properties = _flattenedPropertiesCandidate;
+                    _hasFlattenedProperties = true;
                 }
                 if (Properties is null)
                 {

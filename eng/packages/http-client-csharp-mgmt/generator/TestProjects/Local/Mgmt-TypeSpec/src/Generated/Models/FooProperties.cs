@@ -25,10 +25,10 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
     {
         [Experimental("SCME0001")]
         private JsonPatch _patch;
-        private SafeFlattenModel _flattenedOptionalPropertyActual;
-        private SafeFlattenModel _flattenedOptionalPropertyCandidate;
-        private VmProfile _flattenedVmProfileActual;
-        private VmProfile _flattenedVmProfileCandidate;
+        private SafeFlattenModel _flattenedOptionalProperty;
+        private bool _hasFlattenedOptionalProperty;
+        private VmProfile _flattenedVmProfile;
+        private bool _hasFlattenedVmProfile;
 
         /// <summary> Initializes a new instance of <see cref="FooProperties"/>. </summary>
         /// <param name="something"> something. </param>
@@ -130,23 +130,16 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         {
             get
             {
-                if (_flattenedOptionalPropertyActual is not null)
+                if (_hasFlattenedOptionalProperty || _flattenedOptionalProperty is not null && _flattenedOptionalProperty.FlattenedProperty is not null && Optional.IsCollectionDefined(_flattenedOptionalProperty.FlattenedProperty))
                 {
-                    return _flattenedOptionalPropertyActual;
-                }
-                if (_flattenedOptionalPropertyCandidate is not null && _flattenedOptionalPropertyCandidate.FlattenedProperty is not null && Optional.IsCollectionDefined(_flattenedOptionalPropertyCandidate.FlattenedProperty))
-                {
-                    return _flattenedOptionalPropertyCandidate;
+                    return _flattenedOptionalProperty;
                 }
                 return null;
             }
             set
             {
-                if (!ReferenceEquals(value, _flattenedOptionalPropertyCandidate))
-                {
-                    _flattenedOptionalPropertyCandidate = null;
-                }
-                _flattenedOptionalPropertyActual = value;
+                _flattenedOptionalProperty = value;
+                _hasFlattenedOptionalProperty = value is not null;
             }
         }
 
@@ -156,23 +149,16 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         {
             get
             {
-                if (_flattenedVmProfileActual is not null)
+                if (_hasFlattenedVmProfile || _flattenedVmProfile is not null && _flattenedVmProfile.GalleryApplications is not null && Optional.IsCollectionDefined(_flattenedVmProfile.GalleryApplications))
                 {
-                    return _flattenedVmProfileActual;
-                }
-                if (_flattenedVmProfileCandidate is not null && _flattenedVmProfileCandidate.GalleryApplications is not null && Optional.IsCollectionDefined(_flattenedVmProfileCandidate.GalleryApplications))
-                {
-                    return _flattenedVmProfileCandidate;
+                    return _flattenedVmProfile;
                 }
                 return null;
             }
             set
             {
-                if (!ReferenceEquals(value, _flattenedVmProfileCandidate))
-                {
-                    _flattenedVmProfileCandidate = null;
-                }
-                _flattenedVmProfileActual = value;
+                _flattenedVmProfile = value;
+                _hasFlattenedVmProfile = value is not null;
             }
         }
 
@@ -208,11 +194,8 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         {
             get
             {
-                if (OptionalProperty is null)
-                {
-                    _flattenedOptionalPropertyCandidate ??= new SafeFlattenModel();
-                }
-                return OptionalProperty is null ? _flattenedOptionalPropertyCandidate.FlattenedProperty : OptionalProperty.FlattenedProperty;
+                _flattenedOptionalProperty ??= new SafeFlattenModel();
+                return _flattenedOptionalProperty.FlattenedProperty;
             }
         }
 
@@ -222,11 +205,8 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         {
             get
             {
-                if (VmProfile is null)
-                {
-                    _flattenedVmProfileCandidate ??= new VmProfile();
-                }
-                return VmProfile is null ? _flattenedVmProfileCandidate.GalleryApplications : VmProfile.GalleryApplications;
+                _flattenedVmProfile ??= new VmProfile();
+                return _flattenedVmProfile.GalleryApplications;
             }
         }
 

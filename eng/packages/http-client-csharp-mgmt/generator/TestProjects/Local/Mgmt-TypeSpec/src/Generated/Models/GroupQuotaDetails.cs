@@ -16,8 +16,8 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
-        private AllocatedQuotaToSubscriptionList _flattenedAllocatedToSubscriptionsActual;
-        private AllocatedQuotaToSubscriptionList _flattenedAllocatedToSubscriptionsCandidate;
+        private AllocatedQuotaToSubscriptionList _flattenedAllocatedToSubscriptions;
+        private bool _hasFlattenedAllocatedToSubscriptions;
 
         /// <summary> Initializes a new instance of <see cref="GroupQuotaDetails"/>. </summary>
         internal GroupQuotaDetails()
@@ -69,23 +69,16 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         {
             get
             {
-                if (_flattenedAllocatedToSubscriptionsActual is not null)
+                if (_hasFlattenedAllocatedToSubscriptions || _flattenedAllocatedToSubscriptions is not null && _flattenedAllocatedToSubscriptions.Value is not null && Optional.IsCollectionDefined(_flattenedAllocatedToSubscriptions.Value))
                 {
-                    return _flattenedAllocatedToSubscriptionsActual;
-                }
-                if (_flattenedAllocatedToSubscriptionsCandidate is not null && _flattenedAllocatedToSubscriptionsCandidate.Value is not null && Optional.IsCollectionDefined(_flattenedAllocatedToSubscriptionsCandidate.Value))
-                {
-                    return _flattenedAllocatedToSubscriptionsCandidate;
+                    return _flattenedAllocatedToSubscriptions;
                 }
                 return null;
             }
             private set
             {
-                if (!ReferenceEquals(value, _flattenedAllocatedToSubscriptionsCandidate))
-                {
-                    _flattenedAllocatedToSubscriptionsCandidate = null;
-                }
-                _flattenedAllocatedToSubscriptionsActual = value;
+                _flattenedAllocatedToSubscriptions = value;
+                _hasFlattenedAllocatedToSubscriptions = value is not null;
             }
         }
 
@@ -95,11 +88,8 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         {
             get
             {
-                if (AllocatedToSubscriptions is null)
-                {
-                    _flattenedAllocatedToSubscriptionsCandidate ??= new AllocatedQuotaToSubscriptionList();
-                }
-                return AllocatedToSubscriptions is null ? _flattenedAllocatedToSubscriptionsCandidate.Value : AllocatedToSubscriptions.Value;
+                _flattenedAllocatedToSubscriptions ??= new AllocatedQuotaToSubscriptionList();
+                return _flattenedAllocatedToSubscriptions.Value;
             }
         }
     }

@@ -19,8 +19,8 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
     {
         [Experimental("SCME0001")]
         private JsonPatch _patch;
-        private ApplicationProfile _flattenedApplicationProfileActual;
-        private ApplicationProfile _flattenedApplicationProfileCandidate;
+        private ApplicationProfile _flattenedApplicationProfile;
+        private bool _hasFlattenedApplicationProfile;
 
         /// <summary> Initializes a new instance of <see cref="VmProfile"/>. </summary>
 #pragma warning disable SCME0001 // Type is for evaluation purposes only and is subject to change or removal in future updates.
@@ -54,23 +54,16 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         {
             get
             {
-                if (_flattenedApplicationProfileActual is not null)
+                if (_hasFlattenedApplicationProfile || _flattenedApplicationProfile is not null && _flattenedApplicationProfile.GalleryApplications is not null && Optional.IsCollectionDefined(_flattenedApplicationProfile.GalleryApplications))
                 {
-                    return _flattenedApplicationProfileActual;
-                }
-                if (_flattenedApplicationProfileCandidate is not null && _flattenedApplicationProfileCandidate.GalleryApplications is not null && Optional.IsCollectionDefined(_flattenedApplicationProfileCandidate.GalleryApplications))
-                {
-                    return _flattenedApplicationProfileCandidate;
+                    return _flattenedApplicationProfile;
                 }
                 return null;
             }
             set
             {
-                if (!ReferenceEquals(value, _flattenedApplicationProfileCandidate))
-                {
-                    _flattenedApplicationProfileCandidate = null;
-                }
-                _flattenedApplicationProfileActual = value;
+                _flattenedApplicationProfile = value;
+                _hasFlattenedApplicationProfile = value is not null;
             }
         }
 
@@ -80,11 +73,8 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         {
             get
             {
-                if (ApplicationProfile is null)
-                {
-                    _flattenedApplicationProfileCandidate ??= new ApplicationProfile();
-                }
-                return ApplicationProfile is null ? _flattenedApplicationProfileCandidate.GalleryApplications : ApplicationProfile.GalleryApplications;
+                _flattenedApplicationProfile ??= new ApplicationProfile();
+                return _flattenedApplicationProfile.GalleryApplications;
             }
         }
     }

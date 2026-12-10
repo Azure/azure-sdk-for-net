@@ -16,8 +16,8 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
-        private MaintenanceConfiguration _flattenedMaintenanceConfigurationActual;
-        private MaintenanceConfiguration _flattenedMaintenanceConfigurationCandidate;
+        private MaintenanceConfiguration _flattenedMaintenanceConfiguration;
+        private bool _hasFlattenedMaintenanceConfiguration;
 
         /// <summary> Initializes a new instance of <see cref="ClusterProperties"/>. </summary>
         public ClusterProperties()
@@ -82,23 +82,16 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         {
             get
             {
-                if (_flattenedMaintenanceConfigurationActual is not null)
+                if (_hasFlattenedMaintenanceConfiguration || _flattenedMaintenanceConfiguration is not null && _flattenedMaintenanceConfiguration.MaintenanceWindows is not null && Optional.IsCollectionDefined(_flattenedMaintenanceConfiguration.MaintenanceWindows))
                 {
-                    return _flattenedMaintenanceConfigurationActual;
-                }
-                if (_flattenedMaintenanceConfigurationCandidate is not null && _flattenedMaintenanceConfigurationCandidate.MaintenanceWindows is not null && Optional.IsCollectionDefined(_flattenedMaintenanceConfigurationCandidate.MaintenanceWindows))
-                {
-                    return _flattenedMaintenanceConfigurationCandidate;
+                    return _flattenedMaintenanceConfiguration;
                 }
                 return null;
             }
             set
             {
-                if (!ReferenceEquals(value, _flattenedMaintenanceConfigurationCandidate))
-                {
-                    _flattenedMaintenanceConfigurationCandidate = null;
-                }
-                _flattenedMaintenanceConfigurationActual = value;
+                _flattenedMaintenanceConfiguration = value;
+                _hasFlattenedMaintenanceConfiguration = value is not null;
             }
         }
 
@@ -150,11 +143,8 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
         {
             get
             {
-                if (MaintenanceConfiguration is null)
-                {
-                    _flattenedMaintenanceConfigurationCandidate ??= new MaintenanceConfiguration();
-                }
-                return MaintenanceConfiguration is null ? _flattenedMaintenanceConfigurationCandidate.MaintenanceWindows : MaintenanceConfiguration.MaintenanceWindows;
+                _flattenedMaintenanceConfiguration ??= new MaintenanceConfiguration();
+                return _flattenedMaintenanceConfiguration.MaintenanceWindows;
             }
         }
     }
