@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Network
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private NspLinkProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="NetworkSecurityPerimeterLinkData"/>. </summary>
         public NetworkSecurityPerimeterLinkData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the network security perimeter link resource. </summary>
         [WirePath("properties")]
-        internal NspLinkProperties Properties { get; set; }
+        internal NspLinkProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.LocalInboundProfiles is not null && Optional.IsCollectionDefined(_flattenedProperties.LocalInboundProfiles) || _flattenedProperties.LocalOutboundProfiles is not null && Optional.IsCollectionDefined(_flattenedProperties.LocalOutboundProfiles) || _flattenedProperties.RemoteInboundProfiles is not null && Optional.IsCollectionDefined(_flattenedProperties.RemoteInboundProfiles) || _flattenedProperties.RemoteOutboundProfiles is not null && Optional.IsCollectionDefined(_flattenedProperties.RemoteOutboundProfiles)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The provisioning state of the NSP Link resource. </summary>
         [WirePath("properties.provisioningState")]
@@ -61,6 +78,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NspLinkProperties();
@@ -95,11 +116,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NspLinkProperties();
-                }
-                return Properties.LocalInboundProfiles;
+                _flattenedProperties ??= new NspLinkProperties();
+                return _flattenedProperties.LocalInboundProfiles;
             }
         }
 
@@ -109,11 +127,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NspLinkProperties();
-                }
-                return Properties.LocalOutboundProfiles;
+                _flattenedProperties ??= new NspLinkProperties();
+                return _flattenedProperties.LocalOutboundProfiles;
             }
         }
 
@@ -123,11 +138,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NspLinkProperties();
-                }
-                return Properties.RemoteInboundProfiles;
+                _flattenedProperties ??= new NspLinkProperties();
+                return _flattenedProperties.RemoteInboundProfiles;
             }
         }
 
@@ -137,11 +149,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NspLinkProperties();
-                }
-                return Properties.RemoteOutboundProfiles;
+                _flattenedProperties ??= new NspLinkProperties();
+                return _flattenedProperties.RemoteOutboundProfiles;
             }
         }
 
@@ -155,6 +164,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NspLinkProperties();

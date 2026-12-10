@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> Virtual Network Tap resource. </summary>
     public partial class VirtualNetworkTapData : NetworkTrackedResourceData
     {
+        private VirtualNetworkTapPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="VirtualNetworkTapData"/>. </summary>
         public VirtualNetworkTapData()
         {
@@ -38,7 +41,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Virtual Network Tap Properties. </summary>
         [WirePath("properties")]
-        internal VirtualNetworkTapPropertiesFormat Properties { get; set; }
+        internal VirtualNetworkTapPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.NetworkInterfaceTapConfigurations is not null && Optional.IsCollectionDefined(_flattenedProperties.NetworkInterfaceTapConfigurations))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -50,11 +68,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VirtualNetworkTapPropertiesFormat();
-                }
-                return Properties.NetworkInterfaceTapConfigurations;
+                _flattenedProperties ??= new VirtualNetworkTapPropertiesFormat();
+                return _flattenedProperties.NetworkInterfaceTapConfigurations;
             }
         }
 
@@ -88,6 +103,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualNetworkTapPropertiesFormat();
@@ -106,6 +125,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualNetworkTapPropertiesFormat();
@@ -124,6 +147,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualNetworkTapPropertiesFormat();

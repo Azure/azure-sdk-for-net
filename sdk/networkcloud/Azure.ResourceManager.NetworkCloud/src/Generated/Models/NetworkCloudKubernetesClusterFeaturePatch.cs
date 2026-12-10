@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.NetworkCloud.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private KubernetesClusterFeaturePatchProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="NetworkCloudKubernetesClusterFeaturePatch"/>. </summary>
         public NetworkCloudKubernetesClusterFeaturePatch()
@@ -35,7 +37,22 @@ namespace Azure.ResourceManager.NetworkCloud.Models
         }
 
         /// <summary> The list of the resource properties. </summary>
-        internal KubernetesClusterFeaturePatchProperties Properties { get; set; }
+        internal KubernetesClusterFeaturePatchProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Options is not null && Optional.IsCollectionDefined(_flattenedProperties.Options))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Resource tags. </summary>
         public IDictionary<string, string> Tags { get; }
@@ -45,11 +62,8 @@ namespace Azure.ResourceManager.NetworkCloud.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new KubernetesClusterFeaturePatchProperties();
-                }
-                return Properties.Options;
+                _flattenedProperties ??= new KubernetesClusterFeaturePatchProperties();
+                return _flattenedProperties.Options;
             }
         }
     }

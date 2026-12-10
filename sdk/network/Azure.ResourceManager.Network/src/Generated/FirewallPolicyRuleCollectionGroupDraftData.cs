@@ -15,6 +15,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> Rule Collection Group resource. </summary>
     public partial class FirewallPolicyRuleCollectionGroupDraftData : NetworkResourceData
     {
+        private FirewallPolicyRuleCollectionGroupDraftProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="FirewallPolicyRuleCollectionGroupDraftData"/>. </summary>
         public FirewallPolicyRuleCollectionGroupDraftData()
         {
@@ -33,7 +36,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> The properties of the firewall policy rule collection group. </summary>
         [WirePath("properties")]
-        internal FirewallPolicyRuleCollectionGroupDraftProperties Properties { get; set; }
+        internal FirewallPolicyRuleCollectionGroupDraftProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.RuleCollections is not null && Optional.IsCollectionDefined(_flattenedProperties.RuleCollections))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A read-only string that represents the size of the FirewallPolicyRuleCollectionGroupProperties in MB. (ex 1.2MB). </summary>
         [WirePath("properties.size")]
@@ -55,6 +73,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FirewallPolicyRuleCollectionGroupDraftProperties();
@@ -69,11 +91,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new FirewallPolicyRuleCollectionGroupDraftProperties();
-                }
-                return Properties.RuleCollections;
+                _flattenedProperties ??= new FirewallPolicyRuleCollectionGroupDraftProperties();
+                return _flattenedProperties.RuleCollections;
             }
         }
     }

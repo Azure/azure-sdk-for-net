@@ -17,6 +17,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> VpnServerConfigurationPolicyGroup Resource. </summary>
     public partial class VpnServerConfigurationPolicyGroupData : NetworkResourceData
     {
+        private VpnServerConfigurationPolicyGroupProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="VpnServerConfigurationPolicyGroupData"/>. </summary>
         public VpnServerConfigurationPolicyGroupData()
         {
@@ -37,7 +40,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the VpnServerConfigurationPolicyGroup. </summary>
         [WirePath("properties")]
-        internal VpnServerConfigurationPolicyGroupProperties Properties { get; set; }
+        internal VpnServerConfigurationPolicyGroupProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.PolicyMembers is not null && Optional.IsCollectionDefined(_flattenedProperties.PolicyMembers) || _flattenedProperties.P2SConnectionConfigurations is not null && Optional.IsCollectionDefined(_flattenedProperties.P2SConnectionConfigurations)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -53,6 +71,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VpnServerConfigurationPolicyGroupProperties();
@@ -71,6 +93,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VpnServerConfigurationPolicyGroupProperties();
@@ -85,11 +111,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VpnServerConfigurationPolicyGroupProperties();
-                }
-                return Properties.PolicyMembers;
+                _flattenedProperties ??= new VpnServerConfigurationPolicyGroupProperties();
+                return _flattenedProperties.PolicyMembers;
             }
         }
 
@@ -99,11 +122,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VpnServerConfigurationPolicyGroupProperties();
-                }
-                return Properties.P2SConnectionConfigurations;
+                _flattenedProperties ??= new VpnServerConfigurationPolicyGroupProperties();
+                return _flattenedProperties.P2SConnectionConfigurations;
             }
         }
 

@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.NetApp;
 
 namespace Azure.ResourceManager.NetApp.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.NetApp.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private NetAppVolumeQuotaReportListResult _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ListQuotaReportResult"/>. </summary>
         internal ListQuotaReportResult()
@@ -31,6 +34,21 @@ namespace Azure.ResourceManager.NetApp.Models
         }
 
         /// <summary> Represents the properties of the ListQuotaReport. </summary>
-        internal NetAppVolumeQuotaReportListResult Properties { get; }
+        internal NetAppVolumeQuotaReportListResult Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.QuotaReportRecords is not null && Optional.IsCollectionDefined(_flattenedProperties.QuotaReportRecords))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
     }
 }

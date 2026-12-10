@@ -17,6 +17,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> Pool of backend IP addresses. </summary>
     public partial class BackendAddressPoolData : NetworkResourceData
     {
+        private BackendAddressPoolPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="BackendAddressPoolData"/>. </summary>
         public BackendAddressPoolData()
         {
@@ -37,7 +40,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of load balancer backend address pool. </summary>
         [WirePath("properties")]
-        internal BackendAddressPoolPropertiesFormat Properties { get; set; }
+        internal BackendAddressPoolPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.TunnelInterfaces is not null && Optional.IsCollectionDefined(_flattenedProperties.TunnelInterfaces) || _flattenedProperties.LoadBalancerBackendAddresses is not null && Optional.IsCollectionDefined(_flattenedProperties.LoadBalancerBackendAddresses) || _flattenedProperties.BackendIPConfigurations is not null && Optional.IsCollectionDefined(_flattenedProperties.BackendIPConfigurations) || _flattenedProperties.LoadBalancingRules is not null && Optional.IsCollectionDefined(_flattenedProperties.LoadBalancingRules) || _flattenedProperties.OutboundRules is not null && Optional.IsCollectionDefined(_flattenedProperties.OutboundRules) || _flattenedProperties.InboundNatRules is not null && Optional.IsCollectionDefined(_flattenedProperties.InboundNatRules)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -53,6 +71,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BackendAddressPoolPropertiesFormat();
@@ -67,11 +89,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new BackendAddressPoolPropertiesFormat();
-                }
-                return Properties.TunnelInterfaces;
+                _flattenedProperties ??= new BackendAddressPoolPropertiesFormat();
+                return _flattenedProperties.TunnelInterfaces;
             }
         }
 
@@ -81,11 +100,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new BackendAddressPoolPropertiesFormat();
-                }
-                return Properties.LoadBalancerBackendAddresses;
+                _flattenedProperties ??= new BackendAddressPoolPropertiesFormat();
+                return _flattenedProperties.LoadBalancerBackendAddresses;
             }
         }
 
@@ -95,11 +111,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new BackendAddressPoolPropertiesFormat();
-                }
-                return Properties.BackendIPConfigurations;
+                _flattenedProperties ??= new BackendAddressPoolPropertiesFormat();
+                return _flattenedProperties.BackendIPConfigurations;
             }
         }
 
@@ -109,11 +122,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new BackendAddressPoolPropertiesFormat();
-                }
-                return Properties.LoadBalancingRules;
+                _flattenedProperties ??= new BackendAddressPoolPropertiesFormat();
+                return _flattenedProperties.LoadBalancingRules;
             }
         }
 
@@ -123,11 +133,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new BackendAddressPoolPropertiesFormat();
-                }
-                return Properties.OutboundRules;
+                _flattenedProperties ??= new BackendAddressPoolPropertiesFormat();
+                return _flattenedProperties.OutboundRules;
             }
         }
 
@@ -137,11 +144,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new BackendAddressPoolPropertiesFormat();
-                }
-                return Properties.InboundNatRules;
+                _flattenedProperties ??= new BackendAddressPoolPropertiesFormat();
+                return _flattenedProperties.InboundNatRules;
             }
         }
 
@@ -165,6 +169,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BackendAddressPoolPropertiesFormat();
@@ -183,6 +191,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BackendAddressPoolPropertiesFormat();
@@ -211,6 +223,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BackendAddressPoolPropertiesFormat();

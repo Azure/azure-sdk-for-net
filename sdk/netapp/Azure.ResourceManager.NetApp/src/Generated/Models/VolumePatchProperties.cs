@@ -20,6 +20,8 @@ namespace Azure.ResourceManager.NetApp.Models
         private bool _unixPermissionsIsDefined;
         private SmbAccessBasedEnumeration? _smbAccessBasedEnumeration;
         private bool _smbAccessBasedEnumerationIsDefined;
+        private VolumePatchPropertiesExportPolicy _flattenedExportPolicy;
+        private bool _hasFlattenedExportPolicy;
 
         /// <summary> Initializes a new instance of <see cref="VolumePatchProperties"/>. </summary>
         public VolumePatchProperties()
@@ -97,7 +99,22 @@ namespace Azure.ResourceManager.NetApp.Models
         public long? UsageThreshold { get; set; }
 
         /// <summary> Set of export policy rules. </summary>
-        internal VolumePatchPropertiesExportPolicy ExportPolicy { get; set; }
+        internal VolumePatchPropertiesExportPolicy ExportPolicy
+        {
+            get
+            {
+                if (_hasFlattenedExportPolicy || _flattenedExportPolicy is not null && _flattenedExportPolicy.Rules is not null && Optional.IsCollectionDefined(_flattenedExportPolicy.Rules))
+                {
+                    return _flattenedExportPolicy;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedExportPolicy = value;
+                _hasFlattenedExportPolicy = value is not null;
+            }
+        }
 
         /// <summary>
         /// Specify the protocol types for the volume. Supported values are NFSv3, NFSv4.1, and CIFS. For SMB volumes, specify CIFS.
@@ -185,11 +202,8 @@ namespace Azure.ResourceManager.NetApp.Models
         {
             get
             {
-                if (ExportPolicy is null)
-                {
-                    ExportPolicy = new VolumePatchPropertiesExportPolicy();
-                }
-                return ExportPolicy.Rules;
+                _flattenedExportPolicy ??= new VolumePatchPropertiesExportPolicy();
+                return _flattenedExportPolicy.Rules;
             }
         }
 

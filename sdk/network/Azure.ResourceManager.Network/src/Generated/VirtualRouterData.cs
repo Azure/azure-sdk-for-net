@@ -17,6 +17,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> VirtualRouter Resource. </summary>
     public partial class VirtualRouterData : NetworkTrackedResourceData
     {
+        private VirtualRouterPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="VirtualRouterData"/>. </summary>
         public VirtualRouterData()
         {
@@ -39,7 +42,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the Virtual Router. </summary>
         [WirePath("properties")]
-        internal VirtualRouterPropertiesFormat Properties { get; set; }
+        internal VirtualRouterPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.VirtualRouterIPs is not null && Optional.IsCollectionDefined(_flattenedProperties.VirtualRouterIPs) || _flattenedProperties.Peerings is not null && Optional.IsCollectionDefined(_flattenedProperties.Peerings)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -55,6 +73,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualRouterPropertiesFormat();
@@ -69,11 +91,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VirtualRouterPropertiesFormat();
-                }
-                return Properties.VirtualRouterIPs;
+                _flattenedProperties ??= new VirtualRouterPropertiesFormat();
+                return _flattenedProperties.VirtualRouterIPs;
             }
         }
 
@@ -83,11 +102,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VirtualRouterPropertiesFormat();
-                }
-                return Properties.Peerings;
+                _flattenedProperties ??= new VirtualRouterPropertiesFormat();
+                return _flattenedProperties.Peerings;
             }
         }
 
@@ -111,6 +127,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualRouterPropertiesFormat();
@@ -129,6 +149,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualRouterPropertiesFormat();

@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.Network.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ConnectivityConfigurationProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="EffectiveConnectivityConfiguration"/>. </summary>
         internal EffectiveConnectivityConfiguration()
@@ -42,7 +44,22 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> Properties of a network manager connectivity configuration. </summary>
         [WirePath("properties")]
-        internal ConnectivityConfigurationProperties Properties { get; }
+        internal ConnectivityConfigurationProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Hubs is not null && Optional.IsCollectionDefined(_flattenedProperties.Hubs) || _flattenedProperties.AppliesToGroups is not null && Optional.IsCollectionDefined(_flattenedProperties.AppliesToGroups)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Effective configuration groups. </summary>
         [WirePath("configurationGroups")]

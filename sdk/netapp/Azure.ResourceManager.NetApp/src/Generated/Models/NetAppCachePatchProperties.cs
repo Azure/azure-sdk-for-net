@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.NetApp.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private NetAppCachePropertiesExportPolicy _flattenedExportPolicy;
+        private bool _hasFlattenedExportPolicy;
 
         /// <summary> Initializes a new instance of <see cref="NetAppCachePatchProperties"/>. </summary>
         public NetAppCachePatchProperties()
@@ -51,7 +53,22 @@ namespace Azure.ResourceManager.NetApp.Models
         public long? Size { get; set; }
 
         /// <summary> Set of export policy rules. </summary>
-        internal NetAppCachePropertiesExportPolicy ExportPolicy { get; set; }
+        internal NetAppCachePropertiesExportPolicy ExportPolicy
+        {
+            get
+            {
+                if (_hasFlattenedExportPolicy || _flattenedExportPolicy is not null && _flattenedExportPolicy.Rules is not null && Optional.IsCollectionDefined(_flattenedExportPolicy.Rules))
+                {
+                    return _flattenedExportPolicy;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedExportPolicy = value;
+                _hasFlattenedExportPolicy = value is not null;
+            }
+        }
 
         /// <summary> Set of supported protocol types, which include NFSv3, NFSv4 and SMB protocol. </summary>
         public IList<NetAppProtocolType> ProtocolTypes { get; }
@@ -76,11 +93,8 @@ namespace Azure.ResourceManager.NetApp.Models
         {
             get
             {
-                if (ExportPolicy is null)
-                {
-                    ExportPolicy = new NetAppCachePropertiesExportPolicy();
-                }
-                return ExportPolicy.Rules;
+                _flattenedExportPolicy ??= new NetAppCachePropertiesExportPolicy();
+                return _flattenedExportPolicy.Rules;
             }
         }
     }

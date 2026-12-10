@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> IPConfiguration in a network interface. </summary>
     public partial class NetworkInterfaceIPConfigurationData : NetworkWritableResourceData
     {
+        private NetworkInterfaceIPConfigurationPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="NetworkInterfaceIPConfigurationData"/>. </summary>
         public NetworkInterfaceIPConfigurationData()
         {
@@ -36,7 +39,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Network interface IP configuration properties. </summary>
         [WirePath("properties")]
-        internal NetworkInterfaceIPConfigurationPropertiesFormat Properties { get; set; }
+        internal NetworkInterfaceIPConfigurationPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.VirtualNetworkTaps is not null && Optional.IsCollectionDefined(_flattenedProperties.VirtualNetworkTaps) || _flattenedProperties.ApplicationGatewayBackendAddressPools is not null && Optional.IsCollectionDefined(_flattenedProperties.ApplicationGatewayBackendAddressPools) || _flattenedProperties.LoadBalancerBackendAddressPools is not null && Optional.IsCollectionDefined(_flattenedProperties.LoadBalancerBackendAddressPools) || _flattenedProperties.LoadBalancerInboundNatRules is not null && Optional.IsCollectionDefined(_flattenedProperties.LoadBalancerInboundNatRules) || _flattenedProperties.ApplicationSecurityGroups is not null && Optional.IsCollectionDefined(_flattenedProperties.ApplicationSecurityGroups)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -48,11 +66,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkInterfaceIPConfigurationPropertiesFormat();
-                }
-                return Properties.VirtualNetworkTaps;
+                _flattenedProperties ??= new NetworkInterfaceIPConfigurationPropertiesFormat();
+                return _flattenedProperties.VirtualNetworkTaps;
             }
         }
 
@@ -62,11 +77,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkInterfaceIPConfigurationPropertiesFormat();
-                }
-                return Properties.ApplicationGatewayBackendAddressPools;
+                _flattenedProperties ??= new NetworkInterfaceIPConfigurationPropertiesFormat();
+                return _flattenedProperties.ApplicationGatewayBackendAddressPools;
             }
         }
 
@@ -76,11 +88,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkInterfaceIPConfigurationPropertiesFormat();
-                }
-                return Properties.LoadBalancerBackendAddressPools;
+                _flattenedProperties ??= new NetworkInterfaceIPConfigurationPropertiesFormat();
+                return _flattenedProperties.LoadBalancerBackendAddressPools;
             }
         }
 
@@ -90,11 +99,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkInterfaceIPConfigurationPropertiesFormat();
-                }
-                return Properties.LoadBalancerInboundNatRules;
+                _flattenedProperties ??= new NetworkInterfaceIPConfigurationPropertiesFormat();
+                return _flattenedProperties.LoadBalancerInboundNatRules;
             }
         }
 
@@ -108,6 +114,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkInterfaceIPConfigurationPropertiesFormat();
@@ -126,6 +136,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkInterfaceIPConfigurationPropertiesFormat();
@@ -144,6 +158,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkInterfaceIPConfigurationPropertiesFormat();
@@ -162,6 +180,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkInterfaceIPConfigurationPropertiesFormat();
@@ -180,6 +202,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkInterfaceIPConfigurationPropertiesFormat();
@@ -198,6 +224,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkInterfaceIPConfigurationPropertiesFormat();
@@ -216,6 +246,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkInterfaceIPConfigurationPropertiesFormat();
@@ -230,11 +264,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkInterfaceIPConfigurationPropertiesFormat();
-                }
-                return Properties.ApplicationSecurityGroups;
+                _flattenedProperties ??= new NetworkInterfaceIPConfigurationPropertiesFormat();
+                return _flattenedProperties.ApplicationSecurityGroups;
             }
         }
 
@@ -268,6 +299,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkInterfaceIPConfigurationPropertiesFormat();

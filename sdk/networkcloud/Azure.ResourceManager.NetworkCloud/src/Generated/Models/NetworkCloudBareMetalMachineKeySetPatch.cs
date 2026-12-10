@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.NetworkCloud.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private BareMetalMachineKeySetPatchProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="NetworkCloudBareMetalMachineKeySetPatch"/>. </summary>
         public NetworkCloudBareMetalMachineKeySetPatch()
@@ -36,7 +38,22 @@ namespace Azure.ResourceManager.NetworkCloud.Models
         }
 
         /// <summary> The list of the resource properties. </summary>
-        internal BareMetalMachineKeySetPatchProperties Properties { get; set; }
+        internal BareMetalMachineKeySetPatchProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.JumpHostsAllowed is not null && Optional.IsCollectionDefined(_flattenedProperties.JumpHostsAllowed) || _flattenedProperties.UserList is not null && Optional.IsCollectionDefined(_flattenedProperties.UserList)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Resource tags. </summary>
         public IDictionary<string, string> Tags { get; }
@@ -50,6 +67,10 @@ namespace Azure.ResourceManager.NetworkCloud.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BareMetalMachineKeySetPatchProperties();
@@ -63,11 +84,8 @@ namespace Azure.ResourceManager.NetworkCloud.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new BareMetalMachineKeySetPatchProperties();
-                }
-                return Properties.JumpHostsAllowed;
+                _flattenedProperties ??= new BareMetalMachineKeySetPatchProperties();
+                return _flattenedProperties.JumpHostsAllowed;
             }
         }
 
@@ -76,11 +94,8 @@ namespace Azure.ResourceManager.NetworkCloud.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new BareMetalMachineKeySetPatchProperties();
-                }
-                return Properties.UserList;
+                _flattenedProperties ??= new BareMetalMachineKeySetPatchProperties();
+                return _flattenedProperties.UserList;
             }
         }
     }

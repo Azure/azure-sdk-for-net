@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.Network
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private RouteMapProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="RouteMapData"/>. </summary>
         public RouteMapData()
@@ -42,7 +44,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the RouteMap resource. </summary>
         [WirePath("properties")]
-        internal RouteMapProperties Properties { get; set; }
+        internal RouteMapProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.AssociatedInboundConnections is not null && Optional.IsCollectionDefined(_flattenedProperties.AssociatedInboundConnections) || _flattenedProperties.AssociatedOutboundConnections is not null && Optional.IsCollectionDefined(_flattenedProperties.AssociatedOutboundConnections) || _flattenedProperties.Rules is not null && Optional.IsCollectionDefined(_flattenedProperties.Rules)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -54,11 +71,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new RouteMapProperties();
-                }
-                return Properties.AssociatedInboundConnections;
+                _flattenedProperties ??= new RouteMapProperties();
+                return _flattenedProperties.AssociatedInboundConnections;
             }
         }
 
@@ -68,11 +82,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new RouteMapProperties();
-                }
-                return Properties.AssociatedOutboundConnections;
+                _flattenedProperties ??= new RouteMapProperties();
+                return _flattenedProperties.AssociatedOutboundConnections;
             }
         }
 
@@ -82,11 +93,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new RouteMapProperties();
-                }
-                return Properties.Rules;
+                _flattenedProperties ??= new RouteMapProperties();
+                return _flattenedProperties.Rules;
             }
         }
 

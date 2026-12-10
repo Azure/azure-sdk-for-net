@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.NetworkCloud.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private L2ServiceLoadBalancerConfiguration _flattenedL2ServiceLoadBalancerConfiguration;
+        private bool _hasFlattenedL2ServiceLoadBalancerConfiguration;
 
         /// <summary> Initializes a new instance of <see cref="KubernetesClusterNetworkConfiguration"/>. </summary>
         /// <param name="cloudServicesNetworkId"> The resource ID of the associated Cloud Services network. </param>
@@ -73,7 +75,22 @@ namespace Azure.ResourceManager.NetworkCloud.Models
         public IPAddress DnsServiceIP { get; set; }
 
         /// <summary> The configuration of the Layer 2 service load balancer for this Kubernetes cluster. A maximum of one service load balancer may be specified, either Layer 2 or BGP. </summary>
-        internal L2ServiceLoadBalancerConfiguration L2ServiceLoadBalancerConfiguration { get; set; }
+        internal L2ServiceLoadBalancerConfiguration L2ServiceLoadBalancerConfiguration
+        {
+            get
+            {
+                if (_hasFlattenedL2ServiceLoadBalancerConfiguration || _flattenedL2ServiceLoadBalancerConfiguration is not null && _flattenedL2ServiceLoadBalancerConfiguration.L2ServiceLoadBalancerIPAddressPools is not null && Optional.IsCollectionDefined(_flattenedL2ServiceLoadBalancerConfiguration.L2ServiceLoadBalancerIPAddressPools))
+                {
+                    return _flattenedL2ServiceLoadBalancerConfiguration;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedL2ServiceLoadBalancerConfiguration = value;
+                _hasFlattenedL2ServiceLoadBalancerConfiguration = value is not null;
+            }
+        }
 
         /// <summary> The CIDR notation IP ranges from which to assign pod IPs. One IPv4 CIDR is expected for single-stack networking. Two CIDRs, one for each IP family (IPv4/IPv6), is expected for dual-stack networking. </summary>
         public IList<string> PodCidrs { get; }
@@ -86,11 +103,8 @@ namespace Azure.ResourceManager.NetworkCloud.Models
         {
             get
             {
-                if (L2ServiceLoadBalancerConfiguration is null)
-                {
-                    L2ServiceLoadBalancerConfiguration = new L2ServiceLoadBalancerConfiguration();
-                }
-                return L2ServiceLoadBalancerConfiguration.L2ServiceLoadBalancerIPAddressPools;
+                _flattenedL2ServiceLoadBalancerConfiguration ??= new L2ServiceLoadBalancerConfiguration();
+                return _flattenedL2ServiceLoadBalancerConfiguration.L2ServiceLoadBalancerIPAddressPools;
             }
         }
     }

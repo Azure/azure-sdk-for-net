@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.Network.Models
     /// <summary> Container network interface child resource. </summary>
     public partial class ContainerNetworkInterface : NetworkResourceData
     {
+        private ContainerNetworkInterfacePropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="ContainerNetworkInterface"/>. </summary>
         public ContainerNetworkInterface()
         {
@@ -36,7 +39,22 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> Container network interface properties. </summary>
         [WirePath("properties")]
-        internal ContainerNetworkInterfacePropertiesFormat Properties { get; set; }
+        internal ContainerNetworkInterfacePropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.IPConfigurations is not null && Optional.IsCollectionDefined(_flattenedProperties.IPConfigurations))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -58,11 +76,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ContainerNetworkInterfacePropertiesFormat();
-                }
-                return Properties.IPConfigurations;
+                _flattenedProperties ??= new ContainerNetworkInterfacePropertiesFormat();
+                return _flattenedProperties.IPConfigurations;
             }
         }
 
@@ -86,6 +101,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ContainerNetworkInterfacePropertiesFormat();

@@ -18,6 +18,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> VirtualHub Resource. </summary>
     public partial class VirtualHubData : NetworkTrackedResourceData
     {
+        private VirtualHubProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="VirtualHubData"/>. </summary>
         public VirtualHubData()
         {
@@ -42,7 +45,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the virtual hub. </summary>
         [WirePath("properties")]
-        internal VirtualHubProperties Properties { get; set; }
+        internal VirtualHubProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.VirtualHubRouteTableV2S is not null && Optional.IsCollectionDefined(_flattenedProperties.VirtualHubRouteTableV2S) || _flattenedProperties.BgpConnections is not null && Optional.IsCollectionDefined(_flattenedProperties.BgpConnections) || _flattenedProperties.IPConfigurations is not null && Optional.IsCollectionDefined(_flattenedProperties.IPConfigurations) || _flattenedProperties.RouteMaps is not null && Optional.IsCollectionDefined(_flattenedProperties.RouteMaps) || _flattenedProperties.VirtualRouterIPs is not null && Optional.IsCollectionDefined(_flattenedProperties.VirtualRouterIPs) || _flattenedProperties.VirtualRouterIpsV6 is not null && Optional.IsCollectionDefined(_flattenedProperties.VirtualRouterIpsV6) || _flattenedProperties.RouteRoutes is not null && Optional.IsCollectionDefined(_flattenedProperties.RouteRoutes)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -62,6 +80,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualHubProperties();
@@ -90,6 +112,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualHubProperties();
@@ -104,11 +130,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VirtualHubProperties();
-                }
-                return Properties.VirtualHubRouteTableV2S;
+                _flattenedProperties ??= new VirtualHubProperties();
+                return _flattenedProperties.VirtualHubRouteTableV2S;
             }
         }
 
@@ -122,6 +145,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualHubProperties();
@@ -146,11 +173,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VirtualHubProperties();
-                }
-                return Properties.BgpConnections;
+                _flattenedProperties ??= new VirtualHubProperties();
+                return _flattenedProperties.BgpConnections;
             }
         }
 
@@ -161,11 +185,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VirtualHubProperties();
-                }
-                return Properties.IPConfigurations;
+                _flattenedProperties ??= new VirtualHubProperties();
+                return _flattenedProperties.IPConfigurations;
             }
         }
 
@@ -175,11 +196,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VirtualHubProperties();
-                }
-                return Properties.RouteMaps;
+                _flattenedProperties ??= new VirtualHubProperties();
+                return _flattenedProperties.RouteMaps;
             }
         }
 
@@ -193,6 +211,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualHubProperties();
@@ -207,11 +229,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VirtualHubProperties();
-                }
-                return Properties.VirtualRouterIPs;
+                _flattenedProperties ??= new VirtualHubProperties();
+                return _flattenedProperties.VirtualRouterIPs;
             }
         }
 
@@ -225,6 +244,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualHubProperties();
@@ -239,11 +262,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VirtualHubProperties();
-                }
-                return Properties.VirtualRouterIpsV6;
+                _flattenedProperties ??= new VirtualHubProperties();
+                return _flattenedProperties.VirtualRouterIpsV6;
             }
         }
 
@@ -257,6 +277,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualHubProperties();
@@ -275,6 +299,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualHubProperties();
@@ -293,6 +321,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualHubProperties();
@@ -311,6 +343,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualHubProperties();
@@ -329,6 +365,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualHubProperties();
@@ -347,6 +387,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualHubProperties();
@@ -365,6 +409,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualHubProperties();
@@ -383,6 +431,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualHubProperties();
@@ -401,6 +453,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualHubProperties();
@@ -419,6 +475,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualHubProperties();

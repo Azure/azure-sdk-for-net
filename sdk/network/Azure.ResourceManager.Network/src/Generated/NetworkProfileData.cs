@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> Network profile resource. </summary>
     public partial class NetworkProfileData : NetworkTrackedResourceData
     {
+        private NetworkProfilePropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="NetworkProfileData"/>. </summary>
         public NetworkProfileData()
         {
@@ -38,7 +41,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Network profile properties. </summary>
         [WirePath("properties")]
-        internal NetworkProfilePropertiesFormat Properties { get; set; }
+        internal NetworkProfilePropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.ContainerNetworkInterfaces is not null && Optional.IsCollectionDefined(_flattenedProperties.ContainerNetworkInterfaces) || _flattenedProperties.ContainerNetworkInterfaceConfigurations is not null && Optional.IsCollectionDefined(_flattenedProperties.ContainerNetworkInterfaceConfigurations)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -50,11 +68,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkProfilePropertiesFormat();
-                }
-                return Properties.ContainerNetworkInterfaces;
+                _flattenedProperties ??= new NetworkProfilePropertiesFormat();
+                return _flattenedProperties.ContainerNetworkInterfaces;
             }
         }
 
@@ -64,11 +79,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkProfilePropertiesFormat();
-                }
-                return Properties.ContainerNetworkInterfaceConfigurations;
+                _flattenedProperties ??= new NetworkProfilePropertiesFormat();
+                return _flattenedProperties.ContainerNetworkInterfaceConfigurations;
             }
         }
 

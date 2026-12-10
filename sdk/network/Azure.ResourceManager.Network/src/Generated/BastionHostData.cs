@@ -17,6 +17,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> Bastion Host resource. </summary>
     public partial class BastionHostData : NetworkTrackedResourceData
     {
+        private BastionHostPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="BastionHostData"/>. </summary>
         public BastionHostData()
         {
@@ -46,7 +49,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Represents the bastion host resource. </summary>
         [WirePath("properties")]
-        internal BastionHostPropertiesFormat Properties { get; set; }
+        internal BastionHostPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.IPConfigurations is not null && Optional.IsCollectionDefined(_flattenedProperties.IPConfigurations) || _flattenedProperties.NetworkAclsIPRules is not null && Optional.IsCollectionDefined(_flattenedProperties.NetworkAclsIPRules)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A list of availability zones denoting where the resource needs to come from. </summary>
         [WirePath("zones")]
@@ -70,11 +88,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new BastionHostPropertiesFormat();
-                }
-                return Properties.IPConfigurations;
+                _flattenedProperties ??= new BastionHostPropertiesFormat();
+                return _flattenedProperties.IPConfigurations;
             }
         }
 
@@ -88,6 +103,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BastionHostPropertiesFormat();
@@ -116,6 +135,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BastionHostPropertiesFormat();
@@ -134,6 +157,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BastionHostPropertiesFormat();
@@ -152,6 +179,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BastionHostPropertiesFormat();
@@ -170,6 +201,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BastionHostPropertiesFormat();
@@ -188,6 +223,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BastionHostPropertiesFormat();
@@ -206,6 +245,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BastionHostPropertiesFormat();
@@ -224,6 +267,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BastionHostPropertiesFormat();
@@ -242,6 +289,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BastionHostPropertiesFormat();
@@ -260,6 +311,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BastionHostPropertiesFormat();
@@ -278,6 +333,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BastionHostPropertiesFormat();
@@ -296,6 +355,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BastionHostPropertiesFormat();
@@ -310,11 +373,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new BastionHostPropertiesFormat();
-                }
-                return Properties.NetworkAclsIPRules;
+                _flattenedProperties ??= new BastionHostPropertiesFormat();
+                return _flattenedProperties.NetworkAclsIPRules;
             }
         }
 

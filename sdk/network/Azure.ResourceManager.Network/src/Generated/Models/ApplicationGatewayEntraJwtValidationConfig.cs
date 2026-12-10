@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.Network.Models
     /// <summary> Entra JWT Validation Configuration of an application gateway. </summary>
     public partial class ApplicationGatewayEntraJwtValidationConfig : NetworkResourceData
     {
+        private ApplicationGatewayEntraJWTValidationConfigPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="ApplicationGatewayEntraJwtValidationConfig"/>. </summary>
         public ApplicationGatewayEntraJwtValidationConfig()
         {
@@ -36,7 +39,22 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> Properties of the application gateway entra jwt validation configuration. </summary>
         [WirePath("properties")]
-        internal ApplicationGatewayEntraJWTValidationConfigPropertiesFormat Properties { get; set; }
+        internal ApplicationGatewayEntraJWTValidationConfigPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Audiences is not null && Optional.IsCollectionDefined(_flattenedProperties.Audiences))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -52,6 +70,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationGatewayEntraJWTValidationConfigPropertiesFormat();
@@ -70,6 +92,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationGatewayEntraJWTValidationConfigPropertiesFormat();
@@ -88,6 +114,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationGatewayEntraJWTValidationConfigPropertiesFormat();
@@ -102,11 +132,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ApplicationGatewayEntraJWTValidationConfigPropertiesFormat();
-                }
-                return Properties.Audiences;
+                _flattenedProperties ??= new ApplicationGatewayEntraJWTValidationConfigPropertiesFormat();
+                return _flattenedProperties.Audiences;
             }
         }
 

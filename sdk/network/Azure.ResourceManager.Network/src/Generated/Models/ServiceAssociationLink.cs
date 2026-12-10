@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.Network.Models
     /// <summary> ServiceAssociationLink resource. </summary>
     public partial class ServiceAssociationLink : NetworkResourceData
     {
+        private ServiceAssociationLinkPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="ServiceAssociationLink"/>. </summary>
         public ServiceAssociationLink()
         {
@@ -36,7 +39,22 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> Resource navigation link properties format. </summary>
         [WirePath("properties")]
-        internal ServiceAssociationLinkPropertiesFormat Properties { get; set; }
+        internal ServiceAssociationLinkPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Locations is not null && Optional.IsCollectionDefined(_flattenedProperties.Locations))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -52,6 +70,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceAssociationLinkPropertiesFormat();
@@ -70,6 +92,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceAssociationLinkPropertiesFormat();
@@ -98,6 +124,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceAssociationLinkPropertiesFormat();
@@ -112,11 +142,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ServiceAssociationLinkPropertiesFormat();
-                }
-                return Properties.Locations;
+                _flattenedProperties ??= new ServiceAssociationLinkPropertiesFormat();
+                return _flattenedProperties.Locations;
             }
         }
     }

@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.Network.Models
     /// <summary> PrivateLinkServiceConnection resource. </summary>
     public partial class NetworkPrivateLinkServiceConnection : NetworkResourceData
     {
+        private PrivateLinkServiceConnectionProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="NetworkPrivateLinkServiceConnection"/>. </summary>
         public NetworkPrivateLinkServiceConnection()
         {
@@ -36,7 +39,22 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> Properties of the private link service connection. </summary>
         [WirePath("properties")]
-        internal PrivateLinkServiceConnectionProperties Properties { get; set; }
+        internal PrivateLinkServiceConnectionProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.GroupIds is not null && Optional.IsCollectionDefined(_flattenedProperties.GroupIds))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -62,6 +80,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PrivateLinkServiceConnectionProperties();
@@ -76,11 +98,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PrivateLinkServiceConnectionProperties();
-                }
-                return Properties.GroupIds;
+                _flattenedProperties ??= new PrivateLinkServiceConnectionProperties();
+                return _flattenedProperties.GroupIds;
             }
         }
 
@@ -94,6 +113,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PrivateLinkServiceConnectionProperties();
@@ -112,6 +135,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PrivateLinkServiceConnectionProperties();
@@ -130,6 +157,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PrivateLinkServiceConnectionProperties();

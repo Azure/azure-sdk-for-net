@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.NotificationHubs.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private PublicInternetAuthorizationRule _flattenedPublicNetworkRule;
+        private bool _hasFlattenedPublicNetworkRule;
 
         /// <summary> Initializes a new instance of <see cref="NotificationHubNetworkAcls"/>. </summary>
         public NotificationHubNetworkAcls()
@@ -38,18 +40,30 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         public IList<NotificationHubIPRule> IPRules { get; }
 
         /// <summary> A default (public Internet) network authorization rule, which contains rights if no other network rule matches. </summary>
-        internal PublicInternetAuthorizationRule PublicNetworkRule { get; set; }
+        internal PublicInternetAuthorizationRule PublicNetworkRule
+        {
+            get
+            {
+                if (_hasFlattenedPublicNetworkRule || _flattenedPublicNetworkRule is not null && _flattenedPublicNetworkRule.AccessRights is not null && Optional.IsCollectionDefined(_flattenedPublicNetworkRule.AccessRights))
+                {
+                    return _flattenedPublicNetworkRule;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedPublicNetworkRule = value;
+                _hasFlattenedPublicNetworkRule = value is not null;
+            }
+        }
 
         /// <summary> List of access rights. </summary>
         public IList<AuthorizationRuleAccessRightExt> PublicNetworkRuleAccessRights
         {
             get
             {
-                if (PublicNetworkRule is null)
-                {
-                    PublicNetworkRule = new PublicInternetAuthorizationRule();
-                }
-                return PublicNetworkRule.AccessRights;
+                _flattenedPublicNetworkRule ??= new PublicInternetAuthorizationRule();
+                return _flattenedPublicNetworkRule.AccessRights;
             }
         }
     }

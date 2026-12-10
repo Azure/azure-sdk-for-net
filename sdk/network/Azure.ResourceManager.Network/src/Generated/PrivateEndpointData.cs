@@ -17,6 +17,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> Private endpoint resource. </summary>
     public partial class PrivateEndpointData : NetworkTrackedResourceData
     {
+        private PrivateEndpointProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="PrivateEndpointData"/>. </summary>
         public PrivateEndpointData()
         {
@@ -41,7 +44,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the private endpoint. </summary>
         [WirePath("properties")]
-        internal PrivateEndpointProperties Properties { get; set; }
+        internal PrivateEndpointProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.NetworkInterfaces is not null && Optional.IsCollectionDefined(_flattenedProperties.NetworkInterfaces) || _flattenedProperties.PrivateLinkServiceConnections is not null && Optional.IsCollectionDefined(_flattenedProperties.PrivateLinkServiceConnections) || _flattenedProperties.ManualPrivateLinkServiceConnections is not null && Optional.IsCollectionDefined(_flattenedProperties.ManualPrivateLinkServiceConnections) || _flattenedProperties.CustomDnsConfigs is not null && Optional.IsCollectionDefined(_flattenedProperties.CustomDnsConfigs) || _flattenedProperties.ApplicationSecurityGroups is not null && Optional.IsCollectionDefined(_flattenedProperties.ApplicationSecurityGroups) || _flattenedProperties.IPConfigurations is not null && Optional.IsCollectionDefined(_flattenedProperties.IPConfigurations)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The extended location of the load balancer. </summary>
         [WirePath("extendedLocation")]
@@ -61,6 +79,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PrivateEndpointProperties();
@@ -75,11 +97,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PrivateEndpointProperties();
-                }
-                return Properties.NetworkInterfaces;
+                _flattenedProperties ??= new PrivateEndpointProperties();
+                return _flattenedProperties.NetworkInterfaces;
             }
         }
 
@@ -103,6 +122,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PrivateEndpointProperties();
@@ -117,11 +140,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PrivateEndpointProperties();
-                }
-                return Properties.PrivateLinkServiceConnections;
+                _flattenedProperties ??= new PrivateEndpointProperties();
+                return _flattenedProperties.PrivateLinkServiceConnections;
             }
         }
 
@@ -131,11 +151,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PrivateEndpointProperties();
-                }
-                return Properties.ManualPrivateLinkServiceConnections;
+                _flattenedProperties ??= new PrivateEndpointProperties();
+                return _flattenedProperties.ManualPrivateLinkServiceConnections;
             }
         }
 
@@ -145,11 +162,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PrivateEndpointProperties();
-                }
-                return Properties.CustomDnsConfigs;
+                _flattenedProperties ??= new PrivateEndpointProperties();
+                return _flattenedProperties.CustomDnsConfigs;
             }
         }
 
@@ -159,11 +173,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PrivateEndpointProperties();
-                }
-                return Properties.ApplicationSecurityGroups;
+                _flattenedProperties ??= new PrivateEndpointProperties();
+                return _flattenedProperties.ApplicationSecurityGroups;
             }
         }
 
@@ -173,11 +184,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PrivateEndpointProperties();
-                }
-                return Properties.IPConfigurations;
+                _flattenedProperties ??= new PrivateEndpointProperties();
+                return _flattenedProperties.IPConfigurations;
             }
         }
 
@@ -191,6 +199,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PrivateEndpointProperties();
@@ -209,6 +221,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PrivateEndpointProperties();

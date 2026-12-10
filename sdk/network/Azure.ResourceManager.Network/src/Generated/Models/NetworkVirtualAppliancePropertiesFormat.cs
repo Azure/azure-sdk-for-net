@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.Network.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private NetworkVirtualAppliancePropertiesFormatNetworkProfile _flattenedNetworkProfile;
+        private bool _hasFlattenedNetworkProfile;
 
         /// <summary> Initializes a new instance of <see cref="NetworkVirtualAppliancePropertiesFormat"/>. </summary>
         public NetworkVirtualAppliancePropertiesFormat()
@@ -140,7 +142,22 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> Network Profile containing configurations for Public and Private NIC. </summary>
         [WirePath("networkProfile")]
-        internal NetworkVirtualAppliancePropertiesFormatNetworkProfile NetworkProfile { get; set; }
+        internal NetworkVirtualAppliancePropertiesFormatNetworkProfile NetworkProfile
+        {
+            get
+            {
+                if (_hasFlattenedNetworkProfile || _flattenedNetworkProfile is not null && _flattenedNetworkProfile.NetworkInterfaceConfigurations is not null && Optional.IsCollectionDefined(_flattenedNetworkProfile.NetworkInterfaceConfigurations))
+                {
+                    return _flattenedNetworkProfile;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedNetworkProfile = value;
+                _hasFlattenedNetworkProfile = value is not null;
+            }
+        }
 
         /// <summary> Details required for Additional Network Interface. This property is not compatible with the NVA deployed in VNets. </summary>
         [WirePath("additionalNics")]
@@ -222,11 +239,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                if (NetworkProfile is null)
-                {
-                    NetworkProfile = new NetworkVirtualAppliancePropertiesFormatNetworkProfile();
-                }
-                return NetworkProfile.NetworkInterfaceConfigurations;
+                _flattenedNetworkProfile ??= new NetworkVirtualAppliancePropertiesFormatNetworkProfile();
+                return _flattenedNetworkProfile.NetworkInterfaceConfigurations;
             }
         }
     }

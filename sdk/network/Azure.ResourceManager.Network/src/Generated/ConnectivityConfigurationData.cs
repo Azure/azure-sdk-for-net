@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.Network
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ConnectivityConfigurationProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ConnectivityConfigurationData"/>. </summary>
         public ConnectivityConfigurationData()
@@ -42,7 +44,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of a network manager connectivity configuration. </summary>
         [WirePath("properties")]
-        internal ConnectivityConfigurationProperties Properties { get; set; }
+        internal ConnectivityConfigurationProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Hubs is not null && Optional.IsCollectionDefined(_flattenedProperties.Hubs) || _flattenedProperties.AppliesToGroups is not null && Optional.IsCollectionDefined(_flattenedProperties.AppliesToGroups)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -58,6 +75,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ConnectivityConfigurationProperties();
@@ -78,6 +99,13 @@ namespace Azure.ResourceManager.Network
             {
                 if (value.HasValue)
                 {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
+                if (value.HasValue)
+                {
                     if (Properties is null)
                     {
                         Properties = new ConnectivityConfigurationProperties();
@@ -93,11 +121,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ConnectivityConfigurationProperties();
-                }
-                return Properties.Hubs;
+                _flattenedProperties ??= new ConnectivityConfigurationProperties();
+                return _flattenedProperties.Hubs;
             }
         }
 
@@ -111,6 +136,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ConnectivityConfigurationProperties();
@@ -129,6 +158,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ConnectivityConfigurationProperties();
@@ -143,11 +176,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ConnectivityConfigurationProperties();
-                }
-                return Properties.AppliesToGroups;
+                _flattenedProperties ??= new ConnectivityConfigurationProperties();
+                return _flattenedProperties.AppliesToGroups;
             }
         }
 
@@ -171,6 +201,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ConnectivityConfigurationProperties();

@@ -17,6 +17,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> Frontend IP address of the load balancer. </summary>
     public partial class FrontendIPConfigurationData : NetworkResourceData
     {
+        private FrontendIPConfigurationPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="FrontendIPConfigurationData"/>. </summary>
         public FrontendIPConfigurationData()
         {
@@ -40,7 +43,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the load balancer probe. </summary>
         [WirePath("properties")]
-        internal FrontendIPConfigurationPropertiesFormat Properties { get; set; }
+        internal FrontendIPConfigurationPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.InboundNatRules is not null && Optional.IsCollectionDefined(_flattenedProperties.InboundNatRules) || _flattenedProperties.InboundNatPools is not null && Optional.IsCollectionDefined(_flattenedProperties.InboundNatPools) || _flattenedProperties.OutboundRules is not null && Optional.IsCollectionDefined(_flattenedProperties.OutboundRules) || _flattenedProperties.LoadBalancingRules is not null && Optional.IsCollectionDefined(_flattenedProperties.LoadBalancingRules)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -56,11 +74,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new FrontendIPConfigurationPropertiesFormat();
-                }
-                return Properties.InboundNatRules;
+                _flattenedProperties ??= new FrontendIPConfigurationPropertiesFormat();
+                return _flattenedProperties.InboundNatRules;
             }
         }
 
@@ -70,11 +85,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new FrontendIPConfigurationPropertiesFormat();
-                }
-                return Properties.InboundNatPools;
+                _flattenedProperties ??= new FrontendIPConfigurationPropertiesFormat();
+                return _flattenedProperties.InboundNatPools;
             }
         }
 
@@ -84,11 +96,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new FrontendIPConfigurationPropertiesFormat();
-                }
-                return Properties.OutboundRules;
+                _flattenedProperties ??= new FrontendIPConfigurationPropertiesFormat();
+                return _flattenedProperties.OutboundRules;
             }
         }
 
@@ -98,11 +107,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new FrontendIPConfigurationPropertiesFormat();
-                }
-                return Properties.LoadBalancingRules;
+                _flattenedProperties ??= new FrontendIPConfigurationPropertiesFormat();
+                return _flattenedProperties.LoadBalancingRules;
             }
         }
 
@@ -116,6 +122,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FrontendIPConfigurationPropertiesFormat();
@@ -134,6 +144,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FrontendIPConfigurationPropertiesFormat();
@@ -152,6 +166,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FrontendIPConfigurationPropertiesFormat();
@@ -170,6 +188,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FrontendIPConfigurationPropertiesFormat();
@@ -188,6 +210,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FrontendIPConfigurationPropertiesFormat();
@@ -216,6 +242,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FrontendIPConfigurationPropertiesFormat();
@@ -234,6 +264,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FrontendIPConfigurationPropertiesFormat();
@@ -252,6 +286,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FrontendIPConfigurationPropertiesFormat();
@@ -270,6 +308,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FrontendIPConfigurationPropertiesFormat();

@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.Network.Models
     /// <summary> Listener of an application gateway. </summary>
     public partial class ApplicationGatewayListener : NetworkResourceData
     {
+        private ApplicationGatewayListenerPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="ApplicationGatewayListener"/>. </summary>
         public ApplicationGatewayListener()
         {
@@ -36,7 +39,22 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> Properties of the application gateway listener. </summary>
         [WirePath("properties")]
-        internal ApplicationGatewayListenerPropertiesFormat Properties { get; set; }
+        internal ApplicationGatewayListenerPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.HostNames is not null && Optional.IsCollectionDefined(_flattenedProperties.HostNames))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -52,6 +70,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationGatewayListenerPropertiesFormat();
@@ -76,11 +98,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ApplicationGatewayListenerPropertiesFormat();
-                }
-                return Properties.HostNames;
+                _flattenedProperties ??= new ApplicationGatewayListenerPropertiesFormat();
+                return _flattenedProperties.HostNames;
             }
         }
 
@@ -94,6 +113,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationGatewayListenerPropertiesFormat();
@@ -112,6 +135,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationGatewayListenerPropertiesFormat();
@@ -130,6 +157,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationGatewayListenerPropertiesFormat();
@@ -148,6 +179,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationGatewayListenerPropertiesFormat();

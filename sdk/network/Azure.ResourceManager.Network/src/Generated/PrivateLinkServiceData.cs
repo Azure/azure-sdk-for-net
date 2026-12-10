@@ -17,6 +17,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> Private link service resource. </summary>
     public partial class PrivateLinkServiceData : NetworkTrackedResourceData
     {
+        private PrivateLinkServiceProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="PrivateLinkServiceData"/>. </summary>
         public PrivateLinkServiceData()
         {
@@ -41,7 +44,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the private link service. </summary>
         [WirePath("properties")]
-        internal PrivateLinkServiceProperties Properties { get; set; }
+        internal PrivateLinkServiceProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.LoadBalancerFrontendIPConfigurations is not null && Optional.IsCollectionDefined(_flattenedProperties.LoadBalancerFrontendIPConfigurations) || _flattenedProperties.IPConfigurations is not null && Optional.IsCollectionDefined(_flattenedProperties.IPConfigurations) || _flattenedProperties.NetworkInterfaces is not null && Optional.IsCollectionDefined(_flattenedProperties.NetworkInterfaces) || _flattenedProperties.PrivateEndpointConnections is not null && Optional.IsCollectionDefined(_flattenedProperties.PrivateEndpointConnections) || _flattenedProperties.Fqdns is not null && Optional.IsCollectionDefined(_flattenedProperties.Fqdns) || _flattenedProperties.VisibilitySubscriptions is not null && Optional.IsCollectionDefined(_flattenedProperties.VisibilitySubscriptions) || _flattenedProperties.AutoApprovalSubscriptions is not null && Optional.IsCollectionDefined(_flattenedProperties.AutoApprovalSubscriptions)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The extended location of the load balancer. </summary>
         [WirePath("extendedLocation")]
@@ -57,11 +75,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PrivateLinkServiceProperties();
-                }
-                return Properties.LoadBalancerFrontendIPConfigurations;
+                _flattenedProperties ??= new PrivateLinkServiceProperties();
+                return _flattenedProperties.LoadBalancerFrontendIPConfigurations;
             }
         }
 
@@ -71,11 +86,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PrivateLinkServiceProperties();
-                }
-                return Properties.IPConfigurations;
+                _flattenedProperties ??= new PrivateLinkServiceProperties();
+                return _flattenedProperties.IPConfigurations;
             }
         }
 
@@ -89,6 +101,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PrivateLinkServiceProperties();
@@ -107,6 +123,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PrivateLinkServiceProperties();
@@ -121,11 +141,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PrivateLinkServiceProperties();
-                }
-                return Properties.NetworkInterfaces;
+                _flattenedProperties ??= new PrivateLinkServiceProperties();
+                return _flattenedProperties.NetworkInterfaces;
             }
         }
 
@@ -145,11 +162,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PrivateLinkServiceProperties();
-                }
-                return Properties.PrivateEndpointConnections;
+                _flattenedProperties ??= new PrivateLinkServiceProperties();
+                return _flattenedProperties.PrivateEndpointConnections;
             }
         }
 
@@ -159,11 +173,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PrivateLinkServiceProperties();
-                }
-                return Properties.Fqdns;
+                _flattenedProperties ??= new PrivateLinkServiceProperties();
+                return _flattenedProperties.Fqdns;
             }
         }
 
@@ -187,6 +198,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PrivateLinkServiceProperties();
@@ -201,11 +216,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PrivateLinkServiceProperties();
-                }
-                return Properties.VisibilitySubscriptions;
+                _flattenedProperties ??= new PrivateLinkServiceProperties();
+                return _flattenedProperties.VisibilitySubscriptions;
             }
         }
 
@@ -215,11 +227,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PrivateLinkServiceProperties();
-                }
-                return Properties.AutoApprovalSubscriptions;
+                _flattenedProperties ??= new PrivateLinkServiceProperties();
+                return _flattenedProperties.AutoApprovalSubscriptions;
             }
         }
     }

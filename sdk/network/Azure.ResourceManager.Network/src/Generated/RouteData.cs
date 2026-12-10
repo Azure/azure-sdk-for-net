@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> Route resource. </summary>
     public partial class RouteData : NetworkWritableResourceData
     {
+        private RoutePropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="RouteData"/>. </summary>
         public RouteData()
         {
@@ -36,7 +39,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the route. </summary>
         [WirePath("properties")]
-        internal RoutePropertiesFormat Properties { get; set; }
+        internal RoutePropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.NextHopIPAddresses is not null && Optional.IsCollectionDefined(_flattenedProperties.NextHopIPAddresses))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -52,6 +70,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RoutePropertiesFormat();
@@ -70,6 +92,13 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (value.HasValue)
+                {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
                 if (value.HasValue)
                 {
                     if (Properties is null)
@@ -91,6 +120,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RoutePropertiesFormat();
@@ -115,11 +148,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new RoutePropertiesFormat();
-                }
-                return Properties.NextHopIPAddresses;
+                _flattenedProperties ??= new RoutePropertiesFormat();
+                return _flattenedProperties.NextHopIPAddresses;
             }
         }
     }

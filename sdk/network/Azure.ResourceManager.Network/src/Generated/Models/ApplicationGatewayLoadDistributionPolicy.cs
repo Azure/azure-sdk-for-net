@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.Network.Models
     /// <summary> Load Distribution Policy of an application gateway. </summary>
     public partial class ApplicationGatewayLoadDistributionPolicy : NetworkResourceData
     {
+        private ApplicationGatewayLoadDistributionPolicyPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="ApplicationGatewayLoadDistributionPolicy"/>. </summary>
         public ApplicationGatewayLoadDistributionPolicy()
         {
@@ -36,7 +39,22 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> Properties of the application gateway load distribution policy. </summary>
         [WirePath("properties")]
-        internal ApplicationGatewayLoadDistributionPolicyPropertiesFormat Properties { get; set; }
+        internal ApplicationGatewayLoadDistributionPolicyPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.LoadDistributionTargets is not null && Optional.IsCollectionDefined(_flattenedProperties.LoadDistributionTargets))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -48,11 +66,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ApplicationGatewayLoadDistributionPolicyPropertiesFormat();
-                }
-                return Properties.LoadDistributionTargets;
+                _flattenedProperties ??= new ApplicationGatewayLoadDistributionPolicyPropertiesFormat();
+                return _flattenedProperties.LoadDistributionTargets;
             }
         }
 
@@ -66,6 +81,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationGatewayLoadDistributionPolicyPropertiesFormat();

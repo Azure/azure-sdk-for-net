@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> Service Endpoint policy definitions. </summary>
     public partial class ServiceEndpointPolicyDefinitionData : NetworkResourceData
     {
+        private ServiceEndpointPolicyDefinitionPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="ServiceEndpointPolicyDefinitionData"/>. </summary>
         public ServiceEndpointPolicyDefinitionData()
         {
@@ -36,7 +39,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the service endpoint policy definition. </summary>
         [WirePath("properties")]
-        internal ServiceEndpointPolicyDefinitionPropertiesFormat Properties { get; set; }
+        internal ServiceEndpointPolicyDefinitionPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.ServiceResources is not null && Optional.IsCollectionDefined(_flattenedProperties.ServiceResources))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -52,6 +70,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceEndpointPolicyDefinitionPropertiesFormat();
@@ -70,6 +92,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceEndpointPolicyDefinitionPropertiesFormat();
@@ -84,11 +110,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ServiceEndpointPolicyDefinitionPropertiesFormat();
-                }
-                return Properties.ServiceResources;
+                _flattenedProperties ??= new ServiceEndpointPolicyDefinitionPropertiesFormat();
+                return _flattenedProperties.ServiceResources;
             }
         }
 

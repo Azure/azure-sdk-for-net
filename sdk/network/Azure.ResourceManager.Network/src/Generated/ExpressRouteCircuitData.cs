@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> ExpressRouteCircuit resource. </summary>
     public partial class ExpressRouteCircuitData : NetworkTrackedResourceData
     {
+        private ExpressRouteCircuitPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="ExpressRouteCircuitData"/>. </summary>
         public ExpressRouteCircuitData()
         {
@@ -40,7 +43,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the express route circuit. </summary>
         [WirePath("properties")]
-        internal ExpressRouteCircuitPropertiesFormat Properties { get; set; }
+        internal ExpressRouteCircuitPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Authorizations is not null && Optional.IsCollectionDefined(_flattenedProperties.Authorizations) || _flattenedProperties.Peerings is not null && Optional.IsCollectionDefined(_flattenedProperties.Peerings)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -60,6 +78,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExpressRouteCircuitPropertiesFormat();
@@ -78,6 +100,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExpressRouteCircuitPropertiesFormat();
@@ -96,6 +122,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExpressRouteCircuitPropertiesFormat();
@@ -110,11 +140,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ExpressRouteCircuitPropertiesFormat();
-                }
-                return Properties.Authorizations;
+                _flattenedProperties ??= new ExpressRouteCircuitPropertiesFormat();
+                return _flattenedProperties.Authorizations;
             }
         }
 
@@ -124,11 +151,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ExpressRouteCircuitPropertiesFormat();
-                }
-                return Properties.Peerings;
+                _flattenedProperties ??= new ExpressRouteCircuitPropertiesFormat();
+                return _flattenedProperties.Peerings;
             }
         }
 
@@ -142,6 +166,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExpressRouteCircuitPropertiesFormat();
@@ -160,6 +188,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExpressRouteCircuitPropertiesFormat();
@@ -178,6 +210,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExpressRouteCircuitPropertiesFormat();
@@ -196,6 +232,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExpressRouteCircuitPropertiesFormat();
@@ -234,6 +274,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExpressRouteCircuitPropertiesFormat();
@@ -252,6 +296,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExpressRouteCircuitPropertiesFormat();
@@ -280,6 +328,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExpressRouteCircuitPropertiesFormat();
@@ -298,6 +350,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExpressRouteCircuitPropertiesFormat();
@@ -316,6 +372,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExpressRouteCircuitPropertiesFormat();
@@ -344,6 +404,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExpressRouteCircuitPropertiesFormat();
@@ -362,6 +426,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExpressRouteCircuitPropertiesFormat();
@@ -380,6 +448,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExpressRouteCircuitPropertiesFormat();

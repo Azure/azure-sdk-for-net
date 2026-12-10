@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> ExpressRoute gateway resource. </summary>
     public partial class ExpressRouteGatewayData : NetworkTrackedResourceData
     {
+        private ExpressRouteGatewayProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="ExpressRouteGatewayData"/>. </summary>
         public ExpressRouteGatewayData()
         {
@@ -38,7 +41,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the express route gateway. </summary>
         [WirePath("properties")]
-        internal ExpressRouteGatewayProperties Properties { get; set; }
+        internal ExpressRouteGatewayProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.ExpressRouteConnectionList is not null && Optional.IsCollectionDefined(_flattenedProperties.ExpressRouteConnectionList))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -50,11 +68,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ExpressRouteGatewayProperties();
-                }
-                return Properties.ExpressRouteConnectionList;
+                _flattenedProperties ??= new ExpressRouteGatewayProperties();
+                return _flattenedProperties.ExpressRouteConnectionList;
             }
         }
 
@@ -78,6 +93,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExpressRouteGatewayProperties();
@@ -96,6 +115,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExpressRouteGatewayProperties();
@@ -114,6 +137,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExpressRouteGatewayProperties();

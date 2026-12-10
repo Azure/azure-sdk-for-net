@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.NetworkCloud;
 
 namespace Azure.ResourceManager.NetworkCloud.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.NetworkCloud.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AdministratorConfigurationPatch _flattenedAdministratorConfiguration;
+        private bool _hasFlattenedAdministratorConfiguration;
 
         /// <summary> Initializes a new instance of <see cref="KubernetesClusterPatchProperties"/>. </summary>
         public KubernetesClusterPatchProperties()
@@ -35,7 +38,22 @@ namespace Azure.ResourceManager.NetworkCloud.Models
         }
 
         /// <summary> The configuration of the default administrator credentials. </summary>
-        internal AdministratorConfigurationPatch AdministratorConfiguration { get; set; }
+        internal AdministratorConfigurationPatch AdministratorConfiguration
+        {
+            get
+            {
+                if (_hasFlattenedAdministratorConfiguration || _flattenedAdministratorConfiguration is not null && _flattenedAdministratorConfiguration.SshPublicKeys is not null && Optional.IsCollectionDefined(_flattenedAdministratorConfiguration.SshPublicKeys))
+                {
+                    return _flattenedAdministratorConfiguration;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedAdministratorConfiguration = value;
+                _hasFlattenedAdministratorConfiguration = value is not null;
+            }
+        }
 
         /// <summary> The defining characteristics of the control plane that can be patched for this Kubernetes cluster. </summary>
         public ControlPlaneNodePatchConfiguration ControlPlaneNodeConfiguration { get; set; }
@@ -48,11 +66,8 @@ namespace Azure.ResourceManager.NetworkCloud.Models
         {
             get
             {
-                if (AdministratorConfiguration is null)
-                {
-                    AdministratorConfiguration = new AdministratorConfigurationPatch();
-                }
-                return AdministratorConfiguration.SshPublicKeys;
+                _flattenedAdministratorConfiguration ??= new AdministratorConfigurationPatch();
+                return _flattenedAdministratorConfiguration.SshPublicKeys;
             }
         }
     }

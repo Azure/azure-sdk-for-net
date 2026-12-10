@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.Nginx;
 
 namespace Azure.ResourceManager.Nginx.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.Nginx.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private NginxDeploymentWafPolicyAnalysisData _flattenedData;
+        private bool _hasFlattenedData;
 
         /// <summary> Initializes a new instance of <see cref="NginxDeploymentWafPolicyAnalysisResult"/>. </summary>
         internal NginxDeploymentWafPolicyAnalysisResult()
@@ -36,14 +39,30 @@ namespace Azure.ResourceManager.Nginx.Models
         public string Status { get; }
 
         /// <summary> The analysis data containing errors. </summary>
-        internal NginxDeploymentWafPolicyAnalysisData Data { get; }
+        internal NginxDeploymentWafPolicyAnalysisData Data
+        {
+            get
+            {
+                if (_hasFlattenedData || _flattenedData is not null && _flattenedData.Errors is not null && Optional.IsCollectionDefined(_flattenedData.Errors))
+                {
+                    return _flattenedData;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedData = value;
+                _hasFlattenedData = value is not null;
+            }
+        }
 
         /// <summary> List of errors found during analysis. </summary>
         public IList<NginxDeploymentWafPolicyError> DataErrors
         {
             get
             {
-                return Data is null ? default : Data.Errors;
+                _flattenedData ??= new NginxDeploymentWafPolicyAnalysisData();
+                return _flattenedData.Errors;
             }
         }
     }

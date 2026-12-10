@@ -17,6 +17,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> A network interface in a resource group. </summary>
     public partial class NetworkInterfaceData : NetworkTrackedResourceData
     {
+        private NetworkInterfacePropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="NetworkInterfaceData"/>. </summary>
         public NetworkInterfaceData()
         {
@@ -41,7 +44,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the network interface. </summary>
         [WirePath("properties")]
-        internal NetworkInterfacePropertiesFormat Properties { get; set; }
+        internal NetworkInterfacePropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.IPConfigurations is not null && Optional.IsCollectionDefined(_flattenedProperties.IPConfigurations) || _flattenedProperties.TapConfigurations is not null && Optional.IsCollectionDefined(_flattenedProperties.TapConfigurations) || _flattenedProperties.HostedWorkloads is not null && Optional.IsCollectionDefined(_flattenedProperties.HostedWorkloads)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The extended location of the network interface. </summary>
         [WirePath("extendedLocation")]
@@ -61,6 +79,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkInterfacePropertiesFormat();
@@ -85,11 +107,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkInterfacePropertiesFormat();
-                }
-                return Properties.IPConfigurations;
+                _flattenedProperties ??= new NetworkInterfacePropertiesFormat();
+                return _flattenedProperties.IPConfigurations;
             }
         }
 
@@ -99,11 +118,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkInterfacePropertiesFormat();
-                }
-                return Properties.TapConfigurations;
+                _flattenedProperties ??= new NetworkInterfacePropertiesFormat();
+                return _flattenedProperties.TapConfigurations;
             }
         }
 
@@ -117,6 +133,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkInterfacePropertiesFormat();
@@ -145,6 +165,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkInterfacePropertiesFormat();
@@ -193,6 +217,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkInterfacePropertiesFormat();
@@ -211,6 +239,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkInterfacePropertiesFormat();
@@ -229,6 +261,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkInterfacePropertiesFormat();
@@ -243,11 +279,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkInterfacePropertiesFormat();
-                }
-                return Properties.HostedWorkloads;
+                _flattenedProperties ??= new NetworkInterfacePropertiesFormat();
+                return _flattenedProperties.HostedWorkloads;
             }
         }
 
@@ -281,6 +314,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkInterfacePropertiesFormat();
@@ -299,6 +336,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkInterfacePropertiesFormat();
@@ -317,6 +358,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkInterfacePropertiesFormat();
@@ -335,6 +380,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkInterfacePropertiesFormat();
@@ -353,6 +402,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkInterfacePropertiesFormat();
@@ -371,6 +424,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkInterfacePropertiesFormat();

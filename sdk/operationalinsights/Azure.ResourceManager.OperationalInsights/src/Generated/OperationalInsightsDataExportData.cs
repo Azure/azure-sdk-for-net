@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.OperationalInsights
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DataExportProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="OperationalInsightsDataExportData"/>. </summary>
         public OperationalInsightsDataExportData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.OperationalInsights
 
         /// <summary> data export properties. </summary>
         [WirePath("properties")]
-        internal DataExportProperties Properties { get; set; }
+        internal DataExportProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.TableNames is not null && Optional.IsCollectionDefined(_flattenedProperties.TableNames))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The data export rule ID. </summary>
         [WirePath("properties.dataExportId")]
@@ -51,6 +68,10 @@ namespace Azure.ResourceManager.OperationalInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DataExportProperties();
@@ -65,11 +86,8 @@ namespace Azure.ResourceManager.OperationalInsights
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DataExportProperties();
-                }
-                return Properties.TableNames;
+                _flattenedProperties ??= new DataExportProperties();
+                return _flattenedProperties.TableNames;
             }
         }
 
@@ -83,6 +101,10 @@ namespace Azure.ResourceManager.OperationalInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DataExportProperties();
@@ -101,6 +123,10 @@ namespace Azure.ResourceManager.OperationalInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DataExportProperties();
@@ -119,6 +145,10 @@ namespace Azure.ResourceManager.OperationalInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DataExportProperties();

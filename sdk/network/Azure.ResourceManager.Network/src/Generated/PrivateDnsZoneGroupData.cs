@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> Private dns zone group resource. </summary>
     public partial class PrivateDnsZoneGroupData : NetworkResourceData
     {
+        private PrivateDnsZoneGroupPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="PrivateDnsZoneGroupData"/>. </summary>
         public PrivateDnsZoneGroupData()
         {
@@ -40,7 +43,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the private dns zone group. </summary>
         [WirePath("properties")]
-        internal PrivateDnsZoneGroupPropertiesFormat Properties { get; set; }
+        internal PrivateDnsZoneGroupPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.PrivateDnsZoneConfigs is not null && Optional.IsCollectionDefined(_flattenedProperties.PrivateDnsZoneConfigs))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The provisioning state of the private dns zone group resource. </summary>
         [WirePath("properties.provisioningState")]
@@ -58,11 +76,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PrivateDnsZoneGroupPropertiesFormat();
-                }
-                return Properties.PrivateDnsZoneConfigs;
+                _flattenedProperties ??= new PrivateDnsZoneGroupPropertiesFormat();
+                return _flattenedProperties.PrivateDnsZoneConfigs;
             }
         }
     }

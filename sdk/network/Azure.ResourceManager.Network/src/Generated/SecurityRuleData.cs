@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> Network security rule. </summary>
     public partial class SecurityRuleData : NetworkWritableResourceData
     {
+        private SecurityRulePropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="SecurityRuleData"/>. </summary>
         public SecurityRuleData()
         {
@@ -36,7 +39,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the security rule. </summary>
         [WirePath("properties")]
-        internal SecurityRulePropertiesFormat Properties { get; set; }
+        internal SecurityRulePropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.SourceAddressPrefixes is not null && Optional.IsCollectionDefined(_flattenedProperties.SourceAddressPrefixes) || _flattenedProperties.SourceApplicationSecurityGroups is not null && Optional.IsCollectionDefined(_flattenedProperties.SourceApplicationSecurityGroups) || _flattenedProperties.DestinationAddressPrefixes is not null && Optional.IsCollectionDefined(_flattenedProperties.DestinationAddressPrefixes) || _flattenedProperties.DestinationApplicationSecurityGroups is not null && Optional.IsCollectionDefined(_flattenedProperties.DestinationApplicationSecurityGroups) || _flattenedProperties.SourcePortRanges is not null && Optional.IsCollectionDefined(_flattenedProperties.SourcePortRanges) || _flattenedProperties.DestinationPortRanges is not null && Optional.IsCollectionDefined(_flattenedProperties.DestinationPortRanges)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -52,6 +70,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityRulePropertiesFormat();
@@ -70,6 +92,13 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (value.HasValue)
+                {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
                 if (value.HasValue)
                 {
                     if (Properties is null)
@@ -91,6 +120,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityRulePropertiesFormat();
@@ -109,6 +142,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityRulePropertiesFormat();
@@ -127,6 +164,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityRulePropertiesFormat();
@@ -141,11 +182,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SecurityRulePropertiesFormat();
-                }
-                return Properties.SourceAddressPrefixes;
+                _flattenedProperties ??= new SecurityRulePropertiesFormat();
+                return _flattenedProperties.SourceAddressPrefixes;
             }
         }
 
@@ -155,11 +193,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SecurityRulePropertiesFormat();
-                }
-                return Properties.SourceApplicationSecurityGroups;
+                _flattenedProperties ??= new SecurityRulePropertiesFormat();
+                return _flattenedProperties.SourceApplicationSecurityGroups;
             }
         }
 
@@ -173,6 +208,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityRulePropertiesFormat();
@@ -187,11 +226,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SecurityRulePropertiesFormat();
-                }
-                return Properties.DestinationAddressPrefixes;
+                _flattenedProperties ??= new SecurityRulePropertiesFormat();
+                return _flattenedProperties.DestinationAddressPrefixes;
             }
         }
 
@@ -201,11 +237,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SecurityRulePropertiesFormat();
-                }
-                return Properties.DestinationApplicationSecurityGroups;
+                _flattenedProperties ??= new SecurityRulePropertiesFormat();
+                return _flattenedProperties.DestinationApplicationSecurityGroups;
             }
         }
 
@@ -215,11 +248,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SecurityRulePropertiesFormat();
-                }
-                return Properties.SourcePortRanges;
+                _flattenedProperties ??= new SecurityRulePropertiesFormat();
+                return _flattenedProperties.SourcePortRanges;
             }
         }
 
@@ -229,11 +259,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SecurityRulePropertiesFormat();
-                }
-                return Properties.DestinationPortRanges;
+                _flattenedProperties ??= new SecurityRulePropertiesFormat();
+                return _flattenedProperties.DestinationPortRanges;
             }
         }
 
@@ -247,6 +274,13 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (value.HasValue)
+                {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
                 if (value.HasValue)
                 {
                     if (Properties is null)
@@ -270,6 +304,13 @@ namespace Azure.ResourceManager.Network
             {
                 if (value.HasValue)
                 {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
+                if (value.HasValue)
+                {
                     if (Properties is null)
                     {
                         Properties = new SecurityRulePropertiesFormat();
@@ -289,6 +330,13 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (value.HasValue)
+                {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
                 if (value.HasValue)
                 {
                     if (Properties is null)

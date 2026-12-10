@@ -17,6 +17,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> Defines web application firewall policy. </summary>
     public partial class WebApplicationFirewallPolicyData : NetworkTrackedResourceData
     {
+        private WebApplicationFirewallPolicyPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="WebApplicationFirewallPolicyData"/>. </summary>
         public WebApplicationFirewallPolicyData()
         {
@@ -39,7 +42,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the web application firewall policy. </summary>
         [WirePath("properties")]
-        internal WebApplicationFirewallPolicyPropertiesFormat Properties { get; set; }
+        internal WebApplicationFirewallPolicyPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.CustomRules is not null && Optional.IsCollectionDefined(_flattenedProperties.CustomRules) || _flattenedProperties.ApplicationGateways is not null && Optional.IsCollectionDefined(_flattenedProperties.ApplicationGateways) || _flattenedProperties.HttpListeners is not null && Optional.IsCollectionDefined(_flattenedProperties.HttpListeners) || _flattenedProperties.PathBasedRules is not null && Optional.IsCollectionDefined(_flattenedProperties.PathBasedRules) || _flattenedProperties.ApplicationGatewayForContainers is not null && Optional.IsCollectionDefined(_flattenedProperties.ApplicationGatewayForContainers)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -55,6 +73,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WebApplicationFirewallPolicyPropertiesFormat();
@@ -69,11 +91,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new WebApplicationFirewallPolicyPropertiesFormat();
-                }
-                return Properties.CustomRules;
+                _flattenedProperties ??= new WebApplicationFirewallPolicyPropertiesFormat();
+                return _flattenedProperties.CustomRules;
             }
         }
 
@@ -83,11 +102,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new WebApplicationFirewallPolicyPropertiesFormat();
-                }
-                return Properties.ApplicationGateways;
+                _flattenedProperties ??= new WebApplicationFirewallPolicyPropertiesFormat();
+                return _flattenedProperties.ApplicationGateways;
             }
         }
 
@@ -121,6 +137,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WebApplicationFirewallPolicyPropertiesFormat();
@@ -135,11 +155,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new WebApplicationFirewallPolicyPropertiesFormat();
-                }
-                return Properties.HttpListeners;
+                _flattenedProperties ??= new WebApplicationFirewallPolicyPropertiesFormat();
+                return _flattenedProperties.HttpListeners;
             }
         }
 
@@ -149,11 +166,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new WebApplicationFirewallPolicyPropertiesFormat();
-                }
-                return Properties.PathBasedRules;
+                _flattenedProperties ??= new WebApplicationFirewallPolicyPropertiesFormat();
+                return _flattenedProperties.PathBasedRules;
             }
         }
 
@@ -163,11 +177,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new WebApplicationFirewallPolicyPropertiesFormat();
-                }
-                return Properties.ApplicationGatewayForContainers;
+                _flattenedProperties ??= new WebApplicationFirewallPolicyPropertiesFormat();
+                return _flattenedProperties.ApplicationGatewayForContainers;
             }
         }
 
@@ -181,6 +192,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WebApplicationFirewallPolicyPropertiesFormat();

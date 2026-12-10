@@ -17,6 +17,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> The Managed Network resource. </summary>
     public partial class NetworkManagerData : NetworkTrackedResourceData
     {
+        private NetworkManagerProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="NetworkManagerData"/>. </summary>
         public NetworkManagerData()
         {
@@ -41,7 +44,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> The network manager properties. </summary>
         [WirePath("properties")]
-        internal NetworkManagerProperties Properties { get; set; }
+        internal NetworkManagerProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.NetworkManagerScopeAccesses is not null && Optional.IsCollectionDefined(_flattenedProperties.NetworkManagerScopeAccesses))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -61,6 +79,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkManagerProperties();
@@ -79,6 +101,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkManagerProperties();
@@ -93,11 +119,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkManagerProperties();
-                }
-                return Properties.NetworkManagerScopeAccesses;
+                _flattenedProperties ??= new NetworkManagerProperties();
+                return _flattenedProperties.NetworkManagerScopeAccesses;
             }
         }
 

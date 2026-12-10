@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> Available NetworkVirtualApplianceSkus. </summary>
     public partial class NetworkVirtualApplianceSkuData : NetworkTrackedResourceData
     {
+        private NetworkVirtualApplianceSkuPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="NetworkVirtualApplianceSkuData"/>. </summary>
         public NetworkVirtualApplianceSkuData()
         {
@@ -38,7 +41,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> NetworkVirtualApplianceSku properties. </summary>
         [WirePath("properties")]
-        internal NetworkVirtualApplianceSkuPropertiesFormat Properties { get; set; }
+        internal NetworkVirtualApplianceSkuPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.AvailableVersions is not null && Optional.IsCollectionDefined(_flattenedProperties.AvailableVersions) || _flattenedProperties.AvailableScaleUnits is not null && Optional.IsCollectionDefined(_flattenedProperties.AvailableScaleUnits)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -60,11 +78,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkVirtualApplianceSkuPropertiesFormat();
-                }
-                return Properties.AvailableVersions;
+                _flattenedProperties ??= new NetworkVirtualApplianceSkuPropertiesFormat();
+                return _flattenedProperties.AvailableVersions;
             }
         }
 
@@ -74,11 +89,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkVirtualApplianceSkuPropertiesFormat();
-                }
-                return Properties.AvailableScaleUnits;
+                _flattenedProperties ??= new NetworkVirtualApplianceSkuPropertiesFormat();
+                return _flattenedProperties.AvailableScaleUnits;
             }
         }
     }

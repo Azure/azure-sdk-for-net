@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> NVA Inbound Security Rule resource. </summary>
     public partial class InboundSecurityRuleData : NetworkResourceData
     {
+        private InboundSecurityRuleProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="InboundSecurityRuleData"/>. </summary>
         public InboundSecurityRuleData()
         {
@@ -36,7 +39,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> The properties of the Inbound Security Rules. </summary>
         [WirePath("properties")]
-        internal InboundSecurityRuleProperties Properties { get; set; }
+        internal InboundSecurityRuleProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Rules is not null && Optional.IsCollectionDefined(_flattenedProperties.Rules))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -52,6 +70,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new InboundSecurityRuleProperties();
@@ -66,11 +88,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new InboundSecurityRuleProperties();
-                }
-                return Properties.Rules;
+                _flattenedProperties ??= new InboundSecurityRuleProperties();
+                return _flattenedProperties.Rules;
             }
         }
 

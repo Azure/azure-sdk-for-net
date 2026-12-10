@@ -17,6 +17,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> Nat Gateway resource. </summary>
     public partial class NatGatewayData : NetworkTrackedResourceData
     {
+        private NatGatewayPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="NatGatewayData"/>. </summary>
         public NatGatewayData()
         {
@@ -44,7 +47,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Nat Gateway properties. </summary>
         [WirePath("properties")]
-        internal NatGatewayPropertiesFormat Properties { get; set; }
+        internal NatGatewayPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.PublicIPAddresses is not null && Optional.IsCollectionDefined(_flattenedProperties.PublicIPAddresses) || _flattenedProperties.PublicIPAddressesV6 is not null && Optional.IsCollectionDefined(_flattenedProperties.PublicIPAddressesV6) || _flattenedProperties.PublicIPPrefixes is not null && Optional.IsCollectionDefined(_flattenedProperties.PublicIPPrefixes) || _flattenedProperties.PublicIPPrefixesV6 is not null && Optional.IsCollectionDefined(_flattenedProperties.PublicIPPrefixesV6) || _flattenedProperties.Subnets is not null && Optional.IsCollectionDefined(_flattenedProperties.Subnets)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The nat gateway SKU. </summary>
         [WirePath("sku")]
@@ -68,6 +86,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NatGatewayPropertiesFormat();
@@ -82,11 +104,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NatGatewayPropertiesFormat();
-                }
-                return Properties.PublicIPAddresses;
+                _flattenedProperties ??= new NatGatewayPropertiesFormat();
+                return _flattenedProperties.PublicIPAddresses;
             }
         }
 
@@ -96,11 +115,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NatGatewayPropertiesFormat();
-                }
-                return Properties.PublicIPAddressesV6;
+                _flattenedProperties ??= new NatGatewayPropertiesFormat();
+                return _flattenedProperties.PublicIPAddressesV6;
             }
         }
 
@@ -110,11 +126,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NatGatewayPropertiesFormat();
-                }
-                return Properties.PublicIPPrefixes;
+                _flattenedProperties ??= new NatGatewayPropertiesFormat();
+                return _flattenedProperties.PublicIPPrefixes;
             }
         }
 
@@ -124,11 +137,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NatGatewayPropertiesFormat();
-                }
-                return Properties.PublicIPPrefixesV6;
+                _flattenedProperties ??= new NatGatewayPropertiesFormat();
+                return _flattenedProperties.PublicIPPrefixesV6;
             }
         }
 
@@ -138,11 +148,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NatGatewayPropertiesFormat();
-                }
-                return Properties.Subnets;
+                _flattenedProperties ??= new NatGatewayPropertiesFormat();
+                return _flattenedProperties.Subnets;
             }
         }
 
@@ -156,6 +163,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NatGatewayPropertiesFormat();
@@ -194,6 +205,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NatGatewayPropertiesFormat();
@@ -212,6 +227,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NatGatewayPropertiesFormat();

@@ -9,6 +9,7 @@ using System;
 using System.Collections.Generic;
 using Azure.Core;
 using Azure.ResourceManager.Models;
+using Azure.ResourceManager.NetApp;
 
 namespace Azure.ResourceManager.NetApp.Models
 {
@@ -17,6 +18,8 @@ namespace Azure.ResourceManager.NetApp.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private VolumePatchProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="NetAppVolumePatch"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -40,7 +43,22 @@ namespace Azure.ResourceManager.NetApp.Models
         }
 
         /// <summary> Patchable volume properties. </summary>
-        internal VolumePatchProperties Properties { get; set; }
+        internal VolumePatchProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.ProtocolTypes is not null && Optional.IsCollectionDefined(_flattenedProperties.ProtocolTypes) || _flattenedProperties.ExportRules is not null && Optional.IsCollectionDefined(_flattenedProperties.ExportRules)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Async Directory Delete configuration for the volume. </summary>
         public AsyncDirectoryDelete AsyncDirectoryDelete
@@ -51,6 +69,10 @@ namespace Azure.ResourceManager.NetApp.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VolumePatchProperties();
@@ -68,6 +90,10 @@ namespace Azure.ResourceManager.NetApp.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VolumePatchProperties();
@@ -85,6 +111,10 @@ namespace Azure.ResourceManager.NetApp.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VolumePatchProperties();
@@ -102,6 +132,10 @@ namespace Azure.ResourceManager.NetApp.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VolumePatchProperties();
@@ -119,6 +153,10 @@ namespace Azure.ResourceManager.NetApp.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VolumePatchProperties();

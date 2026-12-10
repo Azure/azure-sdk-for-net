@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.Network.Models
     /// <summary> Details the service to which the subnet is delegated. </summary>
     public partial class ServiceDelegation : NetworkWritableResourceData
     {
+        private ServiceDelegationPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="ServiceDelegation"/>. </summary>
         public ServiceDelegation()
         {
@@ -36,7 +39,22 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> Properties of the subnet. </summary>
         [WirePath("properties")]
-        internal ServiceDelegationPropertiesFormat Properties { get; set; }
+        internal ServiceDelegationPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Actions is not null && Optional.IsCollectionDefined(_flattenedProperties.Actions))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -52,6 +70,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceDelegationPropertiesFormat();
@@ -66,11 +88,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ServiceDelegationPropertiesFormat();
-                }
-                return Properties.Actions;
+                _flattenedProperties ??= new ServiceDelegationPropertiesFormat();
+                return _flattenedProperties.Actions;
             }
         }
 

@@ -15,6 +15,9 @@ namespace Azure.ResourceManager.Network.Models
     /// <summary> Network default admin rule. </summary>
     public partial class EffectiveDefaultSecurityAdminRule : EffectiveBaseSecurityAdminRule
     {
+        private DefaultAdminPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="EffectiveDefaultSecurityAdminRule"/>. </summary>
         internal EffectiveDefaultSecurityAdminRule() : base(EffectiveAdminRuleKind.Default)
         {
@@ -36,7 +39,22 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> Indicates the properties of the default security admin rule. </summary>
         [WirePath("properties")]
-        internal DefaultAdminPropertiesFormat Properties { get; }
+        internal DefaultAdminPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Sources is not null && Optional.IsCollectionDefined(_flattenedProperties.Sources) || _flattenedProperties.Destinations is not null && Optional.IsCollectionDefined(_flattenedProperties.Destinations) || _flattenedProperties.SourcePortRanges is not null && Optional.IsCollectionDefined(_flattenedProperties.SourcePortRanges) || _flattenedProperties.DestinationPortRanges is not null && Optional.IsCollectionDefined(_flattenedProperties.DestinationPortRanges)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A description for this rule. Restricted to 140 chars. </summary>
         [WirePath("properties.description")]
@@ -74,7 +92,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                return Properties is null ? default : Properties.Sources;
+                _flattenedProperties ??= new DefaultAdminPropertiesFormat();
+                return _flattenedProperties.Sources;
             }
         }
 
@@ -84,7 +103,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                return Properties is null ? default : Properties.Destinations;
+                _flattenedProperties ??= new DefaultAdminPropertiesFormat();
+                return _flattenedProperties.Destinations;
             }
         }
 
@@ -94,7 +114,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                return Properties is null ? default : Properties.SourcePortRanges;
+                _flattenedProperties ??= new DefaultAdminPropertiesFormat();
+                return _flattenedProperties.SourcePortRanges;
             }
         }
 
@@ -104,7 +125,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                return Properties is null ? default : Properties.DestinationPortRanges;
+                _flattenedProperties ??= new DefaultAdminPropertiesFormat();
+                return _flattenedProperties.DestinationPortRanges;
             }
         }
 

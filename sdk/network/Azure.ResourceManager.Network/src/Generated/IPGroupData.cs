@@ -17,6 +17,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> The IpGroups resource information. </summary>
     public partial class IPGroupData : NetworkTrackedResourceData
     {
+        private IPGroupPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="IPGroupData"/>. </summary>
         public IPGroupData()
         {
@@ -39,7 +42,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the IpGroups. </summary>
         [WirePath("properties")]
-        internal IPGroupPropertiesFormat Properties { get; set; }
+        internal IPGroupPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.IPAddresses is not null && Optional.IsCollectionDefined(_flattenedProperties.IPAddresses) || _flattenedProperties.Firewalls is not null && Optional.IsCollectionDefined(_flattenedProperties.Firewalls) || _flattenedProperties.FirewallPolicies is not null && Optional.IsCollectionDefined(_flattenedProperties.FirewallPolicies)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -61,11 +79,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new IPGroupPropertiesFormat();
-                }
-                return Properties.IPAddresses;
+                _flattenedProperties ??= new IPGroupPropertiesFormat();
+                return _flattenedProperties.IPAddresses;
             }
         }
 
@@ -75,11 +90,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new IPGroupPropertiesFormat();
-                }
-                return Properties.Firewalls;
+                _flattenedProperties ??= new IPGroupPropertiesFormat();
+                return _flattenedProperties.Firewalls;
             }
         }
 
@@ -89,11 +101,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new IPGroupPropertiesFormat();
-                }
-                return Properties.FirewallPolicies;
+                _flattenedProperties ??= new IPGroupPropertiesFormat();
+                return _flattenedProperties.FirewallPolicies;
             }
         }
     }

@@ -17,6 +17,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> Custom IP prefix resource. </summary>
     public partial class CustomIPPrefixData : NetworkTrackedResourceData
     {
+        private CustomIPPrefixPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="CustomIPPrefixData"/>. </summary>
         public CustomIPPrefixData()
         {
@@ -44,7 +47,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Custom IP prefix properties. </summary>
         [WirePath("properties")]
-        internal CustomIPPrefixPropertiesFormat Properties { get; set; }
+        internal CustomIPPrefixPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.ChildCustomIPPrefixes is not null && Optional.IsCollectionDefined(_flattenedProperties.ChildCustomIPPrefixes) || _flattenedProperties.PublicIPPrefixes is not null && Optional.IsCollectionDefined(_flattenedProperties.PublicIPPrefixes)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The extended location of the custom IP prefix. </summary>
         [WirePath("extendedLocation")]
@@ -68,6 +86,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CustomIPPrefixPropertiesFormat();
@@ -86,6 +108,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CustomIPPrefixPropertiesFormat();
@@ -104,6 +130,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CustomIPPrefixPropertiesFormat();
@@ -122,6 +152,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CustomIPPrefixPropertiesFormat();
@@ -140,6 +174,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CustomIPPrefixPropertiesFormat();
@@ -158,6 +196,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CustomIPPrefixPropertiesFormat();
@@ -176,6 +218,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CustomIPPrefixPropertiesFormat();
@@ -194,6 +240,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CustomIPPrefixPropertiesFormat();
@@ -212,6 +262,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CustomIPPrefixPropertiesFormat();
@@ -260,6 +314,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CustomIPPrefixPropertiesFormat();

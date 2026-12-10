@@ -17,6 +17,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> Azure Firewall resource. </summary>
     public partial class AzureFirewallData : NetworkTrackedResourceData
     {
+        private AzureFirewallPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="AzureFirewallData"/>. </summary>
         public AzureFirewallData()
         {
@@ -44,7 +47,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the azure firewall. </summary>
         [WirePath("properties")]
-        internal AzureFirewallPropertiesFormat Properties { get; set; }
+        internal AzureFirewallPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.ApplicationRuleCollections is not null && Optional.IsCollectionDefined(_flattenedProperties.ApplicationRuleCollections) || _flattenedProperties.NatRuleCollections is not null && Optional.IsCollectionDefined(_flattenedProperties.NatRuleCollections) || _flattenedProperties.NetworkRuleCollections is not null && Optional.IsCollectionDefined(_flattenedProperties.NetworkRuleCollections) || _flattenedProperties.IPConfigurations is not null && Optional.IsCollectionDefined(_flattenedProperties.IPConfigurations) || _flattenedProperties.IPGroups is not null && Optional.IsCollectionDefined(_flattenedProperties.IPGroups) || _flattenedProperties.AdditionalProperties is not null && Optional.IsCollectionDefined(_flattenedProperties.AdditionalProperties)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The extended location of type local virtual network gateway. </summary>
         [WirePath("extendedLocation")]
@@ -64,11 +82,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AzureFirewallPropertiesFormat();
-                }
-                return Properties.ApplicationRuleCollections;
+                _flattenedProperties ??= new AzureFirewallPropertiesFormat();
+                return _flattenedProperties.ApplicationRuleCollections;
             }
         }
 
@@ -78,11 +93,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AzureFirewallPropertiesFormat();
-                }
-                return Properties.NatRuleCollections;
+                _flattenedProperties ??= new AzureFirewallPropertiesFormat();
+                return _flattenedProperties.NatRuleCollections;
             }
         }
 
@@ -92,11 +104,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AzureFirewallPropertiesFormat();
-                }
-                return Properties.NetworkRuleCollections;
+                _flattenedProperties ??= new AzureFirewallPropertiesFormat();
+                return _flattenedProperties.NetworkRuleCollections;
             }
         }
 
@@ -106,11 +115,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AzureFirewallPropertiesFormat();
-                }
-                return Properties.IPConfigurations;
+                _flattenedProperties ??= new AzureFirewallPropertiesFormat();
+                return _flattenedProperties.IPConfigurations;
             }
         }
 
@@ -124,6 +130,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AzureFirewallPropertiesFormat();
@@ -152,6 +162,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AzureFirewallPropertiesFormat();
@@ -170,6 +184,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AzureFirewallPropertiesFormat();
@@ -184,11 +202,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AzureFirewallPropertiesFormat();
-                }
-                return Properties.IPGroups;
+                _flattenedProperties ??= new AzureFirewallPropertiesFormat();
+                return _flattenedProperties.IPGroups;
             }
         }
 
@@ -202,6 +217,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AzureFirewallPropertiesFormat();
@@ -216,11 +235,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AzureFirewallPropertiesFormat();
-                }
-                return Properties.AdditionalProperties;
+                _flattenedProperties ??= new AzureFirewallPropertiesFormat();
+                return _flattenedProperties.AdditionalProperties;
             }
         }
 
@@ -234,6 +250,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AzureFirewallPropertiesFormat();
@@ -252,6 +272,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AzureFirewallPropertiesFormat();
@@ -270,6 +294,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AzureFirewallPropertiesFormat();
@@ -288,6 +316,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AzureFirewallPropertiesFormat();
@@ -306,6 +338,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AzureFirewallPropertiesFormat();

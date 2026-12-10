@@ -19,6 +19,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> NetworkVirtualAppliance Resource. </summary>
     public partial class NetworkVirtualApplianceData : NetworkTrackedResourceData
     {
+        private NetworkVirtualAppliancePropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="NetworkVirtualApplianceData"/>. </summary>
         public NetworkVirtualApplianceData()
         {
@@ -43,7 +46,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the Network Virtual Appliance. </summary>
         [WirePath("properties")]
-        internal NetworkVirtualAppliancePropertiesFormat Properties { get; set; }
+        internal NetworkVirtualAppliancePropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.BootStrapConfigurationBlobs is not null && Optional.IsCollectionDefined(_flattenedProperties.BootStrapConfigurationBlobs) || _flattenedProperties.CloudInitConfigurationBlobs is not null && Optional.IsCollectionDefined(_flattenedProperties.CloudInitConfigurationBlobs) || _flattenedProperties.VirtualApplianceNics is not null && Optional.IsCollectionDefined(_flattenedProperties.VirtualApplianceNics) || _flattenedProperties.AdditionalNics is not null && Optional.IsCollectionDefined(_flattenedProperties.AdditionalNics) || _flattenedProperties.InternetIngressPublicIPs is not null && Optional.IsCollectionDefined(_flattenedProperties.InternetIngressPublicIPs) || _flattenedProperties.VirtualApplianceSites is not null && Optional.IsCollectionDefined(_flattenedProperties.VirtualApplianceSites) || _flattenedProperties.VirtualApplianceConnections is not null && Optional.IsCollectionDefined(_flattenedProperties.VirtualApplianceConnections) || _flattenedProperties.InboundSecurityRules is not null && Optional.IsCollectionDefined(_flattenedProperties.InboundSecurityRules) || _flattenedProperties.NvaInterfaceConfigurations is not null && Optional.IsCollectionDefined(_flattenedProperties.NvaInterfaceConfigurations) || _flattenedProperties.AddressFamily is not null && Optional.IsCollectionDefined(_flattenedProperties.AddressFamily) || _flattenedProperties.NetworkInterfaceConfigurations is not null && Optional.IsCollectionDefined(_flattenedProperties.NetworkInterfaceConfigurations)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The service principal that has read access to cloud-init and config blob. </summary>
         [WirePath("identity")]
@@ -63,6 +81,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkVirtualAppliancePropertiesFormat();
@@ -81,6 +103,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkVirtualAppliancePropertiesFormat();
@@ -115,11 +141,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkVirtualAppliancePropertiesFormat();
-                }
-                return Properties.BootStrapConfigurationBlobs;
+                _flattenedProperties ??= new NetworkVirtualAppliancePropertiesFormat();
+                return _flattenedProperties.BootStrapConfigurationBlobs;
             }
         }
 
@@ -129,11 +152,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkVirtualAppliancePropertiesFormat();
-                }
-                return Properties.CloudInitConfigurationBlobs;
+                _flattenedProperties ??= new NetworkVirtualAppliancePropertiesFormat();
+                return _flattenedProperties.CloudInitConfigurationBlobs;
             }
         }
 
@@ -147,6 +167,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkVirtualAppliancePropertiesFormat();
@@ -165,6 +189,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkVirtualAppliancePropertiesFormat();
@@ -183,6 +211,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkVirtualAppliancePropertiesFormat();
@@ -197,11 +229,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkVirtualAppliancePropertiesFormat();
-                }
-                return Properties.VirtualApplianceNics;
+                _flattenedProperties ??= new NetworkVirtualAppliancePropertiesFormat();
+                return _flattenedProperties.VirtualApplianceNics;
             }
         }
 
@@ -211,11 +240,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkVirtualAppliancePropertiesFormat();
-                }
-                return Properties.AdditionalNics;
+                _flattenedProperties ??= new NetworkVirtualAppliancePropertiesFormat();
+                return _flattenedProperties.AdditionalNics;
             }
         }
 
@@ -225,11 +251,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkVirtualAppliancePropertiesFormat();
-                }
-                return Properties.InternetIngressPublicIPs;
+                _flattenedProperties ??= new NetworkVirtualAppliancePropertiesFormat();
+                return _flattenedProperties.InternetIngressPublicIPs;
             }
         }
 
@@ -239,11 +262,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkVirtualAppliancePropertiesFormat();
-                }
-                return Properties.VirtualApplianceSites;
+                _flattenedProperties ??= new NetworkVirtualAppliancePropertiesFormat();
+                return _flattenedProperties.VirtualApplianceSites;
             }
         }
 
@@ -253,11 +273,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkVirtualAppliancePropertiesFormat();
-                }
-                return Properties.VirtualApplianceConnections;
+                _flattenedProperties ??= new NetworkVirtualAppliancePropertiesFormat();
+                return _flattenedProperties.VirtualApplianceConnections;
             }
         }
 
@@ -267,11 +284,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkVirtualAppliancePropertiesFormat();
-                }
-                return Properties.InboundSecurityRules;
+                _flattenedProperties ??= new NetworkVirtualAppliancePropertiesFormat();
+                return _flattenedProperties.InboundSecurityRules;
             }
         }
 
@@ -305,6 +319,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkVirtualAppliancePropertiesFormat();
@@ -323,6 +341,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkVirtualAppliancePropertiesFormat();
@@ -337,11 +359,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkVirtualAppliancePropertiesFormat();
-                }
-                return Properties.NvaInterfaceConfigurations;
+                _flattenedProperties ??= new NetworkVirtualAppliancePropertiesFormat();
+                return _flattenedProperties.NvaInterfaceConfigurations;
             }
         }
 
@@ -351,11 +370,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkVirtualAppliancePropertiesFormat();
-                }
-                return Properties.AddressFamily;
+                _flattenedProperties ??= new NetworkVirtualAppliancePropertiesFormat();
+                return _flattenedProperties.AddressFamily;
             }
         }
 
@@ -399,6 +415,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkVirtualAppliancePropertiesFormat();
@@ -413,11 +433,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkVirtualAppliancePropertiesFormat();
-                }
-                return Properties.NetworkInterfaceConfigurations;
+                _flattenedProperties ??= new NetworkVirtualAppliancePropertiesFormat();
+                return _flattenedProperties.NetworkInterfaceConfigurations;
             }
         }
     }

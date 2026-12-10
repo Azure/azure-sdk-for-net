@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.OperationalInsights
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private LogAnalyticsQueryPackQueryProperties _flattenedQueryProperties;
+        private bool _hasFlattenedQueryProperties;
 
         /// <summary> Initializes a new instance of <see cref="LogAnalyticsQueryData"/>. </summary>
         public LogAnalyticsQueryData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.OperationalInsights
 
         /// <summary> Properties that define an Log Analytics QueryPack-Query resource. </summary>
         [WirePath("properties")]
-        internal LogAnalyticsQueryPackQueryProperties QueryProperties { get; set; }
+        internal LogAnalyticsQueryPackQueryProperties QueryProperties
+        {
+            get
+            {
+                if (_hasFlattenedQueryProperties || _flattenedQueryProperties is not null && _flattenedQueryProperties.Tags is not null && Optional.IsCollectionDefined(_flattenedQueryProperties.Tags))
+                {
+                    return _flattenedQueryProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedQueryProperties = value;
+                _hasFlattenedQueryProperties = value is not null;
+            }
+        }
 
         /// <summary> The unique ID of your application. This field cannot be changed. </summary>
         [WirePath("properties.id")]
@@ -61,6 +78,10 @@ namespace Azure.ResourceManager.OperationalInsights
             }
             set
             {
+                if (!_hasFlattenedQueryProperties && _flattenedQueryProperties is not null)
+                {
+                    _hasFlattenedQueryProperties = true;
+                }
                 if (QueryProperties is null)
                 {
                     QueryProperties = new LogAnalyticsQueryPackQueryProperties();
@@ -109,6 +130,10 @@ namespace Azure.ResourceManager.OperationalInsights
             }
             set
             {
+                if (!_hasFlattenedQueryProperties && _flattenedQueryProperties is not null)
+                {
+                    _hasFlattenedQueryProperties = true;
+                }
                 if (QueryProperties is null)
                 {
                     QueryProperties = new LogAnalyticsQueryPackQueryProperties();
@@ -127,6 +152,10 @@ namespace Azure.ResourceManager.OperationalInsights
             }
             set
             {
+                if (!_hasFlattenedQueryProperties && _flattenedQueryProperties is not null)
+                {
+                    _hasFlattenedQueryProperties = true;
+                }
                 if (QueryProperties is null)
                 {
                     QueryProperties = new LogAnalyticsQueryPackQueryProperties();
@@ -145,6 +174,10 @@ namespace Azure.ResourceManager.OperationalInsights
             }
             set
             {
+                if (!_hasFlattenedQueryProperties && _flattenedQueryProperties is not null)
+                {
+                    _hasFlattenedQueryProperties = true;
+                }
                 if (QueryProperties is null)
                 {
                     QueryProperties = new LogAnalyticsQueryPackQueryProperties();
@@ -159,11 +192,8 @@ namespace Azure.ResourceManager.OperationalInsights
         {
             get
             {
-                if (QueryProperties is null)
-                {
-                    QueryProperties = new LogAnalyticsQueryPackQueryProperties();
-                }
-                return QueryProperties.Tags;
+                _flattenedQueryProperties ??= new LogAnalyticsQueryPackQueryProperties();
+                return _flattenedQueryProperties.Tags;
             }
         }
 
@@ -177,6 +207,10 @@ namespace Azure.ResourceManager.OperationalInsights
             }
             set
             {
+                if (!_hasFlattenedQueryProperties && _flattenedQueryProperties is not null)
+                {
+                    _hasFlattenedQueryProperties = true;
+                }
                 if (QueryProperties is null)
                 {
                     QueryProperties = new LogAnalyticsQueryPackQueryProperties();

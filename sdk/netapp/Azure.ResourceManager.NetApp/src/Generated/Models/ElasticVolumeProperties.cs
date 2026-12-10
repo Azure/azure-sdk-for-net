@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.NetApp;
 
 namespace Azure.ResourceManager.NetApp.Models
 {
@@ -16,6 +17,8 @@ namespace Azure.ResourceManager.NetApp.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ElasticExportPolicy _flattenedExportPolicy;
+        private bool _hasFlattenedExportPolicy;
 
         /// <summary> Initializes a new instance of <see cref="ElasticVolumeProperties"/>. </summary>
         /// <param name="filePath"> A unique file path for the volume. Used when creating mount targets. This needs to be unique within the elastic capacity pool. </param>
@@ -51,7 +54,22 @@ namespace Azure.ResourceManager.NetApp.Models
         }
 
         /// <summary> Set of export policy rules. </summary>
-        internal ElasticExportPolicy ExportPolicy { get; set; }
+        internal ElasticExportPolicy ExportPolicy
+        {
+            get
+            {
+                if (_hasFlattenedExportPolicy || _flattenedExportPolicy is not null && _flattenedExportPolicy.Rules is not null && Optional.IsCollectionDefined(_flattenedExportPolicy.Rules))
+                {
+                    return _flattenedExportPolicy;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedExportPolicy = value;
+                _hasFlattenedExportPolicy = value is not null;
+            }
+        }
 
         /// <summary> SMB Properties. </summary>
         internal ElasticSmbProperties SmbProperties { get; set; }

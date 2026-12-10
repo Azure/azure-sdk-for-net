@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.NetworkCloud.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ClusterPatchProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="NetworkCloudClusterPatch"/>. </summary>
         public NetworkCloudClusterPatch()
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.NetworkCloud.Models
         public ManagedServiceIdentity Identity { get; set; }
 
         /// <summary> The list of the resource properties. </summary>
-        internal ClusterPatchProperties Properties { get; set; }
+        internal ClusterPatchProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.ComputeRackDefinitionsPatch is not null && Optional.IsCollectionDefined(_flattenedProperties.ComputeRackDefinitionsPatch))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Resource tags. </summary>
         public IDictionary<string, string> Tags { get; }
@@ -55,6 +72,10 @@ namespace Azure.ResourceManager.NetworkCloud.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterPatchProperties();
@@ -72,6 +93,10 @@ namespace Azure.ResourceManager.NetworkCloud.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterPatchProperties();
@@ -89,6 +114,10 @@ namespace Azure.ResourceManager.NetworkCloud.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterPatchProperties();
@@ -106,6 +135,10 @@ namespace Azure.ResourceManager.NetworkCloud.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterPatchProperties();
@@ -123,6 +156,10 @@ namespace Azure.ResourceManager.NetworkCloud.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterPatchProperties();
@@ -140,6 +177,10 @@ namespace Azure.ResourceManager.NetworkCloud.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterPatchProperties();
@@ -153,11 +194,8 @@ namespace Azure.ResourceManager.NetworkCloud.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ClusterPatchProperties();
-                }
-                return Properties.ComputeRackDefinitionsPatch;
+                _flattenedProperties ??= new ClusterPatchProperties();
+                return _flattenedProperties.ComputeRackDefinitionsPatch;
             }
         }
 
@@ -170,6 +208,10 @@ namespace Azure.ResourceManager.NetworkCloud.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterPatchProperties();
@@ -187,6 +229,10 @@ namespace Azure.ResourceManager.NetworkCloud.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterPatchProperties();
@@ -204,6 +250,10 @@ namespace Azure.ResourceManager.NetworkCloud.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterPatchProperties();
@@ -221,6 +271,10 @@ namespace Azure.ResourceManager.NetworkCloud.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterPatchProperties();
@@ -238,6 +292,10 @@ namespace Azure.ResourceManager.NetworkCloud.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterPatchProperties();

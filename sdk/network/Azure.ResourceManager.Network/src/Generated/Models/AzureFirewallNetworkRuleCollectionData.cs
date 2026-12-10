@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.Network.Models
     /// <summary> Network rule collection resource. </summary>
     public partial class AzureFirewallNetworkRuleCollectionData : NetworkResourceData
     {
+        private AzureFirewallNetworkRuleCollectionPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="AzureFirewallNetworkRuleCollectionData"/>. </summary>
         public AzureFirewallNetworkRuleCollectionData()
         {
@@ -36,7 +39,22 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> Properties of the azure firewall network rule collection. </summary>
         [WirePath("properties")]
-        internal AzureFirewallNetworkRuleCollectionPropertiesFormat Properties { get; set; }
+        internal AzureFirewallNetworkRuleCollectionPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Rules is not null && Optional.IsCollectionDefined(_flattenedProperties.Rules))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -52,6 +70,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AzureFirewallNetworkRuleCollectionPropertiesFormat();
@@ -66,11 +88,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AzureFirewallNetworkRuleCollectionPropertiesFormat();
-                }
-                return Properties.Rules;
+                _flattenedProperties ??= new AzureFirewallNetworkRuleCollectionPropertiesFormat();
+                return _flattenedProperties.Rules;
             }
         }
 
@@ -94,6 +113,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AzureFirewallNetworkRuleCollectionPropertiesFormat();

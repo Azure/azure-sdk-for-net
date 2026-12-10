@@ -15,6 +15,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> Contains all specific policy signatures overrides for the IDPS. </summary>
     public partial class PolicySignaturesOverridesForIdpsData : NetworkWritableResourceData
     {
+        private SignaturesOverridesProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="PolicySignaturesOverridesForIdpsData"/>. </summary>
         public PolicySignaturesOverridesForIdpsData()
         {
@@ -33,7 +36,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Will contain the properties of the resource (the actual signature overrides). </summary>
         [WirePath("properties")]
-        internal SignaturesOverridesProperties Properties { get; set; }
+        internal SignaturesOverridesProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Signatures is not null && Optional.IsCollectionDefined(_flattenedProperties.Signatures))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Dictionary of &lt;string&gt;. </summary>
         [WirePath("properties.signatures")]
@@ -41,11 +59,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SignaturesOverridesProperties();
-                }
-                return Properties.Signatures;
+                _flattenedProperties ??= new SignaturesOverridesProperties();
+                return _flattenedProperties.Signatures;
             }
         }
     }

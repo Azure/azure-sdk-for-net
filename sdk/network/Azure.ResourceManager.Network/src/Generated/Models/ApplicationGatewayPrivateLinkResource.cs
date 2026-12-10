@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.Network.Models
     /// <summary> PrivateLink Resource of an application gateway. </summary>
     public partial class ApplicationGatewayPrivateLinkResource : NetworkResourceData
     {
+        private ApplicationGatewayPrivateLinkResourceProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="ApplicationGatewayPrivateLinkResource"/>. </summary>
         public ApplicationGatewayPrivateLinkResource()
         {
@@ -36,7 +39,22 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> Properties of the application gateway private link resource. </summary>
         [WirePath("properties")]
-        internal ApplicationGatewayPrivateLinkResourceProperties Properties { get; set; }
+        internal ApplicationGatewayPrivateLinkResourceProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.RequiredMembers is not null && Optional.IsCollectionDefined(_flattenedProperties.RequiredMembers) || _flattenedProperties.RequiredZoneNames is not null && Optional.IsCollectionDefined(_flattenedProperties.RequiredZoneNames)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -58,11 +76,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ApplicationGatewayPrivateLinkResourceProperties();
-                }
-                return Properties.RequiredMembers;
+                _flattenedProperties ??= new ApplicationGatewayPrivateLinkResourceProperties();
+                return _flattenedProperties.RequiredMembers;
             }
         }
 
@@ -72,11 +87,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ApplicationGatewayPrivateLinkResourceProperties();
-                }
-                return Properties.RequiredZoneNames;
+                _flattenedProperties ??= new ApplicationGatewayPrivateLinkResourceProperties();
+                return _flattenedProperties.RequiredZoneNames;
             }
         }
     }

@@ -15,6 +15,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> Response for ApplicationGatewayAvailableSslOptions API service call. </summary>
     public partial class ApplicationGatewayAvailableSslOptionsInfoData : NetworkTrackedResourceData
     {
+        private ApplicationGatewayAvailableSslOptionsPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="ApplicationGatewayAvailableSslOptionsInfoData"/>. </summary>
         internal ApplicationGatewayAvailableSslOptionsInfoData()
         {
@@ -35,7 +38,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the application gateway available SSL options. </summary>
         [WirePath("properties")]
-        internal ApplicationGatewayAvailableSslOptionsPropertiesFormat Properties { get; }
+        internal ApplicationGatewayAvailableSslOptionsPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.PredefinedPolicies is not null && Optional.IsCollectionDefined(_flattenedProperties.PredefinedPolicies) || _flattenedProperties.AvailableCipherSuites is not null && Optional.IsCollectionDefined(_flattenedProperties.AvailableCipherSuites) || _flattenedProperties.AvailableProtocols is not null && Optional.IsCollectionDefined(_flattenedProperties.AvailableProtocols)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> List of available Ssl predefined policy. </summary>
         [WirePath("properties.predefinedPolicies")]
@@ -43,7 +61,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                return Properties is null ? default : Properties.PredefinedPolicies;
+                _flattenedProperties ??= new ApplicationGatewayAvailableSslOptionsPropertiesFormat();
+                return _flattenedProperties.PredefinedPolicies;
             }
         }
 
@@ -63,7 +82,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                return Properties is null ? default : Properties.AvailableCipherSuites;
+                _flattenedProperties ??= new ApplicationGatewayAvailableSslOptionsPropertiesFormat();
+                return _flattenedProperties.AvailableCipherSuites;
             }
         }
 
@@ -73,7 +93,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                return Properties is null ? default : Properties.AvailableProtocols;
+                _flattenedProperties ??= new ApplicationGatewayAvailableSslOptionsPropertiesFormat();
+                return _flattenedProperties.AvailableProtocols;
             }
         }
     }

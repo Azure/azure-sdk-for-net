@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.Network.Models
     /// <summary> UrlPathMaps give a url path to the backend mapping information for PathBasedRouting. </summary>
     public partial class ApplicationGatewayUrlPathMap : NetworkResourceData
     {
+        private ApplicationGatewayUrlPathMapPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="ApplicationGatewayUrlPathMap"/>. </summary>
         public ApplicationGatewayUrlPathMap()
         {
@@ -36,7 +39,22 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> Properties of the application gateway URL path map. </summary>
         [WirePath("properties")]
-        internal ApplicationGatewayUrlPathMapPropertiesFormat Properties { get; set; }
+        internal ApplicationGatewayUrlPathMapPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.PathRules is not null && Optional.IsCollectionDefined(_flattenedProperties.PathRules))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -48,11 +66,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ApplicationGatewayUrlPathMapPropertiesFormat();
-                }
-                return Properties.PathRules;
+                _flattenedProperties ??= new ApplicationGatewayUrlPathMapPropertiesFormat();
+                return _flattenedProperties.PathRules;
             }
         }
 
@@ -76,6 +91,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationGatewayUrlPathMapPropertiesFormat();
@@ -94,6 +113,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationGatewayUrlPathMapPropertiesFormat();
@@ -112,6 +135,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationGatewayUrlPathMapPropertiesFormat();
@@ -130,6 +157,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationGatewayUrlPathMapPropertiesFormat();
@@ -148,6 +179,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationGatewayUrlPathMapPropertiesFormat();

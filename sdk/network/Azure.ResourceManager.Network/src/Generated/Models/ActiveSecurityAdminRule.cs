@@ -14,6 +14,9 @@ namespace Azure.ResourceManager.Network.Models
     /// <summary> Network admin rule. </summary>
     public partial class ActiveSecurityAdminRule : ActiveBaseSecurityAdminRule
     {
+        private AdminPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="ActiveSecurityAdminRule"/>. </summary>
         internal ActiveSecurityAdminRule() : base(EffectiveAdminRuleKind.Custom)
         {
@@ -37,7 +40,22 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> Indicates the properties of the security admin rule. </summary>
         [WirePath("properties")]
-        internal AdminPropertiesFormat Properties { get; }
+        internal AdminPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Sources is not null && Optional.IsCollectionDefined(_flattenedProperties.Sources) || _flattenedProperties.Destinations is not null && Optional.IsCollectionDefined(_flattenedProperties.Destinations) || _flattenedProperties.SourcePortRanges is not null && Optional.IsCollectionDefined(_flattenedProperties.SourcePortRanges) || _flattenedProperties.DestinationPortRanges is not null && Optional.IsCollectionDefined(_flattenedProperties.DestinationPortRanges)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A description for this rule. Restricted to 140 chars. </summary>
         [WirePath("properties.description")]

@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.Nginx;
 
 namespace Azure.ResourceManager.Nginx.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.Nginx.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private NginxDeploymentAutoScaleSettings _flattenedAutoScaleSettings;
+        private bool _hasFlattenedAutoScaleSettings;
 
         /// <summary> Initializes a new instance of <see cref="NginxDeploymentScalingProperties"/>. </summary>
         public NginxDeploymentScalingProperties()
@@ -36,18 +39,30 @@ namespace Azure.ResourceManager.Nginx.Models
         public int? Capacity { get; set; }
 
         /// <summary> The settings for enabling automatic scaling of the deployment. If this field is specified, 'scale.capacity' must be empty. </summary>
-        internal NginxDeploymentAutoScaleSettings AutoScaleSettings { get; set; }
+        internal NginxDeploymentAutoScaleSettings AutoScaleSettings
+        {
+            get
+            {
+                if (_hasFlattenedAutoScaleSettings || _flattenedAutoScaleSettings is not null && _flattenedAutoScaleSettings.Profiles is not null && Optional.IsCollectionDefined(_flattenedAutoScaleSettings.Profiles))
+                {
+                    return _flattenedAutoScaleSettings;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedAutoScaleSettings = value;
+                _hasFlattenedAutoScaleSettings = value is not null;
+            }
+        }
 
         /// <summary> Gets the Profiles. </summary>
         public IList<NginxScaleProfile> Profiles
         {
             get
             {
-                if (AutoScaleSettings is null)
-                {
-                    AutoScaleSettings = new NginxDeploymentAutoScaleSettings();
-                }
-                return AutoScaleSettings.Profiles;
+                _flattenedAutoScaleSettings ??= new NginxDeploymentAutoScaleSettings();
+                return _flattenedAutoScaleSettings.Profiles;
             }
         }
     }

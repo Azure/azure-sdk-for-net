@@ -9,6 +9,7 @@ using System;
 using System.Collections.Generic;
 using Azure.Core;
 using Azure.ResourceManager.Models;
+using Azure.ResourceManager.NotificationHubs;
 
 namespace Azure.ResourceManager.NotificationHubs.Models
 {
@@ -17,6 +18,8 @@ namespace Azure.ResourceManager.NotificationHubs.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DebugSendResult _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="NotificationHubTestSendResult"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -40,18 +43,30 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         }
 
         /// <summary> Result of DebugSend operations. </summary>
-        internal DebugSendResult Properties { get; set; }
+        internal DebugSendResult Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.FailureDescription is not null && Optional.IsCollectionDefined(_flattenedProperties.FailureDescription))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Gets or sets actual failure description. </summary>
         public IReadOnlyList<NotificationHubPubRegistrationResult> FailureDescription
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DebugSendResult();
-                }
-                return Properties.FailureDescription;
+                _flattenedProperties ??= new DebugSendResult();
+                return _flattenedProperties.FailureDescription;
             }
         }
     }

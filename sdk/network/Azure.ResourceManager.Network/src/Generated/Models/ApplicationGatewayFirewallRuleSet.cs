@@ -15,6 +15,9 @@ namespace Azure.ResourceManager.Network.Models
     /// <summary> A web application firewall rule set. </summary>
     public partial class ApplicationGatewayFirewallRuleSet : NetworkTrackedResourceData
     {
+        private ApplicationGatewayFirewallRuleSetPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="ApplicationGatewayFirewallRuleSet"/>. </summary>
         public ApplicationGatewayFirewallRuleSet()
         {
@@ -35,7 +38,22 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> Properties of the application gateway firewall rule set. </summary>
         [WirePath("properties")]
-        internal ApplicationGatewayFirewallRuleSetPropertiesFormat Properties { get; set; }
+        internal ApplicationGatewayFirewallRuleSetPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.RuleGroups is not null && Optional.IsCollectionDefined(_flattenedProperties.RuleGroups) || _flattenedProperties.Tiers is not null && Optional.IsCollectionDefined(_flattenedProperties.Tiers)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The provisioning state of the web application firewall rule set. </summary>
         [WirePath("properties.provisioningState")]
@@ -57,6 +75,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationGatewayFirewallRuleSetPropertiesFormat();
@@ -75,6 +97,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationGatewayFirewallRuleSetPropertiesFormat();
@@ -93,6 +119,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationGatewayFirewallRuleSetPropertiesFormat();
@@ -107,11 +137,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ApplicationGatewayFirewallRuleSetPropertiesFormat();
-                }
-                return Properties.RuleGroups;
+                _flattenedProperties ??= new ApplicationGatewayFirewallRuleSetPropertiesFormat();
+                return _flattenedProperties.RuleGroups;
             }
         }
 
@@ -121,11 +148,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ApplicationGatewayFirewallRuleSetPropertiesFormat();
-                }
-                return Properties.Tiers;
+                _flattenedProperties ??= new ApplicationGatewayFirewallRuleSetPropertiesFormat();
+                return _flattenedProperties.Tiers;
             }
         }
     }

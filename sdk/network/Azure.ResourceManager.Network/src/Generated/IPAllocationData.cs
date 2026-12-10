@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> IpAllocation resource. </summary>
     public partial class IPAllocationData : NetworkTrackedResourceData
     {
+        private IPAllocationPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="IPAllocationData"/>. </summary>
         public IPAllocationData()
         {
@@ -38,7 +41,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the IpAllocation. </summary>
         [WirePath("properties")]
-        internal IPAllocationPropertiesFormat Properties { get; set; }
+        internal IPAllocationPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.AllocationTags is not null && Optional.IsCollectionDefined(_flattenedProperties.AllocationTags))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -54,6 +72,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new IPAllocationPropertiesFormat();
@@ -72,6 +94,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new IPAllocationPropertiesFormat();
@@ -90,6 +116,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new IPAllocationPropertiesFormat();
@@ -108,6 +138,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new IPAllocationPropertiesFormat();
@@ -126,6 +160,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new IPAllocationPropertiesFormat();
@@ -140,11 +178,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new IPAllocationPropertiesFormat();
-                }
-                return Properties.AllocationTags;
+                _flattenedProperties ??= new IPAllocationPropertiesFormat();
+                return _flattenedProperties.AllocationTags;
             }
         }
 

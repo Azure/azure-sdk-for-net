@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.NetworkCloud;
 
 namespace Azure.ResourceManager.NetworkCloud.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.NetworkCloud.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AdministratorConfigurationPatch _flattenedAdministratorConfiguration;
+        private bool _hasFlattenedAdministratorConfiguration;
 
         /// <summary> Initializes a new instance of <see cref="ControlPlaneNodePatchConfiguration"/>. </summary>
         public ControlPlaneNodePatchConfiguration()
@@ -33,7 +36,22 @@ namespace Azure.ResourceManager.NetworkCloud.Models
         }
 
         /// <summary> The configuration of administrator credentials for the control plane nodes. </summary>
-        internal AdministratorConfigurationPatch AdministratorConfiguration { get; set; }
+        internal AdministratorConfigurationPatch AdministratorConfiguration
+        {
+            get
+            {
+                if (_hasFlattenedAdministratorConfiguration || _flattenedAdministratorConfiguration is not null && _flattenedAdministratorConfiguration.SshPublicKeys is not null && Optional.IsCollectionDefined(_flattenedAdministratorConfiguration.SshPublicKeys))
+                {
+                    return _flattenedAdministratorConfiguration;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedAdministratorConfiguration = value;
+                _hasFlattenedAdministratorConfiguration = value is not null;
+            }
+        }
 
         /// <summary> The number of virtual machines that use this configuration. </summary>
         public long? Count { get; set; }
@@ -43,11 +61,8 @@ namespace Azure.ResourceManager.NetworkCloud.Models
         {
             get
             {
-                if (AdministratorConfiguration is null)
-                {
-                    AdministratorConfiguration = new AdministratorConfigurationPatch();
-                }
-                return AdministratorConfiguration.SshPublicKeys;
+                _flattenedAdministratorConfiguration ??= new AdministratorConfigurationPatch();
+                return _flattenedAdministratorConfiguration.SshPublicKeys;
             }
         }
     }

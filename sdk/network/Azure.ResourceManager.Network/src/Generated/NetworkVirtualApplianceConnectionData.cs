@@ -15,6 +15,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> NetworkVirtualApplianceConnection resource. </summary>
     public partial class NetworkVirtualApplianceConnectionData : NetworkResourceData
     {
+        private NetworkVirtualApplianceConnectionProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="NetworkVirtualApplianceConnectionData"/>. </summary>
         public NetworkVirtualApplianceConnectionData()
         {
@@ -33,7 +36,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the express route connection. </summary>
         [WirePath("properties")]
-        internal NetworkVirtualApplianceConnectionProperties Properties { get; set; }
+        internal NetworkVirtualApplianceConnectionProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.BgpPeerAddress is not null && Optional.IsCollectionDefined(_flattenedProperties.BgpPeerAddress))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The name of the resource. </summary>
         [WirePath("properties.name")]
@@ -45,6 +63,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkVirtualApplianceConnectionProperties();
@@ -73,6 +95,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkVirtualApplianceConnectionProperties();
@@ -91,6 +117,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkVirtualApplianceConnectionProperties();
@@ -105,11 +135,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkVirtualApplianceConnectionProperties();
-                }
-                return Properties.BgpPeerAddress;
+                _flattenedProperties ??= new NetworkVirtualApplianceConnectionProperties();
+                return _flattenedProperties.BgpPeerAddress;
             }
         }
 
@@ -123,6 +150,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkVirtualApplianceConnectionProperties();
@@ -141,6 +172,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkVirtualApplianceConnectionProperties();

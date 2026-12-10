@@ -17,6 +17,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> VpnSiteLinkConnection Resource. </summary>
     public partial class VpnSiteLinkConnectionData : NetworkResourceData
     {
+        private VpnSiteLinkConnectionProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="VpnSiteLinkConnectionData"/>. </summary>
         public VpnSiteLinkConnectionData()
         {
@@ -37,7 +40,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the VPN site link connection. </summary>
         [WirePath("properties")]
-        internal VpnSiteLinkConnectionProperties Properties { get; set; }
+        internal VpnSiteLinkConnectionProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.VpnGatewayCustomBgpAddresses is not null && Optional.IsCollectionDefined(_flattenedProperties.VpnGatewayCustomBgpAddresses) || _flattenedProperties.IPsecPolicies is not null && Optional.IsCollectionDefined(_flattenedProperties.IPsecPolicies) || _flattenedProperties.IngressNatRules is not null && Optional.IsCollectionDefined(_flattenedProperties.IngressNatRules) || _flattenedProperties.EgressNatRules is not null && Optional.IsCollectionDefined(_flattenedProperties.EgressNatRules)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -53,6 +71,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VpnSiteLinkConnectionProperties();
@@ -71,6 +93,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VpnSiteLinkConnectionProperties();
@@ -99,6 +125,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VpnSiteLinkConnectionProperties();
@@ -137,6 +167,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VpnSiteLinkConnectionProperties();
@@ -155,6 +189,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VpnSiteLinkConnectionProperties();
@@ -173,6 +211,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VpnSiteLinkConnectionProperties();
@@ -187,11 +229,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VpnSiteLinkConnectionProperties();
-                }
-                return Properties.VpnGatewayCustomBgpAddresses;
+                _flattenedProperties ??= new VpnSiteLinkConnectionProperties();
+                return _flattenedProperties.VpnGatewayCustomBgpAddresses;
             }
         }
 
@@ -205,6 +244,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VpnSiteLinkConnectionProperties();
@@ -219,11 +262,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VpnSiteLinkConnectionProperties();
-                }
-                return Properties.IPsecPolicies;
+                _flattenedProperties ??= new VpnSiteLinkConnectionProperties();
+                return _flattenedProperties.IPsecPolicies;
             }
         }
 
@@ -237,6 +277,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VpnSiteLinkConnectionProperties();
@@ -255,6 +299,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VpnSiteLinkConnectionProperties();
@@ -279,11 +327,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VpnSiteLinkConnectionProperties();
-                }
-                return Properties.IngressNatRules;
+                _flattenedProperties ??= new VpnSiteLinkConnectionProperties();
+                return _flattenedProperties.IngressNatRules;
             }
         }
 
@@ -293,11 +338,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VpnSiteLinkConnectionProperties();
-                }
-                return Properties.EgressNatRules;
+                _flattenedProperties ??= new VpnSiteLinkConnectionProperties();
+                return _flattenedProperties.EgressNatRules;
             }
         }
 
@@ -311,6 +353,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VpnSiteLinkConnectionProperties();
@@ -329,6 +375,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VpnSiteLinkConnectionProperties();

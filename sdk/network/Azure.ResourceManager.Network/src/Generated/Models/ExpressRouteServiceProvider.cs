@@ -15,6 +15,9 @@ namespace Azure.ResourceManager.Network.Models
     /// <summary> A ExpressRouteResourceProvider object. </summary>
     public partial class ExpressRouteServiceProvider : NetworkTrackedResourceData
     {
+        private ExpressRouteServiceProviderPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="ExpressRouteServiceProvider"/>. </summary>
         public ExpressRouteServiceProvider()
         {
@@ -35,7 +38,22 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> Properties of the express route service provider. </summary>
         [WirePath("properties")]
-        internal ExpressRouteServiceProviderPropertiesFormat Properties { get; set; }
+        internal ExpressRouteServiceProviderPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.PeeringLocations is not null && Optional.IsCollectionDefined(_flattenedProperties.PeeringLocations) || _flattenedProperties.BandwidthsOffered is not null && Optional.IsCollectionDefined(_flattenedProperties.BandwidthsOffered)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A list of peering locations. </summary>
         [WirePath("properties.peeringLocations")]
@@ -43,11 +61,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ExpressRouteServiceProviderPropertiesFormat();
-                }
-                return Properties.PeeringLocations;
+                _flattenedProperties ??= new ExpressRouteServiceProviderPropertiesFormat();
+                return _flattenedProperties.PeeringLocations;
             }
         }
 
@@ -57,11 +72,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ExpressRouteServiceProviderPropertiesFormat();
-                }
-                return Properties.BandwidthsOffered;
+                _flattenedProperties ??= new ExpressRouteServiceProviderPropertiesFormat();
+                return _flattenedProperties.BandwidthsOffered;
             }
         }
 

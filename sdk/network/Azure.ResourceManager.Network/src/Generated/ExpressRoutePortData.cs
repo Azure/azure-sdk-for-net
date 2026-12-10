@@ -18,6 +18,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> ExpressRoute Port. </summary>
     public partial class ExpressRoutePortData : NetworkTrackedResourceData
     {
+        private ExpressRoutePortPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="ExpressRoutePortData"/>. </summary>
         public ExpressRoutePortData()
         {
@@ -42,7 +45,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> ExpressRoutePort properties. </summary>
         [WirePath("properties")]
-        internal ExpressRoutePortPropertiesFormat Properties { get; set; }
+        internal ExpressRoutePortPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Links is not null && Optional.IsCollectionDefined(_flattenedProperties.Links) || _flattenedProperties.Circuits is not null && Optional.IsCollectionDefined(_flattenedProperties.Circuits)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -62,6 +80,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExpressRoutePortPropertiesFormat();
@@ -80,6 +102,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExpressRoutePortPropertiesFormat();
@@ -118,6 +144,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExpressRoutePortPropertiesFormat();
@@ -152,11 +182,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ExpressRoutePortPropertiesFormat();
-                }
-                return Properties.Links;
+                _flattenedProperties ??= new ExpressRoutePortPropertiesFormat();
+                return _flattenedProperties.Links;
             }
         }
 
@@ -166,11 +193,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ExpressRoutePortPropertiesFormat();
-                }
-                return Properties.Circuits;
+                _flattenedProperties ??= new ExpressRoutePortPropertiesFormat();
+                return _flattenedProperties.Circuits;
             }
         }
 
@@ -204,6 +228,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExpressRoutePortPropertiesFormat();

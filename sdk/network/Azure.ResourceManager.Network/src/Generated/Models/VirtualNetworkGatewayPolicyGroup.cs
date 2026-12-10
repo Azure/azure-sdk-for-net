@@ -17,6 +17,9 @@ namespace Azure.ResourceManager.Network.Models
     /// <summary> Parameters for VirtualNetworkGatewayPolicyGroup. </summary>
     public partial class VirtualNetworkGatewayPolicyGroup : NetworkResourceData
     {
+        private VirtualNetworkGatewayPolicyGroupProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="VirtualNetworkGatewayPolicyGroup"/>. </summary>
         public VirtualNetworkGatewayPolicyGroup()
         {
@@ -37,7 +40,22 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> Properties of tVirtualNetworkGatewayPolicyGroup. </summary>
         [WirePath("properties")]
-        internal VirtualNetworkGatewayPolicyGroupProperties Properties { get; set; }
+        internal VirtualNetworkGatewayPolicyGroupProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.PolicyMembers is not null && Optional.IsCollectionDefined(_flattenedProperties.PolicyMembers) || _flattenedProperties.VngClientConnectionConfigurations is not null && Optional.IsCollectionDefined(_flattenedProperties.VngClientConnectionConfigurations)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -53,6 +71,13 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (value.HasValue)
+                {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
                 if (value.HasValue)
                 {
                     if (Properties is null)
@@ -76,6 +101,13 @@ namespace Azure.ResourceManager.Network.Models
             {
                 if (value.HasValue)
                 {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
+                if (value.HasValue)
+                {
                     if (Properties is null)
                     {
                         Properties = new VirtualNetworkGatewayPolicyGroupProperties();
@@ -91,11 +123,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VirtualNetworkGatewayPolicyGroupProperties();
-                }
-                return Properties.PolicyMembers;
+                _flattenedProperties ??= new VirtualNetworkGatewayPolicyGroupProperties();
+                return _flattenedProperties.PolicyMembers;
             }
         }
 
@@ -105,11 +134,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VirtualNetworkGatewayPolicyGroupProperties();
-                }
-                return Properties.VngClientConnectionConfigurations;
+                _flattenedProperties ??= new VirtualNetworkGatewayPolicyGroupProperties();
+                return _flattenedProperties.VngClientConnectionConfigurations;
             }
         }
 

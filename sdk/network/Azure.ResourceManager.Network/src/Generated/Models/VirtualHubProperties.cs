@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.Network.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private VirtualHubRouteTable _flattenedRoute;
+        private bool _hasFlattenedRoute;
 
         /// <summary> Initializes a new instance of <see cref="VirtualHubProperties"/>. </summary>
         public VirtualHubProperties()
@@ -114,7 +116,22 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> The routeTable associated with this virtual hub. </summary>
         [WirePath("routeTable")]
-        internal VirtualHubRouteTable Route { get; set; }
+        internal VirtualHubRouteTable Route
+        {
+            get
+            {
+                if (_hasFlattenedRoute || _flattenedRoute is not null && _flattenedRoute.Routes is not null && Optional.IsCollectionDefined(_flattenedRoute.Routes))
+                {
+                    return _flattenedRoute;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedRoute = value;
+                _hasFlattenedRoute = value is not null;
+            }
+        }
 
         /// <summary> The provisioning state of the virtual hub resource. </summary>
         [WirePath("provisioningState")]
@@ -290,11 +307,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                if (Route is null)
-                {
-                    Route = new VirtualHubRouteTable();
-                }
-                return Route.Routes;
+                _flattenedRoute ??= new VirtualHubRouteTable();
+                return _flattenedRoute.Routes;
             }
         }
 
