@@ -7,12 +7,16 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.WorkloadsSapVirtualInstance;
 
 namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
 {
     /// <summary> Specifies the Linux operating system settings on the virtual machine. For a list of supported Linux distributions, see [Linux on Azure-Endorsed Distributions](https://learn.microsoft.com/azure/virtual-machines/linux/endorsed-distros). </summary>
     public partial class SapLinuxConfiguration : SapOSConfiguration
     {
+        private SapSshConfiguration _flattenedSsh;
+        private bool _hasFlattenedSsh;
+
         /// <summary> Initializes a new instance of <see cref="SapLinuxConfiguration"/>. </summary>
         public SapLinuxConfiguration() : base(SapOSType.Linux)
         {
@@ -35,7 +39,22 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         public bool? DisablePasswordAuthentication { get; set; }
 
         /// <summary> Specifies the ssh key configuration for a Linux OS. (This property is deprecated, please use 'sshKeyPair' instead). </summary>
-        internal SapSshConfiguration Ssh { get; set; }
+        internal SapSshConfiguration Ssh
+        {
+            get
+            {
+                if (_hasFlattenedSsh || _flattenedSsh is not null && _flattenedSsh.PublicKeys is not null && Optional.IsCollectionDefined(_flattenedSsh.PublicKeys))
+                {
+                    return _flattenedSsh;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedSsh = value;
+                _hasFlattenedSsh = value is not null;
+            }
+        }
 
         /// <summary> The SSH Key-pair used to authenticate with the VM's. </summary>
         public SapSshKeyPair SshKeyPair { get; set; }
@@ -45,11 +64,8 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         {
             get
             {
-                if (Ssh is null)
-                {
-                    Ssh = new SapSshConfiguration();
-                }
-                return Ssh.PublicKeys;
+                _flattenedSsh ??= new SapSshConfiguration();
+                return _flattenedSsh.PublicKeys;
             }
         }
     }

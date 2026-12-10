@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ScopeMapPropertiesUpdateParameters _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ScopeMapPatch"/>. </summary>
         public ScopeMapPatch()
@@ -33,7 +35,22 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
 
         /// <summary> The update parameters for scope map properties. </summary>
         [WirePath("properties")]
-        internal ScopeMapPropertiesUpdateParameters Properties { get; set; }
+        internal ScopeMapPropertiesUpdateParameters Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Actions is not null && Optional.IsCollectionDefined(_flattenedProperties.Actions))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The user friendly description of the scope map. </summary>
         [WirePath("properties.description")]
@@ -45,6 +62,10 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScopeMapPropertiesUpdateParameters();
@@ -63,11 +84,8 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ScopeMapPropertiesUpdateParameters();
-                }
-                return Properties.Actions;
+                _flattenedProperties ??= new ScopeMapPropertiesUpdateParameters();
+                return _flattenedProperties.Actions;
             }
         }
     }

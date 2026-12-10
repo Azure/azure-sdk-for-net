@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Compute
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ProximityPlacementGroupProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ProximityPlacementGroupData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -44,7 +46,22 @@ namespace Azure.ResourceManager.Compute
         }
 
         /// <summary> Describes the properties of a Proximity Placement Group. </summary>
-        internal ProximityPlacementGroupProperties Properties { get; set; }
+        internal ProximityPlacementGroupProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.VirtualMachines is not null && Optional.IsCollectionDefined(_flattenedProperties.VirtualMachines) || _flattenedProperties.VirtualMachineScaleSets is not null && Optional.IsCollectionDefined(_flattenedProperties.VirtualMachineScaleSets) || _flattenedProperties.AvailabilitySets is not null && Optional.IsCollectionDefined(_flattenedProperties.AvailabilitySets) || _flattenedProperties.IntentVmSizes is not null && Optional.IsCollectionDefined(_flattenedProperties.IntentVmSizes)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The availability zones. </summary>
         public IList<string> Zones { get; }
@@ -58,6 +75,10 @@ namespace Azure.ResourceManager.Compute
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ProximityPlacementGroupProperties();
@@ -71,11 +92,8 @@ namespace Azure.ResourceManager.Compute
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ProximityPlacementGroupProperties();
-                }
-                return Properties.VirtualMachines;
+                _flattenedProperties ??= new ProximityPlacementGroupProperties();
+                return _flattenedProperties.VirtualMachines;
             }
         }
 
@@ -84,11 +102,8 @@ namespace Azure.ResourceManager.Compute
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ProximityPlacementGroupProperties();
-                }
-                return Properties.VirtualMachineScaleSets;
+                _flattenedProperties ??= new ProximityPlacementGroupProperties();
+                return _flattenedProperties.VirtualMachineScaleSets;
             }
         }
 
@@ -97,11 +112,8 @@ namespace Azure.ResourceManager.Compute
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ProximityPlacementGroupProperties();
-                }
-                return Properties.AvailabilitySets;
+                _flattenedProperties ??= new ProximityPlacementGroupProperties();
+                return _flattenedProperties.AvailabilitySets;
             }
         }
 
@@ -114,6 +126,10 @@ namespace Azure.ResourceManager.Compute
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ProximityPlacementGroupProperties();
@@ -127,11 +143,8 @@ namespace Azure.ResourceManager.Compute
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ProximityPlacementGroupProperties();
-                }
-                return Properties.IntentVmSizes;
+                _flattenedProperties ??= new ProximityPlacementGroupProperties();
+                return _flattenedProperties.IntentVmSizes;
             }
         }
     }

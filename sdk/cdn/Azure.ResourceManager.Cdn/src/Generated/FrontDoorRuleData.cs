@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Cdn
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private CdnRuleProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="FrontDoorRuleData"/>. </summary>
         public FrontDoorRuleData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.Cdn
 
         /// <summary> The JSON object that contains the properties of the Rules to create. </summary>
         [WirePath("properties")]
-        internal CdnRuleProperties Properties { get; set; }
+        internal CdnRuleProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Conditions is not null && Optional.IsCollectionDefined(_flattenedProperties.Conditions) || _flattenedProperties.Actions is not null && Optional.IsCollectionDefined(_flattenedProperties.Actions)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The name of the rule set containing the rule. </summary>
         [WirePath("properties.ruleSetName")]
@@ -61,6 +78,10 @@ namespace Azure.ResourceManager.Cdn
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CdnRuleProperties();
@@ -75,11 +96,8 @@ namespace Azure.ResourceManager.Cdn
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CdnRuleProperties();
-                }
-                return Properties.Conditions;
+                _flattenedProperties ??= new CdnRuleProperties();
+                return _flattenedProperties.Conditions;
             }
         }
 
@@ -89,11 +107,8 @@ namespace Azure.ResourceManager.Cdn
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CdnRuleProperties();
-                }
-                return Properties.Actions;
+                _flattenedProperties ??= new CdnRuleProperties();
+                return _flattenedProperties.Actions;
             }
         }
 
@@ -107,6 +122,10 @@ namespace Azure.ResourceManager.Cdn
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CdnRuleProperties();

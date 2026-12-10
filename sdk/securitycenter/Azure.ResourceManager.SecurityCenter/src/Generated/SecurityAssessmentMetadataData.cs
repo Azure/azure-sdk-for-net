@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.SecurityCenter
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private SecurityAssessmentMetadataPropertiesResult _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SecurityAssessmentMetadataData"/>. </summary>
         public SecurityAssessmentMetadataData()
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.SecurityCenter
         }
 
         /// <summary> Describes properties of an assessment metadata response. </summary>
-        internal SecurityAssessmentMetadataPropertiesResult Properties { get; set; }
+        internal SecurityAssessmentMetadataPropertiesResult Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Categories is not null && Optional.IsCollectionDefined(_flattenedProperties.Categories) || _flattenedProperties.Threats is not null && Optional.IsCollectionDefined(_flattenedProperties.Threats) || _flattenedProperties.Tactics is not null && Optional.IsCollectionDefined(_flattenedProperties.Tactics) || _flattenedProperties.Techniques is not null && Optional.IsCollectionDefined(_flattenedProperties.Techniques)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> User friendly display name of the assessment. </summary>
         public string DisplayName
@@ -49,6 +66,10 @@ namespace Azure.ResourceManager.SecurityCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityAssessmentMetadataPropertiesResult();
@@ -75,6 +96,10 @@ namespace Azure.ResourceManager.SecurityCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityAssessmentMetadataPropertiesResult();
@@ -92,6 +117,10 @@ namespace Azure.ResourceManager.SecurityCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityAssessmentMetadataPropertiesResult();
@@ -105,11 +134,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SecurityAssessmentMetadataPropertiesResult();
-                }
-                return Properties.Categories;
+                _flattenedProperties ??= new SecurityAssessmentMetadataPropertiesResult();
+                return _flattenedProperties.Categories;
             }
         }
 
@@ -122,6 +148,13 @@ namespace Azure.ResourceManager.SecurityCenter
             }
             set
             {
+                if (value.HasValue)
+                {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
                 if (value.HasValue)
                 {
                     if (Properties is null)
@@ -142,6 +175,10 @@ namespace Azure.ResourceManager.SecurityCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityAssessmentMetadataPropertiesResult();
@@ -159,6 +196,10 @@ namespace Azure.ResourceManager.SecurityCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityAssessmentMetadataPropertiesResult();
@@ -172,11 +213,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SecurityAssessmentMetadataPropertiesResult();
-                }
-                return Properties.Threats;
+                _flattenedProperties ??= new SecurityAssessmentMetadataPropertiesResult();
+                return _flattenedProperties.Threats;
             }
         }
 
@@ -189,6 +227,10 @@ namespace Azure.ResourceManager.SecurityCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityAssessmentMetadataPropertiesResult();
@@ -206,6 +248,13 @@ namespace Azure.ResourceManager.SecurityCenter
             }
             set
             {
+                if (value.HasValue)
+                {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
                 if (value.HasValue)
                 {
                     if (Properties is null)
@@ -226,6 +275,10 @@ namespace Azure.ResourceManager.SecurityCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityAssessmentMetadataPropertiesResult();
@@ -243,6 +296,10 @@ namespace Azure.ResourceManager.SecurityCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityAssessmentMetadataPropertiesResult();
@@ -260,6 +317,10 @@ namespace Azure.ResourceManager.SecurityCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityAssessmentMetadataPropertiesResult();
@@ -273,11 +334,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SecurityAssessmentMetadataPropertiesResult();
-                }
-                return Properties.Tactics;
+                _flattenedProperties ??= new SecurityAssessmentMetadataPropertiesResult();
+                return _flattenedProperties.Tactics;
             }
         }
 
@@ -286,11 +344,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SecurityAssessmentMetadataPropertiesResult();
-                }
-                return Properties.Techniques;
+                _flattenedProperties ??= new SecurityAssessmentMetadataPropertiesResult();
+                return _flattenedProperties.Techniques;
             }
         }
     }

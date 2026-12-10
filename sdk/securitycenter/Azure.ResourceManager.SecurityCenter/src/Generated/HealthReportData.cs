@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.SecurityCenter
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private HealthReportProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="HealthReportData"/>. </summary>
         internal HealthReportData()
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.SecurityCenter
         }
 
         /// <summary> Properties of a health report. </summary>
-        internal HealthReportProperties Properties { get; }
+        internal HealthReportProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.AffectedDefendersPlans is not null && Optional.IsCollectionDefined(_flattenedProperties.AffectedDefendersPlans) || _flattenedProperties.AffectedDefendersSubPlans is not null && Optional.IsCollectionDefined(_flattenedProperties.AffectedDefendersSubPlans) || _flattenedProperties.ReportAdditionalData is not null && Optional.IsCollectionDefined(_flattenedProperties.ReportAdditionalData) || _flattenedProperties.Issues is not null && Optional.IsCollectionDefined(_flattenedProperties.Issues)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The resource details of the health report. </summary>
         public SecurityCloudResourceDetails ResourceDetails
@@ -81,7 +98,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                return Properties is null ? default : Properties.AffectedDefendersPlans;
+                _flattenedProperties ??= new HealthReportProperties();
+                return _flattenedProperties.AffectedDefendersPlans;
             }
         }
 
@@ -90,7 +108,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                return Properties is null ? default : Properties.AffectedDefendersSubPlans;
+                _flattenedProperties ??= new HealthReportProperties();
+                return _flattenedProperties.AffectedDefendersSubPlans;
             }
         }
 
@@ -99,7 +118,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                return Properties is null ? default : Properties.ReportAdditionalData;
+                _flattenedProperties ??= new HealthReportProperties();
+                return _flattenedProperties.ReportAdditionalData;
             }
         }
 
@@ -108,7 +128,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                return Properties is null ? default : Properties.Issues;
+                _flattenedProperties ??= new HealthReportProperties();
+                return _flattenedProperties.Issues;
             }
         }
     }

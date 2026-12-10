@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.ServiceFabric
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ApplicationResourceProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ServiceFabricApplicationData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -46,7 +48,22 @@ namespace Azure.ResourceManager.ServiceFabric
         }
 
         /// <summary> The application resource properties. </summary>
-        internal ApplicationResourceProperties Properties { get; set; }
+        internal ApplicationResourceProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Parameters is not null && Optional.IsCollectionDefined(_flattenedProperties.Parameters) || _flattenedProperties.Metrics is not null && Optional.IsCollectionDefined(_flattenedProperties.Metrics) || _flattenedProperties.ManagedIdentities is not null && Optional.IsCollectionDefined(_flattenedProperties.ManagedIdentities)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Azure resource etag. </summary>
         public ETag? ETag { get; }
@@ -63,6 +80,10 @@ namespace Azure.ResourceManager.ServiceFabric
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationResourceProperties();
@@ -76,11 +97,8 @@ namespace Azure.ResourceManager.ServiceFabric
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ApplicationResourceProperties();
-                }
-                return Properties.Parameters;
+                _flattenedProperties ??= new ApplicationResourceProperties();
+                return _flattenedProperties.Parameters;
             }
         }
 
@@ -93,6 +111,10 @@ namespace Azure.ResourceManager.ServiceFabric
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationResourceProperties();
@@ -110,6 +132,10 @@ namespace Azure.ResourceManager.ServiceFabric
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationResourceProperties();
@@ -127,6 +153,10 @@ namespace Azure.ResourceManager.ServiceFabric
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationResourceProperties();
@@ -144,6 +174,10 @@ namespace Azure.ResourceManager.ServiceFabric
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationResourceProperties();
@@ -157,11 +191,8 @@ namespace Azure.ResourceManager.ServiceFabric
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ApplicationResourceProperties();
-                }
-                return Properties.Metrics;
+                _flattenedProperties ??= new ApplicationResourceProperties();
+                return _flattenedProperties.Metrics;
             }
         }
 
@@ -170,11 +201,8 @@ namespace Azure.ResourceManager.ServiceFabric
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ApplicationResourceProperties();
-                }
-                return Properties.ManagedIdentities;
+                _flattenedProperties ??= new ApplicationResourceProperties();
+                return _flattenedProperties.ManagedIdentities;
             }
         }
 
@@ -196,6 +224,10 @@ namespace Azure.ResourceManager.ServiceFabric
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationResourceProperties();

@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.Cdn
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private OriginGroupProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="CdnOriginGroupData"/>. </summary>
         public CdnOriginGroupData()
@@ -40,7 +42,22 @@ namespace Azure.ResourceManager.Cdn
 
         /// <summary> The JSON object that contains the properties of the origin group. </summary>
         [WirePath("properties")]
-        internal OriginGroupProperties Properties { get; set; }
+        internal OriginGroupProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Origins is not null && Optional.IsCollectionDefined(_flattenedProperties.Origins))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Health probe settings to the origin that is used to determine the health of the origin. </summary>
         [WirePath("properties.healthProbeSettings")]
@@ -52,6 +69,10 @@ namespace Azure.ResourceManager.Cdn
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new OriginGroupProperties();
@@ -66,11 +87,8 @@ namespace Azure.ResourceManager.Cdn
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new OriginGroupProperties();
-                }
-                return Properties.Origins;
+                _flattenedProperties ??= new OriginGroupProperties();
+                return _flattenedProperties.Origins;
             }
         }
 
@@ -84,6 +102,10 @@ namespace Azure.ResourceManager.Cdn
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new OriginGroupProperties();
@@ -102,6 +124,10 @@ namespace Azure.ResourceManager.Cdn
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new OriginGroupProperties();

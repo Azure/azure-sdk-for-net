@@ -17,6 +17,9 @@ namespace Azure.ResourceManager.SecurityInsights.Models
     /// <summary> Represents MicrosoftSecurityIncidentCreation rule. </summary>
     public partial class MicrosoftSecurityIncidentCreationAlertRule : SecurityInsightsAlertRuleData
     {
+        private MicrosoftSecurityIncidentCreationAlertRuleProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="MicrosoftSecurityIncidentCreationAlertRule"/>. </summary>
         public MicrosoftSecurityIncidentCreationAlertRule() : base(AlertRuleKind.MicrosoftSecurityIncidentCreation)
         {
@@ -38,7 +41,22 @@ namespace Azure.ResourceManager.SecurityInsights.Models
 
         /// <summary> MicrosoftSecurityIncidentCreation rule properties. </summary>
         [WirePath("properties")]
-        internal MicrosoftSecurityIncidentCreationAlertRuleProperties Properties { get; set; }
+        internal MicrosoftSecurityIncidentCreationAlertRuleProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.DisplayNamesFilter is not null && Optional.IsCollectionDefined(_flattenedProperties.DisplayNamesFilter) || _flattenedProperties.DisplayNamesExcludeFilter is not null && Optional.IsCollectionDefined(_flattenedProperties.DisplayNamesExcludeFilter) || _flattenedProperties.SeveritiesFilter is not null && Optional.IsCollectionDefined(_flattenedProperties.SeveritiesFilter)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> the alerts' displayNames on which the cases will be generated. </summary>
         [WirePath("properties.displayNamesFilter")]
@@ -46,11 +64,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MicrosoftSecurityIncidentCreationAlertRuleProperties();
-                }
-                return Properties.DisplayNamesFilter;
+                _flattenedProperties ??= new MicrosoftSecurityIncidentCreationAlertRuleProperties();
+                return _flattenedProperties.DisplayNamesFilter;
             }
         }
 
@@ -60,11 +75,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MicrosoftSecurityIncidentCreationAlertRuleProperties();
-                }
-                return Properties.DisplayNamesExcludeFilter;
+                _flattenedProperties ??= new MicrosoftSecurityIncidentCreationAlertRuleProperties();
+                return _flattenedProperties.DisplayNamesExcludeFilter;
             }
         }
 
@@ -78,6 +90,13 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (value.HasValue)
+                {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
                 if (value.HasValue)
                 {
                     if (Properties is null)
@@ -95,11 +114,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MicrosoftSecurityIncidentCreationAlertRuleProperties();
-                }
-                return Properties.SeveritiesFilter;
+                _flattenedProperties ??= new MicrosoftSecurityIncidentCreationAlertRuleProperties();
+                return _flattenedProperties.SeveritiesFilter;
             }
         }
 
@@ -113,6 +129,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MicrosoftSecurityIncidentCreationAlertRuleProperties();
@@ -131,6 +151,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MicrosoftSecurityIncidentCreationAlertRuleProperties();
@@ -149,6 +173,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MicrosoftSecurityIncidentCreationAlertRuleProperties();
@@ -167,6 +195,13 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (value.HasValue)
+                {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
                 if (value.HasValue)
                 {
                     if (Properties is null)

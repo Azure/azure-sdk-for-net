@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.HybridCompute
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ExtensionValueV2Properties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="HybridComputeExtensionValueV2Data"/>. </summary>
         internal HybridComputeExtensionValueV2Data()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.HybridCompute
 
         /// <summary> The single extension based on search criteria. </summary>
         [WirePath("properties")]
-        internal ExtensionValueV2Properties Properties { get; }
+        internal ExtensionValueV2Properties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.ExtensionUris is not null && Optional.IsCollectionDefined(_flattenedProperties.ExtensionUris) || _flattenedProperties.Architecture is not null && Optional.IsCollectionDefined(_flattenedProperties.Architecture)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The version of the Extension being received. </summary>
         [WirePath("properties.version")]
@@ -77,7 +94,8 @@ namespace Azure.ResourceManager.HybridCompute
         {
             get
             {
-                return Properties is null ? default : Properties.ExtensionUris;
+                _flattenedProperties ??= new ExtensionValueV2Properties();
+                return _flattenedProperties.ExtensionUris;
             }
         }
 
@@ -107,7 +125,8 @@ namespace Azure.ResourceManager.HybridCompute
         {
             get
             {
-                return Properties is null ? default : Properties.Architecture;
+                _flattenedProperties ??= new ExtensionValueV2Properties();
+                return _flattenedProperties.Architecture;
             }
         }
     }

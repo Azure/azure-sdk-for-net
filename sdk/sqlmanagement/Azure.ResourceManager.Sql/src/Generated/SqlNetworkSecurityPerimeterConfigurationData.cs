@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Sql
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private NetworkSecurityPerimeterConfigurationProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SqlNetworkSecurityPerimeterConfigurationData"/>. </summary>
         public SqlNetworkSecurityPerimeterConfigurationData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.Sql
 
         /// <summary> Resource properties. </summary>
         [WirePath("properties")]
-        internal NetworkSecurityPerimeterConfigurationProperties Properties { get; set; }
+        internal NetworkSecurityPerimeterConfigurationProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.ProvisioningIssues is not null && Optional.IsCollectionDefined(_flattenedProperties.ProvisioningIssues))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Gets the ProvisioningState. </summary>
         [WirePath("properties.provisioningState")]
@@ -61,6 +78,10 @@ namespace Azure.ResourceManager.Sql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkSecurityPerimeterConfigurationProperties();
@@ -79,6 +100,10 @@ namespace Azure.ResourceManager.Sql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkSecurityPerimeterConfigurationProperties();
@@ -97,6 +122,10 @@ namespace Azure.ResourceManager.Sql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkSecurityPerimeterConfigurationProperties();
@@ -111,11 +140,8 @@ namespace Azure.ResourceManager.Sql
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkSecurityPerimeterConfigurationProperties();
-                }
-                return Properties.ProvisioningIssues;
+                _flattenedProperties ??= new NetworkSecurityPerimeterConfigurationProperties();
+                return _flattenedProperties.ProvisioningIssues;
             }
         }
     }

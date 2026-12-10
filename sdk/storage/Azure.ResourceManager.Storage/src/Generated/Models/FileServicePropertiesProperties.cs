@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.Storage.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private StorageCorsRules _flattenedCors;
+        private bool _hasFlattenedCors;
 
         /// <summary> Initializes a new instance of <see cref="FileServicePropertiesProperties"/>. </summary>
         public FileServicePropertiesProperties()
@@ -37,7 +39,22 @@ namespace Azure.ResourceManager.Storage.Models
 
         /// <summary> Specifies CORS rules for the File service. You can include up to five CorsRule elements in the request. If no CorsRule elements are included in the request body, all CORS rules will be deleted, and CORS will be disabled for the File service. </summary>
         [WirePath("cors")]
-        internal StorageCorsRules Cors { get; set; }
+        internal StorageCorsRules Cors
+        {
+            get
+            {
+                if (_hasFlattenedCors || _flattenedCors is not null && _flattenedCors.CorsRules is not null && Optional.IsCollectionDefined(_flattenedCors.CorsRules))
+                {
+                    return _flattenedCors;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedCors = value;
+                _hasFlattenedCors = value is not null;
+            }
+        }
 
         /// <summary> The file service properties for share soft delete. </summary>
         [WirePath("shareDeleteRetentionPolicy")]
@@ -53,11 +70,8 @@ namespace Azure.ResourceManager.Storage.Models
         {
             get
             {
-                if (Cors is null)
-                {
-                    Cors = new StorageCorsRules();
-                }
-                return Cors.CorsRules;
+                _flattenedCors ??= new StorageCorsRules();
+                return _flattenedCors.CorsRules;
             }
         }
     }

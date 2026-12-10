@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Resources.Policy
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private PolicyDefinitionProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="PolicyDefinitionData"/>. </summary>
         public PolicyDefinitionData()
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.Resources.Policy
         }
 
         /// <summary> The policy definition properties. </summary>
-        internal PolicyDefinitionProperties Properties { get; set; }
+        internal PolicyDefinitionProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Parameters is not null && Optional.IsCollectionDefined(_flattenedProperties.Parameters) || _flattenedProperties.Versions is not null && Optional.IsCollectionDefined(_flattenedProperties.Versions)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The type of policy definition. Possible values are NotSpecified, BuiltIn, Custom, and Static. </summary>
         public PolicyType? PolicyType
@@ -49,6 +66,10 @@ namespace Azure.ResourceManager.Resources.Policy
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PolicyDefinitionProperties();
@@ -66,6 +87,10 @@ namespace Azure.ResourceManager.Resources.Policy
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PolicyDefinitionProperties();
@@ -83,6 +108,10 @@ namespace Azure.ResourceManager.Resources.Policy
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PolicyDefinitionProperties();
@@ -100,6 +129,10 @@ namespace Azure.ResourceManager.Resources.Policy
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PolicyDefinitionProperties();
@@ -117,6 +150,10 @@ namespace Azure.ResourceManager.Resources.Policy
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PolicyDefinitionProperties();
@@ -134,6 +171,10 @@ namespace Azure.ResourceManager.Resources.Policy
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PolicyDefinitionProperties();
@@ -147,11 +188,8 @@ namespace Azure.ResourceManager.Resources.Policy
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PolicyDefinitionProperties();
-                }
-                return Properties.Parameters;
+                _flattenedProperties ??= new PolicyDefinitionProperties();
+                return _flattenedProperties.Parameters;
             }
         }
 
@@ -164,6 +202,10 @@ namespace Azure.ResourceManager.Resources.Policy
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PolicyDefinitionProperties();
@@ -177,11 +219,8 @@ namespace Azure.ResourceManager.Resources.Policy
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PolicyDefinitionProperties();
-                }
-                return Properties.Versions;
+                _flattenedProperties ??= new PolicyDefinitionProperties();
+                return _flattenedProperties.Versions;
             }
         }
 
@@ -194,6 +233,10 @@ namespace Azure.ResourceManager.Resources.Policy
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PolicyDefinitionProperties();

@@ -17,6 +17,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> Subnet in a virtual network resource. </summary>
     public partial class SubnetData : NetworkWritableResourceData
     {
+        private SubnetPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="SubnetData"/>. </summary>
         public SubnetData()
         {
@@ -37,7 +40,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the subnet. </summary>
         [WirePath("properties")]
-        internal SubnetPropertiesFormat Properties { get; set; }
+        internal SubnetPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.AddressPrefixes is not null && Optional.IsCollectionDefined(_flattenedProperties.AddressPrefixes) || _flattenedProperties.ServiceEndpoints is not null && Optional.IsCollectionDefined(_flattenedProperties.ServiceEndpoints) || _flattenedProperties.ServiceEndpointPolicies is not null && Optional.IsCollectionDefined(_flattenedProperties.ServiceEndpointPolicies) || _flattenedProperties.PrivateEndpoints is not null && Optional.IsCollectionDefined(_flattenedProperties.PrivateEndpoints) || _flattenedProperties.IPConfigurations is not null && Optional.IsCollectionDefined(_flattenedProperties.IPConfigurations) || _flattenedProperties.IPConfigurationProfiles is not null && Optional.IsCollectionDefined(_flattenedProperties.IPConfigurationProfiles) || _flattenedProperties.IPAllocations is not null && Optional.IsCollectionDefined(_flattenedProperties.IPAllocations) || _flattenedProperties.ResourceNavigationLinks is not null && Optional.IsCollectionDefined(_flattenedProperties.ResourceNavigationLinks) || _flattenedProperties.ServiceAssociationLinks is not null && Optional.IsCollectionDefined(_flattenedProperties.ServiceAssociationLinks) || _flattenedProperties.Delegations is not null && Optional.IsCollectionDefined(_flattenedProperties.Delegations) || _flattenedProperties.ApplicationGatewayIPConfigurations is not null && Optional.IsCollectionDefined(_flattenedProperties.ApplicationGatewayIPConfigurations) || _flattenedProperties.IpamPoolPrefixAllocations is not null && Optional.IsCollectionDefined(_flattenedProperties.IpamPoolPrefixAllocations)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -53,6 +71,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SubnetPropertiesFormat();
@@ -67,11 +89,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SubnetPropertiesFormat();
-                }
-                return Properties.AddressPrefixes;
+                _flattenedProperties ??= new SubnetPropertiesFormat();
+                return _flattenedProperties.AddressPrefixes;
             }
         }
 
@@ -85,6 +104,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SubnetPropertiesFormat();
@@ -103,6 +126,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SubnetPropertiesFormat();
@@ -117,11 +144,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SubnetPropertiesFormat();
-                }
-                return Properties.ServiceEndpoints;
+                _flattenedProperties ??= new SubnetPropertiesFormat();
+                return _flattenedProperties.ServiceEndpoints;
             }
         }
 
@@ -131,11 +155,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SubnetPropertiesFormat();
-                }
-                return Properties.ServiceEndpointPolicies;
+                _flattenedProperties ??= new SubnetPropertiesFormat();
+                return _flattenedProperties.ServiceEndpointPolicies;
             }
         }
 
@@ -145,11 +166,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SubnetPropertiesFormat();
-                }
-                return Properties.PrivateEndpoints;
+                _flattenedProperties ??= new SubnetPropertiesFormat();
+                return _flattenedProperties.PrivateEndpoints;
             }
         }
 
@@ -159,11 +177,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SubnetPropertiesFormat();
-                }
-                return Properties.IPConfigurations;
+                _flattenedProperties ??= new SubnetPropertiesFormat();
+                return _flattenedProperties.IPConfigurations;
             }
         }
 
@@ -173,11 +188,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SubnetPropertiesFormat();
-                }
-                return Properties.IPConfigurationProfiles;
+                _flattenedProperties ??= new SubnetPropertiesFormat();
+                return _flattenedProperties.IPConfigurationProfiles;
             }
         }
 
@@ -187,11 +199,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SubnetPropertiesFormat();
-                }
-                return Properties.IPAllocations;
+                _flattenedProperties ??= new SubnetPropertiesFormat();
+                return _flattenedProperties.IPAllocations;
             }
         }
 
@@ -201,11 +210,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SubnetPropertiesFormat();
-                }
-                return Properties.ResourceNavigationLinks;
+                _flattenedProperties ??= new SubnetPropertiesFormat();
+                return _flattenedProperties.ResourceNavigationLinks;
             }
         }
 
@@ -215,11 +221,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SubnetPropertiesFormat();
-                }
-                return Properties.ServiceAssociationLinks;
+                _flattenedProperties ??= new SubnetPropertiesFormat();
+                return _flattenedProperties.ServiceAssociationLinks;
             }
         }
 
@@ -229,11 +232,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SubnetPropertiesFormat();
-                }
-                return Properties.Delegations;
+                _flattenedProperties ??= new SubnetPropertiesFormat();
+                return _flattenedProperties.Delegations;
             }
         }
 
@@ -267,6 +267,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SubnetPropertiesFormat();
@@ -285,6 +289,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SubnetPropertiesFormat();
@@ -299,11 +307,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SubnetPropertiesFormat();
-                }
-                return Properties.ApplicationGatewayIPConfigurations;
+                _flattenedProperties ??= new SubnetPropertiesFormat();
+                return _flattenedProperties.ApplicationGatewayIPConfigurations;
             }
         }
 
@@ -317,6 +322,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SubnetPropertiesFormat();
@@ -335,6 +344,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SubnetPropertiesFormat();
@@ -349,11 +362,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SubnetPropertiesFormat();
-                }
-                return Properties.IpamPoolPrefixAllocations;
+                _flattenedProperties ??= new SubnetPropertiesFormat();
+                return _flattenedProperties.IpamPoolPrefixAllocations;
             }
         }
 
@@ -367,6 +377,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SubnetPropertiesFormat();
@@ -385,6 +399,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SubnetPropertiesFormat();

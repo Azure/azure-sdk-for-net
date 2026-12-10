@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.HybridCompute
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private MachineProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="HybridComputeMachineData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -50,7 +52,22 @@ namespace Azure.ResourceManager.HybridCompute
 
         /// <summary> Hybrid Compute Machine properties. </summary>
         [WirePath("properties")]
-        internal MachineProperties Properties { get; set; }
+        internal MachineProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.ErrorDetails is not null && Optional.IsCollectionDefined(_flattenedProperties.ErrorDetails) || _flattenedProperties.Extensions is not null && Optional.IsCollectionDefined(_flattenedProperties.Extensions) || _flattenedProperties.DetectedProperties is not null && Optional.IsCollectionDefined(_flattenedProperties.DetectedProperties) || _flattenedProperties.StorageDisks is not null && Optional.IsCollectionDefined(_flattenedProperties.StorageDisks) || _flattenedProperties.NetworkInterfaces is not null && Optional.IsCollectionDefined(_flattenedProperties.NetworkInterfaces)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The list of extensions affiliated to the machine. </summary>
         [WirePath("resources")]
@@ -74,6 +91,10 @@ namespace Azure.ResourceManager.HybridCompute
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MachineProperties();
@@ -102,6 +123,10 @@ namespace Azure.ResourceManager.HybridCompute
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MachineProperties();
@@ -140,6 +165,10 @@ namespace Azure.ResourceManager.HybridCompute
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MachineProperties();
@@ -158,6 +187,10 @@ namespace Azure.ResourceManager.HybridCompute
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MachineProperties();
@@ -176,6 +209,10 @@ namespace Azure.ResourceManager.HybridCompute
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MachineProperties();
@@ -230,11 +267,8 @@ namespace Azure.ResourceManager.HybridCompute
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MachineProperties();
-                }
-                return Properties.ErrorDetails;
+                _flattenedProperties ??= new MachineProperties();
+                return _flattenedProperties.ErrorDetails;
             }
         }
 
@@ -258,6 +292,10 @@ namespace Azure.ResourceManager.HybridCompute
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MachineProperties();
@@ -296,6 +334,10 @@ namespace Azure.ResourceManager.HybridCompute
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MachineProperties();
@@ -314,6 +356,10 @@ namespace Azure.ResourceManager.HybridCompute
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MachineProperties();
@@ -332,6 +378,10 @@ namespace Azure.ResourceManager.HybridCompute
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MachineProperties();
@@ -370,6 +420,10 @@ namespace Azure.ResourceManager.HybridCompute
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MachineProperties();
@@ -394,11 +448,8 @@ namespace Azure.ResourceManager.HybridCompute
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MachineProperties();
-                }
-                return Properties.Extensions;
+                _flattenedProperties ??= new MachineProperties();
+                return _flattenedProperties.Extensions;
             }
         }
 
@@ -462,6 +513,10 @@ namespace Azure.ResourceManager.HybridCompute
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MachineProperties();
@@ -480,6 +535,10 @@ namespace Azure.ResourceManager.HybridCompute
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MachineProperties();
@@ -498,6 +557,10 @@ namespace Azure.ResourceManager.HybridCompute
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MachineProperties();
@@ -516,6 +579,10 @@ namespace Azure.ResourceManager.HybridCompute
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MachineProperties();
@@ -530,11 +597,8 @@ namespace Azure.ResourceManager.HybridCompute
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MachineProperties();
-                }
-                return Properties.DetectedProperties;
+                _flattenedProperties ??= new MachineProperties();
+                return _flattenedProperties.DetectedProperties;
             }
         }
 
@@ -544,11 +608,8 @@ namespace Azure.ResourceManager.HybridCompute
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MachineProperties();
-                }
-                return Properties.StorageDisks;
+                _flattenedProperties ??= new MachineProperties();
+                return _flattenedProperties.StorageDisks;
             }
         }
 
@@ -568,11 +629,8 @@ namespace Azure.ResourceManager.HybridCompute
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MachineProperties();
-                }
-                return Properties.NetworkInterfaces;
+                _flattenedProperties ??= new MachineProperties();
+                return _flattenedProperties.NetworkInterfaces;
             }
         }
     }

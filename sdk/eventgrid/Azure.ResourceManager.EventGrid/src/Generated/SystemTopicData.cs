@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.EventGrid
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private SystemTopicProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SystemTopicData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -44,7 +46,22 @@ namespace Azure.ResourceManager.EventGrid
 
         /// <summary> Properties of the system topic. </summary>
         [WirePath("properties")]
-        internal SystemTopicProperties Properties { get; set; }
+        internal SystemTopicProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.CustomerManagedKeyEncryption is not null && Optional.IsCollectionDefined(_flattenedProperties.CustomerManagedKeyEncryption))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Identity information for the resource. </summary>
         [WirePath("identity")]
@@ -70,6 +87,10 @@ namespace Azure.ResourceManager.EventGrid
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SystemTopicProperties();
@@ -88,6 +109,10 @@ namespace Azure.ResourceManager.EventGrid
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SystemTopicProperties();
@@ -112,11 +137,8 @@ namespace Azure.ResourceManager.EventGrid
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SystemTopicProperties();
-                }
-                return Properties.CustomerManagedKeyEncryption;
+                _flattenedProperties ??= new SystemTopicProperties();
+                return _flattenedProperties.CustomerManagedKeyEncryption;
             }
         }
 
@@ -135,6 +157,10 @@ namespace Azure.ResourceManager.EventGrid
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SystemTopicProperties();

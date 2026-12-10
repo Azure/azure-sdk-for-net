@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> Route Filter Resource. </summary>
     public partial class RouteFilterData : NetworkTrackedResourceData
     {
+        private RouteFilterPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="RouteFilterData"/>. </summary>
         public RouteFilterData()
         {
@@ -38,7 +41,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the route filter. </summary>
         [WirePath("properties")]
-        internal RouteFilterPropertiesFormat Properties { get; set; }
+        internal RouteFilterPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Rules is not null && Optional.IsCollectionDefined(_flattenedProperties.Rules) || _flattenedProperties.Peerings is not null && Optional.IsCollectionDefined(_flattenedProperties.Peerings) || _flattenedProperties.IPv6Peerings is not null && Optional.IsCollectionDefined(_flattenedProperties.IPv6Peerings)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -50,11 +68,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new RouteFilterPropertiesFormat();
-                }
-                return Properties.Rules;
+                _flattenedProperties ??= new RouteFilterPropertiesFormat();
+                return _flattenedProperties.Rules;
             }
         }
 
@@ -64,11 +79,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new RouteFilterPropertiesFormat();
-                }
-                return Properties.Peerings;
+                _flattenedProperties ??= new RouteFilterPropertiesFormat();
+                return _flattenedProperties.Peerings;
             }
         }
 
@@ -78,11 +90,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new RouteFilterPropertiesFormat();
-                }
-                return Properties.IPv6Peerings;
+                _flattenedProperties ??= new RouteFilterPropertiesFormat();
+                return _flattenedProperties.IPv6Peerings;
             }
         }
 

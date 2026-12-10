@@ -16,6 +16,10 @@ namespace Azure.ResourceManager.AppContainers.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private LoginScopes _flattenedLogin;
+        private bool _hasFlattenedLogin;
+        private AllowedAudiencesValidation _flattenedValidation;
+        private bool _hasFlattenedValidation;
 
         /// <summary> Initializes a new instance of <see cref="ContainerAppGoogleConfiguration"/>. </summary>
         public ContainerAppGoogleConfiguration()
@@ -47,11 +51,41 @@ namespace Azure.ResourceManager.AppContainers.Models
 
         /// <summary> The configuration settings of the login flow. </summary>
         [WirePath("login")]
-        internal LoginScopes Login { get; set; }
+        internal LoginScopes Login
+        {
+            get
+            {
+                if (_hasFlattenedLogin || _flattenedLogin is not null && _flattenedLogin.Scopes is not null && Optional.IsCollectionDefined(_flattenedLogin.Scopes))
+                {
+                    return _flattenedLogin;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedLogin = value;
+                _hasFlattenedLogin = value is not null;
+            }
+        }
 
         /// <summary> The configuration settings of the Azure Active Directory token validation flow. </summary>
         [WirePath("validation")]
-        internal AllowedAudiencesValidation Validation { get; set; }
+        internal AllowedAudiencesValidation Validation
+        {
+            get
+            {
+                if (_hasFlattenedValidation || _flattenedValidation is not null && _flattenedValidation.AllowedAudiences is not null && Optional.IsCollectionDefined(_flattenedValidation.AllowedAudiences))
+                {
+                    return _flattenedValidation;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedValidation = value;
+                _hasFlattenedValidation = value is not null;
+            }
+        }
 
         /// <summary> A list of the scopes that should be requested while authenticating. </summary>
         [WirePath("login.scopes")]
@@ -59,11 +93,8 @@ namespace Azure.ResourceManager.AppContainers.Models
         {
             get
             {
-                if (Login is null)
-                {
-                    Login = new LoginScopes();
-                }
-                return Login.Scopes;
+                _flattenedLogin ??= new LoginScopes();
+                return _flattenedLogin.Scopes;
             }
         }
 
@@ -73,11 +104,8 @@ namespace Azure.ResourceManager.AppContainers.Models
         {
             get
             {
-                if (Validation is null)
-                {
-                    Validation = new AllowedAudiencesValidation();
-                }
-                return Validation.AllowedAudiences;
+                _flattenedValidation ??= new AllowedAudiencesValidation();
+                return _flattenedValidation.AllowedAudiences;
             }
         }
     }

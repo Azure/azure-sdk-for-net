@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Compute
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private CapacityReservationProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="CapacityReservationData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -51,7 +53,22 @@ namespace Azure.ResourceManager.Compute
         }
 
         /// <summary> Properties of the Capacity reservation. </summary>
-        internal CapacityReservationProperties Properties { get; set; }
+        internal CapacityReservationProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.AssociatedVirtualMachineResources is not null && Optional.IsCollectionDefined(_flattenedProperties.AssociatedVirtualMachineResources))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> SKU of the resource for which capacity needs be reserved. The SKU name and capacity is required to be set.  For Block capacity reservations, sku.capacity can only accept values 1, 2, 4, 8, 16, 32, 64. Currently VM Skus with the capability called 'CapacityReservationSupported' set to true are supported. When 'CapacityReservationSupported' is true, the SKU capability also specifies the 'SupportedCapacityReservationTypes', which lists the types of capacity reservations (such as Targeted or Block) that the SKU supports. Refer to List Microsoft.Compute SKUs in a region (https://docs.microsoft.com/rest/api/compute/resourceskus/list) for supported values. </summary>
         public ComputeSku Sku { get; set; }
@@ -82,11 +99,8 @@ namespace Azure.ResourceManager.Compute
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CapacityReservationProperties();
-                }
-                return Properties.AssociatedVirtualMachineResources;
+                _flattenedProperties ??= new CapacityReservationProperties();
+                return _flattenedProperties.AssociatedVirtualMachineResources;
             }
         }
 
@@ -135,6 +149,10 @@ namespace Azure.ResourceManager.Compute
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CapacityReservationProperties();

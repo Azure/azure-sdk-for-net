@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.NetApp
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private NetAppRegionInfo _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="RegionInfoResourceData"/>. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -33,7 +35,22 @@ namespace Azure.ResourceManager.NetApp
         }
 
         /// <summary> regionInfo properties. </summary>
-        internal NetAppRegionInfo Properties { get; set; }
+        internal NetAppRegionInfo Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.AvailabilityZoneMappings is not null && Optional.IsCollectionDefined(_flattenedProperties.AvailabilityZoneMappings))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Provides storage to network proximity information in the region. </summary>
         public RegionStorageToNetworkProximity? StorageToNetworkProximity
@@ -44,6 +61,10 @@ namespace Azure.ResourceManager.NetApp
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetAppRegionInfo();

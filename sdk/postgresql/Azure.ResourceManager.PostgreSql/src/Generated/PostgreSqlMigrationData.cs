@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private MigrationProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="PostgreSqlMigrationData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -43,7 +45,22 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
 
         /// <summary> Migration properties. </summary>
         [WirePath("properties")]
-        internal MigrationProperties Properties { get; set; }
+        internal MigrationProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.DbsToMigrate is not null && Optional.IsCollectionDefined(_flattenedProperties.DbsToMigrate) || _flattenedProperties.DbsToTriggerCutoverOn is not null && Optional.IsCollectionDefined(_flattenedProperties.DbsToTriggerCutoverOn) || _flattenedProperties.DbsToCancelMigrationOn is not null && Optional.IsCollectionDefined(_flattenedProperties.DbsToCancelMigrationOn)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Identifier of a migration. </summary>
         [WirePath("properties.migrationId")]
@@ -75,6 +92,10 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MigrationProperties();
@@ -93,6 +114,10 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MigrationProperties();
@@ -111,6 +136,10 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MigrationProperties();
@@ -129,6 +158,10 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MigrationProperties();
@@ -147,6 +180,10 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MigrationProperties();
@@ -188,6 +225,10 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MigrationProperties();
@@ -207,6 +248,10 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MigrationProperties();
@@ -237,6 +282,10 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MigrationProperties();
@@ -255,6 +304,10 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MigrationProperties();
@@ -269,11 +322,8 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MigrationProperties();
-                }
-                return Properties.DbsToMigrate;
+                _flattenedProperties ??= new MigrationProperties();
+                return _flattenedProperties.DbsToMigrate;
             }
         }
 
@@ -288,6 +338,10 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MigrationProperties();
@@ -306,6 +360,10 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MigrationProperties();
@@ -324,6 +382,10 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MigrationProperties();
@@ -342,6 +404,10 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MigrationProperties();
@@ -360,6 +426,10 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MigrationProperties();
@@ -378,6 +448,10 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MigrationProperties();
@@ -396,6 +470,10 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MigrationProperties();
@@ -410,11 +488,8 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MigrationProperties();
-                }
-                return Properties.DbsToTriggerCutoverOn;
+                _flattenedProperties ??= new MigrationProperties();
+                return _flattenedProperties.DbsToTriggerCutoverOn;
             }
         }
 
@@ -428,6 +503,10 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MigrationProperties();
@@ -442,11 +521,8 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MigrationProperties();
-                }
-                return Properties.DbsToCancelMigrationOn;
+                _flattenedProperties ??= new MigrationProperties();
+                return _flattenedProperties.DbsToCancelMigrationOn;
             }
         }
     }

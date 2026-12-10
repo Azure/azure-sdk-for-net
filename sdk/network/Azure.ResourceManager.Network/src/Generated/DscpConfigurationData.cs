@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> Differentiated Services Code Point configuration for any given network interface. </summary>
     public partial class DscpConfigurationData : NetworkTrackedResourceData
     {
+        private DscpConfigurationPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="DscpConfigurationData"/>. </summary>
         public DscpConfigurationData()
         {
@@ -38,7 +41,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the network interface. </summary>
         [WirePath("properties")]
-        internal DscpConfigurationPropertiesFormat Properties { get; set; }
+        internal DscpConfigurationPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Markings is not null && Optional.IsCollectionDefined(_flattenedProperties.Markings) || _flattenedProperties.SourceIPRanges is not null && Optional.IsCollectionDefined(_flattenedProperties.SourceIPRanges) || _flattenedProperties.DestinationIPRanges is not null && Optional.IsCollectionDefined(_flattenedProperties.DestinationIPRanges) || _flattenedProperties.SourcePortRanges is not null && Optional.IsCollectionDefined(_flattenedProperties.SourcePortRanges) || _flattenedProperties.DestinationPortRanges is not null && Optional.IsCollectionDefined(_flattenedProperties.DestinationPortRanges) || _flattenedProperties.QosDefinitionCollection is not null && Optional.IsCollectionDefined(_flattenedProperties.QosDefinitionCollection) || _flattenedProperties.AssociatedNetworkInterfaces is not null && Optional.IsCollectionDefined(_flattenedProperties.AssociatedNetworkInterfaces)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -50,11 +68,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DscpConfigurationPropertiesFormat();
-                }
-                return Properties.Markings;
+                _flattenedProperties ??= new DscpConfigurationPropertiesFormat();
+                return _flattenedProperties.Markings;
             }
         }
 
@@ -64,11 +79,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DscpConfigurationPropertiesFormat();
-                }
-                return Properties.SourceIPRanges;
+                _flattenedProperties ??= new DscpConfigurationPropertiesFormat();
+                return _flattenedProperties.SourceIPRanges;
             }
         }
 
@@ -78,11 +90,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DscpConfigurationPropertiesFormat();
-                }
-                return Properties.DestinationIPRanges;
+                _flattenedProperties ??= new DscpConfigurationPropertiesFormat();
+                return _flattenedProperties.DestinationIPRanges;
             }
         }
 
@@ -92,11 +101,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DscpConfigurationPropertiesFormat();
-                }
-                return Properties.SourcePortRanges;
+                _flattenedProperties ??= new DscpConfigurationPropertiesFormat();
+                return _flattenedProperties.SourcePortRanges;
             }
         }
 
@@ -106,11 +112,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DscpConfigurationPropertiesFormat();
-                }
-                return Properties.DestinationPortRanges;
+                _flattenedProperties ??= new DscpConfigurationPropertiesFormat();
+                return _flattenedProperties.DestinationPortRanges;
             }
         }
 
@@ -124,6 +127,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DscpConfigurationPropertiesFormat();
@@ -138,11 +145,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DscpConfigurationPropertiesFormat();
-                }
-                return Properties.QosDefinitionCollection;
+                _flattenedProperties ??= new DscpConfigurationPropertiesFormat();
+                return _flattenedProperties.QosDefinitionCollection;
             }
         }
 
@@ -162,11 +166,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DscpConfigurationPropertiesFormat();
-                }
-                return Properties.AssociatedNetworkInterfaces;
+                _flattenedProperties ??= new DscpConfigurationPropertiesFormat();
+                return _flattenedProperties.AssociatedNetworkInterfaces;
             }
         }
 

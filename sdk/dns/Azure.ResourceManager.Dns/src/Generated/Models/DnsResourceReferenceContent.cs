@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.Dns;
 
 namespace Azure.ResourceManager.Dns.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.Dns.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DnsResourceReferenceRequestProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="DnsResourceReferenceContent"/>. </summary>
         public DnsResourceReferenceContent()
@@ -31,18 +34,30 @@ namespace Azure.ResourceManager.Dns.Models
         }
 
         /// <summary> The properties of the Resource Reference Request. </summary>
-        internal DnsResourceReferenceRequestProperties Properties { get; set; }
+        internal DnsResourceReferenceRequestProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.TargetResourceReferences is not null && Optional.IsCollectionDefined(_flattenedProperties.TargetResourceReferences))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A list of references to azure resources for which referencing dns records need to be queried. </summary>
         public IList<DnsSubResourceInfo> TargetResourceReferences
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DnsResourceReferenceRequestProperties();
-                }
-                return Properties.TargetResourceReferences;
+                _flattenedProperties ??= new DnsResourceReferenceRequestProperties();
+                return _flattenedProperties.TargetResourceReferences;
             }
         }
     }

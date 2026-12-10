@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.ArtifactSigning
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private CertificateProfileProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ArtifactSigningCertificateProfileData"/>. </summary>
         public ArtifactSigningCertificateProfileData()
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.ArtifactSigning
         }
 
         /// <summary> The resource-specific properties for this resource. </summary>
-        internal CertificateProfileProperties Properties { get; set; }
+        internal CertificateProfileProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Certificates is not null && Optional.IsCollectionDefined(_flattenedProperties.Certificates))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Profile type of the certificate. </summary>
         public CertificateProfileType? CertificateProfileType
@@ -49,6 +66,13 @@ namespace Azure.ResourceManager.ArtifactSigning
             }
             set
             {
+                if (value.HasValue)
+                {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
                 if (value.HasValue)
                 {
                     if (Properties is null)
@@ -69,6 +93,10 @@ namespace Azure.ResourceManager.ArtifactSigning
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CertificateProfileProperties();
@@ -86,6 +114,10 @@ namespace Azure.ResourceManager.ArtifactSigning
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CertificateProfileProperties();
@@ -103,6 +135,10 @@ namespace Azure.ResourceManager.ArtifactSigning
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CertificateProfileProperties();
@@ -120,6 +156,10 @@ namespace Azure.ResourceManager.ArtifactSigning
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CertificateProfileProperties();
@@ -137,6 +177,10 @@ namespace Azure.ResourceManager.ArtifactSigning
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CertificateProfileProperties();
@@ -154,6 +198,10 @@ namespace Azure.ResourceManager.ArtifactSigning
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CertificateProfileProperties();
@@ -171,6 +219,10 @@ namespace Azure.ResourceManager.ArtifactSigning
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CertificateProfileProperties();
@@ -202,11 +254,8 @@ namespace Azure.ResourceManager.ArtifactSigning
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CertificateProfileProperties();
-                }
-                return Properties.Certificates;
+                _flattenedProperties ??= new CertificateProfileProperties();
+                return _flattenedProperties.Certificates;
             }
         }
     }

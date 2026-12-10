@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.CertificateRegistration
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AppServiceCertificateOrderProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="AppServiceCertificateOrderData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -43,7 +45,22 @@ namespace Azure.ResourceManager.CertificateRegistration
         }
 
         /// <summary> AppServiceCertificateOrder resource specific properties. </summary>
-        internal AppServiceCertificateOrderProperties Properties { get; set; }
+        internal AppServiceCertificateOrderProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Certificates is not null && Optional.IsCollectionDefined(_flattenedProperties.Certificates) || _flattenedProperties.AppServiceCertificateNotRenewableReasons is not null && Optional.IsCollectionDefined(_flattenedProperties.AppServiceCertificateNotRenewableReasons)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Kind of resource. </summary>
         public string Kind { get; set; }
@@ -53,11 +70,8 @@ namespace Azure.ResourceManager.CertificateRegistration
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AppServiceCertificateOrderProperties();
-                }
-                return Properties.Certificates;
+                _flattenedProperties ??= new AppServiceCertificateOrderProperties();
+                return _flattenedProperties.Certificates;
             }
         }
 
@@ -70,6 +84,10 @@ namespace Azure.ResourceManager.CertificateRegistration
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AppServiceCertificateOrderProperties();
@@ -96,6 +114,10 @@ namespace Azure.ResourceManager.CertificateRegistration
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AppServiceCertificateOrderProperties();
@@ -113,6 +135,10 @@ namespace Azure.ResourceManager.CertificateRegistration
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AppServiceCertificateOrderProperties();
@@ -130,6 +156,13 @@ namespace Azure.ResourceManager.CertificateRegistration
             }
             set
             {
+                if (value.HasValue)
+                {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
                 if (value.HasValue)
                 {
                     if (Properties is null)
@@ -150,6 +183,10 @@ namespace Azure.ResourceManager.CertificateRegistration
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AppServiceCertificateOrderProperties();
@@ -194,6 +231,10 @@ namespace Azure.ResourceManager.CertificateRegistration
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AppServiceCertificateOrderProperties();
@@ -261,11 +302,8 @@ namespace Azure.ResourceManager.CertificateRegistration
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AppServiceCertificateOrderProperties();
-                }
-                return Properties.AppServiceCertificateNotRenewableReasons;
+                _flattenedProperties ??= new AppServiceCertificateOrderProperties();
+                return _flattenedProperties.AppServiceCertificateNotRenewableReasons;
             }
         }
 

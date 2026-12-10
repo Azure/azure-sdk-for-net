@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.ServiceNetworking;
 
 namespace Azure.ResourceManager.ServiceNetworking.Models
 {
@@ -16,6 +17,8 @@ namespace Azure.ResourceManager.ServiceNetworking.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ServiceNetworkingIPAccessRulesPolicy _flattenedIPAccessRulesPolicy;
+        private bool _hasFlattenedIPAccessRulesPolicy;
 
         /// <summary> Initializes a new instance of <see cref="SecurityPolicyUpdateProperties"/>. </summary>
         public SecurityPolicyUpdateProperties()
@@ -37,7 +40,22 @@ namespace Azure.ResourceManager.ServiceNetworking.Models
         internal WafPolicy WafPolicy { get; set; }
 
         /// <summary> Ip Access Policy of the Traffic Controller Security Policy. Single Security Policy can have only one policy type set. </summary>
-        internal ServiceNetworkingIPAccessRulesPolicy IPAccessRulesPolicy { get; set; }
+        internal ServiceNetworkingIPAccessRulesPolicy IPAccessRulesPolicy
+        {
+            get
+            {
+                if (_hasFlattenedIPAccessRulesPolicy || _flattenedIPAccessRulesPolicy is not null && _flattenedIPAccessRulesPolicy.Rules is not null && Optional.IsCollectionDefined(_flattenedIPAccessRulesPolicy.Rules))
+                {
+                    return _flattenedIPAccessRulesPolicy;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedIPAccessRulesPolicy = value;
+                _hasFlattenedIPAccessRulesPolicy = value is not null;
+            }
+        }
 
         /// <summary> Resource ID of the WAF. </summary>
         public ResourceIdentifier WafPolicyId
@@ -57,11 +75,8 @@ namespace Azure.ResourceManager.ServiceNetworking.Models
         {
             get
             {
-                if (IPAccessRulesPolicy is null)
-                {
-                    IPAccessRulesPolicy = new ServiceNetworkingIPAccessRulesPolicy();
-                }
-                return IPAccessRulesPolicy.Rules;
+                _flattenedIPAccessRulesPolicy ??= new ServiceNetworkingIPAccessRulesPolicy();
+                return _flattenedIPAccessRulesPolicy.Rules;
             }
         }
     }

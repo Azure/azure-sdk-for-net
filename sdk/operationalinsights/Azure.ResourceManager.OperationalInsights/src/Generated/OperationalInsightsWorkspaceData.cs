@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.OperationalInsights
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private WorkspaceProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="OperationalInsightsWorkspaceData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -47,7 +49,22 @@ namespace Azure.ResourceManager.OperationalInsights
 
         /// <summary> Workspace properties. </summary>
         [WirePath("properties")]
-        internal WorkspaceProperties Properties { get; set; }
+        internal WorkspaceProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.PrivateLinkScopedResources is not null && Optional.IsCollectionDefined(_flattenedProperties.PrivateLinkScopedResources))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The identity of the resource. </summary>
         [WirePath("identity")]
@@ -87,6 +104,10 @@ namespace Azure.ResourceManager.OperationalInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkspaceProperties();
@@ -105,6 +126,10 @@ namespace Azure.ResourceManager.OperationalInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkspaceProperties();
@@ -123,6 +148,10 @@ namespace Azure.ResourceManager.OperationalInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkspaceProperties();
@@ -161,6 +190,10 @@ namespace Azure.ResourceManager.OperationalInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkspaceProperties();
@@ -179,6 +212,10 @@ namespace Azure.ResourceManager.OperationalInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkspaceProperties();
@@ -197,6 +234,10 @@ namespace Azure.ResourceManager.OperationalInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkspaceProperties();
@@ -211,11 +252,8 @@ namespace Azure.ResourceManager.OperationalInsights
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new WorkspaceProperties();
-                }
-                return Properties.PrivateLinkScopedResources;
+                _flattenedProperties ??= new WorkspaceProperties();
+                return _flattenedProperties.PrivateLinkScopedResources;
             }
         }
 
@@ -229,6 +267,10 @@ namespace Azure.ResourceManager.OperationalInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkspaceProperties();
@@ -247,6 +289,10 @@ namespace Azure.ResourceManager.OperationalInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkspaceProperties();
@@ -265,6 +311,10 @@ namespace Azure.ResourceManager.OperationalInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkspaceProperties();
@@ -283,6 +333,10 @@ namespace Azure.ResourceManager.OperationalInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkspaceProperties();

@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Sql
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ServerPrivateEndpointConnectionProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SqlPrivateEndpointConnectionData"/>. </summary>
         public SqlPrivateEndpointConnectionData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.Sql
 
         /// <summary> Resource properties. </summary>
         [WirePath("properties")]
-        internal ServerPrivateEndpointConnectionProperties Properties { get; set; }
+        internal ServerPrivateEndpointConnectionProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.GroupIds is not null && Optional.IsCollectionDefined(_flattenedProperties.GroupIds))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Group IDs. </summary>
         [WirePath("properties.groupIds")]
@@ -47,11 +64,8 @@ namespace Azure.ResourceManager.Sql
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ServerPrivateEndpointConnectionProperties();
-                }
-                return Properties.GroupIds;
+                _flattenedProperties ??= new ServerPrivateEndpointConnectionProperties();
+                return _flattenedProperties.GroupIds;
             }
         }
 
@@ -65,6 +79,10 @@ namespace Azure.ResourceManager.Sql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServerPrivateEndpointConnectionProperties();
@@ -93,6 +111,10 @@ namespace Azure.ResourceManager.Sql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServerPrivateEndpointConnectionProperties();

@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.PowerPlatform;
 
 namespace Azure.ResourceManager.PowerPlatform.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.PowerPlatform.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private PropertiesNetworkInjection _flattenedNetworkInjection;
+        private bool _hasFlattenedNetworkInjection;
 
         /// <summary> Initializes a new instance of <see cref="Properties"/>. </summary>
         public Properties()
@@ -48,7 +51,22 @@ namespace Azure.ResourceManager.PowerPlatform.Models
         public EnterprisePolicyEncryptionProperties Encryption { get; set; }
 
         /// <summary> Settings concerning network injection. </summary>
-        internal PropertiesNetworkInjection NetworkInjection { get; set; }
+        internal PropertiesNetworkInjection NetworkInjection
+        {
+            get
+            {
+                if (_hasFlattenedNetworkInjection || _flattenedNetworkInjection is not null && _flattenedNetworkInjection.VirtualNetworks is not null && Optional.IsCollectionDefined(_flattenedNetworkInjection.VirtualNetworks))
+                {
+                    return _flattenedNetworkInjection;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedNetworkInjection = value;
+                _hasFlattenedNetworkInjection = value is not null;
+            }
+        }
 
         /// <summary> The health status of the resource. </summary>
         public EnterprisePolicyHealthStatus? HealthStatus { get; set; }
@@ -75,11 +93,8 @@ namespace Azure.ResourceManager.PowerPlatform.Models
         {
             get
             {
-                if (NetworkInjection is null)
-                {
-                    NetworkInjection = new PropertiesNetworkInjection();
-                }
-                return NetworkInjection.VirtualNetworks;
+                _flattenedNetworkInjection ??= new PropertiesNetworkInjection();
+                return _flattenedNetworkInjection.VirtualNetworks;
             }
         }
     }

@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Relay
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private RelayPrivateLinkResourceProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="RelayPrivateLinkResourceData"/>. </summary>
         internal RelayPrivateLinkResourceData()
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.Relay
         }
 
         /// <summary> A resource that supports private link capabilities. </summary>
-        internal RelayPrivateLinkResourceProperties Properties { get; }
+        internal RelayPrivateLinkResourceProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.RequiredMembers is not null && Optional.IsCollectionDefined(_flattenedProperties.RequiredMembers) || _flattenedProperties.RequiredZoneNames is not null && Optional.IsCollectionDefined(_flattenedProperties.RequiredZoneNames)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The private link resource group id. </summary>
         public string GroupId

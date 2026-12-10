@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.ContainerService
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private MeshRevisionProfileProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="MeshRevisionProfileData"/>. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -34,7 +36,22 @@ namespace Azure.ResourceManager.ContainerService
 
         /// <summary> Mesh revision profile properties for a mesh. </summary>
         [WirePath("properties")]
-        internal MeshRevisionProfileProperties Properties { get; }
+        internal MeshRevisionProfileProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.MeshRevisions is not null && Optional.IsCollectionDefined(_flattenedProperties.MeshRevisions))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Available mesh revisions. </summary>
         [WirePath("properties.meshRevisions")]
@@ -42,7 +59,8 @@ namespace Azure.ResourceManager.ContainerService
         {
             get
             {
-                return Properties is null ? default : Properties.MeshRevisions;
+                _flattenedProperties ??= new MeshRevisionProfileProperties();
+                return _flattenedProperties.MeshRevisions;
             }
         }
     }

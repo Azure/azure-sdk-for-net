@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.DevTestLabs.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private LabVirtualMachineCreationParameterProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="DevTestLabVmCreationContent"/>. </summary>
         public DevTestLabVmCreationContent()
@@ -40,7 +42,22 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         }
 
         /// <summary> The properties of the resource. </summary>
-        internal LabVirtualMachineCreationParameterProperties Properties { get; set; }
+        internal LabVirtualMachineCreationParameterProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Artifacts is not null && Optional.IsCollectionDefined(_flattenedProperties.Artifacts) || _flattenedProperties.DataDiskParameters is not null && Optional.IsCollectionDefined(_flattenedProperties.DataDiskParameters) || _flattenedProperties.ScheduleParameters is not null && Optional.IsCollectionDefined(_flattenedProperties.ScheduleParameters)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The name of the virtual machine or environment. </summary>
         public string Name { get; set; }
@@ -60,6 +77,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new LabVirtualMachineCreationParameterProperties();
@@ -77,6 +98,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new LabVirtualMachineCreationParameterProperties();
@@ -94,6 +119,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new LabVirtualMachineCreationParameterProperties();
@@ -111,6 +140,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new LabVirtualMachineCreationParameterProperties();
@@ -128,6 +161,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new LabVirtualMachineCreationParameterProperties();
@@ -145,6 +182,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new LabVirtualMachineCreationParameterProperties();
@@ -162,6 +203,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new LabVirtualMachineCreationParameterProperties();
@@ -179,6 +224,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new LabVirtualMachineCreationParameterProperties();
@@ -196,6 +245,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new LabVirtualMachineCreationParameterProperties();
@@ -213,6 +266,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new LabVirtualMachineCreationParameterProperties();
@@ -230,6 +287,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new LabVirtualMachineCreationParameterProperties();
@@ -247,6 +308,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new LabVirtualMachineCreationParameterProperties();
@@ -264,6 +329,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new LabVirtualMachineCreationParameterProperties();
@@ -277,11 +346,8 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new LabVirtualMachineCreationParameterProperties();
-                }
-                return Properties.Artifacts;
+                _flattenedProperties ??= new LabVirtualMachineCreationParameterProperties();
+                return _flattenedProperties.Artifacts;
             }
         }
 
@@ -294,6 +360,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new LabVirtualMachineCreationParameterProperties();
@@ -311,6 +381,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new LabVirtualMachineCreationParameterProperties();
@@ -328,6 +402,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new LabVirtualMachineCreationParameterProperties();
@@ -345,6 +423,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new LabVirtualMachineCreationParameterProperties();
@@ -362,6 +444,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new LabVirtualMachineCreationParameterProperties();
@@ -379,6 +465,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new LabVirtualMachineCreationParameterProperties();
@@ -396,6 +486,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new LabVirtualMachineCreationParameterProperties();
@@ -409,11 +503,8 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new LabVirtualMachineCreationParameterProperties();
-                }
-                return Properties.DataDiskParameters;
+                _flattenedProperties ??= new LabVirtualMachineCreationParameterProperties();
+                return _flattenedProperties.DataDiskParameters;
             }
         }
 
@@ -422,11 +513,8 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new LabVirtualMachineCreationParameterProperties();
-                }
-                return Properties.ScheduleParameters;
+                _flattenedProperties ??= new LabVirtualMachineCreationParameterProperties();
+                return _flattenedProperties.ScheduleParameters;
             }
         }
 
@@ -439,6 +527,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new LabVirtualMachineCreationParameterProperties();

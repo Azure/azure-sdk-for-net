@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.ContainerInstance;
 
 namespace Azure.ResourceManager.ContainerInstance.Models
 {
@@ -16,6 +17,8 @@ namespace Azure.ResourceManager.ContainerInstance.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private SandboxGroupNetworkProfile _flattenedNetworkProfile;
+        private bool _hasFlattenedNetworkProfile;
 
         /// <summary> Initializes a new instance of <see cref="ContainerGroupSandboxProperties"/>. </summary>
         public ContainerGroupSandboxProperties()
@@ -39,7 +42,22 @@ namespace Azure.ResourceManager.ContainerInstance.Models
         public ContainerGroupSandboxProvisioningState? ProvisioningState { get; }
 
         /// <summary> The network profile of the SandboxGroup. </summary>
-        internal SandboxGroupNetworkProfile NetworkProfile { get; set; }
+        internal SandboxGroupNetworkProfile NetworkProfile
+        {
+            get
+            {
+                if (_hasFlattenedNetworkProfile || _flattenedNetworkProfile is not null && _flattenedNetworkProfile.Subnets is not null && Optional.IsCollectionDefined(_flattenedNetworkProfile.Subnets))
+                {
+                    return _flattenedNetworkProfile;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedNetworkProfile = value;
+                _hasFlattenedNetworkProfile = value is not null;
+            }
+        }
 
         /// <summary> The ARM resource ID of the management resource group associated with this SandboxGroup. </summary>
         public ResourceIdentifier ManagementResourceGroupId { get; }
@@ -49,11 +67,8 @@ namespace Azure.ResourceManager.ContainerInstance.Models
         {
             get
             {
-                if (NetworkProfile is null)
-                {
-                    NetworkProfile = new SandboxGroupNetworkProfile();
-                }
-                return NetworkProfile.Subnets;
+                _flattenedNetworkProfile ??= new SandboxGroupNetworkProfile();
+                return _flattenedNetworkProfile.Subnets;
             }
         }
     }

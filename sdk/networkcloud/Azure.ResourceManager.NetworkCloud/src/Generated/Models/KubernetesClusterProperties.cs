@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.NetworkCloud.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private NetworkCloudAadConfiguration _flattenedAadConfiguration;
+        private bool _hasFlattenedAadConfiguration;
 
         /// <summary> Initializes a new instance of <see cref="KubernetesClusterProperties"/>. </summary>
         /// <param name="controlPlaneNodeConfiguration"> The defining characteristics of the control plane for this Kubernetes Cluster. </param>
@@ -84,7 +86,22 @@ namespace Azure.ResourceManager.NetworkCloud.Models
         }
 
         /// <summary> The Azure Active Directory Integration properties. </summary>
-        internal NetworkCloudAadConfiguration AadConfiguration { get; set; }
+        internal NetworkCloudAadConfiguration AadConfiguration
+        {
+            get
+            {
+                if (_hasFlattenedAadConfiguration || _flattenedAadConfiguration is not null && _flattenedAadConfiguration.AdminGroupObjectIds is not null && Optional.IsCollectionDefined(_flattenedAadConfiguration.AdminGroupObjectIds))
+                {
+                    return _flattenedAadConfiguration;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedAadConfiguration = value;
+                _hasFlattenedAadConfiguration = value is not null;
+            }
+        }
 
         /// <summary> The administrative credentials that will be applied to the control plane and agent pool nodes that do not specify their own values. </summary>
         public AdministratorConfiguration AdministratorConfiguration { get; set; }
@@ -139,11 +156,8 @@ namespace Azure.ResourceManager.NetworkCloud.Models
         {
             get
             {
-                if (AadConfiguration is null)
-                {
-                    AadConfiguration = new NetworkCloudAadConfiguration();
-                }
-                return AadConfiguration.AdminGroupObjectIds;
+                _flattenedAadConfiguration ??= new NetworkCloudAadConfiguration();
+                return _flattenedAadConfiguration.AdminGroupObjectIds;
             }
         }
     }

@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.Reservations;
 
 namespace Azure.ResourceManager.Reservations.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.Reservations.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private PatchProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ReservationDetailPatch"/>. </summary>
         public ReservationDetailPatch()
@@ -31,7 +34,22 @@ namespace Azure.ResourceManager.Reservations.Models
         }
 
         /// <summary> Properties for reservation patch. </summary>
-        internal PatchProperties Properties { get; set; }
+        internal PatchProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.AppliedScopes is not null && Optional.IsCollectionDefined(_flattenedProperties.AppliedScopes))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Type of the Applied Scope. </summary>
         public AppliedScopeType? AppliedScopeType
@@ -42,6 +60,10 @@ namespace Azure.ResourceManager.Reservations.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PatchProperties();
@@ -55,11 +77,8 @@ namespace Azure.ResourceManager.Reservations.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PatchProperties();
-                }
-                return Properties.AppliedScopes;
+                _flattenedProperties ??= new PatchProperties();
+                return _flattenedProperties.AppliedScopes;
             }
         }
 
@@ -72,6 +91,10 @@ namespace Azure.ResourceManager.Reservations.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PatchProperties();
@@ -89,6 +112,10 @@ namespace Azure.ResourceManager.Reservations.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PatchProperties();
@@ -106,6 +133,10 @@ namespace Azure.ResourceManager.Reservations.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PatchProperties();
@@ -123,6 +154,10 @@ namespace Azure.ResourceManager.Reservations.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PatchProperties();
@@ -140,6 +175,10 @@ namespace Azure.ResourceManager.Reservations.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PatchProperties();
@@ -157,6 +196,10 @@ namespace Azure.ResourceManager.Reservations.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PatchProperties();

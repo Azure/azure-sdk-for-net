@@ -25,7 +25,7 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
 
         /// <summary> Backup store detail for target server. </summary>
         [WirePath("targetDetails")]
-        internal PostgreSqlFlexibleServerBackupStoreDetails TargetDetails { get; }
+        internal PostgreSqlFlexibleServerBackupStoreDetails TargetDetails { get; } = new PostgreSqlFlexibleServerBackupStoreDetails();
 
         /// <summary> List of SAS uri of storage containers where backup data is to be streamed/copied. </summary>
         [WirePath("targetDetails.sasUriList")]

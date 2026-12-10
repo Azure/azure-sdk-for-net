@@ -15,6 +15,9 @@ namespace Azure.ResourceManager.Communication.Models
     /// <summary> A class representing update parameters for CommunicationService resource. </summary>
     public partial class CommunicationServiceResourcePatch : CommunicationAcceptTags
     {
+        private CommunicationServiceUpdateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="CommunicationServiceResourcePatch"/>. </summary>
         public CommunicationServiceResourcePatch()
         {
@@ -33,7 +36,22 @@ namespace Azure.ResourceManager.Communication.Models
 
         /// <summary> The properties of the service. </summary>
         [WirePath("properties")]
-        internal CommunicationServiceUpdateProperties Properties { get; set; }
+        internal CommunicationServiceUpdateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.LinkedDomains is not null && Optional.IsCollectionDefined(_flattenedProperties.LinkedDomains))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Managed service identity (system assigned and/or user assigned identities). </summary>
         [WirePath("identity")]
@@ -45,11 +63,8 @@ namespace Azure.ResourceManager.Communication.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CommunicationServiceUpdateProperties();
-                }
-                return Properties.LinkedDomains;
+                _flattenedProperties ??= new CommunicationServiceUpdateProperties();
+                return _flattenedProperties.LinkedDomains;
             }
         }
 
@@ -63,6 +78,10 @@ namespace Azure.ResourceManager.Communication.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CommunicationServiceUpdateProperties();
@@ -81,6 +100,10 @@ namespace Azure.ResourceManager.Communication.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CommunicationServiceUpdateProperties();

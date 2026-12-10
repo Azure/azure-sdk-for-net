@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.CosmosDB.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private MongoIndexKeys _flattenedKey;
+        private bool _hasFlattenedKey;
 
         /// <summary> Initializes a new instance of <see cref="MongoDBIndex"/>. </summary>
         public MongoDBIndex()
@@ -35,7 +37,22 @@ namespace Azure.ResourceManager.CosmosDB.Models
 
         /// <summary> Cosmos DB MongoDB collection index keys. </summary>
         [WirePath("key")]
-        internal MongoIndexKeys Key { get; set; }
+        internal MongoIndexKeys Key
+        {
+            get
+            {
+                if (_hasFlattenedKey || _flattenedKey is not null && _flattenedKey.Keys is not null && Optional.IsCollectionDefined(_flattenedKey.Keys))
+                {
+                    return _flattenedKey;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedKey = value;
+                _hasFlattenedKey = value is not null;
+            }
+        }
 
         /// <summary> Cosmos DB MongoDB collection index key options. </summary>
         [WirePath("options")]
@@ -47,11 +64,8 @@ namespace Azure.ResourceManager.CosmosDB.Models
         {
             get
             {
-                if (Key is null)
-                {
-                    Key = new MongoIndexKeys();
-                }
-                return Key.Keys;
+                _flattenedKey ??= new MongoIndexKeys();
+                return _flattenedKey.Keys;
             }
         }
     }

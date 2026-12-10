@@ -28,6 +28,8 @@ namespace Azure.ResourceManager.NetApp.Models
         private bool _provisionedAvailabilityZoneIsDefined;
         private long? _inheritedSizeInBytes;
         private bool _inheritedSizeInBytesIsDefined;
+        private NetAppVolumeExportPolicy _flattenedExportPolicy;
+        private bool _hasFlattenedExportPolicy;
 
         /// <summary> Initializes a new instance of <see cref="VolumeProperties"/>. </summary>
         /// <param name="creationToken"> A unique file path for the volume. Used when creating mount targets. </param>
@@ -220,7 +222,22 @@ namespace Azure.ResourceManager.NetApp.Models
         public long UsageThreshold { get; set; }
 
         /// <summary> Set of export policy rules. </summary>
-        internal NetAppVolumeExportPolicy ExportPolicy { get; set; }
+        internal NetAppVolumeExportPolicy ExportPolicy
+        {
+            get
+            {
+                if (_hasFlattenedExportPolicy || _flattenedExportPolicy is not null && _flattenedExportPolicy.Rules is not null && Optional.IsCollectionDefined(_flattenedExportPolicy.Rules))
+                {
+                    return _flattenedExportPolicy;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedExportPolicy = value;
+                _hasFlattenedExportPolicy = value is not null;
+            }
+        }
 
         /// <summary>
         /// Specify the protocol types for the volume. Supported values are NFSv3, NFSv4.1, and CIFS. For SMB volumes, specify CIFS.
@@ -470,11 +487,8 @@ namespace Azure.ResourceManager.NetApp.Models
         {
             get
             {
-                if (ExportPolicy is null)
-                {
-                    ExportPolicy = new NetAppVolumeExportPolicy();
-                }
-                return ExportPolicy.Rules;
+                _flattenedExportPolicy ??= new NetAppVolumeExportPolicy();
+                return _flattenedExportPolicy.Rules;
             }
         }
 

@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.FrontDoor.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private TimeseriesProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="FrontDoorTimeSeriesInfo"/>. </summary>
         /// <param name="properties"> The properties of a Timeseries. </param>
@@ -29,7 +31,22 @@ namespace Azure.ResourceManager.FrontDoor.Models
 
         /// <summary> The properties of a Timeseries. </summary>
         [WirePath("properties")]
-        internal TimeseriesProperties Properties { get; set; }
+        internal TimeseriesProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.TimeSeriesData is not null && Optional.IsCollectionDefined(_flattenedProperties.TimeSeriesData))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The endpoint associated with the Timeseries data point. </summary>
         [WirePath("properties.endpoint")]
@@ -41,6 +58,10 @@ namespace Azure.ResourceManager.FrontDoor.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new TimeseriesProperties();
@@ -59,6 +80,10 @@ namespace Azure.ResourceManager.FrontDoor.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new TimeseriesProperties();
@@ -77,6 +102,10 @@ namespace Azure.ResourceManager.FrontDoor.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new TimeseriesProperties();
@@ -95,6 +124,10 @@ namespace Azure.ResourceManager.FrontDoor.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new TimeseriesProperties();
@@ -113,6 +146,10 @@ namespace Azure.ResourceManager.FrontDoor.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new TimeseriesProperties();
@@ -131,6 +168,10 @@ namespace Azure.ResourceManager.FrontDoor.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new TimeseriesProperties();
@@ -145,11 +186,8 @@ namespace Azure.ResourceManager.FrontDoor.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new TimeseriesProperties();
-                }
-                return Properties.TimeSeriesData;
+                _flattenedProperties ??= new TimeseriesProperties();
+                return _flattenedProperties.TimeSeriesData;
             }
         }
     }

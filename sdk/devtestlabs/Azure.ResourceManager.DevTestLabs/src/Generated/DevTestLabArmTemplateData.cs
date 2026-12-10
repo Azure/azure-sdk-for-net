@@ -43,7 +43,7 @@ namespace Azure.ResourceManager.DevTestLabs
         }
 
         /// <summary> The properties of the resource. </summary>
-        internal ArmTemplateProperties Properties { get; }
+        internal ArmTemplateProperties Properties { get; } = new ArmTemplateProperties();
 
         /// <summary> The display name of the ARM template. </summary>
         public string DisplayName

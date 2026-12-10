@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.CosmosDB
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private RestorableDatabaseAccountProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="RestorableCosmosDBAccountData"/>. </summary>
         internal RestorableCosmosDBAccountData()
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.CosmosDB
 
         /// <summary> The properties of a restorable database account. </summary>
         [WirePath("properties")]
-        internal RestorableDatabaseAccountProperties Properties { get; }
+        internal RestorableDatabaseAccountProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.RestorableLocations is not null && Optional.IsCollectionDefined(_flattenedProperties.RestorableLocations))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The location of the resource group to which the resource belongs. </summary>
         [WirePath("location")]
@@ -103,7 +120,8 @@ namespace Azure.ResourceManager.CosmosDB
         {
             get
             {
-                return Properties is null ? default : Properties.RestorableLocations;
+                _flattenedProperties ??= new RestorableDatabaseAccountProperties();
+                return _flattenedProperties.RestorableLocations;
             }
         }
     }

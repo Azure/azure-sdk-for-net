@@ -8,12 +8,16 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.Compute;
 
 namespace Azure.ResourceManager.Compute.Models
 {
     /// <summary> Describes a virtual machine scale set network profile's IP configuration. NOTE: The subnet of a scale set may be modified as long as the original subnet and the new subnet are in the same virtual network. </summary>
     public partial class VirtualMachineScaleSetUpdateIPConfiguration : ComputeWriteableSubResourceData
     {
+        private VirtualMachineScaleSetUpdateIPConfigurationProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="VirtualMachineScaleSetUpdateIPConfiguration"/>. </summary>
         public VirtualMachineScaleSetUpdateIPConfiguration()
         {
@@ -34,7 +38,22 @@ namespace Azure.ResourceManager.Compute.Models
         public string Name { get; set; }
 
         /// <summary> Describes a virtual machine scale set network profile's IP configuration properties. </summary>
-        internal VirtualMachineScaleSetUpdateIPConfigurationProperties Properties { get; set; }
+        internal VirtualMachineScaleSetUpdateIPConfigurationProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.ApplicationGatewayBackendAddressPoolResources is not null && Optional.IsCollectionDefined(_flattenedProperties.ApplicationGatewayBackendAddressPoolResources) || _flattenedProperties.ApplicationSecurityGroupResources is not null && Optional.IsCollectionDefined(_flattenedProperties.ApplicationSecurityGroupResources) || _flattenedProperties.LoadBalancerBackendAddressPoolResources is not null && Optional.IsCollectionDefined(_flattenedProperties.LoadBalancerBackendAddressPoolResources) || _flattenedProperties.LoadBalancerInboundNatPoolResources is not null && Optional.IsCollectionDefined(_flattenedProperties.LoadBalancerInboundNatPoolResources)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Specifies the primary IP Configuration in case the network interface has more than one IP Configuration. </summary>
         public bool? Primary
@@ -45,6 +64,10 @@ namespace Azure.ResourceManager.Compute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualMachineScaleSetUpdateIPConfigurationProperties();
@@ -62,6 +85,10 @@ namespace Azure.ResourceManager.Compute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualMachineScaleSetUpdateIPConfigurationProperties();
@@ -79,6 +106,10 @@ namespace Azure.ResourceManager.Compute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualMachineScaleSetUpdateIPConfigurationProperties();
@@ -96,6 +127,10 @@ namespace Azure.ResourceManager.Compute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualMachineScaleSetUpdateIPConfigurationProperties();
@@ -109,11 +144,8 @@ namespace Azure.ResourceManager.Compute.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VirtualMachineScaleSetUpdateIPConfigurationProperties();
-                }
-                return Properties.ApplicationGatewayBackendAddressPoolResources;
+                _flattenedProperties ??= new VirtualMachineScaleSetUpdateIPConfigurationProperties();
+                return _flattenedProperties.ApplicationGatewayBackendAddressPoolResources;
             }
         }
 
@@ -122,11 +154,8 @@ namespace Azure.ResourceManager.Compute.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VirtualMachineScaleSetUpdateIPConfigurationProperties();
-                }
-                return Properties.ApplicationSecurityGroupResources;
+                _flattenedProperties ??= new VirtualMachineScaleSetUpdateIPConfigurationProperties();
+                return _flattenedProperties.ApplicationSecurityGroupResources;
             }
         }
 
@@ -135,11 +164,8 @@ namespace Azure.ResourceManager.Compute.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VirtualMachineScaleSetUpdateIPConfigurationProperties();
-                }
-                return Properties.LoadBalancerBackendAddressPoolResources;
+                _flattenedProperties ??= new VirtualMachineScaleSetUpdateIPConfigurationProperties();
+                return _flattenedProperties.LoadBalancerBackendAddressPoolResources;
             }
         }
 
@@ -148,11 +174,8 @@ namespace Azure.ResourceManager.Compute.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VirtualMachineScaleSetUpdateIPConfigurationProperties();
-                }
-                return Properties.LoadBalancerInboundNatPoolResources;
+                _flattenedProperties ??= new VirtualMachineScaleSetUpdateIPConfigurationProperties();
+                return _flattenedProperties.LoadBalancerInboundNatPoolResources;
             }
         }
 
@@ -165,6 +188,10 @@ namespace Azure.ResourceManager.Compute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualMachineScaleSetUpdateIPConfigurationProperties();

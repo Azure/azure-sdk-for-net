@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.DevCenter;
 
 namespace Azure.ResourceManager.DevCenter.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.DevCenter.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ProjectPolicyUpdateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="DevCenterProjectPolicyPatch"/>. </summary>
         public DevCenterProjectPolicyPatch()
@@ -31,18 +34,30 @@ namespace Azure.ResourceManager.DevCenter.Models
         }
 
         /// <summary> Properties of an project policy to be updated. </summary>
-        internal ProjectPolicyUpdateProperties Properties { get; set; }
+        internal ProjectPolicyUpdateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.ResourcePolicies is not null && Optional.IsCollectionDefined(_flattenedProperties.ResourcePolicies) || _flattenedProperties.Scopes is not null && Optional.IsCollectionDefined(_flattenedProperties.Scopes)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Resource policies that are a part of this project policy. </summary>
         public IList<DevCenterResourcePolicy> ResourcePolicies
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ProjectPolicyUpdateProperties();
-                }
-                return Properties.ResourcePolicies;
+                _flattenedProperties ??= new ProjectPolicyUpdateProperties();
+                return _flattenedProperties.ResourcePolicies;
             }
         }
 
@@ -51,11 +66,8 @@ namespace Azure.ResourceManager.DevCenter.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ProjectPolicyUpdateProperties();
-                }
-                return Properties.Scopes;
+                _flattenedProperties ??= new ProjectPolicyUpdateProperties();
+                return _flattenedProperties.Scopes;
             }
         }
 
@@ -68,6 +80,10 @@ namespace Azure.ResourceManager.DevCenter.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ProjectPolicyUpdateProperties();

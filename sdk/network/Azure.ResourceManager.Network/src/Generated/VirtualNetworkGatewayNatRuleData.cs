@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> VirtualNetworkGatewayNatRule Resource. </summary>
     public partial class VirtualNetworkGatewayNatRuleData : NetworkResourceData
     {
+        private VirtualNetworkGatewayNatRuleProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="VirtualNetworkGatewayNatRuleData"/>. </summary>
         public VirtualNetworkGatewayNatRuleData()
         {
@@ -36,7 +39,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the Virtual Network Gateway NAT rule. </summary>
         [WirePath("properties")]
-        internal VirtualNetworkGatewayNatRuleProperties Properties { get; set; }
+        internal VirtualNetworkGatewayNatRuleProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.InternalMappings is not null && Optional.IsCollectionDefined(_flattenedProperties.InternalMappings) || _flattenedProperties.ExternalMappings is not null && Optional.IsCollectionDefined(_flattenedProperties.ExternalMappings)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -62,6 +80,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualNetworkGatewayNatRuleProperties();
@@ -80,6 +102,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualNetworkGatewayNatRuleProperties();
@@ -94,11 +120,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VirtualNetworkGatewayNatRuleProperties();
-                }
-                return Properties.InternalMappings;
+                _flattenedProperties ??= new VirtualNetworkGatewayNatRuleProperties();
+                return _flattenedProperties.InternalMappings;
             }
         }
 
@@ -108,11 +131,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VirtualNetworkGatewayNatRuleProperties();
-                }
-                return Properties.ExternalMappings;
+                _flattenedProperties ??= new VirtualNetworkGatewayNatRuleProperties();
+                return _flattenedProperties.ExternalMappings;
             }
         }
 
@@ -126,6 +146,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualNetworkGatewayNatRuleProperties();

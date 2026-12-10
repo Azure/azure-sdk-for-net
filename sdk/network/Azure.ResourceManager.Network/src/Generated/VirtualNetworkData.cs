@@ -17,6 +17,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> Virtual Network resource. </summary>
     public partial class VirtualNetworkData : NetworkTrackedResourceData
     {
+        private VirtualNetworkPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="VirtualNetworkData"/>. </summary>
         public VirtualNetworkData()
         {
@@ -41,7 +44,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the virtual network. </summary>
         [WirePath("properties")]
-        internal VirtualNetworkPropertiesFormat Properties { get; set; }
+        internal VirtualNetworkPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Subnets is not null && Optional.IsCollectionDefined(_flattenedProperties.Subnets) || _flattenedProperties.VirtualNetworkPeerings is not null && Optional.IsCollectionDefined(_flattenedProperties.VirtualNetworkPeerings) || _flattenedProperties.IPAllocations is not null && Optional.IsCollectionDefined(_flattenedProperties.IPAllocations) || _flattenedProperties.FlowLogs is not null && Optional.IsCollectionDefined(_flattenedProperties.FlowLogs) || _flattenedProperties.DhcpOptionsDnsServers is not null && Optional.IsCollectionDefined(_flattenedProperties.DhcpOptionsDnsServers)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The extended location of the virtual network. </summary>
         [WirePath("extendedLocation")]
@@ -61,6 +79,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualNetworkPropertiesFormat();
@@ -79,6 +101,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualNetworkPropertiesFormat();
@@ -93,11 +119,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VirtualNetworkPropertiesFormat();
-                }
-                return Properties.Subnets;
+                _flattenedProperties ??= new VirtualNetworkPropertiesFormat();
+                return _flattenedProperties.Subnets;
             }
         }
 
@@ -107,11 +130,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VirtualNetworkPropertiesFormat();
-                }
-                return Properties.VirtualNetworkPeerings;
+                _flattenedProperties ??= new VirtualNetworkPropertiesFormat();
+                return _flattenedProperties.VirtualNetworkPeerings;
             }
         }
 
@@ -145,6 +165,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualNetworkPropertiesFormat();
@@ -163,6 +187,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualNetworkPropertiesFormat();
@@ -181,6 +209,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualNetworkPropertiesFormat();
@@ -199,6 +231,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualNetworkPropertiesFormat();
@@ -213,11 +249,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VirtualNetworkPropertiesFormat();
-                }
-                return Properties.IPAllocations;
+                _flattenedProperties ??= new VirtualNetworkPropertiesFormat();
+                return _flattenedProperties.IPAllocations;
             }
         }
 
@@ -227,11 +260,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VirtualNetworkPropertiesFormat();
-                }
-                return Properties.FlowLogs;
+                _flattenedProperties ??= new VirtualNetworkPropertiesFormat();
+                return _flattenedProperties.FlowLogs;
             }
         }
 
@@ -245,6 +275,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualNetworkPropertiesFormat();
@@ -263,6 +297,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualNetworkPropertiesFormat();
@@ -277,11 +315,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VirtualNetworkPropertiesFormat();
-                }
-                return Properties.DhcpOptionsDnsServers;
+                _flattenedProperties ??= new VirtualNetworkPropertiesFormat();
+                return _flattenedProperties.DhcpOptionsDnsServers;
             }
         }
 
@@ -295,6 +330,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualNetworkPropertiesFormat();

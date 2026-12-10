@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.NetworkCloud;
 
 namespace Azure.ResourceManager.NetworkCloud.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.NetworkCloud.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private NodePoolAdministratorConfigurationPatch _flattenedAdministratorConfiguration;
+        private bool _hasFlattenedAdministratorConfiguration;
 
         /// <summary> Initializes a new instance of <see cref="AgentPoolPatchProperties"/>. </summary>
         public AgentPoolPatchProperties()
@@ -35,7 +38,22 @@ namespace Azure.ResourceManager.NetworkCloud.Models
         }
 
         /// <summary> The configuration of administrator credentials for the control plane nodes. </summary>
-        internal NodePoolAdministratorConfigurationPatch AdministratorConfiguration { get; set; }
+        internal NodePoolAdministratorConfigurationPatch AdministratorConfiguration
+        {
+            get
+            {
+                if (_hasFlattenedAdministratorConfiguration || _flattenedAdministratorConfiguration is not null && _flattenedAdministratorConfiguration.SshPublicKeys is not null && Optional.IsCollectionDefined(_flattenedAdministratorConfiguration.SshPublicKeys))
+                {
+                    return _flattenedAdministratorConfiguration;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedAdministratorConfiguration = value;
+                _hasFlattenedAdministratorConfiguration = value is not null;
+            }
+        }
 
         /// <summary> The number of virtual machines that use this configuration. </summary>
         public long? Count { get; set; }
@@ -48,11 +66,8 @@ namespace Azure.ResourceManager.NetworkCloud.Models
         {
             get
             {
-                if (AdministratorConfiguration is null)
-                {
-                    AdministratorConfiguration = new NodePoolAdministratorConfigurationPatch();
-                }
-                return AdministratorConfiguration.SshPublicKeys;
+                _flattenedAdministratorConfiguration ??= new NodePoolAdministratorConfigurationPatch();
+                return _flattenedAdministratorConfiguration.SshPublicKeys;
             }
         }
     }

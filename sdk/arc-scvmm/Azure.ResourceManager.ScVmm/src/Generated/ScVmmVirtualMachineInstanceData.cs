@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.ScVmm
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private VirtualMachineInstanceProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ScVmmVirtualMachineInstanceData"/>. </summary>
         /// <param name="extendedLocation"> Gets or sets the extended location. </param>
@@ -46,7 +48,22 @@ namespace Azure.ResourceManager.ScVmm
         }
 
         /// <summary> The resource-specific properties for this resource. </summary>
-        internal VirtualMachineInstanceProperties Properties { get; set; }
+        internal VirtualMachineInstanceProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.AvailabilitySets is not null && Optional.IsCollectionDefined(_flattenedProperties.AvailabilitySets) || _flattenedProperties.NetworkInterfaces is not null && Optional.IsCollectionDefined(_flattenedProperties.NetworkInterfaces) || _flattenedProperties.StorageDisks is not null && Optional.IsCollectionDefined(_flattenedProperties.StorageDisks)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Gets or sets the extended location. </summary>
         public ExtendedLocation ExtendedLocation { get; set; }
@@ -56,11 +73,8 @@ namespace Azure.ResourceManager.ScVmm
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VirtualMachineInstanceProperties();
-                }
-                return Properties.AvailabilitySets;
+                _flattenedProperties ??= new VirtualMachineInstanceProperties();
+                return _flattenedProperties.AvailabilitySets;
             }
         }
 
@@ -73,6 +87,10 @@ namespace Azure.ResourceManager.ScVmm
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualMachineInstanceProperties();
@@ -90,6 +108,10 @@ namespace Azure.ResourceManager.ScVmm
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualMachineInstanceProperties();
@@ -107,6 +129,10 @@ namespace Azure.ResourceManager.ScVmm
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualMachineInstanceProperties();
@@ -138,11 +164,8 @@ namespace Azure.ResourceManager.ScVmm
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VirtualMachineInstanceProperties();
-                }
-                return Properties.NetworkInterfaces;
+                _flattenedProperties ??= new VirtualMachineInstanceProperties();
+                return _flattenedProperties.NetworkInterfaces;
             }
         }
 
@@ -151,11 +174,8 @@ namespace Azure.ResourceManager.ScVmm
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VirtualMachineInstanceProperties();
-                }
-                return Properties.StorageDisks;
+                _flattenedProperties ??= new VirtualMachineInstanceProperties();
+                return _flattenedProperties.StorageDisks;
             }
         }
     }

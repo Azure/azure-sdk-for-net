@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.AppService
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private SiteConfigProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SiteConfigData"/>. </summary>
         public SiteConfigData()
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.AppService
 
         /// <summary> Core resource properties. </summary>
         [WirePath("properties")]
-        internal SiteConfigProperties Properties { get; set; }
+        internal SiteConfigProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.DefaultDocuments is not null && Optional.IsCollectionDefined(_flattenedProperties.DefaultDocuments) || _flattenedProperties.AppSettings is not null && Optional.IsCollectionDefined(_flattenedProperties.AppSettings) || _flattenedProperties.Metadata is not null && Optional.IsCollectionDefined(_flattenedProperties.Metadata) || _flattenedProperties.ConnectionStrings is not null && Optional.IsCollectionDefined(_flattenedProperties.ConnectionStrings) || _flattenedProperties.HandlerMappings is not null && Optional.IsCollectionDefined(_flattenedProperties.HandlerMappings) || _flattenedProperties.VirtualApplications is not null && Optional.IsCollectionDefined(_flattenedProperties.VirtualApplications) || _flattenedProperties.IPSecurityRestrictions is not null && Optional.IsCollectionDefined(_flattenedProperties.IPSecurityRestrictions) || _flattenedProperties.ScmIPSecurityRestrictions is not null && Optional.IsCollectionDefined(_flattenedProperties.ScmIPSecurityRestrictions) || _flattenedProperties.AzureStorageAccounts is not null && Optional.IsCollectionDefined(_flattenedProperties.AzureStorageAccounts) || _flattenedProperties.ExperimentsRampUpRules is not null && Optional.IsCollectionDefined(_flattenedProperties.ExperimentsRampUpRules)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Kind of resource. If the resource is an app, you can refer to https://github.com/Azure/app-service-linux-docs/blob/master/Things_You_Should_Know/kind_property.md#app-service-resource-kind-reference for details supported values for kind. </summary>
         [WirePath("kind")]
@@ -57,6 +74,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -75,6 +96,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -93,6 +118,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -111,6 +140,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -129,6 +162,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -147,6 +184,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -165,6 +206,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -183,6 +228,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -201,6 +250,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -219,6 +272,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -237,6 +294,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -255,6 +316,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -273,6 +338,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -291,6 +360,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -309,6 +382,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -327,6 +404,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -345,6 +426,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -363,6 +448,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -391,6 +480,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -409,6 +502,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -427,6 +524,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -445,6 +546,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -463,6 +568,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -481,6 +590,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -499,6 +612,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -517,6 +634,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -535,6 +656,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -553,6 +678,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -571,6 +700,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -589,6 +722,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -607,6 +744,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -625,6 +766,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -643,6 +788,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -661,6 +810,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -679,6 +832,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -697,6 +854,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -715,6 +876,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -733,6 +898,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -751,6 +920,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -769,6 +942,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -787,6 +964,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -805,6 +986,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -823,6 +1008,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -841,6 +1030,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -859,6 +1052,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -877,6 +1074,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -895,6 +1096,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -913,6 +1118,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -931,6 +1140,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -949,6 +1162,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -967,6 +1184,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -985,6 +1206,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -1006,6 +1231,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -1027,6 +1256,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -1048,6 +1281,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -1066,6 +1303,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -1088,6 +1329,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -1106,6 +1351,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -1127,6 +1376,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -1145,6 +1398,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -1159,11 +1416,8 @@ namespace Azure.ResourceManager.AppService
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SiteConfigProperties();
-                }
-                return Properties.ExperimentsRampUpRules;
+                _flattenedProperties ??= new SiteConfigProperties();
+                return _flattenedProperties.ExperimentsRampUpRules;
             }
         }
 
@@ -1177,6 +1431,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();
@@ -1195,6 +1453,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteConfigProperties();

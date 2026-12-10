@@ -15,6 +15,9 @@ namespace Azure.ResourceManager.Compute.Models
     /// <summary> Describes a virtual machine scale set network profile's network configurations. </summary>
     public partial class VirtualMachineScaleSetNetworkConfiguration : ComputeWriteableSubResourceData
     {
+        private VirtualMachineScaleSetNetworkConfigurationProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="VirtualMachineScaleSetNetworkConfiguration"/>. </summary>
         /// <param name="name"> The network configuration name. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="name"/> is null. </exception>
@@ -43,7 +46,22 @@ namespace Azure.ResourceManager.Compute.Models
         public string Name { get; set; }
 
         /// <summary> Describes a virtual machine scale set network profile's IP configuration. </summary>
-        internal VirtualMachineScaleSetNetworkConfigurationProperties Properties { get; set; }
+        internal VirtualMachineScaleSetNetworkConfigurationProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.IPConfigurations is not null && Optional.IsCollectionDefined(_flattenedProperties.IPConfigurations) || _flattenedProperties.DnsServers is not null && Optional.IsCollectionDefined(_flattenedProperties.DnsServers)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Resource tags applied to the networkInterface address created by this NetworkInterfaceConfiguration. </summary>
         public IDictionary<string, string> Tags { get; }
@@ -57,6 +75,10 @@ namespace Azure.ResourceManager.Compute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualMachineScaleSetNetworkConfigurationProperties();
@@ -74,6 +96,10 @@ namespace Azure.ResourceManager.Compute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualMachineScaleSetNetworkConfigurationProperties();
@@ -91,6 +117,10 @@ namespace Azure.ResourceManager.Compute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualMachineScaleSetNetworkConfigurationProperties();
@@ -108,6 +138,10 @@ namespace Azure.ResourceManager.Compute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualMachineScaleSetNetworkConfigurationProperties();
@@ -121,11 +155,8 @@ namespace Azure.ResourceManager.Compute.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VirtualMachineScaleSetNetworkConfigurationProperties();
-                }
-                return Properties.IPConfigurations;
+                _flattenedProperties ??= new VirtualMachineScaleSetNetworkConfigurationProperties();
+                return _flattenedProperties.IPConfigurations;
             }
         }
 
@@ -138,6 +169,10 @@ namespace Azure.ResourceManager.Compute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualMachineScaleSetNetworkConfigurationProperties();
@@ -155,6 +190,10 @@ namespace Azure.ResourceManager.Compute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualMachineScaleSetNetworkConfigurationProperties();
@@ -172,6 +211,10 @@ namespace Azure.ResourceManager.Compute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualMachineScaleSetNetworkConfigurationProperties();
@@ -189,6 +232,10 @@ namespace Azure.ResourceManager.Compute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualMachineScaleSetNetworkConfigurationProperties();
@@ -206,6 +253,10 @@ namespace Azure.ResourceManager.Compute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualMachineScaleSetNetworkConfigurationProperties();
@@ -219,11 +270,8 @@ namespace Azure.ResourceManager.Compute.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VirtualMachineScaleSetNetworkConfigurationProperties();
-                }
-                return Properties.DnsServers;
+                _flattenedProperties ??= new VirtualMachineScaleSetNetworkConfigurationProperties();
+                return _flattenedProperties.DnsServers;
             }
         }
     }

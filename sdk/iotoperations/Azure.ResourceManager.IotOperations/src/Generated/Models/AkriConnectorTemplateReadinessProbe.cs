@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.IotOperations;
 
 namespace Azure.ResourceManager.IotOperations.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.IotOperations.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AkriConnectorTemplateExecAction _flattenedExec;
+        private bool _hasFlattenedExec;
 
         /// <summary> Initializes a new instance of <see cref="AkriConnectorTemplateReadinessProbe"/>. </summary>
         public AkriConnectorTemplateReadinessProbe()
@@ -41,7 +44,22 @@ namespace Azure.ResourceManager.IotOperations.Models
         }
 
         /// <summary> Exec specifies a command to execute in the container. </summary>
-        internal AkriConnectorTemplateExecAction Exec { get; set; }
+        internal AkriConnectorTemplateExecAction Exec
+        {
+            get
+            {
+                if (_hasFlattenedExec || _flattenedExec is not null && _flattenedExec.Command is not null && Optional.IsCollectionDefined(_flattenedExec.Command))
+                {
+                    return _flattenedExec;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedExec = value;
+                _hasFlattenedExec = value is not null;
+            }
+        }
 
         /// <summary> Minimum consecutive failures for the probe to be considered failed after having succeeded. </summary>
         public int? FailureThreshold { get; set; }
@@ -63,11 +81,8 @@ namespace Azure.ResourceManager.IotOperations.Models
         {
             get
             {
-                if (Exec is null)
-                {
-                    Exec = new AkriConnectorTemplateExecAction();
-                }
-                return Exec.Command;
+                _flattenedExec ??= new AkriConnectorTemplateExecAction();
+                return _flattenedExec.Command;
             }
         }
     }

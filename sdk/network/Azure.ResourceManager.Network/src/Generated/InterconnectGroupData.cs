@@ -15,6 +15,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> An interconnect group resource. </summary>
     public partial class InterconnectGroupData : NetworkTrackedResourceData
     {
+        private InterconnectGroupPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="InterconnectGroupData"/>. </summary>
         public InterconnectGroupData()
         {
@@ -37,7 +40,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the interconnect group. </summary>
         [WirePath("properties")]
-        internal InterconnectGroupPropertiesFormat Properties { get; set; }
+        internal InterconnectGroupPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Subgroups is not null && Optional.IsCollectionDefined(_flattenedProperties.Subgroups))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -53,6 +71,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new InterconnectGroupPropertiesFormat();
@@ -67,11 +89,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new InterconnectGroupPropertiesFormat();
-                }
-                return Properties.Subgroups;
+                _flattenedProperties ??= new InterconnectGroupPropertiesFormat();
+                return _flattenedProperties.Subgroups;
             }
         }
 
@@ -105,6 +124,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new InterconnectGroupPropertiesFormat();

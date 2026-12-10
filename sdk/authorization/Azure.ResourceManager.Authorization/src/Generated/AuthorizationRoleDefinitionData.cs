@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Authorization
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private RoleDefinitionProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="AuthorizationRoleDefinitionData"/>. </summary>
         public AuthorizationRoleDefinitionData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.Authorization
 
         /// <summary> Role definition properties. </summary>
         [WirePath("properties")]
-        internal RoleDefinitionProperties Properties { get; set; }
+        internal RoleDefinitionProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Permissions is not null && Optional.IsCollectionDefined(_flattenedProperties.Permissions) || _flattenedProperties.AssignableScopes is not null && Optional.IsCollectionDefined(_flattenedProperties.AssignableScopes)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The role name. </summary>
         [WirePath("properties.roleName")]
@@ -51,6 +68,10 @@ namespace Azure.ResourceManager.Authorization
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RoleDefinitionProperties();
@@ -69,6 +90,10 @@ namespace Azure.ResourceManager.Authorization
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RoleDefinitionProperties();
@@ -87,6 +112,10 @@ namespace Azure.ResourceManager.Authorization
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RoleDefinitionProperties();
@@ -101,11 +130,8 @@ namespace Azure.ResourceManager.Authorization
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new RoleDefinitionProperties();
-                }
-                return Properties.Permissions;
+                _flattenedProperties ??= new RoleDefinitionProperties();
+                return _flattenedProperties.Permissions;
             }
         }
 
@@ -115,11 +141,8 @@ namespace Azure.ResourceManager.Authorization
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new RoleDefinitionProperties();
-                }
-                return Properties.AssignableScopes;
+                _flattenedProperties ??= new RoleDefinitionProperties();
+                return _flattenedProperties.AssignableScopes;
             }
         }
 

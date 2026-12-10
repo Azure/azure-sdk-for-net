@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.Network
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private SecurityAdminConfigurationPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SecurityAdminConfigurationData"/>. </summary>
         public SecurityAdminConfigurationData()
@@ -42,7 +44,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Indicates the properties for the network manager security admin configuration. </summary>
         [WirePath("properties")]
-        internal SecurityAdminConfigurationPropertiesFormat Properties { get; set; }
+        internal SecurityAdminConfigurationPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.ApplyOnNetworkIntentPolicyBasedServices is not null && Optional.IsCollectionDefined(_flattenedProperties.ApplyOnNetworkIntentPolicyBasedServices))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -58,6 +75,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityAdminConfigurationPropertiesFormat();
@@ -72,11 +93,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SecurityAdminConfigurationPropertiesFormat();
-                }
-                return Properties.ApplyOnNetworkIntentPolicyBasedServices;
+                _flattenedProperties ??= new SecurityAdminConfigurationPropertiesFormat();
+                return _flattenedProperties.ApplyOnNetworkIntentPolicyBasedServices;
             }
         }
 
@@ -90,6 +108,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityAdminConfigurationPropertiesFormat();

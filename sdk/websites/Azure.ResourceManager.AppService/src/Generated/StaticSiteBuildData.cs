@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.AppService
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private StaticSiteBuildARMResourceProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="StaticSiteBuildData"/>. </summary>
         public StaticSiteBuildData()
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.AppService
 
         /// <summary> StaticSiteBuildARMResource resource specific properties. </summary>
         [WirePath("properties")]
-        internal StaticSiteBuildARMResourceProperties Properties { get; set; }
+        internal StaticSiteBuildARMResourceProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.UserProvidedFunctionApps is not null && Optional.IsCollectionDefined(_flattenedProperties.UserProvidedFunctionApps) || _flattenedProperties.LinkedBackends is not null && Optional.IsCollectionDefined(_flattenedProperties.LinkedBackends) || _flattenedProperties.DatabaseConnections is not null && Optional.IsCollectionDefined(_flattenedProperties.DatabaseConnections)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Kind of resource. </summary>
         [WirePath("kind")]
@@ -123,11 +140,8 @@ namespace Azure.ResourceManager.AppService
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new StaticSiteBuildARMResourceProperties();
-                }
-                return Properties.UserProvidedFunctionApps;
+                _flattenedProperties ??= new StaticSiteBuildARMResourceProperties();
+                return _flattenedProperties.UserProvidedFunctionApps;
             }
         }
 
@@ -137,11 +151,8 @@ namespace Azure.ResourceManager.AppService
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new StaticSiteBuildARMResourceProperties();
-                }
-                return Properties.LinkedBackends;
+                _flattenedProperties ??= new StaticSiteBuildARMResourceProperties();
+                return _flattenedProperties.LinkedBackends;
             }
         }
 
@@ -151,11 +162,8 @@ namespace Azure.ResourceManager.AppService
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new StaticSiteBuildARMResourceProperties();
-                }
-                return Properties.DatabaseConnections;
+                _flattenedProperties ??= new StaticSiteBuildARMResourceProperties();
+                return _flattenedProperties.DatabaseConnections;
             }
         }
     }

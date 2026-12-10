@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Cdn
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private EndpointProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="CdnEndpointData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -42,7 +44,22 @@ namespace Azure.ResourceManager.Cdn
 
         /// <summary> The JSON object that contains the properties required to create an endpoint. </summary>
         [WirePath("properties")]
-        internal EndpointProperties Properties { get; set; }
+        internal EndpointProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.ContentTypesToCompress is not null && Optional.IsCollectionDefined(_flattenedProperties.ContentTypesToCompress) || _flattenedProperties.GeoFilters is not null && Optional.IsCollectionDefined(_flattenedProperties.GeoFilters) || _flattenedProperties.UriSigningKeys is not null && Optional.IsCollectionDefined(_flattenedProperties.UriSigningKeys) || _flattenedProperties.Origins is not null && Optional.IsCollectionDefined(_flattenedProperties.Origins) || _flattenedProperties.OriginGroups is not null && Optional.IsCollectionDefined(_flattenedProperties.OriginGroups) || _flattenedProperties.DeepCreatedCustomDomains is not null && Optional.IsCollectionDefined(_flattenedProperties.DeepCreatedCustomDomains)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A directory path on the origin that CDN can use to retrieve content from, e.g. contoso.cloudapp.net/originpath. </summary>
         [WirePath("properties.originPath")]
@@ -54,6 +71,10 @@ namespace Azure.ResourceManager.Cdn
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EndpointProperties();
@@ -68,11 +89,8 @@ namespace Azure.ResourceManager.Cdn
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new EndpointProperties();
-                }
-                return Properties.ContentTypesToCompress;
+                _flattenedProperties ??= new EndpointProperties();
+                return _flattenedProperties.ContentTypesToCompress;
             }
         }
 
@@ -86,6 +104,10 @@ namespace Azure.ResourceManager.Cdn
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EndpointProperties();
@@ -104,6 +126,10 @@ namespace Azure.ResourceManager.Cdn
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EndpointProperties();
@@ -122,6 +148,10 @@ namespace Azure.ResourceManager.Cdn
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EndpointProperties();
@@ -140,6 +170,10 @@ namespace Azure.ResourceManager.Cdn
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EndpointProperties();
@@ -158,6 +192,10 @@ namespace Azure.ResourceManager.Cdn
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EndpointProperties();
@@ -176,6 +214,10 @@ namespace Azure.ResourceManager.Cdn
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EndpointProperties();
@@ -194,6 +236,10 @@ namespace Azure.ResourceManager.Cdn
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EndpointProperties();
@@ -208,11 +254,8 @@ namespace Azure.ResourceManager.Cdn
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new EndpointProperties();
-                }
-                return Properties.GeoFilters;
+                _flattenedProperties ??= new EndpointProperties();
+                return _flattenedProperties.GeoFilters;
             }
         }
 
@@ -226,6 +269,10 @@ namespace Azure.ResourceManager.Cdn
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EndpointProperties();
@@ -244,6 +291,10 @@ namespace Azure.ResourceManager.Cdn
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EndpointProperties();
@@ -262,6 +313,10 @@ namespace Azure.ResourceManager.Cdn
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EndpointProperties();
@@ -286,11 +341,8 @@ namespace Azure.ResourceManager.Cdn
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new EndpointProperties();
-                }
-                return Properties.Origins;
+                _flattenedProperties ??= new EndpointProperties();
+                return _flattenedProperties.Origins;
             }
         }
 
@@ -300,11 +352,8 @@ namespace Azure.ResourceManager.Cdn
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new EndpointProperties();
-                }
-                return Properties.OriginGroups;
+                _flattenedProperties ??= new EndpointProperties();
+                return _flattenedProperties.OriginGroups;
             }
         }
 
@@ -314,11 +363,8 @@ namespace Azure.ResourceManager.Cdn
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new EndpointProperties();
-                }
-                return Properties.DeepCreatedCustomDomains;
+                _flattenedProperties ??= new EndpointProperties();
+                return _flattenedProperties.DeepCreatedCustomDomains;
             }
         }
 

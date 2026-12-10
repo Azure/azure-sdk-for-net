@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.Network.Models
     /// <summary> Backend Address Pool of an application gateway. </summary>
     public partial class ApplicationGatewayBackendAddressPool : NetworkResourceData
     {
+        private ApplicationGatewayBackendAddressPoolPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="ApplicationGatewayBackendAddressPool"/>. </summary>
         public ApplicationGatewayBackendAddressPool()
         {
@@ -36,7 +39,22 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> Properties of the application gateway backend address pool. </summary>
         [WirePath("properties")]
-        internal ApplicationGatewayBackendAddressPoolPropertiesFormat Properties { get; set; }
+        internal ApplicationGatewayBackendAddressPoolPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.BackendIPConfigurations is not null && Optional.IsCollectionDefined(_flattenedProperties.BackendIPConfigurations) || _flattenedProperties.BackendAddresses is not null && Optional.IsCollectionDefined(_flattenedProperties.BackendAddresses)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -48,11 +66,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ApplicationGatewayBackendAddressPoolPropertiesFormat();
-                }
-                return Properties.BackendIPConfigurations;
+                _flattenedProperties ??= new ApplicationGatewayBackendAddressPoolPropertiesFormat();
+                return _flattenedProperties.BackendIPConfigurations;
             }
         }
 
@@ -62,11 +77,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ApplicationGatewayBackendAddressPoolPropertiesFormat();
-                }
-                return Properties.BackendAddresses;
+                _flattenedProperties ??= new ApplicationGatewayBackendAddressPoolPropertiesFormat();
+                return _flattenedProperties.BackendAddresses;
             }
         }
 

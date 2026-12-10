@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.AppService
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private CertificateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="AppCertificateData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -44,7 +46,22 @@ namespace Azure.ResourceManager.AppService
 
         /// <summary> Certificate resource specific properties. </summary>
         [WirePath("properties")]
-        internal CertificateProperties Properties { get; set; }
+        internal CertificateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.HostNames is not null && Optional.IsCollectionDefined(_flattenedProperties.HostNames))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Kind of resource. If the resource is an app, you can refer to https://github.com/Azure/app-service-linux-docs/blob/master/Things_You_Should_Know/kind_property.md#app-service-resource-kind-reference for details supported values for kind. </summary>
         [WirePath("kind")]
@@ -76,11 +93,8 @@ namespace Azure.ResourceManager.AppService
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CertificateProperties();
-                }
-                return Properties.HostNames;
+                _flattenedProperties ??= new CertificateProperties();
+                return _flattenedProperties.HostNames;
             }
         }
 
@@ -184,6 +198,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CertificateProperties();
@@ -202,6 +220,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CertificateProperties();
@@ -230,6 +252,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CertificateProperties();
@@ -248,6 +274,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CertificateProperties();
@@ -266,6 +296,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CertificateProperties();

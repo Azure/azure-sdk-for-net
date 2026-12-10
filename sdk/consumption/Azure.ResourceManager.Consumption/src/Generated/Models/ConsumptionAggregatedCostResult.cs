@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.Consumption.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ManagementGroupAggregatedCostProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ConsumptionAggregatedCostResult"/>. </summary>
         internal ConsumptionAggregatedCostResult()
@@ -44,7 +46,22 @@ namespace Azure.ResourceManager.Consumption.Models
         }
 
         /// <summary> The properties of the Management Group Aggregated Cost. </summary>
-        internal ManagementGroupAggregatedCostProperties Properties { get; }
+        internal ManagementGroupAggregatedCostProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Children is not null && Optional.IsCollectionDefined(_flattenedProperties.Children) || _flattenedProperties.IncludedSubscriptions is not null && Optional.IsCollectionDefined(_flattenedProperties.IncludedSubscriptions) || _flattenedProperties.ExcludedSubscriptions is not null && Optional.IsCollectionDefined(_flattenedProperties.ExcludedSubscriptions)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The etag for the resource. </summary>
         public ETag? ETag { get; }

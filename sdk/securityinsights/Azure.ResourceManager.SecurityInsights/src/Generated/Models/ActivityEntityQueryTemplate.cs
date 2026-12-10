@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.SecurityInsights.Models
     /// <summary> Represents Activity entity query. </summary>
     public partial class ActivityEntityQueryTemplate : SecurityInsightsEntityQueryTemplateData
     {
+        private ActivityEntityQueryTemplateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="ActivityEntityQueryTemplate"/>. </summary>
         public ActivityEntityQueryTemplate() : base(EntityQueryTemplateKind.Activity)
         {
@@ -36,7 +39,22 @@ namespace Azure.ResourceManager.SecurityInsights.Models
 
         /// <summary> Activity entity query properties. </summary>
         [WirePath("properties")]
-        internal ActivityEntityQueryTemplateProperties Properties { get; set; }
+        internal ActivityEntityQueryTemplateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.DataTypes is not null && Optional.IsCollectionDefined(_flattenedProperties.DataTypes) || _flattenedProperties.RequiredInputFieldsSets is not null && Optional.IsCollectionDefined(_flattenedProperties.RequiredInputFieldsSets) || _flattenedProperties.EntitiesFilter is not null && Optional.IsCollectionDefined(_flattenedProperties.EntitiesFilter)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The entity query title. </summary>
         [WirePath("properties.title")]
@@ -48,6 +66,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ActivityEntityQueryTemplateProperties();
@@ -66,6 +88,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ActivityEntityQueryTemplateProperties();
@@ -84,6 +110,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ActivityEntityQueryTemplateProperties();
@@ -102,6 +132,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ActivityEntityQueryTemplateProperties();
@@ -116,11 +150,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ActivityEntityQueryTemplateProperties();
-                }
-                return Properties.DataTypes;
+                _flattenedProperties ??= new ActivityEntityQueryTemplateProperties();
+                return _flattenedProperties.DataTypes;
             }
         }
 
@@ -134,6 +165,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ActivityEntityQueryTemplateProperties();
@@ -148,11 +183,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ActivityEntityQueryTemplateProperties();
-                }
-                return Properties.RequiredInputFieldsSets;
+                _flattenedProperties ??= new ActivityEntityQueryTemplateProperties();
+                return _flattenedProperties.RequiredInputFieldsSets;
             }
         }
 
@@ -162,11 +194,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ActivityEntityQueryTemplateProperties();
-                }
-                return Properties.EntitiesFilter;
+                _flattenedProperties ??= new ActivityEntityQueryTemplateProperties();
+                return _flattenedProperties.EntitiesFilter;
             }
         }
     }

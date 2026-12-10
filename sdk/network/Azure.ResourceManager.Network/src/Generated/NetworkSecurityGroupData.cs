@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> NetworkSecurityGroup resource. </summary>
     public partial class NetworkSecurityGroupData : NetworkTrackedResourceData
     {
+        private NetworkSecurityGroupPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="NetworkSecurityGroupData"/>. </summary>
         public NetworkSecurityGroupData()
         {
@@ -38,7 +41,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the network security group. </summary>
         [WirePath("properties")]
-        internal NetworkSecurityGroupPropertiesFormat Properties { get; set; }
+        internal NetworkSecurityGroupPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.SecurityRules is not null && Optional.IsCollectionDefined(_flattenedProperties.SecurityRules) || _flattenedProperties.DefaultSecurityRules is not null && Optional.IsCollectionDefined(_flattenedProperties.DefaultSecurityRules) || _flattenedProperties.NetworkInterfaces is not null && Optional.IsCollectionDefined(_flattenedProperties.NetworkInterfaces) || _flattenedProperties.Subnets is not null && Optional.IsCollectionDefined(_flattenedProperties.Subnets) || _flattenedProperties.FlowLogs is not null && Optional.IsCollectionDefined(_flattenedProperties.FlowLogs)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -54,6 +72,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkSecurityGroupPropertiesFormat();
@@ -68,11 +90,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkSecurityGroupPropertiesFormat();
-                }
-                return Properties.SecurityRules;
+                _flattenedProperties ??= new NetworkSecurityGroupPropertiesFormat();
+                return _flattenedProperties.SecurityRules;
             }
         }
 
@@ -82,11 +101,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkSecurityGroupPropertiesFormat();
-                }
-                return Properties.DefaultSecurityRules;
+                _flattenedProperties ??= new NetworkSecurityGroupPropertiesFormat();
+                return _flattenedProperties.DefaultSecurityRules;
             }
         }
 
@@ -96,11 +112,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkSecurityGroupPropertiesFormat();
-                }
-                return Properties.NetworkInterfaces;
+                _flattenedProperties ??= new NetworkSecurityGroupPropertiesFormat();
+                return _flattenedProperties.NetworkInterfaces;
             }
         }
 
@@ -110,11 +123,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkSecurityGroupPropertiesFormat();
-                }
-                return Properties.Subnets;
+                _flattenedProperties ??= new NetworkSecurityGroupPropertiesFormat();
+                return _flattenedProperties.Subnets;
             }
         }
 
@@ -124,11 +134,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkSecurityGroupPropertiesFormat();
-                }
-                return Properties.FlowLogs;
+                _flattenedProperties ??= new NetworkSecurityGroupPropertiesFormat();
+                return _flattenedProperties.FlowLogs;
             }
         }
 

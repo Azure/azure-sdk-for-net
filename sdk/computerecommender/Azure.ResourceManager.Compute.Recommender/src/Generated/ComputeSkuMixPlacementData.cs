@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Compute.Recommender
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private SkuMixPlacementProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ComputeSkuMixPlacementData"/>. </summary>
         internal ComputeSkuMixPlacementData()
@@ -38,14 +40,30 @@ namespace Azure.ResourceManager.Compute.Recommender
         }
 
         /// <summary> The resource-specific properties for this resource. </summary>
-        internal SkuMixPlacementProperties Properties { get; }
+        internal SkuMixPlacementProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.SupportedResourceTypes is not null && Optional.IsCollectionDefined(_flattenedProperties.SupportedResourceTypes))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Describes what resource types are supported by the mix placement scoring service. </summary>
         public IList<string> SkuMixPlacementSupportedResourceTypes
         {
             get
             {
-                return Properties is null ? default : Properties.SupportedResourceTypes;
+                _flattenedProperties ??= new SkuMixPlacementProperties();
+                return _flattenedProperties.SupportedResourceTypes;
             }
         }
     }

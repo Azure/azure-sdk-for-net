@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.Billing.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AcceptTransferProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="AcceptTransferContent"/>. </summary>
         public AcceptTransferContent()
@@ -33,7 +35,22 @@ namespace Azure.ResourceManager.Billing.Models
 
         /// <summary> Request parameters to accept transfer. </summary>
         [WirePath("properties")]
-        internal AcceptTransferProperties Properties { get; set; }
+        internal AcceptTransferProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.ProductDetails is not null && Optional.IsCollectionDefined(_flattenedProperties.ProductDetails))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Request parameters to accept transfer. </summary>
         [WirePath("properties.productDetails")]
@@ -41,11 +58,8 @@ namespace Azure.ResourceManager.Billing.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AcceptTransferProperties();
-                }
-                return Properties.ProductDetails;
+                _flattenedProperties ??= new AcceptTransferProperties();
+                return _flattenedProperties.ProductDetails;
             }
         }
     }

@@ -17,6 +17,9 @@ namespace Azure.ResourceManager.Network.Models
     /// <summary> Backend address pool settings of an application gateway. </summary>
     public partial class ApplicationGatewayBackendHttpSettings : NetworkResourceData
     {
+        private ApplicationGatewayBackendHttpSettingsPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="ApplicationGatewayBackendHttpSettings"/>. </summary>
         public ApplicationGatewayBackendHttpSettings()
         {
@@ -37,7 +40,22 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> Properties of the application gateway backend HTTP settings. </summary>
         [WirePath("properties")]
-        internal ApplicationGatewayBackendHttpSettingsPropertiesFormat Properties { get; set; }
+        internal ApplicationGatewayBackendHttpSettingsPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.AuthenticationCertificates is not null && Optional.IsCollectionDefined(_flattenedProperties.AuthenticationCertificates) || _flattenedProperties.TrustedRootCertificates is not null && Optional.IsCollectionDefined(_flattenedProperties.TrustedRootCertificates)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -53,6 +71,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationGatewayBackendHttpSettingsPropertiesFormat();
@@ -71,6 +93,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationGatewayBackendHttpSettingsPropertiesFormat();
@@ -89,6 +115,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationGatewayBackendHttpSettingsPropertiesFormat();
@@ -107,6 +137,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationGatewayBackendHttpSettingsPropertiesFormat();
@@ -121,11 +155,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ApplicationGatewayBackendHttpSettingsPropertiesFormat();
-                }
-                return Properties.AuthenticationCertificates;
+                _flattenedProperties ??= new ApplicationGatewayBackendHttpSettingsPropertiesFormat();
+                return _flattenedProperties.AuthenticationCertificates;
             }
         }
 
@@ -135,11 +166,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ApplicationGatewayBackendHttpSettingsPropertiesFormat();
-                }
-                return Properties.TrustedRootCertificates;
+                _flattenedProperties ??= new ApplicationGatewayBackendHttpSettingsPropertiesFormat();
+                return _flattenedProperties.TrustedRootCertificates;
             }
         }
 
@@ -153,6 +181,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationGatewayBackendHttpSettingsPropertiesFormat();
@@ -171,6 +203,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationGatewayBackendHttpSettingsPropertiesFormat();
@@ -189,6 +225,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationGatewayBackendHttpSettingsPropertiesFormat();
@@ -207,6 +247,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationGatewayBackendHttpSettingsPropertiesFormat();
@@ -225,6 +269,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationGatewayBackendHttpSettingsPropertiesFormat();
@@ -243,6 +291,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationGatewayBackendHttpSettingsPropertiesFormat();
@@ -261,6 +313,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationGatewayBackendHttpSettingsPropertiesFormat();
@@ -279,6 +335,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationGatewayBackendHttpSettingsPropertiesFormat();
@@ -297,6 +357,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationGatewayBackendHttpSettingsPropertiesFormat();
@@ -315,6 +379,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationGatewayBackendHttpSettingsPropertiesFormat();
@@ -343,6 +411,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationGatewayBackendHttpSettingsPropertiesFormat();

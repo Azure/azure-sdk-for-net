@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.SecurityCenter
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private InformationProtectionPolicyProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="InformationProtectionPolicyData"/>. </summary>
         public InformationProtectionPolicyData()
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.SecurityCenter
         }
 
         /// <summary> Information protection policy data. </summary>
-        internal InformationProtectionPolicyProperties Properties { get; set; }
+        internal InformationProtectionPolicyProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Labels is not null && Optional.IsCollectionDefined(_flattenedProperties.Labels) || _flattenedProperties.InformationTypes is not null && Optional.IsCollectionDefined(_flattenedProperties.InformationTypes)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Describes the last UTC time the policy was modified. </summary>
         public DateTimeOffset? LastModifiedUtc
@@ -63,11 +80,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new InformationProtectionPolicyProperties();
-                }
-                return Properties.Labels;
+                _flattenedProperties ??= new InformationProtectionPolicyProperties();
+                return _flattenedProperties.Labels;
             }
         }
 
@@ -76,11 +90,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new InformationProtectionPolicyProperties();
-                }
-                return Properties.InformationTypes;
+                _flattenedProperties ??= new InformationProtectionPolicyProperties();
+                return _flattenedProperties.InformationTypes;
             }
         }
     }

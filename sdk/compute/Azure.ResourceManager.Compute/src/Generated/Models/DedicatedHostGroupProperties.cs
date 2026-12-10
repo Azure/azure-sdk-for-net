@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.Compute.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DedicatedHostGroupInstanceView _flattenedInstanceView;
+        private bool _hasFlattenedInstanceView;
 
         /// <summary> Initializes a new instance of <see cref="DedicatedHostGroupProperties"/>. </summary>
         /// <param name="platformFaultDomainCount"> Number of fault domains that the host group can span. </param>
@@ -49,7 +51,22 @@ namespace Azure.ResourceManager.Compute.Models
         public IReadOnlyList<ComputeSubResourceData> DedicatedHostResources { get; } = new ChangeTrackingList<ComputeSubResourceData>();
 
         /// <summary> The dedicated host group instance view, which has the list of instance view of the dedicated hosts under the dedicated host group. </summary>
-        internal DedicatedHostGroupInstanceView InstanceView { get; }
+        internal DedicatedHostGroupInstanceView InstanceView
+        {
+            get
+            {
+                if (_hasFlattenedInstanceView || _flattenedInstanceView is not null && _flattenedInstanceView.Hosts is not null && Optional.IsCollectionDefined(_flattenedInstanceView.Hosts))
+                {
+                    return _flattenedInstanceView;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedInstanceView = value;
+                _hasFlattenedInstanceView = value is not null;
+            }
+        }
 
         /// <summary> Specifies whether virtual machines or virtual machine scale sets can be placed automatically on the dedicated host group. Automatic placement means resources are allocated on dedicated hosts, that are chosen by Azure, under the dedicated host group. The value is defaulted to 'false' when not provided. Minimum api-version: 2020-06-01. </summary>
         public bool? SupportAutomaticPlacement { get; set; }
@@ -62,7 +79,8 @@ namespace Azure.ResourceManager.Compute.Models
         {
             get
             {
-                return InstanceView is null ? default : InstanceView.Hosts;
+                _flattenedInstanceView ??= new DedicatedHostGroupInstanceView();
+                return _flattenedInstanceView.Hosts;
             }
         }
 

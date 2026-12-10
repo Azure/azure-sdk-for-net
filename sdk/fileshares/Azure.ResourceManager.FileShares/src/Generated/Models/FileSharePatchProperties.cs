@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.FileShares;
 
 namespace Azure.ResourceManager.FileShares.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.FileShares.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private PublicAccessProperties _flattenedPublicAccessProperties;
+        private bool _hasFlattenedPublicAccessProperties;
 
         /// <summary> Initializes a new instance of <see cref="FileSharePatchProperties"/>. </summary>
         public FileSharePatchProperties()
@@ -53,7 +56,22 @@ namespace Azure.ResourceManager.FileShares.Models
         public NfsProtocolProperties NfsProtocolProperties { get; set; }
 
         /// <summary> The set of properties for control public access. </summary>
-        internal PublicAccessProperties PublicAccessProperties { get; set; }
+        internal PublicAccessProperties PublicAccessProperties
+        {
+            get
+            {
+                if (_hasFlattenedPublicAccessProperties || _flattenedPublicAccessProperties is not null && _flattenedPublicAccessProperties.AllowedSubnets is not null && Optional.IsCollectionDefined(_flattenedPublicAccessProperties.AllowedSubnets))
+                {
+                    return _flattenedPublicAccessProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedPublicAccessProperties = value;
+                _hasFlattenedPublicAccessProperties = value is not null;
+            }
+        }
 
         /// <summary> Gets or sets allow or disallow public network access to azure managed file share. </summary>
         public FileSharePublicNetworkAccess? PublicNetworkAccess { get; set; }
@@ -63,11 +81,8 @@ namespace Azure.ResourceManager.FileShares.Models
         {
             get
             {
-                if (PublicAccessProperties is null)
-                {
-                    PublicAccessProperties = new PublicAccessProperties();
-                }
-                return PublicAccessProperties.AllowedSubnets;
+                _flattenedPublicAccessProperties ??= new PublicAccessProperties();
+                return _flattenedPublicAccessProperties.AllowedSubnets;
             }
         }
     }

@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Relay.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private RelayNamespaceProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="RelayNamespacePatch"/>. </summary>
         public RelayNamespacePatch()
@@ -46,7 +48,22 @@ namespace Azure.ResourceManager.Relay.Models
         public RelaySku Sku { get; set; }
 
         /// <summary> Description of Relay namespace. </summary>
-        internal RelayNamespaceProperties Properties { get; set; }
+        internal RelayNamespaceProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.PrivateEndpointConnections is not null && Optional.IsCollectionDefined(_flattenedProperties.PrivateEndpointConnections))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Resource tags. </summary>
         public IDictionary<string, string> Tags { get; }
@@ -110,11 +127,8 @@ namespace Azure.ResourceManager.Relay.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new RelayNamespaceProperties();
-                }
-                return Properties.PrivateEndpointConnections;
+                _flattenedProperties ??= new RelayNamespaceProperties();
+                return _flattenedProperties.PrivateEndpointConnections;
             }
         }
 
@@ -127,6 +141,10 @@ namespace Azure.ResourceManager.Relay.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RelayNamespaceProperties();
@@ -149,6 +167,10 @@ namespace Azure.ResourceManager.Relay.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RelayNamespaceProperties();
@@ -166,6 +188,10 @@ namespace Azure.ResourceManager.Relay.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RelayNamespaceProperties();

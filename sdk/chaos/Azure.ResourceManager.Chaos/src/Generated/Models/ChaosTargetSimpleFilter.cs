@@ -7,12 +7,16 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.Chaos;
 
 namespace Azure.ResourceManager.Chaos.Models
 {
     /// <summary> Model that represents a simple target filter. </summary>
     public partial class ChaosTargetSimpleFilter : ChaosTargetFilter
     {
+        private ChaosTargetSimpleFilterParameters _flattenedParameters;
+        private bool _hasFlattenedParameters;
+
         /// <summary> Initializes a new instance of <see cref="ChaosTargetSimpleFilter"/>. </summary>
         public ChaosTargetSimpleFilter() : base(FilterType.Simple)
         {
@@ -28,18 +32,30 @@ namespace Azure.ResourceManager.Chaos.Models
         }
 
         /// <summary> Model that represents the Simple filter parameters. </summary>
-        internal ChaosTargetSimpleFilterParameters Parameters { get; set; }
+        internal ChaosTargetSimpleFilterParameters Parameters
+        {
+            get
+            {
+                if (_hasFlattenedParameters || _flattenedParameters is not null && _flattenedParameters.Zones is not null && Optional.IsCollectionDefined(_flattenedParameters.Zones))
+                {
+                    return _flattenedParameters;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedParameters = value;
+                _hasFlattenedParameters = value is not null;
+            }
+        }
 
         /// <summary> List of Azure availability zones to filter targets by. </summary>
         public IList<string> ParametersZones
         {
             get
             {
-                if (Parameters is null)
-                {
-                    Parameters = new ChaosTargetSimpleFilterParameters();
-                }
-                return Parameters.Zones;
+                _flattenedParameters ??= new ChaosTargetSimpleFilterParameters();
+                return _flattenedParameters.Zones;
             }
         }
     }

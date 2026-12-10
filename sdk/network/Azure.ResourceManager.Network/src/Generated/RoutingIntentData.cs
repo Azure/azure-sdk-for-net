@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> The routing intent child resource of a Virtual hub. </summary>
     public partial class RoutingIntentData : NetworkResourceData
     {
+        private RoutingIntentProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="RoutingIntentData"/>. </summary>
         public RoutingIntentData()
         {
@@ -36,7 +39,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the RoutingIntent resource. </summary>
         [WirePath("properties")]
-        internal RoutingIntentProperties Properties { get; set; }
+        internal RoutingIntentProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.RoutingPolicies is not null && Optional.IsCollectionDefined(_flattenedProperties.RoutingPolicies))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -48,11 +66,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new RoutingIntentProperties();
-                }
-                return Properties.RoutingPolicies;
+                _flattenedProperties ??= new RoutingIntentProperties();
+                return _flattenedProperties.RoutingPolicies;
             }
         }
 

@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.BillingBenefits
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private MaccModelProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="MaccData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -53,7 +55,22 @@ namespace Azure.ResourceManager.BillingBenefits
         }
 
         /// <summary> MACC properties. </summary>
-        internal MaccModelProperties Properties { get; set; }
+        internal MaccModelProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Milestones is not null && Optional.IsCollectionDefined(_flattenedProperties.Milestones))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The fully qualified resource ID of the resource that manages this resource. Indicates if this resource is managed by another Azure resource. If this is present, complete mode deployment will not delete the resource if it is removed from the template since it is managed by another resource. </summary>
         public string ManagedBy { get; set; }
@@ -91,6 +108,10 @@ namespace Azure.ResourceManager.BillingBenefits
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MaccModelProperties();
@@ -108,6 +129,13 @@ namespace Azure.ResourceManager.BillingBenefits
             }
             set
             {
+                if (value.HasValue)
+                {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
                 if (value.HasValue)
                 {
                     if (Properties is null)
@@ -128,6 +156,10 @@ namespace Azure.ResourceManager.BillingBenefits
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MaccModelProperties();
@@ -145,6 +177,10 @@ namespace Azure.ResourceManager.BillingBenefits
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MaccModelProperties();
@@ -162,6 +198,10 @@ namespace Azure.ResourceManager.BillingBenefits
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MaccModelProperties();
@@ -179,6 +219,10 @@ namespace Azure.ResourceManager.BillingBenefits
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MaccModelProperties();
@@ -196,6 +240,10 @@ namespace Azure.ResourceManager.BillingBenefits
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MaccModelProperties();
@@ -213,6 +261,10 @@ namespace Azure.ResourceManager.BillingBenefits
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MaccModelProperties();
@@ -230,6 +282,10 @@ namespace Azure.ResourceManager.BillingBenefits
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MaccModelProperties();
@@ -247,6 +303,10 @@ namespace Azure.ResourceManager.BillingBenefits
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MaccModelProperties();
@@ -264,6 +324,10 @@ namespace Azure.ResourceManager.BillingBenefits
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MaccModelProperties();
@@ -281,6 +345,10 @@ namespace Azure.ResourceManager.BillingBenefits
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MaccModelProperties();
@@ -294,11 +362,8 @@ namespace Azure.ResourceManager.BillingBenefits
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MaccModelProperties();
-                }
-                return Properties.Milestones;
+                _flattenedProperties ??= new MaccModelProperties();
+                return _flattenedProperties.Milestones;
             }
         }
 
@@ -311,6 +376,10 @@ namespace Azure.ResourceManager.BillingBenefits
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MaccModelProperties();
@@ -328,6 +397,10 @@ namespace Azure.ResourceManager.BillingBenefits
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MaccModelProperties();
@@ -345,6 +418,10 @@ namespace Azure.ResourceManager.BillingBenefits
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MaccModelProperties();
@@ -362,6 +439,10 @@ namespace Azure.ResourceManager.BillingBenefits
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MaccModelProperties();

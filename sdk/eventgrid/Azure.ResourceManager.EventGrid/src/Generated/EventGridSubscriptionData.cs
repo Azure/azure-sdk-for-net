@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.EventGrid
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private EventSubscriptionProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="EventGridSubscriptionData"/>. </summary>
         public EventGridSubscriptionData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.EventGrid
 
         /// <summary> Properties of the event subscription. </summary>
         [WirePath("properties")]
-        internal EventSubscriptionProperties Properties { get; set; }
+        internal EventSubscriptionProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Labels is not null && Optional.IsCollectionDefined(_flattenedProperties.Labels))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Name of the topic of the event subscription. </summary>
         [WirePath("properties.topic")]
@@ -74,6 +91,10 @@ namespace Azure.ResourceManager.EventGrid
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EventSubscriptionProperties();
@@ -95,6 +116,10 @@ namespace Azure.ResourceManager.EventGrid
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EventSubscriptionProperties();
@@ -113,6 +138,10 @@ namespace Azure.ResourceManager.EventGrid
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EventSubscriptionProperties();
@@ -127,11 +156,8 @@ namespace Azure.ResourceManager.EventGrid
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new EventSubscriptionProperties();
-                }
-                return Properties.Labels;
+                _flattenedProperties ??= new EventSubscriptionProperties();
+                return _flattenedProperties.Labels;
             }
         }
 
@@ -145,6 +171,10 @@ namespace Azure.ResourceManager.EventGrid
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EventSubscriptionProperties();
@@ -163,6 +193,10 @@ namespace Azure.ResourceManager.EventGrid
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EventSubscriptionProperties();
@@ -181,6 +215,10 @@ namespace Azure.ResourceManager.EventGrid
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EventSubscriptionProperties();
@@ -202,6 +240,10 @@ namespace Azure.ResourceManager.EventGrid
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EventSubscriptionProperties();
@@ -223,6 +265,10 @@ namespace Azure.ResourceManager.EventGrid
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EventSubscriptionProperties();

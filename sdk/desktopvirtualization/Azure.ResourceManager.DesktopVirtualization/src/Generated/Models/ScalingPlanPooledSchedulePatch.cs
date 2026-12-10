@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ScalingPlanPooledSchedulePatchProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ScalingPlanPooledSchedulePatch"/>. </summary>
         public ScalingPlanPooledSchedulePatch()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
 
         /// <summary> Detailed properties for ScalingPlanPooledSchedule. </summary>
         [WirePath("properties")]
-        internal ScalingPlanPooledSchedulePatchProperties Properties { get; set; }
+        internal ScalingPlanPooledSchedulePatchProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.DaysOfWeek is not null && Optional.IsCollectionDefined(_flattenedProperties.DaysOfWeek))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Name of the ScalingPlanPooledSchedule. </summary>
         [WirePath("properties.name")]
@@ -57,11 +74,8 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ScalingPlanPooledSchedulePatchProperties();
-                }
-                return Properties.DaysOfWeek;
+                _flattenedProperties ??= new ScalingPlanPooledSchedulePatchProperties();
+                return _flattenedProperties.DaysOfWeek;
             }
         }
 
@@ -75,6 +89,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPooledSchedulePatchProperties();
@@ -93,6 +111,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPooledSchedulePatchProperties();
@@ -111,6 +133,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPooledSchedulePatchProperties();
@@ -129,6 +155,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPooledSchedulePatchProperties();
@@ -147,6 +177,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPooledSchedulePatchProperties();
@@ -165,6 +199,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPooledSchedulePatchProperties();
@@ -183,6 +221,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPooledSchedulePatchProperties();
@@ -201,6 +243,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPooledSchedulePatchProperties();
@@ -219,6 +265,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPooledSchedulePatchProperties();
@@ -237,6 +287,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPooledSchedulePatchProperties();
@@ -255,6 +309,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPooledSchedulePatchProperties();
@@ -273,6 +331,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPooledSchedulePatchProperties();
@@ -291,6 +353,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPooledSchedulePatchProperties();
@@ -309,6 +375,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPooledSchedulePatchProperties();
@@ -327,6 +397,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPooledSchedulePatchProperties();
@@ -345,6 +419,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPooledSchedulePatchProperties();
@@ -363,6 +441,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPooledSchedulePatchProperties();
@@ -381,6 +463,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPooledSchedulePatchProperties();

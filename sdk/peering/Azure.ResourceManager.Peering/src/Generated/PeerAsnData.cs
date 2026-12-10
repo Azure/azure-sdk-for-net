@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Peering
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private PeerAsnProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="PeerAsnData"/>. </summary>
         public PeerAsnData()
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.Peering
         }
 
         /// <summary> The properties that define a peer's ASN. </summary>
-        internal PeerAsnProperties Properties { get; set; }
+        internal PeerAsnProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.PeerContactDetail is not null && Optional.IsCollectionDefined(_flattenedProperties.PeerContactDetail))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The Autonomous System Number (ASN) of the peer. </summary>
         public int? PeerAsn
@@ -49,6 +66,10 @@ namespace Azure.ResourceManager.Peering
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PeerAsnProperties();
@@ -62,11 +83,8 @@ namespace Azure.ResourceManager.Peering
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PeerAsnProperties();
-                }
-                return Properties.PeerContactDetail;
+                _flattenedProperties ??= new PeerAsnProperties();
+                return _flattenedProperties.PeerContactDetail;
             }
         }
 
@@ -79,6 +97,10 @@ namespace Azure.ResourceManager.Peering
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PeerAsnProperties();

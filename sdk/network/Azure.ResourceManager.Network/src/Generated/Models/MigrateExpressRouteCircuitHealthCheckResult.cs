@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.Network.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private MigrateExpressRouteCircuitHealthCheckDetails _flattenedDetails;
+        private bool _hasFlattenedDetails;
 
         /// <summary> Initializes a new instance of <see cref="MigrateExpressRouteCircuitHealthCheckResult"/>. </summary>
         internal MigrateExpressRouteCircuitHealthCheckResult()
@@ -81,7 +83,22 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> Detailed health check information for migration. </summary>
         [WirePath("details")]
-        internal MigrateExpressRouteCircuitHealthCheckDetails Details { get; }
+        internal MigrateExpressRouteCircuitHealthCheckDetails Details
+        {
+            get
+            {
+                if (_hasFlattenedDetails || _flattenedDetails is not null && _flattenedDetails.PortMigrationInfos is not null && Optional.IsCollectionDefined(_flattenedDetails.PortMigrationInfos))
+                {
+                    return _flattenedDetails;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedDetails = value;
+                _hasFlattenedDetails = value is not null;
+            }
+        }
 
         /// <summary> Per-port migration details. </summary>
         [WirePath("details.portMigrationInfos")]
@@ -89,7 +106,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                return Details is null ? default : Details.PortMigrationInfos;
+                _flattenedDetails ??= new MigrateExpressRouteCircuitHealthCheckDetails();
+                return _flattenedDetails.PortMigrationInfos;
             }
         }
     }

@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ExpansionResultsMetadata _flattenedMetaData;
+        private bool _hasFlattenedMetaData;
 
         /// <summary> Initializes a new instance of <see cref="EntityExpandResult"/>. </summary>
         internal EntityExpandResult()
@@ -35,7 +37,22 @@ namespace Azure.ResourceManager.SecurityInsights.Models
 
         /// <summary> The metadata from the expansion operation results. </summary>
         [WirePath("metaData")]
-        internal ExpansionResultsMetadata MetaData { get; }
+        internal ExpansionResultsMetadata MetaData
+        {
+            get
+            {
+                if (_hasFlattenedMetaData || _flattenedMetaData is not null && _flattenedMetaData.Aggregations is not null && Optional.IsCollectionDefined(_flattenedMetaData.Aggregations))
+                {
+                    return _flattenedMetaData;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedMetaData = value;
+                _hasFlattenedMetaData = value is not null;
+            }
+        }
 
         /// <summary> The expansion result values. </summary>
         [WirePath("value")]
@@ -47,7 +64,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                return MetaData is null ? default : MetaData.Aggregations;
+                _flattenedMetaData ??= new ExpansionResultsMetadata();
+                return _flattenedMetaData.Aggregations;
             }
         }
     }

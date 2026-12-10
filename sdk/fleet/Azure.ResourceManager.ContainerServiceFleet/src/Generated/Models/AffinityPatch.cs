@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.ContainerServiceFleet;
 
 namespace Azure.ResourceManager.ContainerServiceFleet.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.ContainerServiceFleet.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ClusterAffinityPatch _flattenedClusterAffinity;
+        private bool _hasFlattenedClusterAffinity;
 
         /// <summary> Initializes a new instance of <see cref="AffinityPatch"/>. </summary>
         public AffinityPatch()
@@ -31,18 +34,30 @@ namespace Azure.ResourceManager.ContainerServiceFleet.Models
         }
 
         /// <summary> The cluster affinity settings that can be patched. </summary>
-        internal ClusterAffinityPatch ClusterAffinity { get; set; }
+        internal ClusterAffinityPatch ClusterAffinity
+        {
+            get
+            {
+                if (_hasFlattenedClusterAffinity || _flattenedClusterAffinity is not null && _flattenedClusterAffinity.RequiredDuringSchedulingIgnoredDuringExecutionClusterSelectorTerms is not null && Optional.IsCollectionDefined(_flattenedClusterAffinity.RequiredDuringSchedulingIgnoredDuringExecutionClusterSelectorTerms))
+                {
+                    return _flattenedClusterAffinity;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedClusterAffinity = value;
+                _hasFlattenedClusterAffinity = value is not null;
+            }
+        }
 
         /// <summary> The cluster selector terms that can be patched. </summary>
         public IList<ContainerServiceFleetClusterSelectorTermPatch> RequiredDuringSchedulingIgnoredDuringExecutionClusterSelectorTerms
         {
             get
             {
-                if (ClusterAffinity is null)
-                {
-                    ClusterAffinity = new ClusterAffinityPatch();
-                }
-                return ClusterAffinity.RequiredDuringSchedulingIgnoredDuringExecutionClusterSelectorTerms;
+                _flattenedClusterAffinity ??= new ClusterAffinityPatch();
+                return _flattenedClusterAffinity.RequiredDuringSchedulingIgnoredDuringExecutionClusterSelectorTerms;
             }
         }
     }

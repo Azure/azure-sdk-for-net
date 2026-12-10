@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.Reservations;
 
 namespace Azure.ResourceManager.Reservations.Models
 {
@@ -16,6 +17,8 @@ namespace Azure.ResourceManager.Reservations.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private PurchaseRequestProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ReservationPurchaseContent"/>. </summary>
         public ReservationPurchaseContent()
@@ -42,7 +45,22 @@ namespace Azure.ResourceManager.Reservations.Models
         public AzureLocation? Location { get; set; }
 
         /// <summary> Properties of reservation purchase request. </summary>
-        internal PurchaseRequestProperties Properties { get; set; }
+        internal PurchaseRequestProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.AppliedScopes is not null && Optional.IsCollectionDefined(_flattenedProperties.AppliedScopes))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Gets or sets the Name. </summary>
         public string SkuName
@@ -70,6 +88,10 @@ namespace Azure.ResourceManager.Reservations.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PurchaseRequestProperties();
@@ -87,6 +109,10 @@ namespace Azure.ResourceManager.Reservations.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PurchaseRequestProperties();
@@ -104,6 +130,10 @@ namespace Azure.ResourceManager.Reservations.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PurchaseRequestProperties();
@@ -121,6 +151,10 @@ namespace Azure.ResourceManager.Reservations.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PurchaseRequestProperties();
@@ -138,6 +172,10 @@ namespace Azure.ResourceManager.Reservations.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PurchaseRequestProperties();
@@ -155,6 +193,10 @@ namespace Azure.ResourceManager.Reservations.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PurchaseRequestProperties();
@@ -172,6 +214,10 @@ namespace Azure.ResourceManager.Reservations.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PurchaseRequestProperties();
@@ -189,6 +235,10 @@ namespace Azure.ResourceManager.Reservations.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PurchaseRequestProperties();
@@ -206,6 +256,10 @@ namespace Azure.ResourceManager.Reservations.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PurchaseRequestProperties();
@@ -223,6 +277,10 @@ namespace Azure.ResourceManager.Reservations.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PurchaseRequestProperties();
@@ -240,6 +298,10 @@ namespace Azure.ResourceManager.Reservations.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PurchaseRequestProperties();

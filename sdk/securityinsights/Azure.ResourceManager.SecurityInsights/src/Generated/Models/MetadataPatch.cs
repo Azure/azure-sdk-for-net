@@ -17,6 +17,9 @@ namespace Azure.ResourceManager.SecurityInsights.Models
     /// <summary> Metadata patch request body. </summary>
     public partial class MetadataPatch : SecurityInsightsResourceWithEtag
     {
+        private MetadataPropertiesPatch _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="MetadataPatch"/>. </summary>
         public MetadataPatch()
         {
@@ -37,7 +40,22 @@ namespace Azure.ResourceManager.SecurityInsights.Models
 
         /// <summary> Metadata patch request body. </summary>
         [WirePath("properties")]
-        internal MetadataPropertiesPatch Properties { get; set; }
+        internal MetadataPropertiesPatch Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Providers is not null && Optional.IsCollectionDefined(_flattenedProperties.Providers) || _flattenedProperties.ThreatAnalysisTactics is not null && Optional.IsCollectionDefined(_flattenedProperties.ThreatAnalysisTactics) || _flattenedProperties.ThreatAnalysisTechniques is not null && Optional.IsCollectionDefined(_flattenedProperties.ThreatAnalysisTechniques) || _flattenedProperties.PreviewImages is not null && Optional.IsCollectionDefined(_flattenedProperties.PreviewImages) || _flattenedProperties.PreviewImagesDark is not null && Optional.IsCollectionDefined(_flattenedProperties.PreviewImagesDark)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Static ID for the content.  Used to identify dependencies and content from solutions or community.  Hard-coded/static for out of the box content and solutions. Can be optionally set for user created content to define dependencies.  If an active content item is made from a template, both will have the same contentId. </summary>
         [WirePath("properties.contentId")]
@@ -49,6 +67,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MetadataPropertiesPatch();
@@ -67,6 +89,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MetadataPropertiesPatch();
@@ -85,6 +111,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MetadataPropertiesPatch();
@@ -103,6 +133,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MetadataPropertiesPatch();
@@ -121,6 +155,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MetadataPropertiesPatch();
@@ -139,6 +177,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MetadataPropertiesPatch();
@@ -157,6 +199,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MetadataPropertiesPatch();
@@ -175,6 +221,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MetadataPropertiesPatch();
@@ -193,6 +243,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MetadataPropertiesPatch();
@@ -207,11 +261,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MetadataPropertiesPatch();
-                }
-                return Properties.Providers;
+                _flattenedProperties ??= new MetadataPropertiesPatch();
+                return _flattenedProperties.Providers;
             }
         }
 
@@ -225,6 +276,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MetadataPropertiesPatch();
@@ -243,6 +298,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MetadataPropertiesPatch();
@@ -261,6 +320,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MetadataPropertiesPatch();
@@ -279,6 +342,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MetadataPropertiesPatch();
@@ -297,6 +364,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MetadataPropertiesPatch();
@@ -311,11 +382,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MetadataPropertiesPatch();
-                }
-                return Properties.ThreatAnalysisTactics;
+                _flattenedProperties ??= new MetadataPropertiesPatch();
+                return _flattenedProperties.ThreatAnalysisTactics;
             }
         }
 
@@ -325,11 +393,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MetadataPropertiesPatch();
-                }
-                return Properties.ThreatAnalysisTechniques;
+                _flattenedProperties ??= new MetadataPropertiesPatch();
+                return _flattenedProperties.ThreatAnalysisTechniques;
             }
         }
 
@@ -339,11 +404,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MetadataPropertiesPatch();
-                }
-                return Properties.PreviewImages;
+                _flattenedProperties ??= new MetadataPropertiesPatch();
+                return _flattenedProperties.PreviewImages;
             }
         }
 
@@ -353,11 +415,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MetadataPropertiesPatch();
-                }
-                return Properties.PreviewImagesDark;
+                _flattenedProperties ??= new MetadataPropertiesPatch();
+                return _flattenedProperties.PreviewImagesDark;
             }
         }
     }

@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Hci
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ClusterProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="HciClusterData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -46,7 +48,22 @@ namespace Azure.ResourceManager.Hci
 
         /// <summary> Cluster properties. </summary>
         [WirePath("properties")]
-        internal ClusterProperties Properties { get; set; }
+        internal ClusterProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.SecretsLocations is not null && Optional.IsCollectionDefined(_flattenedProperties.SecretsLocations) || _flattenedProperties.LocalAvailabilityZones is not null && Optional.IsCollectionDefined(_flattenedProperties.LocalAvailabilityZones)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The managed service identities assigned to this resource. </summary>
         [WirePath("identity")]
@@ -106,6 +123,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();
@@ -124,6 +145,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();
@@ -142,6 +167,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();
@@ -160,6 +189,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();
@@ -178,6 +211,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();
@@ -196,6 +233,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();
@@ -224,6 +265,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();
@@ -242,6 +287,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();
@@ -260,6 +309,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();
@@ -364,11 +417,8 @@ namespace Azure.ResourceManager.Hci
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ClusterProperties();
-                }
-                return Properties.SecretsLocations;
+                _flattenedProperties ??= new ClusterProperties();
+                return _flattenedProperties.SecretsLocations;
             }
         }
 
@@ -398,11 +448,8 @@ namespace Azure.ResourceManager.Hci
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ClusterProperties();
-                }
-                return Properties.LocalAvailabilityZones;
+                _flattenedProperties ??= new ClusterProperties();
+                return _flattenedProperties.LocalAvailabilityZones;
             }
         }
 

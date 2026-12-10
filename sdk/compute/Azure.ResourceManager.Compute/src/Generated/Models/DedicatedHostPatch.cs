@@ -7,12 +7,16 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.Compute;
 
 namespace Azure.ResourceManager.Compute.Models
 {
     /// <summary> Specifies information about the dedicated host. Only tags, autoReplaceOnFailure and licenseType may be updated. </summary>
     public partial class DedicatedHostPatch : ComputeResourcePatch
     {
+        private DedicatedHostProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="DedicatedHostPatch"/>. </summary>
         public DedicatedHostPatch()
         {
@@ -30,7 +34,22 @@ namespace Azure.ResourceManager.Compute.Models
         }
 
         /// <summary> Properties of the dedicated host. </summary>
-        internal DedicatedHostProperties Properties { get; set; }
+        internal DedicatedHostProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.VirtualMachineResources is not null && Optional.IsCollectionDefined(_flattenedProperties.VirtualMachineResources))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> [List all available dedicated host sizes for resizing] (https://docs.microsoft.com/rest/api/compute/dedicated-hosts/listavailablesizes). Resizing can be only used to scale up DedicatedHost. Only name is required to be set. </summary>
         public ComputeSku Sku { get; set; }
@@ -44,6 +63,10 @@ namespace Azure.ResourceManager.Compute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DedicatedHostProperties();
@@ -61,6 +84,10 @@ namespace Azure.ResourceManager.Compute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DedicatedHostProperties();
@@ -83,11 +110,8 @@ namespace Azure.ResourceManager.Compute.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DedicatedHostProperties();
-                }
-                return Properties.VirtualMachineResources;
+                _flattenedProperties ??= new DedicatedHostProperties();
+                return _flattenedProperties.VirtualMachineResources;
             }
         }
 
@@ -100,6 +124,10 @@ namespace Azure.ResourceManager.Compute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DedicatedHostProperties();

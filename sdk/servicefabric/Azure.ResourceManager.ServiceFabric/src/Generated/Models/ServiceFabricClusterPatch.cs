@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.ServiceFabric.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ClusterPropertiesUpdateParameters _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ServiceFabricClusterPatch"/>. </summary>
         public ServiceFabricClusterPatch()
@@ -35,7 +37,22 @@ namespace Azure.ResourceManager.ServiceFabric.Models
         }
 
         /// <summary> Describes the cluster resource properties that can be updated during PATCH operation. </summary>
-        internal ClusterPropertiesUpdateParameters Properties { get; set; }
+        internal ClusterPropertiesUpdateParameters Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.AddOnFeatures is not null && Optional.IsCollectionDefined(_flattenedProperties.AddOnFeatures) || _flattenedProperties.ClientCertificateCommonNames is not null && Optional.IsCollectionDefined(_flattenedProperties.ClientCertificateCommonNames) || _flattenedProperties.ClientCertificateThumbprints is not null && Optional.IsCollectionDefined(_flattenedProperties.ClientCertificateThumbprints) || _flattenedProperties.FabricSettings is not null && Optional.IsCollectionDefined(_flattenedProperties.FabricSettings) || _flattenedProperties.NodeTypes is not null && Optional.IsCollectionDefined(_flattenedProperties.NodeTypes) || _flattenedProperties.Notifications is not null && Optional.IsCollectionDefined(_flattenedProperties.Notifications)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Cluster update parameters. </summary>
         public IDictionary<string, string> Tags { get; }
@@ -45,11 +62,8 @@ namespace Azure.ResourceManager.ServiceFabric.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ClusterPropertiesUpdateParameters();
-                }
-                return Properties.AddOnFeatures;
+                _flattenedProperties ??= new ClusterPropertiesUpdateParameters();
+                return _flattenedProperties.AddOnFeatures;
             }
         }
 
@@ -62,6 +76,10 @@ namespace Azure.ResourceManager.ServiceFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterPropertiesUpdateParameters();
@@ -79,6 +97,10 @@ namespace Azure.ResourceManager.ServiceFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterPropertiesUpdateParameters();
@@ -92,11 +114,8 @@ namespace Azure.ResourceManager.ServiceFabric.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ClusterPropertiesUpdateParameters();
-                }
-                return Properties.ClientCertificateCommonNames;
+                _flattenedProperties ??= new ClusterPropertiesUpdateParameters();
+                return _flattenedProperties.ClientCertificateCommonNames;
             }
         }
 
@@ -105,11 +124,8 @@ namespace Azure.ResourceManager.ServiceFabric.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ClusterPropertiesUpdateParameters();
-                }
-                return Properties.ClientCertificateThumbprints;
+                _flattenedProperties ??= new ClusterPropertiesUpdateParameters();
+                return _flattenedProperties.ClientCertificateThumbprints;
             }
         }
 
@@ -122,6 +138,10 @@ namespace Azure.ResourceManager.ServiceFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterPropertiesUpdateParameters();
@@ -139,6 +159,10 @@ namespace Azure.ResourceManager.ServiceFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterPropertiesUpdateParameters();
@@ -152,11 +176,8 @@ namespace Azure.ResourceManager.ServiceFabric.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ClusterPropertiesUpdateParameters();
-                }
-                return Properties.FabricSettings;
+                _flattenedProperties ??= new ClusterPropertiesUpdateParameters();
+                return _flattenedProperties.FabricSettings;
             }
         }
 
@@ -165,11 +186,8 @@ namespace Azure.ResourceManager.ServiceFabric.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ClusterPropertiesUpdateParameters();
-                }
-                return Properties.NodeTypes;
+                _flattenedProperties ??= new ClusterPropertiesUpdateParameters();
+                return _flattenedProperties.NodeTypes;
             }
         }
 
@@ -185,6 +203,10 @@ namespace Azure.ResourceManager.ServiceFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterPropertiesUpdateParameters();
@@ -202,6 +224,10 @@ namespace Azure.ResourceManager.ServiceFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterPropertiesUpdateParameters();
@@ -219,6 +245,10 @@ namespace Azure.ResourceManager.ServiceFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterPropertiesUpdateParameters();
@@ -236,6 +266,10 @@ namespace Azure.ResourceManager.ServiceFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterPropertiesUpdateParameters();
@@ -253,6 +287,10 @@ namespace Azure.ResourceManager.ServiceFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterPropertiesUpdateParameters();
@@ -270,6 +308,10 @@ namespace Azure.ResourceManager.ServiceFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterPropertiesUpdateParameters();
@@ -287,6 +329,10 @@ namespace Azure.ResourceManager.ServiceFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterPropertiesUpdateParameters();
@@ -304,6 +350,10 @@ namespace Azure.ResourceManager.ServiceFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterPropertiesUpdateParameters();
@@ -321,6 +371,10 @@ namespace Azure.ResourceManager.ServiceFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterPropertiesUpdateParameters();
@@ -338,6 +392,10 @@ namespace Azure.ResourceManager.ServiceFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterPropertiesUpdateParameters();
@@ -355,6 +413,10 @@ namespace Azure.ResourceManager.ServiceFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterPropertiesUpdateParameters();
@@ -368,11 +430,8 @@ namespace Azure.ResourceManager.ServiceFabric.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ClusterPropertiesUpdateParameters();
-                }
-                return Properties.Notifications;
+                _flattenedProperties ??= new ClusterPropertiesUpdateParameters();
+                return _flattenedProperties.Notifications;
             }
         }
 
@@ -385,6 +444,10 @@ namespace Azure.ResourceManager.ServiceFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterPropertiesUpdateParameters();
@@ -402,6 +465,10 @@ namespace Azure.ResourceManager.ServiceFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterPropertiesUpdateParameters();

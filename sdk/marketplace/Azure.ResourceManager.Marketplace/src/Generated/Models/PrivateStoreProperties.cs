@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.Marketplace.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private NotificationsSettingsProperties _flattenedNotificationsSettings;
+        private bool _hasFlattenedNotificationsSettings;
 
         /// <summary> Initializes a new instance of <see cref="PrivateStoreProperties"/>. </summary>
         public PrivateStoreProperties()
@@ -75,18 +77,30 @@ namespace Azure.ResourceManager.Marketplace.Models
         public IDictionary<string, string> Branding { get; } = new ChangeTrackingDictionary<string, string>();
 
         /// <summary> Gets or sets notifications settings. </summary>
-        internal NotificationsSettingsProperties NotificationsSettings { get; set; }
+        internal NotificationsSettingsProperties NotificationsSettings
+        {
+            get
+            {
+                if (_hasFlattenedNotificationsSettings || _flattenedNotificationsSettings is not null && _flattenedNotificationsSettings.Recipients is not null && Optional.IsCollectionDefined(_flattenedNotificationsSettings.Recipients))
+                {
+                    return _flattenedNotificationsSettings;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedNotificationsSettings = value;
+                _hasFlattenedNotificationsSettings = value is not null;
+            }
+        }
 
         /// <summary> Gets or sets list of notified recipients for new requests. </summary>
         public IList<NotificationRecipient> Recipients
         {
             get
             {
-                if (NotificationsSettings is null)
-                {
-                    NotificationsSettings = new NotificationsSettingsProperties();
-                }
-                return NotificationsSettings.Recipients;
+                _flattenedNotificationsSettings ??= new NotificationsSettingsProperties();
+                return _flattenedNotificationsSettings.Recipients;
             }
         }
 
@@ -99,6 +113,10 @@ namespace Azure.ResourceManager.Marketplace.Models
             }
             set
             {
+                if (!_hasFlattenedNotificationsSettings && _flattenedNotificationsSettings is not null)
+                {
+                    _hasFlattenedNotificationsSettings = true;
+                }
                 if (NotificationsSettings is null)
                 {
                     NotificationsSettings = new NotificationsSettingsProperties();

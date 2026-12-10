@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.EventGrid.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private NetworkSecurityPerimeterConfigurationIssuesProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="NetworkSecurityPerimeterConfigurationIssues"/>. </summary>
         public NetworkSecurityPerimeterConfigurationIssues()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.EventGrid.Models
 
         /// <summary> Provisioning issue properties. </summary>
         [WirePath("properties")]
-        internal NetworkSecurityPerimeterConfigurationIssuesProperties Properties { get; set; }
+        internal NetworkSecurityPerimeterConfigurationIssuesProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.SuggestedResourceIds is not null && Optional.IsCollectionDefined(_flattenedProperties.SuggestedResourceIds) || _flattenedProperties.SuggestedAccessRules is not null && Optional.IsCollectionDefined(_flattenedProperties.SuggestedAccessRules)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Provisioning issue type. </summary>
         [WirePath("properties.issueType")]
@@ -51,6 +68,10 @@ namespace Azure.ResourceManager.EventGrid.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkSecurityPerimeterConfigurationIssuesProperties();
@@ -69,6 +90,10 @@ namespace Azure.ResourceManager.EventGrid.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkSecurityPerimeterConfigurationIssuesProperties();
@@ -87,6 +112,10 @@ namespace Azure.ResourceManager.EventGrid.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkSecurityPerimeterConfigurationIssuesProperties();
@@ -101,11 +130,8 @@ namespace Azure.ResourceManager.EventGrid.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkSecurityPerimeterConfigurationIssuesProperties();
-                }
-                return Properties.SuggestedResourceIds;
+                _flattenedProperties ??= new NetworkSecurityPerimeterConfigurationIssuesProperties();
+                return _flattenedProperties.SuggestedResourceIds;
             }
         }
 
@@ -115,11 +141,8 @@ namespace Azure.ResourceManager.EventGrid.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkSecurityPerimeterConfigurationIssuesProperties();
-                }
-                return Properties.SuggestedAccessRules;
+                _flattenedProperties ??= new NetworkSecurityPerimeterConfigurationIssuesProperties();
+                return _flattenedProperties.SuggestedAccessRules;
             }
         }
     }

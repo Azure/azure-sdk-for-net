@@ -20,6 +20,8 @@ namespace Azure.ResourceManager.Network
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DdosProtectionPlanPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="DdosProtectionPlanData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -46,7 +48,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the DDoS protection plan. </summary>
         [WirePath("properties")]
-        internal DdosProtectionPlanPropertiesFormat Properties { get; set; }
+        internal DdosProtectionPlanPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.PublicIPAddresses is not null && Optional.IsCollectionDefined(_flattenedProperties.PublicIPAddresses) || _flattenedProperties.VirtualNetworks is not null && Optional.IsCollectionDefined(_flattenedProperties.VirtualNetworks)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -78,11 +95,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DdosProtectionPlanPropertiesFormat();
-                }
-                return Properties.PublicIPAddresses;
+                _flattenedProperties ??= new DdosProtectionPlanPropertiesFormat();
+                return _flattenedProperties.PublicIPAddresses;
             }
         }
 
@@ -92,11 +106,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DdosProtectionPlanPropertiesFormat();
-                }
-                return Properties.VirtualNetworks;
+                _flattenedProperties ??= new DdosProtectionPlanPropertiesFormat();
+                return _flattenedProperties.VirtualNetworks;
             }
         }
     }

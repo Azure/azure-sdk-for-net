@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.Consumption
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private PriceSheetModel _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="PriceSheetResultData"/>. </summary>
         internal PriceSheetResultData()
@@ -44,7 +46,22 @@ namespace Azure.ResourceManager.Consumption
         }
 
         /// <summary> price sheet result. It contains the pricesheet associated with billing period. </summary>
-        internal PriceSheetModel Properties { get; }
+        internal PriceSheetModel Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Pricesheets is not null && Optional.IsCollectionDefined(_flattenedProperties.Pricesheets))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> eTag of the resource. To handle concurrent update scenario, this field will be used to determine whether the user is updating the latest version or not. </summary>
         public ETag? ETag { get; }
@@ -57,7 +74,8 @@ namespace Azure.ResourceManager.Consumption
         {
             get
             {
-                return Properties is null ? default : Properties.Pricesheets;
+                _flattenedProperties ??= new PriceSheetModel();
+                return _flattenedProperties.Pricesheets;
             }
         }
 

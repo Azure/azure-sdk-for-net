@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.KubernetesConfiguration.Extensions;
 
 namespace Azure.ResourceManager.KubernetesConfiguration.Extensions.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.KubernetesConfiguration.Extensions.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private KubernetesClusterExtensionPatchProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="KubernetesClusterExtensionPatch"/>. </summary>
         public KubernetesClusterExtensionPatch()
@@ -31,7 +34,22 @@ namespace Azure.ResourceManager.KubernetesConfiguration.Extensions.Models
         }
 
         /// <summary> Updatable properties of an Extension Patch Request. </summary>
-        internal KubernetesClusterExtensionPatchProperties Properties { get; set; }
+        internal KubernetesClusterExtensionPatchProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.ConfigurationSettings is not null && Optional.IsCollectionDefined(_flattenedProperties.ConfigurationSettings) || _flattenedProperties.ConfigurationProtectedSettings is not null && Optional.IsCollectionDefined(_flattenedProperties.ConfigurationProtectedSettings)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Flag to note if this extension participates in auto upgrade of minor version, or not. </summary>
         public bool? IsAutoUpgradeMinorVersionEnabled
@@ -42,6 +60,10 @@ namespace Azure.ResourceManager.KubernetesConfiguration.Extensions.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new KubernetesClusterExtensionPatchProperties();
@@ -62,6 +84,10 @@ namespace Azure.ResourceManager.KubernetesConfiguration.Extensions.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new KubernetesClusterExtensionPatchProperties();
@@ -79,6 +105,10 @@ namespace Azure.ResourceManager.KubernetesConfiguration.Extensions.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new KubernetesClusterExtensionPatchProperties();
@@ -96,6 +126,10 @@ namespace Azure.ResourceManager.KubernetesConfiguration.Extensions.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new KubernetesClusterExtensionPatchProperties();
@@ -109,11 +143,8 @@ namespace Azure.ResourceManager.KubernetesConfiguration.Extensions.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new KubernetesClusterExtensionPatchProperties();
-                }
-                return Properties.ConfigurationSettings;
+                _flattenedProperties ??= new KubernetesClusterExtensionPatchProperties();
+                return _flattenedProperties.ConfigurationSettings;
             }
         }
 
@@ -122,11 +153,8 @@ namespace Azure.ResourceManager.KubernetesConfiguration.Extensions.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new KubernetesClusterExtensionPatchProperties();
-                }
-                return Properties.ConfigurationProtectedSettings;
+                _flattenedProperties ??= new KubernetesClusterExtensionPatchProperties();
+                return _flattenedProperties.ConfigurationProtectedSettings;
             }
         }
     }

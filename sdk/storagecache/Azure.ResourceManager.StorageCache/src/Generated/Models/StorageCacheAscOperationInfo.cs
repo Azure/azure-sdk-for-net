@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.StorageCache;
 
 namespace Azure.ResourceManager.StorageCache.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.StorageCache.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AscOperationProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="StorageCacheAscOperationInfo"/>. </summary>
         internal StorageCacheAscOperationInfo()
@@ -61,14 +64,30 @@ namespace Azure.ResourceManager.StorageCache.Models
         public StorageCacheAscOperationError Error { get; }
 
         /// <summary> Additional operation-specific properties. </summary>
-        internal AscOperationProperties Properties { get; }
+        internal AscOperationProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Output is not null && Optional.IsCollectionDefined(_flattenedProperties.Output))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Additional operation-specific output. </summary>
         public IDictionary<string, BinaryData> Output
         {
             get
             {
-                return Properties is null ? default : Properties.Output;
+                _flattenedProperties ??= new AscOperationProperties();
+                return _flattenedProperties.Output;
             }
         }
     }

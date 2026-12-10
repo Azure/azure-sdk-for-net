@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.SecurityInsights
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private FileImportProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SecurityInsightsFileImportData"/>. </summary>
         public SecurityInsightsFileImportData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.SecurityInsights
 
         /// <summary> File import properties. </summary>
         [WirePath("properties")]
-        internal FileImportProperties Properties { get; set; }
+        internal FileImportProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.ErrorsPreview is not null && Optional.IsCollectionDefined(_flattenedProperties.ErrorsPreview))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Describes how to ingest the records in the file. </summary>
         [WirePath("properties.ingestionMode")]
@@ -51,6 +68,13 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (value.HasValue)
+                {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
                 if (value.HasValue)
                 {
                     if (Properties is null)
@@ -72,6 +96,13 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (value.HasValue)
+                {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
                 if (value.HasValue)
                 {
                     if (Properties is null)
@@ -109,11 +140,8 @@ namespace Azure.ResourceManager.SecurityInsights
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new FileImportProperties();
-                }
-                return Properties.ErrorsPreview;
+                _flattenedProperties ??= new FileImportProperties();
+                return _flattenedProperties.ErrorsPreview;
             }
         }
 
@@ -127,6 +155,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FileImportProperties();
@@ -155,6 +187,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FileImportProperties();

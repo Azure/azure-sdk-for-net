@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.SelfHelp
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private TroubleshooterInstanceProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SelfHelpTroubleshooterData"/>. </summary>
         public SelfHelpTroubleshooterData()
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.SelfHelp
         }
 
         /// <summary> Troubleshooter Instance properties. </summary>
-        internal TroubleshooterInstanceProperties Properties { get; set; }
+        internal TroubleshooterInstanceProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Parameters is not null && Optional.IsCollectionDefined(_flattenedProperties.Parameters) || _flattenedProperties.Steps is not null && Optional.IsCollectionDefined(_flattenedProperties.Steps)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Solution Id to identify single troubleshooter. </summary>
         public string SolutionId
@@ -49,6 +66,10 @@ namespace Azure.ResourceManager.SelfHelp
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new TroubleshooterInstanceProperties();
@@ -62,11 +83,8 @@ namespace Azure.ResourceManager.SelfHelp
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new TroubleshooterInstanceProperties();
-                }
-                return Properties.Parameters;
+                _flattenedProperties ??= new TroubleshooterInstanceProperties();
+                return _flattenedProperties.Parameters;
             }
         }
 
@@ -84,11 +102,8 @@ namespace Azure.ResourceManager.SelfHelp
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new TroubleshooterInstanceProperties();
-                }
-                return Properties.Steps;
+                _flattenedProperties ??= new TroubleshooterInstanceProperties();
+                return _flattenedProperties.Steps;
             }
         }
     }

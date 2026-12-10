@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.OperationalInsights
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private StorageInsightProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="StorageInsightData"/>. </summary>
         public StorageInsightData()
@@ -45,7 +47,22 @@ namespace Azure.ResourceManager.OperationalInsights
 
         /// <summary> Storage insight properties. </summary>
         [WirePath("properties")]
-        internal StorageInsightProperties Properties { get; set; }
+        internal StorageInsightProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Containers is not null && Optional.IsCollectionDefined(_flattenedProperties.Containers) || _flattenedProperties.Tables is not null && Optional.IsCollectionDefined(_flattenedProperties.Tables)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The ETag of the storage insight. </summary>
         [WirePath("eTag")]
@@ -61,11 +78,8 @@ namespace Azure.ResourceManager.OperationalInsights
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new StorageInsightProperties();
-                }
-                return Properties.Containers;
+                _flattenedProperties ??= new StorageInsightProperties();
+                return _flattenedProperties.Containers;
             }
         }
 
@@ -75,11 +89,8 @@ namespace Azure.ResourceManager.OperationalInsights
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new StorageInsightProperties();
-                }
-                return Properties.Tables;
+                _flattenedProperties ??= new StorageInsightProperties();
+                return _flattenedProperties.Tables;
             }
         }
 
@@ -93,6 +104,10 @@ namespace Azure.ResourceManager.OperationalInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new StorageInsightProperties();

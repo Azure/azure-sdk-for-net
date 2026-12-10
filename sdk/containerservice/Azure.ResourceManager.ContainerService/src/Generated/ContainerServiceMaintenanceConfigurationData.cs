@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.ContainerService
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private MaintenanceConfigurationProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ContainerServiceMaintenanceConfigurationData"/>. </summary>
         public ContainerServiceMaintenanceConfigurationData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.ContainerService
 
         /// <summary> Properties of a default maintenance configuration. </summary>
         [WirePath("properties")]
-        internal MaintenanceConfigurationProperties Properties { get; set; }
+        internal MaintenanceConfigurationProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.TimesInWeek is not null && Optional.IsCollectionDefined(_flattenedProperties.TimesInWeek) || _flattenedProperties.NotAllowedTimes is not null && Optional.IsCollectionDefined(_flattenedProperties.NotAllowedTimes)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Time slots during the week when planned maintenance is allowed to proceed. If two array entries specify the same day of the week, the applied configuration is the union of times in both entries. </summary>
         [WirePath("properties.timeInWeek")]
@@ -47,11 +64,8 @@ namespace Azure.ResourceManager.ContainerService
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MaintenanceConfigurationProperties();
-                }
-                return Properties.TimesInWeek;
+                _flattenedProperties ??= new MaintenanceConfigurationProperties();
+                return _flattenedProperties.TimesInWeek;
             }
         }
 
@@ -61,11 +75,8 @@ namespace Azure.ResourceManager.ContainerService
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MaintenanceConfigurationProperties();
-                }
-                return Properties.NotAllowedTimes;
+                _flattenedProperties ??= new MaintenanceConfigurationProperties();
+                return _flattenedProperties.NotAllowedTimes;
             }
         }
 
@@ -79,6 +90,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MaintenanceConfigurationProperties();
@@ -97,6 +112,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MaintenanceConfigurationProperties();

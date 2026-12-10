@@ -16,6 +16,10 @@ namespace Azure.ResourceManager.CosmosDB.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private CosmosDBUniqueKeyPolicy _flattenedUniqueKeyPolicy;
+        private bool _hasFlattenedUniqueKeyPolicy;
+        private VectorEmbeddingPolicy _flattenedVectorEmbeddingPolicy;
+        private bool _hasFlattenedVectorEmbeddingPolicy;
 
         /// <summary> Initializes a new instance of <see cref="CosmosDBSqlContainerResourceInfo"/>. </summary>
         /// <param name="containerName"> Name of the Cosmos DB SQL container. </param>
@@ -88,7 +92,22 @@ namespace Azure.ResourceManager.CosmosDB.Models
 
         /// <summary> The unique key policy configuration for specifying uniqueness constraints on documents in the collection in the Azure Cosmos DB service. </summary>
         [WirePath("uniqueKeyPolicy")]
-        internal CosmosDBUniqueKeyPolicy UniqueKeyPolicy { get; set; }
+        internal CosmosDBUniqueKeyPolicy UniqueKeyPolicy
+        {
+            get
+            {
+                if (_hasFlattenedUniqueKeyPolicy || _flattenedUniqueKeyPolicy is not null && _flattenedUniqueKeyPolicy.UniqueKeys is not null && Optional.IsCollectionDefined(_flattenedUniqueKeyPolicy.UniqueKeys))
+                {
+                    return _flattenedUniqueKeyPolicy;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedUniqueKeyPolicy = value;
+                _hasFlattenedUniqueKeyPolicy = value is not null;
+            }
+        }
 
         /// <summary> The conflict resolution policy for the container. </summary>
         [WirePath("conflictResolutionPolicy")]
@@ -128,7 +147,22 @@ namespace Azure.ResourceManager.CosmosDB.Models
 
         /// <summary> The vector embedding policy for the container. </summary>
         [WirePath("vectorEmbeddingPolicy")]
-        internal VectorEmbeddingPolicy VectorEmbeddingPolicy { get; set; }
+        internal VectorEmbeddingPolicy VectorEmbeddingPolicy
+        {
+            get
+            {
+                if (_hasFlattenedVectorEmbeddingPolicy || _flattenedVectorEmbeddingPolicy is not null && _flattenedVectorEmbeddingPolicy.VectorEmbeddings is not null && Optional.IsCollectionDefined(_flattenedVectorEmbeddingPolicy.VectorEmbeddings))
+                {
+                    return _flattenedVectorEmbeddingPolicy;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedVectorEmbeddingPolicy = value;
+                _hasFlattenedVectorEmbeddingPolicy = value is not null;
+            }
+        }
 
         /// <summary> The FullText policy for the container. </summary>
         [WirePath("fullTextPolicy")]
@@ -144,11 +178,8 @@ namespace Azure.ResourceManager.CosmosDB.Models
         {
             get
             {
-                if (UniqueKeyPolicy is null)
-                {
-                    UniqueKeyPolicy = new CosmosDBUniqueKeyPolicy();
-                }
-                return UniqueKeyPolicy.UniqueKeys;
+                _flattenedUniqueKeyPolicy ??= new CosmosDBUniqueKeyPolicy();
+                return _flattenedUniqueKeyPolicy.UniqueKeys;
             }
         }
 
@@ -176,11 +207,8 @@ namespace Azure.ResourceManager.CosmosDB.Models
         {
             get
             {
-                if (VectorEmbeddingPolicy is null)
-                {
-                    VectorEmbeddingPolicy = new VectorEmbeddingPolicy();
-                }
-                return VectorEmbeddingPolicy.VectorEmbeddings;
+                _flattenedVectorEmbeddingPolicy ??= new VectorEmbeddingPolicy();
+                return _flattenedVectorEmbeddingPolicy.VectorEmbeddings;
             }
         }
     }

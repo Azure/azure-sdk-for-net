@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.SecurityCenter
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private SecurityCenterPrivateLinkResourceProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="PrivateLinkGroupData"/>. </summary>
         internal PrivateLinkGroupData()
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.SecurityCenter
         }
 
         /// <summary> Resource properties. </summary>
-        internal SecurityCenterPrivateLinkResourceProperties Properties { get; }
+        internal SecurityCenterPrivateLinkResourceProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.RequiredMembers is not null && Optional.IsCollectionDefined(_flattenedProperties.RequiredMembers) || _flattenedProperties.RequiredZoneNames is not null && Optional.IsCollectionDefined(_flattenedProperties.RequiredZoneNames)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The private link resource group id. </summary>
         public string GroupId
@@ -54,7 +71,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                return Properties is null ? default : Properties.RequiredMembers;
+                _flattenedProperties ??= new SecurityCenterPrivateLinkResourceProperties();
+                return _flattenedProperties.RequiredMembers;
             }
         }
 
@@ -63,7 +81,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                return Properties is null ? default : Properties.RequiredZoneNames;
+                _flattenedProperties ??= new SecurityCenterPrivateLinkResourceProperties();
+                return _flattenedProperties.RequiredZoneNames;
             }
         }
     }

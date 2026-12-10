@@ -7,12 +7,16 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.SecurityCenter;
 
 namespace Azure.ResourceManager.SecurityCenter.Models
 {
     /// <summary> The IotSecuritySolutionPatch. </summary>
     public partial class IotSecuritySolutionPatch : SecurityCenterTagsResourceInfo
     {
+        private UpdateIoTSecuritySolutionProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="IotSecuritySolutionPatch"/>. </summary>
         public IotSecuritySolutionPatch()
         {
@@ -28,7 +32,22 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         }
 
         /// <summary> Security Solution data. </summary>
-        internal UpdateIoTSecuritySolutionProperties Properties { get; set; }
+        internal UpdateIoTSecuritySolutionProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.RecommendationsConfiguration is not null && Optional.IsCollectionDefined(_flattenedProperties.RecommendationsConfiguration))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Properties of the IoT Security solution's user defined resources. </summary>
         public UserDefinedResourcesProperties UserDefinedResources
@@ -39,6 +58,10 @@ namespace Azure.ResourceManager.SecurityCenter.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new UpdateIoTSecuritySolutionProperties();
@@ -52,11 +75,8 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new UpdateIoTSecuritySolutionProperties();
-                }
-                return Properties.RecommendationsConfiguration;
+                _flattenedProperties ??= new UpdateIoTSecuritySolutionProperties();
+                return _flattenedProperties.RecommendationsConfiguration;
             }
         }
     }

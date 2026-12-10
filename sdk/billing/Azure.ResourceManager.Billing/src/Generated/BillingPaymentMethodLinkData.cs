@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Billing
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private PaymentMethodLinkProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="BillingPaymentMethodLinkData"/>. </summary>
         public BillingPaymentMethodLinkData()
@@ -42,7 +44,22 @@ namespace Azure.ResourceManager.Billing
 
         /// <summary> Payment method link properties. </summary>
         [WirePath("properties")]
-        internal PaymentMethodLinkProperties Properties { get; set; }
+        internal PaymentMethodLinkProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Logos is not null && Optional.IsCollectionDefined(_flattenedProperties.Logos))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </summary>
         [WirePath("tags")]
@@ -104,11 +121,8 @@ namespace Azure.ResourceManager.Billing
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PaymentMethodLinkProperties();
-                }
-                return Properties.Logos;
+                _flattenedProperties ??= new PaymentMethodLinkProperties();
+                return _flattenedProperties.Logos;
             }
         }
 
@@ -122,6 +136,10 @@ namespace Azure.ResourceManager.Billing
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PaymentMethodLinkProperties();
@@ -140,6 +158,10 @@ namespace Azure.ResourceManager.Billing
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PaymentMethodLinkProperties();

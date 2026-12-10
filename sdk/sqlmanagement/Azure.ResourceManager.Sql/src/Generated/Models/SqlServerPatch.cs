@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Sql.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ServerProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SqlServerPatch"/>. </summary>
         public SqlServerPatch()
@@ -44,7 +46,22 @@ namespace Azure.ResourceManager.Sql.Models
 
         /// <summary> Resource properties. </summary>
         [WirePath("properties")]
-        internal ServerProperties Properties { get; set; }
+        internal ServerProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.PrivateEndpointConnections is not null && Optional.IsCollectionDefined(_flattenedProperties.PrivateEndpointConnections))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Resource tags. </summary>
         [WirePath("tags")]
@@ -60,6 +77,10 @@ namespace Azure.ResourceManager.Sql.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServerProperties();
@@ -78,6 +99,10 @@ namespace Azure.ResourceManager.Sql.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServerProperties();
@@ -96,6 +121,10 @@ namespace Azure.ResourceManager.Sql.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServerProperties();
@@ -130,11 +159,8 @@ namespace Azure.ResourceManager.Sql.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ServerProperties();
-                }
-                return Properties.PrivateEndpointConnections;
+                _flattenedProperties ??= new ServerProperties();
+                return _flattenedProperties.PrivateEndpointConnections;
             }
         }
 
@@ -148,6 +174,10 @@ namespace Azure.ResourceManager.Sql.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServerProperties();
@@ -166,6 +196,10 @@ namespace Azure.ResourceManager.Sql.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServerProperties();
@@ -194,6 +228,10 @@ namespace Azure.ResourceManager.Sql.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServerProperties();
@@ -212,6 +250,10 @@ namespace Azure.ResourceManager.Sql.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServerProperties();
@@ -230,6 +272,10 @@ namespace Azure.ResourceManager.Sql.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServerProperties();
@@ -248,6 +294,10 @@ namespace Azure.ResourceManager.Sql.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServerProperties();
@@ -266,6 +316,10 @@ namespace Azure.ResourceManager.Sql.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServerProperties();
@@ -284,6 +338,10 @@ namespace Azure.ResourceManager.Sql.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServerProperties();
@@ -312,6 +370,10 @@ namespace Azure.ResourceManager.Sql.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServerProperties();
@@ -330,6 +392,10 @@ namespace Azure.ResourceManager.Sql.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServerProperties();

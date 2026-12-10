@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.Network.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ServiceGatewayServicePropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ServiceGatewayService"/>. </summary>
         public ServiceGatewayService()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> Properties of service gateway service. </summary>
         [WirePath("properties")]
-        internal ServiceGatewayServicePropertiesFormat Properties { get; set; }
+        internal ServiceGatewayServicePropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.LoadBalancerBackendPools is not null && Optional.IsCollectionDefined(_flattenedProperties.LoadBalancerBackendPools))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Name of the service. </summary>
         [WirePath("properties.serviceType")]
@@ -51,6 +68,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceGatewayServicePropertiesFormat();
@@ -69,6 +90,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceGatewayServicePropertiesFormat();
@@ -83,11 +108,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ServiceGatewayServicePropertiesFormat();
-                }
-                return Properties.LoadBalancerBackendPools;
+                _flattenedProperties ??= new ServiceGatewayServicePropertiesFormat();
+                return _flattenedProperties.LoadBalancerBackendPools;
             }
         }
 
@@ -101,6 +123,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceGatewayServicePropertiesFormat();

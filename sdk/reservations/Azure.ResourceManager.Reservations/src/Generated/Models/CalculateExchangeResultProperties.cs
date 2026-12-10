@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.Reservations.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ExchangePolicyErrors _flattenedPolicyResult;
+        private bool _hasFlattenedPolicyResult;
 
         /// <summary> Initializes a new instance of <see cref="CalculateExchangeResultProperties"/>. </summary>
         internal CalculateExchangeResultProperties()
@@ -70,6 +72,21 @@ namespace Azure.ResourceManager.Reservations.Models
         public IReadOnlyList<ReservationToExchange> ReservationsToExchange { get; }
 
         /// <summary> Exchange policy errors. </summary>
-        internal ExchangePolicyErrors PolicyResult { get; }
+        internal ExchangePolicyErrors PolicyResult
+        {
+            get
+            {
+                if (_hasFlattenedPolicyResult || _flattenedPolicyResult is not null && _flattenedPolicyResult.PolicyErrors is not null && Optional.IsCollectionDefined(_flattenedPolicyResult.PolicyErrors))
+                {
+                    return _flattenedPolicyResult;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedPolicyResult = value;
+                _hasFlattenedPolicyResult = value is not null;
+            }
+        }
     }
 }

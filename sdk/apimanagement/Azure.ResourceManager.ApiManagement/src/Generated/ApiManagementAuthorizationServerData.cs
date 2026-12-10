@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.ApiManagement
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AuthorizationServerContractProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ApiManagementAuthorizationServerData"/>. </summary>
         public ApiManagementAuthorizationServerData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.ApiManagement
 
         /// <summary> Properties of the External OAuth authorization server Contract. </summary>
         [WirePath("properties")]
-        internal AuthorizationServerContractProperties Properties { get; set; }
+        internal AuthorizationServerContractProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.AuthorizationMethods is not null && Optional.IsCollectionDefined(_flattenedProperties.AuthorizationMethods) || _flattenedProperties.ClientAuthenticationMethods is not null && Optional.IsCollectionDefined(_flattenedProperties.ClientAuthenticationMethods) || _flattenedProperties.TokenBodyParameters is not null && Optional.IsCollectionDefined(_flattenedProperties.TokenBodyParameters) || _flattenedProperties.BearerTokenSendingMethods is not null && Optional.IsCollectionDefined(_flattenedProperties.BearerTokenSendingMethods) || _flattenedProperties.GrantTypes is not null && Optional.IsCollectionDefined(_flattenedProperties.GrantTypes)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Description of the authorization server. Can contain HTML formatting tags. </summary>
         [WirePath("properties.description")]
@@ -51,6 +68,10 @@ namespace Azure.ResourceManager.ApiManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AuthorizationServerContractProperties();
@@ -65,11 +86,8 @@ namespace Azure.ResourceManager.ApiManagement
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AuthorizationServerContractProperties();
-                }
-                return Properties.AuthorizationMethods;
+                _flattenedProperties ??= new AuthorizationServerContractProperties();
+                return _flattenedProperties.AuthorizationMethods;
             }
         }
 
@@ -79,11 +97,8 @@ namespace Azure.ResourceManager.ApiManagement
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AuthorizationServerContractProperties();
-                }
-                return Properties.ClientAuthenticationMethods;
+                _flattenedProperties ??= new AuthorizationServerContractProperties();
+                return _flattenedProperties.ClientAuthenticationMethods;
             }
         }
 
@@ -93,11 +108,8 @@ namespace Azure.ResourceManager.ApiManagement
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AuthorizationServerContractProperties();
-                }
-                return Properties.TokenBodyParameters;
+                _flattenedProperties ??= new AuthorizationServerContractProperties();
+                return _flattenedProperties.TokenBodyParameters;
             }
         }
 
@@ -111,6 +123,10 @@ namespace Azure.ResourceManager.ApiManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AuthorizationServerContractProperties();
@@ -129,6 +145,10 @@ namespace Azure.ResourceManager.ApiManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AuthorizationServerContractProperties();
@@ -147,6 +167,10 @@ namespace Azure.ResourceManager.ApiManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AuthorizationServerContractProperties();
@@ -161,11 +185,8 @@ namespace Azure.ResourceManager.ApiManagement
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AuthorizationServerContractProperties();
-                }
-                return Properties.BearerTokenSendingMethods;
+                _flattenedProperties ??= new AuthorizationServerContractProperties();
+                return _flattenedProperties.BearerTokenSendingMethods;
             }
         }
 
@@ -179,6 +200,10 @@ namespace Azure.ResourceManager.ApiManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AuthorizationServerContractProperties();
@@ -197,6 +222,10 @@ namespace Azure.ResourceManager.ApiManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AuthorizationServerContractProperties();
@@ -215,6 +244,10 @@ namespace Azure.ResourceManager.ApiManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AuthorizationServerContractProperties();
@@ -233,6 +266,10 @@ namespace Azure.ResourceManager.ApiManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AuthorizationServerContractProperties();
@@ -251,6 +288,10 @@ namespace Azure.ResourceManager.ApiManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AuthorizationServerContractProperties();
@@ -269,6 +310,10 @@ namespace Azure.ResourceManager.ApiManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AuthorizationServerContractProperties();
@@ -287,6 +332,10 @@ namespace Azure.ResourceManager.ApiManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AuthorizationServerContractProperties();
@@ -301,11 +350,8 @@ namespace Azure.ResourceManager.ApiManagement
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AuthorizationServerContractProperties();
-                }
-                return Properties.GrantTypes;
+                _flattenedProperties ??= new AuthorizationServerContractProperties();
+                return _flattenedProperties.GrantTypes;
             }
         }
 
@@ -319,6 +365,10 @@ namespace Azure.ResourceManager.ApiManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AuthorizationServerContractProperties();
@@ -337,6 +387,10 @@ namespace Azure.ResourceManager.ApiManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AuthorizationServerContractProperties();

@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.PowerBIDedicated.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DedicatedCapacityMutableProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="DedicatedCapacityPatch"/>. </summary>
         public DedicatedCapacityPatch()
@@ -43,7 +45,22 @@ namespace Azure.ResourceManager.PowerBIDedicated.Models
         public IDictionary<string, string> Tags { get; }
 
         /// <summary> Properties of the provision operation request. </summary>
-        internal DedicatedCapacityMutableProperties Properties { get; set; }
+        internal DedicatedCapacityMutableProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.AdministrationMembers is not null && Optional.IsCollectionDefined(_flattenedProperties.AdministrationMembers))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Specifies the generation of the Power BI Embedded capacity. If no value is specified, the default value 'Gen2' is used. [Learn More](https://docs.microsoft.com/power-bi/developer/embedded/power-bi-embedded-generation-2). </summary>
         public Mode? Mode
@@ -54,6 +71,10 @@ namespace Azure.ResourceManager.PowerBIDedicated.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DedicatedCapacityMutableProperties();
@@ -85,11 +106,8 @@ namespace Azure.ResourceManager.PowerBIDedicated.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DedicatedCapacityMutableProperties();
-                }
-                return Properties.AdministrationMembers;
+                _flattenedProperties ??= new DedicatedCapacityMutableProperties();
+                return _flattenedProperties.AdministrationMembers;
             }
         }
     }

@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.CostManagement.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private QueryProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="QueryResult"/>. </summary>
         internal QueryResult()
@@ -48,7 +50,22 @@ namespace Azure.ResourceManager.CostManagement.Models
         }
 
         /// <summary> Query properties. </summary>
-        internal QueryProperties Properties { get; }
+        internal QueryProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Columns is not null && Optional.IsCollectionDefined(_flattenedProperties.Columns) || _flattenedProperties.Rows is not null && Optional.IsCollectionDefined(_flattenedProperties.Rows)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Location of the resource. </summary>
         public AzureLocation? Location { get; }

@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.AppService.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private SiteAuthSettingsProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SiteAuthSettings"/>. </summary>
         public SiteAuthSettings()
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.AppService.Models
 
         /// <summary> SiteAuthSettings resource specific properties. </summary>
         [WirePath("properties")]
-        internal SiteAuthSettingsProperties Properties { get; set; }
+        internal SiteAuthSettingsProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.AllowedExternalRedirectUrls is not null && Optional.IsCollectionDefined(_flattenedProperties.AllowedExternalRedirectUrls) || _flattenedProperties.AllowedAudiences is not null && Optional.IsCollectionDefined(_flattenedProperties.AllowedAudiences) || _flattenedProperties.AdditionalLoginParams is not null && Optional.IsCollectionDefined(_flattenedProperties.AdditionalLoginParams) || _flattenedProperties.GoogleOAuthScopes is not null && Optional.IsCollectionDefined(_flattenedProperties.GoogleOAuthScopes) || _flattenedProperties.FacebookOAuthScopes is not null && Optional.IsCollectionDefined(_flattenedProperties.FacebookOAuthScopes) || _flattenedProperties.GitHubOAuthScopes is not null && Optional.IsCollectionDefined(_flattenedProperties.GitHubOAuthScopes) || _flattenedProperties.MicrosoftAccountOAuthScopes is not null && Optional.IsCollectionDefined(_flattenedProperties.MicrosoftAccountOAuthScopes)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Kind of resource. </summary>
         [WirePath("kind")]
@@ -57,6 +74,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteAuthSettingsProperties();
@@ -78,6 +99,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteAuthSettingsProperties();
@@ -96,6 +121,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteAuthSettingsProperties();
@@ -117,6 +146,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteAuthSettingsProperties();
@@ -135,11 +168,8 @@ namespace Azure.ResourceManager.AppService.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SiteAuthSettingsProperties();
-                }
-                return Properties.AllowedExternalRedirectUrls;
+                _flattenedProperties ??= new SiteAuthSettingsProperties();
+                return _flattenedProperties.AllowedExternalRedirectUrls;
             }
         }
 
@@ -157,6 +187,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteAuthSettingsProperties();
@@ -178,6 +212,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteAuthSettingsProperties();
@@ -201,6 +239,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteAuthSettingsProperties();
@@ -224,6 +266,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteAuthSettingsProperties();
@@ -242,6 +288,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteAuthSettingsProperties();
@@ -263,6 +313,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteAuthSettingsProperties();
@@ -286,6 +340,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteAuthSettingsProperties();
@@ -304,6 +362,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteAuthSettingsProperties();
@@ -322,11 +384,8 @@ namespace Azure.ResourceManager.AppService.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SiteAuthSettingsProperties();
-                }
-                return Properties.AllowedAudiences;
+                _flattenedProperties ??= new SiteAuthSettingsProperties();
+                return _flattenedProperties.AllowedAudiences;
             }
         }
 
@@ -339,11 +398,8 @@ namespace Azure.ResourceManager.AppService.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SiteAuthSettingsProperties();
-                }
-                return Properties.AdditionalLoginParams;
+                _flattenedProperties ??= new SiteAuthSettingsProperties();
+                return _flattenedProperties.AdditionalLoginParams;
             }
         }
 
@@ -357,6 +413,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteAuthSettingsProperties();
@@ -379,6 +439,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteAuthSettingsProperties();
@@ -401,6 +465,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteAuthSettingsProperties();
@@ -422,6 +490,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteAuthSettingsProperties();
@@ -440,11 +512,8 @@ namespace Azure.ResourceManager.AppService.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SiteAuthSettingsProperties();
-                }
-                return Properties.GoogleOAuthScopes;
+                _flattenedProperties ??= new SiteAuthSettingsProperties();
+                return _flattenedProperties.GoogleOAuthScopes;
             }
         }
 
@@ -462,6 +531,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteAuthSettingsProperties();
@@ -484,6 +557,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteAuthSettingsProperties();
@@ -502,6 +579,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteAuthSettingsProperties();
@@ -520,11 +601,8 @@ namespace Azure.ResourceManager.AppService.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SiteAuthSettingsProperties();
-                }
-                return Properties.FacebookOAuthScopes;
+                _flattenedProperties ??= new SiteAuthSettingsProperties();
+                return _flattenedProperties.FacebookOAuthScopes;
             }
         }
 
@@ -541,6 +619,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteAuthSettingsProperties();
@@ -562,6 +644,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteAuthSettingsProperties();
@@ -583,6 +669,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteAuthSettingsProperties();
@@ -600,11 +690,8 @@ namespace Azure.ResourceManager.AppService.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SiteAuthSettingsProperties();
-                }
-                return Properties.GitHubOAuthScopes;
+                _flattenedProperties ??= new SiteAuthSettingsProperties();
+                return _flattenedProperties.GitHubOAuthScopes;
             }
         }
 
@@ -622,6 +709,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteAuthSettingsProperties();
@@ -644,6 +735,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteAuthSettingsProperties();
@@ -665,6 +760,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteAuthSettingsProperties();
@@ -687,6 +786,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteAuthSettingsProperties();
@@ -709,6 +812,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteAuthSettingsProperties();
@@ -730,6 +837,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteAuthSettingsProperties();
@@ -748,11 +859,8 @@ namespace Azure.ResourceManager.AppService.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SiteAuthSettingsProperties();
-                }
-                return Properties.MicrosoftAccountOAuthScopes;
+                _flattenedProperties ??= new SiteAuthSettingsProperties();
+                return _flattenedProperties.MicrosoftAccountOAuthScopes;
             }
         }
 
@@ -769,6 +877,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteAuthSettingsProperties();
@@ -790,6 +902,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteAuthSettingsProperties();
@@ -811,6 +927,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SiteAuthSettingsProperties();

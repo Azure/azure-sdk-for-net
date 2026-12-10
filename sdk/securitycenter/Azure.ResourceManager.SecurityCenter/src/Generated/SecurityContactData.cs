@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.SecurityCenter
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private SecurityContactProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SecurityContactData"/>. </summary>
         public SecurityContactData()
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.SecurityCenter
         }
 
         /// <summary> Security contact data. </summary>
-        internal SecurityContactProperties Properties { get; set; }
+        internal SecurityContactProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.NotificationsSources is not null && Optional.IsCollectionDefined(_flattenedProperties.NotificationsSources))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> List of email addresses which will get notifications from Microsoft Defender for Cloud by the configurations defined in this security contact. </summary>
         public string Emails
@@ -49,6 +66,10 @@ namespace Azure.ResourceManager.SecurityCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityContactProperties();
@@ -66,6 +87,10 @@ namespace Azure.ResourceManager.SecurityCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityContactProperties();
@@ -83,6 +108,10 @@ namespace Azure.ResourceManager.SecurityCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityContactProperties();
@@ -96,11 +125,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SecurityContactProperties();
-                }
-                return Properties.NotificationsSources;
+                _flattenedProperties ??= new SecurityContactProperties();
+                return _flattenedProperties.NotificationsSources;
             }
         }
 
@@ -113,6 +139,10 @@ namespace Azure.ResourceManager.SecurityCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityContactProperties();

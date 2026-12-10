@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Sql
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private MaintenanceWindowOptionsProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="MaintenanceWindowOptionData"/>. </summary>
         public MaintenanceWindowOptionData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.Sql
 
         /// <summary> Resource properties. </summary>
         [WirePath("properties")]
-        internal MaintenanceWindowOptionsProperties Properties { get; set; }
+        internal MaintenanceWindowOptionsProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.MaintenanceWindowCycles is not null && Optional.IsCollectionDefined(_flattenedProperties.MaintenanceWindowCycles))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Whether maintenance windows are enabled for the database. </summary>
         [WirePath("properties.isEnabled")]
@@ -51,6 +68,10 @@ namespace Azure.ResourceManager.Sql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MaintenanceWindowOptionsProperties();
@@ -65,11 +86,8 @@ namespace Azure.ResourceManager.Sql
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MaintenanceWindowOptionsProperties();
-                }
-                return Properties.MaintenanceWindowCycles;
+                _flattenedProperties ??= new MaintenanceWindowOptionsProperties();
+                return _flattenedProperties.MaintenanceWindowCycles;
             }
         }
 
@@ -83,6 +101,10 @@ namespace Azure.ResourceManager.Sql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MaintenanceWindowOptionsProperties();
@@ -101,6 +123,10 @@ namespace Azure.ResourceManager.Sql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MaintenanceWindowOptionsProperties();
@@ -119,6 +145,10 @@ namespace Azure.ResourceManager.Sql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MaintenanceWindowOptionsProperties();
@@ -137,6 +167,10 @@ namespace Azure.ResourceManager.Sql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MaintenanceWindowOptionsProperties();
@@ -155,6 +189,10 @@ namespace Azure.ResourceManager.Sql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MaintenanceWindowOptionsProperties();

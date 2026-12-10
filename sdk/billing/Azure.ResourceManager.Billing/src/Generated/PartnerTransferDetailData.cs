@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Billing
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private PartnerTransferProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="PartnerTransferDetailData"/>. </summary>
         public PartnerTransferDetailData()
@@ -42,7 +44,22 @@ namespace Azure.ResourceManager.Billing
 
         /// <summary> Details of the transfer. </summary>
         [WirePath("properties")]
-        internal PartnerTransferProperties Properties { get; set; }
+        internal PartnerTransferProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.DetailedTransferStatus is not null && Optional.IsCollectionDefined(_flattenedProperties.DetailedTransferStatus))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </summary>
         [WirePath("tags")]
@@ -134,11 +151,8 @@ namespace Azure.ResourceManager.Billing
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PartnerTransferProperties();
-                }
-                return Properties.DetailedTransferStatus;
+                _flattenedProperties ??= new PartnerTransferProperties();
+                return _flattenedProperties.DetailedTransferStatus;
             }
         }
     }

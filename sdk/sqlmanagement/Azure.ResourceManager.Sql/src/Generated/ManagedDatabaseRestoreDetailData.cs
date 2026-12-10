@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Sql
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ManagedDatabaseRestoreDetailsProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ManagedDatabaseRestoreDetailData"/>. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.Sql
 
         /// <summary> Resource properties. </summary>
         [WirePath("properties")]
-        internal ManagedDatabaseRestoreDetailsProperties Properties { get; }
+        internal ManagedDatabaseRestoreDetailsProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.FullBackupSets is not null && Optional.IsCollectionDefined(_flattenedProperties.FullBackupSets) || _flattenedProperties.DiffBackupSets is not null && Optional.IsCollectionDefined(_flattenedProperties.DiffBackupSets) || _flattenedProperties.LogBackupSets is not null && Optional.IsCollectionDefined(_flattenedProperties.LogBackupSets) || _flattenedProperties.UnrestorableFileList is not null && Optional.IsCollectionDefined(_flattenedProperties.UnrestorableFileList)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Restore type. </summary>
         [WirePath("properties.type")]
@@ -227,7 +244,8 @@ namespace Azure.ResourceManager.Sql
         {
             get
             {
-                return Properties is null ? default : Properties.FullBackupSets;
+                _flattenedProperties ??= new ManagedDatabaseRestoreDetailsProperties();
+                return _flattenedProperties.FullBackupSets;
             }
         }
 
@@ -237,7 +255,8 @@ namespace Azure.ResourceManager.Sql
         {
             get
             {
-                return Properties is null ? default : Properties.DiffBackupSets;
+                _flattenedProperties ??= new ManagedDatabaseRestoreDetailsProperties();
+                return _flattenedProperties.DiffBackupSets;
             }
         }
 
@@ -247,7 +266,8 @@ namespace Azure.ResourceManager.Sql
         {
             get
             {
-                return Properties is null ? default : Properties.LogBackupSets;
+                _flattenedProperties ??= new ManagedDatabaseRestoreDetailsProperties();
+                return _flattenedProperties.LogBackupSets;
             }
         }
 
@@ -257,7 +277,8 @@ namespace Azure.ResourceManager.Sql
         {
             get
             {
-                return Properties is null ? default : Properties.UnrestorableFileList;
+                _flattenedProperties ??= new ManagedDatabaseRestoreDetailsProperties();
+                return _flattenedProperties.UnrestorableFileList;
             }
         }
     }

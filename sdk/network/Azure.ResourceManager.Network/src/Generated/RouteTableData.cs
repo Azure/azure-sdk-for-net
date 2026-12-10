@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> Route table resource. </summary>
     public partial class RouteTableData : NetworkTrackedResourceData
     {
+        private RouteTablePropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="RouteTableData"/>. </summary>
         public RouteTableData()
         {
@@ -38,7 +41,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the route table. </summary>
         [WirePath("properties")]
-        internal RouteTablePropertiesFormat Properties { get; set; }
+        internal RouteTablePropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Routes is not null && Optional.IsCollectionDefined(_flattenedProperties.Routes) || _flattenedProperties.Subnets is not null && Optional.IsCollectionDefined(_flattenedProperties.Subnets)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -50,11 +68,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new RouteTablePropertiesFormat();
-                }
-                return Properties.Routes;
+                _flattenedProperties ??= new RouteTablePropertiesFormat();
+                return _flattenedProperties.Routes;
             }
         }
 
@@ -64,11 +79,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new RouteTablePropertiesFormat();
-                }
-                return Properties.Subnets;
+                _flattenedProperties ??= new RouteTablePropertiesFormat();
+                return _flattenedProperties.Subnets;
             }
         }
 
@@ -82,6 +94,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RouteTablePropertiesFormat();
@@ -100,6 +116,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RouteTablePropertiesFormat();

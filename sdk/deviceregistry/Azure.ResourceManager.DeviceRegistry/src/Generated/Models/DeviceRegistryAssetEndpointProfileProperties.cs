@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AssetEndpointProfileStatus _flattenedStatus;
+        private bool _hasFlattenedStatus;
 
         /// <summary> Initializes a new instance of <see cref="DeviceRegistryAssetEndpointProfileProperties"/>. </summary>
         /// <param name="targetAddress"> The local valid URI specifying the network address/DNS name of a southbound device. The scheme part of the targetAddress URI specifies the type of the device. The additionalConfiguration field holds further connector type specific configuration. </param>
@@ -72,7 +74,22 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         public string DiscoveredAssetEndpointProfileRef { get; set; }
 
         /// <summary> Read only object to reflect changes that have occurred on the Edge. Similar to Kubernetes status property for custom resources. </summary>
-        internal AssetEndpointProfileStatus Status { get; }
+        internal AssetEndpointProfileStatus Status
+        {
+            get
+            {
+                if (_hasFlattenedStatus || _flattenedStatus is not null && _flattenedStatus.Errors is not null && Optional.IsCollectionDefined(_flattenedStatus.Errors))
+                {
+                    return _flattenedStatus;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedStatus = value;
+                _hasFlattenedStatus = value is not null;
+            }
+        }
 
         /// <summary> Provisioning state of the resource. </summary>
         public DeviceRegistryProvisioningState? ProvisioningState { get; }
@@ -82,7 +99,8 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         {
             get
             {
-                return Status is null ? default : Status.Errors;
+                _flattenedStatus ??= new AssetEndpointProfileStatus();
+                return _flattenedStatus.Errors;
             }
         }
     }

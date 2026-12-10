@@ -16,6 +16,10 @@ namespace Azure.ResourceManager.ScVmm.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ScVmmNetworkProfile _flattenedNetworkProfile;
+        private bool _hasFlattenedNetworkProfile;
+        private ScVmmStorageProfile _flattenedStorageProfile;
+        private bool _hasFlattenedStorageProfile;
 
         /// <summary> Initializes a new instance of <see cref="VirtualMachineInstanceProperties"/>. </summary>
         public VirtualMachineInstanceProperties()
@@ -56,10 +60,40 @@ namespace Azure.ResourceManager.ScVmm.Models
         public ScVmmHardwareProfile HardwareProfile { get; set; }
 
         /// <summary> Network properties. </summary>
-        internal ScVmmNetworkProfile NetworkProfile { get; set; }
+        internal ScVmmNetworkProfile NetworkProfile
+        {
+            get
+            {
+                if (_hasFlattenedNetworkProfile || _flattenedNetworkProfile is not null && _flattenedNetworkProfile.NetworkInterfaces is not null && Optional.IsCollectionDefined(_flattenedNetworkProfile.NetworkInterfaces))
+                {
+                    return _flattenedNetworkProfile;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedNetworkProfile = value;
+                _hasFlattenedNetworkProfile = value is not null;
+            }
+        }
 
         /// <summary> Storage properties. </summary>
-        internal ScVmmStorageProfile StorageProfile { get; set; }
+        internal ScVmmStorageProfile StorageProfile
+        {
+            get
+            {
+                if (_hasFlattenedStorageProfile || _flattenedStorageProfile is not null && _flattenedStorageProfile.Disks is not null && Optional.IsCollectionDefined(_flattenedStorageProfile.Disks))
+                {
+                    return _flattenedStorageProfile;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedStorageProfile = value;
+                _hasFlattenedStorageProfile = value is not null;
+            }
+        }
 
         /// <summary> Gets the infrastructure profile. </summary>
         public ScVmmInfrastructureProfile InfrastructureProfile { get; set; }
@@ -75,11 +109,8 @@ namespace Azure.ResourceManager.ScVmm.Models
         {
             get
             {
-                if (NetworkProfile is null)
-                {
-                    NetworkProfile = new ScVmmNetworkProfile();
-                }
-                return NetworkProfile.NetworkInterfaces;
+                _flattenedNetworkProfile ??= new ScVmmNetworkProfile();
+                return _flattenedNetworkProfile.NetworkInterfaces;
             }
         }
 
@@ -88,11 +119,8 @@ namespace Azure.ResourceManager.ScVmm.Models
         {
             get
             {
-                if (StorageProfile is null)
-                {
-                    StorageProfile = new ScVmmStorageProfile();
-                }
-                return StorageProfile.Disks;
+                _flattenedStorageProfile ??= new ScVmmStorageProfile();
+                return _flattenedStorageProfile.Disks;
             }
         }
     }

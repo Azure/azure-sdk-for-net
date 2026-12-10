@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.ImageBuilder
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ImageTemplateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ImageTemplateData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -48,7 +50,22 @@ namespace Azure.ResourceManager.ImageBuilder
         }
 
         /// <summary> The properties of the image template. </summary>
-        internal ImageTemplateProperties Properties { get; set; }
+        internal ImageTemplateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Customize is not null && Optional.IsCollectionDefined(_flattenedProperties.Customize) || _flattenedProperties.Distribute is not null && Optional.IsCollectionDefined(_flattenedProperties.Distribute) || _flattenedProperties.AdditionalDataDisks is not null && Optional.IsCollectionDefined(_flattenedProperties.AdditionalDataDisks) || _flattenedProperties.ManagedResourceTags is not null && Optional.IsCollectionDefined(_flattenedProperties.ManagedResourceTags)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The identity of the image template, if configured. </summary>
         public ImageTemplateIdentity Identity { get; set; }
@@ -62,6 +79,10 @@ namespace Azure.ResourceManager.ImageBuilder
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ImageTemplateProperties();
@@ -75,11 +96,8 @@ namespace Azure.ResourceManager.ImageBuilder
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ImageTemplateProperties();
-                }
-                return Properties.Customize;
+                _flattenedProperties ??= new ImageTemplateProperties();
+                return _flattenedProperties.Customize;
             }
         }
 
@@ -92,6 +110,10 @@ namespace Azure.ResourceManager.ImageBuilder
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ImageTemplateProperties();
@@ -109,6 +131,10 @@ namespace Azure.ResourceManager.ImageBuilder
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ImageTemplateProperties();
@@ -122,11 +148,8 @@ namespace Azure.ResourceManager.ImageBuilder
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ImageTemplateProperties();
-                }
-                return Properties.Distribute;
+                _flattenedProperties ??= new ImageTemplateProperties();
+                return _flattenedProperties.Distribute;
             }
         }
 
@@ -139,6 +162,10 @@ namespace Azure.ResourceManager.ImageBuilder
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ImageTemplateProperties();
@@ -183,6 +210,10 @@ namespace Azure.ResourceManager.ImageBuilder
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ImageTemplateProperties();
@@ -200,6 +231,10 @@ namespace Azure.ResourceManager.ImageBuilder
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ImageTemplateProperties();
@@ -213,11 +248,8 @@ namespace Azure.ResourceManager.ImageBuilder
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ImageTemplateProperties();
-                }
-                return Properties.AdditionalDataDisks;
+                _flattenedProperties ??= new ImageTemplateProperties();
+                return _flattenedProperties.AdditionalDataDisks;
             }
         }
 
@@ -230,6 +262,10 @@ namespace Azure.ResourceManager.ImageBuilder
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ImageTemplateProperties();
@@ -252,11 +288,8 @@ namespace Azure.ResourceManager.ImageBuilder
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ImageTemplateProperties();
-                }
-                return Properties.ManagedResourceTags;
+                _flattenedProperties ??= new ImageTemplateProperties();
+                return _flattenedProperties.ManagedResourceTags;
             }
         }
 
@@ -269,6 +302,10 @@ namespace Azure.ResourceManager.ImageBuilder
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ImageTemplateProperties();

@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.HybridContainerService;
 
 namespace Azure.ResourceManager.HybridContainerService.Models
 {
@@ -16,6 +17,8 @@ namespace Azure.ResourceManager.HybridContainerService.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ListCredentialResponseProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="HybridContainerServiceCredentialListResult"/>. </summary>
         internal HybridContainerServiceCredentialListResult()
@@ -57,14 +60,30 @@ namespace Azure.ResourceManager.HybridContainerService.Models
         public HybridContainerServiceCredentialListError Error { get; }
 
         /// <summary> Properties of the kubeconfig credential response. </summary>
-        internal ListCredentialResponseProperties Properties { get; }
+        internal ListCredentialResponseProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Kubeconfigs is not null && Optional.IsCollectionDefined(_flattenedProperties.Kubeconfigs))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Base64-encoded Kubernetes configuration file. </summary>
         public IReadOnlyList<HybridContainerServiceCredential> ListCredentialResponseKubeconfigs
         {
             get
             {
-                return Properties is null ? default : Properties.Kubeconfigs;
+                _flattenedProperties ??= new ListCredentialResponseProperties();
+                return _flattenedProperties.Kubeconfigs;
             }
         }
     }

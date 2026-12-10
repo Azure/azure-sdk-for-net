@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.Hci.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private NetworkConfiguration _flattenedNetwork;
+        private bool _hasFlattenedNetwork;
 
         /// <summary> Initializes a new instance of <see cref="HciTargetDeviceConfiguration"/>. </summary>
         public HciTargetDeviceConfiguration()
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.Hci.Models
 
         /// <summary> Network configuration. </summary>
         [WirePath("network")]
-        internal NetworkConfiguration Network { get; set; }
+        internal NetworkConfiguration Network
+        {
+            get
+            {
+                if (_hasFlattenedNetwork || _flattenedNetwork is not null && _flattenedNetwork.NetworkAdapters is not null && Optional.IsCollectionDefined(_flattenedNetwork.NetworkAdapters))
+                {
+                    return _flattenedNetwork;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedNetwork = value;
+                _hasFlattenedNetwork = value is not null;
+            }
+        }
 
         /// <summary> Hostname of the device. </summary>
         [WirePath("hostName")]
@@ -65,11 +82,8 @@ namespace Azure.ResourceManager.Hci.Models
         {
             get
             {
-                if (Network is null)
-                {
-                    Network = new NetworkConfiguration();
-                }
-                return Network.NetworkAdapters;
+                _flattenedNetwork ??= new NetworkConfiguration();
+                return _flattenedNetwork.NetworkAdapters;
             }
         }
 

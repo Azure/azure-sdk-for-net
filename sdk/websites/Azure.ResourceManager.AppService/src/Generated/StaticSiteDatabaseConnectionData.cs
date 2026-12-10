@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.AppService
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DatabaseConnectionProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="StaticSiteDatabaseConnectionData"/>. </summary>
         public StaticSiteDatabaseConnectionData()
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.AppService
 
         /// <summary> DatabaseConnection resource specific properties. </summary>
         [WirePath("properties")]
-        internal DatabaseConnectionProperties Properties { get; set; }
+        internal DatabaseConnectionProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.ConfigurationFiles is not null && Optional.IsCollectionDefined(_flattenedProperties.ConfigurationFiles))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Kind of resource. </summary>
         [WirePath("kind")]
@@ -57,6 +74,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseConnectionProperties();
@@ -75,6 +96,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseConnectionProperties();
@@ -93,6 +118,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseConnectionProperties();
@@ -111,6 +140,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseConnectionProperties();
@@ -125,11 +158,8 @@ namespace Azure.ResourceManager.AppService
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DatabaseConnectionProperties();
-                }
-                return Properties.ConfigurationFiles;
+                _flattenedProperties ??= new DatabaseConnectionProperties();
+                return _flattenedProperties.ConfigurationFiles;
             }
         }
     }

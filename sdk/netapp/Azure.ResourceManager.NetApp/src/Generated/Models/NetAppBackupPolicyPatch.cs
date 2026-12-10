@@ -9,6 +9,7 @@ using System;
 using System.Collections.Generic;
 using Azure.Core;
 using Azure.ResourceManager.Models;
+using Azure.ResourceManager.NetApp;
 
 namespace Azure.ResourceManager.NetApp.Models
 {
@@ -17,6 +18,8 @@ namespace Azure.ResourceManager.NetApp.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private BackupPolicyProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="NetAppBackupPolicyPatch"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -40,7 +43,22 @@ namespace Azure.ResourceManager.NetApp.Models
         }
 
         /// <summary> Backup policy Properties. </summary>
-        internal BackupPolicyProperties Properties { get; set; }
+        internal BackupPolicyProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.VolumeBackups is not null && Optional.IsCollectionDefined(_flattenedProperties.VolumeBackups))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Backup Policy GUID ID. </summary>
         public ResourceIdentifier BackupPolicyId
@@ -69,6 +87,10 @@ namespace Azure.ResourceManager.NetApp.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BackupPolicyProperties();
@@ -86,6 +108,10 @@ namespace Azure.ResourceManager.NetApp.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BackupPolicyProperties();
@@ -103,6 +129,10 @@ namespace Azure.ResourceManager.NetApp.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BackupPolicyProperties();
@@ -129,6 +159,10 @@ namespace Azure.ResourceManager.NetApp.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BackupPolicyProperties();
@@ -142,11 +176,8 @@ namespace Azure.ResourceManager.NetApp.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new BackupPolicyProperties();
-                }
-                return Properties.VolumeBackups;
+                _flattenedProperties ??= new BackupPolicyProperties();
+                return _flattenedProperties.VolumeBackups;
             }
         }
     }

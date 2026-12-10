@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.AppConfiguration
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AppConfigurationPrivateLinkResourceProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="AppConfigurationPrivateLinkResourceData"/>. </summary>
         internal AppConfigurationPrivateLinkResourceData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.AppConfiguration
 
         /// <summary> Private link resource properties. </summary>
         [WirePath("properties")]
-        internal AppConfigurationPrivateLinkResourceProperties Properties { get; }
+        internal AppConfigurationPrivateLinkResourceProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.RequiredMembers is not null && Optional.IsCollectionDefined(_flattenedProperties.RequiredMembers) || _flattenedProperties.RequiredZoneNames is not null && Optional.IsCollectionDefined(_flattenedProperties.RequiredZoneNames)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The private link resource group id. </summary>
         [WirePath("properties.groupId")]
@@ -57,7 +74,8 @@ namespace Azure.ResourceManager.AppConfiguration
         {
             get
             {
-                return Properties is null ? default : Properties.RequiredMembers;
+                _flattenedProperties ??= new AppConfigurationPrivateLinkResourceProperties();
+                return _flattenedProperties.RequiredMembers;
             }
         }
 
@@ -67,7 +85,8 @@ namespace Azure.ResourceManager.AppConfiguration
         {
             get
             {
-                return Properties is null ? default : Properties.RequiredZoneNames;
+                _flattenedProperties ??= new AppConfigurationPrivateLinkResourceProperties();
+                return _flattenedProperties.RequiredZoneNames;
             }
         }
     }

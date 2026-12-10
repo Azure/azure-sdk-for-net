@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.Dns
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ZoneProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="DnsZoneData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -44,7 +46,22 @@ namespace Azure.ResourceManager.Dns
         }
 
         /// <summary> The properties of the zone. </summary>
-        internal ZoneProperties Properties { get; set; }
+        internal ZoneProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.NameServers is not null && Optional.IsCollectionDefined(_flattenedProperties.NameServers) || _flattenedProperties.RegistrationVirtualNetworkReferences is not null && Optional.IsCollectionDefined(_flattenedProperties.RegistrationVirtualNetworkReferences) || _flattenedProperties.ResolutionVirtualNetworkReferences is not null && Optional.IsCollectionDefined(_flattenedProperties.ResolutionVirtualNetworkReferences) || _flattenedProperties.SigningKeys is not null && Optional.IsCollectionDefined(_flattenedProperties.SigningKeys)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The etag of the zone. </summary>
         public ETag? ETag { get; set; }
@@ -81,11 +98,8 @@ namespace Azure.ResourceManager.Dns
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ZoneProperties();
-                }
-                return Properties.NameServers;
+                _flattenedProperties ??= new ZoneProperties();
+                return _flattenedProperties.NameServers;
             }
         }
 
@@ -98,6 +112,10 @@ namespace Azure.ResourceManager.Dns
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ZoneProperties();
@@ -111,11 +129,8 @@ namespace Azure.ResourceManager.Dns
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ZoneProperties();
-                }
-                return Properties.RegistrationVirtualNetworkReferences;
+                _flattenedProperties ??= new ZoneProperties();
+                return _flattenedProperties.RegistrationVirtualNetworkReferences;
             }
         }
 
@@ -124,11 +139,8 @@ namespace Azure.ResourceManager.Dns
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ZoneProperties();
-                }
-                return Properties.ResolutionVirtualNetworkReferences;
+                _flattenedProperties ??= new ZoneProperties();
+                return _flattenedProperties.ResolutionVirtualNetworkReferences;
             }
         }
 
@@ -137,11 +149,8 @@ namespace Azure.ResourceManager.Dns
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ZoneProperties();
-                }
-                return Properties.SigningKeys;
+                _flattenedProperties ??= new ZoneProperties();
+                return _flattenedProperties.SigningKeys;
             }
         }
     }

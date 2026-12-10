@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.ComputeFleet;
 
 namespace Azure.ResourceManager.ComputeFleet.Models
 {
@@ -16,6 +17,8 @@ namespace Azure.ResourceManager.ComputeFleet.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ComputeFleetApplicationProfile _flattenedApplicationProfile;
+        private bool _hasFlattenedApplicationProfile;
 
         /// <summary> Initializes a new instance of <see cref="ComputeFleetVmProfile"/>. </summary>
         public ComputeFleetVmProfile()
@@ -165,7 +168,22 @@ namespace Azure.ResourceManager.ComputeFleet.Models
         internal CapacityReservationProfile CapacityReservation { get; set; }
 
         /// <summary> Specifies the gallery applications that should be made available to the VM/VMSS. </summary>
-        internal ComputeFleetApplicationProfile ApplicationProfile { get; set; }
+        internal ComputeFleetApplicationProfile ApplicationProfile
+        {
+            get
+            {
+                if (_hasFlattenedApplicationProfile || _flattenedApplicationProfile is not null && _flattenedApplicationProfile.GalleryApplications is not null && Optional.IsCollectionDefined(_flattenedApplicationProfile.GalleryApplications))
+                {
+                    return _flattenedApplicationProfile;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedApplicationProfile = value;
+                _hasFlattenedApplicationProfile = value is not null;
+            }
+        }
 
         /// <summary>
         /// Specifies the hardware profile related details of a scale set. Minimum
@@ -222,11 +240,8 @@ namespace Azure.ResourceManager.ComputeFleet.Models
         {
             get
             {
-                if (ApplicationProfile is null)
-                {
-                    ApplicationProfile = new ComputeFleetApplicationProfile();
-                }
-                return ApplicationProfile.GalleryApplications;
+                _flattenedApplicationProfile ??= new ComputeFleetApplicationProfile();
+                return _flattenedApplicationProfile.GalleryApplications;
             }
         }
 

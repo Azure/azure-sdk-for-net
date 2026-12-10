@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.Hci.Vm;
 
 namespace Azure.ResourceManager.Hci.Vm.Models
 {
@@ -16,6 +17,8 @@ namespace Azure.ResourceManager.Hci.Vm.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private SubnetProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="HciVmNetworkingSubnet"/>. </summary>
         public HciVmNetworkingSubnet()
@@ -34,7 +37,22 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         }
 
         /// <summary> Properties of the subnet. </summary>
-        internal SubnetProperties Properties { get; set; }
+        internal SubnetProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.AddressPrefixes is not null && Optional.IsCollectionDefined(_flattenedProperties.AddressPrefixes) || _flattenedProperties.IPConfigurationReferences is not null && Optional.IsCollectionDefined(_flattenedProperties.IPConfigurationReferences) || _flattenedProperties.IPPools is not null && Optional.IsCollectionDefined(_flattenedProperties.IPPools)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Name - The name of the resource that is unique within a resource group. This name can be used to access the resource. </summary>
         public string Name { get; set; }
@@ -48,6 +66,10 @@ namespace Azure.ResourceManager.Hci.Vm.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SubnetProperties();
@@ -61,11 +83,8 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SubnetProperties();
-                }
-                return Properties.AddressPrefixes;
+                _flattenedProperties ??= new SubnetProperties();
+                return _flattenedProperties.AddressPrefixes;
             }
         }
 
@@ -78,6 +97,10 @@ namespace Azure.ResourceManager.Hci.Vm.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SubnetProperties();
@@ -91,11 +114,8 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SubnetProperties();
-                }
-                return Properties.IPConfigurationReferences;
+                _flattenedProperties ??= new SubnetProperties();
+                return _flattenedProperties.IPConfigurationReferences;
             }
         }
 
@@ -108,6 +128,10 @@ namespace Azure.ResourceManager.Hci.Vm.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SubnetProperties();
@@ -121,11 +145,8 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SubnetProperties();
-                }
-                return Properties.IPPools;
+                _flattenedProperties ??= new SubnetProperties();
+                return _flattenedProperties.IPPools;
             }
         }
 
@@ -138,6 +159,10 @@ namespace Azure.ResourceManager.Hci.Vm.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SubnetProperties();
@@ -164,6 +189,10 @@ namespace Azure.ResourceManager.Hci.Vm.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SubnetProperties();

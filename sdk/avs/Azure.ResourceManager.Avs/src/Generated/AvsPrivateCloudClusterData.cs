@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Avs
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ClusterProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="AvsPrivateCloudClusterData"/>. </summary>
         /// <param name="sku"> The SKU (Stock Keeping Unit) assigned to this resource. </param>
@@ -45,7 +47,22 @@ namespace Azure.ResourceManager.Avs
         }
 
         /// <summary> The resource-specific properties for this resource. </summary>
-        internal ClusterProperties Properties { get; set; }
+        internal ClusterProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Hosts is not null && Optional.IsCollectionDefined(_flattenedProperties.Hosts))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The SKU (Stock Keeping Unit) assigned to this resource. </summary>
         public AvsSku Sku { get; set; }
@@ -59,6 +76,10 @@ namespace Azure.ResourceManager.Avs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();
@@ -90,11 +111,8 @@ namespace Azure.ResourceManager.Avs
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ClusterProperties();
-                }
-                return Properties.Hosts;
+                _flattenedProperties ??= new ClusterProperties();
+                return _flattenedProperties.Hosts;
             }
         }
 
@@ -107,6 +125,10 @@ namespace Azure.ResourceManager.Avs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterProperties();

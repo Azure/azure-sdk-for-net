@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.ProviderHub
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private OperationsContentProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="OperationsPutContentData"/>. </summary>
         public OperationsPutContentData()
@@ -38,18 +40,30 @@ namespace Azure.ResourceManager.ProviderHub
         }
 
         /// <summary> Gets or sets the Properties. </summary>
-        internal OperationsContentProperties Properties { get; set; }
+        internal OperationsContentProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Contents is not null && Optional.IsCollectionDefined(_flattenedProperties.Contents))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Operations content. </summary>
         public IList<LocalizedOperationDefinition> OperationsContentContents
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new OperationsContentProperties();
-                }
-                return Properties.Contents;
+                _flattenedProperties ??= new OperationsContentProperties();
+                return _flattenedProperties.Contents;
             }
         }
     }

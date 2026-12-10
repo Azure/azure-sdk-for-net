@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.AppService.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private LoginScopes _flattenedLogin;
+        private bool _hasFlattenedLogin;
 
         /// <summary> Initializes a new instance of <see cref="AppServiceGitHubProvider"/>. </summary>
         public AppServiceGitHubProvider()
@@ -45,7 +47,22 @@ namespace Azure.ResourceManager.AppService.Models
 
         /// <summary> The configuration settings of the login flow. </summary>
         [WirePath("login")]
-        internal LoginScopes Login { get; set; }
+        internal LoginScopes Login
+        {
+            get
+            {
+                if (_hasFlattenedLogin || _flattenedLogin is not null && _flattenedLogin.Scopes is not null && Optional.IsCollectionDefined(_flattenedLogin.Scopes))
+                {
+                    return _flattenedLogin;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedLogin = value;
+                _hasFlattenedLogin = value is not null;
+            }
+        }
 
         /// <summary> A list of the scopes that should be requested while authenticating. </summary>
         [WirePath("login.scopes")]
@@ -53,11 +70,8 @@ namespace Azure.ResourceManager.AppService.Models
         {
             get
             {
-                if (Login is null)
-                {
-                    Login = new LoginScopes();
-                }
-                return Login.Scopes;
+                _flattenedLogin ??= new LoginScopes();
+                return _flattenedLogin.Scopes;
             }
         }
     }

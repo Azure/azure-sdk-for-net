@@ -7,12 +7,16 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.RecoveryServicesBackup;
 
 namespace Azure.ResourceManager.RecoveryServicesBackup.Models
 {
     /// <summary> The V2 policy schedule for IaaS that supports hourly backups. </summary>
     public partial class SimpleSchedulePolicyV2 : BackupSchedulePolicy
     {
+        private DailySchedule _flattenedDailySchedule;
+        private bool _hasFlattenedDailySchedule;
+
         /// <summary> Initializes a new instance of <see cref="SimpleSchedulePolicyV2"/>. </summary>
         public SimpleSchedulePolicyV2() : base("SimpleSchedulePolicyV2")
         {
@@ -40,7 +44,22 @@ namespace Azure.ResourceManager.RecoveryServicesBackup.Models
         public BackupHourlySchedule HourlySchedule { get; set; }
 
         /// <summary> Daily schedule of this policy. </summary>
-        internal DailySchedule DailySchedule { get; set; }
+        internal DailySchedule DailySchedule
+        {
+            get
+            {
+                if (_hasFlattenedDailySchedule || _flattenedDailySchedule is not null && _flattenedDailySchedule.ScheduleRunTimes is not null && Optional.IsCollectionDefined(_flattenedDailySchedule.ScheduleRunTimes))
+                {
+                    return _flattenedDailySchedule;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedDailySchedule = value;
+                _hasFlattenedDailySchedule = value is not null;
+            }
+        }
 
         /// <summary> Weekly schedule of this policy. </summary>
         public BackupWeeklySchedule WeeklySchedule { get; set; }
@@ -50,11 +69,8 @@ namespace Azure.ResourceManager.RecoveryServicesBackup.Models
         {
             get
             {
-                if (DailySchedule is null)
-                {
-                    DailySchedule = new DailySchedule();
-                }
-                return DailySchedule.ScheduleRunTimes;
+                _flattenedDailySchedule ??= new DailySchedule();
+                return _flattenedDailySchedule.ScheduleRunTimes;
             }
         }
     }

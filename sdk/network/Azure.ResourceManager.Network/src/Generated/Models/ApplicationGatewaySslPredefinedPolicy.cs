@@ -15,6 +15,9 @@ namespace Azure.ResourceManager.Network.Models
     /// <summary> An Ssl predefined policy. </summary>
     public partial class ApplicationGatewaySslPredefinedPolicy : NetworkResourceData
     {
+        private ApplicationGatewaySslPredefinedPolicyPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="ApplicationGatewaySslPredefinedPolicy"/>. </summary>
         public ApplicationGatewaySslPredefinedPolicy()
         {
@@ -33,7 +36,22 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> Properties of the application gateway SSL predefined policy. </summary>
         [WirePath("properties")]
-        internal ApplicationGatewaySslPredefinedPolicyPropertiesFormat Properties { get; set; }
+        internal ApplicationGatewaySslPredefinedPolicyPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.CipherSuites is not null && Optional.IsCollectionDefined(_flattenedProperties.CipherSuites))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Ssl cipher suites to be enabled in the specified order for application gateway. </summary>
         [WirePath("properties.cipherSuites")]
@@ -41,11 +59,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ApplicationGatewaySslPredefinedPolicyPropertiesFormat();
-                }
-                return Properties.CipherSuites;
+                _flattenedProperties ??= new ApplicationGatewaySslPredefinedPolicyPropertiesFormat();
+                return _flattenedProperties.CipherSuites;
             }
         }
 
@@ -59,6 +74,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationGatewaySslPredefinedPolicyPropertiesFormat();

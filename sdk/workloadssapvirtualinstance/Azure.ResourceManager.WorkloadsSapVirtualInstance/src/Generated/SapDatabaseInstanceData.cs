@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private SapDatabaseProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SapDatabaseInstanceData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -42,7 +44,22 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance
         }
 
         /// <summary> The resource-specific properties for this resource. </summary>
-        internal SapDatabaseProperties Properties { get; set; }
+        internal SapDatabaseProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.VmDetails is not null && Optional.IsCollectionDefined(_flattenedProperties.VmDetails))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Database subnet. </summary>
         public ResourceIdentifier SubnetId
@@ -85,11 +102,8 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SapDatabaseProperties();
-                }
-                return Properties.VmDetails;
+                _flattenedProperties ??= new SapDatabaseProperties();
+                return _flattenedProperties.VmDetails;
             }
         }
 

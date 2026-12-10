@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.Batch
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private PoolProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="BatchAccountPoolData"/>. </summary>
         public BatchAccountPoolData()
@@ -46,7 +48,22 @@ namespace Azure.ResourceManager.Batch
         }
 
         /// <summary> The properties associated with the pool. </summary>
-        internal PoolProperties Properties { get; set; }
+        internal PoolProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.UserAccounts is not null && Optional.IsCollectionDefined(_flattenedProperties.UserAccounts) || _flattenedProperties.Metadata is not null && Optional.IsCollectionDefined(_flattenedProperties.Metadata) || _flattenedProperties.ApplicationPackages is not null && Optional.IsCollectionDefined(_flattenedProperties.ApplicationPackages) || _flattenedProperties.MountConfiguration is not null && Optional.IsCollectionDefined(_flattenedProperties.MountConfiguration)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The type of identity used for the Batch Pool. </summary>
         public ManagedServiceIdentity Identity { get; set; }
@@ -66,6 +83,10 @@ namespace Azure.ResourceManager.Batch
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PoolProperties();
@@ -137,6 +158,10 @@ namespace Azure.ResourceManager.Batch
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PoolProperties();
@@ -154,6 +179,10 @@ namespace Azure.ResourceManager.Batch
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PoolProperties();
@@ -189,6 +218,10 @@ namespace Azure.ResourceManager.Batch
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PoolProperties();
@@ -215,6 +248,10 @@ namespace Azure.ResourceManager.Batch
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PoolProperties();
@@ -232,6 +269,10 @@ namespace Azure.ResourceManager.Batch
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PoolProperties();
@@ -249,6 +290,10 @@ namespace Azure.ResourceManager.Batch
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PoolProperties();
@@ -266,6 +311,10 @@ namespace Azure.ResourceManager.Batch
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PoolProperties();
@@ -279,11 +328,8 @@ namespace Azure.ResourceManager.Batch
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PoolProperties();
-                }
-                return Properties.UserAccounts;
+                _flattenedProperties ??= new PoolProperties();
+                return _flattenedProperties.UserAccounts;
             }
         }
 
@@ -292,11 +338,8 @@ namespace Azure.ResourceManager.Batch
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PoolProperties();
-                }
-                return Properties.Metadata;
+                _flattenedProperties ??= new PoolProperties();
+                return _flattenedProperties.Metadata;
             }
         }
 
@@ -309,6 +352,10 @@ namespace Azure.ResourceManager.Batch
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PoolProperties();
@@ -322,11 +369,8 @@ namespace Azure.ResourceManager.Batch
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PoolProperties();
-                }
-                return Properties.ApplicationPackages;
+                _flattenedProperties ??= new PoolProperties();
+                return _flattenedProperties.ApplicationPackages;
             }
         }
 
@@ -344,11 +388,8 @@ namespace Azure.ResourceManager.Batch
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PoolProperties();
-                }
-                return Properties.MountConfiguration;
+                _flattenedProperties ??= new PoolProperties();
+                return _flattenedProperties.MountConfiguration;
             }
         }
 
@@ -361,6 +402,10 @@ namespace Azure.ResourceManager.Batch
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PoolProperties();

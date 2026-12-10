@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Authorization
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AlertProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="RoleManagementAlertData"/>. </summary>
         public RoleManagementAlertData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.Authorization
 
         /// <summary> Alert properties. </summary>
         [WirePath("properties")]
-        internal AlertProperties Properties { get; set; }
+        internal AlertProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.AlertIncidents is not null && Optional.IsCollectionDefined(_flattenedProperties.AlertIncidents))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The alert scope. </summary>
         [WirePath("properties.scope")]
@@ -61,6 +78,10 @@ namespace Azure.ResourceManager.Authorization
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AlertProperties();
@@ -115,11 +136,8 @@ namespace Azure.ResourceManager.Authorization
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AlertProperties();
-                }
-                return Properties.AlertIncidents;
+                _flattenedProperties ??= new AlertProperties();
+                return _flattenedProperties.AlertIncidents;
             }
         }
 

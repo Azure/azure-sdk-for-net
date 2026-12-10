@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.Dns;
 
 namespace Azure.ResourceManager.Dns.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.Dns.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DnsResourceReferenceResultProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="DnsResourceReferenceResult"/>. </summary>
         internal DnsResourceReferenceResult()
@@ -31,6 +34,21 @@ namespace Azure.ResourceManager.Dns.Models
         }
 
         /// <summary> The result of dns resource reference request. Returns a list of dns resource references for each of the azure resource in the request. </summary>
-        internal DnsResourceReferenceResultProperties Properties { get; }
+        internal DnsResourceReferenceResultProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.DnsResourceReferences is not null && Optional.IsCollectionDefined(_flattenedProperties.DnsResourceReferences))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
     }
 }

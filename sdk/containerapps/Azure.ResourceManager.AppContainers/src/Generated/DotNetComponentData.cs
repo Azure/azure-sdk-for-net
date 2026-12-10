@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.AppContainers
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DotNetComponentProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="DotNetComponentData"/>. </summary>
         public DotNetComponentData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.AppContainers
 
         /// <summary> .NET Component resource specific properties. </summary>
         [WirePath("properties")]
-        internal DotNetComponentProperties Properties { get; set; }
+        internal DotNetComponentProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Configurations is not null && Optional.IsCollectionDefined(_flattenedProperties.Configurations) || _flattenedProperties.ServiceBinds is not null && Optional.IsCollectionDefined(_flattenedProperties.ServiceBinds)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Type of the .NET Component. </summary>
         [WirePath("properties.componentType")]
@@ -51,6 +68,10 @@ namespace Azure.ResourceManager.AppContainers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DotNetComponentProperties();
@@ -75,11 +96,8 @@ namespace Azure.ResourceManager.AppContainers
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DotNetComponentProperties();
-                }
-                return Properties.Configurations;
+                _flattenedProperties ??= new DotNetComponentProperties();
+                return _flattenedProperties.Configurations;
             }
         }
 
@@ -89,11 +107,8 @@ namespace Azure.ResourceManager.AppContainers
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DotNetComponentProperties();
-                }
-                return Properties.ServiceBinds;
+                _flattenedProperties ??= new DotNetComponentProperties();
+                return _flattenedProperties.ServiceBinds;
             }
         }
     }

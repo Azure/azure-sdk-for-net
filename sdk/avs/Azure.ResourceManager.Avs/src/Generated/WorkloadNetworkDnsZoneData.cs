@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.Avs
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private WorkloadNetworkDnsZoneProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="WorkloadNetworkDnsZoneData"/>. </summary>
         public WorkloadNetworkDnsZoneData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.Avs
         }
 
         /// <summary> The resource-specific properties for this resource. </summary>
-        internal WorkloadNetworkDnsZoneProperties Properties { get; set; }
+        internal WorkloadNetworkDnsZoneProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Domain is not null && Optional.IsCollectionDefined(_flattenedProperties.Domain) || _flattenedProperties.DnsServerIPs is not null && Optional.IsCollectionDefined(_flattenedProperties.DnsServerIPs)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Display name of the DNS Zone. </summary>
         public string DisplayName
@@ -50,6 +67,10 @@ namespace Azure.ResourceManager.Avs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkloadNetworkDnsZoneProperties();
@@ -63,11 +84,8 @@ namespace Azure.ResourceManager.Avs
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new WorkloadNetworkDnsZoneProperties();
-                }
-                return Properties.Domain;
+                _flattenedProperties ??= new WorkloadNetworkDnsZoneProperties();
+                return _flattenedProperties.Domain;
             }
         }
 
@@ -76,11 +94,8 @@ namespace Azure.ResourceManager.Avs
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new WorkloadNetworkDnsZoneProperties();
-                }
-                return Properties.DnsServerIPs;
+                _flattenedProperties ??= new WorkloadNetworkDnsZoneProperties();
+                return _flattenedProperties.DnsServerIPs;
             }
         }
 
@@ -93,6 +108,10 @@ namespace Azure.ResourceManager.Avs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkloadNetworkDnsZoneProperties();
@@ -110,6 +129,10 @@ namespace Azure.ResourceManager.Avs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkloadNetworkDnsZoneProperties();
@@ -136,6 +159,10 @@ namespace Azure.ResourceManager.Avs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkloadNetworkDnsZoneProperties();

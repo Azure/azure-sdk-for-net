@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.Marketplace
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private PrivateStoreOfferResult _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="PrivateStoreOfferData"/>. </summary>
         public PrivateStoreOfferData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.Marketplace
         }
 
         /// <summary> The privateStore offer data structure. </summary>
-        internal PrivateStoreOfferResult Properties { get; set; }
+        internal PrivateStoreOfferResult Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.SpecificPlanIdsLimitation is not null && Optional.IsCollectionDefined(_flattenedProperties.SpecificPlanIdsLimitation) || _flattenedProperties.IconFileUris is not null && Optional.IsCollectionDefined(_flattenedProperties.IconFileUris) || _flattenedProperties.Plans is not null && Optional.IsCollectionDefined(_flattenedProperties.Plans)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Offers unique id. </summary>
         public string UniqueOfferId
@@ -77,6 +94,10 @@ namespace Azure.ResourceManager.Marketplace
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PrivateStoreOfferResult();
@@ -121,6 +142,10 @@ namespace Azure.ResourceManager.Marketplace
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PrivateStoreOfferResult();

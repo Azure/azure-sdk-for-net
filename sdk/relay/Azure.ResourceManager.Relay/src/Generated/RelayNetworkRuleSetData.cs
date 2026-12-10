@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Relay
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private NetworkRuleSetProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="RelayNetworkRuleSetData"/>. </summary>
         public RelayNetworkRuleSetData()
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.Relay
         }
 
         /// <summary> NetworkRuleSet properties. </summary>
-        internal NetworkRuleSetProperties Properties { get; set; }
+        internal NetworkRuleSetProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.IPRules is not null && Optional.IsCollectionDefined(_flattenedProperties.IPRules))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Value that indicates whether Trusted Service Access is Enabled or not. </summary>
         public bool? TrustedServiceAccessEnabled
@@ -49,6 +66,10 @@ namespace Azure.ResourceManager.Relay
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkRuleSetProperties();
@@ -66,6 +87,10 @@ namespace Azure.ResourceManager.Relay
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkRuleSetProperties();
@@ -83,6 +108,10 @@ namespace Azure.ResourceManager.Relay
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkRuleSetProperties();
@@ -96,11 +125,8 @@ namespace Azure.ResourceManager.Relay
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkRuleSetProperties();
-                }
-                return Properties.IPRules;
+                _flattenedProperties ??= new NetworkRuleSetProperties();
+                return _flattenedProperties.IPRules;
             }
         }
     }

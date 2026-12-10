@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Avs
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private WorkloadNetworkSegmentProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="WorkloadNetworkSegmentData"/>. </summary>
         public WorkloadNetworkSegmentData()
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.Avs
         }
 
         /// <summary> The resource-specific properties for this resource. </summary>
-        internal WorkloadNetworkSegmentProperties Properties { get; set; }
+        internal WorkloadNetworkSegmentProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.PortVif is not null && Optional.IsCollectionDefined(_flattenedProperties.PortVif))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Display name of the segment. </summary>
         public string DisplayName
@@ -49,6 +66,10 @@ namespace Azure.ResourceManager.Avs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkloadNetworkSegmentProperties();
@@ -66,6 +87,10 @@ namespace Azure.ResourceManager.Avs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkloadNetworkSegmentProperties();
@@ -83,6 +108,10 @@ namespace Azure.ResourceManager.Avs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkloadNetworkSegmentProperties();
@@ -96,11 +125,8 @@ namespace Azure.ResourceManager.Avs
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new WorkloadNetworkSegmentProperties();
-                }
-                return Properties.PortVif;
+                _flattenedProperties ??= new WorkloadNetworkSegmentProperties();
+                return _flattenedProperties.PortVif;
             }
         }
 
@@ -131,6 +157,10 @@ namespace Azure.ResourceManager.Avs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkloadNetworkSegmentProperties();

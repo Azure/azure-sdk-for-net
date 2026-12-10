@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.HDInsight.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ComputeProfile _flattenedComputeProfile;
+        private bool _hasFlattenedComputeProfile;
 
         /// <summary> Initializes a new instance of <see cref="HDInsightApplicationProperties"/>. </summary>
         public HDInsightApplicationProperties()
@@ -61,7 +63,22 @@ namespace Azure.ResourceManager.HDInsight.Models
         }
 
         /// <summary> The list of roles in the cluster. </summary>
-        internal ComputeProfile ComputeProfile { get; set; }
+        internal ComputeProfile ComputeProfile
+        {
+            get
+            {
+                if (_hasFlattenedComputeProfile || _flattenedComputeProfile is not null && _flattenedComputeProfile.Roles is not null && Optional.IsCollectionDefined(_flattenedComputeProfile.Roles))
+                {
+                    return _flattenedComputeProfile;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedComputeProfile = value;
+                _hasFlattenedComputeProfile = value is not null;
+            }
+        }
 
         /// <summary> The list of install script actions. </summary>
         public IList<RuntimeScriptAction> InstallScriptActions { get; }
@@ -101,11 +118,8 @@ namespace Azure.ResourceManager.HDInsight.Models
         {
             get
             {
-                if (ComputeProfile is null)
-                {
-                    ComputeProfile = new ComputeProfile();
-                }
-                return ComputeProfile.Roles;
+                _flattenedComputeProfile ??= new ComputeProfile();
+                return _flattenedComputeProfile.Roles;
             }
         }
     }

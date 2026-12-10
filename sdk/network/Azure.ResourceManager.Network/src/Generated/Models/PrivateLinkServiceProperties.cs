@@ -16,6 +16,10 @@ namespace Azure.ResourceManager.Network.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private PrivateLinkServicePropertiesVisibility _flattenedVisibility;
+        private bool _hasFlattenedVisibility;
+        private PrivateLinkServicePropertiesAutoApproval _flattenedAutoApproval;
+        private bool _hasFlattenedAutoApproval;
 
         /// <summary> Initializes a new instance of <see cref="PrivateLinkServiceProperties"/>. </summary>
         public PrivateLinkServiceProperties()
@@ -88,11 +92,41 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> The visibility list of the private link service. </summary>
         [WirePath("visibility")]
-        internal PrivateLinkServicePropertiesVisibility Visibility { get; set; }
+        internal PrivateLinkServicePropertiesVisibility Visibility
+        {
+            get
+            {
+                if (_hasFlattenedVisibility || _flattenedVisibility is not null && _flattenedVisibility.Subscriptions is not null && Optional.IsCollectionDefined(_flattenedVisibility.Subscriptions))
+                {
+                    return _flattenedVisibility;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedVisibility = value;
+                _hasFlattenedVisibility = value is not null;
+            }
+        }
 
         /// <summary> The auto-approval list of the private link service. </summary>
         [WirePath("autoApproval")]
-        internal PrivateLinkServicePropertiesAutoApproval AutoApproval { get; set; }
+        internal PrivateLinkServicePropertiesAutoApproval AutoApproval
+        {
+            get
+            {
+                if (_hasFlattenedAutoApproval || _flattenedAutoApproval is not null && _flattenedAutoApproval.Subscriptions is not null && Optional.IsCollectionDefined(_flattenedAutoApproval.Subscriptions))
+                {
+                    return _flattenedAutoApproval;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedAutoApproval = value;
+                _hasFlattenedAutoApproval = value is not null;
+            }
+        }
 
         /// <summary> The list of Fqdn. </summary>
         [WirePath("fqdns")]
@@ -112,11 +146,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                if (Visibility is null)
-                {
-                    Visibility = new PrivateLinkServicePropertiesVisibility();
-                }
-                return Visibility.Subscriptions;
+                _flattenedVisibility ??= new PrivateLinkServicePropertiesVisibility();
+                return _flattenedVisibility.Subscriptions;
             }
         }
 
@@ -126,11 +157,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                if (AutoApproval is null)
-                {
-                    AutoApproval = new PrivateLinkServicePropertiesAutoApproval();
-                }
-                return AutoApproval.Subscriptions;
+                _flattenedAutoApproval ??= new PrivateLinkServicePropertiesAutoApproval();
+                return _flattenedAutoApproval.Subscriptions;
             }
         }
     }

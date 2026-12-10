@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.CertificateRegistration
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DetectorResponseProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="AppServiceDetectorData"/>. </summary>
         internal AppServiceDetectorData()
@@ -40,7 +42,22 @@ namespace Azure.ResourceManager.CertificateRegistration
         }
 
         /// <summary> DetectorResponse resource specific properties. </summary>
-        internal DetectorResponseProperties Properties { get; }
+        internal DetectorResponseProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Dataset is not null && Optional.IsCollectionDefined(_flattenedProperties.Dataset) || _flattenedProperties.DataProvidersMetadata is not null && Optional.IsCollectionDefined(_flattenedProperties.DataProvidersMetadata)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Kind of resource. </summary>
         public string Kind { get; }
@@ -59,7 +76,8 @@ namespace Azure.ResourceManager.CertificateRegistration
         {
             get
             {
-                return Properties is null ? default : Properties.Dataset;
+                _flattenedProperties ??= new DetectorResponseProperties();
+                return _flattenedProperties.Dataset;
             }
         }
 
@@ -77,7 +95,8 @@ namespace Azure.ResourceManager.CertificateRegistration
         {
             get
             {
-                return Properties is null ? default : Properties.DataProvidersMetadata;
+                _flattenedProperties ??= new DetectorResponseProperties();
+                return _flattenedProperties.DataProvidersMetadata;
             }
         }
 

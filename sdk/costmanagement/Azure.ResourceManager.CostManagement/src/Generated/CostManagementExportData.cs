@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.CostManagement
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ExportProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="CostManagementExportData"/>. </summary>
         public CostManagementExportData()
@@ -45,7 +47,22 @@ namespace Azure.ResourceManager.CostManagement
         }
 
         /// <summary> The properties of the export. </summary>
-        internal ExportProperties Properties { get; set; }
+        internal ExportProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.RunHistoryValue is not null && Optional.IsCollectionDefined(_flattenedProperties.RunHistoryValue))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The managed identity associated with Export. </summary>
         public ManagedServiceIdentity Identity { get; set; }
@@ -65,6 +82,10 @@ namespace Azure.ResourceManager.CostManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExportProperties();
@@ -82,6 +103,10 @@ namespace Azure.ResourceManager.CostManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExportProperties();
@@ -99,6 +124,10 @@ namespace Azure.ResourceManager.CostManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExportProperties();
@@ -116,6 +145,10 @@ namespace Azure.ResourceManager.CostManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExportProperties();
@@ -133,6 +166,10 @@ namespace Azure.ResourceManager.CostManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExportProperties();
@@ -150,6 +187,10 @@ namespace Azure.ResourceManager.CostManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExportProperties();
@@ -185,6 +226,10 @@ namespace Azure.ResourceManager.CostManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExportProperties();
@@ -198,11 +243,8 @@ namespace Azure.ResourceManager.CostManagement
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ExportProperties();
-                }
-                return Properties.RunHistoryValue;
+                _flattenedProperties ??= new ExportProperties();
+                return _flattenedProperties.RunHistoryValue;
             }
         }
 
@@ -215,6 +257,10 @@ namespace Azure.ResourceManager.CostManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExportProperties();

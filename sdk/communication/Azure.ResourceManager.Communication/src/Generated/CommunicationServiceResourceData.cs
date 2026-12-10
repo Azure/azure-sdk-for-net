@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Communication
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private CommunicationServiceProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="CommunicationServiceResourceData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -44,7 +46,22 @@ namespace Azure.ResourceManager.Communication
 
         /// <summary> The properties of the service. </summary>
         [WirePath("properties")]
-        internal CommunicationServiceProperties Properties { get; set; }
+        internal CommunicationServiceProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.LinkedDomains is not null && Optional.IsCollectionDefined(_flattenedProperties.LinkedDomains))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The managed service identities assigned to this resource. </summary>
         [WirePath("identity")]
@@ -80,6 +97,10 @@ namespace Azure.ResourceManager.Communication
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CommunicationServiceProperties();
@@ -124,11 +145,8 @@ namespace Azure.ResourceManager.Communication
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CommunicationServiceProperties();
-                }
-                return Properties.LinkedDomains;
+                _flattenedProperties ??= new CommunicationServiceProperties();
+                return _flattenedProperties.LinkedDomains;
             }
         }
 
@@ -142,6 +160,10 @@ namespace Azure.ResourceManager.Communication
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CommunicationServiceProperties();
@@ -160,6 +182,10 @@ namespace Azure.ResourceManager.Communication
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CommunicationServiceProperties();

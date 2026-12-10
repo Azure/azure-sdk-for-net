@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Billing
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private RecipientTransferProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="RecipientTransferDetailData"/>. </summary>
         public RecipientTransferDetailData()
@@ -42,7 +44,22 @@ namespace Azure.ResourceManager.Billing
 
         /// <summary> Details of the transfer. </summary>
         [WirePath("properties")]
-        internal RecipientTransferProperties Properties { get; set; }
+        internal RecipientTransferProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.AllowedProductType is not null && Optional.IsCollectionDefined(_flattenedProperties.AllowedProductType) || _flattenedProperties.DetailedTransferStatus is not null && Optional.IsCollectionDefined(_flattenedProperties.DetailedTransferStatus) || _flattenedProperties.SupportedAccounts is not null && Optional.IsCollectionDefined(_flattenedProperties.SupportedAccounts)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </summary>
         [WirePath("tags")]
@@ -64,11 +81,8 @@ namespace Azure.ResourceManager.Billing
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new RecipientTransferProperties();
-                }
-                return Properties.AllowedProductType;
+                _flattenedProperties ??= new RecipientTransferProperties();
+                return _flattenedProperties.AllowedProductType;
             }
         }
 
@@ -148,11 +162,8 @@ namespace Azure.ResourceManager.Billing
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new RecipientTransferProperties();
-                }
-                return Properties.DetailedTransferStatus;
+                _flattenedProperties ??= new RecipientTransferProperties();
+                return _flattenedProperties.DetailedTransferStatus;
             }
         }
 
@@ -172,11 +183,8 @@ namespace Azure.ResourceManager.Billing
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new RecipientTransferProperties();
-                }
-                return Properties.SupportedAccounts;
+                _flattenedProperties ??= new RecipientTransferProperties();
+                return _flattenedProperties.SupportedAccounts;
             }
         }
     }

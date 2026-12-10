@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.Network.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private BastionHostPropertiesFormatNetworkAcls _flattenedNetworkAcls;
+        private bool _hasFlattenedNetworkAcls;
 
         /// <summary> Initializes a new instance of <see cref="BastionHostPropertiesFormat"/>. </summary>
         public BastionHostPropertiesFormat()
@@ -75,7 +77,22 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> Gets or sets the NetworkAcls. </summary>
         [WirePath("networkAcls")]
-        internal BastionHostPropertiesFormatNetworkAcls NetworkAcls { get; set; }
+        internal BastionHostPropertiesFormatNetworkAcls NetworkAcls
+        {
+            get
+            {
+                if (_hasFlattenedNetworkAcls || _flattenedNetworkAcls is not null && _flattenedNetworkAcls.IPRules is not null && Optional.IsCollectionDefined(_flattenedNetworkAcls.IPRules))
+                {
+                    return _flattenedNetworkAcls;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedNetworkAcls = value;
+                _hasFlattenedNetworkAcls = value is not null;
+            }
+        }
 
         /// <summary> The provisioning state of the bastion host resource. </summary>
         [WirePath("provisioningState")]
@@ -145,11 +162,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                if (NetworkAcls is null)
-                {
-                    NetworkAcls = new BastionHostPropertiesFormatNetworkAcls();
-                }
-                return NetworkAcls.IPRules;
+                _flattenedNetworkAcls ??= new BastionHostPropertiesFormatNetworkAcls();
+                return _flattenedNetworkAcls.IPRules;
             }
         }
     }

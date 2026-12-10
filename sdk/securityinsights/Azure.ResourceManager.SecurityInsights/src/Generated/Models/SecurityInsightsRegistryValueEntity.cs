@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.SecurityInsights.Models
     /// <summary> Represents a registry value entity. </summary>
     public partial class SecurityInsightsRegistryValueEntity : SecurityInsightsEntity
     {
+        private RegistryValueEntityProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="SecurityInsightsRegistryValueEntity"/>. </summary>
         public SecurityInsightsRegistryValueEntity() : base(SecurityInsightsEntityKind.RegistryValue)
         {
@@ -36,7 +39,22 @@ namespace Azure.ResourceManager.SecurityInsights.Models
 
         /// <summary> RegistryKey entity properties. </summary>
         [WirePath("properties")]
-        internal RegistryValueEntityProperties Properties { get; set; }
+        internal RegistryValueEntityProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.AdditionalData is not null && Optional.IsCollectionDefined(_flattenedProperties.AdditionalData))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A bag of custom fields that should be part of the entity and will be presented to the user. </summary>
         [WirePath("properties.additionalData")]
@@ -44,11 +62,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new RegistryValueEntityProperties();
-                }
-                return Properties.AdditionalData;
+                _flattenedProperties ??= new RegistryValueEntityProperties();
+                return _flattenedProperties.AdditionalData;
             }
         }
 

@@ -9,6 +9,7 @@ using System;
 using System.Collections.Generic;
 using Azure.Core;
 using Azure.ResourceManager.Models;
+using Azure.ResourceManager.ServiceFabric;
 
 namespace Azure.ResourceManager.ServiceFabric.Models
 {
@@ -17,6 +18,8 @@ namespace Azure.ResourceManager.ServiceFabric.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ApplicationResourceUpdateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ServiceFabricApplicationPatch"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -40,7 +43,22 @@ namespace Azure.ResourceManager.ServiceFabric.Models
         }
 
         /// <summary> The application resource properties for patch operations. </summary>
-        internal ApplicationResourceUpdateProperties Properties { get; set; }
+        internal ApplicationResourceUpdateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Parameters is not null && Optional.IsCollectionDefined(_flattenedProperties.Parameters) || _flattenedProperties.Metrics is not null && Optional.IsCollectionDefined(_flattenedProperties.Metrics) || _flattenedProperties.ManagedIdentities is not null && Optional.IsCollectionDefined(_flattenedProperties.ManagedIdentities)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The version of the application type as defined in the application manifest. </summary>
         public string TypeVersion
@@ -51,6 +69,10 @@ namespace Azure.ResourceManager.ServiceFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationResourceUpdateProperties();
@@ -64,11 +86,8 @@ namespace Azure.ResourceManager.ServiceFabric.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ApplicationResourceUpdateProperties();
-                }
-                return Properties.Parameters;
+                _flattenedProperties ??= new ApplicationResourceUpdateProperties();
+                return _flattenedProperties.Parameters;
             }
         }
 
@@ -81,6 +100,10 @@ namespace Azure.ResourceManager.ServiceFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationResourceUpdateProperties();
@@ -98,6 +121,10 @@ namespace Azure.ResourceManager.ServiceFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationResourceUpdateProperties();
@@ -115,6 +142,10 @@ namespace Azure.ResourceManager.ServiceFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationResourceUpdateProperties();
@@ -132,6 +163,10 @@ namespace Azure.ResourceManager.ServiceFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationResourceUpdateProperties();
@@ -145,11 +180,8 @@ namespace Azure.ResourceManager.ServiceFabric.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ApplicationResourceUpdateProperties();
-                }
-                return Properties.Metrics;
+                _flattenedProperties ??= new ApplicationResourceUpdateProperties();
+                return _flattenedProperties.Metrics;
             }
         }
 
@@ -158,11 +190,8 @@ namespace Azure.ResourceManager.ServiceFabric.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ApplicationResourceUpdateProperties();
-                }
-                return Properties.ManagedIdentities;
+                _flattenedProperties ??= new ApplicationResourceUpdateProperties();
+                return _flattenedProperties.ManagedIdentities;
             }
         }
     }

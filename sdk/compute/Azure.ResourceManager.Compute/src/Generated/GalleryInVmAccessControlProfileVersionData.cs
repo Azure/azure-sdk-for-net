@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Compute
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private GalleryInVmAccessControlProfileVersionProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="GalleryInVmAccessControlProfileVersionData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -41,18 +43,30 @@ namespace Azure.ResourceManager.Compute
         }
 
         /// <summary> Describes the properties of an inVMAccessControlProfile version. </summary>
-        internal GalleryInVmAccessControlProfileVersionProperties Properties { get; set; }
+        internal GalleryInVmAccessControlProfileVersionProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.TargetLocations is not null && Optional.IsCollectionDefined(_flattenedProperties.TargetLocations))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The target regions where the Resource Profile version is going to be replicated to. This property is updatable. </summary>
         public IList<TargetRegion> TargetLocations
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new GalleryInVmAccessControlProfileVersionProperties();
-                }
-                return Properties.TargetLocations;
+                _flattenedProperties ??= new GalleryInVmAccessControlProfileVersionProperties();
+                return _flattenedProperties.TargetLocations;
             }
         }
 
@@ -65,6 +79,10 @@ namespace Azure.ResourceManager.Compute
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new GalleryInVmAccessControlProfileVersionProperties();
@@ -111,6 +129,13 @@ namespace Azure.ResourceManager.Compute
             {
                 if (value.HasValue)
                 {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
+                if (value.HasValue)
+                {
                     if (Properties is null)
                     {
                         Properties = new GalleryInVmAccessControlProfileVersionProperties();
@@ -131,6 +156,13 @@ namespace Azure.ResourceManager.Compute
             {
                 if (value.HasValue)
                 {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
+                if (value.HasValue)
+                {
                     if (Properties is null)
                     {
                         Properties = new GalleryInVmAccessControlProfileVersionProperties();
@@ -149,6 +181,10 @@ namespace Azure.ResourceManager.Compute
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new GalleryInVmAccessControlProfileVersionProperties();

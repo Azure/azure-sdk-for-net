@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.StorageCache
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private StorageTargetProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="StorageTargetData"/>. </summary>
         public StorageTargetData()
@@ -40,7 +42,22 @@ namespace Azure.ResourceManager.StorageCache
         }
 
         /// <summary> StorageTarget properties. </summary>
-        internal StorageTargetProperties Properties { get; set; }
+        internal StorageTargetProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Junctions is not null && Optional.IsCollectionDefined(_flattenedProperties.Junctions) || _flattenedProperties.UnknownAttributes is not null && Optional.IsCollectionDefined(_flattenedProperties.UnknownAttributes)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Region name string. </summary>
         public AzureLocation? Location { get; }
@@ -50,11 +67,8 @@ namespace Azure.ResourceManager.StorageCache
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new StorageTargetProperties();
-                }
-                return Properties.Junctions;
+                _flattenedProperties ??= new StorageTargetProperties();
+                return _flattenedProperties.Junctions;
             }
         }
 
@@ -67,6 +81,13 @@ namespace Azure.ResourceManager.StorageCache
             }
             set
             {
+                if (value.HasValue)
+                {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
                 if (value.HasValue)
                 {
                     if (Properties is null)
@@ -96,6 +117,10 @@ namespace Azure.ResourceManager.StorageCache
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new StorageTargetProperties();
@@ -113,6 +138,10 @@ namespace Azure.ResourceManager.StorageCache
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new StorageTargetProperties();
@@ -130,6 +159,10 @@ namespace Azure.ResourceManager.StorageCache
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new StorageTargetProperties();
@@ -156,6 +189,10 @@ namespace Azure.ResourceManager.StorageCache
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new StorageTargetProperties();
@@ -169,11 +206,8 @@ namespace Azure.ResourceManager.StorageCache
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new StorageTargetProperties();
-                }
-                return Properties.UnknownAttributes;
+                _flattenedProperties ??= new StorageTargetProperties();
+                return _flattenedProperties.UnknownAttributes;
             }
         }
     }

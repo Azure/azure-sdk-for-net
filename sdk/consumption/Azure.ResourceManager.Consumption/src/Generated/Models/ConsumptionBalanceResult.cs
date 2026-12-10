@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.Consumption.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private BalanceProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ConsumptionBalanceResult"/>. </summary>
         internal ConsumptionBalanceResult()
@@ -44,7 +46,22 @@ namespace Azure.ResourceManager.Consumption.Models
         }
 
         /// <summary> The properties of the balance. </summary>
-        internal BalanceProperties Properties { get; }
+        internal BalanceProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.NewPurchasesDetails is not null && Optional.IsCollectionDefined(_flattenedProperties.NewPurchasesDetails) || _flattenedProperties.AdjustmentDetails is not null && Optional.IsCollectionDefined(_flattenedProperties.AdjustmentDetails)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The etag for the resource. </summary>
         public ETag? ETag { get; }
@@ -183,7 +200,8 @@ namespace Azure.ResourceManager.Consumption.Models
         {
             get
             {
-                return Properties is null ? default : Properties.NewPurchasesDetails;
+                _flattenedProperties ??= new BalanceProperties();
+                return _flattenedProperties.NewPurchasesDetails;
             }
         }
 
@@ -192,7 +210,8 @@ namespace Azure.ResourceManager.Consumption.Models
         {
             get
             {
-                return Properties is null ? default : Properties.AdjustmentDetails;
+                _flattenedProperties ??= new BalanceProperties();
+                return _flattenedProperties.AdjustmentDetails;
             }
         }
     }

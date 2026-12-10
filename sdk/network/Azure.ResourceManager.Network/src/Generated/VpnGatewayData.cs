@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> VpnGateway Resource. </summary>
     public partial class VpnGatewayData : NetworkTrackedResourceData
     {
+        private VpnGatewayProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="VpnGatewayData"/>. </summary>
         public VpnGatewayData()
         {
@@ -38,7 +41,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the VPN gateway. </summary>
         [WirePath("properties")]
-        internal VpnGatewayProperties Properties { get; set; }
+        internal VpnGatewayProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Connections is not null && Optional.IsCollectionDefined(_flattenedProperties.Connections) || _flattenedProperties.IPConfigurations is not null && Optional.IsCollectionDefined(_flattenedProperties.IPConfigurations) || _flattenedProperties.NatRules is not null && Optional.IsCollectionDefined(_flattenedProperties.NatRules)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -50,11 +68,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VpnGatewayProperties();
-                }
-                return Properties.Connections;
+                _flattenedProperties ??= new VpnGatewayProperties();
+                return _flattenedProperties.Connections;
             }
         }
 
@@ -68,6 +83,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VpnGatewayProperties();
@@ -96,6 +115,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VpnGatewayProperties();
@@ -110,11 +133,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VpnGatewayProperties();
-                }
-                return Properties.IPConfigurations;
+                _flattenedProperties ??= new VpnGatewayProperties();
+                return _flattenedProperties.IPConfigurations;
             }
         }
 
@@ -128,6 +148,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VpnGatewayProperties();
@@ -146,6 +170,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VpnGatewayProperties();
@@ -160,11 +188,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VpnGatewayProperties();
-                }
-                return Properties.NatRules;
+                _flattenedProperties ??= new VpnGatewayProperties();
+                return _flattenedProperties.NatRules;
             }
         }
 
@@ -178,6 +203,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VpnGatewayProperties();

@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.Network
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private NspAccessRuleProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="NetworkSecurityPerimeterAccessRuleData"/>. </summary>
         public NetworkSecurityPerimeterAccessRuleData()
@@ -40,7 +42,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the NSP access rule. </summary>
         [WirePath("properties")]
-        internal NspAccessRuleProperties Properties { get; set; }
+        internal NspAccessRuleProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.AddressPrefixes is not null && Optional.IsCollectionDefined(_flattenedProperties.AddressPrefixes) || _flattenedProperties.FullyQualifiedDomainNames is not null && Optional.IsCollectionDefined(_flattenedProperties.FullyQualifiedDomainNames) || _flattenedProperties.Subscriptions is not null && Optional.IsCollectionDefined(_flattenedProperties.Subscriptions) || _flattenedProperties.NetworkSecurityPerimeters is not null && Optional.IsCollectionDefined(_flattenedProperties.NetworkSecurityPerimeters) || _flattenedProperties.EmailAddresses is not null && Optional.IsCollectionDefined(_flattenedProperties.EmailAddresses) || _flattenedProperties.PhoneNumbers is not null && Optional.IsCollectionDefined(_flattenedProperties.PhoneNumbers) || _flattenedProperties.ServiceTags is not null && Optional.IsCollectionDefined(_flattenedProperties.ServiceTags)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The provisioning state of the scope assignment resource. </summary>
         [WirePath("properties.provisioningState")]
@@ -62,6 +79,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NspAccessRuleProperties();
@@ -76,11 +97,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NspAccessRuleProperties();
-                }
-                return Properties.AddressPrefixes;
+                _flattenedProperties ??= new NspAccessRuleProperties();
+                return _flattenedProperties.AddressPrefixes;
             }
         }
 
@@ -90,11 +108,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NspAccessRuleProperties();
-                }
-                return Properties.FullyQualifiedDomainNames;
+                _flattenedProperties ??= new NspAccessRuleProperties();
+                return _flattenedProperties.FullyQualifiedDomainNames;
             }
         }
 
@@ -104,11 +119,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NspAccessRuleProperties();
-                }
-                return Properties.Subscriptions;
+                _flattenedProperties ??= new NspAccessRuleProperties();
+                return _flattenedProperties.Subscriptions;
             }
         }
 
@@ -118,11 +130,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NspAccessRuleProperties();
-                }
-                return Properties.NetworkSecurityPerimeters;
+                _flattenedProperties ??= new NspAccessRuleProperties();
+                return _flattenedProperties.NetworkSecurityPerimeters;
             }
         }
 
@@ -132,11 +141,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NspAccessRuleProperties();
-                }
-                return Properties.EmailAddresses;
+                _flattenedProperties ??= new NspAccessRuleProperties();
+                return _flattenedProperties.EmailAddresses;
             }
         }
 
@@ -146,11 +152,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NspAccessRuleProperties();
-                }
-                return Properties.PhoneNumbers;
+                _flattenedProperties ??= new NspAccessRuleProperties();
+                return _flattenedProperties.PhoneNumbers;
             }
         }
 
@@ -160,11 +163,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NspAccessRuleProperties();
-                }
-                return Properties.ServiceTags;
+                _flattenedProperties ??= new NspAccessRuleProperties();
+                return _flattenedProperties.ServiceTags;
             }
         }
     }

@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> RouteTable resource in a virtual hub. </summary>
     public partial class HubRouteTableData : NetworkResourceData
     {
+        private HubRouteTableProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="HubRouteTableData"/>. </summary>
         public HubRouteTableData()
         {
@@ -36,7 +39,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the RouteTable resource. </summary>
         [WirePath("properties")]
-        internal HubRouteTableProperties Properties { get; set; }
+        internal HubRouteTableProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Routes is not null && Optional.IsCollectionDefined(_flattenedProperties.Routes) || _flattenedProperties.Labels is not null && Optional.IsCollectionDefined(_flattenedProperties.Labels) || _flattenedProperties.AssociatedConnections is not null && Optional.IsCollectionDefined(_flattenedProperties.AssociatedConnections) || _flattenedProperties.PropagatingConnections is not null && Optional.IsCollectionDefined(_flattenedProperties.PropagatingConnections)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -48,11 +66,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new HubRouteTableProperties();
-                }
-                return Properties.Routes;
+                _flattenedProperties ??= new HubRouteTableProperties();
+                return _flattenedProperties.Routes;
             }
         }
 
@@ -62,11 +77,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new HubRouteTableProperties();
-                }
-                return Properties.Labels;
+                _flattenedProperties ??= new HubRouteTableProperties();
+                return _flattenedProperties.Labels;
             }
         }
 
@@ -76,11 +88,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new HubRouteTableProperties();
-                }
-                return Properties.AssociatedConnections;
+                _flattenedProperties ??= new HubRouteTableProperties();
+                return _flattenedProperties.AssociatedConnections;
             }
         }
 
@@ -90,11 +99,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new HubRouteTableProperties();
-                }
-                return Properties.PropagatingConnections;
+                _flattenedProperties ??= new HubRouteTableProperties();
+                return _flattenedProperties.PropagatingConnections;
             }
         }
 

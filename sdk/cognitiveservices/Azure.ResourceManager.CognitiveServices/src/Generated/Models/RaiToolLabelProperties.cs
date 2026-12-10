@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.CognitiveServices.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private RaiToolLabelPropertiesAccountScope _flattenedAccountScope;
+        private bool _hasFlattenedAccountScope;
 
         /// <summary> Initializes a new instance of <see cref="RaiToolLabelProperties"/>. </summary>
         /// <param name="toolConnectionName"> The unique tool connection name, e.g., 'Web_Search'. </param>
@@ -47,7 +49,22 @@ namespace Azure.ResourceManager.CognitiveServices.Models
 
         /// <summary> Account-level tool label definition. </summary>
         [WirePath("accountScope")]
-        internal RaiToolLabelPropertiesAccountScope AccountScope { get; set; }
+        internal RaiToolLabelPropertiesAccountScope AccountScope
+        {
+            get
+            {
+                if (_hasFlattenedAccountScope || _flattenedAccountScope is not null && _flattenedAccountScope.LabelValues is not null && Optional.IsCollectionDefined(_flattenedAccountScope.LabelValues))
+                {
+                    return _flattenedAccountScope;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedAccountScope = value;
+                _hasFlattenedAccountScope = value is not null;
+            }
+        }
 
         /// <summary> List of project-level tool label definitions. </summary>
         [WirePath("projectScopes")]
@@ -59,11 +76,8 @@ namespace Azure.ResourceManager.CognitiveServices.Models
         {
             get
             {
-                if (AccountScope is null)
-                {
-                    AccountScope = new RaiToolLabelPropertiesAccountScope();
-                }
-                return AccountScope.LabelValues;
+                _flattenedAccountScope ??= new RaiToolLabelPropertiesAccountScope();
+                return _flattenedAccountScope.LabelValues;
             }
         }
     }

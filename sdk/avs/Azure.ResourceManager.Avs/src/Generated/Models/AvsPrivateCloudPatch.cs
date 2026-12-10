@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.Avs.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private PrivateCloudUpdateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="AvsPrivateCloudPatch"/>. </summary>
         public AvsPrivateCloudPatch()
@@ -49,7 +51,22 @@ namespace Azure.ResourceManager.Avs.Models
         public ManagedServiceIdentity Identity { get; set; }
 
         /// <summary> The updatable properties of a private cloud resource. </summary>
-        internal PrivateCloudUpdateProperties Properties { get; set; }
+        internal PrivateCloudUpdateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.IdentitySources is not null && Optional.IsCollectionDefined(_flattenedProperties.IdentitySources) || _flattenedProperties.ExtendedNetworkBlocks is not null && Optional.IsCollectionDefined(_flattenedProperties.ExtendedNetworkBlocks)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The default cluster used for management. </summary>
         public AvsManagementCluster ManagementCluster
@@ -60,6 +77,10 @@ namespace Azure.ResourceManager.Avs.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PrivateCloudUpdateProperties();
@@ -77,6 +98,10 @@ namespace Azure.ResourceManager.Avs.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PrivateCloudUpdateProperties();
@@ -90,11 +115,8 @@ namespace Azure.ResourceManager.Avs.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PrivateCloudUpdateProperties();
-                }
-                return Properties.IdentitySources;
+                _flattenedProperties ??= new PrivateCloudUpdateProperties();
+                return _flattenedProperties.IdentitySources;
             }
         }
 
@@ -107,6 +129,10 @@ namespace Azure.ResourceManager.Avs.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PrivateCloudUpdateProperties();
@@ -124,6 +150,10 @@ namespace Azure.ResourceManager.Avs.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PrivateCloudUpdateProperties();
@@ -142,11 +172,8 @@ namespace Azure.ResourceManager.Avs.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PrivateCloudUpdateProperties();
-                }
-                return Properties.ExtendedNetworkBlocks;
+                _flattenedProperties ??= new PrivateCloudUpdateProperties();
+                return _flattenedProperties.ExtendedNetworkBlocks;
             }
         }
 
@@ -159,6 +186,10 @@ namespace Azure.ResourceManager.Avs.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PrivateCloudUpdateProperties();

@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.HybridCompute.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ProvisioningIssueProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="HybridComputeProvisioningIssue"/>. </summary>
         internal HybridComputeProvisioningIssue()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.HybridCompute.Models
 
         /// <summary> Provisioning issue properties. </summary>
         [WirePath("properties")]
-        internal ProvisioningIssueProperties Properties { get; }
+        internal ProvisioningIssueProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.SuggestedResourceIds is not null && Optional.IsCollectionDefined(_flattenedProperties.SuggestedResourceIds) || _flattenedProperties.SuggestedAccessRules is not null && Optional.IsCollectionDefined(_flattenedProperties.SuggestedAccessRules)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Issue type. </summary>
         [WirePath("properties.issueType")]
@@ -77,7 +94,8 @@ namespace Azure.ResourceManager.HybridCompute.Models
         {
             get
             {
-                return Properties is null ? default : Properties.SuggestedResourceIds;
+                _flattenedProperties ??= new ProvisioningIssueProperties();
+                return _flattenedProperties.SuggestedResourceIds;
             }
         }
 
@@ -87,7 +105,8 @@ namespace Azure.ResourceManager.HybridCompute.Models
         {
             get
             {
-                return Properties is null ? default : Properties.SuggestedAccessRules;
+                _flattenedProperties ??= new ProvisioningIssueProperties();
+                return _flattenedProperties.SuggestedAccessRules;
             }
         }
     }

@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.SecurityCenter
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private PricingProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SecurityCenterPricingData"/>. </summary>
         public SecurityCenterPricingData()
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.SecurityCenter
         }
 
         /// <summary> Pricing data. </summary>
-        internal PricingProperties Properties { get; set; }
+        internal PricingProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Extensions is not null && Optional.IsCollectionDefined(_flattenedProperties.Extensions) || _flattenedProperties.ReplacedBy is not null && Optional.IsCollectionDefined(_flattenedProperties.ReplacedBy)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Indicates whether the Defender plan is enabled on the selected scope. Microsoft Defender for Cloud is provided in two pricing tiers: free and standard. The standard tier offers advanced security capabilities, while the free tier offers basic security features. </summary>
         public SecurityCenterPricingTier? PricingTier
@@ -49,6 +66,13 @@ namespace Azure.ResourceManager.SecurityCenter
             }
             set
             {
+                if (value.HasValue)
+                {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
                 if (value.HasValue)
                 {
                     if (Properties is null)
@@ -69,6 +93,10 @@ namespace Azure.ResourceManager.SecurityCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PricingProperties();
@@ -104,6 +132,10 @@ namespace Azure.ResourceManager.SecurityCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PricingProperties();
@@ -144,11 +176,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PricingProperties();
-                }
-                return Properties.Extensions;
+                _flattenedProperties ??= new PricingProperties();
+                return _flattenedProperties.Extensions;
             }
         }
 
@@ -166,11 +195,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PricingProperties();
-                }
-                return Properties.ReplacedBy;
+                _flattenedProperties ??= new PricingProperties();
+                return _flattenedProperties.ReplacedBy;
             }
         }
     }

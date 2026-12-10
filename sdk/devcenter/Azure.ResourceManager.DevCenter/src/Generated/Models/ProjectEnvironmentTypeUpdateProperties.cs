@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.DevCenter.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ProjectEnvironmentTypeUpdatePropertiesCreatorRoleAssignment _flattenedCreatorRoleAssignment;
+        private bool _hasFlattenedCreatorRoleAssignment;
 
         /// <summary> Initializes a new instance of <see cref="ProjectEnvironmentTypeUpdateProperties"/>. </summary>
         public ProjectEnvironmentTypeUpdateProperties()
@@ -51,7 +53,22 @@ namespace Azure.ResourceManager.DevCenter.Models
         public EnvironmentTypeEnableStatus? Status { get; set; }
 
         /// <summary> The role definition assigned to the environment creator on backing resources. </summary>
-        internal ProjectEnvironmentTypeUpdatePropertiesCreatorRoleAssignment CreatorRoleAssignment { get; set; }
+        internal ProjectEnvironmentTypeUpdatePropertiesCreatorRoleAssignment CreatorRoleAssignment
+        {
+            get
+            {
+                if (_hasFlattenedCreatorRoleAssignment || _flattenedCreatorRoleAssignment is not null && _flattenedCreatorRoleAssignment.Roles is not null && Optional.IsCollectionDefined(_flattenedCreatorRoleAssignment.Roles))
+                {
+                    return _flattenedCreatorRoleAssignment;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedCreatorRoleAssignment = value;
+                _hasFlattenedCreatorRoleAssignment = value is not null;
+            }
+        }
 
         /// <summary> Role Assignments created on environment backing resources. This is a mapping from a user object ID to an object of role definition IDs. </summary>
         public IDictionary<string, DevCenterUserRoleAssignments> UserRoleAssignments { get; } = new ChangeTrackingDictionary<string, DevCenterUserRoleAssignments>();
@@ -61,11 +78,8 @@ namespace Azure.ResourceManager.DevCenter.Models
         {
             get
             {
-                if (CreatorRoleAssignment is null)
-                {
-                    CreatorRoleAssignment = new ProjectEnvironmentTypeUpdatePropertiesCreatorRoleAssignment();
-                }
-                return CreatorRoleAssignment.Roles;
+                _flattenedCreatorRoleAssignment ??= new ProjectEnvironmentTypeUpdatePropertiesCreatorRoleAssignment();
+                return _flattenedCreatorRoleAssignment.Roles;
             }
         }
     }

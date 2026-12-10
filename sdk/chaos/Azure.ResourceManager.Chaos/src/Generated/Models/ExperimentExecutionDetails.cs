@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.Chaos;
 using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.Chaos.Models
@@ -17,6 +18,8 @@ namespace Azure.ResourceManager.Chaos.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ExperimentExecutionDetailsProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ExperimentExecutionDetails"/>. </summary>
         internal ExperimentExecutionDetails()
@@ -37,7 +40,22 @@ namespace Azure.ResourceManager.Chaos.Models
         }
 
         /// <summary> The properties of the experiment execution details. </summary>
-        internal ExperimentExecutionDetailsProperties Properties { get; }
+        internal ExperimentExecutionDetailsProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.RunInformationSteps is not null && Optional.IsCollectionDefined(_flattenedProperties.RunInformationSteps))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The status of the execution. </summary>
         public string Status
@@ -98,7 +116,8 @@ namespace Azure.ResourceManager.Chaos.Models
         {
             get
             {
-                return Properties is null ? default : Properties.RunInformationSteps;
+                _flattenedProperties ??= new ExperimentExecutionDetailsProperties();
+                return _flattenedProperties.RunInformationSteps;
             }
         }
     }

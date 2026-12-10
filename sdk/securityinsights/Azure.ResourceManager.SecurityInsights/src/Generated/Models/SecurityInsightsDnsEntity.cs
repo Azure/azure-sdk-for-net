@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.SecurityInsights.Models
     /// <summary> Represents a dns entity. </summary>
     public partial class SecurityInsightsDnsEntity : SecurityInsightsEntity
     {
+        private DnsEntityProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="SecurityInsightsDnsEntity"/>. </summary>
         public SecurityInsightsDnsEntity() : base(SecurityInsightsEntityKind.DnsResolution)
         {
@@ -36,7 +39,22 @@ namespace Azure.ResourceManager.SecurityInsights.Models
 
         /// <summary> Dns entity properties. </summary>
         [WirePath("properties")]
-        internal DnsEntityProperties Properties { get; set; }
+        internal DnsEntityProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.AdditionalData is not null && Optional.IsCollectionDefined(_flattenedProperties.AdditionalData) || _flattenedProperties.IPAddressEntityIds is not null && Optional.IsCollectionDefined(_flattenedProperties.IPAddressEntityIds)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A bag of custom fields that should be part of the entity and will be presented to the user. </summary>
         [WirePath("properties.additionalData")]
@@ -44,11 +62,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DnsEntityProperties();
-                }
-                return Properties.AdditionalData;
+                _flattenedProperties ??= new DnsEntityProperties();
+                return _flattenedProperties.AdditionalData;
             }
         }
 
@@ -98,11 +113,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DnsEntityProperties();
-                }
-                return Properties.IPAddressEntityIds;
+                _flattenedProperties ??= new DnsEntityProperties();
+                return _flattenedProperties.IPAddressEntityIds;
             }
         }
     }

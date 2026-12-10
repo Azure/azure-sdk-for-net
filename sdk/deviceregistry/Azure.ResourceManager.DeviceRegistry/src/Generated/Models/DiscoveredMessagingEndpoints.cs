@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DiscoveredOutboundEndpoints _flattenedOutbound;
+        private bool _hasFlattenedOutbound;
 
         /// <summary> Initializes a new instance of <see cref="DiscoveredMessagingEndpoints"/>. </summary>
         public DiscoveredMessagingEndpoints()
@@ -38,18 +40,30 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         public IDictionary<string, DiscoveredInboundEndpoints> Inbound { get; }
 
         /// <summary> Set of endpoints a device can connect to. </summary>
-        internal DiscoveredOutboundEndpoints Outbound { get; set; }
+        internal DiscoveredOutboundEndpoints Outbound
+        {
+            get
+            {
+                if (_hasFlattenedOutbound || _flattenedOutbound is not null && _flattenedOutbound.Assigned is not null && Optional.IsCollectionDefined(_flattenedOutbound.Assigned))
+                {
+                    return _flattenedOutbound;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedOutbound = value;
+                _hasFlattenedOutbound = value is not null;
+            }
+        }
 
         /// <summary> Endpoints the device can connect to. </summary>
         public IDictionary<string, DeviceMessagingEndpoint> OutboundAssigned
         {
             get
             {
-                if (Outbound is null)
-                {
-                    Outbound = new DiscoveredOutboundEndpoints();
-                }
-                return Outbound.Assigned;
+                _flattenedOutbound ??= new DiscoveredOutboundEndpoints();
+                return _flattenedOutbound.Assigned;
             }
         }
     }

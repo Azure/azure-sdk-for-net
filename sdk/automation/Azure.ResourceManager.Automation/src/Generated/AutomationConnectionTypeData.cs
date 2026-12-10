@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Automation
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ConnectionTypeProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="AutomationConnectionTypeData"/>. </summary>
         internal AutomationConnectionTypeData()
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.Automation
         }
 
         /// <summary> Gets or sets the properties of the connection type. </summary>
-        internal ConnectionTypeProperties Properties { get; }
+        internal ConnectionTypeProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.FieldDefinitions is not null && Optional.IsCollectionDefined(_flattenedProperties.FieldDefinitions))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Gets or sets a Boolean value to indicate if the connection type is global. </summary>
         public bool? IsGlobal
@@ -54,7 +71,8 @@ namespace Azure.ResourceManager.Automation
         {
             get
             {
-                return Properties is null ? default : Properties.FieldDefinitions;
+                _flattenedProperties ??= new ConnectionTypeProperties();
+                return _flattenedProperties.FieldDefinitions;
             }
         }
 

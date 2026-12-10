@@ -41,6 +41,6 @@ namespace Azure.ResourceManager.ContainerService.Models
 
         /// <summary> Properties of agent pool available versions. </summary>
         [WirePath("properties")]
-        internal AgentPoolAvailableVersionsProperties Properties { get; }
+        internal AgentPoolAvailableVersionsProperties Properties { get; } = new AgentPoolAvailableVersionsProperties();
     }
 }

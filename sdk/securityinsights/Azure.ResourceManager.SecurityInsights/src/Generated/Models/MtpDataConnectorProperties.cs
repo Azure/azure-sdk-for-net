@@ -14,6 +14,9 @@ namespace Azure.ResourceManager.SecurityInsights.Models
     /// <summary> MTP (Microsoft Threat Protection) data connector properties. </summary>
     internal partial class MtpDataConnectorProperties : DataConnectorTenantId
     {
+        private MtpFilteredProviders _flattenedFilteredProviders;
+        private bool _hasFlattenedFilteredProviders;
+
         /// <summary> Initializes a new instance of <see cref="MtpDataConnectorProperties"/>. </summary>
         /// <param name="tenantId"> The tenant id to connect to, and get the data from. </param>
         /// <param name="dataTypes"> The available data types for the connector. </param>
@@ -42,7 +45,22 @@ namespace Azure.ResourceManager.SecurityInsights.Models
 
         /// <summary> The available filtered providers for the connector. </summary>
         [WirePath("filteredProviders")]
-        internal MtpFilteredProviders FilteredProviders { get; set; }
+        internal MtpFilteredProviders FilteredProviders
+        {
+            get
+            {
+                if (_hasFlattenedFilteredProviders || _flattenedFilteredProviders is not null && _flattenedFilteredProviders.Alerts is not null && Optional.IsCollectionDefined(_flattenedFilteredProviders.Alerts))
+                {
+                    return _flattenedFilteredProviders;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedFilteredProviders = value;
+                _hasFlattenedFilteredProviders = value is not null;
+            }
+        }
 
         /// <summary> Alerts filtered providers. When filters are not applied, all alerts will stream through the MTP pipeline, still in private preview for all products EXCEPT MDA and MDI, which are in GA state. </summary>
         [WirePath("filteredProviders.alerts")]
@@ -50,11 +68,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (FilteredProviders is null)
-                {
-                    FilteredProviders = new MtpFilteredProviders();
-                }
-                return FilteredProviders.Alerts;
+                _flattenedFilteredProviders ??= new MtpFilteredProviders();
+                return _flattenedFilteredProviders.Alerts;
             }
         }
     }

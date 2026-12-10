@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.StorageMover;
 
 namespace Azure.ResourceManager.StorageMover.Models
 {
@@ -16,6 +17,8 @@ namespace Azure.ResourceManager.StorageMover.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private JobDefinitionUpdateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="JobDefinitionPatch"/>. </summary>
         public JobDefinitionPatch()
@@ -32,7 +35,22 @@ namespace Azure.ResourceManager.StorageMover.Models
         }
 
         /// <summary> Job definition properties. </summary>
-        internal JobDefinitionUpdateProperties Properties { get; set; }
+        internal JobDefinitionUpdateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Connections is not null && Optional.IsCollectionDefined(_flattenedProperties.Connections))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A description for the Job Definition. </summary>
         public string Description
@@ -43,6 +61,10 @@ namespace Azure.ResourceManager.StorageMover.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new JobDefinitionUpdateProperties();
@@ -60,6 +82,10 @@ namespace Azure.ResourceManager.StorageMover.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new JobDefinitionUpdateProperties();
@@ -77,6 +103,10 @@ namespace Azure.ResourceManager.StorageMover.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new JobDefinitionUpdateProperties();
@@ -90,11 +120,8 @@ namespace Azure.ResourceManager.StorageMover.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new JobDefinitionUpdateProperties();
-                }
-                return Properties.Connections;
+                _flattenedProperties ??= new JobDefinitionUpdateProperties();
+                return _flattenedProperties.Connections;
             }
         }
 
@@ -107,6 +134,10 @@ namespace Azure.ResourceManager.StorageMover.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new JobDefinitionUpdateProperties();
@@ -124,6 +155,10 @@ namespace Azure.ResourceManager.StorageMover.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new JobDefinitionUpdateProperties();
@@ -141,6 +176,10 @@ namespace Azure.ResourceManager.StorageMover.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new JobDefinitionUpdateProperties();
@@ -158,6 +197,10 @@ namespace Azure.ResourceManager.StorageMover.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new JobDefinitionUpdateProperties();

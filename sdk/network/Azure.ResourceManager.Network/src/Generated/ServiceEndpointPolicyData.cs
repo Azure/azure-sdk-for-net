@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> Service End point policy resource. </summary>
     public partial class ServiceEndpointPolicyData : NetworkTrackedResourceData
     {
+        private ServiceEndpointPolicyPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="ServiceEndpointPolicyData"/>. </summary>
         public ServiceEndpointPolicyData()
         {
@@ -40,7 +43,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the service end point policy. </summary>
         [WirePath("properties")]
-        internal ServiceEndpointPolicyPropertiesFormat Properties { get; set; }
+        internal ServiceEndpointPolicyPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.ServiceEndpointPolicyDefinitions is not null && Optional.IsCollectionDefined(_flattenedProperties.ServiceEndpointPolicyDefinitions) || _flattenedProperties.Subnets is not null && Optional.IsCollectionDefined(_flattenedProperties.Subnets) || _flattenedProperties.ContextualServiceEndpointPolicies is not null && Optional.IsCollectionDefined(_flattenedProperties.ContextualServiceEndpointPolicies)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -56,11 +74,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ServiceEndpointPolicyPropertiesFormat();
-                }
-                return Properties.ServiceEndpointPolicyDefinitions;
+                _flattenedProperties ??= new ServiceEndpointPolicyPropertiesFormat();
+                return _flattenedProperties.ServiceEndpointPolicyDefinitions;
             }
         }
 
@@ -70,11 +85,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ServiceEndpointPolicyPropertiesFormat();
-                }
-                return Properties.Subnets;
+                _flattenedProperties ??= new ServiceEndpointPolicyPropertiesFormat();
+                return _flattenedProperties.Subnets;
             }
         }
 
@@ -108,6 +120,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceEndpointPolicyPropertiesFormat();
@@ -122,11 +138,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ServiceEndpointPolicyPropertiesFormat();
-                }
-                return Properties.ContextualServiceEndpointPolicies;
+                _flattenedProperties ??= new ServiceEndpointPolicyPropertiesFormat();
+                return _flattenedProperties.ContextualServiceEndpointPolicies;
             }
         }
     }

@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.SignalR.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private SignalRPrivateLinkResourceProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SignalRPrivateLinkResource"/>. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.SignalR.Models
 
         /// <summary> Private link resource properties. </summary>
         [WirePath("properties")]
-        internal SignalRPrivateLinkResourceProperties Properties { get; }
+        internal SignalRPrivateLinkResourceProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.RequiredMembers is not null && Optional.IsCollectionDefined(_flattenedProperties.RequiredMembers) || _flattenedProperties.RequiredZoneNames is not null && Optional.IsCollectionDefined(_flattenedProperties.RequiredZoneNames) || _flattenedProperties.ShareablePrivateLinkResourceTypes is not null && Optional.IsCollectionDefined(_flattenedProperties.ShareablePrivateLinkResourceTypes)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Required members of the private link resource. </summary>
         [WirePath("properties.requiredMembers")]
@@ -47,7 +64,8 @@ namespace Azure.ResourceManager.SignalR.Models
         {
             get
             {
-                return Properties is null ? default : Properties.RequiredMembers;
+                _flattenedProperties ??= new SignalRPrivateLinkResourceProperties();
+                return _flattenedProperties.RequiredMembers;
             }
         }
 
@@ -57,7 +75,8 @@ namespace Azure.ResourceManager.SignalR.Models
         {
             get
             {
-                return Properties is null ? default : Properties.RequiredZoneNames;
+                _flattenedProperties ??= new SignalRPrivateLinkResourceProperties();
+                return _flattenedProperties.RequiredZoneNames;
             }
         }
 
@@ -67,7 +86,8 @@ namespace Azure.ResourceManager.SignalR.Models
         {
             get
             {
-                return Properties is null ? default : Properties.ShareablePrivateLinkResourceTypes;
+                _flattenedProperties ??= new SignalRPrivateLinkResourceProperties();
+                return _flattenedProperties.ShareablePrivateLinkResourceTypes;
             }
         }
     }

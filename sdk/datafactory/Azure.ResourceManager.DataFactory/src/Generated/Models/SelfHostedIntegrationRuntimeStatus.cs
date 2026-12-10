@@ -32,7 +32,7 @@ namespace Azure.ResourceManager.DataFactory.Models
         }
 
         /// <summary> Self-hosted integration runtime status type properties. </summary>
-        internal SelfHostedIntegrationRuntimeStatusTypeProperties TypeProperties { get; }
+        internal SelfHostedIntegrationRuntimeStatusTypeProperties TypeProperties { get; } = new SelfHostedIntegrationRuntimeStatusTypeProperties();
 
         /// <summary> The time at which the integration runtime was created, in ISO8601 format. </summary>
         public DateTimeOffset? CreatedOn

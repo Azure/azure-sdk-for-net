@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Compute
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private RestorePointCollectionProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="RestorePointGroupData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.Compute
         }
 
         /// <summary> The restore point collection properties. </summary>
-        internal RestorePointCollectionProperties Properties { get; set; }
+        internal RestorePointCollectionProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.RestorePoints is not null && Optional.IsCollectionDefined(_flattenedProperties.RestorePoints))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The properties of the source resource that this restore point collection is created from. </summary>
         public RestorePointGroupSource Source
@@ -52,6 +69,10 @@ namespace Azure.ResourceManager.Compute
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RestorePointCollectionProperties();
@@ -83,11 +104,8 @@ namespace Azure.ResourceManager.Compute
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new RestorePointCollectionProperties();
-                }
-                return Properties.RestorePoints;
+                _flattenedProperties ??= new RestorePointCollectionProperties();
+                return _flattenedProperties.RestorePoints;
             }
         }
 
@@ -100,6 +118,10 @@ namespace Azure.ResourceManager.Compute
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RestorePointCollectionProperties();

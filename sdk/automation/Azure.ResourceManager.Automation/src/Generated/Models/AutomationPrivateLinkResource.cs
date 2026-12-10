@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.Automation;
 using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.Automation.Models
@@ -17,6 +18,8 @@ namespace Azure.ResourceManager.Automation.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AutomationPrivateLinkResourceProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="AutomationPrivateLinkResource"/>. </summary>
         public AutomationPrivateLinkResource()
@@ -37,7 +40,22 @@ namespace Azure.ResourceManager.Automation.Models
         }
 
         /// <summary> Resource properties. </summary>
-        internal AutomationPrivateLinkResourceProperties Properties { get; set; }
+        internal AutomationPrivateLinkResourceProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.RequiredMembers is not null && Optional.IsCollectionDefined(_flattenedProperties.RequiredMembers))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The private link resource group id. </summary>
         public string GroupId
@@ -53,11 +71,8 @@ namespace Azure.ResourceManager.Automation.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AutomationPrivateLinkResourceProperties();
-                }
-                return Properties.RequiredMembers;
+                _flattenedProperties ??= new AutomationPrivateLinkResourceProperties();
+                return _flattenedProperties.RequiredMembers;
             }
         }
     }

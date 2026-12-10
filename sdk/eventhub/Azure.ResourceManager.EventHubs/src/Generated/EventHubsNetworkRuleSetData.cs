@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.EventHubs
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private NetworkRuleSetProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="EventHubsNetworkRuleSetData"/>. </summary>
         public EventHubsNetworkRuleSetData()
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.EventHubs
 
         /// <summary> NetworkRuleSet properties. </summary>
         [WirePath("properties")]
-        internal NetworkRuleSetProperties Properties { get; set; }
+        internal NetworkRuleSetProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.VirtualNetworkRules is not null && Optional.IsCollectionDefined(_flattenedProperties.VirtualNetworkRules) || _flattenedProperties.IPRules is not null && Optional.IsCollectionDefined(_flattenedProperties.IPRules)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The geo-location where the resource lives. </summary>
         [WirePath("location")]
@@ -57,6 +74,10 @@ namespace Azure.ResourceManager.EventHubs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkRuleSetProperties();
@@ -75,6 +96,10 @@ namespace Azure.ResourceManager.EventHubs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkRuleSetProperties();
@@ -89,11 +114,8 @@ namespace Azure.ResourceManager.EventHubs
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkRuleSetProperties();
-                }
-                return Properties.VirtualNetworkRules;
+                _flattenedProperties ??= new NetworkRuleSetProperties();
+                return _flattenedProperties.VirtualNetworkRules;
             }
         }
 
@@ -103,11 +125,8 @@ namespace Azure.ResourceManager.EventHubs
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkRuleSetProperties();
-                }
-                return Properties.IPRules;
+                _flattenedProperties ??= new NetworkRuleSetProperties();
+                return _flattenedProperties.IPRules;
             }
         }
 
@@ -121,6 +140,10 @@ namespace Azure.ResourceManager.EventHubs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkRuleSetProperties();

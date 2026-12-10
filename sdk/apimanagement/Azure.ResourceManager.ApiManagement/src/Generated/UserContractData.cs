@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.ApiManagement
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private UserContractProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="UserContractData"/>. </summary>
         public UserContractData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.ApiManagement
 
         /// <summary> User entity contract properties. </summary>
         [WirePath("properties")]
-        internal UserContractProperties Properties { get; set; }
+        internal UserContractProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Identities is not null && Optional.IsCollectionDefined(_flattenedProperties.Identities) || _flattenedProperties.Groups is not null && Optional.IsCollectionDefined(_flattenedProperties.Groups)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Account state. Specifies whether the user is active or not. Blocked users are unable to sign into the developer portal or call any APIs of subscribed products. Default state is Active. </summary>
         [WirePath("properties.state")]
@@ -51,6 +68,10 @@ namespace Azure.ResourceManager.ApiManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new UserContractProperties();
@@ -69,6 +90,10 @@ namespace Azure.ResourceManager.ApiManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new UserContractProperties();
@@ -83,11 +108,8 @@ namespace Azure.ResourceManager.ApiManagement
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new UserContractProperties();
-                }
-                return Properties.Identities;
+                _flattenedProperties ??= new UserContractProperties();
+                return _flattenedProperties.Identities;
             }
         }
 
@@ -101,6 +123,10 @@ namespace Azure.ResourceManager.ApiManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new UserContractProperties();
@@ -119,6 +145,10 @@ namespace Azure.ResourceManager.ApiManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new UserContractProperties();
@@ -137,6 +167,10 @@ namespace Azure.ResourceManager.ApiManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new UserContractProperties();
@@ -155,6 +189,10 @@ namespace Azure.ResourceManager.ApiManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new UserContractProperties();
@@ -169,11 +207,8 @@ namespace Azure.ResourceManager.ApiManagement
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new UserContractProperties();
-                }
-                return Properties.Groups;
+                _flattenedProperties ??= new UserContractProperties();
+                return _flattenedProperties.Groups;
             }
         }
     }

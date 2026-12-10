@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.ApiManagement
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private IdentityProviderContractProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ApiManagementIdentityProviderData"/>. </summary>
         public ApiManagementIdentityProviderData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.ApiManagement
 
         /// <summary> Identity Provider contract properties. </summary>
         [WirePath("properties")]
-        internal IdentityProviderContractProperties Properties { get; set; }
+        internal IdentityProviderContractProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.AllowedTenants is not null && Optional.IsCollectionDefined(_flattenedProperties.AllowedTenants))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Identity Provider Type identifier. </summary>
         [WirePath("properties.type")]
@@ -51,6 +68,10 @@ namespace Azure.ResourceManager.ApiManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new IdentityProviderContractProperties();
@@ -69,6 +90,10 @@ namespace Azure.ResourceManager.ApiManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new IdentityProviderContractProperties();
@@ -83,11 +108,8 @@ namespace Azure.ResourceManager.ApiManagement
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new IdentityProviderContractProperties();
-                }
-                return Properties.AllowedTenants;
+                _flattenedProperties ??= new IdentityProviderContractProperties();
+                return _flattenedProperties.AllowedTenants;
             }
         }
 
@@ -101,6 +123,10 @@ namespace Azure.ResourceManager.ApiManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new IdentityProviderContractProperties();
@@ -119,6 +145,10 @@ namespace Azure.ResourceManager.ApiManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new IdentityProviderContractProperties();
@@ -137,6 +167,10 @@ namespace Azure.ResourceManager.ApiManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new IdentityProviderContractProperties();
@@ -155,6 +189,10 @@ namespace Azure.ResourceManager.ApiManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new IdentityProviderContractProperties();
@@ -173,6 +211,10 @@ namespace Azure.ResourceManager.ApiManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new IdentityProviderContractProperties();
@@ -191,6 +233,10 @@ namespace Azure.ResourceManager.ApiManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new IdentityProviderContractProperties();
@@ -209,6 +255,10 @@ namespace Azure.ResourceManager.ApiManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new IdentityProviderContractProperties();
@@ -227,6 +277,10 @@ namespace Azure.ResourceManager.ApiManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new IdentityProviderContractProperties();
@@ -245,6 +299,10 @@ namespace Azure.ResourceManager.ApiManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new IdentityProviderContractProperties();

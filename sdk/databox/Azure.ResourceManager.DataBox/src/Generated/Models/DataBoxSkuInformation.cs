@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.DataBox;
 
 namespace Azure.ResourceManager.DataBox.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.DataBox.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private SkuProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="DataBoxSkuInformation"/>. </summary>
         internal DataBoxSkuInformation()
@@ -41,14 +44,30 @@ namespace Azure.ResourceManager.DataBox.Models
         public bool? IsEnabled { get; }
 
         /// <summary> Properties of the sku. </summary>
-        internal SkuProperties Properties { get; }
+        internal SkuProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.DataLocationToServiceLocationMap is not null && Optional.IsCollectionDefined(_flattenedProperties.DataLocationToServiceLocationMap) || _flattenedProperties.Costs is not null && Optional.IsCollectionDefined(_flattenedProperties.Costs) || _flattenedProperties.ApiVersions is not null && Optional.IsCollectionDefined(_flattenedProperties.ApiVersions) || _flattenedProperties.CountriesWithinCommerceBoundary is not null && Optional.IsCollectionDefined(_flattenedProperties.CountriesWithinCommerceBoundary)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The map of data location to service location. </summary>
         public IReadOnlyList<DataLocationToServiceLocationMap> DataLocationToServiceLocationMap
         {
             get
             {
-                return Properties is null ? default : Properties.DataLocationToServiceLocationMap;
+                _flattenedProperties ??= new SkuProperties();
+                return _flattenedProperties.DataLocationToServiceLocationMap;
             }
         }
 
@@ -66,7 +85,8 @@ namespace Azure.ResourceManager.DataBox.Models
         {
             get
             {
-                return Properties is null ? default : Properties.Costs;
+                _flattenedProperties ??= new SkuProperties();
+                return _flattenedProperties.Costs;
             }
         }
 
@@ -75,7 +95,8 @@ namespace Azure.ResourceManager.DataBox.Models
         {
             get
             {
-                return Properties is null ? default : Properties.ApiVersions;
+                _flattenedProperties ??= new SkuProperties();
+                return _flattenedProperties.ApiVersions;
             }
         }
 
@@ -111,7 +132,8 @@ namespace Azure.ResourceManager.DataBox.Models
         {
             get
             {
-                return Properties is null ? default : Properties.CountriesWithinCommerceBoundary;
+                _flattenedProperties ??= new SkuProperties();
+                return _flattenedProperties.CountriesWithinCommerceBoundary;
             }
         }
     }

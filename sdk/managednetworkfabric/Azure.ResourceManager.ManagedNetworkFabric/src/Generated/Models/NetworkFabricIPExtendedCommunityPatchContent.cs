@@ -7,12 +7,16 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.ManagedNetworkFabric;
 
 namespace Azure.ResourceManager.ManagedNetworkFabric.Models
 {
     /// <summary> The IP Extended Communities patch resource definition. </summary>
     public partial class NetworkFabricIPExtendedCommunityPatchContent : NetworkRackPatch
     {
+        private IPExtendedCommunityPatchProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="NetworkFabricIPExtendedCommunityPatchContent"/>. </summary>
         public NetworkFabricIPExtendedCommunityPatchContent()
         {
@@ -28,7 +32,22 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         }
 
         /// <summary> IP Extended Community patchable properties. </summary>
-        internal IPExtendedCommunityPatchProperties Properties { get; set; }
+        internal IPExtendedCommunityPatchProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.IPExtendedCommunityRules is not null && Optional.IsCollectionDefined(_flattenedProperties.IPExtendedCommunityRules))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Switch configuration description. </summary>
         public string Annotation
@@ -39,6 +58,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new IPExtendedCommunityPatchProperties();
@@ -52,11 +75,8 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new IPExtendedCommunityPatchProperties();
-                }
-                return Properties.IPExtendedCommunityRules;
+                _flattenedProperties ??= new IPExtendedCommunityPatchProperties();
+                return _flattenedProperties.IPExtendedCommunityRules;
             }
         }
     }

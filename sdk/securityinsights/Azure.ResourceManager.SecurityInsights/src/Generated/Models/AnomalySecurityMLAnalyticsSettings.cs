@@ -17,6 +17,9 @@ namespace Azure.ResourceManager.SecurityInsights.Models
     /// <summary> Represents Anomaly Security ML Analytics Settings. </summary>
     public partial class AnomalySecurityMLAnalyticsSettings : SecurityMLAnalyticsSettingData
     {
+        private AnomalySecurityMlAnalyticsSettingsProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="AnomalySecurityMLAnalyticsSettings"/>. </summary>
         public AnomalySecurityMLAnalyticsSettings() : base(SecurityMlAnalyticsSettingsKind.Anomaly)
         {
@@ -38,7 +41,22 @@ namespace Azure.ResourceManager.SecurityInsights.Models
 
         /// <summary> Anomaly Security ML Analytics Settings properties. </summary>
         [WirePath("properties")]
-        internal AnomalySecurityMlAnalyticsSettingsProperties Properties { get; set; }
+        internal AnomalySecurityMlAnalyticsSettingsProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.RequiredDataConnectors is not null && Optional.IsCollectionDefined(_flattenedProperties.RequiredDataConnectors) || _flattenedProperties.Tactics is not null && Optional.IsCollectionDefined(_flattenedProperties.Tactics) || _flattenedProperties.Techniques is not null && Optional.IsCollectionDefined(_flattenedProperties.Techniques)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The description of the SecurityMLAnalyticsSettings. </summary>
         [WirePath("properties.description")]
@@ -50,6 +68,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AnomalySecurityMlAnalyticsSettingsProperties();
@@ -68,6 +90,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AnomalySecurityMlAnalyticsSettingsProperties();
@@ -86,6 +112,13 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (value.HasValue)
+                {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
                 if (value.HasValue)
                 {
                     if (Properties is null)
@@ -113,11 +146,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AnomalySecurityMlAnalyticsSettingsProperties();
-                }
-                return Properties.RequiredDataConnectors;
+                _flattenedProperties ??= new AnomalySecurityMlAnalyticsSettingsProperties();
+                return _flattenedProperties.RequiredDataConnectors;
             }
         }
 
@@ -127,11 +157,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AnomalySecurityMlAnalyticsSettingsProperties();
-                }
-                return Properties.Tactics;
+                _flattenedProperties ??= new AnomalySecurityMlAnalyticsSettingsProperties();
+                return _flattenedProperties.Tactics;
             }
         }
 
@@ -141,11 +168,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AnomalySecurityMlAnalyticsSettingsProperties();
-                }
-                return Properties.Techniques;
+                _flattenedProperties ??= new AnomalySecurityMlAnalyticsSettingsProperties();
+                return _flattenedProperties.Techniques;
             }
         }
 
@@ -159,6 +183,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AnomalySecurityMlAnalyticsSettingsProperties();
@@ -177,6 +205,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AnomalySecurityMlAnalyticsSettingsProperties();
@@ -195,6 +227,13 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (value.HasValue)
+                {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
                 if (value.HasValue)
                 {
                     if (Properties is null)
@@ -218,6 +257,13 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             {
                 if (value.HasValue)
                 {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
+                if (value.HasValue)
+                {
                     if (Properties is null)
                     {
                         Properties = new AnomalySecurityMlAnalyticsSettingsProperties();
@@ -239,6 +285,13 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             {
                 if (value.HasValue)
                 {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
+                if (value.HasValue)
+                {
                     if (Properties is null)
                     {
                         Properties = new AnomalySecurityMlAnalyticsSettingsProperties();
@@ -258,6 +311,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AnomalySecurityMlAnalyticsSettingsProperties();
@@ -276,6 +333,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AnomalySecurityMlAnalyticsSettingsProperties();

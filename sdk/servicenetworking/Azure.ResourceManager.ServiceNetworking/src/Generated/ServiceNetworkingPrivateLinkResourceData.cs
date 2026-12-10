@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.ServiceNetworking
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ServiceNetworkingPrivateLinkResourceProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ServiceNetworkingPrivateLinkResourceData"/>. </summary>
         internal ServiceNetworkingPrivateLinkResourceData()
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.ServiceNetworking
         }
 
         /// <summary> The resource-specific properties for this resource. </summary>
-        internal ServiceNetworkingPrivateLinkResourceProperties Properties { get; }
+        internal ServiceNetworkingPrivateLinkResourceProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.RequiredMembers is not null && Optional.IsCollectionDefined(_flattenedProperties.RequiredMembers) || _flattenedProperties.RequiredZoneNames is not null && Optional.IsCollectionDefined(_flattenedProperties.RequiredZoneNames)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The private link resource group ID. </summary>
         public string GroupId
@@ -54,7 +71,8 @@ namespace Azure.ResourceManager.ServiceNetworking
         {
             get
             {
-                return Properties is null ? default : Properties.RequiredMembers;
+                _flattenedProperties ??= new ServiceNetworkingPrivateLinkResourceProperties();
+                return _flattenedProperties.RequiredMembers;
             }
         }
 
@@ -63,7 +81,8 @@ namespace Azure.ResourceManager.ServiceNetworking
         {
             get
             {
-                return Properties is null ? default : Properties.RequiredZoneNames;
+                _flattenedProperties ??= new ServiceNetworkingPrivateLinkResourceProperties();
+                return _flattenedProperties.RequiredZoneNames;
             }
         }
 

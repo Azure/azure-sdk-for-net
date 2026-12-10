@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.ApiManagement.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private OperationUpdateContractProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ApiOperationPatch"/>. </summary>
         public ApiOperationPatch()
@@ -33,7 +35,22 @@ namespace Azure.ResourceManager.ApiManagement.Models
 
         /// <summary> Properties of the API Operation entity that can be updated. </summary>
         [WirePath("properties")]
-        internal OperationUpdateContractProperties Properties { get; set; }
+        internal OperationUpdateContractProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.TemplateParameters is not null && Optional.IsCollectionDefined(_flattenedProperties.TemplateParameters) || _flattenedProperties.Responses is not null && Optional.IsCollectionDefined(_flattenedProperties.Responses)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Collection of URL template parameters. </summary>
         [WirePath("properties.templateParameters")]
@@ -41,11 +58,8 @@ namespace Azure.ResourceManager.ApiManagement.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new OperationUpdateContractProperties();
-                }
-                return Properties.TemplateParameters;
+                _flattenedProperties ??= new OperationUpdateContractProperties();
+                return _flattenedProperties.TemplateParameters;
             }
         }
 
@@ -59,6 +73,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new OperationUpdateContractProperties();
@@ -77,6 +95,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new OperationUpdateContractProperties();
@@ -91,11 +113,8 @@ namespace Azure.ResourceManager.ApiManagement.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new OperationUpdateContractProperties();
-                }
-                return Properties.Responses;
+                _flattenedProperties ??= new OperationUpdateContractProperties();
+                return _flattenedProperties.Responses;
             }
         }
 
@@ -109,6 +128,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new OperationUpdateContractProperties();
@@ -127,6 +150,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new OperationUpdateContractProperties();
@@ -145,6 +172,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new OperationUpdateContractProperties();
@@ -163,6 +194,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new OperationUpdateContractProperties();

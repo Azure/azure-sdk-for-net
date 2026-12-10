@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.CloudHealth;
 
 namespace Azure.ResourceManager.CloudHealth.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.CloudHealth.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ExternalSignalGroup _flattenedExternal;
+        private bool _hasFlattenedExternal;
 
         /// <summary> Initializes a new instance of <see cref="EntitySignalGroups"/>. </summary>
         public EntitySignalGroups()
@@ -51,14 +54,30 @@ namespace Azure.ResourceManager.CloudHealth.Models
         public HealthModelDependenciesSignalGroup Dependencies { get; set; }
 
         /// <summary> List of signals which have been externally submitted for this entity. </summary>
-        internal ExternalSignalGroup External { get; }
+        internal ExternalSignalGroup External
+        {
+            get
+            {
+                if (_hasFlattenedExternal || _flattenedExternal is not null && _flattenedExternal.Signals is not null && Optional.IsCollectionDefined(_flattenedExternal.Signals))
+                {
+                    return _flattenedExternal;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedExternal = value;
+                _hasFlattenedExternal = value is not null;
+            }
+        }
 
         /// <summary> Signals assigned to this signal group. </summary>
         public IReadOnlyList<HealthModelExternalSignal> ExternalSignals
         {
             get
             {
-                return External is null ? default : External.Signals;
+                _flattenedExternal ??= new ExternalSignalGroup();
+                return _flattenedExternal.Signals;
             }
         }
     }

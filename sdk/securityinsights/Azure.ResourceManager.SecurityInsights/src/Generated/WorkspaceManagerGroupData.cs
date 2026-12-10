@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.SecurityInsights
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private WorkspaceManagerGroupProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="WorkspaceManagerGroupData"/>. </summary>
         public WorkspaceManagerGroupData()
@@ -42,7 +44,22 @@ namespace Azure.ResourceManager.SecurityInsights
 
         /// <summary> The workspace manager group object. </summary>
         [WirePath("properties")]
-        internal WorkspaceManagerGroupProperties Properties { get; set; }
+        internal WorkspaceManagerGroupProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.MemberResourceNames is not null && Optional.IsCollectionDefined(_flattenedProperties.MemberResourceNames))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Resource Etag. </summary>
         [WirePath("etag")]
@@ -58,6 +75,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkspaceManagerGroupProperties();
@@ -76,6 +97,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkspaceManagerGroupProperties();
@@ -90,11 +115,8 @@ namespace Azure.ResourceManager.SecurityInsights
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new WorkspaceManagerGroupProperties();
-                }
-                return Properties.MemberResourceNames;
+                _flattenedProperties ??= new WorkspaceManagerGroupProperties();
+                return _flattenedProperties.MemberResourceNames;
             }
         }
     }

@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.Monitor.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private LogProfileProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="LogProfilePatch"/>. </summary>
         public LogProfilePatch()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.Monitor.Models
         public IDictionary<string, string> Tags { get; }
 
         /// <summary> The log profile properties for an update operation. </summary>
-        internal LogProfileProperties Properties { get; set; }
+        internal LogProfileProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Locations is not null && Optional.IsCollectionDefined(_flattenedProperties.Locations) || _flattenedProperties.Categories is not null && Optional.IsCollectionDefined(_flattenedProperties.Categories)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> the resource id of the storage account to which you would like to send the Activity Log. </summary>
         public ResourceIdentifier StorageAccountId
@@ -50,6 +67,10 @@ namespace Azure.ResourceManager.Monitor.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new LogProfileProperties();
@@ -67,6 +88,10 @@ namespace Azure.ResourceManager.Monitor.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new LogProfileProperties();
@@ -80,11 +105,8 @@ namespace Azure.ResourceManager.Monitor.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new LogProfileProperties();
-                }
-                return Properties.Locations;
+                _flattenedProperties ??= new LogProfileProperties();
+                return _flattenedProperties.Locations;
             }
         }
 
@@ -93,11 +115,8 @@ namespace Azure.ResourceManager.Monitor.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new LogProfileProperties();
-                }
-                return Properties.Categories;
+                _flattenedProperties ??= new LogProfileProperties();
+                return _flattenedProperties.Categories;
             }
         }
 
@@ -110,6 +129,10 @@ namespace Azure.ResourceManager.Monitor.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new LogProfileProperties();

@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.Network.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private LoadBalancerBackendAddressPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="LoadBalancerBackendAddress"/>. </summary>
         public LoadBalancerBackendAddress()
@@ -36,7 +38,22 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> Properties of load balancer backend address pool. </summary>
         [WirePath("properties")]
-        internal LoadBalancerBackendAddressPropertiesFormat Properties { get; set; }
+        internal LoadBalancerBackendAddressPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.InboundNatRulesPortMapping is not null && Optional.IsCollectionDefined(_flattenedProperties.InboundNatRulesPortMapping))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Name of the backend address. </summary>
         [WirePath("name")]
@@ -52,6 +69,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new LoadBalancerBackendAddressPropertiesFormat();
@@ -66,11 +87,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new LoadBalancerBackendAddressPropertiesFormat();
-                }
-                return Properties.InboundNatRulesPortMapping;
+                _flattenedProperties ??= new LoadBalancerBackendAddressPropertiesFormat();
+                return _flattenedProperties.InboundNatRulesPortMapping;
             }
         }
 
@@ -84,6 +102,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new LoadBalancerBackendAddressPropertiesFormat();
@@ -102,6 +124,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new LoadBalancerBackendAddressPropertiesFormat();
@@ -120,6 +146,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new LoadBalancerBackendAddressPropertiesFormat();
@@ -148,6 +178,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new LoadBalancerBackendAddressPropertiesFormat();

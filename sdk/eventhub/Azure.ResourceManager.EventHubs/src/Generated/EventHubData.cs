@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.EventHubs
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private EventhubProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="EventHubData"/>. </summary>
         public EventHubData()
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.EventHubs
 
         /// <summary> Properties supplied to the Create Or Update Event Hub operation. </summary>
         [WirePath("properties")]
-        internal EventhubProperties Properties { get; set; }
+        internal EventhubProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.PartitionIds is not null && Optional.IsCollectionDefined(_flattenedProperties.PartitionIds))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The geo-location where the resource lives. </summary>
         [WirePath("location")]
@@ -53,11 +70,8 @@ namespace Azure.ResourceManager.EventHubs
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new EventhubProperties();
-                }
-                return Properties.PartitionIds;
+                _flattenedProperties ??= new EventhubProperties();
+                return _flattenedProperties.PartitionIds;
             }
         }
 
@@ -91,6 +105,10 @@ namespace Azure.ResourceManager.EventHubs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EventhubProperties();
@@ -109,6 +127,10 @@ namespace Azure.ResourceManager.EventHubs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EventhubProperties();
@@ -127,6 +149,10 @@ namespace Azure.ResourceManager.EventHubs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EventhubProperties();
@@ -145,6 +171,10 @@ namespace Azure.ResourceManager.EventHubs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EventhubProperties();
@@ -173,6 +203,10 @@ namespace Azure.ResourceManager.EventHubs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EventhubProperties();
@@ -191,6 +225,10 @@ namespace Azure.ResourceManager.EventHubs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EventhubProperties();

@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.AppService
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private WorkflowVersionProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="WorkflowVersionData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -42,7 +44,22 @@ namespace Azure.ResourceManager.AppService
 
         /// <summary> The workflow version properties. </summary>
         [WirePath("properties")]
-        internal WorkflowVersionProperties Properties { get; set; }
+        internal WorkflowVersionProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Parameters is not null && Optional.IsCollectionDefined(_flattenedProperties.Parameters))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The provisioning state. </summary>
         [WirePath("properties.provisioningState")]
@@ -84,6 +101,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkflowVersionProperties();
@@ -122,6 +143,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkflowVersionProperties();
@@ -140,6 +165,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkflowVersionProperties();
@@ -168,6 +197,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkflowVersionProperties();
@@ -186,6 +219,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkflowVersionProperties();
@@ -200,11 +237,8 @@ namespace Azure.ResourceManager.AppService
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new WorkflowVersionProperties();
-                }
-                return Properties.Parameters;
+                _flattenedProperties ??= new WorkflowVersionProperties();
+                return _flattenedProperties.Parameters;
             }
         }
     }

@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.ApiManagement.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private EmailTemplateUpdateParameterProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ApiManagementEmailTemplateCreateOrUpdateContent"/>. </summary>
         public ApiManagementEmailTemplateCreateOrUpdateContent()
@@ -33,7 +35,22 @@ namespace Azure.ResourceManager.ApiManagement.Models
 
         /// <summary> Email Template Update contract properties. </summary>
         [WirePath("properties")]
-        internal EmailTemplateUpdateParameterProperties Properties { get; set; }
+        internal EmailTemplateUpdateParameterProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Parameters is not null && Optional.IsCollectionDefined(_flattenedProperties.Parameters))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Subject of the Template. </summary>
         [WirePath("properties.subject")]
@@ -45,6 +62,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EmailTemplateUpdateParameterProperties();
@@ -63,6 +84,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EmailTemplateUpdateParameterProperties();
@@ -81,6 +106,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EmailTemplateUpdateParameterProperties();
@@ -99,6 +128,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EmailTemplateUpdateParameterProperties();
@@ -113,11 +146,8 @@ namespace Azure.ResourceManager.ApiManagement.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new EmailTemplateUpdateParameterProperties();
-                }
-                return Properties.Parameters;
+                _flattenedProperties ??= new EmailTemplateUpdateParameterProperties();
+                return _flattenedProperties.Parameters;
             }
         }
     }

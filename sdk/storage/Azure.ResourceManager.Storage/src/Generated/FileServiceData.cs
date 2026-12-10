@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Storage
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private FileServicePropertiesProperties _flattenedFileServiceProperties;
+        private bool _hasFlattenedFileServiceProperties;
 
         /// <summary> Initializes a new instance of <see cref="FileServiceData"/>. </summary>
         public FileServiceData()
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.Storage
 
         /// <summary> The properties of File services in storage account. </summary>
         [WirePath("properties")]
-        internal FileServicePropertiesProperties FileServiceProperties { get; set; }
+        internal FileServicePropertiesProperties FileServiceProperties
+        {
+            get
+            {
+                if (_hasFlattenedFileServiceProperties || _flattenedFileServiceProperties is not null && _flattenedFileServiceProperties.CorsRules is not null && Optional.IsCollectionDefined(_flattenedFileServiceProperties.CorsRules))
+                {
+                    return _flattenedFileServiceProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedFileServiceProperties = value;
+                _hasFlattenedFileServiceProperties = value is not null;
+            }
+        }
 
         /// <summary> Sku name and tier. </summary>
         [WirePath("sku")]
@@ -57,6 +74,10 @@ namespace Azure.ResourceManager.Storage
             }
             set
             {
+                if (!_hasFlattenedFileServiceProperties && _flattenedFileServiceProperties is not null)
+                {
+                    _hasFlattenedFileServiceProperties = true;
+                }
                 if (FileServiceProperties is null)
                 {
                     FileServiceProperties = new FileServicePropertiesProperties();
@@ -75,6 +96,10 @@ namespace Azure.ResourceManager.Storage
             }
             set
             {
+                if (!_hasFlattenedFileServiceProperties && _flattenedFileServiceProperties is not null)
+                {
+                    _hasFlattenedFileServiceProperties = true;
+                }
                 if (FileServiceProperties is null)
                 {
                     FileServiceProperties = new FileServicePropertiesProperties();
@@ -89,11 +114,8 @@ namespace Azure.ResourceManager.Storage
         {
             get
             {
-                if (FileServiceProperties is null)
-                {
-                    FileServiceProperties = new FileServicePropertiesProperties();
-                }
-                return FileServiceProperties.CorsRules;
+                _flattenedFileServiceProperties ??= new FileServicePropertiesProperties();
+                return _flattenedFileServiceProperties.CorsRules;
             }
         }
     }

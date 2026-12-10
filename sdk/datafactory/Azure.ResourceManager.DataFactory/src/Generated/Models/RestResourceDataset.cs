@@ -15,6 +15,9 @@ namespace Azure.ResourceManager.DataFactory.Models
     /// <summary> A Rest service dataset. </summary>
     public partial class RestResourceDataset : DataFactoryDatasetProperties
     {
+        private RestResourceDatasetTypeProperties _flattenedTypeProperties;
+        private bool _hasFlattenedTypeProperties;
+
         /// <summary> Initializes a new instance of <see cref="RestResourceDataset"/>. </summary>
         /// <param name="linkedServiceName"> Linked service reference. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="linkedServiceName"/> is null. </exception>
@@ -41,7 +44,22 @@ namespace Azure.ResourceManager.DataFactory.Models
         }
 
         /// <summary> Properties specific to this dataset type. </summary>
-        internal RestResourceDatasetTypeProperties TypeProperties { get; set; }
+        internal RestResourceDatasetTypeProperties TypeProperties
+        {
+            get
+            {
+                if (_hasFlattenedTypeProperties || _flattenedTypeProperties is not null && (_flattenedTypeProperties.AdditionalHeaders is not null && Optional.IsCollectionDefined(_flattenedTypeProperties.AdditionalHeaders) || _flattenedTypeProperties.PaginationRules is not null && Optional.IsCollectionDefined(_flattenedTypeProperties.PaginationRules)))
+                {
+                    return _flattenedTypeProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedTypeProperties = value;
+                _hasFlattenedTypeProperties = value is not null;
+            }
+        }
 
         /// <summary> The relative URL to the resource that the RESTful API provides. Type: string (or Expression with resultType string). </summary>
         public DataFactoryElement<string> RelativeUri
@@ -52,6 +70,10 @@ namespace Azure.ResourceManager.DataFactory.Models
             }
             set
             {
+                if (!_hasFlattenedTypeProperties && _flattenedTypeProperties is not null)
+                {
+                    _hasFlattenedTypeProperties = true;
+                }
                 if (TypeProperties is null)
                 {
                     TypeProperties = new RestResourceDatasetTypeProperties();
@@ -69,6 +91,10 @@ namespace Azure.ResourceManager.DataFactory.Models
             }
             set
             {
+                if (!_hasFlattenedTypeProperties && _flattenedTypeProperties is not null)
+                {
+                    _hasFlattenedTypeProperties = true;
+                }
                 if (TypeProperties is null)
                 {
                     TypeProperties = new RestResourceDatasetTypeProperties();
@@ -86,6 +112,10 @@ namespace Azure.ResourceManager.DataFactory.Models
             }
             set
             {
+                if (!_hasFlattenedTypeProperties && _flattenedTypeProperties is not null)
+                {
+                    _hasFlattenedTypeProperties = true;
+                }
                 if (TypeProperties is null)
                 {
                     TypeProperties = new RestResourceDatasetTypeProperties();
@@ -99,11 +129,8 @@ namespace Azure.ResourceManager.DataFactory.Models
         {
             get
             {
-                if (TypeProperties is null)
-                {
-                    TypeProperties = new RestResourceDatasetTypeProperties();
-                }
-                return TypeProperties.AdditionalHeaders;
+                _flattenedTypeProperties ??= new RestResourceDatasetTypeProperties();
+                return _flattenedTypeProperties.AdditionalHeaders;
             }
         }
 
@@ -112,11 +139,8 @@ namespace Azure.ResourceManager.DataFactory.Models
         {
             get
             {
-                if (TypeProperties is null)
-                {
-                    TypeProperties = new RestResourceDatasetTypeProperties();
-                }
-                return TypeProperties.PaginationRules;
+                _flattenedTypeProperties ??= new RestResourceDatasetTypeProperties();
+                return _flattenedTypeProperties.PaginationRules;
             }
         }
     }

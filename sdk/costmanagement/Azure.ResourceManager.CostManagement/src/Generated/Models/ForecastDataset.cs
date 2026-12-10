@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.CostManagement.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ForecastDatasetConfiguration _flattenedConfiguration;
+        private bool _hasFlattenedConfiguration;
 
         /// <summary> Initializes a new instance of <see cref="ForecastDataset"/>. </summary>
         /// <param name="aggregation"> Dictionary of aggregation expression to use in the forecast. The key of each item in the dictionary is the alias for the aggregated column. forecast can have up to 2 aggregation clauses. </param>
@@ -46,7 +48,22 @@ namespace Azure.ResourceManager.CostManagement.Models
         public GranularityType? Granularity { get; set; }
 
         /// <summary> Has configuration information for the data in the export. The configuration will be ignored if aggregation and grouping are provided. </summary>
-        internal ForecastDatasetConfiguration Configuration { get; set; }
+        internal ForecastDatasetConfiguration Configuration
+        {
+            get
+            {
+                if (_hasFlattenedConfiguration || _flattenedConfiguration is not null && _flattenedConfiguration.Columns is not null && Optional.IsCollectionDefined(_flattenedConfiguration.Columns))
+                {
+                    return _flattenedConfiguration;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedConfiguration = value;
+                _hasFlattenedConfiguration = value is not null;
+            }
+        }
 
         /// <summary> Dictionary of aggregation expression to use in the forecast. The key of each item in the dictionary is the alias for the aggregated column. forecast can have up to 2 aggregation clauses. </summary>
         public IDictionary<string, ForecastAggregation> Aggregation { get; }
@@ -59,11 +76,8 @@ namespace Azure.ResourceManager.CostManagement.Models
         {
             get
             {
-                if (Configuration is null)
-                {
-                    Configuration = new ForecastDatasetConfiguration();
-                }
-                return Configuration.Columns;
+                _flattenedConfiguration ??= new ForecastDatasetConfiguration();
+                return _flattenedConfiguration.Columns;
             }
         }
     }

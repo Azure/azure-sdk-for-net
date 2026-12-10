@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Sql
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ManagedInstanceDtcProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ManagedInstanceDtcData"/>. </summary>
         public ManagedInstanceDtcData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.Sql
 
         /// <summary> Resource properties. </summary>
         [WirePath("properties")]
-        internal ManagedInstanceDtcProperties Properties { get; set; }
+        internal ManagedInstanceDtcProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.ExternalDnsSuffixSearchList is not null && Optional.IsCollectionDefined(_flattenedProperties.ExternalDnsSuffixSearchList))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Active status of managed instance DTC. </summary>
         [WirePath("properties.dtcEnabled")]
@@ -51,6 +68,10 @@ namespace Azure.ResourceManager.Sql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedInstanceDtcProperties();
@@ -69,6 +90,10 @@ namespace Azure.ResourceManager.Sql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedInstanceDtcProperties();
@@ -83,11 +108,8 @@ namespace Azure.ResourceManager.Sql
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ManagedInstanceDtcProperties();
-                }
-                return Properties.ExternalDnsSuffixSearchList;
+                _flattenedProperties ??= new ManagedInstanceDtcProperties();
+                return _flattenedProperties.ExternalDnsSuffixSearchList;
             }
         }
 
@@ -111,6 +133,10 @@ namespace Azure.ResourceManager.Sql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedInstanceDtcProperties();

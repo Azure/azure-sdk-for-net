@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.SecurityInsights.Models
     /// <summary> Represents a mail cluster entity. </summary>
     public partial class SecurityInsightsMailClusterEntity : SecurityInsightsEntity
     {
+        private MailClusterEntityProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="SecurityInsightsMailClusterEntity"/>. </summary>
         public SecurityInsightsMailClusterEntity() : base(SecurityInsightsEntityKind.MailCluster)
         {
@@ -36,7 +39,22 @@ namespace Azure.ResourceManager.SecurityInsights.Models
 
         /// <summary> Mail cluster entity properties. </summary>
         [WirePath("properties")]
-        internal MailClusterEntityProperties Properties { get; set; }
+        internal MailClusterEntityProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.AdditionalData is not null && Optional.IsCollectionDefined(_flattenedProperties.AdditionalData) || _flattenedProperties.NetworkMessageIds is not null && Optional.IsCollectionDefined(_flattenedProperties.NetworkMessageIds) || _flattenedProperties.Threats is not null && Optional.IsCollectionDefined(_flattenedProperties.Threats)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A bag of custom fields that should be part of the entity and will be presented to the user. </summary>
         [WirePath("properties.additionalData")]
@@ -44,11 +62,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MailClusterEntityProperties();
-                }
-                return Properties.AdditionalData;
+                _flattenedProperties ??= new MailClusterEntityProperties();
+                return _flattenedProperties.AdditionalData;
             }
         }
 
@@ -68,11 +83,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MailClusterEntityProperties();
-                }
-                return Properties.NetworkMessageIds;
+                _flattenedProperties ??= new MailClusterEntityProperties();
+                return _flattenedProperties.NetworkMessageIds;
             }
         }
 
@@ -112,11 +124,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MailClusterEntityProperties();
-                }
-                return Properties.Threats;
+                _flattenedProperties ??= new MailClusterEntityProperties();
+                return _flattenedProperties.Threats;
             }
         }
 

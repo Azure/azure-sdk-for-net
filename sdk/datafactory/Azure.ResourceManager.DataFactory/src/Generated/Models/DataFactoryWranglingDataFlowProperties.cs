@@ -7,12 +7,16 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.DataFactory;
 
 namespace Azure.ResourceManager.DataFactory.Models
 {
     /// <summary> Power Query data flow. </summary>
     public partial class DataFactoryWranglingDataFlowProperties : DataFactoryDataFlowProperties
     {
+        private PowerQueryTypeProperties _flattenedTypeProperties;
+        private bool _hasFlattenedTypeProperties;
+
         /// <summary> Initializes a new instance of <see cref="DataFactoryWranglingDataFlowProperties"/>. </summary>
         public DataFactoryWranglingDataFlowProperties() : base("WranglingDataFlow")
         {
@@ -31,18 +35,30 @@ namespace Azure.ResourceManager.DataFactory.Models
         }
 
         /// <summary> PowerQuery data flow type properties. </summary>
-        internal PowerQueryTypeProperties TypeProperties { get; set; }
+        internal PowerQueryTypeProperties TypeProperties
+        {
+            get
+            {
+                if (_hasFlattenedTypeProperties || _flattenedTypeProperties is not null && _flattenedTypeProperties.Sources is not null && Optional.IsCollectionDefined(_flattenedTypeProperties.Sources))
+                {
+                    return _flattenedTypeProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedTypeProperties = value;
+                _hasFlattenedTypeProperties = value is not null;
+            }
+        }
 
         /// <summary> List of sources in Power Query. </summary>
         public IList<PowerQuerySource> Sources
         {
             get
             {
-                if (TypeProperties is null)
-                {
-                    TypeProperties = new PowerQueryTypeProperties();
-                }
-                return TypeProperties.Sources;
+                _flattenedTypeProperties ??= new PowerQueryTypeProperties();
+                return _flattenedTypeProperties.Sources;
             }
         }
 
@@ -55,6 +71,10 @@ namespace Azure.ResourceManager.DataFactory.Models
             }
             set
             {
+                if (!_hasFlattenedTypeProperties && _flattenedTypeProperties is not null)
+                {
+                    _hasFlattenedTypeProperties = true;
+                }
                 if (TypeProperties is null)
                 {
                     TypeProperties = new PowerQueryTypeProperties();
@@ -72,6 +92,10 @@ namespace Azure.ResourceManager.DataFactory.Models
             }
             set
             {
+                if (!_hasFlattenedTypeProperties && _flattenedTypeProperties is not null)
+                {
+                    _hasFlattenedTypeProperties = true;
+                }
                 if (TypeProperties is null)
                 {
                     TypeProperties = new PowerQueryTypeProperties();

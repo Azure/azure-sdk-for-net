@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.CosmosDB.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private FleetspaceProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="CosmosDBFleetspacePatch"/>. </summary>
         public CosmosDBFleetspacePatch()
@@ -34,7 +36,22 @@ namespace Azure.ResourceManager.CosmosDB.Models
 
         /// <summary> Properties of the fleetspace. </summary>
         [WirePath("properties")]
-        internal FleetspaceProperties Properties { get; set; }
+        internal FleetspaceProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.DataRegions is not null && Optional.IsCollectionDefined(_flattenedProperties.DataRegions))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The kind of API this fleetspace belongs to. Acceptable values: 'NoSQL'. </summary>
         [WirePath("properties.fleetspaceApiKind")]
@@ -46,6 +63,10 @@ namespace Azure.ResourceManager.CosmosDB.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FleetspaceProperties();
@@ -64,6 +85,10 @@ namespace Azure.ResourceManager.CosmosDB.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FleetspaceProperties();
@@ -78,11 +103,8 @@ namespace Azure.ResourceManager.CosmosDB.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new FleetspaceProperties();
-                }
-                return Properties.DataRegions;
+                _flattenedProperties ??= new FleetspaceProperties();
+                return _flattenedProperties.DataRegions;
             }
         }
 
@@ -96,6 +118,10 @@ namespace Azure.ResourceManager.CosmosDB.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FleetspaceProperties();

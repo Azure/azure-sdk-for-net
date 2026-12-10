@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Peering
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private PeeringProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="PeeringData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -52,7 +54,22 @@ namespace Azure.ResourceManager.Peering
         }
 
         /// <summary> The properties that define a peering. </summary>
-        internal PeeringProperties Properties { get; set; }
+        internal PeeringProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.ConnectivityProbes is not null && Optional.IsCollectionDefined(_flattenedProperties.ConnectivityProbes))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The SKU that defines the tier and kind of the peering. </summary>
         public PeeringSku Sku { get; set; }
@@ -69,6 +86,10 @@ namespace Azure.ResourceManager.Peering
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PeeringProperties();
@@ -86,6 +107,10 @@ namespace Azure.ResourceManager.Peering
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PeeringProperties();
@@ -99,11 +124,8 @@ namespace Azure.ResourceManager.Peering
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PeeringProperties();
-                }
-                return Properties.ConnectivityProbes;
+                _flattenedProperties ??= new PeeringProperties();
+                return _flattenedProperties.ConnectivityProbes;
             }
         }
 
@@ -116,6 +138,10 @@ namespace Azure.ResourceManager.Peering
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PeeringProperties();

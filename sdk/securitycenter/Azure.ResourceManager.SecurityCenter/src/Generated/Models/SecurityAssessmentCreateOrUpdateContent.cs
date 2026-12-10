@@ -9,6 +9,7 @@ using System;
 using System.Collections.Generic;
 using Azure.Core;
 using Azure.ResourceManager.Models;
+using Azure.ResourceManager.SecurityCenter;
 
 namespace Azure.ResourceManager.SecurityCenter.Models
 {
@@ -17,6 +18,8 @@ namespace Azure.ResourceManager.SecurityCenter.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private SecurityAssessmentProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SecurityAssessmentCreateOrUpdateContent"/>. </summary>
         public SecurityAssessmentCreateOrUpdateContent()
@@ -37,7 +40,22 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         }
 
         /// <summary> Describes properties of an assessment. </summary>
-        internal SecurityAssessmentProperties Properties { get; set; }
+        internal SecurityAssessmentProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.AdditionalData is not null && Optional.IsCollectionDefined(_flattenedProperties.AdditionalData))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> External model of risk result. </summary>
         public SecurityAssessmentPropertiesBaseRisk Risk
@@ -48,6 +66,10 @@ namespace Azure.ResourceManager.SecurityCenter.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityAssessmentProperties();
@@ -65,6 +87,10 @@ namespace Azure.ResourceManager.SecurityCenter.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityAssessmentProperties();
@@ -87,11 +113,8 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SecurityAssessmentProperties();
-                }
-                return Properties.AdditionalData;
+                _flattenedProperties ??= new SecurityAssessmentProperties();
+                return _flattenedProperties.AdditionalData;
             }
         }
 
@@ -104,6 +127,10 @@ namespace Azure.ResourceManager.SecurityCenter.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityAssessmentProperties();
@@ -121,6 +148,10 @@ namespace Azure.ResourceManager.SecurityCenter.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityAssessmentProperties();

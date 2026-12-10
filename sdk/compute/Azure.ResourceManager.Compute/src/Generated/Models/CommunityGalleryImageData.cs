@@ -15,6 +15,9 @@ namespace Azure.ResourceManager.Compute
     /// <summary> Specifies information about the gallery image definition that you want to create or update. </summary>
     public partial class CommunityGalleryImageData : PirCommunityGalleryResourceData
     {
+        private CommunityGalleryImageProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="CommunityGalleryImageData"/>. </summary>
         internal CommunityGalleryImageData()
         {
@@ -33,7 +36,22 @@ namespace Azure.ResourceManager.Compute
         }
 
         /// <summary> Describes the properties of a gallery image definition. </summary>
-        internal CommunityGalleryImageProperties Properties { get; }
+        internal CommunityGalleryImageProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Features is not null && Optional.IsCollectionDefined(_flattenedProperties.Features) || _flattenedProperties.ArtifactTags is not null && Optional.IsCollectionDefined(_flattenedProperties.ArtifactTags) || _flattenedProperties.DisallowedDiskTypes is not null && Optional.IsCollectionDefined(_flattenedProperties.DisallowedDiskTypes)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> This property allows you to specify the type of the OS that is included in the disk when creating a VM from a managed image. Possible values are: <b>Windows,</b> <b>Linux.</b>. </summary>
         public SupportedOperatingSystemType? OSType
@@ -139,7 +157,8 @@ namespace Azure.ResourceManager.Compute
         {
             get
             {
-                return Properties is null ? default : Properties.DisallowedDiskTypes;
+                _flattenedProperties ??= new CommunityGalleryImageProperties();
+                return _flattenedProperties.DisallowedDiskTypes;
             }
         }
     }

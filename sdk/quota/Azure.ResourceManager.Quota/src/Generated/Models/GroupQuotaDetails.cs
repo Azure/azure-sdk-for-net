@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.Quota.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AllocatedQuotaToSubscriptionList _flattenedAllocatedToSubscriptions;
+        private bool _hasFlattenedAllocatedToSubscriptions;
 
         /// <summary> Initializes a new instance of <see cref="GroupQuotaDetails"/>. </summary>
         public GroupQuotaDetails()
@@ -69,7 +71,22 @@ namespace Azure.ResourceManager.Quota.Models
 
         /// <summary> Quota allocated to subscriptions. </summary>
         [WirePath("allocatedToSubscriptions")]
-        internal AllocatedQuotaToSubscriptionList AllocatedToSubscriptions { get; }
+        internal AllocatedQuotaToSubscriptionList AllocatedToSubscriptions
+        {
+            get
+            {
+                if (_hasFlattenedAllocatedToSubscriptions || _flattenedAllocatedToSubscriptions is not null && _flattenedAllocatedToSubscriptions.Value is not null && Optional.IsCollectionDefined(_flattenedAllocatedToSubscriptions.Value))
+                {
+                    return _flattenedAllocatedToSubscriptions;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedAllocatedToSubscriptions = value;
+                _hasFlattenedAllocatedToSubscriptions = value is not null;
+            }
+        }
 
         /// <summary> Resource name. </summary>
         [WirePath("name.value")]
@@ -97,7 +114,8 @@ namespace Azure.ResourceManager.Quota.Models
         {
             get
             {
-                return AllocatedToSubscriptions is null ? default : AllocatedToSubscriptions.Value;
+                _flattenedAllocatedToSubscriptions ??= new AllocatedQuotaToSubscriptionList();
+                return _flattenedAllocatedToSubscriptions.Value;
             }
         }
     }

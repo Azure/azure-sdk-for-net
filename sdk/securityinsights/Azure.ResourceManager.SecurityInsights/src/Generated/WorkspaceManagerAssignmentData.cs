@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.SecurityInsights
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private WorkspaceManagerAssignmentProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="WorkspaceManagerAssignmentData"/>. </summary>
         public WorkspaceManagerAssignmentData()
@@ -42,7 +44,22 @@ namespace Azure.ResourceManager.SecurityInsights
 
         /// <summary> The workspace manager assignment object. </summary>
         [WirePath("properties")]
-        internal WorkspaceManagerAssignmentProperties Properties { get; set; }
+        internal WorkspaceManagerAssignmentProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Items is not null && Optional.IsCollectionDefined(_flattenedProperties.Items))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Resource Etag. </summary>
         [WirePath("etag")]
@@ -58,6 +75,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkspaceManagerAssignmentProperties();
@@ -92,11 +113,8 @@ namespace Azure.ResourceManager.SecurityInsights
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new WorkspaceManagerAssignmentProperties();
-                }
-                return Properties.Items;
+                _flattenedProperties ??= new WorkspaceManagerAssignmentProperties();
+                return _flattenedProperties.Items;
             }
         }
     }

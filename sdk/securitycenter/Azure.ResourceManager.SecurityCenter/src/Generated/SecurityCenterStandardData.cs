@@ -21,6 +21,8 @@ namespace Azure.ResourceManager.SecurityCenter
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
         private AzureLocation? _location;
         private bool _locationIsDefined;
+        private StandardProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SecurityCenterStandardData"/>. </summary>
         public SecurityCenterStandardData()
@@ -50,7 +52,22 @@ namespace Azure.ResourceManager.SecurityCenter
         }
 
         /// <summary> Properties of a security standard. </summary>
-        internal StandardProperties Properties { get; set; }
+        internal StandardProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Components is not null && Optional.IsCollectionDefined(_flattenedProperties.Components) || _flattenedProperties.SupportedClouds is not null && Optional.IsCollectionDefined(_flattenedProperties.SupportedClouds)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Resource tags. </summary>
         public IDictionary<string, string> Tags { get; }
@@ -84,6 +101,10 @@ namespace Azure.ResourceManager.SecurityCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new StandardProperties();
@@ -110,6 +131,10 @@ namespace Azure.ResourceManager.SecurityCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new StandardProperties();
@@ -127,6 +152,10 @@ namespace Azure.ResourceManager.SecurityCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new StandardProperties();
@@ -140,11 +169,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new StandardProperties();
-                }
-                return Properties.Components;
+                _flattenedProperties ??= new StandardProperties();
+                return _flattenedProperties.Components;
             }
         }
 
@@ -153,11 +179,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new StandardProperties();
-                }
-                return Properties.SupportedClouds;
+                _flattenedProperties ??= new StandardProperties();
+                return _flattenedProperties.SupportedClouds;
             }
         }
     }

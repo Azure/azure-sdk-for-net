@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.ManagedServiceIdentities.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AssignmentRestrictions _flattenedAssignmentRestrictions;
+        private bool _hasFlattenedAssignmentRestrictions;
 
         /// <summary> Initializes a new instance of <see cref="UserAssignedIdentityProperties"/>. </summary>
         public UserAssignedIdentityProperties()
@@ -57,7 +59,22 @@ namespace Azure.ResourceManager.ManagedServiceIdentities.Models
 
         /// <summary> Restrictions on which resource providers this identity can be assigned to. </summary>
         [WirePath("assignmentRestrictions")]
-        internal AssignmentRestrictions AssignmentRestrictions { get; set; }
+        internal AssignmentRestrictions AssignmentRestrictions
+        {
+            get
+            {
+                if (_hasFlattenedAssignmentRestrictions || _flattenedAssignmentRestrictions is not null && _flattenedAssignmentRestrictions.Providers is not null && Optional.IsCollectionDefined(_flattenedAssignmentRestrictions.Providers))
+                {
+                    return _flattenedAssignmentRestrictions;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedAssignmentRestrictions = value;
+                _hasFlattenedAssignmentRestrictions = value is not null;
+            }
+        }
 
         /// <summary> List of resource providers or resource providers with resource types that this identity can be assigned to (case-insensitive). Examples: 'Microsoft.Compute', 'Microsoft.Storage/Accounts', 'Microsoft.Network/VirtualNetworks'. </summary>
         [WirePath("assignmentRestrictions.providers")]
@@ -65,11 +82,8 @@ namespace Azure.ResourceManager.ManagedServiceIdentities.Models
         {
             get
             {
-                if (AssignmentRestrictions is null)
-                {
-                    AssignmentRestrictions = new AssignmentRestrictions();
-                }
-                return AssignmentRestrictions.Providers;
+                _flattenedAssignmentRestrictions ??= new AssignmentRestrictions();
+                return _flattenedAssignmentRestrictions.Providers;
             }
         }
     }

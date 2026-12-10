@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.Sql.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DatabaseUpdateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SqlDatabasePatch"/>. </summary>
         public SqlDatabasePatch()
@@ -49,7 +51,22 @@ namespace Azure.ResourceManager.Sql.Models
 
         /// <summary> Resource properties. </summary>
         [WirePath("properties")]
-        internal DatabaseUpdateProperties Properties { get; set; }
+        internal DatabaseUpdateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Keys is not null && Optional.IsCollectionDefined(_flattenedProperties.Keys))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Resource tags. </summary>
         [WirePath("tags")]
@@ -75,6 +92,10 @@ namespace Azure.ResourceManager.Sql.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseUpdateProperties();
@@ -93,6 +114,10 @@ namespace Azure.ResourceManager.Sql.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseUpdateProperties();
@@ -111,6 +136,10 @@ namespace Azure.ResourceManager.Sql.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseUpdateProperties();
@@ -129,6 +158,10 @@ namespace Azure.ResourceManager.Sql.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseUpdateProperties();
@@ -147,6 +180,10 @@ namespace Azure.ResourceManager.Sql.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseUpdateProperties();
@@ -165,6 +202,10 @@ namespace Azure.ResourceManager.Sql.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseUpdateProperties();
@@ -253,6 +294,10 @@ namespace Azure.ResourceManager.Sql.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseUpdateProperties();
@@ -271,6 +316,10 @@ namespace Azure.ResourceManager.Sql.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseUpdateProperties();
@@ -289,6 +338,10 @@ namespace Azure.ResourceManager.Sql.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseUpdateProperties();
@@ -307,6 +360,10 @@ namespace Azure.ResourceManager.Sql.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseUpdateProperties();
@@ -325,6 +382,10 @@ namespace Azure.ResourceManager.Sql.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseUpdateProperties();
@@ -343,6 +404,10 @@ namespace Azure.ResourceManager.Sql.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseUpdateProperties();
@@ -361,6 +426,10 @@ namespace Azure.ResourceManager.Sql.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseUpdateProperties();
@@ -379,6 +448,10 @@ namespace Azure.ResourceManager.Sql.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseUpdateProperties();
@@ -397,6 +470,10 @@ namespace Azure.ResourceManager.Sql.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseUpdateProperties();
@@ -435,6 +512,10 @@ namespace Azure.ResourceManager.Sql.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseUpdateProperties();
@@ -453,6 +534,10 @@ namespace Azure.ResourceManager.Sql.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseUpdateProperties();
@@ -471,6 +556,10 @@ namespace Azure.ResourceManager.Sql.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseUpdateProperties();
@@ -499,6 +588,10 @@ namespace Azure.ResourceManager.Sql.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseUpdateProperties();
@@ -527,6 +620,10 @@ namespace Azure.ResourceManager.Sql.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseUpdateProperties();
@@ -545,6 +642,10 @@ namespace Azure.ResourceManager.Sql.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseUpdateProperties();
@@ -583,6 +684,10 @@ namespace Azure.ResourceManager.Sql.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseUpdateProperties();
@@ -601,6 +706,10 @@ namespace Azure.ResourceManager.Sql.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseUpdateProperties();
@@ -629,6 +738,10 @@ namespace Azure.ResourceManager.Sql.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseUpdateProperties();
@@ -643,11 +756,8 @@ namespace Azure.ResourceManager.Sql.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DatabaseUpdateProperties();
-                }
-                return Properties.Keys;
+                _flattenedProperties ??= new DatabaseUpdateProperties();
+                return _flattenedProperties.Keys;
             }
         }
 
@@ -661,6 +771,10 @@ namespace Azure.ResourceManager.Sql.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseUpdateProperties();
@@ -679,6 +793,10 @@ namespace Azure.ResourceManager.Sql.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseUpdateProperties();
@@ -697,6 +815,10 @@ namespace Azure.ResourceManager.Sql.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseUpdateProperties();
@@ -719,6 +841,10 @@ namespace Azure.ResourceManager.Sql.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseUpdateProperties();
@@ -742,6 +868,10 @@ namespace Azure.ResourceManager.Sql.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseUpdateProperties();
@@ -765,6 +895,10 @@ namespace Azure.ResourceManager.Sql.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseUpdateProperties();
@@ -783,6 +917,10 @@ namespace Azure.ResourceManager.Sql.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseUpdateProperties();

@@ -21,6 +21,9 @@ namespace Azure.ResourceManager.CognitiveServices.Models
     /// </summary>
     public partial class CustomKeysConnectionProperties : CognitiveServicesConnectionProperties
     {
+        private CustomKeys _flattenedCredentials;
+        private bool _hasFlattenedCredentials;
+
         /// <summary> Initializes a new instance of <see cref="CustomKeysConnectionProperties"/>. </summary>
         public CustomKeysConnectionProperties() : base(ConnectionAuthType.CustomKeys)
         {
@@ -49,7 +52,22 @@ namespace Azure.ResourceManager.CognitiveServices.Models
 
         /// <summary> Custom Keys credential object. </summary>
         [WirePath("credentials")]
-        internal CustomKeys Credentials { get; set; }
+        internal CustomKeys Credentials
+        {
+            get
+            {
+                if (_hasFlattenedCredentials || _flattenedCredentials is not null && _flattenedCredentials.Keys is not null && Optional.IsCollectionDefined(_flattenedCredentials.Keys))
+                {
+                    return _flattenedCredentials;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedCredentials = value;
+                _hasFlattenedCredentials = value is not null;
+            }
+        }
 
         /// <summary> Dictionary of &lt;string&gt;. </summary>
         [WirePath("credentials.keys")]
@@ -57,11 +75,8 @@ namespace Azure.ResourceManager.CognitiveServices.Models
         {
             get
             {
-                if (Credentials is null)
-                {
-                    Credentials = new CustomKeys();
-                }
-                return Credentials.Keys;
+                _flattenedCredentials ??= new CustomKeys();
+                return _flattenedCredentials.Keys;
             }
         }
     }

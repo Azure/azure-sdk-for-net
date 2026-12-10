@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.DeviceRegistry;
 
 namespace Azure.ResourceManager.DeviceRegistry.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DeviceStatusEndpoints _flattenedEndpoints;
+        private bool _hasFlattenedEndpoints;
 
         /// <summary> Initializes a new instance of <see cref="DeviceStatus"/>. </summary>
         internal DeviceStatus()
@@ -36,14 +39,30 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         public DeviceRegistryStatusConfig Config { get; }
 
         /// <summary> Defines the device status for inbound/outbound endpoints. </summary>
-        internal DeviceStatusEndpoints Endpoints { get; }
+        internal DeviceStatusEndpoints Endpoints
+        {
+            get
+            {
+                if (_hasFlattenedEndpoints || _flattenedEndpoints is not null && _flattenedEndpoints.Inbound is not null && Optional.IsCollectionDefined(_flattenedEndpoints.Inbound))
+                {
+                    return _flattenedEndpoints;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedEndpoints = value;
+                _hasFlattenedEndpoints = value is not null;
+            }
+        }
 
         /// <summary> KeyValue pair representing status of inbound endpoints. </summary>
         public IReadOnlyDictionary<string, DeviceStatusEndpoint> EndpointsInbound
         {
             get
             {
-                return Endpoints is null ? default : Endpoints.Inbound;
+                _flattenedEndpoints ??= new DeviceStatusEndpoints();
+                return _flattenedEndpoints.Inbound;
             }
         }
     }

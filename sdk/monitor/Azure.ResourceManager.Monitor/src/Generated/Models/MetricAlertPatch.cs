@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Monitor.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private MetricAlertPropertiesPatch _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="MetricAlertPatch"/>. </summary>
         public MetricAlertPatch()
@@ -45,7 +47,22 @@ namespace Azure.ResourceManager.Monitor.Models
         public ManagedServiceIdentity Identity { get; set; }
 
         /// <summary> The alert rule properties of the resource. </summary>
-        internal MetricAlertPropertiesPatch Properties { get; set; }
+        internal MetricAlertPropertiesPatch Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Scopes is not null && Optional.IsCollectionDefined(_flattenedProperties.Scopes) || _flattenedProperties.Actions is not null && Optional.IsCollectionDefined(_flattenedProperties.Actions) || _flattenedProperties.CustomProperties is not null && Optional.IsCollectionDefined(_flattenedProperties.CustomProperties) || _flattenedProperties.ActionProperties is not null && Optional.IsCollectionDefined(_flattenedProperties.ActionProperties)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The description of the metric alert that will be included in the alert email. </summary>
         public string Description
@@ -56,6 +73,10 @@ namespace Azure.ResourceManager.Monitor.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MetricAlertPropertiesPatch();
@@ -73,6 +94,10 @@ namespace Azure.ResourceManager.Monitor.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MetricAlertPropertiesPatch();
@@ -90,6 +115,10 @@ namespace Azure.ResourceManager.Monitor.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MetricAlertPropertiesPatch();
@@ -103,11 +132,8 @@ namespace Azure.ResourceManager.Monitor.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MetricAlertPropertiesPatch();
-                }
-                return Properties.Scopes;
+                _flattenedProperties ??= new MetricAlertPropertiesPatch();
+                return _flattenedProperties.Scopes;
             }
         }
 
@@ -120,6 +146,10 @@ namespace Azure.ResourceManager.Monitor.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MetricAlertPropertiesPatch();
@@ -137,6 +167,10 @@ namespace Azure.ResourceManager.Monitor.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MetricAlertPropertiesPatch();
@@ -154,6 +188,10 @@ namespace Azure.ResourceManager.Monitor.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MetricAlertPropertiesPatch();
@@ -171,6 +209,10 @@ namespace Azure.ResourceManager.Monitor.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MetricAlertPropertiesPatch();
@@ -188,6 +230,10 @@ namespace Azure.ResourceManager.Monitor.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MetricAlertPropertiesPatch();
@@ -205,6 +251,10 @@ namespace Azure.ResourceManager.Monitor.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MetricAlertPropertiesPatch();
@@ -222,6 +272,10 @@ namespace Azure.ResourceManager.Monitor.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MetricAlertPropertiesPatch();
@@ -235,11 +289,8 @@ namespace Azure.ResourceManager.Monitor.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MetricAlertPropertiesPatch();
-                }
-                return Properties.Actions;
+                _flattenedProperties ??= new MetricAlertPropertiesPatch();
+                return _flattenedProperties.Actions;
             }
         }
 
@@ -266,11 +317,8 @@ namespace Azure.ResourceManager.Monitor.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MetricAlertPropertiesPatch();
-                }
-                return Properties.CustomProperties;
+                _flattenedProperties ??= new MetricAlertPropertiesPatch();
+                return _flattenedProperties.CustomProperties;
             }
         }
 
@@ -279,11 +327,8 @@ namespace Azure.ResourceManager.Monitor.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MetricAlertPropertiesPatch();
-                }
-                return Properties.ActionProperties;
+                _flattenedProperties ??= new MetricAlertPropertiesPatch();
+                return _flattenedProperties.ActionProperties;
             }
         }
     }

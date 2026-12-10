@@ -20,6 +20,8 @@ namespace Azure.ResourceManager.NetworkFunction
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AzureTrafficCollectorPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="AzureTrafficCollectorData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -45,7 +47,22 @@ namespace Azure.ResourceManager.NetworkFunction
         }
 
         /// <summary> Properties of the Azure Traffic Collector. </summary>
-        internal AzureTrafficCollectorPropertiesFormat Properties { get; set; }
+        internal AzureTrafficCollectorPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.CollectorPolicies is not null && Optional.IsCollectionDefined(_flattenedProperties.CollectorPolicies))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         public ETag? ETag { get; }
@@ -55,11 +72,8 @@ namespace Azure.ResourceManager.NetworkFunction
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AzureTrafficCollectorPropertiesFormat();
-                }
-                return Properties.CollectorPolicies;
+                _flattenedProperties ??= new AzureTrafficCollectorPropertiesFormat();
+                return _flattenedProperties.CollectorPolicies;
             }
         }
 

@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.DataBox;
 
 namespace Azure.ResourceManager.DataBox.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.DataBox.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ValidationResponseProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="DataBoxValidationResult"/>. </summary>
         internal DataBoxValidationResult()
@@ -31,7 +34,22 @@ namespace Azure.ResourceManager.DataBox.Models
         }
 
         /// <summary> Properties of pre job creation validation response. </summary>
-        internal ValidationResponseProperties Properties { get; }
+        internal ValidationResponseProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.IndividualResponseDetails is not null && Optional.IsCollectionDefined(_flattenedProperties.IndividualResponseDetails))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Overall validation status. </summary>
         public OverallValidationStatus? Status
@@ -47,7 +65,8 @@ namespace Azure.ResourceManager.DataBox.Models
         {
             get
             {
-                return Properties is null ? default : Properties.IndividualResponseDetails;
+                _flattenedProperties ??= new ValidationResponseProperties();
+                return _flattenedProperties.IndividualResponseDetails;
             }
         }
     }

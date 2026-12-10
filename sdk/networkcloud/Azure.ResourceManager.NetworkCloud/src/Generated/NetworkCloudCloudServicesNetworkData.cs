@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.NetworkCloud
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private CloudServicesNetworkProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="NetworkCloudCloudServicesNetworkData"/>. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -40,7 +42,22 @@ namespace Azure.ResourceManager.NetworkCloud
         }
 
         /// <summary> The list of the resource properties. </summary>
-        internal CloudServicesNetworkProperties Properties { get; set; }
+        internal CloudServicesNetworkProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.AdditionalEgressEndpoints is not null && Optional.IsCollectionDefined(_flattenedProperties.AdditionalEgressEndpoints) || _flattenedProperties.AssociatedResourceIds is not null && Optional.IsCollectionDefined(_flattenedProperties.AssociatedResourceIds) || _flattenedProperties.EnabledEgressEndpoints is not null && Optional.IsCollectionDefined(_flattenedProperties.EnabledEgressEndpoints) || _flattenedProperties.HybridAksClustersAssociatedIds is not null && Optional.IsCollectionDefined(_flattenedProperties.HybridAksClustersAssociatedIds) || _flattenedProperties.VirtualMachinesAssociatedIds is not null && Optional.IsCollectionDefined(_flattenedProperties.VirtualMachinesAssociatedIds)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </summary>
         public ETag? ETag { get; }
@@ -50,11 +67,8 @@ namespace Azure.ResourceManager.NetworkCloud
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CloudServicesNetworkProperties();
-                }
-                return Properties.AdditionalEgressEndpoints;
+                _flattenedProperties ??= new CloudServicesNetworkProperties();
+                return _flattenedProperties.AdditionalEgressEndpoints;
             }
         }
 
@@ -67,6 +81,10 @@ namespace Azure.ResourceManager.NetworkCloud
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CloudServicesNetworkProperties();
@@ -84,6 +102,10 @@ namespace Azure.ResourceManager.NetworkCloud
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CloudServicesNetworkProperties();
@@ -97,11 +119,8 @@ namespace Azure.ResourceManager.NetworkCloud
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CloudServicesNetworkProperties();
-                }
-                return Properties.AssociatedResourceIds;
+                _flattenedProperties ??= new CloudServicesNetworkProperties();
+                return _flattenedProperties.AssociatedResourceIds;
             }
         }
 
@@ -137,11 +156,8 @@ namespace Azure.ResourceManager.NetworkCloud
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CloudServicesNetworkProperties();
-                }
-                return Properties.EnabledEgressEndpoints;
+                _flattenedProperties ??= new CloudServicesNetworkProperties();
+                return _flattenedProperties.EnabledEgressEndpoints;
             }
         }
 
@@ -150,11 +166,8 @@ namespace Azure.ResourceManager.NetworkCloud
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CloudServicesNetworkProperties();
-                }
-                return Properties.HybridAksClustersAssociatedIds;
+                _flattenedProperties ??= new CloudServicesNetworkProperties();
+                return _flattenedProperties.HybridAksClustersAssociatedIds;
             }
         }
 
@@ -181,11 +194,8 @@ namespace Azure.ResourceManager.NetworkCloud
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CloudServicesNetworkProperties();
-                }
-                return Properties.VirtualMachinesAssociatedIds;
+                _flattenedProperties ??= new CloudServicesNetworkProperties();
+                return _flattenedProperties.VirtualMachinesAssociatedIds;
             }
         }
 

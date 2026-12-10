@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.DataFactory;
 
 namespace Azure.ResourceManager.DataFactory.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.DataFactory.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private MapperTableProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="MapperTable"/>. </summary>
         public MapperTable()
@@ -36,18 +39,30 @@ namespace Azure.ResourceManager.DataFactory.Models
         public string Name { get; set; }
 
         /// <summary> Table properties. </summary>
-        internal MapperTableProperties Properties { get; set; }
+        internal MapperTableProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Schema is not null && Optional.IsCollectionDefined(_flattenedProperties.Schema) || _flattenedProperties.DslConnectorProperties is not null && Optional.IsCollectionDefined(_flattenedProperties.DslConnectorProperties)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> List of columns for the source table. </summary>
         public IList<MapperTableSchema> Schema
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MapperTableProperties();
-                }
-                return Properties.Schema;
+                _flattenedProperties ??= new MapperTableProperties();
+                return _flattenedProperties.Schema;
             }
         }
 
@@ -56,11 +71,8 @@ namespace Azure.ResourceManager.DataFactory.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MapperTableProperties();
-                }
-                return Properties.DslConnectorProperties;
+                _flattenedProperties ??= new MapperTableProperties();
+                return _flattenedProperties.DslConnectorProperties;
             }
         }
     }

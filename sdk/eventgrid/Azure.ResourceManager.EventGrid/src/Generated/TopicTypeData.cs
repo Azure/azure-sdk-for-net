@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.EventGrid
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private TopicTypeProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="TopicTypeData"/>. </summary>
         public TopicTypeData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.EventGrid
 
         /// <summary> Properties of the topic type info. </summary>
         [WirePath("properties")]
-        internal TopicTypeProperties Properties { get; set; }
+        internal TopicTypeProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.SupportedLocations is not null && Optional.IsCollectionDefined(_flattenedProperties.SupportedLocations) || _flattenedProperties.SupportedScopesForSource is not null && Optional.IsCollectionDefined(_flattenedProperties.SupportedScopesForSource) || _flattenedProperties.AdditionalEnforcedPermissions is not null && Optional.IsCollectionDefined(_flattenedProperties.AdditionalEnforcedPermissions)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Namespace of the provider of the topic type. </summary>
         [WirePath("properties.provider")]
@@ -51,6 +68,10 @@ namespace Azure.ResourceManager.EventGrid
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new TopicTypeProperties();
@@ -69,6 +90,10 @@ namespace Azure.ResourceManager.EventGrid
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new TopicTypeProperties();
@@ -87,6 +112,10 @@ namespace Azure.ResourceManager.EventGrid
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new TopicTypeProperties();
@@ -105,6 +134,10 @@ namespace Azure.ResourceManager.EventGrid
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new TopicTypeProperties();
@@ -123,6 +156,10 @@ namespace Azure.ResourceManager.EventGrid
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new TopicTypeProperties();
@@ -137,11 +174,8 @@ namespace Azure.ResourceManager.EventGrid
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new TopicTypeProperties();
-                }
-                return Properties.SupportedLocations;
+                _flattenedProperties ??= new TopicTypeProperties();
+                return _flattenedProperties.SupportedLocations;
             }
         }
 
@@ -155,6 +189,10 @@ namespace Azure.ResourceManager.EventGrid
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new TopicTypeProperties();
@@ -169,11 +207,8 @@ namespace Azure.ResourceManager.EventGrid
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new TopicTypeProperties();
-                }
-                return Properties.SupportedScopesForSource;
+                _flattenedProperties ??= new TopicTypeProperties();
+                return _flattenedProperties.SupportedScopesForSource;
             }
         }
 
@@ -187,6 +222,10 @@ namespace Azure.ResourceManager.EventGrid
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new TopicTypeProperties();
@@ -201,11 +240,8 @@ namespace Azure.ResourceManager.EventGrid
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new TopicTypeProperties();
-                }
-                return Properties.AdditionalEnforcedPermissions;
+                _flattenedProperties ??= new TopicTypeProperties();
+                return _flattenedProperties.AdditionalEnforcedPermissions;
             }
         }
     }

@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.Network.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private VirtualApplianceNetworkInterfaceConfigurationProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="VirtualApplianceNetworkInterfaceConfiguration"/>. </summary>
         public VirtualApplianceNetworkInterfaceConfiguration()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> Represents a single NIC configuration properties. </summary>
         [WirePath("properties")]
-        internal VirtualApplianceNetworkInterfaceConfigurationProperties Properties { get; set; }
+        internal VirtualApplianceNetworkInterfaceConfigurationProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.VirtualApplianceNetworkInterfaceIPConfigurations is not null && Optional.IsCollectionDefined(_flattenedProperties.VirtualApplianceNetworkInterfaceIPConfigurations))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Gets the VirtualApplianceNetworkInterfaceIPConfigurations. </summary>
         [WirePath("properties.ipConfigurations")]
@@ -47,11 +64,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VirtualApplianceNetworkInterfaceConfigurationProperties();
-                }
-                return Properties.VirtualApplianceNetworkInterfaceIPConfigurations;
+                _flattenedProperties ??= new VirtualApplianceNetworkInterfaceConfigurationProperties();
+                return _flattenedProperties.VirtualApplianceNetworkInterfaceIPConfigurations;
             }
         }
     }

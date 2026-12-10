@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Network
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ApplicationGatewayWafDynamicManifestPropertiesResult _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ApplicationGatewayWafDynamicManifestData"/>. </summary>
         internal ApplicationGatewayWafDynamicManifestData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the ApplicationGatewayWafDynamicManifest . </summary>
         [WirePath("properties")]
-        internal ApplicationGatewayWafDynamicManifestPropertiesResult Properties { get; }
+        internal ApplicationGatewayWafDynamicManifestPropertiesResult Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.AvailableRuleSets is not null && Optional.IsCollectionDefined(_flattenedProperties.AvailableRuleSets))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The type of the web application firewall rule set. </summary>
         [WirePath("properties.defaultRuleSet.ruleSetType")]

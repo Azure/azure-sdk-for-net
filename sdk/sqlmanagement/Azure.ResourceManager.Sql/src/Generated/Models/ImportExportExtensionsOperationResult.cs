@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Sql.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ImportExportExtensionsOperationResultProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ImportExportExtensionsOperationResult"/>. </summary>
         public ImportExportExtensionsOperationResult()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.Sql.Models
 
         /// <summary> Resource properties. </summary>
         [WirePath("properties")]
-        internal ImportExportExtensionsOperationResultProperties Properties { get; set; }
+        internal ImportExportExtensionsOperationResultProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.PrivateEndpointConnections is not null && Optional.IsCollectionDefined(_flattenedProperties.PrivateEndpointConnections))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Request Id. </summary>
         [WirePath("properties.requestId")]
@@ -137,11 +154,8 @@ namespace Azure.ResourceManager.Sql.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ImportExportExtensionsOperationResultProperties();
-                }
-                return Properties.PrivateEndpointConnections;
+                _flattenedProperties ??= new ImportExportExtensionsOperationResultProperties();
+                return _flattenedProperties.PrivateEndpointConnections;
             }
         }
     }

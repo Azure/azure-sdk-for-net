@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Monitor
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AlertRuleProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ActivityLogAlertData"/>. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -35,7 +37,22 @@ namespace Azure.ResourceManager.Monitor
         }
 
         /// <summary> The Activity Log Alert rule properties of the resource. </summary>
-        internal AlertRuleProperties Properties { get; set; }
+        internal AlertRuleProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Scopes is not null && Optional.IsCollectionDefined(_flattenedProperties.Scopes) || _flattenedProperties.ConditionAllOf is not null && Optional.IsCollectionDefined(_flattenedProperties.ConditionAllOf) || _flattenedProperties.ActionsActionGroups is not null && Optional.IsCollectionDefined(_flattenedProperties.ActionsActionGroups)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The tenant GUID. Must be provided for tenant-level and management group events rules. </summary>
         public string TenantScope
@@ -46,6 +63,10 @@ namespace Azure.ResourceManager.Monitor
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AlertRuleProperties();
@@ -59,11 +80,8 @@ namespace Azure.ResourceManager.Monitor
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AlertRuleProperties();
-                }
-                return Properties.Scopes;
+                _flattenedProperties ??= new AlertRuleProperties();
+                return _flattenedProperties.Scopes;
             }
         }
 
@@ -76,6 +94,10 @@ namespace Azure.ResourceManager.Monitor
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AlertRuleProperties();
@@ -93,6 +115,10 @@ namespace Azure.ResourceManager.Monitor
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AlertRuleProperties();
@@ -106,14 +132,15 @@ namespace Azure.ResourceManager.Monitor
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AlertRuleProperties();
-                }
-                return Properties.ConditionAllOf;
+                _flattenedProperties ??= new AlertRuleProperties();
+                return _flattenedProperties.ConditionAllOf;
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AlertRuleProperties();
@@ -127,11 +154,8 @@ namespace Azure.ResourceManager.Monitor
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AlertRuleProperties();
-                }
-                return Properties.ActionsActionGroups;
+                _flattenedProperties ??= new AlertRuleProperties();
+                return _flattenedProperties.ActionsActionGroups;
             }
         }
     }

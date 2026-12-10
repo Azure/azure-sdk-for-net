@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.AppService
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private TriggeredJobHistoryProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="TriggeredJobHistoryData"/>. </summary>
         public TriggeredJobHistoryData()
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.AppService
 
         /// <summary> TriggeredJobHistory resource specific properties. </summary>
         [WirePath("properties")]
-        internal TriggeredJobHistoryProperties Properties { get; set; }
+        internal TriggeredJobHistoryProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Runs is not null && Optional.IsCollectionDefined(_flattenedProperties.Runs))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Kind of resource. </summary>
         [WirePath("kind")]
@@ -53,11 +70,8 @@ namespace Azure.ResourceManager.AppService
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new TriggeredJobHistoryProperties();
-                }
-                return Properties.Runs;
+                _flattenedProperties ??= new TriggeredJobHistoryProperties();
+                return _flattenedProperties.Runs;
             }
         }
     }

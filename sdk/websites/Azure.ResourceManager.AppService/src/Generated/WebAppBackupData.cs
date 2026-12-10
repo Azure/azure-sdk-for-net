@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.AppService
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private BackupItemProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="WebAppBackupData"/>. </summary>
         public WebAppBackupData()
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.AppService
 
         /// <summary> BackupItem resource specific properties. </summary>
         [WirePath("properties")]
-        internal BackupItemProperties Properties { get; set; }
+        internal BackupItemProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Databases is not null && Optional.IsCollectionDefined(_flattenedProperties.Databases))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Kind of resource. </summary>
         [WirePath("kind")]
@@ -133,11 +150,8 @@ namespace Azure.ResourceManager.AppService
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new BackupItemProperties();
-                }
-                return Properties.Databases;
+                _flattenedProperties ??= new BackupItemProperties();
+                return _flattenedProperties.Databases;
             }
         }
 

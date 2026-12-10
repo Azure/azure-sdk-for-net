@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.Monitor.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DataCollectionRuleAgentSettings _flattenedAgentSettings;
+        private bool _hasFlattenedAgentSettings;
 
         /// <summary> Initializes a new instance of <see cref="DataCollectionRuleProperties"/>. </summary>
         public DataCollectionRuleProperties()
@@ -85,7 +87,22 @@ namespace Azure.ResourceManager.Monitor.Models
         public DataCollectionRuleReferences References { get; set; }
 
         /// <summary> Agent settings used to modify agent behavior on a given host. </summary>
-        internal DataCollectionRuleAgentSettings AgentSettings { get; set; }
+        internal DataCollectionRuleAgentSettings AgentSettings
+        {
+            get
+            {
+                if (_hasFlattenedAgentSettings || _flattenedAgentSettings is not null && _flattenedAgentSettings.Logs is not null && Optional.IsCollectionDefined(_flattenedAgentSettings.Logs))
+                {
+                    return _flattenedAgentSettings;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedAgentSettings = value;
+                _hasFlattenedAgentSettings = value is not null;
+            }
+        }
 
         /// <summary> Declaration of custom streams used in this rule. </summary>
         public IDictionary<string, DataStreamDeclaration> StreamDeclarations { get; } = new ChangeTrackingDictionary<string, DataStreamDeclaration>();
@@ -119,11 +136,8 @@ namespace Azure.ResourceManager.Monitor.Models
         {
             get
             {
-                if (AgentSettings is null)
-                {
-                    AgentSettings = new DataCollectionRuleAgentSettings();
-                }
-                return AgentSettings.Logs;
+                _flattenedAgentSettings ??= new DataCollectionRuleAgentSettings();
+                return _flattenedAgentSettings.Logs;
             }
         }
 

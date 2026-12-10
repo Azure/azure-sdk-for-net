@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.Storage
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private FileShareProperties _flattenedFileShareProperties;
+        private bool _hasFlattenedFileShareProperties;
 
         /// <summary> Initializes a new instance of <see cref="FileShareData"/>. </summary>
         public FileShareData()
@@ -42,7 +44,22 @@ namespace Azure.ResourceManager.Storage
 
         /// <summary> Properties of the file share. </summary>
         [WirePath("properties")]
-        internal FileShareProperties FileShareProperties { get; set; }
+        internal FileShareProperties FileShareProperties
+        {
+            get
+            {
+                if (_hasFlattenedFileShareProperties || _flattenedFileShareProperties is not null && (_flattenedFileShareProperties.Metadata is not null && Optional.IsCollectionDefined(_flattenedFileShareProperties.Metadata) || _flattenedFileShareProperties.SignedIdentifiers is not null && Optional.IsCollectionDefined(_flattenedFileShareProperties.SignedIdentifiers)))
+                {
+                    return _flattenedFileShareProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedFileShareProperties = value;
+                _hasFlattenedFileShareProperties = value is not null;
+            }
+        }
 
         /// <summary> Resource Etag. </summary>
         [WirePath("etag")]
@@ -64,11 +81,8 @@ namespace Azure.ResourceManager.Storage
         {
             get
             {
-                if (FileShareProperties is null)
-                {
-                    FileShareProperties = new FileShareProperties();
-                }
-                return FileShareProperties.Metadata;
+                _flattenedFileShareProperties ??= new FileShareProperties();
+                return _flattenedFileShareProperties.Metadata;
             }
         }
 
@@ -82,6 +96,10 @@ namespace Azure.ResourceManager.Storage
             }
             set
             {
+                if (!_hasFlattenedFileShareProperties && _flattenedFileShareProperties is not null)
+                {
+                    _hasFlattenedFileShareProperties = true;
+                }
                 if (FileShareProperties is null)
                 {
                     FileShareProperties = new FileShareProperties();
@@ -100,6 +118,10 @@ namespace Azure.ResourceManager.Storage
             }
             set
             {
+                if (!_hasFlattenedFileShareProperties && _flattenedFileShareProperties is not null)
+                {
+                    _hasFlattenedFileShareProperties = true;
+                }
                 if (FileShareProperties is null)
                 {
                     FileShareProperties = new FileShareProperties();
@@ -118,6 +140,10 @@ namespace Azure.ResourceManager.Storage
             }
             set
             {
+                if (!_hasFlattenedFileShareProperties && _flattenedFileShareProperties is not null)
+                {
+                    _hasFlattenedFileShareProperties = true;
+                }
                 if (FileShareProperties is null)
                 {
                     FileShareProperties = new FileShareProperties();
@@ -186,6 +212,10 @@ namespace Azure.ResourceManager.Storage
             }
             set
             {
+                if (!_hasFlattenedFileShareProperties && _flattenedFileShareProperties is not null)
+                {
+                    _hasFlattenedFileShareProperties = true;
+                }
                 if (FileShareProperties is null)
                 {
                     FileShareProperties = new FileShareProperties();
@@ -204,6 +234,10 @@ namespace Azure.ResourceManager.Storage
             }
             set
             {
+                if (!_hasFlattenedFileShareProperties && _flattenedFileShareProperties is not null)
+                {
+                    _hasFlattenedFileShareProperties = true;
+                }
                 if (FileShareProperties is null)
                 {
                     FileShareProperties = new FileShareProperties();
@@ -262,6 +296,10 @@ namespace Azure.ResourceManager.Storage
             }
             set
             {
+                if (!_hasFlattenedFileShareProperties && _flattenedFileShareProperties is not null)
+                {
+                    _hasFlattenedFileShareProperties = true;
+                }
                 if (FileShareProperties is null)
                 {
                     FileShareProperties = new FileShareProperties();
@@ -336,11 +374,8 @@ namespace Azure.ResourceManager.Storage
         {
             get
             {
-                if (FileShareProperties is null)
-                {
-                    FileShareProperties = new FileShareProperties();
-                }
-                return FileShareProperties.SignedIdentifiers;
+                _flattenedFileShareProperties ??= new FileShareProperties();
+                return _flattenedFileShareProperties.SignedIdentifiers;
             }
         }
 
@@ -364,6 +399,10 @@ namespace Azure.ResourceManager.Storage
             }
             set
             {
+                if (!_hasFlattenedFileShareProperties && _flattenedFileShareProperties is not null)
+                {
+                    _hasFlattenedFileShareProperties = true;
+                }
                 if (FileShareProperties is null)
                 {
                     FileShareProperties = new FileShareProperties();

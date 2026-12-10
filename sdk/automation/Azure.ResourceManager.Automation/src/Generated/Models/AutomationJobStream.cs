@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.Automation;
 
 namespace Azure.ResourceManager.Automation.Models
 {
@@ -16,6 +17,8 @@ namespace Azure.ResourceManager.Automation.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private JobStreamProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="AutomationJobStream"/>. </summary>
         internal AutomationJobStream()
@@ -37,7 +40,22 @@ namespace Azure.ResourceManager.Automation.Models
         public ResourceIdentifier Id { get; }
 
         /// <summary> Gets or sets the id of the job stream. </summary>
-        internal JobStreamProperties Properties { get; }
+        internal JobStreamProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Value is not null && Optional.IsCollectionDefined(_flattenedProperties.Value))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Gets or sets the id of the job stream. </summary>
         public string JobStreamId

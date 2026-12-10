@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.Cdn.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DeepCreatedOriginGroupProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="DeepCreatedOriginGroup"/>. </summary>
         /// <param name="name"> Origin group name which must be unique within the endpoint. </param>
@@ -45,7 +47,22 @@ namespace Azure.ResourceManager.Cdn.Models
 
         /// <summary> Properties of the origin group created on the CDN endpoint. </summary>
         [WirePath("properties")]
-        internal DeepCreatedOriginGroupProperties Properties { get; set; }
+        internal DeepCreatedOriginGroupProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Origins is not null && Optional.IsCollectionDefined(_flattenedProperties.Origins))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Health probe settings to the origin that is used to determine the health of the origin. </summary>
         [WirePath("properties.healthProbeSettings")]
@@ -57,6 +74,10 @@ namespace Azure.ResourceManager.Cdn.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DeepCreatedOriginGroupProperties();
@@ -71,11 +92,8 @@ namespace Azure.ResourceManager.Cdn.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DeepCreatedOriginGroupProperties();
-                }
-                return Properties.Origins;
+                _flattenedProperties ??= new DeepCreatedOriginGroupProperties();
+                return _flattenedProperties.Origins;
             }
         }
 
@@ -89,6 +107,10 @@ namespace Azure.ResourceManager.Cdn.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DeepCreatedOriginGroupProperties();
@@ -107,6 +129,10 @@ namespace Azure.ResourceManager.Cdn.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DeepCreatedOriginGroupProperties();

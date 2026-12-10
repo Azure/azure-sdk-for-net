@@ -39,7 +39,7 @@ namespace Azure.ResourceManager.AlertRuleRecommendations.Models
         }
 
         /// <summary> recommendation properties. </summary>
-        internal AlertRuleRecommendationProperties Properties { get; }
+        internal AlertRuleRecommendationProperties Properties { get; } = new AlertRuleRecommendationProperties();
 
         /// <summary> The recommendation alert rule type. </summary>
         public string AlertRuleType

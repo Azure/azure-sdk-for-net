@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.DevHub
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private IacProfileProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="IacProfileData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -44,7 +46,22 @@ namespace Azure.ResourceManager.DevHub
         }
 
         /// <summary> Properties of a IacProfile. </summary>
-        internal IacProfileProperties Properties { get; set; }
+        internal IacProfileProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Stages is not null && Optional.IsCollectionDefined(_flattenedProperties.Stages) || _flattenedProperties.Templates is not null && Optional.IsCollectionDefined(_flattenedProperties.Templates)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         public ETag? ETag { get; }
@@ -54,11 +71,8 @@ namespace Azure.ResourceManager.DevHub
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new IacProfileProperties();
-                }
-                return Properties.Stages;
+                _flattenedProperties ??= new IacProfileProperties();
+                return _flattenedProperties.Stages;
             }
         }
 
@@ -67,11 +81,8 @@ namespace Azure.ResourceManager.DevHub
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new IacProfileProperties();
-                }
-                return Properties.Templates;
+                _flattenedProperties ??= new IacProfileProperties();
+                return _flattenedProperties.Templates;
             }
         }
 
@@ -84,6 +95,10 @@ namespace Azure.ResourceManager.DevHub
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new IacProfileProperties();
@@ -101,6 +116,10 @@ namespace Azure.ResourceManager.DevHub
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new IacProfileProperties();
@@ -118,6 +137,10 @@ namespace Azure.ResourceManager.DevHub
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new IacProfileProperties();
@@ -162,6 +185,10 @@ namespace Azure.ResourceManager.DevHub
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new IacProfileProperties();
@@ -179,6 +206,10 @@ namespace Azure.ResourceManager.DevHub
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new IacProfileProperties();
@@ -196,6 +227,10 @@ namespace Azure.ResourceManager.DevHub
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new IacProfileProperties();
@@ -213,6 +248,10 @@ namespace Azure.ResourceManager.DevHub
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new IacProfileProperties();
@@ -230,6 +269,10 @@ namespace Azure.ResourceManager.DevHub
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new IacProfileProperties();

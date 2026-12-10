@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Automation
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AutomationRuntimeEnvironmentProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="AutomationRuntimeEnvironmentData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -41,18 +43,30 @@ namespace Azure.ResourceManager.Automation
         }
 
         /// <summary> Gets or sets the Runtime Environment properties. </summary>
-        internal AutomationRuntimeEnvironmentProperties Properties { get; set; }
+        internal AutomationRuntimeEnvironmentProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.DefaultPackages is not null && Optional.IsCollectionDefined(_flattenedProperties.DefaultPackages))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> List of Default packages for Environment. </summary>
         public IDictionary<string, string> DefaultPackages
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AutomationRuntimeEnvironmentProperties();
-                }
-                return Properties.DefaultPackages;
+                _flattenedProperties ??= new AutomationRuntimeEnvironmentProperties();
+                return _flattenedProperties.DefaultPackages;
             }
         }
 
@@ -65,6 +79,10 @@ namespace Azure.ResourceManager.Automation
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AutomationRuntimeEnvironmentProperties();
@@ -82,6 +100,10 @@ namespace Azure.ResourceManager.Automation
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AutomationRuntimeEnvironmentProperties();
@@ -99,6 +121,10 @@ namespace Azure.ResourceManager.Automation
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AutomationRuntimeEnvironmentProperties();

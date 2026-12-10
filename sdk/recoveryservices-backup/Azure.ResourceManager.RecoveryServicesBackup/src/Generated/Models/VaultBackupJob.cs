@@ -14,6 +14,9 @@ namespace Azure.ResourceManager.RecoveryServicesBackup.Models
     /// <summary> Vault level Job. </summary>
     public partial class VaultBackupJob : BackupGenericJob
     {
+        private VaultJobExtendedInfo _flattenedExtendedInfo;
+        private bool _hasFlattenedExtendedInfo;
+
         /// <summary> Initializes a new instance of <see cref="VaultBackupJob"/>. </summary>
         public VaultBackupJob() : base("VaultJob")
         {
@@ -53,18 +56,30 @@ namespace Azure.ResourceManager.RecoveryServicesBackup.Models
         public IList<VaultBackupJobErrorInfo> ErrorDetails { get; }
 
         /// <summary> Additional information about the job. </summary>
-        internal VaultJobExtendedInfo ExtendedInfo { get; set; }
+        internal VaultJobExtendedInfo ExtendedInfo
+        {
+            get
+            {
+                if (_hasFlattenedExtendedInfo || _flattenedExtendedInfo is not null && _flattenedExtendedInfo.PropertyBag is not null && Optional.IsCollectionDefined(_flattenedExtendedInfo.PropertyBag))
+                {
+                    return _flattenedExtendedInfo;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedExtendedInfo = value;
+                _hasFlattenedExtendedInfo = value is not null;
+            }
+        }
 
         /// <summary> Job properties. </summary>
         public IDictionary<string, string> ExtendedInfoPropertyBag
         {
             get
             {
-                if (ExtendedInfo is null)
-                {
-                    ExtendedInfo = new VaultJobExtendedInfo();
-                }
-                return ExtendedInfo.PropertyBag;
+                _flattenedExtendedInfo ??= new VaultJobExtendedInfo();
+                return _flattenedExtendedInfo.PropertyBag;
             }
         }
     }

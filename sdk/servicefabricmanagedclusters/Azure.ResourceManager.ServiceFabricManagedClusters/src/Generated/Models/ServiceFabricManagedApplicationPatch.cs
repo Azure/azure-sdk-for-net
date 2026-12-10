@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ApplicationUpdateParametersProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ServiceFabricManagedApplicationPatch"/>. </summary>
         public ServiceFabricManagedApplicationPatch()
@@ -38,18 +40,30 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
         public IDictionary<string, string> Tags { get; }
 
         /// <summary> Application update parameters properties. </summary>
-        internal ApplicationUpdateParametersProperties Properties { get; set; }
+        internal ApplicationUpdateParametersProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Parameters is not null && Optional.IsCollectionDefined(_flattenedProperties.Parameters))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> List of application parameters with overridden values from their default values specified in the application manifest. </summary>
         public IDictionary<string, string> ApplicationUpdateParameters
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ApplicationUpdateParametersProperties();
-                }
-                return Properties.Parameters;
+                _flattenedProperties ??= new ApplicationUpdateParametersProperties();
+                return _flattenedProperties.Parameters;
             }
         }
     }

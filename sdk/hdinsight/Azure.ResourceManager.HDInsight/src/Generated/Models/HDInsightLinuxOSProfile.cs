@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.HDInsight;
 
 namespace Azure.ResourceManager.HDInsight.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.HDInsight.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private SshProfile _flattenedSshProfile;
+        private bool _hasFlattenedSshProfile;
 
         /// <summary> Initializes a new instance of <see cref="HDInsightLinuxOSProfile"/>. </summary>
         public HDInsightLinuxOSProfile()
@@ -41,18 +44,30 @@ namespace Azure.ResourceManager.HDInsight.Models
         public string Password { get; set; }
 
         /// <summary> The SSH profile. </summary>
-        internal SshProfile SshProfile { get; set; }
+        internal SshProfile SshProfile
+        {
+            get
+            {
+                if (_hasFlattenedSshProfile || _flattenedSshProfile is not null && _flattenedSshProfile.PublicKeys is not null && Optional.IsCollectionDefined(_flattenedSshProfile.PublicKeys))
+                {
+                    return _flattenedSshProfile;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedSshProfile = value;
+                _hasFlattenedSshProfile = value is not null;
+            }
+        }
 
         /// <summary> The list of SSH public keys. </summary>
         public IList<HDInsightSshPublicKey> SshPublicKeys
         {
             get
             {
-                if (SshProfile is null)
-                {
-                    SshProfile = new SshProfile();
-                }
-                return SshProfile.PublicKeys;
+                _flattenedSshProfile ??= new SshProfile();
+                return _flattenedSshProfile.PublicKeys;
             }
         }
     }

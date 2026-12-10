@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.FileShares;
 
 namespace Azure.ResourceManager.FileShares.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.FileShares.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private FileShareSnapshotUpdateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="FileShareSnapshotPatch"/>. </summary>
         public FileShareSnapshotPatch()
@@ -31,18 +34,30 @@ namespace Azure.ResourceManager.FileShares.Models
         }
 
         /// <summary> The resource-specific properties for this resource. </summary>
-        internal FileShareSnapshotUpdateProperties Properties { get; set; }
+        internal FileShareSnapshotUpdateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Metadata is not null && Optional.IsCollectionDefined(_flattenedProperties.Metadata))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The metadata. </summary>
         public IDictionary<string, string> FileShareSnapshotUpdateMetadata
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new FileShareSnapshotUpdateProperties();
-                }
-                return Properties.Metadata;
+                _flattenedProperties ??= new FileShareSnapshotUpdateProperties();
+                return _flattenedProperties.Metadata;
             }
         }
     }

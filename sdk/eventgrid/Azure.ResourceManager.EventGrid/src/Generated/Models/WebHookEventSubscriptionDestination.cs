@@ -14,6 +14,9 @@ namespace Azure.ResourceManager.EventGrid.Models
     /// <summary> Information about the webhook destination for an event subscription. </summary>
     public partial class WebHookEventSubscriptionDestination : EventSubscriptionDestination
     {
+        private WebHookEventSubscriptionDestinationProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="WebHookEventSubscriptionDestination"/>. </summary>
         public WebHookEventSubscriptionDestination() : base(EndpointType.WebHook)
         {
@@ -30,7 +33,22 @@ namespace Azure.ResourceManager.EventGrid.Models
 
         /// <summary> WebHook Properties of the event subscription destination. </summary>
         [WirePath("properties")]
-        internal WebHookEventSubscriptionDestinationProperties Properties { get; set; }
+        internal WebHookEventSubscriptionDestinationProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.DeliveryAttributeMappings is not null && Optional.IsCollectionDefined(_flattenedProperties.DeliveryAttributeMappings))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Maximum number of events per batch. </summary>
         [WirePath("properties.maxEventsPerBatch")]
@@ -42,6 +60,10 @@ namespace Azure.ResourceManager.EventGrid.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WebHookEventSubscriptionDestinationProperties();
@@ -60,6 +82,10 @@ namespace Azure.ResourceManager.EventGrid.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WebHookEventSubscriptionDestinationProperties();
@@ -78,6 +104,10 @@ namespace Azure.ResourceManager.EventGrid.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WebHookEventSubscriptionDestinationProperties();
@@ -92,11 +122,8 @@ namespace Azure.ResourceManager.EventGrid.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new WebHookEventSubscriptionDestinationProperties();
-                }
-                return Properties.DeliveryAttributeMappings;
+                _flattenedProperties ??= new WebHookEventSubscriptionDestinationProperties();
+                return _flattenedProperties.DeliveryAttributeMappings;
             }
         }
 
@@ -110,6 +137,10 @@ namespace Azure.ResourceManager.EventGrid.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WebHookEventSubscriptionDestinationProperties();

@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> VirtualHubRouteTableV2 Resource. </summary>
     public partial class VirtualHubRouteTableV2Data : NetworkResourceData
     {
+        private VirtualHubRouteTableV2Properties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="VirtualHubRouteTableV2Data"/>. </summary>
         public VirtualHubRouteTableV2Data()
         {
@@ -36,7 +39,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the virtual hub route table v2. </summary>
         [WirePath("properties")]
-        internal VirtualHubRouteTableV2Properties Properties { get; set; }
+        internal VirtualHubRouteTableV2Properties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Routes is not null && Optional.IsCollectionDefined(_flattenedProperties.Routes) || _flattenedProperties.AttachedConnections is not null && Optional.IsCollectionDefined(_flattenedProperties.AttachedConnections)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -48,11 +66,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VirtualHubRouteTableV2Properties();
-                }
-                return Properties.Routes;
+                _flattenedProperties ??= new VirtualHubRouteTableV2Properties();
+                return _flattenedProperties.Routes;
             }
         }
 
@@ -62,11 +77,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VirtualHubRouteTableV2Properties();
-                }
-                return Properties.AttachedConnections;
+                _flattenedProperties ??= new VirtualHubRouteTableV2Properties();
+                return _flattenedProperties.AttachedConnections;
             }
         }
 

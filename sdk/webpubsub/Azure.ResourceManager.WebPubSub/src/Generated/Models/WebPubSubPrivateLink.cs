@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.WebPubSub.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private WebPubSubPrivateLinkResourceProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="WebPubSubPrivateLink"/>. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -34,7 +36,22 @@ namespace Azure.ResourceManager.WebPubSub.Models
 
         /// <summary> Private link resource properties. </summary>
         [WirePath("properties")]
-        internal WebPubSubPrivateLinkResourceProperties Properties { get; }
+        internal WebPubSubPrivateLinkResourceProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.RequiredMembers is not null && Optional.IsCollectionDefined(_flattenedProperties.RequiredMembers) || _flattenedProperties.RequiredZoneNames is not null && Optional.IsCollectionDefined(_flattenedProperties.RequiredZoneNames) || _flattenedProperties.ShareablePrivateLinkTypes is not null && Optional.IsCollectionDefined(_flattenedProperties.ShareablePrivateLinkTypes)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Required members of the private link resource. </summary>
         [WirePath("properties.requiredMembers")]
@@ -42,7 +59,8 @@ namespace Azure.ResourceManager.WebPubSub.Models
         {
             get
             {
-                return Properties is null ? default : Properties.RequiredMembers;
+                _flattenedProperties ??= new WebPubSubPrivateLinkResourceProperties();
+                return _flattenedProperties.RequiredMembers;
             }
         }
 
@@ -52,7 +70,8 @@ namespace Azure.ResourceManager.WebPubSub.Models
         {
             get
             {
-                return Properties is null ? default : Properties.RequiredZoneNames;
+                _flattenedProperties ??= new WebPubSubPrivateLinkResourceProperties();
+                return _flattenedProperties.RequiredZoneNames;
             }
         }
 
@@ -62,7 +81,8 @@ namespace Azure.ResourceManager.WebPubSub.Models
         {
             get
             {
-                return Properties is null ? default : Properties.ShareablePrivateLinkTypes;
+                _flattenedProperties ??= new WebPubSubPrivateLinkResourceProperties();
+                return _flattenedProperties.ShareablePrivateLinkTypes;
             }
         }
     }

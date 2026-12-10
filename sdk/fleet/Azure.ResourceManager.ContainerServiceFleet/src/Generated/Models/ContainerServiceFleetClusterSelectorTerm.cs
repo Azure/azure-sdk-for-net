@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.ContainerServiceFleet;
 
 namespace Azure.ResourceManager.ContainerServiceFleet.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.ContainerServiceFleet.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private PropertySelector _flattenedPropertySelector;
+        private bool _hasFlattenedPropertySelector;
 
         /// <summary> Initializes a new instance of <see cref="ContainerServiceFleetClusterSelectorTerm"/>. </summary>
         public ContainerServiceFleetClusterSelectorTerm()
@@ -36,18 +39,30 @@ namespace Azure.ResourceManager.ContainerServiceFleet.Models
         public ContainerServiceFleetLabelSelector LabelSelector { get; set; }
 
         /// <summary> PropertySelector is a property query over all joined member clusters. Clusters matching the query are selected. If you specify both label and property selectors in the same term, the results are AND'd. At this moment, PropertySelector can only be used with `RequiredDuringSchedulingIgnoredDuringExecution` affinity terms. This field is beta-level; it is for the property-based scheduling feature and is only functional when a property provider is enabled in the deployment. </summary>
-        internal PropertySelector PropertySelector { get; set; }
+        internal PropertySelector PropertySelector
+        {
+            get
+            {
+                if (_hasFlattenedPropertySelector || _flattenedPropertySelector is not null && _flattenedPropertySelector.MatchExpressions is not null && Optional.IsCollectionDefined(_flattenedPropertySelector.MatchExpressions))
+                {
+                    return _flattenedPropertySelector;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedPropertySelector = value;
+                _hasFlattenedPropertySelector = value is not null;
+            }
+        }
 
         /// <summary> MatchExpressions is an array of PropertySelectorRequirements. The requirements are AND'd. </summary>
         public IList<ContainerServiceFleetPropertySelectorRequirement> PropertySelectorMatchExpressions
         {
             get
             {
-                if (PropertySelector is null)
-                {
-                    PropertySelector = new PropertySelector();
-                }
-                return PropertySelector.MatchExpressions;
+                _flattenedPropertySelector ??= new PropertySelector();
+                return _flattenedPropertySelector.MatchExpressions;
             }
         }
     }

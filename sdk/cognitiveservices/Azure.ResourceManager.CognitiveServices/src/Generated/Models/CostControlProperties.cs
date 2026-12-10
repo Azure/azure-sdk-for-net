@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.CognitiveServices.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private CostControlProviderProperties _flattenedProviderProperties;
+        private bool _hasFlattenedProviderProperties;
 
         /// <summary> Initializes a new instance of <see cref="CostControlProperties"/>. </summary>
         /// <param name="category"> Whether the budget measures estimated cost in United States dollars or token consumption. This category cannot be changed after creation. </param>
@@ -120,7 +122,22 @@ namespace Azure.ResourceManager.CognitiveServices.Models
 
         /// <summary> Optional provider-specific enforcement settings. Omission creates no blocking actions. </summary>
         [WirePath("providerProperties")]
-        internal CostControlProviderProperties ProviderProperties { get; set; }
+        internal CostControlProviderProperties ProviderProperties
+        {
+            get
+            {
+                if (_hasFlattenedProviderProperties || _flattenedProviderProperties is not null && _flattenedProviderProperties.Actions is not null && Optional.IsCollectionDefined(_flattenedProviderProperties.Actions))
+                {
+                    return _flattenedProviderProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProviderProperties = value;
+                _hasFlattenedProviderProperties = value is not null;
+            }
+        }
 
         /// <summary>
         /// Blocking actions keyed by nonempty, case-insensitively unique names.
@@ -132,11 +149,8 @@ namespace Azure.ResourceManager.CognitiveServices.Models
         {
             get
             {
-                if (ProviderProperties is null)
-                {
-                    ProviderProperties = new CostControlProviderProperties();
-                }
-                return ProviderProperties.Actions;
+                _flattenedProviderProperties ??= new CostControlProviderProperties();
+                return _flattenedProviderProperties.Actions;
             }
         }
     }

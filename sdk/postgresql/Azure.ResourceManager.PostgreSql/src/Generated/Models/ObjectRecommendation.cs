@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ObjectRecommendationProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ObjectRecommendation"/>. </summary>
         public ObjectRecommendation()
@@ -45,7 +47,22 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
 
         /// <summary> Properties of an object recommendation. </summary>
         [WirePath("properties")]
-        internal ObjectRecommendationProperties Properties { get; }
+        internal ObjectRecommendationProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.ImprovedQueryIds is not null && Optional.IsCollectionDefined(_flattenedProperties.ImprovedQueryIds) || _flattenedProperties.EstimatedImpact is not null && Optional.IsCollectionDefined(_flattenedProperties.EstimatedImpact)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> List of identifiers for all queries identified as targets for improvement if the recommendation is applied. The list is only populated for CREATE INDEX recommendations. </summary>
         [WirePath("properties.improvedQueryIds")]
@@ -53,7 +70,8 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
         {
             get
             {
-                return Properties is null ? default : Properties.ImprovedQueryIds;
+                _flattenedProperties ??= new ObjectRecommendationProperties();
+                return _flattenedProperties.ImprovedQueryIds;
             }
         }
 
@@ -63,7 +81,8 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Models
         {
             get
             {
-                return Properties is null ? default : Properties.EstimatedImpact;
+                _flattenedProperties ??= new ObjectRecommendationProperties();
+                return _flattenedProperties.EstimatedImpact;
             }
         }
 

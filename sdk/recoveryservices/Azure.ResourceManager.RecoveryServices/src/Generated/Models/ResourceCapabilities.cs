@@ -8,12 +8,16 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.RecoveryServices;
 
 namespace Azure.ResourceManager.RecoveryServices.Models
 {
     /// <summary> Input to get capabilities information for Microsoft.RecoveryServices. </summary>
     public partial class ResourceCapabilities : ResourceCapabilitiesBase
     {
+        private CapabilitiesProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="ResourceCapabilities"/>. </summary>
         /// <param name="resourceCapabilitiesBaseType"> Describes the Resource type: Microsoft.RecoveryServices/Vaults. </param>
         public ResourceCapabilities(ResourceType resourceCapabilitiesBaseType) : base(resourceCapabilitiesBaseType)
@@ -30,18 +34,30 @@ namespace Azure.ResourceManager.RecoveryServices.Models
         }
 
         /// <summary> Capabilities information. </summary>
-        internal CapabilitiesProperties Properties { get; set; }
+        internal CapabilitiesProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.DnsZones is not null && Optional.IsCollectionDefined(_flattenedProperties.DnsZones))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Gets the DnsZones. </summary>
         public IList<DnsZone> CapabilitiesDnsZones
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CapabilitiesProperties();
-                }
-                return Properties.DnsZones;
+                _flattenedProperties ??= new CapabilitiesProperties();
+                return _flattenedProperties.DnsZones;
             }
         }
     }

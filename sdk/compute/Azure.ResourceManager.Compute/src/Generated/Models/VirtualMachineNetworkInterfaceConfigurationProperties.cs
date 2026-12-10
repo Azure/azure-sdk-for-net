@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Compute.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private VirtualMachineNetworkInterfaceDnsSettingsConfiguration _flattenedDnsSettings;
+        private bool _hasFlattenedDnsSettings;
 
         /// <summary> Initializes a new instance of <see cref="VirtualMachineNetworkInterfaceConfigurationProperties"/>. </summary>
         /// <param name="ipConfigurations"> Specifies the IP configurations of the network interface. </param>
@@ -82,7 +84,22 @@ namespace Azure.ResourceManager.Compute.Models
         internal ComputeWriteableSubResourceData NetworkSecurityGroup { get; set; }
 
         /// <summary> The dns settings to be applied on the network interfaces. </summary>
-        internal VirtualMachineNetworkInterfaceDnsSettingsConfiguration DnsSettings { get; set; }
+        internal VirtualMachineNetworkInterfaceDnsSettingsConfiguration DnsSettings
+        {
+            get
+            {
+                if (_hasFlattenedDnsSettings || _flattenedDnsSettings is not null && _flattenedDnsSettings.DnsServers is not null && Optional.IsCollectionDefined(_flattenedDnsSettings.DnsServers))
+                {
+                    return _flattenedDnsSettings;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedDnsSettings = value;
+                _hasFlattenedDnsSettings = value is not null;
+            }
+        }
 
         /// <summary> Specifies the IP configurations of the network interface. </summary>
         public IList<VirtualMachineNetworkInterfaceIPConfiguration> IPConfigurations { get; } = new ChangeTrackingList<VirtualMachineNetworkInterfaceIPConfiguration>();
@@ -114,11 +131,8 @@ namespace Azure.ResourceManager.Compute.Models
         {
             get
             {
-                if (DnsSettings is null)
-                {
-                    DnsSettings = new VirtualMachineNetworkInterfaceDnsSettingsConfiguration();
-                }
-                return DnsSettings.DnsServers;
+                _flattenedDnsSettings ??= new VirtualMachineNetworkInterfaceDnsSettingsConfiguration();
+                return _flattenedDnsSettings.DnsServers;
             }
         }
 

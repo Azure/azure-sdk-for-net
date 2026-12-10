@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.CosmosDBForPostgreSql;
 using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
@@ -17,6 +18,8 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private PrivateEndpointConnectionSimpleProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="CosmosDBForPostgreSqlSimplePrivateEndpointConnection"/>. </summary>
         public CosmosDBForPostgreSqlSimplePrivateEndpointConnection()
@@ -37,18 +40,30 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
         }
 
         /// <summary> Properties of the private endpoint connection. </summary>
-        internal PrivateEndpointConnectionSimpleProperties Properties { get; set; }
+        internal PrivateEndpointConnectionSimpleProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.GroupIds is not null && Optional.IsCollectionDefined(_flattenedProperties.GroupIds))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Group ids of the private endpoint connection. </summary>
         public IList<string> GroupIds
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PrivateEndpointConnectionSimpleProperties();
-                }
-                return Properties.GroupIds;
+                _flattenedProperties ??= new PrivateEndpointConnectionSimpleProperties();
+                return _flattenedProperties.GroupIds;
             }
         }
 
@@ -61,6 +76,10 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PrivateEndpointConnectionSimpleProperties();
@@ -78,6 +97,10 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PrivateEndpointConnectionSimpleProperties();

@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.RedisEnterprise.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ClusterUpdateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="RedisEnterpriseClusterPatch"/>. </summary>
         public RedisEnterpriseClusterPatch()
@@ -45,7 +47,22 @@ namespace Azure.ResourceManager.RedisEnterprise.Models
 
         /// <summary> Other properties of the cluster. </summary>
         [WirePath("properties")]
-        internal ClusterUpdateProperties Properties { get; set; }
+        internal ClusterUpdateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.FirewallRules is not null && Optional.IsCollectionDefined(_flattenedProperties.FirewallRules) || _flattenedProperties.PrivateEndpointConnections is not null && Optional.IsCollectionDefined(_flattenedProperties.PrivateEndpointConnections) || _flattenedProperties.MaintenanceWindows is not null && Optional.IsCollectionDefined(_flattenedProperties.MaintenanceWindows)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The managed service identities assigned to this resource. </summary>
         [WirePath("identity")]
@@ -65,6 +82,10 @@ namespace Azure.ResourceManager.RedisEnterprise.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterUpdateProperties();
@@ -83,6 +104,10 @@ namespace Azure.ResourceManager.RedisEnterprise.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterUpdateProperties();
@@ -103,11 +128,8 @@ namespace Azure.ResourceManager.RedisEnterprise.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ClusterUpdateProperties();
-                }
-                return Properties.FirewallRules;
+                _flattenedProperties ??= new ClusterUpdateProperties();
+                return _flattenedProperties.FirewallRules;
             }
         }
 
@@ -167,11 +189,8 @@ namespace Azure.ResourceManager.RedisEnterprise.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ClusterUpdateProperties();
-                }
-                return Properties.PrivateEndpointConnections;
+                _flattenedProperties ??= new ClusterUpdateProperties();
+                return _flattenedProperties.PrivateEndpointConnections;
             }
         }
 
@@ -195,6 +214,10 @@ namespace Azure.ResourceManager.RedisEnterprise.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterUpdateProperties();
@@ -209,11 +232,8 @@ namespace Azure.ResourceManager.RedisEnterprise.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ClusterUpdateProperties();
-                }
-                return Properties.MaintenanceWindows;
+                _flattenedProperties ??= new ClusterUpdateProperties();
+                return _flattenedProperties.MaintenanceWindows;
             }
         }
 
@@ -227,6 +247,10 @@ namespace Azure.ResourceManager.RedisEnterprise.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterUpdateProperties();

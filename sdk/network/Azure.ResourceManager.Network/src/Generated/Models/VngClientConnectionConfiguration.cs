@@ -17,6 +17,9 @@ namespace Azure.ResourceManager.Network.Models
     /// <summary> A vpn client connection configuration for client connection configuration. </summary>
     public partial class VngClientConnectionConfiguration : NetworkResourceData
     {
+        private VngClientConnectionConfigurationProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="VngClientConnectionConfiguration"/>. </summary>
         public VngClientConnectionConfiguration()
         {
@@ -37,7 +40,22 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> Properties of the vpn client root certificate. </summary>
         [WirePath("properties")]
-        internal VngClientConnectionConfigurationProperties Properties { get; set; }
+        internal VngClientConnectionConfigurationProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.VirtualNetworkGatewayPolicyGroups is not null && Optional.IsCollectionDefined(_flattenedProperties.VirtualNetworkGatewayPolicyGroups))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -53,6 +71,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VngClientConnectionConfigurationProperties();
@@ -67,11 +89,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VngClientConnectionConfigurationProperties();
-                }
-                return Properties.VirtualNetworkGatewayPolicyGroups;
+                _flattenedProperties ??= new VngClientConnectionConfigurationProperties();
+                return _flattenedProperties.VirtualNetworkGatewayPolicyGroups;
             }
         }
 

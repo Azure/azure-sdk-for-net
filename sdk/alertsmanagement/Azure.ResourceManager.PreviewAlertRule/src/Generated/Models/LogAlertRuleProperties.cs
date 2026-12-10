@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.PreviewAlertRule.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private LogAlertRuleCriteria _flattenedCriteria;
+        private bool _hasFlattenedCriteria;
 
         /// <summary> Initializes a new instance of <see cref="LogAlertRuleProperties"/>. </summary>
         public LogAlertRuleProperties()
@@ -80,18 +82,30 @@ namespace Azure.ResourceManager.PreviewAlertRule.Models
         public IList<string> TargetResourceTypes { get; } = new ChangeTrackingList<string>();
 
         /// <summary> The rule criteria that defines the conditions of the scheduled query rule. </summary>
-        internal LogAlertRuleCriteria Criteria { get; set; }
+        internal LogAlertRuleCriteria Criteria
+        {
+            get
+            {
+                if (_hasFlattenedCriteria || _flattenedCriteria is not null && _flattenedCriteria.AllOf is not null && Optional.IsCollectionDefined(_flattenedCriteria.AllOf))
+                {
+                    return _flattenedCriteria;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedCriteria = value;
+                _hasFlattenedCriteria = value is not null;
+            }
+        }
 
         /// <summary> A list of conditions to evaluate against the specified scopes. </summary>
         public IList<LogAlertRuleCondition> CriteriaAllOf
         {
             get
             {
-                if (Criteria is null)
-                {
-                    Criteria = new LogAlertRuleCriteria();
-                }
-                return Criteria.AllOf;
+                _flattenedCriteria ??= new LogAlertRuleCriteria();
+                return _flattenedCriteria.AllOf;
             }
         }
     }

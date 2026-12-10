@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Sql
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private StartStopManagedInstanceScheduleProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ManagedInstanceStartStopScheduleData"/>. </summary>
         public ManagedInstanceStartStopScheduleData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.Sql
 
         /// <summary> Resource properties. </summary>
         [WirePath("properties")]
-        internal StartStopManagedInstanceScheduleProperties Properties { get; set; }
+        internal StartStopManagedInstanceScheduleProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.ScheduleList is not null && Optional.IsCollectionDefined(_flattenedProperties.ScheduleList))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The description of the schedule. </summary>
         [WirePath("properties.description")]
@@ -51,6 +68,10 @@ namespace Azure.ResourceManager.Sql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new StartStopManagedInstanceScheduleProperties();
@@ -69,6 +90,10 @@ namespace Azure.ResourceManager.Sql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new StartStopManagedInstanceScheduleProperties();
@@ -83,11 +108,8 @@ namespace Azure.ResourceManager.Sql
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new StartStopManagedInstanceScheduleProperties();
-                }
-                return Properties.ScheduleList;
+                _flattenedProperties ??= new StartStopManagedInstanceScheduleProperties();
+                return _flattenedProperties.ScheduleList;
             }
         }
 

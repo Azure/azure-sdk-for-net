@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.Billing.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ReservationPurchaseRequestProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ReservationPurchaseRequest"/>. </summary>
         public ReservationPurchaseRequest()
@@ -46,7 +48,22 @@ namespace Azure.ResourceManager.Billing.Models
 
         /// <summary> Properties of reservation purchase request. </summary>
         [WirePath("properties")]
-        internal ReservationPurchaseRequestProperties Properties { get; set; }
+        internal ReservationPurchaseRequestProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.AppliedScopes is not null && Optional.IsCollectionDefined(_flattenedProperties.AppliedScopes))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Gets or sets the Name. </summary>
         [WirePath("sku.name")]
@@ -106,6 +123,10 @@ namespace Azure.ResourceManager.Billing.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ReservationPurchaseRequestProperties();
@@ -124,6 +145,10 @@ namespace Azure.ResourceManager.Billing.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ReservationPurchaseRequestProperties();
@@ -142,6 +167,10 @@ namespace Azure.ResourceManager.Billing.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ReservationPurchaseRequestProperties();
@@ -160,6 +189,10 @@ namespace Azure.ResourceManager.Billing.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ReservationPurchaseRequestProperties();
@@ -174,11 +207,8 @@ namespace Azure.ResourceManager.Billing.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ReservationPurchaseRequestProperties();
-                }
-                return Properties.AppliedScopes;
+                _flattenedProperties ??= new ReservationPurchaseRequestProperties();
+                return _flattenedProperties.AppliedScopes;
             }
         }
 
@@ -192,6 +222,10 @@ namespace Azure.ResourceManager.Billing.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ReservationPurchaseRequestProperties();
@@ -210,6 +244,10 @@ namespace Azure.ResourceManager.Billing.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ReservationPurchaseRequestProperties();
@@ -228,6 +266,10 @@ namespace Azure.ResourceManager.Billing.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ReservationPurchaseRequestProperties();
@@ -246,6 +288,10 @@ namespace Azure.ResourceManager.Billing.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ReservationPurchaseRequestProperties();
@@ -264,6 +310,10 @@ namespace Azure.ResourceManager.Billing.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ReservationPurchaseRequestProperties();

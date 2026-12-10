@@ -17,6 +17,9 @@ namespace Azure.ResourceManager.SecurityInsights.Models
     /// <summary> Represents MTP (Microsoft Threat Protection) data connector. </summary>
     public partial class MtpDataConnector : SecurityInsightsDataConnectorData
     {
+        private MtpDataConnectorProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="MtpDataConnector"/>. </summary>
         public MtpDataConnector() : base(DataConnectorKind.MicrosoftThreatProtection)
         {
@@ -38,7 +41,22 @@ namespace Azure.ResourceManager.SecurityInsights.Models
 
         /// <summary> MTP (Microsoft Threat Protection) data connector properties. </summary>
         [WirePath("properties")]
-        internal MtpDataConnectorProperties Properties { get; set; }
+        internal MtpDataConnectorProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.FilteredProvidersAlerts is not null && Optional.IsCollectionDefined(_flattenedProperties.FilteredProvidersAlerts))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The tenant id to connect to, and get the data from. </summary>
         [WirePath("properties.tenantId")]
@@ -50,6 +68,13 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (value.HasValue)
+                {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
                 if (value.HasValue)
                 {
                     if (Properties is null)
@@ -71,6 +96,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MtpDataConnectorProperties();
@@ -85,11 +114,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MtpDataConnectorProperties();
-                }
-                return Properties.FilteredProvidersAlerts;
+                _flattenedProperties ??= new MtpDataConnectorProperties();
+                return _flattenedProperties.FilteredProvidersAlerts;
             }
         }
     }

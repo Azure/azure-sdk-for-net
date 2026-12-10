@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.Avs;
 
 namespace Azure.ResourceManager.Avs.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.Avs.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ClusterUpdateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="AvsPrivateCloudClusterPatch"/>. </summary>
         public AvsPrivateCloudClusterPatch()
@@ -36,7 +39,22 @@ namespace Azure.ResourceManager.Avs.Models
         public AvsSku Sku { get; set; }
 
         /// <summary> The properties of a cluster resource that may be updated. </summary>
-        internal ClusterUpdateProperties Properties { get; set; }
+        internal ClusterUpdateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Hosts is not null && Optional.IsCollectionDefined(_flattenedProperties.Hosts))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The cluster size. </summary>
         public int? ClusterSize
@@ -47,6 +65,10 @@ namespace Azure.ResourceManager.Avs.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClusterUpdateProperties();
@@ -60,11 +82,8 @@ namespace Azure.ResourceManager.Avs.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ClusterUpdateProperties();
-                }
-                return Properties.Hosts;
+                _flattenedProperties ??= new ClusterUpdateProperties();
+                return _flattenedProperties.Hosts;
             }
         }
     }

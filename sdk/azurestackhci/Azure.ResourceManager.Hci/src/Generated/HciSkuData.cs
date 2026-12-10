@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Hci
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private SkuProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="HciSkuData"/>. </summary>
         public HciSkuData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.Hci
 
         /// <summary> SKU properties. </summary>
         [WirePath("properties")]
-        internal SkuProperties Properties { get; set; }
+        internal SkuProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.SkuMappings is not null && Optional.IsCollectionDefined(_flattenedProperties.SkuMappings))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Provisioning State. </summary>
         [WirePath("properties.provisioningState")]
@@ -61,6 +78,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SkuProperties();
@@ -79,6 +100,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SkuProperties();
@@ -97,6 +122,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SkuProperties();
@@ -115,6 +144,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SkuProperties();
@@ -129,11 +162,8 @@ namespace Azure.ResourceManager.Hci
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SkuProperties();
-                }
-                return Properties.SkuMappings;
+                _flattenedProperties ??= new SkuProperties();
+                return _flattenedProperties.SkuMappings;
             }
         }
     }

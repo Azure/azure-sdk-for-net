@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.Fabric;
 
 namespace Azure.ResourceManager.Fabric.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.Fabric.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private FabricCapacityAdministration _flattenedAdministration;
+        private bool _hasFlattenedAdministration;
 
         /// <summary> Initializes a new instance of <see cref="FabricCapacityUpdateProperties"/>. </summary>
         public FabricCapacityUpdateProperties()
@@ -36,6 +39,21 @@ namespace Azure.ResourceManager.Fabric.Models
         public CapacityOverageProperties Overage { get; set; }
 
         /// <summary> The capacity administration. </summary>
-        internal FabricCapacityAdministration Administration { get; set; }
+        internal FabricCapacityAdministration Administration
+        {
+            get
+            {
+                if (_hasFlattenedAdministration || _flattenedAdministration is not null && _flattenedAdministration.Members is not null && Optional.IsCollectionDefined(_flattenedAdministration.Members))
+                {
+                    return _flattenedAdministration;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedAdministration = value;
+                _hasFlattenedAdministration = value is not null;
+            }
+        }
     }
 }

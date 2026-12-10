@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.ContainerServiceFleet;
 
 namespace Azure.ResourceManager.ContainerServiceFleet.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.ContainerServiceFleet.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ClusterSelector _flattenedRequiredDuringSchedulingIgnoredDuringExecution;
+        private bool _hasFlattenedRequiredDuringSchedulingIgnoredDuringExecution;
 
         /// <summary> Initializes a new instance of <see cref="ContainerServiceFleetClusterAffinity"/>. </summary>
         public ContainerServiceFleetClusterAffinity()
@@ -31,18 +34,30 @@ namespace Azure.ResourceManager.ContainerServiceFleet.Models
         }
 
         /// <summary> If the affinity requirements specified by this field are not met at scheduling time, the resource will not be scheduled onto the cluster. If the affinity requirements specified by this field cease to be met at some point after the placement (e.g. due to an update), the system may or may not try to eventually remove the resource from the cluster. </summary>
-        internal ClusterSelector RequiredDuringSchedulingIgnoredDuringExecution { get; set; }
+        internal ClusterSelector RequiredDuringSchedulingIgnoredDuringExecution
+        {
+            get
+            {
+                if (_hasFlattenedRequiredDuringSchedulingIgnoredDuringExecution || _flattenedRequiredDuringSchedulingIgnoredDuringExecution is not null && _flattenedRequiredDuringSchedulingIgnoredDuringExecution.ClusterSelectorTerms is not null && Optional.IsCollectionDefined(_flattenedRequiredDuringSchedulingIgnoredDuringExecution.ClusterSelectorTerms))
+                {
+                    return _flattenedRequiredDuringSchedulingIgnoredDuringExecution;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedRequiredDuringSchedulingIgnoredDuringExecution = value;
+                _hasFlattenedRequiredDuringSchedulingIgnoredDuringExecution = value is not null;
+            }
+        }
 
         /// <summary> ClusterSelectorTerms is a list of cluster selector terms. The terms are `ORed`. </summary>
         public IList<ContainerServiceFleetClusterSelectorTerm> RequiredDuringSchedulingIgnoredDuringExecutionClusterSelectorTerms
         {
             get
             {
-                if (RequiredDuringSchedulingIgnoredDuringExecution is null)
-                {
-                    RequiredDuringSchedulingIgnoredDuringExecution = new ClusterSelector();
-                }
-                return RequiredDuringSchedulingIgnoredDuringExecution.ClusterSelectorTerms;
+                _flattenedRequiredDuringSchedulingIgnoredDuringExecution ??= new ClusterSelector();
+                return _flattenedRequiredDuringSchedulingIgnoredDuringExecution.ClusterSelectorTerms;
             }
         }
     }

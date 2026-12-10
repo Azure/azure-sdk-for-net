@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.SecurityCenter
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AlertProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SecurityAlertData"/>. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -33,7 +35,22 @@ namespace Azure.ResourceManager.SecurityCenter
         }
 
         /// <summary> describes security alert properties. </summary>
-        internal AlertProperties Properties { get; set; }
+        internal AlertProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.ResourceIdentifiers is not null && Optional.IsCollectionDefined(_flattenedProperties.ResourceIdentifiers) || _flattenedProperties.RemediationSteps is not null && Optional.IsCollectionDefined(_flattenedProperties.RemediationSteps) || _flattenedProperties.ExtendedLinks is not null && Optional.IsCollectionDefined(_flattenedProperties.ExtendedLinks) || _flattenedProperties.Entities is not null && Optional.IsCollectionDefined(_flattenedProperties.Entities) || _flattenedProperties.ExtendedProperties is not null && Optional.IsCollectionDefined(_flattenedProperties.ExtendedProperties) || _flattenedProperties.Techniques is not null && Optional.IsCollectionDefined(_flattenedProperties.Techniques) || _flattenedProperties.SubTechniques is not null && Optional.IsCollectionDefined(_flattenedProperties.SubTechniques)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Schema version. </summary>
         public string Version
@@ -130,11 +147,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AlertProperties();
-                }
-                return Properties.ResourceIdentifiers;
+                _flattenedProperties ??= new AlertProperties();
+                return _flattenedProperties.ResourceIdentifiers;
             }
         }
 
@@ -143,11 +157,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AlertProperties();
-                }
-                return Properties.RemediationSteps;
+                _flattenedProperties ??= new AlertProperties();
+                return _flattenedProperties.RemediationSteps;
             }
         }
 
@@ -174,11 +185,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AlertProperties();
-                }
-                return Properties.ExtendedLinks;
+                _flattenedProperties ??= new AlertProperties();
+                return _flattenedProperties.ExtendedLinks;
             }
         }
 
@@ -223,11 +231,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AlertProperties();
-                }
-                return Properties.Entities;
+                _flattenedProperties ??= new AlertProperties();
+                return _flattenedProperties.Entities;
             }
         }
 
@@ -254,11 +259,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AlertProperties();
-                }
-                return Properties.ExtendedProperties;
+                _flattenedProperties ??= new AlertProperties();
+                return _flattenedProperties.ExtendedProperties;
             }
         }
 
@@ -276,11 +278,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AlertProperties();
-                }
-                return Properties.Techniques;
+                _flattenedProperties ??= new AlertProperties();
+                return _flattenedProperties.Techniques;
             }
         }
 
@@ -289,11 +288,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AlertProperties();
-                }
-                return Properties.SubTechniques;
+                _flattenedProperties ??= new AlertProperties();
+                return _flattenedProperties.SubTechniques;
             }
         }
     }

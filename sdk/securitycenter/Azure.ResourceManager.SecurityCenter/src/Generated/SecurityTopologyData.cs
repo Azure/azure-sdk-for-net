@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.SecurityCenter
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private TopologyResourceProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SecurityTopologyData"/>. </summary>
         internal SecurityTopologyData()
@@ -39,8 +41,23 @@ namespace Azure.ResourceManager.SecurityCenter
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Gets the Properties. </summary>
-        internal TopologyResourceProperties Properties { get; }
+        /// <summary> Gets or sets the Properties. </summary>
+        internal TopologyResourceProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.TopologyResources is not null && Optional.IsCollectionDefined(_flattenedProperties.TopologyResources))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Location where the resource is stored. </summary>
         public AzureLocation Location { get; }
@@ -59,7 +76,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                return Properties is null ? default : Properties.TopologyResources;
+                _flattenedProperties ??= new TopologyResourceProperties();
+                return _flattenedProperties.TopologyResources;
             }
         }
     }

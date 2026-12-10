@@ -17,6 +17,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private NativeIPv4PrefixLimitPatchProperties _flattenedNativeIPv4PrefixLimit;
+        private bool _hasFlattenedNativeIPv4PrefixLimit;
+        private NativeIPv6PrefixLimitPatchProperties _flattenedNativeIPv6PrefixLimit;
+        private bool _hasFlattenedNativeIPv6PrefixLimit;
 
         /// <summary> Initializes a new instance of <see cref="InternalNetworkPatchProperties"/>. </summary>
         public InternalNetworkPatchProperties()
@@ -92,21 +96,48 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         public StaticRoutePatchConfiguration StaticRouteSettings { get; set; }
 
         /// <summary> Native IPv4 Prefix Limit Configuration properties. </summary>
-        internal NativeIPv4PrefixLimitPatchProperties NativeIPv4PrefixLimit { get; set; }
+        internal NativeIPv4PrefixLimitPatchProperties NativeIPv4PrefixLimit
+        {
+            get
+            {
+                if (_hasFlattenedNativeIPv4PrefixLimit || _flattenedNativeIPv4PrefixLimit is not null && _flattenedNativeIPv4PrefixLimit.PrefixLimits is not null && Optional.IsCollectionDefined(_flattenedNativeIPv4PrefixLimit.PrefixLimits))
+                {
+                    return _flattenedNativeIPv4PrefixLimit;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedNativeIPv4PrefixLimit = value;
+                _hasFlattenedNativeIPv4PrefixLimit = value is not null;
+            }
+        }
 
         /// <summary> Native IPv6 Prefix Limit Configuration properties. </summary>
-        internal NativeIPv6PrefixLimitPatchProperties NativeIPv6PrefixLimit { get; set; }
+        internal NativeIPv6PrefixLimitPatchProperties NativeIPv6PrefixLimit
+        {
+            get
+            {
+                if (_hasFlattenedNativeIPv6PrefixLimit || _flattenedNativeIPv6PrefixLimit is not null && _flattenedNativeIPv6PrefixLimit.PrefixLimits is not null && Optional.IsCollectionDefined(_flattenedNativeIPv6PrefixLimit.PrefixLimits))
+                {
+                    return _flattenedNativeIPv6PrefixLimit;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedNativeIPv6PrefixLimit = value;
+                _hasFlattenedNativeIPv6PrefixLimit = value is not null;
+            }
+        }
 
         /// <summary> Prefix limits. </summary>
         public IList<PrefixLimitPatchProperties> NativeIPv4PrefixLimits
         {
             get
             {
-                if (NativeIPv4PrefixLimit is null)
-                {
-                    NativeIPv4PrefixLimit = new NativeIPv4PrefixLimitPatchProperties();
-                }
-                return NativeIPv4PrefixLimit.PrefixLimits;
+                _flattenedNativeIPv4PrefixLimit ??= new NativeIPv4PrefixLimitPatchProperties();
+                return _flattenedNativeIPv4PrefixLimit.PrefixLimits;
             }
         }
 
@@ -115,11 +146,8 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         {
             get
             {
-                if (NativeIPv6PrefixLimit is null)
-                {
-                    NativeIPv6PrefixLimit = new NativeIPv6PrefixLimitPatchProperties();
-                }
-                return NativeIPv6PrefixLimit.PrefixLimits;
+                _flattenedNativeIPv6PrefixLimit ??= new NativeIPv6PrefixLimitPatchProperties();
+                return _flattenedNativeIPv6PrefixLimit.PrefixLimits;
             }
         }
     }

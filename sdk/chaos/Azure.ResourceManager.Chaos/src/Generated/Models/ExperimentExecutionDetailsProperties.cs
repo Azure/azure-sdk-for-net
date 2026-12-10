@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.Chaos;
 
 namespace Azure.ResourceManager.Chaos.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.Chaos.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ExperimentExecutionDetailsPropertiesRunInformation _flattenedRunInformation;
+        private bool _hasFlattenedRunInformation;
 
         /// <summary> Initializes a new instance of <see cref="ExperimentExecutionDetailsProperties"/>. </summary>
         internal ExperimentExecutionDetailsProperties()
@@ -61,14 +64,30 @@ namespace Azure.ResourceManager.Chaos.Models
         public DateTimeOffset? LastActionOn { get; }
 
         /// <summary> The information of the experiment run. </summary>
-        internal ExperimentExecutionDetailsPropertiesRunInformation RunInformation { get; }
+        internal ExperimentExecutionDetailsPropertiesRunInformation RunInformation
+        {
+            get
+            {
+                if (_hasFlattenedRunInformation || _flattenedRunInformation is not null && _flattenedRunInformation.Steps is not null && Optional.IsCollectionDefined(_flattenedRunInformation.Steps))
+                {
+                    return _flattenedRunInformation;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedRunInformation = value;
+                _hasFlattenedRunInformation = value is not null;
+            }
+        }
 
         /// <summary> The steps of the experiment run. </summary>
         public IReadOnlyList<ChaosExperimentRunStepStatus> RunInformationSteps
         {
             get
             {
-                return RunInformation is null ? default : RunInformation.Steps;
+                _flattenedRunInformation ??= new ExperimentExecutionDetailsPropertiesRunInformation();
+                return _flattenedRunInformation.Steps;
             }
         }
     }

@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.ContainerService.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private KubernetesVersionCapabilities _flattenedCapabilities;
+        private bool _hasFlattenedCapabilities;
 
         /// <summary> Initializes a new instance of <see cref="KubernetesVersion"/>. </summary>
         internal KubernetesVersion()
@@ -46,7 +48,22 @@ namespace Azure.ResourceManager.ContainerService.Models
 
         /// <summary> Capabilities on this Kubernetes version. </summary>
         [WirePath("capabilities")]
-        internal KubernetesVersionCapabilities Capabilities { get; }
+        internal KubernetesVersionCapabilities Capabilities
+        {
+            get
+            {
+                if (_hasFlattenedCapabilities || _flattenedCapabilities is not null && _flattenedCapabilities.SupportPlan is not null && Optional.IsCollectionDefined(_flattenedCapabilities.SupportPlan))
+                {
+                    return _flattenedCapabilities;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedCapabilities = value;
+                _hasFlattenedCapabilities = value is not null;
+            }
+        }
 
         /// <summary> Whether this version is default. </summary>
         [WirePath("isDefault")]

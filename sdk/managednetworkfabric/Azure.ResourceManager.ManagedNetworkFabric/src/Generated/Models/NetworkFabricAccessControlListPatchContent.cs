@@ -7,12 +7,16 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.ManagedNetworkFabric;
 
 namespace Azure.ResourceManager.ManagedNetworkFabric.Models
 {
     /// <summary> The Access Control Lists patch resource definition. </summary>
     public partial class NetworkFabricAccessControlListPatchContent : NetworkRackPatch
     {
+        private AccessControlListPatchProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="NetworkFabricAccessControlListPatchContent"/>. </summary>
         public NetworkFabricAccessControlListPatchContent()
         {
@@ -28,7 +32,22 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         }
 
         /// <summary> Access Control Lists patch properties. </summary>
-        internal AccessControlListPatchProperties Properties { get; set; }
+        internal AccessControlListPatchProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.MatchConfigurationSettings is not null && Optional.IsCollectionDefined(_flattenedProperties.MatchConfigurationSettings) || _flattenedProperties.DynamicMatchConfigurationSettings is not null && Optional.IsCollectionDefined(_flattenedProperties.DynamicMatchConfigurationSettings) || _flattenedProperties.ControlPlaneAclConfiguration is not null && Optional.IsCollectionDefined(_flattenedProperties.ControlPlaneAclConfiguration)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Input method to configure Access Control List. </summary>
         public NetworkFabricConfigurationType? ConfigurationType
@@ -39,6 +58,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AccessControlListPatchProperties();
@@ -56,6 +79,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AccessControlListPatchProperties();
@@ -73,6 +100,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AccessControlListPatchProperties();
@@ -86,11 +117,8 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AccessControlListPatchProperties();
-                }
-                return Properties.MatchConfigurationSettings;
+                _flattenedProperties ??= new AccessControlListPatchProperties();
+                return _flattenedProperties.MatchConfigurationSettings;
             }
         }
 
@@ -99,11 +127,8 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AccessControlListPatchProperties();
-                }
-                return Properties.DynamicMatchConfigurationSettings;
+                _flattenedProperties ??= new AccessControlListPatchProperties();
+                return _flattenedProperties.DynamicMatchConfigurationSettings;
             }
         }
 
@@ -112,11 +137,8 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AccessControlListPatchProperties();
-                }
-                return Properties.ControlPlaneAclConfiguration;
+                _flattenedProperties ??= new AccessControlListPatchProperties();
+                return _flattenedProperties.ControlPlaneAclConfiguration;
             }
         }
 
@@ -129,6 +151,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AccessControlListPatchProperties();
@@ -146,6 +172,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AccessControlListPatchProperties();
@@ -163,6 +193,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AccessControlListPatchProperties();
@@ -180,6 +214,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AccessControlListPatchProperties();

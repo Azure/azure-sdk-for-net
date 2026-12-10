@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.NetApp;
 
 namespace Azure.ResourceManager.NetApp.Models
 {
@@ -16,6 +17,8 @@ namespace Azure.ResourceManager.NetApp.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private GetKeyVaultStatusResponseProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="NetAppKeyVaultStatusResult"/>. </summary>
         internal NetAppKeyVaultStatusResult()
@@ -32,7 +35,22 @@ namespace Azure.ResourceManager.NetApp.Models
         }
 
         /// <summary> Represents the properties of the getKeyVaultStatus. </summary>
-        internal GetKeyVaultStatusResponseProperties Properties { get; }
+        internal GetKeyVaultStatusResponseProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.KeyVaultPrivateEndpoints is not null && Optional.IsCollectionDefined(_flattenedProperties.KeyVaultPrivateEndpoints))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The URI of the key vault/managed HSM that should be used for encryption. </summary>
         public Uri KeyVaultUri

@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.AppContainers
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ContainerAppProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ContainerAppData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -51,7 +53,22 @@ namespace Azure.ResourceManager.AppContainers
 
         /// <summary> ContainerApp resource specific properties. </summary>
         [WirePath("properties")]
-        internal ContainerAppProperties Properties { get; set; }
+        internal ContainerAppProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.OutboundIPAddressList is not null && Optional.IsCollectionDefined(_flattenedProperties.OutboundIPAddressList))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The complex type of the extended location. </summary>
         [WirePath("extendedLocation")]
@@ -99,6 +116,10 @@ namespace Azure.ResourceManager.AppContainers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ContainerAppProperties();
@@ -117,6 +138,10 @@ namespace Azure.ResourceManager.AppContainers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ContainerAppProperties();
@@ -135,6 +160,10 @@ namespace Azure.ResourceManager.AppContainers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ContainerAppProperties();
@@ -193,6 +222,10 @@ namespace Azure.ResourceManager.AppContainers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ContainerAppProperties();
@@ -211,6 +244,10 @@ namespace Azure.ResourceManager.AppContainers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ContainerAppProperties();
@@ -225,11 +262,8 @@ namespace Azure.ResourceManager.AppContainers
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ContainerAppProperties();
-                }
-                return Properties.OutboundIPAddressList;
+                _flattenedProperties ??= new ContainerAppProperties();
+                return _flattenedProperties.OutboundIPAddressList;
             }
         }
 
@@ -253,6 +287,10 @@ namespace Azure.ResourceManager.AppContainers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ContainerAppProperties();

@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.ElasticSan;
 using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.ElasticSan.Models
@@ -16,6 +17,8 @@ namespace Azure.ResourceManager.ElasticSan.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private VolumeGroupUpdateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ElasticSanVolumeGroupPatch"/>. </summary>
         public ElasticSanVolumeGroupPatch()
@@ -37,7 +40,22 @@ namespace Azure.ResourceManager.ElasticSan.Models
         public ManagedServiceIdentity Identity { get; set; }
 
         /// <summary> Properties of VolumeGroup. </summary>
-        internal VolumeGroupUpdateProperties Properties { get; set; }
+        internal VolumeGroupUpdateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.VirtualNetworkRules is not null && Optional.IsCollectionDefined(_flattenedProperties.VirtualNetworkRules))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Type of storage target. </summary>
         public ElasticSanStorageTargetType? ProtocolType
@@ -48,6 +66,10 @@ namespace Azure.ResourceManager.ElasticSan.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VolumeGroupUpdateProperties();
@@ -65,6 +87,10 @@ namespace Azure.ResourceManager.ElasticSan.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VolumeGroupUpdateProperties();
@@ -82,6 +108,10 @@ namespace Azure.ResourceManager.ElasticSan.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VolumeGroupUpdateProperties();
@@ -99,6 +129,10 @@ namespace Azure.ResourceManager.ElasticSan.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VolumeGroupUpdateProperties();
@@ -116,6 +150,10 @@ namespace Azure.ResourceManager.ElasticSan.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VolumeGroupUpdateProperties();
@@ -133,6 +171,10 @@ namespace Azure.ResourceManager.ElasticSan.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VolumeGroupUpdateProperties();
@@ -146,11 +188,8 @@ namespace Azure.ResourceManager.ElasticSan.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VolumeGroupUpdateProperties();
-                }
-                return Properties.VirtualNetworkRules;
+                _flattenedProperties ??= new VolumeGroupUpdateProperties();
+                return _flattenedProperties.VirtualNetworkRules;
             }
         }
     }

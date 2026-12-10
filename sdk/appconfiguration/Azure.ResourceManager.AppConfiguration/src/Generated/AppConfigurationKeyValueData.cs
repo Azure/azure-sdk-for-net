@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.AppConfiguration
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private KeyValueProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="AppConfigurationKeyValueData"/>. </summary>
         public AppConfigurationKeyValueData()
@@ -40,7 +42,22 @@ namespace Azure.ResourceManager.AppConfiguration
 
         /// <summary> All key-value properties. </summary>
         [WirePath("properties")]
-        internal KeyValueProperties Properties { get; set; }
+        internal KeyValueProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Tags is not null && Optional.IsCollectionDefined(_flattenedProperties.Tags))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary>
         /// The primary identifier of a key-value.
@@ -78,6 +95,10 @@ namespace Azure.ResourceManager.AppConfiguration
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new KeyValueProperties();
@@ -99,6 +120,10 @@ namespace Azure.ResourceManager.AppConfiguration
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new KeyValueProperties();
@@ -146,11 +171,8 @@ namespace Azure.ResourceManager.AppConfiguration
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new KeyValueProperties();
-                }
-                return Properties.Tags;
+                _flattenedProperties ??= new KeyValueProperties();
+                return _flattenedProperties.Tags;
             }
         }
     }

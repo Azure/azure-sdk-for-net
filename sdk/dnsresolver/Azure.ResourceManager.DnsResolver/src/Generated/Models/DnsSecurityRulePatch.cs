@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.DnsResolver.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DnsSecurityRulePatchProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="DnsSecurityRulePatch"/>. </summary>
         public DnsSecurityRulePatch()
@@ -36,7 +38,22 @@ namespace Azure.ResourceManager.DnsResolver.Models
         }
 
         /// <summary> Updatable properties of the DNS security rule. </summary>
-        internal DnsSecurityRulePatchProperties Properties { get; set; }
+        internal DnsSecurityRulePatchProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.DnsResolverDomainLists is not null && Optional.IsCollectionDefined(_flattenedProperties.DnsResolverDomainLists) || _flattenedProperties.ManagedDomainLists is not null && Optional.IsCollectionDefined(_flattenedProperties.ManagedDomainLists)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Tags for DNS security rule. </summary>
         public IDictionary<string, string> Tags { get; }
@@ -46,11 +63,8 @@ namespace Azure.ResourceManager.DnsResolver.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DnsSecurityRulePatchProperties();
-                }
-                return Properties.DnsResolverDomainLists;
+                _flattenedProperties ??= new DnsSecurityRulePatchProperties();
+                return _flattenedProperties.DnsResolverDomainLists;
             }
         }
 
@@ -59,11 +73,8 @@ namespace Azure.ResourceManager.DnsResolver.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DnsSecurityRulePatchProperties();
-                }
-                return Properties.ManagedDomainLists;
+                _flattenedProperties ??= new DnsSecurityRulePatchProperties();
+                return _flattenedProperties.ManagedDomainLists;
             }
         }
 
@@ -76,6 +87,10 @@ namespace Azure.ResourceManager.DnsResolver.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DnsSecurityRulePatchProperties();
@@ -93,6 +108,10 @@ namespace Azure.ResourceManager.DnsResolver.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DnsSecurityRulePatchProperties();
@@ -110,6 +129,10 @@ namespace Azure.ResourceManager.DnsResolver.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DnsSecurityRulePatchProperties();

@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.MySql.FlexibleServers
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private CapabilityPropertiesV2 _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="MySqlFlexibleServersCapabilityData"/>. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -33,14 +35,30 @@ namespace Azure.ResourceManager.MySql.FlexibleServers
         }
 
         /// <summary> The properties of a location capability set. </summary>
-        internal CapabilityPropertiesV2 Properties { get; }
+        internal CapabilityPropertiesV2 Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.SupportedGeoBackupRegions is not null && Optional.IsCollectionDefined(_flattenedProperties.SupportedGeoBackupRegions) || _flattenedProperties.SupportedFlexibleServerEditions is not null && Optional.IsCollectionDefined(_flattenedProperties.SupportedFlexibleServerEditions) || _flattenedProperties.SupportedServerVersions is not null && Optional.IsCollectionDefined(_flattenedProperties.SupportedServerVersions) || _flattenedProperties.SupportedFeatures is not null && Optional.IsCollectionDefined(_flattenedProperties.SupportedFeatures)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> supported geo backup regions. </summary>
         public IReadOnlyList<string> SupportedGeoBackupRegions
         {
             get
             {
-                return Properties is null ? default : Properties.SupportedGeoBackupRegions;
+                _flattenedProperties ??= new CapabilityPropertiesV2();
+                return _flattenedProperties.SupportedGeoBackupRegions;
             }
         }
 
@@ -49,7 +67,8 @@ namespace Azure.ResourceManager.MySql.FlexibleServers
         {
             get
             {
-                return Properties is null ? default : Properties.SupportedFlexibleServerEditions;
+                _flattenedProperties ??= new CapabilityPropertiesV2();
+                return _flattenedProperties.SupportedFlexibleServerEditions;
             }
         }
 
@@ -58,7 +77,8 @@ namespace Azure.ResourceManager.MySql.FlexibleServers
         {
             get
             {
-                return Properties is null ? default : Properties.SupportedServerVersions;
+                _flattenedProperties ??= new CapabilityPropertiesV2();
+                return _flattenedProperties.SupportedServerVersions;
             }
         }
 
@@ -67,7 +87,8 @@ namespace Azure.ResourceManager.MySql.FlexibleServers
         {
             get
             {
-                return Properties is null ? default : Properties.SupportedFeatures;
+                _flattenedProperties ??= new CapabilityPropertiesV2();
+                return _flattenedProperties.SupportedFeatures;
             }
         }
     }

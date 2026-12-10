@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Advisor
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AdvisorScoreEntityProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="AdvisorScoreEntityData"/>. </summary>
         internal AdvisorScoreEntityData()
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.Advisor
         }
 
         /// <summary> The Advisor score data. </summary>
-        internal AdvisorScoreEntityProperties Properties { get; }
+        internal AdvisorScoreEntityProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.TimeSeries is not null && Optional.IsCollectionDefined(_flattenedProperties.TimeSeries))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The details of latest available score. </summary>
         public AdvisorScoreEntityContent LastRefreshedScore
@@ -54,7 +71,8 @@ namespace Azure.ResourceManager.Advisor
         {
             get
             {
-                return Properties is null ? default : Properties.TimeSeries;
+                _flattenedProperties ??= new AdvisorScoreEntityProperties();
+                return _flattenedProperties.TimeSeries;
             }
         }
     }

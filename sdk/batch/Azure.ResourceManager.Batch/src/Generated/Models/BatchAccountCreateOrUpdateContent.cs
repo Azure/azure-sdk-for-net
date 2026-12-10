@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Batch.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private BatchAccountCreateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="BatchAccountCreateOrUpdateContent"/>. </summary>
         /// <param name="location"> The region in which to create the account. </param>
@@ -49,7 +51,22 @@ namespace Azure.ResourceManager.Batch.Models
         public IDictionary<string, string> Tags { get; }
 
         /// <summary> The properties of the Batch account. </summary>
-        internal BatchAccountCreateProperties Properties { get; set; }
+        internal BatchAccountCreateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.AllowedAuthenticationModes is not null && Optional.IsCollectionDefined(_flattenedProperties.AllowedAuthenticationModes))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The identity of the Batch account. </summary>
         public ManagedServiceIdentity Identity { get; set; }
@@ -63,6 +80,10 @@ namespace Azure.ResourceManager.Batch.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BatchAccountCreateProperties();
@@ -80,6 +101,10 @@ namespace Azure.ResourceManager.Batch.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BatchAccountCreateProperties();
@@ -97,6 +122,10 @@ namespace Azure.ResourceManager.Batch.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BatchAccountCreateProperties();
@@ -114,6 +143,10 @@ namespace Azure.ResourceManager.Batch.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BatchAccountCreateProperties();
@@ -131,6 +164,10 @@ namespace Azure.ResourceManager.Batch.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BatchAccountCreateProperties();
@@ -148,6 +185,10 @@ namespace Azure.ResourceManager.Batch.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BatchAccountCreateProperties();

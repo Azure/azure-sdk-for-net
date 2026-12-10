@@ -7,12 +7,16 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.ProviderHub;
 
 namespace Azure.ResourceManager.ProviderHub.Models
 {
     /// <summary> The ProviderRegistrationProperties. </summary>
     public partial class ProviderRegistrationProperties : ResourceProviderManifestProperties
     {
+        private PrivateResourceProviderConfiguration _flattenedPrivateResourceProviderConfiguration;
+        private bool _hasFlattenedPrivateResourceProviderConfiguration;
+
         /// <summary> Initializes a new instance of <see cref="ProviderRegistrationProperties"/>. </summary>
         public ProviderRegistrationProperties()
         {
@@ -76,7 +80,22 @@ namespace Azure.ResourceManager.ProviderHub.Models
         public SubscriptionLifecycleNotificationSpecifications SubscriptionLifecycleNotificationSpecifications { get; set; }
 
         /// <summary> The private resource provider configuration. </summary>
-        internal PrivateResourceProviderConfiguration PrivateResourceProviderConfiguration { get; set; }
+        internal PrivateResourceProviderConfiguration PrivateResourceProviderConfiguration
+        {
+            get
+            {
+                if (_hasFlattenedPrivateResourceProviderConfiguration || _flattenedPrivateResourceProviderConfiguration is not null && _flattenedPrivateResourceProviderConfiguration.AllowedSubscriptions is not null && Optional.IsCollectionDefined(_flattenedPrivateResourceProviderConfiguration.AllowedSubscriptions))
+                {
+                    return _flattenedPrivateResourceProviderConfiguration;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedPrivateResourceProviderConfiguration = value;
+                _hasFlattenedPrivateResourceProviderConfiguration = value is not null;
+            }
+        }
 
         /// <summary> The token auth configuration. </summary>
         public TokenAuthConfiguration TokenAuthConfiguration { get; set; }
@@ -92,11 +111,8 @@ namespace Azure.ResourceManager.ProviderHub.Models
         {
             get
             {
-                if (PrivateResourceProviderConfiguration is null)
-                {
-                    PrivateResourceProviderConfiguration = new PrivateResourceProviderConfiguration();
-                }
-                return PrivateResourceProviderConfiguration.AllowedSubscriptions;
+                _flattenedPrivateResourceProviderConfiguration ??= new PrivateResourceProviderConfiguration();
+                return _flattenedPrivateResourceProviderConfiguration.AllowedSubscriptions;
             }
         }
     }

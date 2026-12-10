@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.NotificationHubs
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private NotificationHubNamespaceProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="NotificationHubNamespaceData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -48,7 +50,22 @@ namespace Azure.ResourceManager.NotificationHubs
         }
 
         /// <summary> Represents namespace properties. </summary>
-        internal NotificationHubNamespaceProperties Properties { get; set; }
+        internal NotificationHubNamespaceProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.PrivateEndpointConnections is not null && Optional.IsCollectionDefined(_flattenedProperties.PrivateEndpointConnections))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The Sku description for a namespace. </summary>
         public NotificationHubSku Sku { get; set; }
@@ -62,6 +79,10 @@ namespace Azure.ResourceManager.NotificationHubs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NotificationHubNamespaceProperties();
@@ -79,6 +100,10 @@ namespace Azure.ResourceManager.NotificationHubs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NotificationHubNamespaceProperties();
@@ -105,6 +130,10 @@ namespace Azure.ResourceManager.NotificationHubs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NotificationHubNamespaceProperties();
@@ -122,6 +151,10 @@ namespace Azure.ResourceManager.NotificationHubs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NotificationHubNamespaceProperties();
@@ -139,6 +172,10 @@ namespace Azure.ResourceManager.NotificationHubs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NotificationHubNamespaceProperties();
@@ -156,6 +193,10 @@ namespace Azure.ResourceManager.NotificationHubs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NotificationHubNamespaceProperties();
@@ -173,6 +214,10 @@ namespace Azure.ResourceManager.NotificationHubs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NotificationHubNamespaceProperties();
@@ -186,11 +231,8 @@ namespace Azure.ResourceManager.NotificationHubs
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NotificationHubNamespaceProperties();
-                }
-                return Properties.PrivateEndpointConnections;
+                _flattenedProperties ??= new NotificationHubNamespaceProperties();
+                return _flattenedProperties.PrivateEndpointConnections;
             }
         }
 
@@ -203,6 +245,10 @@ namespace Azure.ResourceManager.NotificationHubs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NotificationHubNamespaceProperties();
@@ -220,6 +266,10 @@ namespace Azure.ResourceManager.NotificationHubs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NotificationHubNamespaceProperties();
@@ -237,6 +287,10 @@ namespace Azure.ResourceManager.NotificationHubs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NotificationHubNamespaceProperties();

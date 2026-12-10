@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.Reservations;
 
 namespace Azure.ResourceManager.Reservations.Models
 {
@@ -16,6 +17,8 @@ namespace Azure.ResourceManager.Reservations.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private SplitProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SplitContent"/>. </summary>
         public SplitContent()
@@ -32,18 +35,30 @@ namespace Azure.ResourceManager.Reservations.Models
         }
 
         /// <summary> Properties for reservation split. </summary>
-        internal SplitProperties Properties { get; set; }
+        internal SplitProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Quantities is not null && Optional.IsCollectionDefined(_flattenedProperties.Quantities))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> List of the quantities in the new reservations to create. </summary>
         public IList<int> Quantities
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SplitProperties();
-                }
-                return Properties.Quantities;
+                _flattenedProperties ??= new SplitProperties();
+                return _flattenedProperties.Quantities;
             }
         }
 
@@ -56,6 +71,10 @@ namespace Azure.ResourceManager.Reservations.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SplitProperties();

@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.Network.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private SourcePortStats _flattenedSourcePortStats;
+        private bool _hasFlattenedSourcePortStats;
 
         /// <summary> Initializes a new instance of <see cref="PortMigrationInfo"/>. </summary>
         internal PortMigrationInfo()
@@ -70,7 +72,22 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> The source port statistics before migration. </summary>
         [WirePath("sourcePortStats")]
-        internal SourcePortStats SourcePortStats { get; }
+        internal SourcePortStats SourcePortStats
+        {
+            get
+            {
+                if (_hasFlattenedSourcePortStats || _flattenedSourcePortStats is not null && _flattenedSourcePortStats.Peerings is not null && Optional.IsCollectionDefined(_flattenedSourcePortStats.Peerings))
+                {
+                    return _flattenedSourcePortStats;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedSourcePortStats = value;
+                _hasFlattenedSourcePortStats = value is not null;
+            }
+        }
 
         /// <summary> The peering health information from the source port. </summary>
         [WirePath("sourcePortStats.peerings")]
@@ -78,7 +95,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                return SourcePortStats is null ? default : SourcePortStats.Peerings;
+                _flattenedSourcePortStats ??= new SourcePortStats();
+                return _flattenedSourcePortStats.Peerings;
             }
         }
     }

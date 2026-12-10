@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.MySql.FlexibleServers
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ServerProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="MySqlFlexibleServerData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -45,7 +47,22 @@ namespace Azure.ResourceManager.MySql.FlexibleServers
         }
 
         /// <summary> Properties of the server. </summary>
-        internal ServerProperties Properties { get; set; }
+        internal ServerProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.ServerPrivateEndpointConnections is not null && Optional.IsCollectionDefined(_flattenedProperties.ServerPrivateEndpointConnections))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The cmk identity for the server. </summary>
         public ManagedServiceIdentity Identity { get; set; }
@@ -62,6 +79,10 @@ namespace Azure.ResourceManager.MySql.FlexibleServers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServerProperties();
@@ -79,6 +100,10 @@ namespace Azure.ResourceManager.MySql.FlexibleServers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServerProperties();
@@ -96,6 +121,10 @@ namespace Azure.ResourceManager.MySql.FlexibleServers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServerProperties();
@@ -122,6 +151,10 @@ namespace Azure.ResourceManager.MySql.FlexibleServers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServerProperties();
@@ -139,6 +172,10 @@ namespace Azure.ResourceManager.MySql.FlexibleServers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServerProperties();
@@ -156,6 +193,10 @@ namespace Azure.ResourceManager.MySql.FlexibleServers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServerProperties();
@@ -173,6 +214,10 @@ namespace Azure.ResourceManager.MySql.FlexibleServers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServerProperties();
@@ -190,6 +235,10 @@ namespace Azure.ResourceManager.MySql.FlexibleServers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServerProperties();
@@ -216,6 +265,10 @@ namespace Azure.ResourceManager.MySql.FlexibleServers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServerProperties();
@@ -251,6 +304,10 @@ namespace Azure.ResourceManager.MySql.FlexibleServers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServerProperties();
@@ -268,6 +325,10 @@ namespace Azure.ResourceManager.MySql.FlexibleServers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServerProperties();
@@ -285,6 +346,10 @@ namespace Azure.ResourceManager.MySql.FlexibleServers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServerProperties();
@@ -302,6 +367,10 @@ namespace Azure.ResourceManager.MySql.FlexibleServers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServerProperties();
@@ -319,6 +388,10 @@ namespace Azure.ResourceManager.MySql.FlexibleServers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServerProperties();
@@ -332,11 +405,8 @@ namespace Azure.ResourceManager.MySql.FlexibleServers
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ServerProperties();
-                }
-                return Properties.ServerPrivateEndpointConnections;
+                _flattenedProperties ??= new ServerProperties();
+                return _flattenedProperties.ServerPrivateEndpointConnections;
             }
         }
 
@@ -349,6 +419,10 @@ namespace Azure.ResourceManager.MySql.FlexibleServers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServerProperties();
@@ -366,6 +440,10 @@ namespace Azure.ResourceManager.MySql.FlexibleServers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServerProperties();
@@ -383,6 +461,10 @@ namespace Azure.ResourceManager.MySql.FlexibleServers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServerProperties();

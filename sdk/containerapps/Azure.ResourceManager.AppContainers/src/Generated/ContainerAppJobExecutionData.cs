@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.AppContainers
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private JobExecutionProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ContainerAppJobExecutionData"/>. </summary>
         internal ContainerAppJobExecutionData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.AppContainers
 
         /// <summary> Container Apps Job execution specific properties. </summary>
         [WirePath("properties")]
-        internal JobExecutionProperties Properties { get; }
+        internal JobExecutionProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.DetailedStatusReplicas is not null && Optional.IsCollectionDefined(_flattenedProperties.DetailedStatusReplicas))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Current running State of the job. </summary>
         [WirePath("properties.status")]
@@ -107,7 +124,8 @@ namespace Azure.ResourceManager.AppContainers
         {
             get
             {
-                return Properties is null ? default : Properties.DetailedStatusReplicas;
+                _flattenedProperties ??= new JobExecutionProperties();
+                return _flattenedProperties.DetailedStatusReplicas;
             }
         }
     }

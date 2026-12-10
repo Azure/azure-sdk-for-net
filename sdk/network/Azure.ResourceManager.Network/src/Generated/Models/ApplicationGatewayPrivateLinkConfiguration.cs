@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.Network.Models
     /// <summary> Private Link Configuration on an application gateway. </summary>
     public partial class ApplicationGatewayPrivateLinkConfiguration : NetworkResourceData
     {
+        private ApplicationGatewayPrivateLinkConfigurationProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="ApplicationGatewayPrivateLinkConfiguration"/>. </summary>
         public ApplicationGatewayPrivateLinkConfiguration()
         {
@@ -36,7 +39,22 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> Properties of the application gateway private link configuration. </summary>
         [WirePath("properties")]
-        internal ApplicationGatewayPrivateLinkConfigurationProperties Properties { get; set; }
+        internal ApplicationGatewayPrivateLinkConfigurationProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.IPConfigurations is not null && Optional.IsCollectionDefined(_flattenedProperties.IPConfigurations))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -48,11 +66,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ApplicationGatewayPrivateLinkConfigurationProperties();
-                }
-                return Properties.IPConfigurations;
+                _flattenedProperties ??= new ApplicationGatewayPrivateLinkConfigurationProperties();
+                return _flattenedProperties.IPConfigurations;
             }
         }
 

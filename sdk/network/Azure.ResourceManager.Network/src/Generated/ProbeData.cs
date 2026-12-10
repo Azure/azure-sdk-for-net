@@ -17,6 +17,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> A load balancer probe. </summary>
     public partial class ProbeData : NetworkResourceData
     {
+        private ProbePropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="ProbeData"/>. </summary>
         public ProbeData()
         {
@@ -37,7 +40,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of load balancer probe. </summary>
         [WirePath("properties")]
-        internal ProbePropertiesFormat Properties { get; set; }
+        internal ProbePropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.LoadBalancingRules is not null && Optional.IsCollectionDefined(_flattenedProperties.LoadBalancingRules))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -49,11 +67,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ProbePropertiesFormat();
-                }
-                return Properties.LoadBalancingRules;
+                _flattenedProperties ??= new ProbePropertiesFormat();
+                return _flattenedProperties.LoadBalancingRules;
             }
         }
 
@@ -67,6 +82,13 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (value.HasValue)
+                {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
                 if (value.HasValue)
                 {
                     if (Properties is null)
@@ -90,6 +112,13 @@ namespace Azure.ResourceManager.Network
             {
                 if (value.HasValue)
                 {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
+                if (value.HasValue)
+                {
                     if (Properties is null)
                     {
                         Properties = new ProbePropertiesFormat();
@@ -109,6 +138,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ProbePropertiesFormat();
@@ -127,6 +160,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ProbePropertiesFormat();
@@ -145,6 +182,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ProbePropertiesFormat();
@@ -163,6 +204,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ProbePropertiesFormat();
@@ -181,6 +226,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ProbePropertiesFormat();

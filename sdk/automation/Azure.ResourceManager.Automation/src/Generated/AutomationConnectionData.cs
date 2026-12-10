@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Automation
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ConnectionProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="AutomationConnectionData"/>. </summary>
         public AutomationConnectionData()
@@ -38,18 +40,30 @@ namespace Azure.ResourceManager.Automation
         }
 
         /// <summary> Gets or sets the properties of the connection. </summary>
-        internal ConnectionProperties Properties { get; set; }
+        internal ConnectionProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.FieldDefinitionValues is not null && Optional.IsCollectionDefined(_flattenedProperties.FieldDefinitionValues))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Gets the field definition values of the connection. </summary>
         public IReadOnlyDictionary<string, string> FieldDefinitionValues
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ConnectionProperties();
-                }
-                return Properties.FieldDefinitionValues;
+                _flattenedProperties ??= new ConnectionProperties();
+                return _flattenedProperties.FieldDefinitionValues;
             }
         }
 
@@ -80,6 +94,10 @@ namespace Azure.ResourceManager.Automation
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ConnectionProperties();
@@ -97,6 +115,10 @@ namespace Azure.ResourceManager.Automation
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ConnectionProperties();

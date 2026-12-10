@@ -14,6 +14,9 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
     /// <summary> Defines the match condition that is supported to filter the traffic. </summary>
     public partial class AccessControlListMatchCondition : CommonMatchConditions
     {
+        private IcmpConfigurationProperties _flattenedIcmpConfiguration;
+        private bool _hasFlattenedIcmpConfiguration;
+
         /// <summary> Initializes a new instance of <see cref="AccessControlListMatchCondition"/>. </summary>
         public AccessControlListMatchCondition()
         {
@@ -72,18 +75,30 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         public AccessControlListPortCondition PortCondition { get; set; }
 
         /// <summary> Internet Control Message Protocol (ICMP) configuration. </summary>
-        internal IcmpConfigurationProperties IcmpConfiguration { get; set; }
+        internal IcmpConfigurationProperties IcmpConfiguration
+        {
+            get
+            {
+                if (_hasFlattenedIcmpConfiguration || _flattenedIcmpConfiguration is not null && _flattenedIcmpConfiguration.IcmpTypes is not null && Optional.IsCollectionDefined(_flattenedIcmpConfiguration.IcmpTypes))
+                {
+                    return _flattenedIcmpConfiguration;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedIcmpConfiguration = value;
+                _hasFlattenedIcmpConfiguration = value is not null;
+            }
+        }
 
         /// <summary> Internet Control Message Protocol (ICMP) types. </summary>
         public IList<string> IcmpTypes
         {
             get
             {
-                if (IcmpConfiguration is null)
-                {
-                    IcmpConfiguration = new IcmpConfigurationProperties();
-                }
-                return IcmpConfiguration.IcmpTypes;
+                _flattenedIcmpConfiguration ??= new IcmpConfigurationProperties();
+                return _flattenedIcmpConfiguration.IcmpTypes;
             }
         }
     }

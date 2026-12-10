@@ -17,6 +17,9 @@ namespace Azure.ResourceManager.SecurityInsights.Models
     /// <summary> Represents Threat Intelligence alert rule. </summary>
     public partial class ThreatIntelligenceAlertRule : SecurityInsightsAlertRuleData
     {
+        private ThreatIntelligenceAlertRuleProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="ThreatIntelligenceAlertRule"/>. </summary>
         public ThreatIntelligenceAlertRule() : base(AlertRuleKind.ThreatIntelligence)
         {
@@ -38,7 +41,22 @@ namespace Azure.ResourceManager.SecurityInsights.Models
 
         /// <summary> Threat Intelligence alert rule properties. </summary>
         [WirePath("properties")]
-        internal ThreatIntelligenceAlertRuleProperties Properties { get; set; }
+        internal ThreatIntelligenceAlertRuleProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Tactics is not null && Optional.IsCollectionDefined(_flattenedProperties.Tactics) || _flattenedProperties.Techniques is not null && Optional.IsCollectionDefined(_flattenedProperties.Techniques) || _flattenedProperties.SubTechniques is not null && Optional.IsCollectionDefined(_flattenedProperties.SubTechniques)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The Name of the alert rule template used to create this rule. </summary>
         [WirePath("properties.alertRuleTemplateName")]
@@ -50,6 +68,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ThreatIntelligenceAlertRuleProperties();
@@ -90,6 +112,13 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             {
                 if (value.HasValue)
                 {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
+                if (value.HasValue)
+                {
                     if (Properties is null)
                     {
                         Properties = new ThreatIntelligenceAlertRuleProperties();
@@ -125,11 +154,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ThreatIntelligenceAlertRuleProperties();
-                }
-                return Properties.Tactics;
+                _flattenedProperties ??= new ThreatIntelligenceAlertRuleProperties();
+                return _flattenedProperties.Tactics;
             }
         }
 
@@ -139,11 +165,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ThreatIntelligenceAlertRuleProperties();
-                }
-                return Properties.Techniques;
+                _flattenedProperties ??= new ThreatIntelligenceAlertRuleProperties();
+                return _flattenedProperties.Techniques;
             }
         }
 
@@ -153,11 +176,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ThreatIntelligenceAlertRuleProperties();
-                }
-                return Properties.SubTechniques;
+                _flattenedProperties ??= new ThreatIntelligenceAlertRuleProperties();
+                return _flattenedProperties.SubTechniques;
             }
         }
     }

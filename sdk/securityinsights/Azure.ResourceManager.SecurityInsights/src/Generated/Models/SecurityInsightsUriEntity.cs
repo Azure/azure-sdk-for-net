@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.SecurityInsights.Models
     /// <summary> Represents a url entity. </summary>
     public partial class SecurityInsightsUriEntity : SecurityInsightsEntity
     {
+        private UrlEntityProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="SecurityInsightsUriEntity"/>. </summary>
         public SecurityInsightsUriEntity() : base(SecurityInsightsEntityKind.Uri)
         {
@@ -36,7 +39,22 @@ namespace Azure.ResourceManager.SecurityInsights.Models
 
         /// <summary> Url entity properties. </summary>
         [WirePath("properties")]
-        internal UrlEntityProperties Properties { get; set; }
+        internal UrlEntityProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.AdditionalData is not null && Optional.IsCollectionDefined(_flattenedProperties.AdditionalData))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A bag of custom fields that should be part of the entity and will be presented to the user. </summary>
         [WirePath("properties.additionalData")]
@@ -44,11 +62,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new UrlEntityProperties();
-                }
-                return Properties.AdditionalData;
+                _flattenedProperties ??= new UrlEntityProperties();
+                return _flattenedProperties.AdditionalData;
             }
         }
 

@@ -17,6 +17,9 @@ namespace Azure.ResourceManager.SecurityInsights.Models
     /// <summary> Represents a submission mail entity. </summary>
     public partial class SecurityInsightsSubmissionMailEntity : SecurityInsightsEntity
     {
+        private SubmissionMailEntityProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="SecurityInsightsSubmissionMailEntity"/>. </summary>
         public SecurityInsightsSubmissionMailEntity() : base(SecurityInsightsEntityKind.SubmissionMail)
         {
@@ -37,7 +40,22 @@ namespace Azure.ResourceManager.SecurityInsights.Models
 
         /// <summary> Submission mail entity properties. </summary>
         [WirePath("properties")]
-        internal SubmissionMailEntityProperties Properties { get; set; }
+        internal SubmissionMailEntityProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.AdditionalData is not null && Optional.IsCollectionDefined(_flattenedProperties.AdditionalData))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A bag of custom fields that should be part of the entity and will be presented to the user. </summary>
         [WirePath("properties.additionalData")]
@@ -45,11 +63,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SubmissionMailEntityProperties();
-                }
-                return Properties.AdditionalData;
+                _flattenedProperties ??= new SubmissionMailEntityProperties();
+                return _flattenedProperties.AdditionalData;
             }
         }
 

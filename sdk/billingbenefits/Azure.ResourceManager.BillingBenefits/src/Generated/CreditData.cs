@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.BillingBenefits
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private CreditProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="CreditData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -53,7 +55,22 @@ namespace Azure.ResourceManager.BillingBenefits
         }
 
         /// <summary> Credit properties. </summary>
-        internal CreditProperties Properties { get; set; }
+        internal CreditProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Breakdown is not null && Optional.IsCollectionDefined(_flattenedProperties.Breakdown))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The fully qualified resource ID of the resource that manages this resource. Indicates if this resource is managed by another Azure resource. If this is present, complete mode deployment will not delete the resource if it is removed from the template since it is managed by another resource. </summary>
         public string ManagedBy { get; set; }
@@ -82,6 +99,10 @@ namespace Azure.ResourceManager.BillingBenefits
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CreditProperties();
@@ -99,6 +120,10 @@ namespace Azure.ResourceManager.BillingBenefits
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CreditProperties();
@@ -116,6 +141,10 @@ namespace Azure.ResourceManager.BillingBenefits
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CreditProperties();
@@ -133,6 +162,10 @@ namespace Azure.ResourceManager.BillingBenefits
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CreditProperties();
@@ -150,6 +183,10 @@ namespace Azure.ResourceManager.BillingBenefits
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CreditProperties();
@@ -167,6 +204,10 @@ namespace Azure.ResourceManager.BillingBenefits
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CreditProperties();
@@ -184,6 +225,10 @@ namespace Azure.ResourceManager.BillingBenefits
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CreditProperties();
@@ -201,6 +246,10 @@ namespace Azure.ResourceManager.BillingBenefits
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CreditProperties();
@@ -223,11 +272,8 @@ namespace Azure.ResourceManager.BillingBenefits
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CreditProperties();
-                }
-                return Properties.Breakdown;
+                _flattenedProperties ??= new CreditProperties();
+                return _flattenedProperties.Breakdown;
             }
         }
 
@@ -249,6 +295,10 @@ namespace Azure.ResourceManager.BillingBenefits
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CreditProperties();
@@ -275,6 +325,10 @@ namespace Azure.ResourceManager.BillingBenefits
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CreditProperties();

@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.ProviderHub.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
         private bool? _isTenantLinkedNotificationEnabled;
         private bool _isTenantLinkedNotificationEnabledIsDefined;
+        private ResourceProviderAuthentication _flattenedProviderAuthentication;
+        private bool _hasFlattenedProviderAuthentication;
 
         /// <summary> Initializes a new instance of <see cref="ResourceProviderManifest"/>. </summary>
         internal ResourceProviderManifest()
@@ -85,7 +87,22 @@ namespace Azure.ResourceManager.ProviderHub.Models
         }
 
         /// <summary> The provider authentication. </summary>
-        internal ResourceProviderAuthentication ProviderAuthentication { get; }
+        internal ResourceProviderAuthentication ProviderAuthentication
+        {
+            get
+            {
+                if (_hasFlattenedProviderAuthentication || _flattenedProviderAuthentication is not null && _flattenedProviderAuthentication.ProviderAuthenticationAllowedAudiences is not null && Optional.IsCollectionDefined(_flattenedProviderAuthentication.ProviderAuthenticationAllowedAudiences))
+                {
+                    return _flattenedProviderAuthentication;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProviderAuthentication = value;
+                _hasFlattenedProviderAuthentication = value is not null;
+            }
+        }
 
         /// <summary> The provider authorizations. </summary>
         public IReadOnlyList<ResourceProviderAuthorization> ProviderAuthorizations { get; }
@@ -186,7 +203,8 @@ namespace Azure.ResourceManager.ProviderHub.Models
         {
             get
             {
-                return ProviderAuthentication is null ? default : ProviderAuthentication.ProviderAuthenticationAllowedAudiences;
+                _flattenedProviderAuthentication ??= new ResourceProviderAuthentication();
+                return _flattenedProviderAuthentication.ProviderAuthenticationAllowedAudiences;
             }
         }
 

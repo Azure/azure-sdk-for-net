@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private NamespaceUpdateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="DeviceRegistryNamespacePatch"/>. </summary>
         public DeviceRegistryNamespacePatch()
@@ -43,18 +45,30 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         public IDictionary<string, string> Tags { get; }
 
         /// <summary> The resource-specific properties for this resource. </summary>
-        internal NamespaceUpdateProperties Properties { get; set; }
+        internal NamespaceUpdateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.MessagingEndpoints is not null && Optional.IsCollectionDefined(_flattenedProperties.MessagingEndpoints))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Dictionary of messaging endpoints. </summary>
         public IDictionary<string, MessagingEndpoint> NamespaceUpdateMessagingEndpoints
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NamespaceUpdateProperties();
-                }
-                return Properties.MessagingEndpoints;
+                _flattenedProperties ??= new NamespaceUpdateProperties();
+                return _flattenedProperties.MessagingEndpoints;
             }
         }
     }

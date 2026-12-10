@@ -14,6 +14,9 @@ namespace Azure.ResourceManager.HybridCompute.Models
     /// <summary> Describes a License Profile Update. </summary>
     public partial class HybridComputeLicenseProfilePatch : HybridComputeResourceUpdate
     {
+        private LicenseProfileUpdateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="HybridComputeLicenseProfilePatch"/>. </summary>
         public HybridComputeLicenseProfilePatch()
         {
@@ -30,7 +33,22 @@ namespace Azure.ResourceManager.HybridCompute.Models
 
         /// <summary> Describe the Update properties of a license profile. </summary>
         [WirePath("properties")]
-        internal LicenseProfileUpdateProperties Properties { get; set; }
+        internal LicenseProfileUpdateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.ProductFeatures is not null && Optional.IsCollectionDefined(_flattenedProperties.ProductFeatures))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Specifies if this machine is licensed as part of a Software Assurance agreement. </summary>
         [WirePath("properties.softwareAssurance.softwareAssuranceCustomer")]
@@ -42,6 +60,10 @@ namespace Azure.ResourceManager.HybridCompute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new LicenseProfileUpdateProperties();
@@ -60,6 +82,10 @@ namespace Azure.ResourceManager.HybridCompute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new LicenseProfileUpdateProperties();
@@ -78,6 +104,10 @@ namespace Azure.ResourceManager.HybridCompute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new LicenseProfileUpdateProperties();
@@ -96,6 +126,10 @@ namespace Azure.ResourceManager.HybridCompute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new LicenseProfileUpdateProperties();
@@ -110,11 +144,8 @@ namespace Azure.ResourceManager.HybridCompute.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new LicenseProfileUpdateProperties();
-                }
-                return Properties.ProductFeatures;
+                _flattenedProperties ??= new LicenseProfileUpdateProperties();
+                return _flattenedProperties.ProductFeatures;
             }
         }
     }

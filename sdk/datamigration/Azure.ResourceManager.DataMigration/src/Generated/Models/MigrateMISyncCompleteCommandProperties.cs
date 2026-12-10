@@ -7,12 +7,16 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.DataMigration;
 
 namespace Azure.ResourceManager.DataMigration.Models
 {
     /// <summary> Properties for the command that completes online migration for an Azure SQL Database Managed Instance. </summary>
     public partial class MigrateMISyncCompleteCommandProperties : DataMigrationCommandProperties
     {
+        private MigrateMISyncCompleteCommandOutput _flattenedOutput;
+        private bool _hasFlattenedOutput;
+
         /// <summary> Initializes a new instance of <see cref="MigrateMISyncCompleteCommandProperties"/>. </summary>
         public MigrateMISyncCompleteCommandProperties() : base(DataMigrationCommandType.MigrateSqlServerAzureDBSqlMiComplete)
         {
@@ -35,7 +39,22 @@ namespace Azure.ResourceManager.DataMigration.Models
         internal MigrateMISyncCompleteCommandInput Input { get; set; }
 
         /// <summary> Command output. This is ignored if submitted. </summary>
-        internal MigrateMISyncCompleteCommandOutput Output { get; }
+        internal MigrateMISyncCompleteCommandOutput Output
+        {
+            get
+            {
+                if (_hasFlattenedOutput || _flattenedOutput is not null && _flattenedOutput.Errors is not null && Optional.IsCollectionDefined(_flattenedOutput.Errors))
+                {
+                    return _flattenedOutput;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedOutput = value;
+                _hasFlattenedOutput = value is not null;
+            }
+        }
 
         /// <summary> Name of managed instance database. </summary>
         public string InputSourceDatabaseName

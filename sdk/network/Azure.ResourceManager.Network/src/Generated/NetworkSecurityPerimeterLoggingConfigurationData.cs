@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Network
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private NspLoggingConfigurationProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="NetworkSecurityPerimeterLoggingConfigurationData"/>. </summary>
         public NetworkSecurityPerimeterLoggingConfigurationData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the NSP logging configuration. </summary>
         [WirePath("properties")]
-        internal NspLoggingConfigurationProperties Properties { get; set; }
+        internal NspLoggingConfigurationProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.EnabledLogCategories is not null && Optional.IsCollectionDefined(_flattenedProperties.EnabledLogCategories))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The log categories to enable in the NSP logging configuration. </summary>
         [WirePath("properties.enabledLogCategories")]
@@ -47,11 +64,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NspLoggingConfigurationProperties();
-                }
-                return Properties.EnabledLogCategories;
+                _flattenedProperties ??= new NspLoggingConfigurationProperties();
+                return _flattenedProperties.EnabledLogCategories;
             }
         }
 
@@ -65,6 +79,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NspLoggingConfigurationProperties();

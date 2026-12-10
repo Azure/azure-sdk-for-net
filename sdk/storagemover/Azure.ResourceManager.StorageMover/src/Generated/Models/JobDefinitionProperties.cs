@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.StorageMover.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private JobDefinitionPropertiesSourceTargetMap _flattenedSourceTargetMap;
+        private bool _hasFlattenedSourceTargetMap;
 
         /// <summary> Initializes a new instance of <see cref="JobDefinitionProperties"/>. </summary>
         /// <param name="copyMode"> Strategy to use for copy. </param>
@@ -148,7 +150,22 @@ namespace Azure.ResourceManager.StorageMover.Models
         public ResourceIdentifier AgentResourceId { get; }
 
         /// <summary> The list of cloud endpoints to migrate. </summary>
-        internal JobDefinitionPropertiesSourceTargetMap SourceTargetMap { get; set; }
+        internal JobDefinitionPropertiesSourceTargetMap SourceTargetMap
+        {
+            get
+            {
+                if (_hasFlattenedSourceTargetMap || _flattenedSourceTargetMap is not null && _flattenedSourceTargetMap.Value is not null && Optional.IsCollectionDefined(_flattenedSourceTargetMap.Value))
+                {
+                    return _flattenedSourceTargetMap;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedSourceTargetMap = value;
+                _hasFlattenedSourceTargetMap = value is not null;
+            }
+        }
 
         /// <summary> The provisioning state of this resource. </summary>
         public StorageMoverProvisioningState? ProvisioningState { get; }
@@ -199,11 +216,8 @@ namespace Azure.ResourceManager.StorageMover.Models
         {
             get
             {
-                if (SourceTargetMap is null)
-                {
-                    SourceTargetMap = new JobDefinitionPropertiesSourceTargetMap();
-                }
-                return SourceTargetMap.Value;
+                _flattenedSourceTargetMap ??= new JobDefinitionPropertiesSourceTargetMap();
+                return _flattenedSourceTargetMap.Value;
             }
         }
     }

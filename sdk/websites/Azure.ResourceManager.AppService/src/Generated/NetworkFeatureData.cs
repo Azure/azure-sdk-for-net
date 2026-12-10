@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.AppService
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private NetworkFeatureProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="NetworkFeatureData"/>. </summary>
         public NetworkFeatureData()
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.AppService
 
         /// <summary> NetworkFeatures resource specific properties. </summary>
         [WirePath("properties")]
-        internal NetworkFeatureProperties Properties { get; set; }
+        internal NetworkFeatureProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.HybridConnections is not null && Optional.IsCollectionDefined(_flattenedProperties.HybridConnections) || _flattenedProperties.HybridConnectionsV2 is not null && Optional.IsCollectionDefined(_flattenedProperties.HybridConnectionsV2)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Kind of resource. </summary>
         [WirePath("kind")]
@@ -73,11 +90,8 @@ namespace Azure.ResourceManager.AppService
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkFeatureProperties();
-                }
-                return Properties.HybridConnections;
+                _flattenedProperties ??= new NetworkFeatureProperties();
+                return _flattenedProperties.HybridConnections;
             }
         }
 
@@ -87,11 +101,8 @@ namespace Azure.ResourceManager.AppService
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkFeatureProperties();
-                }
-                return Properties.HybridConnectionsV2;
+                _flattenedProperties ??= new NetworkFeatureProperties();
+                return _flattenedProperties.HybridConnectionsV2;
             }
         }
     }

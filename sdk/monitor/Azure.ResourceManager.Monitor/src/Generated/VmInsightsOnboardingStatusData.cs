@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Monitor
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private VMInsightsOnboardingStatusProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="VmInsightsOnboardingStatusData"/>. </summary>
         internal VmInsightsOnboardingStatusData()
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.Monitor
         }
 
         /// <summary> Resource properties. </summary>
-        internal VMInsightsOnboardingStatusProperties Properties { get; }
+        internal VMInsightsOnboardingStatusProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Data is not null && Optional.IsCollectionDefined(_flattenedProperties.Data))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Azure Resource Manager identifier of the resource whose onboarding status is being represented. </summary>
         public ResourceIdentifier ResourceId

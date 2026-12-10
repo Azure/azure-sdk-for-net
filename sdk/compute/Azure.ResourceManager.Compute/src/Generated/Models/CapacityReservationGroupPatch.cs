@@ -7,12 +7,16 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.Compute;
 
 namespace Azure.ResourceManager.Compute.Models
 {
     /// <summary> Specifies information about the capacity reservation group. Only tags can be updated. </summary>
     public partial class CapacityReservationGroupPatch : ComputeResourcePatch
     {
+        private CapacityReservationGroupProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="CapacityReservationGroupPatch"/>. </summary>
         public CapacityReservationGroupPatch()
         {
@@ -28,18 +32,30 @@ namespace Azure.ResourceManager.Compute.Models
         }
 
         /// <summary> capacity reservation group Properties. </summary>
-        internal CapacityReservationGroupProperties Properties { get; set; }
+        internal CapacityReservationGroupProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.CapacityReservationResources is not null && Optional.IsCollectionDefined(_flattenedProperties.CapacityReservationResources) || _flattenedProperties.AssociatedVirtualMachineResources is not null && Optional.IsCollectionDefined(_flattenedProperties.AssociatedVirtualMachineResources) || _flattenedProperties.SharingSubscriptionResources is not null && Optional.IsCollectionDefined(_flattenedProperties.SharingSubscriptionResources)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A list of all capacity reservation resource ids that belong to capacity reservation group. </summary>
         public IReadOnlyList<ComputeSubResourceData> CapacityReservationResources
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CapacityReservationGroupProperties();
-                }
-                return Properties.CapacityReservationResources;
+                _flattenedProperties ??= new CapacityReservationGroupProperties();
+                return _flattenedProperties.CapacityReservationResources;
             }
         }
 
@@ -48,11 +64,8 @@ namespace Azure.ResourceManager.Compute.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CapacityReservationGroupProperties();
-                }
-                return Properties.AssociatedVirtualMachineResources;
+                _flattenedProperties ??= new CapacityReservationGroupProperties();
+                return _flattenedProperties.AssociatedVirtualMachineResources;
             }
         }
 
@@ -74,6 +87,10 @@ namespace Azure.ResourceManager.Compute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CapacityReservationGroupProperties();
@@ -87,11 +104,8 @@ namespace Azure.ResourceManager.Compute.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CapacityReservationGroupProperties();
-                }
-                return Properties.SharingSubscriptionResources;
+                _flattenedProperties ??= new CapacityReservationGroupProperties();
+                return _flattenedProperties.SharingSubscriptionResources;
             }
         }
     }

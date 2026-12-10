@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.SignalR
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private SignalRProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SignalRData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -48,7 +50,22 @@ namespace Azure.ResourceManager.SignalR
 
         /// <summary> A class that describes the properties of the resource. </summary>
         [WirePath("properties")]
-        internal SignalRProperties Properties { get; set; }
+        internal SignalRProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.PrivateEndpointConnections is not null && Optional.IsCollectionDefined(_flattenedProperties.PrivateEndpointConnections) || _flattenedProperties.SharedPrivateLinkResources is not null && Optional.IsCollectionDefined(_flattenedProperties.SharedPrivateLinkResources) || _flattenedProperties.Features is not null && Optional.IsCollectionDefined(_flattenedProperties.Features) || _flattenedProperties.ResourceLogCategories is not null && Optional.IsCollectionDefined(_flattenedProperties.ResourceLogCategories) || _flattenedProperties.CorsAllowedOrigins is not null && Optional.IsCollectionDefined(_flattenedProperties.CorsAllowedOrigins) || _flattenedProperties.UpstreamTemplates is not null && Optional.IsCollectionDefined(_flattenedProperties.UpstreamTemplates)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The billing information of the resource. </summary>
         [WirePath("sku")]
@@ -128,11 +145,8 @@ namespace Azure.ResourceManager.SignalR
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SignalRProperties();
-                }
-                return Properties.PrivateEndpointConnections;
+                _flattenedProperties ??= new SignalRProperties();
+                return _flattenedProperties.PrivateEndpointConnections;
             }
         }
 
@@ -142,11 +156,8 @@ namespace Azure.ResourceManager.SignalR
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SignalRProperties();
-                }
-                return Properties.SharedPrivateLinkResources;
+                _flattenedProperties ??= new SignalRProperties();
+                return _flattenedProperties.SharedPrivateLinkResources;
             }
         }
 
@@ -172,11 +183,8 @@ namespace Azure.ResourceManager.SignalR
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SignalRProperties();
-                }
-                return Properties.Features;
+                _flattenedProperties ??= new SignalRProperties();
+                return _flattenedProperties.Features;
             }
         }
 
@@ -190,6 +198,10 @@ namespace Azure.ResourceManager.SignalR
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SignalRProperties();
@@ -208,6 +220,10 @@ namespace Azure.ResourceManager.SignalR
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SignalRProperties();
@@ -226,6 +242,10 @@ namespace Azure.ResourceManager.SignalR
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SignalRProperties();
@@ -244,6 +264,10 @@ namespace Azure.ResourceManager.SignalR
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SignalRProperties();
@@ -266,6 +290,10 @@ namespace Azure.ResourceManager.SignalR
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SignalRProperties();
@@ -288,6 +316,10 @@ namespace Azure.ResourceManager.SignalR
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SignalRProperties();
@@ -310,6 +342,10 @@ namespace Azure.ResourceManager.SignalR
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SignalRProperties();
@@ -332,6 +368,10 @@ namespace Azure.ResourceManager.SignalR
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SignalRProperties();
@@ -354,6 +394,10 @@ namespace Azure.ResourceManager.SignalR
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SignalRProperties();
@@ -372,6 +416,10 @@ namespace Azure.ResourceManager.SignalR
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SignalRProperties();
@@ -390,6 +438,10 @@ namespace Azure.ResourceManager.SignalR
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SignalRProperties();
@@ -404,11 +456,8 @@ namespace Azure.ResourceManager.SignalR
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SignalRProperties();
-                }
-                return Properties.ResourceLogCategories;
+                _flattenedProperties ??= new SignalRProperties();
+                return _flattenedProperties.ResourceLogCategories;
             }
         }
 
@@ -418,11 +467,8 @@ namespace Azure.ResourceManager.SignalR
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SignalRProperties();
-                }
-                return Properties.CorsAllowedOrigins;
+                _flattenedProperties ??= new SignalRProperties();
+                return _flattenedProperties.CorsAllowedOrigins;
             }
         }
 
@@ -432,11 +478,8 @@ namespace Azure.ResourceManager.SignalR
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SignalRProperties();
-                }
-                return Properties.UpstreamTemplates;
+                _flattenedProperties ??= new SignalRProperties();
+                return _flattenedProperties.UpstreamTemplates;
             }
         }
     }

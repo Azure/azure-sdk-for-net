@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.AppService.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private WebAppStackProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="WebAppStack"/>. </summary>
         public WebAppStack()
@@ -47,7 +49,22 @@ namespace Azure.ResourceManager.AppService.Models
 
         /// <summary> WebAppStack resource specific properties. </summary>
         [WirePath("properties")]
-        internal WebAppStackProperties Properties { get; set; }
+        internal WebAppStackProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.MajorVersions is not null && Optional.IsCollectionDefined(_flattenedProperties.MajorVersions))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Kind of resource. </summary>
         [WirePath("kind")]
@@ -79,11 +96,8 @@ namespace Azure.ResourceManager.AppService.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new WebAppStackProperties();
-                }
-                return Properties.MajorVersions;
+                _flattenedProperties ??= new WebAppStackProperties();
+                return _flattenedProperties.MajorVersions;
             }
         }
 

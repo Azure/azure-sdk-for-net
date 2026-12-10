@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.CostManagement
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ScheduledActionProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ScheduledActionData"/>. </summary>
         public ScheduledActionData()
@@ -43,7 +45,22 @@ namespace Azure.ResourceManager.CostManagement
         }
 
         /// <summary> The properties of the scheduled action. </summary>
-        internal ScheduledActionProperties Properties { get; set; }
+        internal ScheduledActionProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.FileFormats is not null && Optional.IsCollectionDefined(_flattenedProperties.FileFormats))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Resource Etag. For update calls, eTag is optional and can be specified to achieve optimistic concurrency. Fetch the resource's eTag by doing a 'GET' call first and then including the latest eTag as part of the request body or 'If-Match' header while performing the update. For create calls, eTag is not required. </summary>
         public ETag? ETag { get; set; }
@@ -60,6 +77,10 @@ namespace Azure.ResourceManager.CostManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScheduledActionProperties();
@@ -77,6 +98,10 @@ namespace Azure.ResourceManager.CostManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScheduledActionProperties();
@@ -94,6 +119,10 @@ namespace Azure.ResourceManager.CostManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScheduledActionProperties();
@@ -111,6 +140,10 @@ namespace Azure.ResourceManager.CostManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScheduledActionProperties();
@@ -128,6 +161,10 @@ namespace Azure.ResourceManager.CostManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScheduledActionProperties();
@@ -145,6 +182,10 @@ namespace Azure.ResourceManager.CostManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScheduledActionProperties();
@@ -162,6 +203,10 @@ namespace Azure.ResourceManager.CostManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScheduledActionProperties();
@@ -175,11 +220,8 @@ namespace Azure.ResourceManager.CostManagement
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ScheduledActionProperties();
-                }
-                return Properties.FileFormats;
+                _flattenedProperties ??= new ScheduledActionProperties();
+                return _flattenedProperties.FileFormats;
             }
         }
     }

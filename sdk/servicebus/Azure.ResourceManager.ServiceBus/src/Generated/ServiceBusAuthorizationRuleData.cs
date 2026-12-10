@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.ServiceBus
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private SBAuthorizationRuleProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ServiceBusAuthorizationRuleData"/>. </summary>
         public ServiceBusAuthorizationRuleData()
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.ServiceBus
 
         /// <summary> AuthorizationRule properties. </summary>
         [WirePath("properties")]
-        internal SBAuthorizationRuleProperties Properties { get; set; }
+        internal SBAuthorizationRuleProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Rights is not null && Optional.IsCollectionDefined(_flattenedProperties.Rights))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The geo-location where the resource lives. </summary>
         [WirePath("location")]
@@ -53,11 +70,8 @@ namespace Azure.ResourceManager.ServiceBus
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SBAuthorizationRuleProperties();
-                }
-                return Properties.Rights;
+                _flattenedProperties ??= new SBAuthorizationRuleProperties();
+                return _flattenedProperties.Rights;
             }
         }
     }

@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Network.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DhcpOptions _flattenedDhcpOptions;
+        private bool _hasFlattenedDhcpOptions;
 
         /// <summary> Initializes a new instance of <see cref="VirtualNetworkPropertiesFormat"/>. </summary>
         public VirtualNetworkPropertiesFormat()
@@ -75,7 +77,22 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> The dhcpOptions that contains an array of DNS servers available to VMs deployed in the virtual network. </summary>
         [WirePath("dhcpOptions")]
-        internal DhcpOptions DhcpOptions { get; set; }
+        internal DhcpOptions DhcpOptions
+        {
+            get
+            {
+                if (_hasFlattenedDhcpOptions || _flattenedDhcpOptions is not null && _flattenedDhcpOptions.DnsServers is not null && Optional.IsCollectionDefined(_flattenedDhcpOptions.DnsServers))
+                {
+                    return _flattenedDhcpOptions;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedDhcpOptions = value;
+                _hasFlattenedDhcpOptions = value is not null;
+            }
+        }
 
         /// <summary> The FlowTimeout value (in minutes) for the Virtual Network. </summary>
         [WirePath("flowTimeoutInMinutes")]
@@ -143,11 +160,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                if (DhcpOptions is null)
-                {
-                    DhcpOptions = new DhcpOptions();
-                }
-                return DhcpOptions.DnsServers;
+                _flattenedDhcpOptions ??= new DhcpOptions();
+                return _flattenedDhcpOptions.DnsServers;
             }
         }
 

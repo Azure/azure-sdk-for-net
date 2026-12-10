@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.Monitor
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DataCollectionRuleResourceProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="DataCollectionRuleData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -50,7 +52,22 @@ namespace Azure.ResourceManager.Monitor
         }
 
         /// <summary> Gets or sets the Properties. </summary>
-        internal DataCollectionRuleResourceProperties Properties { get; set; }
+        internal DataCollectionRuleResourceProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.StreamDeclarations is not null && Optional.IsCollectionDefined(_flattenedProperties.StreamDeclarations) || _flattenedProperties.DataFlows is not null && Optional.IsCollectionDefined(_flattenedProperties.DataFlows) || _flattenedProperties.AgentLogs is not null && Optional.IsCollectionDefined(_flattenedProperties.AgentLogs)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The kind of the resource. </summary>
         public DataCollectionRuleResourceKind? Kind { get; set; }
@@ -73,6 +90,10 @@ namespace Azure.ResourceManager.Monitor
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DataCollectionRuleResourceProperties();
@@ -99,6 +120,10 @@ namespace Azure.ResourceManager.Monitor
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DataCollectionRuleResourceProperties();
@@ -134,6 +159,10 @@ namespace Azure.ResourceManager.Monitor
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DataCollectionRuleResourceProperties();
@@ -147,11 +176,8 @@ namespace Azure.ResourceManager.Monitor
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DataCollectionRuleResourceProperties();
-                }
-                return Properties.StreamDeclarations;
+                _flattenedProperties ??= new DataCollectionRuleResourceProperties();
+                return _flattenedProperties.StreamDeclarations;
             }
         }
 
@@ -167,6 +193,10 @@ namespace Azure.ResourceManager.Monitor
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DataCollectionRuleResourceProperties();
@@ -187,6 +217,10 @@ namespace Azure.ResourceManager.Monitor
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DataCollectionRuleResourceProperties();
@@ -204,6 +238,10 @@ namespace Azure.ResourceManager.Monitor
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DataCollectionRuleResourceProperties();
@@ -217,11 +255,8 @@ namespace Azure.ResourceManager.Monitor
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DataCollectionRuleResourceProperties();
-                }
-                return Properties.DataFlows;
+                _flattenedProperties ??= new DataCollectionRuleResourceProperties();
+                return _flattenedProperties.DataFlows;
             }
         }
 
@@ -239,11 +274,8 @@ namespace Azure.ResourceManager.Monitor
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DataCollectionRuleResourceProperties();
-                }
-                return Properties.AgentLogs;
+                _flattenedProperties ??= new DataCollectionRuleResourceProperties();
+                return _flattenedProperties.AgentLogs;
             }
         }
 

@@ -17,6 +17,9 @@ namespace Azure.ResourceManager.SecurityInsights.Models
     /// <summary> Represents Amazon Web Services S3 data connector. </summary>
     public partial class AwsS3DataConnector : SecurityInsightsDataConnectorData
     {
+        private AwsS3DataConnectorProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="AwsS3DataConnector"/>. </summary>
         public AwsS3DataConnector() : base(DataConnectorKind.AmazonWebServicesS3)
         {
@@ -38,7 +41,22 @@ namespace Azure.ResourceManager.SecurityInsights.Models
 
         /// <summary> Amazon Web Services S3 data connector properties. </summary>
         [WirePath("properties")]
-        internal AwsS3DataConnectorProperties Properties { get; set; }
+        internal AwsS3DataConnectorProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.SqsUrls is not null && Optional.IsCollectionDefined(_flattenedProperties.SqsUrls))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The logs destination table name in LogAnalytics. </summary>
         [WirePath("properties.destinationTable")]
@@ -50,6 +68,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AwsS3DataConnectorProperties();
@@ -64,11 +86,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AwsS3DataConnectorProperties();
-                }
-                return Properties.SqsUrls;
+                _flattenedProperties ??= new AwsS3DataConnectorProperties();
+                return _flattenedProperties.SqsUrls;
             }
         }
 
@@ -82,6 +101,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AwsS3DataConnectorProperties();
@@ -100,6 +123,13 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (value.HasValue)
+                {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
                 if (value.HasValue)
                 {
                     if (Properties is null)

@@ -7,12 +7,16 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.RecoveryServicesBackup;
 
 namespace Azure.ResourceManager.RecoveryServicesBackup.Models
 {
     /// <summary> Operation status extended info for ILR provision action. </summary>
     public partial class BackupOperationStatusProvisionIlrExtendedInfo : BackupOperationStatusExtendedInfo
     {
+        private InstantItemRecoveryTarget _flattenedRecoveryTarget;
+        private bool _hasFlattenedRecoveryTarget;
+
         /// <summary> Initializes a new instance of <see cref="BackupOperationStatusProvisionIlrExtendedInfo"/>. </summary>
         internal BackupOperationStatusProvisionIlrExtendedInfo() : base("OperationStatusProvisionILRExtendedInfo")
         {
@@ -28,14 +32,30 @@ namespace Azure.ResourceManager.RecoveryServicesBackup.Models
         }
 
         /// <summary> Target details for file / folder restore. </summary>
-        internal InstantItemRecoveryTarget RecoveryTarget { get; }
+        internal InstantItemRecoveryTarget RecoveryTarget
+        {
+            get
+            {
+                if (_hasFlattenedRecoveryTarget || _flattenedRecoveryTarget is not null && _flattenedRecoveryTarget.ClientScripts is not null && Optional.IsCollectionDefined(_flattenedRecoveryTarget.ClientScripts))
+                {
+                    return _flattenedRecoveryTarget;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedRecoveryTarget = value;
+                _hasFlattenedRecoveryTarget = value is not null;
+            }
+        }
 
         /// <summary> List of client scripts. </summary>
         public IList<ClientScriptForConnect> RecoveryTargetClientScripts
         {
             get
             {
-                return RecoveryTarget is null ? default : RecoveryTarget.ClientScripts;
+                _flattenedRecoveryTarget ??= new InstantItemRecoveryTarget();
+                return _flattenedRecoveryTarget.ClientScripts;
             }
         }
     }

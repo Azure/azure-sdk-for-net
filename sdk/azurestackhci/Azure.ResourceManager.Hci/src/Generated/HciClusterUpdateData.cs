@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Hci
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private UpdateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="HciClusterUpdateData"/>. </summary>
         public HciClusterUpdateData()
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.Hci
 
         /// <summary> Update properties. </summary>
         [WirePath("properties")]
-        internal UpdateProperties Properties { get; set; }
+        internal UpdateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Prerequisites is not null && Optional.IsCollectionDefined(_flattenedProperties.Prerequisites) || _flattenedProperties.ComponentVersions is not null && Optional.IsCollectionDefined(_flattenedProperties.ComponentVersions) || _flattenedProperties.HealthCheckResult is not null && Optional.IsCollectionDefined(_flattenedProperties.HealthCheckResult)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The geo-location where the resource lives. </summary>
         [WirePath("location")]
@@ -67,6 +84,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new UpdateProperties();
@@ -85,6 +106,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new UpdateProperties();
@@ -103,6 +128,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new UpdateProperties();
@@ -121,6 +150,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new UpdateProperties();
@@ -135,11 +168,8 @@ namespace Azure.ResourceManager.Hci
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new UpdateProperties();
-                }
-                return Properties.Prerequisites;
+                _flattenedProperties ??= new UpdateProperties();
+                return _flattenedProperties.Prerequisites;
             }
         }
 
@@ -149,11 +179,8 @@ namespace Azure.ResourceManager.Hci
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new UpdateProperties();
-                }
-                return Properties.ComponentVersions;
+                _flattenedProperties ??= new UpdateProperties();
+                return _flattenedProperties.ComponentVersions;
             }
         }
 
@@ -167,6 +194,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new UpdateProperties();
@@ -185,6 +216,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new UpdateProperties();
@@ -199,11 +234,8 @@ namespace Azure.ResourceManager.Hci
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new UpdateProperties();
-                }
-                return Properties.HealthCheckResult;
+                _flattenedProperties ??= new UpdateProperties();
+                return _flattenedProperties.HealthCheckResult;
             }
         }
 
@@ -217,6 +249,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new UpdateProperties();
@@ -235,6 +271,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new UpdateProperties();
@@ -253,6 +293,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new UpdateProperties();
@@ -271,6 +315,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new UpdateProperties();
@@ -289,6 +337,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new UpdateProperties();
@@ -307,6 +359,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new UpdateProperties();
@@ -325,6 +381,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new UpdateProperties();
@@ -343,6 +403,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new UpdateProperties();
@@ -361,6 +425,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new UpdateProperties();
@@ -379,6 +447,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new UpdateProperties();
@@ -397,6 +469,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new UpdateProperties();
@@ -415,6 +491,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new UpdateProperties();

@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.ContainerInstance;
 
 namespace Azure.ResourceManager.ContainerInstance.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.ContainerInstance.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ContainerExec _flattenedExec;
+        private bool _hasFlattenedExec;
 
         /// <summary> Initializes a new instance of <see cref="ContainerProbe"/>. </summary>
         public ContainerProbe()
@@ -43,7 +46,22 @@ namespace Azure.ResourceManager.ContainerInstance.Models
         }
 
         /// <summary> The execution command to probe. </summary>
-        internal ContainerExec Exec { get; set; }
+        internal ContainerExec Exec
+        {
+            get
+            {
+                if (_hasFlattenedExec || _flattenedExec is not null && _flattenedExec.Command is not null && Optional.IsCollectionDefined(_flattenedExec.Command))
+                {
+                    return _flattenedExec;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedExec = value;
+                _hasFlattenedExec = value is not null;
+            }
+        }
 
         /// <summary> The Http Get settings to probe. </summary>
         public ContainerHttpGet HttpGet { get; set; }
@@ -68,11 +86,8 @@ namespace Azure.ResourceManager.ContainerInstance.Models
         {
             get
             {
-                if (Exec is null)
-                {
-                    Exec = new ContainerExec();
-                }
-                return Exec.Command;
+                _flattenedExec ??= new ContainerExec();
+                return _flattenedExec.Command;
             }
         }
     }

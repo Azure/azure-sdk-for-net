@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.ManagedApplications.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ApplicationNotificationPolicy _flattenedNotificationPolicy;
+        private bool _hasFlattenedNotificationPolicy;
 
         /// <summary> Initializes a new instance of <see cref="ApplicationDefinitionProperties"/>. </summary>
         /// <param name="lockLevel"> The managed application lock level. </param>
@@ -147,7 +149,22 @@ namespace Azure.ResourceManager.ManagedApplications.Models
         public BinaryData CreateUiDefinition { get; set; }
 
         /// <summary> The managed application notification policy. </summary>
-        internal ApplicationNotificationPolicy NotificationPolicy { get; set; }
+        internal ApplicationNotificationPolicy NotificationPolicy
+        {
+            get
+            {
+                if (_hasFlattenedNotificationPolicy || _flattenedNotificationPolicy is not null && _flattenedNotificationPolicy.NotificationEndpoints is not null && Optional.IsCollectionDefined(_flattenedNotificationPolicy.NotificationEndpoints))
+                {
+                    return _flattenedNotificationPolicy;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedNotificationPolicy = value;
+                _hasFlattenedNotificationPolicy = value is not null;
+            }
+        }
 
         /// <summary> The managed application locking policy. </summary>
         public ApplicationPackageLockingPolicy LockingPolicy { get; set; }
@@ -166,11 +183,8 @@ namespace Azure.ResourceManager.ManagedApplications.Models
         {
             get
             {
-                if (NotificationPolicy is null)
-                {
-                    NotificationPolicy = new ApplicationNotificationPolicy();
-                }
-                return NotificationPolicy.NotificationEndpoints;
+                _flattenedNotificationPolicy ??= new ApplicationNotificationPolicy();
+                return _flattenedNotificationPolicy.NotificationEndpoints;
             }
         }
 

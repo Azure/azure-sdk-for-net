@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.FrontDoor.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ManagedRuleSetExceptionList _flattenedExceptionsList;
+        private bool _hasFlattenedExceptionsList;
 
         /// <summary> Initializes a new instance of <see cref="ManagedRuleSetList"/>. </summary>
         public ManagedRuleSetList()
@@ -40,7 +42,22 @@ namespace Azure.ResourceManager.FrontDoor.Models
 
         /// <summary> List of exceptions applied on the managed rule sets. </summary>
         [WirePath("exceptionsList")]
-        internal ManagedRuleSetExceptionList ExceptionsList { get; set; }
+        internal ManagedRuleSetExceptionList ExceptionsList
+        {
+            get
+            {
+                if (_hasFlattenedExceptionsList || _flattenedExceptionsList is not null && _flattenedExceptionsList.Exceptions is not null && Optional.IsCollectionDefined(_flattenedExceptionsList.Exceptions))
+                {
+                    return _flattenedExceptionsList;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedExceptionsList = value;
+                _hasFlattenedExceptionsList = value is not null;
+            }
+        }
 
         /// <summary> List of exceptions. </summary>
         [WirePath("exceptionsList.exceptions")]
@@ -48,11 +65,8 @@ namespace Azure.ResourceManager.FrontDoor.Models
         {
             get
             {
-                if (ExceptionsList is null)
-                {
-                    ExceptionsList = new ManagedRuleSetExceptionList();
-                }
-                return ExceptionsList.Exceptions;
+                _flattenedExceptionsList ??= new ManagedRuleSetExceptionList();
+                return _flattenedExceptionsList.Exceptions;
             }
         }
     }

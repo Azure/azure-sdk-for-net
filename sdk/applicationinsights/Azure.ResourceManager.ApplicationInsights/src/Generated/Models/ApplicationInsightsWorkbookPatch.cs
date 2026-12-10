@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.ApplicationInsights.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private WorkbookPropertiesUpdateParameters _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ApplicationInsightsWorkbookPatch"/>. </summary>
         public ApplicationInsightsWorkbookPatch()
@@ -46,7 +48,22 @@ namespace Azure.ResourceManager.ApplicationInsights.Models
 
         /// <summary> Metadata describing a workbook for an Azure resource. </summary>
         [WirePath("properties")]
-        internal WorkbookPropertiesUpdateParameters Properties { get; set; }
+        internal WorkbookPropertiesUpdateParameters Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.TagsPropertiesTags is not null && Optional.IsCollectionDefined(_flattenedProperties.TagsPropertiesTags))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The user-defined name (display name) of the workbook. </summary>
         [WirePath("properties.displayName")]
@@ -58,6 +75,10 @@ namespace Azure.ResourceManager.ApplicationInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkbookPropertiesUpdateParameters();
@@ -76,6 +97,10 @@ namespace Azure.ResourceManager.ApplicationInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkbookPropertiesUpdateParameters();
@@ -94,6 +119,10 @@ namespace Azure.ResourceManager.ApplicationInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkbookPropertiesUpdateParameters();
@@ -108,11 +137,8 @@ namespace Azure.ResourceManager.ApplicationInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new WorkbookPropertiesUpdateParameters();
-                }
-                return Properties.TagsPropertiesTags;
+                _flattenedProperties ??= new WorkbookPropertiesUpdateParameters();
+                return _flattenedProperties.TagsPropertiesTags;
             }
         }
 
@@ -126,6 +152,10 @@ namespace Azure.ResourceManager.ApplicationInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkbookPropertiesUpdateParameters();
@@ -144,6 +174,10 @@ namespace Azure.ResourceManager.ApplicationInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkbookPropertiesUpdateParameters();

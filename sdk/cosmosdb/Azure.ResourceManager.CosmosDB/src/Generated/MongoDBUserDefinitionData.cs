@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.CosmosDB
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private MongoUserDefinitionResource _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="MongoDBUserDefinitionData"/>. </summary>
         public MongoDBUserDefinitionData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.CosmosDB
 
         /// <summary> Properties related to the User Definition. </summary>
         [WirePath("properties")]
-        internal MongoUserDefinitionResource Properties { get; set; }
+        internal MongoUserDefinitionResource Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Roles is not null && Optional.IsCollectionDefined(_flattenedProperties.Roles))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The user name for User Definition. </summary>
         [WirePath("properties.userName")]
@@ -51,6 +68,10 @@ namespace Azure.ResourceManager.CosmosDB
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MongoUserDefinitionResource();
@@ -69,6 +90,10 @@ namespace Azure.ResourceManager.CosmosDB
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MongoUserDefinitionResource();
@@ -87,6 +112,10 @@ namespace Azure.ResourceManager.CosmosDB
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MongoUserDefinitionResource();
@@ -105,6 +134,10 @@ namespace Azure.ResourceManager.CosmosDB
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MongoUserDefinitionResource();
@@ -119,11 +152,8 @@ namespace Azure.ResourceManager.CosmosDB
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MongoUserDefinitionResource();
-                }
-                return Properties.Roles;
+                _flattenedProperties ??= new MongoUserDefinitionResource();
+                return _flattenedProperties.Roles;
             }
         }
 
@@ -137,6 +167,10 @@ namespace Azure.ResourceManager.CosmosDB
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MongoUserDefinitionResource();

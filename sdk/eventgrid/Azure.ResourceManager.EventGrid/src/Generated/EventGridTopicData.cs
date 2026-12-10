@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.EventGrid
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private TopicProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="EventGridTopicData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -51,7 +53,22 @@ namespace Azure.ResourceManager.EventGrid
 
         /// <summary> Properties of the topic. </summary>
         [WirePath("properties")]
-        internal TopicProperties Properties { get; set; }
+        internal TopicProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.PrivateEndpointConnections is not null && Optional.IsCollectionDefined(_flattenedProperties.PrivateEndpointConnections) || _flattenedProperties.InboundIPRules is not null && Optional.IsCollectionDefined(_flattenedProperties.InboundIPRules) || _flattenedProperties.CustomerManagedKeyEncryption is not null && Optional.IsCollectionDefined(_flattenedProperties.CustomerManagedKeyEncryption)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The Sku pricing tier for the topic. </summary>
         [WirePath("sku")]
@@ -75,11 +92,8 @@ namespace Azure.ResourceManager.EventGrid
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new TopicProperties();
-                }
-                return Properties.PrivateEndpointConnections;
+                _flattenedProperties ??= new TopicProperties();
+                return _flattenedProperties.PrivateEndpointConnections;
             }
         }
 
@@ -116,6 +130,10 @@ namespace Azure.ResourceManager.EventGrid
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new TopicProperties();
@@ -134,6 +152,10 @@ namespace Azure.ResourceManager.EventGrid
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new TopicProperties();
@@ -152,6 +174,10 @@ namespace Azure.ResourceManager.EventGrid
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new TopicProperties();
@@ -170,6 +196,10 @@ namespace Azure.ResourceManager.EventGrid
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new TopicProperties();
@@ -201,6 +231,10 @@ namespace Azure.ResourceManager.EventGrid
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new TopicProperties();
@@ -215,11 +249,8 @@ namespace Azure.ResourceManager.EventGrid
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new TopicProperties();
-                }
-                return Properties.InboundIPRules;
+                _flattenedProperties ??= new TopicProperties();
+                return _flattenedProperties.InboundIPRules;
             }
         }
 
@@ -233,6 +264,10 @@ namespace Azure.ResourceManager.EventGrid
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new TopicProperties();
@@ -251,6 +286,10 @@ namespace Azure.ResourceManager.EventGrid
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new TopicProperties();
@@ -265,11 +304,8 @@ namespace Azure.ResourceManager.EventGrid
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new TopicProperties();
-                }
-                return Properties.CustomerManagedKeyEncryption;
+                _flattenedProperties ??= new TopicProperties();
+                return _flattenedProperties.CustomerManagedKeyEncryption;
             }
         }
 
@@ -288,6 +324,10 @@ namespace Azure.ResourceManager.EventGrid
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new TopicProperties();

@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.HybridContainerService;
 
 namespace Azure.ResourceManager.HybridContainerService.Models
 {
@@ -16,6 +17,8 @@ namespace Azure.ResourceManager.HybridContainerService.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ProvisionedClusterInfraNetworkProfile _flattenedInfraNetworkProfile;
+        private bool _hasFlattenedInfraNetworkProfile;
 
         /// <summary> Initializes a new instance of <see cref="ProvisionedClusterCloudProviderProfile"/>. </summary>
         public ProvisionedClusterCloudProviderProfile()
@@ -32,18 +35,30 @@ namespace Azure.ResourceManager.HybridContainerService.Models
         }
 
         /// <summary> The profile for the infrastructure networks used by the provisioned cluster. </summary>
-        internal ProvisionedClusterInfraNetworkProfile InfraNetworkProfile { get; set; }
+        internal ProvisionedClusterInfraNetworkProfile InfraNetworkProfile
+        {
+            get
+            {
+                if (_hasFlattenedInfraNetworkProfile || _flattenedInfraNetworkProfile is not null && _flattenedInfraNetworkProfile.InfraNetworkVnetSubnetIds is not null && Optional.IsCollectionDefined(_flattenedInfraNetworkProfile.InfraNetworkVnetSubnetIds))
+                {
+                    return _flattenedInfraNetworkProfile;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedInfraNetworkProfile = value;
+                _hasFlattenedInfraNetworkProfile = value is not null;
+            }
+        }
 
         /// <summary> List of ARM resource Ids (maximum 1) for the infrastructure network object e.g. /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/logicalNetworks/{logicalNetworkName}. </summary>
         public IList<ResourceIdentifier> InfraNetworkVnetSubnetIds
         {
             get
             {
-                if (InfraNetworkProfile is null)
-                {
-                    InfraNetworkProfile = new ProvisionedClusterInfraNetworkProfile();
-                }
-                return InfraNetworkProfile.InfraNetworkVnetSubnetIds;
+                _flattenedInfraNetworkProfile ??= new ProvisionedClusterInfraNetworkProfile();
+                return _flattenedInfraNetworkProfile.InfraNetworkVnetSubnetIds;
             }
         }
     }

@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.DataMigration
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ProjectProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="DataMigrationProjectData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -44,7 +46,22 @@ namespace Azure.ResourceManager.DataMigration
         }
 
         /// <summary> Project properties. </summary>
-        internal ProjectProperties Properties { get; set; }
+        internal ProjectProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.DatabasesInfo is not null && Optional.IsCollectionDefined(_flattenedProperties.DatabasesInfo))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> HTTP strong entity tag value. This is ignored if submitted. </summary>
         public ETag? ETag { get; set; }
@@ -58,6 +75,13 @@ namespace Azure.ResourceManager.DataMigration
             }
             set
             {
+                if (value.HasValue)
+                {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
                 if (value.HasValue)
                 {
                     if (Properties is null)
@@ -78,6 +102,10 @@ namespace Azure.ResourceManager.DataMigration
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ProjectProperties();
@@ -95,6 +123,13 @@ namespace Azure.ResourceManager.DataMigration
             }
             set
             {
+                if (value.HasValue)
+                {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
                 if (value.HasValue)
                 {
                     if (Properties is null)
@@ -124,6 +159,10 @@ namespace Azure.ResourceManager.DataMigration
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ProjectProperties();
@@ -141,6 +180,10 @@ namespace Azure.ResourceManager.DataMigration
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ProjectProperties();
@@ -154,11 +197,8 @@ namespace Azure.ResourceManager.DataMigration
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ProjectProperties();
-                }
-                return Properties.DatabasesInfo;
+                _flattenedProperties ??= new ProjectProperties();
+                return _flattenedProperties.DatabasesInfo;
             }
         }
 

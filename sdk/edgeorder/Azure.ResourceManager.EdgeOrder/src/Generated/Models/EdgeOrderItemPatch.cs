@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.EdgeOrder.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private OrderItemUpdateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="EdgeOrderItemPatch"/>. </summary>
         public EdgeOrderItemPatch()
@@ -37,7 +39,22 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         }
 
         /// <summary> Order item update properties. </summary>
-        internal OrderItemUpdateProperties Properties { get; set; }
+        internal OrderItemUpdateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.NotificationEmailList is not null && Optional.IsCollectionDefined(_flattenedProperties.NotificationEmailList))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The list of key value pairs that describe the resource. These tags can be used in viewing and grouping this resource (across resource groups). </summary>
         public IDictionary<string, string> Tags { get; }
@@ -54,6 +71,10 @@ namespace Azure.ResourceManager.EdgeOrder.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new OrderItemUpdateProperties();
@@ -71,6 +92,10 @@ namespace Azure.ResourceManager.EdgeOrder.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new OrderItemUpdateProperties();
@@ -84,11 +109,8 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new OrderItemUpdateProperties();
-                }
-                return Properties.NotificationEmailList;
+                _flattenedProperties ??= new OrderItemUpdateProperties();
+                return _flattenedProperties.NotificationEmailList;
             }
         }
 
@@ -101,6 +123,10 @@ namespace Azure.ResourceManager.EdgeOrder.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new OrderItemUpdateProperties();

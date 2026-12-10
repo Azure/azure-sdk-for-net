@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.ContainerServiceFleet.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private NodeImageSelectionStatus _flattenedNodeImageSelection;
+        private bool _hasFlattenedNodeImageSelection;
 
         /// <summary> Initializes a new instance of <see cref="ContainerServiceFleetUpdateRunStatus"/>. </summary>
         internal ContainerServiceFleetUpdateRunStatus()
@@ -45,7 +47,22 @@ namespace Azure.ResourceManager.ContainerServiceFleet.Models
         public IReadOnlyList<ContainerServiceFleetUpdateStageStatus> Stages { get; }
 
         /// <summary> The node image upgrade specs for the update run. It is only set in update run when `NodeImageSelection.type` is `Consistent`. </summary>
-        internal NodeImageSelectionStatus NodeImageSelection { get; }
+        internal NodeImageSelectionStatus NodeImageSelection
+        {
+            get
+            {
+                if (_hasFlattenedNodeImageSelection || _flattenedNodeImageSelection is not null && _flattenedNodeImageSelection.SelectedNodeImageVersions is not null && Optional.IsCollectionDefined(_flattenedNodeImageSelection.SelectedNodeImageVersions))
+                {
+                    return _flattenedNodeImageSelection;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedNodeImageSelection = value;
+                _hasFlattenedNodeImageSelection = value is not null;
+            }
+        }
 
         /// <summary> Total member upgrade failures across the entire UpdateRun. </summary>
         public int? FailureCount { get; }
@@ -55,7 +72,8 @@ namespace Azure.ResourceManager.ContainerServiceFleet.Models
         {
             get
             {
-                return NodeImageSelection is null ? default : NodeImageSelection.SelectedNodeImageVersions;
+                _flattenedNodeImageSelection ??= new NodeImageSelectionStatus();
+                return _flattenedNodeImageSelection.SelectedNodeImageVersions;
             }
         }
     }

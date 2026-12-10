@@ -17,6 +17,9 @@ namespace Azure.ResourceManager.Network.Models
     /// <summary> Network admin rule. </summary>
     public partial class NetworkAdminRule : BaseAdminRuleData
     {
+        private AdminPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="NetworkAdminRule"/>. </summary>
         public NetworkAdminRule() : base(AdminRuleKind.Custom)
         {
@@ -38,7 +41,22 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> Indicates the properties of the security admin rule. </summary>
         [WirePath("properties")]
-        internal AdminPropertiesFormat Properties { get; set; }
+        internal AdminPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Sources is not null && Optional.IsCollectionDefined(_flattenedProperties.Sources) || _flattenedProperties.Destinations is not null && Optional.IsCollectionDefined(_flattenedProperties.Destinations) || _flattenedProperties.SourcePortRanges is not null && Optional.IsCollectionDefined(_flattenedProperties.SourcePortRanges) || _flattenedProperties.DestinationPortRanges is not null && Optional.IsCollectionDefined(_flattenedProperties.DestinationPortRanges)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A description for this rule. Restricted to 140 chars. </summary>
         [WirePath("properties.description")]
@@ -50,6 +68,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AdminPropertiesFormat();
@@ -70,6 +92,13 @@ namespace Azure.ResourceManager.Network.Models
             {
                 if (value.HasValue)
                 {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
+                if (value.HasValue)
+                {
                     if (Properties is null)
                     {
                         Properties = new AdminPropertiesFormat();
@@ -85,11 +114,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AdminPropertiesFormat();
-                }
-                return Properties.Sources;
+                _flattenedProperties ??= new AdminPropertiesFormat();
+                return _flattenedProperties.Sources;
             }
         }
 
@@ -99,11 +125,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AdminPropertiesFormat();
-                }
-                return Properties.Destinations;
+                _flattenedProperties ??= new AdminPropertiesFormat();
+                return _flattenedProperties.Destinations;
             }
         }
 
@@ -113,11 +136,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AdminPropertiesFormat();
-                }
-                return Properties.SourcePortRanges;
+                _flattenedProperties ??= new AdminPropertiesFormat();
+                return _flattenedProperties.SourcePortRanges;
             }
         }
 
@@ -127,11 +147,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AdminPropertiesFormat();
-                }
-                return Properties.DestinationPortRanges;
+                _flattenedProperties ??= new AdminPropertiesFormat();
+                return _flattenedProperties.DestinationPortRanges;
             }
         }
 
@@ -145,6 +162,13 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (value.HasValue)
+                {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
                 if (value.HasValue)
                 {
                     if (Properties is null)
@@ -168,6 +192,13 @@ namespace Azure.ResourceManager.Network.Models
             {
                 if (value.HasValue)
                 {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
+                if (value.HasValue)
+                {
                     if (Properties is null)
                     {
                         Properties = new AdminPropertiesFormat();
@@ -187,6 +218,13 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (value.HasValue)
+                {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
                 if (value.HasValue)
                 {
                     if (Properties is null)

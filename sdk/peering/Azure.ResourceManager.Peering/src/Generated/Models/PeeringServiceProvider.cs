@@ -9,6 +9,7 @@ using System;
 using System.Collections.Generic;
 using Azure.Core;
 using Azure.ResourceManager.Models;
+using Azure.ResourceManager.Peering;
 
 namespace Azure.ResourceManager.Peering.Models
 {
@@ -17,6 +18,8 @@ namespace Azure.ResourceManager.Peering.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private PeeringServiceProviderProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="PeeringServiceProvider"/>. </summary>
         public PeeringServiceProvider()
@@ -37,7 +40,22 @@ namespace Azure.ResourceManager.Peering.Models
         }
 
         /// <summary> The properties that define a peering service provider. </summary>
-        internal PeeringServiceProviderProperties Properties { get; set; }
+        internal PeeringServiceProviderProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.PeeringLocations is not null && Optional.IsCollectionDefined(_flattenedProperties.PeeringLocations))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The name of the service provider. </summary>
         public string ServiceProviderName
@@ -48,6 +66,10 @@ namespace Azure.ResourceManager.Peering.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PeeringServiceProviderProperties();
@@ -61,11 +83,8 @@ namespace Azure.ResourceManager.Peering.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PeeringServiceProviderProperties();
-                }
-                return Properties.PeeringLocations;
+                _flattenedProperties ??= new PeeringServiceProviderProperties();
+                return _flattenedProperties.PeeringLocations;
             }
         }
     }

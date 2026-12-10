@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.ContainerServiceFleet.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ContainerServiceFleetUpdateRunStrategy _flattenedStrategy;
+        private bool _hasFlattenedStrategy;
 
         /// <summary> Initializes a new instance of <see cref="UpdateRunProperties"/>. </summary>
         /// <param name="managedClusterUpdate"> The update to be applied to all clusters in the UpdateRun. The managedClusterUpdate can be modified until the run is started. </param>
@@ -78,7 +80,22 @@ namespace Azure.ResourceManager.ContainerServiceFleet.Models
         /// If not set, all members will be updated sequentially. The UpdateRun status will show a single UpdateStage and a single UpdateGroup targeting all members.
         /// The strategy of the UpdateRun can be modified until the run is started.
         /// </summary>
-        internal ContainerServiceFleetUpdateRunStrategy Strategy { get; set; }
+        internal ContainerServiceFleetUpdateRunStrategy Strategy
+        {
+            get
+            {
+                if (_hasFlattenedStrategy || _flattenedStrategy is not null && _flattenedStrategy.Stages is not null && Optional.IsCollectionDefined(_flattenedStrategy.Stages))
+                {
+                    return _flattenedStrategy;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedStrategy = value;
+                _hasFlattenedStrategy = value is not null;
+            }
+        }
 
         /// <summary> The update to be applied to all clusters in the UpdateRun. The managedClusterUpdate can be modified until the run is started. </summary>
         public ContainerServiceFleetManagedClusterUpdate ManagedClusterUpdate { get; set; }
@@ -94,14 +111,15 @@ namespace Azure.ResourceManager.ContainerServiceFleet.Models
         {
             get
             {
-                if (Strategy is null)
-                {
-                    Strategy = new ContainerServiceFleetUpdateRunStrategy();
-                }
-                return Strategy.Stages;
+                _flattenedStrategy ??= new ContainerServiceFleetUpdateRunStrategy();
+                return _flattenedStrategy.Stages;
             }
             set
             {
+                if (!_hasFlattenedStrategy && _flattenedStrategy is not null)
+                {
+                    _hasFlattenedStrategy = true;
+                }
                 Strategy = new ContainerServiceFleetUpdateRunStrategy(value);
             }
         }

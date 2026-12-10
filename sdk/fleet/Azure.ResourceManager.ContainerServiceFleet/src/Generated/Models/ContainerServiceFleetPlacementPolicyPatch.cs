@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.ContainerServiceFleet.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AffinityPatch _flattenedAffinity;
+        private bool _hasFlattenedAffinity;
 
         /// <summary> Initializes a new instance of <see cref="ContainerServiceFleetPlacementPolicyPatch"/>. </summary>
         public ContainerServiceFleetPlacementPolicyPatch()
@@ -46,7 +48,22 @@ namespace Azure.ResourceManager.ContainerServiceFleet.Models
         public IList<string> ClusterNames { get; }
 
         /// <summary> The cluster affinity settings that can be patched. </summary>
-        internal AffinityPatch Affinity { get; set; }
+        internal AffinityPatch Affinity
+        {
+            get
+            {
+                if (_hasFlattenedAffinity || _flattenedAffinity is not null && _flattenedAffinity.RequiredDuringSchedulingIgnoredDuringExecutionClusterSelectorTerms is not null && Optional.IsCollectionDefined(_flattenedAffinity.RequiredDuringSchedulingIgnoredDuringExecutionClusterSelectorTerms))
+                {
+                    return _flattenedAffinity;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedAffinity = value;
+                _hasFlattenedAffinity = value is not null;
+            }
+        }
 
         /// <summary> The tolerations that can be patched. </summary>
         public IList<ContainerServiceFleetToleration> Tolerations { get; }
@@ -56,11 +73,8 @@ namespace Azure.ResourceManager.ContainerServiceFleet.Models
         {
             get
             {
-                if (Affinity is null)
-                {
-                    Affinity = new AffinityPatch();
-                }
-                return Affinity.RequiredDuringSchedulingIgnoredDuringExecutionClusterSelectorTerms;
+                _flattenedAffinity ??= new AffinityPatch();
+                return _flattenedAffinity.RequiredDuringSchedulingIgnoredDuringExecutionClusterSelectorTerms;
             }
         }
     }

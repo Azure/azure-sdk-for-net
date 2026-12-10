@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.ContainerService
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ManagedClusterAgentPoolProfileProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ContainerServiceAgentPoolData"/>. </summary>
         public ContainerServiceAgentPoolData()
@@ -40,7 +42,22 @@ namespace Azure.ResourceManager.ContainerService
 
         /// <summary> Properties of an agent pool. </summary>
         [WirePath("properties")]
-        internal ManagedClusterAgentPoolProfileProperties Properties { get; set; }
+        internal ManagedClusterAgentPoolProfileProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.AvailabilityZones is not null && Optional.IsCollectionDefined(_flattenedProperties.AvailabilityZones) || _flattenedProperties.Tags is not null && Optional.IsCollectionDefined(_flattenedProperties.Tags) || _flattenedProperties.NodeLabels is not null && Optional.IsCollectionDefined(_flattenedProperties.NodeLabels) || _flattenedProperties.NodeTaints is not null && Optional.IsCollectionDefined(_flattenedProperties.NodeTaints) || _flattenedProperties.NodeInitializationTaints is not null && Optional.IsCollectionDefined(_flattenedProperties.NodeInitializationTaints) || _flattenedProperties.VirtualMachineNodesStatus is not null && Optional.IsCollectionDefined(_flattenedProperties.VirtualMachineNodesStatus)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Unique read-only string used to implement optimistic concurrency. The eTag value will change when the resource is updated. Specify an if-match or if-none-match header with the eTag value for a subsequent request to enable optimistic concurrency per the normal eTag convention. </summary>
         [WirePath("properties.eTag")]
@@ -62,6 +79,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -80,6 +101,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -98,6 +123,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -116,6 +145,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -134,6 +167,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -152,6 +189,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -170,6 +211,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -188,6 +233,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -206,6 +255,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -224,6 +277,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -242,6 +299,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -260,6 +321,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -278,6 +343,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -296,6 +365,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -314,6 +387,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -332,6 +409,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -350,6 +431,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -368,6 +453,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -386,6 +475,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -404,6 +497,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -435,6 +532,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -453,6 +554,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -471,6 +576,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -489,6 +598,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -507,6 +620,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -531,11 +648,8 @@ namespace Azure.ResourceManager.ContainerService
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ManagedClusterAgentPoolProfileProperties();
-                }
-                return Properties.AvailabilityZones;
+                _flattenedProperties ??= new ManagedClusterAgentPoolProfileProperties();
+                return _flattenedProperties.AvailabilityZones;
             }
         }
 
@@ -549,6 +663,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -567,6 +685,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -585,6 +707,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -603,6 +729,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -621,6 +751,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -635,11 +769,8 @@ namespace Azure.ResourceManager.ContainerService
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ManagedClusterAgentPoolProfileProperties();
-                }
-                return Properties.Tags;
+                _flattenedProperties ??= new ManagedClusterAgentPoolProfileProperties();
+                return _flattenedProperties.Tags;
             }
         }
 
@@ -649,11 +780,8 @@ namespace Azure.ResourceManager.ContainerService
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ManagedClusterAgentPoolProfileProperties();
-                }
-                return Properties.NodeLabels;
+                _flattenedProperties ??= new ManagedClusterAgentPoolProfileProperties();
+                return _flattenedProperties.NodeLabels;
             }
         }
 
@@ -663,11 +791,8 @@ namespace Azure.ResourceManager.ContainerService
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ManagedClusterAgentPoolProfileProperties();
-                }
-                return Properties.NodeTaints;
+                _flattenedProperties ??= new ManagedClusterAgentPoolProfileProperties();
+                return _flattenedProperties.NodeTaints;
             }
         }
 
@@ -677,11 +802,8 @@ namespace Azure.ResourceManager.ContainerService
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ManagedClusterAgentPoolProfileProperties();
-                }
-                return Properties.NodeInitializationTaints;
+                _flattenedProperties ??= new ManagedClusterAgentPoolProfileProperties();
+                return _flattenedProperties.NodeInitializationTaints;
             }
         }
 
@@ -695,6 +817,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -713,6 +839,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -731,6 +861,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -749,6 +883,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -767,6 +905,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -785,6 +927,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -803,6 +949,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -821,6 +971,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -839,6 +993,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -857,6 +1015,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -875,6 +1037,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -893,6 +1059,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -907,11 +1077,8 @@ namespace Azure.ResourceManager.ContainerService
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ManagedClusterAgentPoolProfileProperties();
-                }
-                return Properties.VirtualMachineNodesStatus;
+                _flattenedProperties ??= new ManagedClusterAgentPoolProfileProperties();
+                return _flattenedProperties.VirtualMachineNodesStatus;
             }
         }
 
@@ -925,6 +1092,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -943,6 +1114,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -961,6 +1136,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -979,6 +1158,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -997,6 +1180,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -1015,6 +1202,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -1033,6 +1224,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();
@@ -1061,6 +1256,10 @@ namespace Azure.ResourceManager.ContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterAgentPoolProfileProperties();

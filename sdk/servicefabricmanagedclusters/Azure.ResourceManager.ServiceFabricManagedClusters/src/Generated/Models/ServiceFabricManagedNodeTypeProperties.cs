@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private VmManagedIdentity _flattenedVmManagedIdentity;
+        private bool _hasFlattenedVmManagedIdentity;
 
         /// <summary> Initializes a new instance of <see cref="ServiceFabricManagedNodeTypeProperties"/>. </summary>
         /// <param name="isPrimary"> Indicates the Service Fabric system services for the cluster will run on this node type. This setting cannot be changed once the node type is created. </param>
@@ -207,7 +209,22 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
         public IList<NodeTypeVmssExtension> VmExtensions { get; } = new ChangeTrackingList<NodeTypeVmssExtension>();
 
         /// <summary> Identities to assign to the virtual machine scale set under the node type. </summary>
-        internal VmManagedIdentity VmManagedIdentity { get; set; }
+        internal VmManagedIdentity VmManagedIdentity
+        {
+            get
+            {
+                if (_hasFlattenedVmManagedIdentity || _flattenedVmManagedIdentity is not null && _flattenedVmManagedIdentity.UserAssignedIdentities is not null && Optional.IsCollectionDefined(_flattenedVmManagedIdentity.UserAssignedIdentities))
+                {
+                    return _flattenedVmManagedIdentity;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedVmManagedIdentity = value;
+                _hasFlattenedVmManagedIdentity = value is not null;
+            }
+        }
 
         /// <summary> Indicates if the node type can only host Stateless workloads. </summary>
         public bool? IsStateless { get; set; }
@@ -331,11 +348,8 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters.Models
         {
             get
             {
-                if (VmManagedIdentity is null)
-                {
-                    VmManagedIdentity = new VmManagedIdentity();
-                }
-                return VmManagedIdentity.UserAssignedIdentities;
+                _flattenedVmManagedIdentity ??= new VmManagedIdentity();
+                return _flattenedVmManagedIdentity.UserAssignedIdentities;
             }
         }
 

@@ -8,12 +8,18 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.ManagedNetworkFabric;
 
 namespace Azure.ResourceManager.ManagedNetworkFabric.Models
 {
     /// <summary> IP Community Properties. </summary>
     public partial class ActionIPCommunityPatchProperties : IPCommunityAddOperationProperties
     {
+        private IPCommunityIdList _flattenedDelete;
+        private bool _hasFlattenedDelete;
+        private IPCommunityIdList _flattenedSet;
+        private bool _hasFlattenedSet;
+
         /// <summary> Initializes a new instance of <see cref="ActionIPCommunityPatchProperties"/>. </summary>
         public ActionIPCommunityPatchProperties()
         {
@@ -31,21 +37,48 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         }
 
         /// <summary> List of IP Community IDs. </summary>
-        internal IPCommunityIdList Delete { get; set; }
+        internal IPCommunityIdList Delete
+        {
+            get
+            {
+                if (_hasFlattenedDelete || _flattenedDelete is not null && _flattenedDelete.IPCommunityIds is not null && Optional.IsCollectionDefined(_flattenedDelete.IPCommunityIds))
+                {
+                    return _flattenedDelete;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedDelete = value;
+                _hasFlattenedDelete = value is not null;
+            }
+        }
 
         /// <summary> List of IP Community IDs. </summary>
-        internal IPCommunityIdList Set { get; set; }
+        internal IPCommunityIdList Set
+        {
+            get
+            {
+                if (_hasFlattenedSet || _flattenedSet is not null && _flattenedSet.IPCommunityIds is not null && Optional.IsCollectionDefined(_flattenedSet.IPCommunityIds))
+                {
+                    return _flattenedSet;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedSet = value;
+                _hasFlattenedSet = value is not null;
+            }
+        }
 
         /// <summary> List of IP Community resource IDs. </summary>
         public IList<ResourceIdentifier> DeleteIPCommunityIds
         {
             get
             {
-                if (Delete is null)
-                {
-                    Delete = new IPCommunityIdList();
-                }
-                return Delete.IPCommunityIds;
+                _flattenedDelete ??= new IPCommunityIdList();
+                return _flattenedDelete.IPCommunityIds;
             }
         }
 
@@ -54,11 +87,8 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         {
             get
             {
-                if (Set is null)
-                {
-                    Set = new IPCommunityIdList();
-                }
-                return Set.IPCommunityIds;
+                _flattenedSet ??= new IPCommunityIdList();
+                return _flattenedSet.IPCommunityIds;
             }
         }
     }

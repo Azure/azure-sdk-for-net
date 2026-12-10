@@ -17,6 +17,10 @@ namespace Azure.ResourceManager.ContainerService.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ManagedClusterLoadBalancerProfileOutboundIPPrefixes _flattenedOutboundIPPrefixes;
+        private bool _hasFlattenedOutboundIPPrefixes;
+        private ManagedClusterLoadBalancerProfileOutboundIPs _flattenedOutboundIPs;
+        private bool _hasFlattenedOutboundIPs;
 
         /// <summary> Initializes a new instance of <see cref="ManagedClusterLoadBalancerProfile"/>. </summary>
         public ManagedClusterLoadBalancerProfile()
@@ -55,11 +59,41 @@ namespace Azure.ResourceManager.ContainerService.Models
 
         /// <summary> Desired outbound IP Prefix resources for the cluster load balancer. </summary>
         [WirePath("outboundIPPrefixes")]
-        internal ManagedClusterLoadBalancerProfileOutboundIPPrefixes OutboundIPPrefixes { get; set; }
+        internal ManagedClusterLoadBalancerProfileOutboundIPPrefixes OutboundIPPrefixes
+        {
+            get
+            {
+                if (_hasFlattenedOutboundIPPrefixes || _flattenedOutboundIPPrefixes is not null && _flattenedOutboundIPPrefixes.PublicIPPrefixes is not null && Optional.IsCollectionDefined(_flattenedOutboundIPPrefixes.PublicIPPrefixes))
+                {
+                    return _flattenedOutboundIPPrefixes;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedOutboundIPPrefixes = value;
+                _hasFlattenedOutboundIPPrefixes = value is not null;
+            }
+        }
 
         /// <summary> Desired outbound IP resources for the cluster load balancer. </summary>
         [WirePath("outboundIPs")]
-        internal ManagedClusterLoadBalancerProfileOutboundIPs OutboundIPs { get; set; }
+        internal ManagedClusterLoadBalancerProfileOutboundIPs OutboundIPs
+        {
+            get
+            {
+                if (_hasFlattenedOutboundIPs || _flattenedOutboundIPs is not null && _flattenedOutboundIPs.PublicIPs is not null && Optional.IsCollectionDefined(_flattenedOutboundIPs.PublicIPs))
+                {
+                    return _flattenedOutboundIPs;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedOutboundIPs = value;
+                _hasFlattenedOutboundIPs = value is not null;
+            }
+        }
 
         /// <summary> The desired number of allocated SNAT ports per VM. Allowed values are in the range of 0 to 64000 (inclusive). The default value is 0 which results in Azure dynamically allocating ports. </summary>
         [WirePath("allocatedOutboundPorts")]
@@ -87,11 +121,8 @@ namespace Azure.ResourceManager.ContainerService.Models
         {
             get
             {
-                if (OutboundIPPrefixes is null)
-                {
-                    OutboundIPPrefixes = new ManagedClusterLoadBalancerProfileOutboundIPPrefixes();
-                }
-                return OutboundIPPrefixes.PublicIPPrefixes;
+                _flattenedOutboundIPPrefixes ??= new ManagedClusterLoadBalancerProfileOutboundIPPrefixes();
+                return _flattenedOutboundIPPrefixes.PublicIPPrefixes;
             }
         }
 
@@ -101,11 +132,8 @@ namespace Azure.ResourceManager.ContainerService.Models
         {
             get
             {
-                if (OutboundIPs is null)
-                {
-                    OutboundIPs = new ManagedClusterLoadBalancerProfileOutboundIPs();
-                }
-                return OutboundIPs.PublicIPs;
+                _flattenedOutboundIPs ??= new ManagedClusterLoadBalancerProfileOutboundIPs();
+                return _flattenedOutboundIPs.PublicIPs;
             }
         }
     }

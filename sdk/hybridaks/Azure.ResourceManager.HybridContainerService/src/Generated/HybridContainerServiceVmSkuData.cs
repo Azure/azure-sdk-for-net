@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.HybridContainerService
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private VmSkuProfileProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="HybridContainerServiceVmSkuData"/>. </summary>
         public HybridContainerServiceVmSkuData()
@@ -40,7 +42,22 @@ namespace Azure.ResourceManager.HybridContainerService
         }
 
         /// <summary> The resource-specific properties for this resource. </summary>
-        internal VmSkuProfileProperties Properties { get; set; }
+        internal VmSkuProfileProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Values is not null && Optional.IsCollectionDefined(_flattenedProperties.Values))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Extended location pointing to the underlying infrastructure. </summary>
         public HybridContainerServiceExtendedLocation ExtendedLocation { get; set; }
@@ -59,11 +76,8 @@ namespace Azure.ResourceManager.HybridContainerService
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VmSkuProfileProperties();
-                }
-                return Properties.Values;
+                _flattenedProperties ??= new VmSkuProfileProperties();
+                return _flattenedProperties.Values;
             }
         }
     }

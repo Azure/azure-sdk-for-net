@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.SecurityCenter
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ComplianceProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SecurityComplianceData"/>. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -33,7 +35,22 @@ namespace Azure.ResourceManager.SecurityCenter
         }
 
         /// <summary> Compliance data. </summary>
-        internal ComplianceProperties Properties { get; set; }
+        internal ComplianceProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.AssessmentResult is not null && Optional.IsCollectionDefined(_flattenedProperties.AssessmentResult))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The timestamp when the Compliance calculation was conducted. </summary>
         public DateTimeOffset? AssessmentTimestampUtcOn
@@ -58,11 +75,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ComplianceProperties();
-                }
-                return Properties.AssessmentResult;
+                _flattenedProperties ??= new ComplianceProperties();
+                return _flattenedProperties.AssessmentResult;
             }
         }
     }

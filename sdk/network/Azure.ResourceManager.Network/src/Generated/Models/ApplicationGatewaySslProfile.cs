@@ -17,6 +17,9 @@ namespace Azure.ResourceManager.Network.Models
     /// <summary> SSL profile of an application gateway. </summary>
     public partial class ApplicationGatewaySslProfile : NetworkResourceData
     {
+        private ApplicationGatewaySslProfilePropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="ApplicationGatewaySslProfile"/>. </summary>
         public ApplicationGatewaySslProfile()
         {
@@ -37,7 +40,22 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> Properties of the application gateway SSL profile. </summary>
         [WirePath("properties")]
-        internal ApplicationGatewaySslProfilePropertiesFormat Properties { get; set; }
+        internal ApplicationGatewaySslProfilePropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.TrustedClientCertificates is not null && Optional.IsCollectionDefined(_flattenedProperties.TrustedClientCertificates))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -49,11 +67,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ApplicationGatewaySslProfilePropertiesFormat();
-                }
-                return Properties.TrustedClientCertificates;
+                _flattenedProperties ??= new ApplicationGatewaySslProfilePropertiesFormat();
+                return _flattenedProperties.TrustedClientCertificates;
             }
         }
 
@@ -67,6 +82,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationGatewaySslProfilePropertiesFormat();
@@ -85,6 +104,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationGatewaySslProfilePropertiesFormat();

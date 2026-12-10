@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Marketplace
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private CollectionProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="PrivateStoreCollectionInfoData"/>. </summary>
         public PrivateStoreCollectionInfoData()
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.Marketplace
         }
 
         /// <summary> The collection data structure. </summary>
-        internal CollectionProperties Properties { get; set; }
+        internal CollectionProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.SubscriptionsList is not null && Optional.IsCollectionDefined(_flattenedProperties.SubscriptionsList) || _flattenedProperties.AppliedRules is not null && Optional.IsCollectionDefined(_flattenedProperties.AppliedRules)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Gets collection Id. </summary>
         public Guid? CollectionId
@@ -58,6 +75,10 @@ namespace Azure.ResourceManager.Marketplace
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CollectionProperties();
@@ -75,6 +96,10 @@ namespace Azure.ResourceManager.Marketplace
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CollectionProperties();
@@ -92,6 +117,10 @@ namespace Azure.ResourceManager.Marketplace
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CollectionProperties();
@@ -123,11 +152,8 @@ namespace Azure.ResourceManager.Marketplace
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CollectionProperties();
-                }
-                return Properties.SubscriptionsList;
+                _flattenedProperties ??= new CollectionProperties();
+                return _flattenedProperties.SubscriptionsList;
             }
         }
 
@@ -140,6 +166,10 @@ namespace Azure.ResourceManager.Marketplace
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CollectionProperties();
@@ -162,11 +192,8 @@ namespace Azure.ResourceManager.Marketplace
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CollectionProperties();
-                }
-                return Properties.AppliedRules;
+                _flattenedProperties ??= new CollectionProperties();
+                return _flattenedProperties.AppliedRules;
             }
         }
     }

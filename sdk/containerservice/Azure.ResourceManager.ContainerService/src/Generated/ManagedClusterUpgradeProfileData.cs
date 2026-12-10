@@ -41,7 +41,7 @@ namespace Azure.ResourceManager.ContainerService
 
         /// <summary> The properties of the upgrade profile. </summary>
         [WirePath("properties")]
-        internal ManagedClusterUpgradeProfileProperties Properties { get; }
+        internal ManagedClusterUpgradeProfileProperties Properties { get; } = new ManagedClusterUpgradeProfileProperties();
 
         /// <summary> The list of available upgrade versions for the control plane. </summary>
         [WirePath("properties.controlPlaneProfile")]

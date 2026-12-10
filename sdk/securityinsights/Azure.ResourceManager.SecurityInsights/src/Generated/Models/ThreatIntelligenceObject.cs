@@ -21,6 +21,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private TiObjectCommonProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ThreatIntelligenceObject"/>. </summary>
         /// <param name="kind"> The kind of the TI object. </param>
@@ -46,7 +48,22 @@ namespace Azure.ResourceManager.SecurityInsights.Models
 
         /// <summary> The properties of the TI object. </summary>
         [WirePath("properties")]
-        internal TiObjectCommonProperties Properties { get; }
+        internal TiObjectCommonProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Data is not null && Optional.IsCollectionDefined(_flattenedProperties.Data) || _flattenedProperties.RelationshipHints is not null && Optional.IsCollectionDefined(_flattenedProperties.RelationshipHints)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The kind of the TI object. </summary>
         [WirePath("kind")]
@@ -58,7 +75,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                return Properties is null ? default : Properties.Data;
+                _flattenedProperties ??= new TiObjectCommonProperties();
+                return _flattenedProperties.Data;
             }
         }
 
@@ -148,7 +166,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                return Properties is null ? default : Properties.RelationshipHints;
+                _flattenedProperties ??= new TiObjectCommonProperties();
+                return _flattenedProperties.RelationshipHints;
             }
         }
     }

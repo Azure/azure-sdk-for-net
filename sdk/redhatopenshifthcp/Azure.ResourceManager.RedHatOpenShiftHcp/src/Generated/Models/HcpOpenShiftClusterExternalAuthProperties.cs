@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.RedHatOpenShiftHcp.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ExternalAuthResourceStatus _flattenedStatus;
+        private bool _hasFlattenedStatus;
 
         /// <summary> Initializes a new instance of <see cref="HcpOpenShiftClusterExternalAuthProperties"/>. </summary>
         /// <param name="issuer"> Token Issuer profile. </param>
@@ -61,7 +63,22 @@ namespace Azure.ResourceManager.RedHatOpenShiftHcp.Models
         public ExternalAuthProvisioningState? ProvisioningState { get; }
 
         /// <summary> Status of the external auth resource. </summary>
-        internal ExternalAuthResourceStatus Status { get; }
+        internal ExternalAuthResourceStatus Status
+        {
+            get
+            {
+                if (_hasFlattenedStatus || _flattenedStatus is not null && _flattenedStatus.Conditions is not null && Optional.IsCollectionDefined(_flattenedStatus.Conditions))
+                {
+                    return _flattenedStatus;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedStatus = value;
+                _hasFlattenedStatus = value is not null;
+            }
+        }
 
         /// <summary> Token Issuer profile. </summary>
         public HcpOpenShiftClusterExternalAuthTokenIssuerProfile Issuer { get; set; }
@@ -83,7 +100,8 @@ namespace Azure.ResourceManager.RedHatOpenShiftHcp.Models
         {
             get
             {
-                return Status is null ? default : Status.Conditions;
+                _flattenedStatus ??= new ExternalAuthResourceStatus();
+                return _flattenedStatus.Conditions;
             }
         }
     }

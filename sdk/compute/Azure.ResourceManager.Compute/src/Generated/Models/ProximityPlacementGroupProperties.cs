@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.Compute.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ProximityPlacementGroupPropertiesIntent _flattenedIntent;
+        private bool _hasFlattenedIntent;
 
         /// <summary> Initializes a new instance of <see cref="ProximityPlacementGroupProperties"/>. </summary>
         public ProximityPlacementGroupProperties()
@@ -60,18 +62,30 @@ namespace Azure.ResourceManager.Compute.Models
         public InstanceViewStatus ColocationStatus { get; set; }
 
         /// <summary> Specifies the user intent of the proximity placement group. </summary>
-        internal ProximityPlacementGroupPropertiesIntent Intent { get; set; }
+        internal ProximityPlacementGroupPropertiesIntent Intent
+        {
+            get
+            {
+                if (_hasFlattenedIntent || _flattenedIntent is not null && _flattenedIntent.VmSizes is not null && Optional.IsCollectionDefined(_flattenedIntent.VmSizes))
+                {
+                    return _flattenedIntent;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedIntent = value;
+                _hasFlattenedIntent = value is not null;
+            }
+        }
 
         /// <summary> Specifies possible sizes of virtual machines that can be created in the proximity placement group. </summary>
         public IList<string> IntentVmSizes
         {
             get
             {
-                if (Intent is null)
-                {
-                    Intent = new ProximityPlacementGroupPropertiesIntent();
-                }
-                return Intent.VmSizes;
+                _flattenedIntent ??= new ProximityPlacementGroupPropertiesIntent();
+                return _flattenedIntent.VmSizes;
             }
         }
     }

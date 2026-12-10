@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Authorization
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AccessReviewHistoryDefinitionProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="AccessReviewHistoryDefinitionData"/>. </summary>
         internal AccessReviewHistoryDefinitionData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.Authorization
 
         /// <summary> Access Review History Definition properties. </summary>
         [WirePath("properties")]
-        internal AccessReviewHistoryDefinitionProperties Properties { get; }
+        internal AccessReviewHistoryDefinitionProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Decisions is not null && Optional.IsCollectionDefined(_flattenedProperties.Decisions) || _flattenedProperties.Scopes is not null && Optional.IsCollectionDefined(_flattenedProperties.Scopes) || _flattenedProperties.Instances is not null && Optional.IsCollectionDefined(_flattenedProperties.Instances)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The display name for the history definition. </summary>
         [WirePath("properties.displayName")]
@@ -77,7 +94,8 @@ namespace Azure.ResourceManager.Authorization
         {
             get
             {
-                return Properties is null ? default : Properties.Decisions;
+                _flattenedProperties ??= new AccessReviewHistoryDefinitionProperties();
+                return _flattenedProperties.Decisions;
             }
         }
 
@@ -107,7 +125,8 @@ namespace Azure.ResourceManager.Authorization
         {
             get
             {
-                return Properties is null ? default : Properties.Scopes;
+                _flattenedProperties ??= new AccessReviewHistoryDefinitionProperties();
+                return _flattenedProperties.Scopes;
             }
         }
 
@@ -117,7 +136,8 @@ namespace Azure.ResourceManager.Authorization
         {
             get
             {
-                return Properties is null ? default : Properties.Instances;
+                _flattenedProperties ??= new AccessReviewHistoryDefinitionProperties();
+                return _flattenedProperties.Instances;
             }
         }
 

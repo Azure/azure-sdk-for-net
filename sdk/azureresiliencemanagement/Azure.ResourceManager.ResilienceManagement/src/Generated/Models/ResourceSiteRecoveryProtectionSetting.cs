@@ -8,12 +8,16 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.ResilienceManagement;
 
 namespace Azure.ResourceManager.ResilienceManagement.Models
 {
     /// <summary> Definition of recovery orchestration resource protection with azure site recovery. </summary>
     public partial class ResourceSiteRecoveryProtectionSetting : ResourceBaseProtectionSolutionSetting
     {
+        private ResourceSiteRecoveryReprotectParams _flattenedReprotectParams;
+        private bool _hasFlattenedReprotectParams;
+
         /// <summary> Initializes a new instance of <see cref="ResourceSiteRecoveryProtectionSetting"/>. </summary>
         public ResourceSiteRecoveryProtectionSetting() : base(ResourceProtectionSolutionType.AzureSiteRecovery)
         {
@@ -39,7 +43,22 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         internal ResourceSiteRecoveryTestFailoverCleanupParams TestFailoverCleanupParams { get; set; }
 
         /// <summary> Reprotect params for azure site recovery solution. </summary>
-        internal ResourceSiteRecoveryReprotectParams ReprotectParams { get; set; }
+        internal ResourceSiteRecoveryReprotectParams ReprotectParams
+        {
+            get
+            {
+                if (_hasFlattenedReprotectParams || _flattenedReprotectParams is not null && _flattenedReprotectParams.DiskReprotectInputDetails is not null && Optional.IsCollectionDefined(_flattenedReprotectParams.DiskReprotectInputDetails))
+                {
+                    return _flattenedReprotectParams;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedReprotectParams = value;
+                _hasFlattenedReprotectParams = value is not null;
+            }
+        }
 
         /// <summary> The Azure network resource is which will be used for test failover virtual machine. </summary>
         public ResourceIdentifier TestFailoverParamsNetworkResourceId
@@ -80,11 +99,8 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         {
             get
             {
-                if (ReprotectParams is null)
-                {
-                    ReprotectParams = new ResourceSiteRecoveryReprotectParams();
-                }
-                return ReprotectParams.DiskReprotectInputDetails;
+                _flattenedReprotectParams ??= new ResourceSiteRecoveryReprotectParams();
+                return _flattenedReprotectParams.DiskReprotectInputDetails;
             }
         }
     }

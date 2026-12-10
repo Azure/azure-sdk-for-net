@@ -15,6 +15,9 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
     /// <summary> Gets or sets the single server configuration. For prerequisites for creating the infrastructure, please see [here](https://go.microsoft.com/fwlink/?linkid=2212611&amp;clcid=0x409). </summary>
     public partial class SingleServerConfiguration : InfrastructureConfiguration
     {
+        private DiskConfiguration _flattenedDBDiskConfiguration;
+        private bool _hasFlattenedDBDiskConfiguration;
+
         /// <summary> Initializes a new instance of <see cref="SingleServerConfiguration"/>. </summary>
         /// <param name="appResourceGroup"> The application resource group where SAP system resources will be deployed. </param>
         /// <param name="subnetId"> The subnet id. </param>
@@ -63,7 +66,22 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         public SapVirtualMachineConfiguration VirtualMachineConfiguration { get; set; }
 
         /// <summary> Gets or sets the disk configuration. </summary>
-        internal DiskConfiguration DBDiskConfiguration { get; set; }
+        internal DiskConfiguration DBDiskConfiguration
+        {
+            get
+            {
+                if (_hasFlattenedDBDiskConfiguration || _flattenedDBDiskConfiguration is not null && _flattenedDBDiskConfiguration.DiskVolumeConfigurations is not null && Optional.IsCollectionDefined(_flattenedDBDiskConfiguration.DiskVolumeConfigurations))
+                {
+                    return _flattenedDBDiskConfiguration;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedDBDiskConfiguration = value;
+                _hasFlattenedDBDiskConfiguration = value is not null;
+            }
+        }
 
         /// <summary> The set of custom names to be used for underlying azure resources that are part of the SAP system. </summary>
         public SingleServerCustomResourceNames CustomResourceNames { get; set; }
@@ -90,11 +108,8 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         {
             get
             {
-                if (DBDiskConfiguration is null)
-                {
-                    DBDiskConfiguration = new DiskConfiguration();
-                }
-                return DBDiskConfiguration.DiskVolumeConfigurations;
+                _flattenedDBDiskConfiguration ??= new DiskConfiguration();
+                return _flattenedDBDiskConfiguration.DiskVolumeConfigurations;
             }
         }
     }

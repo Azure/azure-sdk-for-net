@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.HealthcareApis
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private FhirServiceProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="FhirServiceData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -48,7 +50,22 @@ namespace Azure.ResourceManager.HealthcareApis
         }
 
         /// <summary> Fhir Service configuration. </summary>
-        internal FhirServiceProperties Properties { get; set; }
+        internal FhirServiceProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.PrivateEndpointConnections is not null && Optional.IsCollectionDefined(_flattenedProperties.PrivateEndpointConnections))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> An etag associated with the resource, used for optimistic concurrency when editing it. </summary>
         public ETag? ETag { get; set; }
@@ -77,6 +94,10 @@ namespace Azure.ResourceManager.HealthcareApis
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FhirServiceProperties();
@@ -94,6 +115,10 @@ namespace Azure.ResourceManager.HealthcareApis
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FhirServiceProperties();
@@ -111,6 +136,10 @@ namespace Azure.ResourceManager.HealthcareApis
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FhirServiceProperties();
@@ -124,11 +153,8 @@ namespace Azure.ResourceManager.HealthcareApis
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new FhirServiceProperties();
-                }
-                return Properties.PrivateEndpointConnections;
+                _flattenedProperties ??= new FhirServiceProperties();
+                return _flattenedProperties.PrivateEndpointConnections;
             }
         }
 
@@ -141,6 +167,10 @@ namespace Azure.ResourceManager.HealthcareApis
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FhirServiceProperties();
@@ -167,6 +197,10 @@ namespace Azure.ResourceManager.HealthcareApis
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FhirServiceProperties();
@@ -184,6 +218,10 @@ namespace Azure.ResourceManager.HealthcareApis
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FhirServiceProperties();
@@ -201,6 +239,10 @@ namespace Azure.ResourceManager.HealthcareApis
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FhirServiceProperties();
@@ -218,6 +260,10 @@ namespace Azure.ResourceManager.HealthcareApis
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FhirServiceProperties();
@@ -235,6 +281,10 @@ namespace Azure.ResourceManager.HealthcareApis
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FhirServiceProperties();

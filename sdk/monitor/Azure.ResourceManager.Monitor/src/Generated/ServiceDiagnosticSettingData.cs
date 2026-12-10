@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Monitor
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DiagnosticSettingsProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ServiceDiagnosticSettingData"/>. </summary>
         /// <param name="location"> Resource location. </param>
@@ -45,7 +47,22 @@ namespace Azure.ResourceManager.Monitor
         }
 
         /// <summary> The service diagnostics settings of the resource. </summary>
-        internal DiagnosticSettingsProperties Properties { get; set; }
+        internal DiagnosticSettingsProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Metrics is not null && Optional.IsCollectionDefined(_flattenedProperties.Metrics) || _flattenedProperties.Logs is not null && Optional.IsCollectionDefined(_flattenedProperties.Logs)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Resource location. </summary>
         public AzureLocation Location { get; set; }
@@ -62,6 +79,10 @@ namespace Azure.ResourceManager.Monitor
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DiagnosticSettingsProperties();
@@ -79,6 +100,10 @@ namespace Azure.ResourceManager.Monitor
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DiagnosticSettingsProperties();
@@ -96,6 +121,10 @@ namespace Azure.ResourceManager.Monitor
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DiagnosticSettingsProperties();
@@ -109,11 +138,8 @@ namespace Azure.ResourceManager.Monitor
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DiagnosticSettingsProperties();
-                }
-                return Properties.Metrics;
+                _flattenedProperties ??= new DiagnosticSettingsProperties();
+                return _flattenedProperties.Metrics;
             }
         }
 
@@ -122,11 +148,8 @@ namespace Azure.ResourceManager.Monitor
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DiagnosticSettingsProperties();
-                }
-                return Properties.Logs;
+                _flattenedProperties ??= new DiagnosticSettingsProperties();
+                return _flattenedProperties.Logs;
             }
         }
 
@@ -139,6 +162,10 @@ namespace Azure.ResourceManager.Monitor
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DiagnosticSettingsProperties();

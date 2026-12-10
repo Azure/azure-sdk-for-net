@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.Reservations;
 
 namespace Azure.ResourceManager.Reservations.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.Reservations.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private MergeProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="MergeContent"/>. </summary>
         public MergeContent()
@@ -31,18 +34,30 @@ namespace Azure.ResourceManager.Reservations.Models
         }
 
         /// <summary> Properties for reservation merge. </summary>
-        internal MergeProperties Properties { get; set; }
+        internal MergeProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Sources is not null && Optional.IsCollectionDefined(_flattenedProperties.Sources))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Format of the resource id should be /providers/Microsoft.Capacity/reservationOrders/{reservationOrderId}/reservations/{reservationId}. </summary>
         public IList<string> Sources
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MergeProperties();
-                }
-                return Properties.Sources;
+                _flattenedProperties ??= new MergeProperties();
+                return _flattenedProperties.Sources;
             }
         }
     }

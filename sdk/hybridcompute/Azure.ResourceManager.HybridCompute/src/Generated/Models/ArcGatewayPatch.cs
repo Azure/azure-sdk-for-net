@@ -14,6 +14,9 @@ namespace Azure.ResourceManager.HybridCompute.Models
     /// <summary> Describes a Gateway Update. </summary>
     public partial class ArcGatewayPatch : HybridComputeResourceUpdate
     {
+        private GatewayUpdateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="ArcGatewayPatch"/>. </summary>
         public ArcGatewayPatch()
         {
@@ -30,7 +33,22 @@ namespace Azure.ResourceManager.HybridCompute.Models
 
         /// <summary> Gateway Update properties. </summary>
         [WirePath("properties")]
-        internal GatewayUpdateProperties Properties { get; set; }
+        internal GatewayUpdateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.AllowedFeatures is not null && Optional.IsCollectionDefined(_flattenedProperties.AllowedFeatures) || _flattenedProperties.GatewayBypass is not null && Optional.IsCollectionDefined(_flattenedProperties.GatewayBypass)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Specifies the list of features that are enabled for this Gateway. </summary>
         [WirePath("properties.allowedFeatures")]
@@ -38,11 +56,8 @@ namespace Azure.ResourceManager.HybridCompute.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new GatewayUpdateProperties();
-                }
-                return Properties.AllowedFeatures;
+                _flattenedProperties ??= new GatewayUpdateProperties();
+                return _flattenedProperties.AllowedFeatures;
             }
         }
 
@@ -52,11 +67,8 @@ namespace Azure.ResourceManager.HybridCompute.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new GatewayUpdateProperties();
-                }
-                return Properties.GatewayBypass;
+                _flattenedProperties ??= new GatewayUpdateProperties();
+                return _flattenedProperties.GatewayBypass;
             }
         }
     }

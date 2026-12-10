@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.Attestation;
 
 namespace Azure.ResourceManager.Attestation.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.Attestation.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private JsonWebKeySet _flattenedPolicySigningCertificates;
+        private bool _hasFlattenedPolicySigningCertificates;
 
         /// <summary> Initializes a new instance of <see cref="AttestationServiceCreationSpecificParams"/>. </summary>
         public AttestationServiceCreationSpecificParams()
@@ -38,7 +41,22 @@ namespace Azure.ResourceManager.Attestation.Models
         public AttestationPublicNetworkAccessType? PublicNetworkAccess { get; set; }
 
         /// <summary> JSON Web Key Set defining a set of X.509 Certificates that will represent the parent certificate for the signing certificate used for policy operations. </summary>
-        internal JsonWebKeySet PolicySigningCertificates { get; set; }
+        internal JsonWebKeySet PolicySigningCertificates
+        {
+            get
+            {
+                if (_hasFlattenedPolicySigningCertificates || _flattenedPolicySigningCertificates is not null && _flattenedPolicySigningCertificates.Keys is not null && Optional.IsCollectionDefined(_flattenedPolicySigningCertificates.Keys))
+                {
+                    return _flattenedPolicySigningCertificates;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedPolicySigningCertificates = value;
+                _hasFlattenedPolicySigningCertificates = value is not null;
+            }
+        }
 
         /// <summary> The setting that controls whether authentication is enabled or disabled for TPM Attestation REST APIs. </summary>
         public TpmAttestationAuthenticationType? TpmAttestationAuthentication { get; set; }
@@ -54,11 +72,8 @@ namespace Azure.ResourceManager.Attestation.Models
         {
             get
             {
-                if (PolicySigningCertificates is null)
-                {
-                    PolicySigningCertificates = new JsonWebKeySet();
-                }
-                return PolicySigningCertificates.Keys;
+                _flattenedPolicySigningCertificates ??= new JsonWebKeySet();
+                return _flattenedPolicySigningCertificates.Keys;
             }
         }
     }

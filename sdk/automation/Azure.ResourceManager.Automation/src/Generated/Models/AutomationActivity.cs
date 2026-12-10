@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.Automation;
 
 namespace Azure.ResourceManager.Automation.Models
 {
@@ -16,6 +17,8 @@ namespace Azure.ResourceManager.Automation.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ActivityProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="AutomationActivity"/>. </summary>
         internal AutomationActivity()
@@ -42,7 +45,22 @@ namespace Azure.ResourceManager.Automation.Models
         public string Name { get; }
 
         /// <summary> Gets or sets the properties of the activity. </summary>
-        internal ActivityProperties Properties { get; }
+        internal ActivityProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.ParameterSets is not null && Optional.IsCollectionDefined(_flattenedProperties.ParameterSets) || _flattenedProperties.OutputTypes is not null && Optional.IsCollectionDefined(_flattenedProperties.OutputTypes)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Gets or sets the user name of the activity. </summary>
         public string Definition

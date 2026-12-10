@@ -15,6 +15,9 @@ namespace Azure.ResourceManager.Compute
     /// <summary> Specifies information about the Community Gallery that you want to create or update. </summary>
     public partial class CommunityGalleryData : PirCommunityGalleryResourceData
     {
+        private CommunityGalleryProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="CommunityGalleryData"/>. </summary>
         internal CommunityGalleryData()
         {
@@ -33,7 +36,22 @@ namespace Azure.ResourceManager.Compute
         }
 
         /// <summary> Describes the properties of a community gallery. </summary>
-        internal CommunityGalleryProperties Properties { get; }
+        internal CommunityGalleryProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.ArtifactTags is not null && Optional.IsCollectionDefined(_flattenedProperties.ArtifactTags))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The disclaimer for a community gallery resource. </summary>
         public string Disclaimer

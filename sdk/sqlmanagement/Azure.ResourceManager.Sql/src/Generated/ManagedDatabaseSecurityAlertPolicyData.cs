@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Sql
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private SecurityAlertPolicyProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ManagedDatabaseSecurityAlertPolicyData"/>. </summary>
         public ManagedDatabaseSecurityAlertPolicyData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.Sql
 
         /// <summary> Resource properties. </summary>
         [WirePath("properties")]
-        internal SecurityAlertPolicyProperties Properties { get; set; }
+        internal SecurityAlertPolicyProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.DisabledAlerts is not null && Optional.IsCollectionDefined(_flattenedProperties.DisabledAlerts) || _flattenedProperties.EmailAddresses is not null && Optional.IsCollectionDefined(_flattenedProperties.EmailAddresses)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Specifies the state of the policy, whether it is enabled or disabled or a policy has not been applied yet on the specific database. </summary>
         [WirePath("properties.state")]
@@ -51,6 +68,13 @@ namespace Azure.ResourceManager.Sql
             }
             set
             {
+                if (value.HasValue)
+                {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
                 if (value.HasValue)
                 {
                     if (Properties is null)
@@ -68,11 +92,8 @@ namespace Azure.ResourceManager.Sql
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SecurityAlertPolicyProperties();
-                }
-                return Properties.DisabledAlerts;
+                _flattenedProperties ??= new SecurityAlertPolicyProperties();
+                return _flattenedProperties.DisabledAlerts;
             }
         }
 
@@ -82,11 +103,8 @@ namespace Azure.ResourceManager.Sql
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SecurityAlertPolicyProperties();
-                }
-                return Properties.EmailAddresses;
+                _flattenedProperties ??= new SecurityAlertPolicyProperties();
+                return _flattenedProperties.EmailAddresses;
             }
         }
 
@@ -100,6 +118,10 @@ namespace Azure.ResourceManager.Sql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityAlertPolicyProperties();
@@ -118,6 +140,10 @@ namespace Azure.ResourceManager.Sql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityAlertPolicyProperties();
@@ -136,6 +162,10 @@ namespace Azure.ResourceManager.Sql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityAlertPolicyProperties();
@@ -154,6 +184,10 @@ namespace Azure.ResourceManager.Sql
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityAlertPolicyProperties();

@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.Chaos
         }
 
         /// <summary> The properties of the action resource. </summary>
-        internal ActionProperties Properties { get; }
+        internal ActionProperties Properties { get; } = new ActionProperties();
 
         /// <summary> Canonical identifier of the action (e.g., "microsoft-compute-shutdown/1.0"). </summary>
         public string CanonicalId

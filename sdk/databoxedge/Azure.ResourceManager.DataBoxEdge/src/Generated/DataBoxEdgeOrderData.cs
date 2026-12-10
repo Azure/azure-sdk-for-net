@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.DataBoxEdge
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private OrderProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="DataBoxEdgeOrderData"/>. </summary>
         public DataBoxEdgeOrderData()
@@ -40,7 +42,22 @@ namespace Azure.ResourceManager.DataBoxEdge
         }
 
         /// <summary> The order properties. </summary>
-        internal OrderProperties Properties { get; set; }
+        internal OrderProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.OrderHistory is not null && Optional.IsCollectionDefined(_flattenedProperties.OrderHistory) || _flattenedProperties.DeliveryTrackingInfo is not null && Optional.IsCollectionDefined(_flattenedProperties.DeliveryTrackingInfo) || _flattenedProperties.ReturnTrackingInfo is not null && Optional.IsCollectionDefined(_flattenedProperties.ReturnTrackingInfo)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> It specify the order api version. </summary>
         public string Kind { get; }
@@ -63,6 +80,10 @@ namespace Azure.ResourceManager.DataBoxEdge
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new OrderProperties();
@@ -80,6 +101,10 @@ namespace Azure.ResourceManager.DataBoxEdge
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new OrderProperties();
@@ -102,11 +127,8 @@ namespace Azure.ResourceManager.DataBoxEdge
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new OrderProperties();
-                }
-                return Properties.OrderHistory;
+                _flattenedProperties ??= new OrderProperties();
+                return _flattenedProperties.OrderHistory;
             }
         }
 
@@ -124,11 +146,8 @@ namespace Azure.ResourceManager.DataBoxEdge
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new OrderProperties();
-                }
-                return Properties.DeliveryTrackingInfo;
+                _flattenedProperties ??= new OrderProperties();
+                return _flattenedProperties.DeliveryTrackingInfo;
             }
         }
 
@@ -137,11 +156,8 @@ namespace Azure.ResourceManager.DataBoxEdge
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new OrderProperties();
-                }
-                return Properties.ReturnTrackingInfo;
+                _flattenedProperties ??= new OrderProperties();
+                return _flattenedProperties.ReturnTrackingInfo;
             }
         }
 
@@ -154,6 +170,10 @@ namespace Azure.ResourceManager.DataBoxEdge
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new OrderProperties();

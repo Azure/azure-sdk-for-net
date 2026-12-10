@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> Rule Collection Group resource. </summary>
     public partial class FirewallPolicyRuleCollectionGroupData : NetworkResourceData
     {
+        private FirewallPolicyRuleCollectionGroupProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="FirewallPolicyRuleCollectionGroupData"/>. </summary>
         public FirewallPolicyRuleCollectionGroupData()
         {
@@ -36,7 +39,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> The properties of the firewall policy rule collection group. </summary>
         [WirePath("properties")]
-        internal FirewallPolicyRuleCollectionGroupProperties Properties { get; set; }
+        internal FirewallPolicyRuleCollectionGroupProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.RuleCollections is not null && Optional.IsCollectionDefined(_flattenedProperties.RuleCollections))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -62,6 +80,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FirewallPolicyRuleCollectionGroupProperties();
@@ -76,11 +98,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new FirewallPolicyRuleCollectionGroupProperties();
-                }
-                return Properties.RuleCollections;
+                _flattenedProperties ??= new FirewallPolicyRuleCollectionGroupProperties();
+                return _flattenedProperties.RuleCollections;
             }
         }
 

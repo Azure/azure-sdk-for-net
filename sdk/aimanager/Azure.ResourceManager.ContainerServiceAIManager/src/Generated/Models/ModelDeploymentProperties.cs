@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.ContainerServiceAIManager.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ModelDeploymentOverrides _flattenedOverrides;
+        private bool _hasFlattenedOverrides;
 
         /// <summary> Initializes a new instance of <see cref="ModelDeploymentProperties"/>. </summary>
         /// <param name="modelResourceId"> Full Azure resource ID of the model to deploy. Immutable after creation. </param>
@@ -73,7 +75,22 @@ namespace Azure.ResourceManager.ContainerServiceAIManager.Models
         public ModelDeploymentScalingProfile Scale { get; set; }
 
         /// <summary> User overrides layered on top of profile resolution. </summary>
-        internal ModelDeploymentOverrides Overrides { get; set; }
+        internal ModelDeploymentOverrides Overrides
+        {
+            get
+            {
+                if (_hasFlattenedOverrides || _flattenedOverrides is not null && _flattenedOverrides.Values is not null && Optional.IsCollectionDefined(_flattenedOverrides.Values))
+                {
+                    return _flattenedOverrides;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedOverrides = value;
+                _hasFlattenedOverrides = value is not null;
+            }
+        }
 
         /// <summary> Runtime status, populated once reconciliation begins. </summary>
         public ModelDeploymentStatus Status { get; }
@@ -83,11 +100,8 @@ namespace Azure.ResourceManager.ContainerServiceAIManager.Models
         {
             get
             {
-                if (Overrides is null)
-                {
-                    Overrides = new ModelDeploymentOverrides();
-                }
-                return Overrides.Values;
+                _flattenedOverrides ??= new ModelDeploymentOverrides();
+                return _flattenedOverrides.Values;
             }
         }
     }

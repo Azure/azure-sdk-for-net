@@ -15,6 +15,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> ExpressRoutePorts Peering Location. </summary>
     public partial class ExpressRoutePortsLocationData : NetworkTrackedResourceData
     {
+        private ExpressRoutePortsLocationPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="ExpressRoutePortsLocationData"/>. </summary>
         public ExpressRoutePortsLocationData()
         {
@@ -35,7 +38,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> ExpressRoutePort peering location properties. </summary>
         [WirePath("properties")]
-        internal ExpressRoutePortsLocationPropertiesFormat Properties { get; set; }
+        internal ExpressRoutePortsLocationPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.AvailableBandwidths is not null && Optional.IsCollectionDefined(_flattenedProperties.AvailableBandwidths))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Address of peering location. </summary>
         [WirePath("properties.address")]
@@ -63,11 +81,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ExpressRoutePortsLocationPropertiesFormat();
-                }
-                return Properties.AvailableBandwidths;
+                _flattenedProperties ??= new ExpressRoutePortsLocationPropertiesFormat();
+                return _flattenedProperties.AvailableBandwidths;
             }
         }
 

@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.EventGrid.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private NamespaceUpdateParameterProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="EventGridNamespacePatch"/>. </summary>
         public EventGridNamespacePatch()
@@ -53,7 +55,22 @@ namespace Azure.ResourceManager.EventGrid.Models
 
         /// <summary> Properties of the namespace resource. </summary>
         [WirePath("properties")]
-        internal NamespaceUpdateParameterProperties Properties { get; set; }
+        internal NamespaceUpdateParameterProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.InboundIPRules is not null && Optional.IsCollectionDefined(_flattenedProperties.InboundIPRules) || _flattenedProperties.TopicsCustomDomains is not null && Optional.IsCollectionDefined(_flattenedProperties.TopicsCustomDomains)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Topic spaces configuration properties that can be updated. </summary>
         [WirePath("properties.topicSpacesConfiguration")]
@@ -65,6 +82,10 @@ namespace Azure.ResourceManager.EventGrid.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NamespaceUpdateParameterProperties();
@@ -86,6 +107,10 @@ namespace Azure.ResourceManager.EventGrid.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NamespaceUpdateParameterProperties();
@@ -100,11 +125,8 @@ namespace Azure.ResourceManager.EventGrid.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NamespaceUpdateParameterProperties();
-                }
-                return Properties.InboundIPRules;
+                _flattenedProperties ??= new NamespaceUpdateParameterProperties();
+                return _flattenedProperties.InboundIPRules;
             }
         }
     }

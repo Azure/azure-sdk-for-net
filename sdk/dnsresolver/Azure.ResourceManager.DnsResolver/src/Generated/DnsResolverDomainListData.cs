@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.DnsResolver
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DnsResolverDomainListProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="DnsResolverDomainListData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -44,7 +46,22 @@ namespace Azure.ResourceManager.DnsResolver
         }
 
         /// <summary> Properties of the DNS resolver domain list. </summary>
-        internal DnsResolverDomainListProperties Properties { get; set; }
+        internal DnsResolverDomainListProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Domains is not null && Optional.IsCollectionDefined(_flattenedProperties.Domains))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </summary>
         public ETag? ETag { get; }
@@ -54,11 +71,8 @@ namespace Azure.ResourceManager.DnsResolver
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DnsResolverDomainListProperties();
-                }
-                return Properties.Domains;
+                _flattenedProperties ??= new DnsResolverDomainListProperties();
+                return _flattenedProperties.Domains;
             }
         }
 

@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.Compute.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DedicatedHostAvailableCapacity _flattenedAvailableCapacity;
+        private bool _hasFlattenedAvailableCapacity;
 
         /// <summary> Initializes a new instance of <see cref="DedicatedHostInstanceView"/>. </summary>
         internal DedicatedHostInstanceView()
@@ -40,7 +42,22 @@ namespace Azure.ResourceManager.Compute.Models
         public string AssetId { get; }
 
         /// <summary> Unutilized capacity of the dedicated host. </summary>
-        internal DedicatedHostAvailableCapacity AvailableCapacity { get; }
+        internal DedicatedHostAvailableCapacity AvailableCapacity
+        {
+            get
+            {
+                if (_hasFlattenedAvailableCapacity || _flattenedAvailableCapacity is not null && _flattenedAvailableCapacity.AllocatableVMs is not null && Optional.IsCollectionDefined(_flattenedAvailableCapacity.AllocatableVMs))
+                {
+                    return _flattenedAvailableCapacity;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedAvailableCapacity = value;
+                _hasFlattenedAvailableCapacity = value is not null;
+            }
+        }
 
         /// <summary> The resource status information. </summary>
         public IReadOnlyList<InstanceViewStatus> Statuses { get; }
@@ -50,7 +67,8 @@ namespace Azure.ResourceManager.Compute.Models
         {
             get
             {
-                return AvailableCapacity is null ? default : AvailableCapacity.AllocatableVMs;
+                _flattenedAvailableCapacity ??= new DedicatedHostAvailableCapacity();
+                return _flattenedAvailableCapacity.AllocatableVMs;
             }
         }
     }

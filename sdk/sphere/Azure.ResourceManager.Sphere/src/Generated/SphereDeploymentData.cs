@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Sphere
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DeploymentProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SphereDeploymentData"/>. </summary>
         public SphereDeploymentData()
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.Sphere
         }
 
         /// <summary> The resource-specific properties for this resource. </summary>
-        internal DeploymentProperties Properties { get; set; }
+        internal DeploymentProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.DeployedImages is not null && Optional.IsCollectionDefined(_flattenedProperties.DeployedImages))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Deployment ID. </summary>
         public string DeploymentId
@@ -49,6 +66,10 @@ namespace Azure.ResourceManager.Sphere
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DeploymentProperties();
@@ -62,11 +83,8 @@ namespace Azure.ResourceManager.Sphere
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DeploymentProperties();
-                }
-                return Properties.DeployedImages;
+                _flattenedProperties ??= new DeploymentProperties();
+                return _flattenedProperties.DeployedImages;
             }
         }
 

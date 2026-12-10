@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.AppService.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private VnetValidationFailureDetailsProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="VirtualNetworkValidationFailureDetails"/>. </summary>
         public VirtualNetworkValidationFailureDetails()
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.AppService.Models
 
         /// <summary> VnetValidationFailureDetails resource specific properties. </summary>
         [WirePath("properties")]
-        internal VnetValidationFailureDetailsProperties Properties { get; set; }
+        internal VnetValidationFailureDetailsProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.FailedTests is not null && Optional.IsCollectionDefined(_flattenedProperties.FailedTests) || _flattenedProperties.Warnings is not null && Optional.IsCollectionDefined(_flattenedProperties.Warnings)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Kind of resource. </summary>
         [WirePath("kind")]
@@ -57,6 +74,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VnetValidationFailureDetailsProperties();
@@ -75,6 +96,10 @@ namespace Azure.ResourceManager.AppService.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VnetValidationFailureDetailsProperties();
@@ -89,11 +114,8 @@ namespace Azure.ResourceManager.AppService.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VnetValidationFailureDetailsProperties();
-                }
-                return Properties.FailedTests;
+                _flattenedProperties ??= new VnetValidationFailureDetailsProperties();
+                return _flattenedProperties.FailedTests;
             }
         }
 
@@ -103,11 +125,8 @@ namespace Azure.ResourceManager.AppService.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VnetValidationFailureDetailsProperties();
-                }
-                return Properties.Warnings;
+                _flattenedProperties ??= new VnetValidationFailureDetailsProperties();
+                return _flattenedProperties.Warnings;
             }
         }
     }

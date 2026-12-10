@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Compute
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private RestorePointProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="RestorePointData"/>. </summary>
         public RestorePointData()
@@ -38,18 +40,30 @@ namespace Azure.ResourceManager.Compute
         }
 
         /// <summary> The restore point properties. </summary>
-        internal RestorePointProperties Properties { get; set; }
+        internal RestorePointProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.ExcludedDisks is not null && Optional.IsCollectionDefined(_flattenedProperties.ExcludedDisks))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> List of disk resource ids that the customer wishes to exclude from the restore point. If no disks are specified, all disks will be included. </summary>
         public IList<ComputeApiEntityReference> ExcludedDisks
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new RestorePointProperties();
-                }
-                return Properties.ExcludedDisks;
+                _flattenedProperties ??= new RestorePointProperties();
+                return _flattenedProperties.ExcludedDisks;
             }
         }
 
@@ -62,6 +76,10 @@ namespace Azure.ResourceManager.Compute
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RestorePointProperties();
@@ -88,6 +106,10 @@ namespace Azure.ResourceManager.Compute
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RestorePointProperties();
@@ -105,6 +127,10 @@ namespace Azure.ResourceManager.Compute
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RestorePointProperties();
@@ -131,6 +157,10 @@ namespace Azure.ResourceManager.Compute
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RestorePointProperties();
@@ -148,6 +178,10 @@ namespace Azure.ResourceManager.Compute
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RestorePointProperties();

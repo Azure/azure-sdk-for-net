@@ -15,6 +15,9 @@ namespace Azure.ResourceManager.Network.Models
     /// <summary> Service Community Properties. </summary>
     public partial class BgpServiceCommunity : NetworkTrackedResourceData
     {
+        private BgpServiceCommunityPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="BgpServiceCommunity"/>. </summary>
         public BgpServiceCommunity()
         {
@@ -35,7 +38,22 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> Properties of the BGP service community. </summary>
         [WirePath("properties")]
-        internal BgpServiceCommunityPropertiesFormat Properties { get; set; }
+        internal BgpServiceCommunityPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.BgpCommunities is not null && Optional.IsCollectionDefined(_flattenedProperties.BgpCommunities))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The name of the bgp community. e.g. Skype. </summary>
         [WirePath("properties.serviceName")]
@@ -47,6 +65,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BgpServiceCommunityPropertiesFormat();
@@ -61,11 +83,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new BgpServiceCommunityPropertiesFormat();
-                }
-                return Properties.BgpCommunities;
+                _flattenedProperties ??= new BgpServiceCommunityPropertiesFormat();
+                return _flattenedProperties.BgpCommunities;
             }
         }
     }

@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.ProviderHub.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ResourceProviderAuthentication _flattenedProviderAuthentication;
+        private bool _hasFlattenedProviderAuthentication;
 
         /// <summary> Initializes a new instance of <see cref="ProviderHubMetadata"/>. </summary>
         public ProviderHubMetadata()
@@ -46,7 +48,22 @@ namespace Azure.ResourceManager.ProviderHub.Models
         public IList<ResourceProviderAuthorization> ProviderAuthorizations { get; }
 
         /// <summary> The provider authentication. </summary>
-        internal ResourceProviderAuthentication ProviderAuthentication { get; set; }
+        internal ResourceProviderAuthentication ProviderAuthentication
+        {
+            get
+            {
+                if (_hasFlattenedProviderAuthentication || _flattenedProviderAuthentication is not null && _flattenedProviderAuthentication.ProviderAuthenticationAllowedAudiences is not null && Optional.IsCollectionDefined(_flattenedProviderAuthentication.ProviderAuthenticationAllowedAudiences))
+                {
+                    return _flattenedProviderAuthentication;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProviderAuthentication = value;
+                _hasFlattenedProviderAuthentication = value is not null;
+            }
+        }
 
         /// <summary> The third party provider authorization. </summary>
         public ThirdPartyProviderAuthorization ThirdPartyProviderAuthorization { get; set; }

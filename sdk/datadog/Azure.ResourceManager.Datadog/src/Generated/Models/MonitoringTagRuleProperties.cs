@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.Datadog;
 
 namespace Azure.ResourceManager.Datadog.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.Datadog.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DatadogMonitorMetricRules _flattenedMetricRules;
+        private bool _hasFlattenedMetricRules;
 
         /// <summary> Initializes a new instance of <see cref="MonitoringTagRuleProperties"/>. </summary>
         public MonitoringTagRuleProperties()
@@ -47,7 +50,22 @@ namespace Azure.ResourceManager.Datadog.Models
         public DatadogMonitorLogRules LogRules { get; set; }
 
         /// <summary> Set of rules for sending metrics for the Monitor resource. </summary>
-        internal DatadogMonitorMetricRules MetricRules { get; set; }
+        internal DatadogMonitorMetricRules MetricRules
+        {
+            get
+            {
+                if (_hasFlattenedMetricRules || _flattenedMetricRules is not null && _flattenedMetricRules.FilteringTags is not null && Optional.IsCollectionDefined(_flattenedMetricRules.FilteringTags))
+                {
+                    return _flattenedMetricRules;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedMetricRules = value;
+                _hasFlattenedMetricRules = value is not null;
+            }
+        }
 
         /// <summary> Set of rules for managing agents for the Monitor resource. </summary>
         public DatadogMonitorAgentRules AgentRules { get; set; }
@@ -63,11 +81,8 @@ namespace Azure.ResourceManager.Datadog.Models
         {
             get
             {
-                if (MetricRules is null)
-                {
-                    MetricRules = new DatadogMonitorMetricRules();
-                }
-                return MetricRules.FilteringTags;
+                _flattenedMetricRules ??= new DatadogMonitorMetricRules();
+                return _flattenedMetricRules.FilteringTags;
             }
         }
     }

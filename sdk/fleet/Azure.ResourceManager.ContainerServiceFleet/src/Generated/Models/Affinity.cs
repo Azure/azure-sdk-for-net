@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.ContainerServiceFleet;
 
 namespace Azure.ResourceManager.ContainerServiceFleet.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.ContainerServiceFleet.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ContainerServiceFleetClusterAffinity _flattenedClusterAffinity;
+        private bool _hasFlattenedClusterAffinity;
 
         /// <summary> Initializes a new instance of <see cref="Affinity"/>. </summary>
         public Affinity()
@@ -31,18 +34,30 @@ namespace Azure.ResourceManager.ContainerServiceFleet.Models
         }
 
         /// <summary> ClusterAffinity contains cluster affinity scheduling rules for the selected resources. </summary>
-        internal ContainerServiceFleetClusterAffinity ClusterAffinity { get; set; }
+        internal ContainerServiceFleetClusterAffinity ClusterAffinity
+        {
+            get
+            {
+                if (_hasFlattenedClusterAffinity || _flattenedClusterAffinity is not null && _flattenedClusterAffinity.RequiredDuringSchedulingIgnoredDuringExecutionClusterSelectorTerms is not null && Optional.IsCollectionDefined(_flattenedClusterAffinity.RequiredDuringSchedulingIgnoredDuringExecutionClusterSelectorTerms))
+                {
+                    return _flattenedClusterAffinity;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedClusterAffinity = value;
+                _hasFlattenedClusterAffinity = value is not null;
+            }
+        }
 
         /// <summary> ClusterSelectorTerms is a list of cluster selector terms. The terms are `ORed`. </summary>
         public IList<ContainerServiceFleetClusterSelectorTerm> RequiredDuringSchedulingIgnoredDuringExecutionClusterSelectorTerms
         {
             get
             {
-                if (ClusterAffinity is null)
-                {
-                    ClusterAffinity = new ContainerServiceFleetClusterAffinity();
-                }
-                return ClusterAffinity.RequiredDuringSchedulingIgnoredDuringExecutionClusterSelectorTerms;
+                _flattenedClusterAffinity ??= new ContainerServiceFleetClusterAffinity();
+                return _flattenedClusterAffinity.RequiredDuringSchedulingIgnoredDuringExecutionClusterSelectorTerms;
             }
         }
     }

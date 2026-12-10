@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.Hci.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ExtensionProfile _flattenedExtensionProfile;
+        private bool _hasFlattenedExtensionProfile;
 
         /// <summary> Initializes a new instance of <see cref="HciEdgeDeviceReportedProperties"/>. </summary>
         internal HciEdgeDeviceReportedProperties()
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.Hci.Models
 
         /// <summary> Extensions details for edge device. </summary>
         [WirePath("extensionProfile")]
-        internal ExtensionProfile ExtensionProfile { get; }
+        internal ExtensionProfile ExtensionProfile
+        {
+            get
+            {
+                if (_hasFlattenedExtensionProfile || _flattenedExtensionProfile is not null && _flattenedExtensionProfile.Extensions is not null && Optional.IsCollectionDefined(_flattenedExtensionProfile.Extensions))
+                {
+                    return _flattenedExtensionProfile;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedExtensionProfile = value;
+                _hasFlattenedExtensionProfile = value is not null;
+            }
+        }
 
         /// <summary> Most recent edge device sync timestamp in UTC. </summary>
         [WirePath("lastSyncTimestamp")]
@@ -53,7 +70,8 @@ namespace Azure.ResourceManager.Hci.Models
         {
             get
             {
-                return ExtensionProfile is null ? default : ExtensionProfile.Extensions;
+                _flattenedExtensionProfile ??= new ExtensionProfile();
+                return _flattenedExtensionProfile.Extensions;
             }
         }
     }

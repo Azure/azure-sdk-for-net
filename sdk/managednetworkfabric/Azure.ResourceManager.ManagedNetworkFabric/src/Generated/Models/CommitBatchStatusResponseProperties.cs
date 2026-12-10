@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.ManagedNetworkFabric;
 
 namespace Azure.ResourceManager.ManagedNetworkFabric.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private CommitBatchDetails _flattenedCommitBatchDetails;
+        private bool _hasFlattenedCommitBatchDetails;
 
         /// <summary> Initializes a new instance of <see cref="CommitBatchStatusResponseProperties"/>. </summary>
         internal CommitBatchStatusResponseProperties()
@@ -41,6 +44,21 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         public NetworkFabricCommitBatchState? CommitBatchState { get; }
 
         /// <summary> Commit Batch Details. </summary>
-        internal CommitBatchDetails CommitBatchDetails { get; }
+        internal CommitBatchDetails CommitBatchDetails
+        {
+            get
+            {
+                if (_hasFlattenedCommitBatchDetails || _flattenedCommitBatchDetails is not null && _flattenedCommitBatchDetails.FailedDevices is not null && Optional.IsCollectionDefined(_flattenedCommitBatchDetails.FailedDevices))
+                {
+                    return _flattenedCommitBatchDetails;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedCommitBatchDetails = value;
+                _hasFlattenedCommitBatchDetails = value is not null;
+            }
+        }
     }
 }

@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.RecoveryServicesBackup.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DailyRetentionFormat _flattenedRetentionScheduleDaily;
+        private bool _hasFlattenedRetentionScheduleDaily;
 
         /// <summary> Initializes a new instance of <see cref="YearlyRetentionSchedule"/>. </summary>
         public YearlyRetentionSchedule()
@@ -50,7 +52,22 @@ namespace Azure.ResourceManager.RecoveryServicesBackup.Models
         public IList<BackupMonthOfYear> MonthsOfYear { get; }
 
         /// <summary> Daily retention format for yearly retention policy. </summary>
-        internal DailyRetentionFormat RetentionScheduleDaily { get; set; }
+        internal DailyRetentionFormat RetentionScheduleDaily
+        {
+            get
+            {
+                if (_hasFlattenedRetentionScheduleDaily || _flattenedRetentionScheduleDaily is not null && _flattenedRetentionScheduleDaily.DaysOfTheMonth is not null && Optional.IsCollectionDefined(_flattenedRetentionScheduleDaily.DaysOfTheMonth))
+                {
+                    return _flattenedRetentionScheduleDaily;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedRetentionScheduleDaily = value;
+                _hasFlattenedRetentionScheduleDaily = value is not null;
+            }
+        }
 
         /// <summary> Weekly retention format for yearly retention policy. </summary>
         public WeeklyRetentionFormat RetentionScheduleWeekly { get; set; }
@@ -66,11 +83,8 @@ namespace Azure.ResourceManager.RecoveryServicesBackup.Models
         {
             get
             {
-                if (RetentionScheduleDaily is null)
-                {
-                    RetentionScheduleDaily = new DailyRetentionFormat();
-                }
-                return RetentionScheduleDaily.DaysOfTheMonth;
+                _flattenedRetentionScheduleDaily ??= new DailyRetentionFormat();
+                return _flattenedRetentionScheduleDaily.DaysOfTheMonth;
             }
         }
     }

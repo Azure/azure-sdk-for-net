@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.SelfHelp
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private SolutionsResourcePropertiesSelfHelp _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SelfHelpSolutionResultData"/>. </summary>
         public SelfHelpSolutionResultData()
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.SelfHelp
         }
 
         /// <summary> Solution result. </summary>
-        internal SolutionsResourcePropertiesSelfHelp Properties { get; set; }
+        internal SolutionsResourcePropertiesSelfHelp Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Sections is not null && Optional.IsCollectionDefined(_flattenedProperties.Sections))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> SolutionId is a unique id to identify a solution. You can retrieve the solution id using the Discovery api - https://learn.microsoft.com/en-us/rest/api/help/discovery-solution/list?view=rest-help-2023-09-01-preview&amp;tabs=HTTP. </summary>
         public string SolutionId
@@ -81,11 +98,8 @@ namespace Azure.ResourceManager.SelfHelp
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SolutionsResourcePropertiesSelfHelp();
-                }
-                return Properties.Sections;
+                _flattenedProperties ??= new SolutionsResourcePropertiesSelfHelp();
+                return _flattenedProperties.Sections;
             }
         }
     }

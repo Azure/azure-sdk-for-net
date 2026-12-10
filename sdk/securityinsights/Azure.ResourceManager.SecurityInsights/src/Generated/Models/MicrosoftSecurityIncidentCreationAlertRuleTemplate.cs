@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.SecurityInsights.Models
     /// <summary> Represents MicrosoftSecurityIncidentCreation rule template. </summary>
     public partial class MicrosoftSecurityIncidentCreationAlertRuleTemplate : SecurityInsightsAlertRuleTemplateData
     {
+        private MicrosoftSecurityIncidentCreationAlertRuleTemplateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="MicrosoftSecurityIncidentCreationAlertRuleTemplate"/>. </summary>
         public MicrosoftSecurityIncidentCreationAlertRuleTemplate() : base(AlertRuleKind.MicrosoftSecurityIncidentCreation)
         {
@@ -36,7 +39,22 @@ namespace Azure.ResourceManager.SecurityInsights.Models
 
         /// <summary> MicrosoftSecurityIncidentCreation rule template properties. </summary>
         [WirePath("properties")]
-        internal MicrosoftSecurityIncidentCreationAlertRuleTemplateProperties Properties { get; set; }
+        internal MicrosoftSecurityIncidentCreationAlertRuleTemplateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.RequiredDataConnectors is not null && Optional.IsCollectionDefined(_flattenedProperties.RequiredDataConnectors) || _flattenedProperties.DisplayNamesFilter is not null && Optional.IsCollectionDefined(_flattenedProperties.DisplayNamesFilter) || _flattenedProperties.DisplayNamesExcludeFilter is not null && Optional.IsCollectionDefined(_flattenedProperties.DisplayNamesExcludeFilter) || _flattenedProperties.SeveritiesFilter is not null && Optional.IsCollectionDefined(_flattenedProperties.SeveritiesFilter)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The number of alert rules that were created by this template. </summary>
         [WirePath("properties.alertRulesCreatedByTemplateCount")]
@@ -48,6 +66,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MicrosoftSecurityIncidentCreationAlertRuleTemplateProperties();
@@ -86,6 +108,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MicrosoftSecurityIncidentCreationAlertRuleTemplateProperties();
@@ -104,6 +130,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MicrosoftSecurityIncidentCreationAlertRuleTemplateProperties();
@@ -118,11 +148,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MicrosoftSecurityIncidentCreationAlertRuleTemplateProperties();
-                }
-                return Properties.RequiredDataConnectors;
+                _flattenedProperties ??= new MicrosoftSecurityIncidentCreationAlertRuleTemplateProperties();
+                return _flattenedProperties.RequiredDataConnectors;
             }
         }
 
@@ -136,6 +163,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MicrosoftSecurityIncidentCreationAlertRuleTemplateProperties();
@@ -150,11 +181,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MicrosoftSecurityIncidentCreationAlertRuleTemplateProperties();
-                }
-                return Properties.DisplayNamesFilter;
+                _flattenedProperties ??= new MicrosoftSecurityIncidentCreationAlertRuleTemplateProperties();
+                return _flattenedProperties.DisplayNamesFilter;
             }
         }
 
@@ -164,11 +192,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MicrosoftSecurityIncidentCreationAlertRuleTemplateProperties();
-                }
-                return Properties.DisplayNamesExcludeFilter;
+                _flattenedProperties ??= new MicrosoftSecurityIncidentCreationAlertRuleTemplateProperties();
+                return _flattenedProperties.DisplayNamesExcludeFilter;
             }
         }
 
@@ -182,6 +207,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MicrosoftSecurityIncidentCreationAlertRuleTemplateProperties();
@@ -196,11 +225,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MicrosoftSecurityIncidentCreationAlertRuleTemplateProperties();
-                }
-                return Properties.SeveritiesFilter;
+                _flattenedProperties ??= new MicrosoftSecurityIncidentCreationAlertRuleTemplateProperties();
+                return _flattenedProperties.SeveritiesFilter;
             }
         }
     }

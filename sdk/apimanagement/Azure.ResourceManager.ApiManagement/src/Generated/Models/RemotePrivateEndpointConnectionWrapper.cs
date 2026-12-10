@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.ApiManagement.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private PrivateEndpointConnectionWrapperProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="RemotePrivateEndpointConnectionWrapper"/>. </summary>
         public RemotePrivateEndpointConnectionWrapper()
@@ -52,7 +54,22 @@ namespace Azure.ResourceManager.ApiManagement.Models
 
         /// <summary> Resource properties. </summary>
         [WirePath("properties")]
-        internal PrivateEndpointConnectionWrapperProperties Properties { get; set; }
+        internal PrivateEndpointConnectionWrapperProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.GroupIds is not null && Optional.IsCollectionDefined(_flattenedProperties.GroupIds))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A collection of information about the state of the connection between service consumer and provider. </summary>
         [WirePath("properties.privateLinkServiceConnectionState")]
@@ -64,6 +81,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PrivateEndpointConnectionWrapperProperties();
@@ -88,11 +109,8 @@ namespace Azure.ResourceManager.ApiManagement.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PrivateEndpointConnectionWrapperProperties();
-                }
-                return Properties.GroupIds;
+                _flattenedProperties ??= new PrivateEndpointConnectionWrapperProperties();
+                return _flattenedProperties.GroupIds;
             }
         }
 

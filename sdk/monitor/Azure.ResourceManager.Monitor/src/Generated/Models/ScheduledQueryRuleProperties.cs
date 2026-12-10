@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.Monitor.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ScheduledQueryRuleCriteria _flattenedCriteria;
+        private bool _hasFlattenedCriteria;
 
         /// <summary> Initializes a new instance of <see cref="ScheduledQueryRuleProperties"/>. </summary>
         public ScheduledQueryRuleProperties()
@@ -103,7 +105,22 @@ namespace Azure.ResourceManager.Monitor.Models
         public IList<string> TargetResourceTypes { get; } = new ChangeTrackingList<string>();
 
         /// <summary> The rule criteria that defines the conditions of the scheduled query rule. </summary>
-        internal ScheduledQueryRuleCriteria Criteria { get; set; }
+        internal ScheduledQueryRuleCriteria Criteria
+        {
+            get
+            {
+                if (_hasFlattenedCriteria || _flattenedCriteria is not null && _flattenedCriteria.AllOf is not null && Optional.IsCollectionDefined(_flattenedCriteria.AllOf))
+                {
+                    return _flattenedCriteria;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedCriteria = value;
+                _hasFlattenedCriteria = value is not null;
+            }
+        }
 
         /// <summary> Mute actions for the chosen period of time (in ISO 8601 duration format) after the alert is fired. Relevant only for rules of the kind LogAlert. </summary>
         public TimeSpan? MuteActionsDuration { get; set; }
@@ -131,11 +148,8 @@ namespace Azure.ResourceManager.Monitor.Models
         {
             get
             {
-                if (Criteria is null)
-                {
-                    Criteria = new ScheduledQueryRuleCriteria();
-                }
-                return Criteria.AllOf;
+                _flattenedCriteria ??= new ScheduledQueryRuleCriteria();
+                return _flattenedCriteria.AllOf;
             }
         }
     }

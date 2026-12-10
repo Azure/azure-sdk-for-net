@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.DevCenter;
 using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.DevCenter.Models
@@ -15,6 +16,9 @@ namespace Azure.ResourceManager.DevCenter.Models
     /// <summary> The project properties for partial update. Properties not provided in the update request will not be changed. </summary>
     public partial class DevCenterProjectPatch : DevCenterTrackedResourceUpdate
     {
+        private ProjectUpdateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="DevCenterProjectPatch"/>. </summary>
         public DevCenterProjectPatch()
         {
@@ -33,7 +37,22 @@ namespace Azure.ResourceManager.DevCenter.Models
         }
 
         /// <summary> Properties of a project to be updated. </summary>
-        internal ProjectUpdateProperties Properties { get; set; }
+        internal ProjectUpdateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.AssignedGroups is not null && Optional.IsCollectionDefined(_flattenedProperties.AssignedGroups) || _flattenedProperties.CatalogItemSyncTypes is not null && Optional.IsCollectionDefined(_flattenedProperties.CatalogItemSyncTypes)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Managed identity properties. </summary>
         public ManagedServiceIdentity Identity { get; set; }
@@ -47,6 +66,10 @@ namespace Azure.ResourceManager.DevCenter.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ProjectUpdateProperties();
@@ -64,6 +87,10 @@ namespace Azure.ResourceManager.DevCenter.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ProjectUpdateProperties();
@@ -81,6 +108,10 @@ namespace Azure.ResourceManager.DevCenter.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ProjectUpdateProperties();
@@ -98,6 +129,10 @@ namespace Azure.ResourceManager.DevCenter.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ProjectUpdateProperties();
@@ -115,6 +150,10 @@ namespace Azure.ResourceManager.DevCenter.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ProjectUpdateProperties();
@@ -132,6 +171,10 @@ namespace Azure.ResourceManager.DevCenter.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ProjectUpdateProperties();
@@ -149,6 +192,10 @@ namespace Azure.ResourceManager.DevCenter.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ProjectUpdateProperties();
@@ -162,11 +209,8 @@ namespace Azure.ResourceManager.DevCenter.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ProjectUpdateProperties();
-                }
-                return Properties.AssignedGroups;
+                _flattenedProperties ??= new ProjectUpdateProperties();
+                return _flattenedProperties.AssignedGroups;
             }
         }
 
@@ -175,11 +219,8 @@ namespace Azure.ResourceManager.DevCenter.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ProjectUpdateProperties();
-                }
-                return Properties.CatalogItemSyncTypes;
+                _flattenedProperties ??= new ProjectUpdateProperties();
+                return _flattenedProperties.CatalogItemSyncTypes;
             }
         }
 
@@ -192,6 +233,10 @@ namespace Azure.ResourceManager.DevCenter.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ProjectUpdateProperties();
@@ -209,6 +254,10 @@ namespace Azure.ResourceManager.DevCenter.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ProjectUpdateProperties();

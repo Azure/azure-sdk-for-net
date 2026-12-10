@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.ApplicationInsights
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private WorkbookTemplateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ApplicationInsightsWorkbookTemplateData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -42,7 +44,22 @@ namespace Azure.ResourceManager.ApplicationInsights
 
         /// <summary> Metadata describing a workbook template for an Azure resource. </summary>
         [WirePath("properties")]
-        internal WorkbookTemplateProperties Properties { get; set; }
+        internal WorkbookTemplateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Galleries is not null && Optional.IsCollectionDefined(_flattenedProperties.Galleries) || _flattenedProperties.Localized is not null && Optional.IsCollectionDefined(_flattenedProperties.Localized)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Priority of the template. Determines which template to open when a workbook gallery is opened in viewer mode. </summary>
         [WirePath("properties.priority")]
@@ -54,6 +71,10 @@ namespace Azure.ResourceManager.ApplicationInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkbookTemplateProperties();
@@ -72,6 +93,10 @@ namespace Azure.ResourceManager.ApplicationInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkbookTemplateProperties();
@@ -90,6 +115,10 @@ namespace Azure.ResourceManager.ApplicationInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkbookTemplateProperties();
@@ -104,11 +133,8 @@ namespace Azure.ResourceManager.ApplicationInsights
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new WorkbookTemplateProperties();
-                }
-                return Properties.Galleries;
+                _flattenedProperties ??= new WorkbookTemplateProperties();
+                return _flattenedProperties.Galleries;
             }
         }
     }

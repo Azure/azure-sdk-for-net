@@ -17,6 +17,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> A DDoS custom policy in a resource group. </summary>
     public partial class DdosCustomPolicyData : NetworkTrackedResourceData
     {
+        private DdosCustomPolicyPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="DdosCustomPolicyData"/>. </summary>
         public DdosCustomPolicyData()
         {
@@ -39,7 +42,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the DDoS custom policy. </summary>
         [WirePath("properties")]
-        internal DdosCustomPolicyPropertiesFormat Properties { get; set; }
+        internal DdosCustomPolicyPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.DetectionRules is not null && Optional.IsCollectionDefined(_flattenedProperties.DetectionRules) || _flattenedProperties.MitigationRules is not null && Optional.IsCollectionDefined(_flattenedProperties.MitigationRules) || _flattenedProperties.FrontEndIPConfiguration is not null && Optional.IsCollectionDefined(_flattenedProperties.FrontEndIPConfiguration) || _flattenedProperties.PublicIPAddresses is not null && Optional.IsCollectionDefined(_flattenedProperties.PublicIPAddresses)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -71,11 +89,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DdosCustomPolicyPropertiesFormat();
-                }
-                return Properties.DetectionRules;
+                _flattenedProperties ??= new DdosCustomPolicyPropertiesFormat();
+                return _flattenedProperties.DetectionRules;
             }
         }
 
@@ -85,11 +100,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DdosCustomPolicyPropertiesFormat();
-                }
-                return Properties.MitigationRules;
+                _flattenedProperties ??= new DdosCustomPolicyPropertiesFormat();
+                return _flattenedProperties.MitigationRules;
             }
         }
 
@@ -99,11 +111,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DdosCustomPolicyPropertiesFormat();
-                }
-                return Properties.FrontEndIPConfiguration;
+                _flattenedProperties ??= new DdosCustomPolicyPropertiesFormat();
+                return _flattenedProperties.FrontEndIPConfiguration;
             }
         }
 
@@ -113,11 +122,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DdosCustomPolicyPropertiesFormat();
-                }
-                return Properties.PublicIPAddresses;
+                _flattenedProperties ??= new DdosCustomPolicyPropertiesFormat();
+                return _flattenedProperties.PublicIPAddresses;
             }
         }
     }

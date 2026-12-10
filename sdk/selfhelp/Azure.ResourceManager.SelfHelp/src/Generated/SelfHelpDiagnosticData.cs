@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.SelfHelp
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DiagnosticResourceProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SelfHelpDiagnosticData"/>. </summary>
         public SelfHelpDiagnosticData()
@@ -38,18 +40,30 @@ namespace Azure.ResourceManager.SelfHelp
         }
 
         /// <summary> Diagnostic Resource properties. </summary>
-        internal DiagnosticResourceProperties Properties { get; set; }
+        internal DiagnosticResourceProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.GlobalParameters is not null && Optional.IsCollectionDefined(_flattenedProperties.GlobalParameters) || _flattenedProperties.Insights is not null && Optional.IsCollectionDefined(_flattenedProperties.Insights) || _flattenedProperties.Diagnostics is not null && Optional.IsCollectionDefined(_flattenedProperties.Diagnostics)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Global parameters is an optional map which can be used to add key and  value to request body to improve the diagnostics results. </summary>
         public IDictionary<string, string> GlobalParameters
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DiagnosticResourceProperties();
-                }
-                return Properties.GlobalParameters;
+                _flattenedProperties ??= new DiagnosticResourceProperties();
+                return _flattenedProperties.GlobalParameters;
             }
         }
 
@@ -58,11 +72,8 @@ namespace Azure.ResourceManager.SelfHelp
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DiagnosticResourceProperties();
-                }
-                return Properties.Insights;
+                _flattenedProperties ??= new DiagnosticResourceProperties();
+                return _flattenedProperties.Insights;
             }
         }
 
@@ -89,11 +100,8 @@ namespace Azure.ResourceManager.SelfHelp
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DiagnosticResourceProperties();
-                }
-                return Properties.Diagnostics;
+                _flattenedProperties ??= new DiagnosticResourceProperties();
+                return _flattenedProperties.Diagnostics;
             }
         }
     }

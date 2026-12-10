@@ -15,6 +15,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> A subgroup in an interconnect group. </summary>
     public partial class InterconnectGroupSubgroupData : NetworkResourceData
     {
+        private SubgroupProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="InterconnectGroupSubgroupData"/>. </summary>
         internal InterconnectGroupSubgroupData()
         {
@@ -33,7 +36,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the subgroup. </summary>
         [WirePath("properties")]
-        internal SubgroupProperties Properties { get; }
+        internal SubgroupProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.VirtualMachines is not null && Optional.IsCollectionDefined(_flattenedProperties.VirtualMachines))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The unique identifier of the subgroup. </summary>
         [WirePath("properties.internalSubgroupId")]
@@ -51,7 +69,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                return Properties is null ? default : Properties.VirtualMachines;
+                _flattenedProperties ??= new SubgroupProperties();
+                return _flattenedProperties.VirtualMachines;
             }
         }
 

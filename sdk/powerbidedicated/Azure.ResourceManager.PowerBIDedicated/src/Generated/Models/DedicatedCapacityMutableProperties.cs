@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.PowerBIDedicated;
 
 namespace Azure.ResourceManager.PowerBIDedicated.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.PowerBIDedicated.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DedicatedCapacityAdministrators _flattenedAdministration;
+        private bool _hasFlattenedAdministration;
 
         /// <summary> Initializes a new instance of <see cref="DedicatedCapacityMutableProperties"/>. </summary>
         public DedicatedCapacityMutableProperties()
@@ -37,7 +40,22 @@ namespace Azure.ResourceManager.PowerBIDedicated.Models
         }
 
         /// <summary> A collection of Dedicated capacity administrators. </summary>
-        internal DedicatedCapacityAdministrators Administration { get; set; }
+        internal DedicatedCapacityAdministrators Administration
+        {
+            get
+            {
+                if (_hasFlattenedAdministration || _flattenedAdministration is not null && _flattenedAdministration.Members is not null && Optional.IsCollectionDefined(_flattenedAdministration.Members))
+                {
+                    return _flattenedAdministration;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedAdministration = value;
+                _hasFlattenedAdministration = value is not null;
+            }
+        }
 
         /// <summary> Specifies the generation of the Power BI Embedded capacity. If no value is specified, the default value 'Gen2' is used. [Learn More](https://docs.microsoft.com/power-bi/developer/embedded/power-bi-embedded-generation-2). </summary>
         public Mode? Mode { get; set; }
@@ -53,11 +71,8 @@ namespace Azure.ResourceManager.PowerBIDedicated.Models
         {
             get
             {
-                if (Administration is null)
-                {
-                    Administration = new DedicatedCapacityAdministrators();
-                }
-                return Administration.Members;
+                _flattenedAdministration ??= new DedicatedCapacityAdministrators();
+                return _flattenedAdministration.Members;
             }
         }
     }

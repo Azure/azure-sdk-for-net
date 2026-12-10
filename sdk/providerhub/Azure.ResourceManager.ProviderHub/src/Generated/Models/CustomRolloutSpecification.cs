@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.ProviderHub.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private TrafficRegions _flattenedCanary;
+        private bool _hasFlattenedCanary;
 
         /// <summary> Initializes a new instance of <see cref="CustomRolloutSpecification"/>. </summary>
         public CustomRolloutSpecification()
@@ -54,7 +56,22 @@ namespace Azure.ResourceManager.ProviderHub.Models
         public CustomRolloutAutoProvisionConfig AutoProvisionConfig { get; set; }
 
         /// <summary> The canary region configuration. </summary>
-        internal TrafficRegions Canary { get; set; }
+        internal TrafficRegions Canary
+        {
+            get
+            {
+                if (_hasFlattenedCanary || _flattenedCanary is not null && _flattenedCanary.Regions is not null && Optional.IsCollectionDefined(_flattenedCanary.Regions))
+                {
+                    return _flattenedCanary;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedCanary = value;
+                _hasFlattenedCanary = value is not null;
+            }
+        }
 
         /// <summary> The list of ARM regions scoped for the release. </summary>
         public IList<string> ReleaseScopes { get; }
@@ -82,11 +99,8 @@ namespace Azure.ResourceManager.ProviderHub.Models
         {
             get
             {
-                if (Canary is null)
-                {
-                    Canary = new TrafficRegions();
-                }
-                return Canary.Regions;
+                _flattenedCanary ??= new TrafficRegions();
+                return _flattenedCanary.Regions;
             }
         }
     }

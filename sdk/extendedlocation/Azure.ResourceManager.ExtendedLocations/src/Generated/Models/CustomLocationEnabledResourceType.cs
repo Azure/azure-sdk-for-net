@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.ExtendedLocations;
 using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.ExtendedLocations.Models
@@ -17,6 +18,8 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private EnabledResourceTypeProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="CustomLocationEnabledResourceType"/>. </summary>
         public CustomLocationEnabledResourceType()
@@ -37,7 +40,22 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
         }
 
         /// <summary> The set of properties for EnabledResourceType specific to a Custom Location. </summary>
-        internal EnabledResourceTypeProperties Properties { get; set; }
+        internal EnabledResourceTypeProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.TypesMetadata is not null && Optional.IsCollectionDefined(_flattenedProperties.TypesMetadata))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Cluster Extension ID. </summary>
         public ResourceIdentifier ClusterExtensionId
@@ -48,6 +66,10 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EnabledResourceTypeProperties();
@@ -65,6 +87,10 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EnabledResourceTypeProperties();
@@ -78,11 +104,8 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new EnabledResourceTypeProperties();
-                }
-                return Properties.TypesMetadata;
+                _flattenedProperties ??= new EnabledResourceTypeProperties();
+                return _flattenedProperties.TypesMetadata;
             }
         }
     }

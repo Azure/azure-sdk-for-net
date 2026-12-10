@@ -7,12 +7,16 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.ManagedNetworkFabric;
 
 namespace Azure.ResourceManager.ManagedNetworkFabric.Models
 {
     /// <summary> The L3 Isolation Domain patch resource definition. </summary>
     public partial class NetworkFabricL3IsolationDomainPatchContent : NetworkRackPatch
     {
+        private L3IsolationDomainPatchProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="NetworkFabricL3IsolationDomainPatchContent"/>. </summary>
         public NetworkFabricL3IsolationDomainPatchContent()
         {
@@ -30,7 +34,22 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         }
 
         /// <summary> L3 Isolation Domain resource patch properties. </summary>
-        internal L3IsolationDomainPatchProperties Properties { get; set; }
+        internal L3IsolationDomainPatchProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.ExportPolicies is not null && Optional.IsCollectionDefined(_flattenedProperties.ExportPolicies))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The managed service identities assigned to this resource. </summary>
         public NetworkFabricManagedServiceIdentityPatch Identity { get; set; }
@@ -44,6 +63,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new L3IsolationDomainPatchProperties();
@@ -61,6 +84,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new L3IsolationDomainPatchProperties();
@@ -78,6 +105,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new L3IsolationDomainPatchProperties();
@@ -95,6 +126,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new L3IsolationDomainPatchProperties();
@@ -112,6 +147,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new L3IsolationDomainPatchProperties();
@@ -129,6 +168,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new L3IsolationDomainPatchProperties();
@@ -146,6 +189,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new L3IsolationDomainPatchProperties();
@@ -163,6 +210,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new L3IsolationDomainPatchProperties();
@@ -176,11 +227,8 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new L3IsolationDomainPatchProperties();
-                }
-                return Properties.ExportPolicies;
+                _flattenedProperties ??= new L3IsolationDomainPatchProperties();
+                return _flattenedProperties.ExportPolicies;
             }
         }
     }

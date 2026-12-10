@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Authorization
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AccessReviewDecisionPatch _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="AccessReviewDecisionData"/>. </summary>
         internal AccessReviewDecisionData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.Authorization
 
         /// <summary> Access Review Decision properties. </summary>
         [WirePath("properties")]
-        internal AccessReviewDecisionPatch Properties { get; }
+        internal AccessReviewDecisionPatch Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Insights is not null && Optional.IsCollectionDefined(_flattenedProperties.Insights) || _flattenedProperties.MembershipTypes is not null && Optional.IsCollectionDefined(_flattenedProperties.MembershipTypes)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Principal associated with the decision record. Can be AccessReviewDecisionUserIdentity or AccessReviewDecisionServicePrincipalIdentity. </summary>
         [WirePath("properties.principal")]
@@ -147,7 +164,8 @@ namespace Azure.ResourceManager.Authorization
         {
             get
             {
-                return Properties is null ? default : Properties.Insights;
+                _flattenedProperties ??= new AccessReviewDecisionPatch();
+                return _flattenedProperties.Insights;
             }
         }
 
@@ -157,7 +175,8 @@ namespace Azure.ResourceManager.Authorization
         {
             get
             {
-                return Properties is null ? default : Properties.MembershipTypes;
+                _flattenedProperties ??= new AccessReviewDecisionPatch();
+                return _flattenedProperties.MembershipTypes;
             }
         }
     }

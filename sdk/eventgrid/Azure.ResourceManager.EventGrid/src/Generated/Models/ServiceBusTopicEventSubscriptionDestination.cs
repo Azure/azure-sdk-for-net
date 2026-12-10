@@ -15,6 +15,9 @@ namespace Azure.ResourceManager.EventGrid.Models
     /// <summary> Information about the service bus topic destination for an event subscription. </summary>
     public partial class ServiceBusTopicEventSubscriptionDestination : EventSubscriptionDestination
     {
+        private ServiceBusTopicEventSubscriptionDestinationProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="ServiceBusTopicEventSubscriptionDestination"/>. </summary>
         public ServiceBusTopicEventSubscriptionDestination() : base(EndpointType.ServiceBusTopic)
         {
@@ -31,7 +34,22 @@ namespace Azure.ResourceManager.EventGrid.Models
 
         /// <summary> Service Bus Topic Properties of the event subscription destination. </summary>
         [WirePath("properties")]
-        internal ServiceBusTopicEventSubscriptionDestinationProperties Properties { get; set; }
+        internal ServiceBusTopicEventSubscriptionDestinationProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.DeliveryAttributeMappings is not null && Optional.IsCollectionDefined(_flattenedProperties.DeliveryAttributeMappings))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The Azure Resource Id that represents the endpoint of the Service Bus Topic destination of an event subscription. </summary>
         [WirePath("properties.resourceId")]
@@ -43,6 +61,10 @@ namespace Azure.ResourceManager.EventGrid.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceBusTopicEventSubscriptionDestinationProperties();
@@ -57,11 +79,8 @@ namespace Azure.ResourceManager.EventGrid.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ServiceBusTopicEventSubscriptionDestinationProperties();
-                }
-                return Properties.DeliveryAttributeMappings;
+                _flattenedProperties ??= new ServiceBusTopicEventSubscriptionDestinationProperties();
+                return _flattenedProperties.DeliveryAttributeMappings;
             }
         }
     }

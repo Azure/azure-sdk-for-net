@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.FrontDoor
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private FrontDoorProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="FrontDoorData"/>. </summary>
         /// <param name="properties"> Properties of the Front Door Load Balancer. </param>
@@ -29,7 +31,22 @@ namespace Azure.ResourceManager.FrontDoor
 
         /// <summary> Properties of the Front Door Load Balancer. </summary>
         [WirePath("properties")]
-        internal FrontDoorProperties Properties { get; set; }
+        internal FrontDoorProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.RoutingRules is not null && Optional.IsCollectionDefined(_flattenedProperties.RoutingRules) || _flattenedProperties.LoadBalancingSettings is not null && Optional.IsCollectionDefined(_flattenedProperties.LoadBalancingSettings) || _flattenedProperties.HealthProbeSettings is not null && Optional.IsCollectionDefined(_flattenedProperties.HealthProbeSettings) || _flattenedProperties.BackendPools is not null && Optional.IsCollectionDefined(_flattenedProperties.BackendPools) || _flattenedProperties.FrontendEndpoints is not null && Optional.IsCollectionDefined(_flattenedProperties.FrontendEndpoints) || _flattenedProperties.RulesEngines is not null && Optional.IsCollectionDefined(_flattenedProperties.RulesEngines) || _flattenedProperties.ExtendedProperties is not null && Optional.IsCollectionDefined(_flattenedProperties.ExtendedProperties)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A friendly name for the frontDoor. </summary>
         [WirePath("properties.friendlyName")]
@@ -41,6 +58,10 @@ namespace Azure.ResourceManager.FrontDoor
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FrontDoorProperties();
@@ -55,11 +76,8 @@ namespace Azure.ResourceManager.FrontDoor
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new FrontDoorProperties();
-                }
-                return Properties.RoutingRules;
+                _flattenedProperties ??= new FrontDoorProperties();
+                return _flattenedProperties.RoutingRules;
             }
         }
 
@@ -69,11 +87,8 @@ namespace Azure.ResourceManager.FrontDoor
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new FrontDoorProperties();
-                }
-                return Properties.LoadBalancingSettings;
+                _flattenedProperties ??= new FrontDoorProperties();
+                return _flattenedProperties.LoadBalancingSettings;
             }
         }
 
@@ -83,11 +98,8 @@ namespace Azure.ResourceManager.FrontDoor
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new FrontDoorProperties();
-                }
-                return Properties.HealthProbeSettings;
+                _flattenedProperties ??= new FrontDoorProperties();
+                return _flattenedProperties.HealthProbeSettings;
             }
         }
 
@@ -97,11 +109,8 @@ namespace Azure.ResourceManager.FrontDoor
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new FrontDoorProperties();
-                }
-                return Properties.BackendPools;
+                _flattenedProperties ??= new FrontDoorProperties();
+                return _flattenedProperties.BackendPools;
             }
         }
 
@@ -111,11 +120,8 @@ namespace Azure.ResourceManager.FrontDoor
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new FrontDoorProperties();
-                }
-                return Properties.FrontendEndpoints;
+                _flattenedProperties ??= new FrontDoorProperties();
+                return _flattenedProperties.FrontendEndpoints;
             }
         }
 
@@ -129,6 +135,10 @@ namespace Azure.ResourceManager.FrontDoor
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FrontDoorProperties();
@@ -147,6 +157,10 @@ namespace Azure.ResourceManager.FrontDoor
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FrontDoorProperties();
@@ -201,11 +215,8 @@ namespace Azure.ResourceManager.FrontDoor
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new FrontDoorProperties();
-                }
-                return Properties.RulesEngines;
+                _flattenedProperties ??= new FrontDoorProperties();
+                return _flattenedProperties.RulesEngines;
             }
         }
 
@@ -215,11 +226,8 @@ namespace Azure.ResourceManager.FrontDoor
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new FrontDoorProperties();
-                }
-                return Properties.ExtendedProperties;
+                _flattenedProperties ??= new FrontDoorProperties();
+                return _flattenedProperties.ExtendedProperties;
             }
         }
     }

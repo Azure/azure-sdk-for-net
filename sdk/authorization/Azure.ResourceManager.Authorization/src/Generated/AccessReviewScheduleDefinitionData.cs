@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Authorization
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AccessReviewScheduleDefinitionProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="AccessReviewScheduleDefinitionData"/>. </summary>
         internal AccessReviewScheduleDefinitionData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.Authorization
 
         /// <summary> Access Review properties. </summary>
         [WirePath("properties")]
-        internal AccessReviewScheduleDefinitionProperties Properties { get; }
+        internal AccessReviewScheduleDefinitionProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Reviewers is not null && Optional.IsCollectionDefined(_flattenedProperties.Reviewers) || _flattenedProperties.BackupReviewers is not null && Optional.IsCollectionDefined(_flattenedProperties.BackupReviewers) || _flattenedProperties.Instances is not null && Optional.IsCollectionDefined(_flattenedProperties.Instances)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The display name for the schedule definition. </summary>
         [WirePath("properties.displayName")]
@@ -97,7 +114,8 @@ namespace Azure.ResourceManager.Authorization
         {
             get
             {
-                return Properties is null ? default : Properties.Reviewers;
+                _flattenedProperties ??= new AccessReviewScheduleDefinitionProperties();
+                return _flattenedProperties.Reviewers;
             }
         }
 
@@ -107,7 +125,8 @@ namespace Azure.ResourceManager.Authorization
         {
             get
             {
-                return Properties is null ? default : Properties.BackupReviewers;
+                _flattenedProperties ??= new AccessReviewScheduleDefinitionProperties();
+                return _flattenedProperties.BackupReviewers;
             }
         }
 
@@ -127,7 +146,8 @@ namespace Azure.ResourceManager.Authorization
         {
             get
             {
-                return Properties is null ? default : Properties.Instances;
+                _flattenedProperties ??= new AccessReviewScheduleDefinitionProperties();
+                return _flattenedProperties.Instances;
             }
         }
 

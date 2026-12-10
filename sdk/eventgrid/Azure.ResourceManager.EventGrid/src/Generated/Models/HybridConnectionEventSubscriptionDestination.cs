@@ -15,6 +15,9 @@ namespace Azure.ResourceManager.EventGrid.Models
     /// <summary> Information about the HybridConnection destination for an event subscription. </summary>
     public partial class HybridConnectionEventSubscriptionDestination : EventSubscriptionDestination
     {
+        private HybridConnectionEventSubscriptionDestinationProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="HybridConnectionEventSubscriptionDestination"/>. </summary>
         public HybridConnectionEventSubscriptionDestination() : base(EndpointType.HybridConnection)
         {
@@ -31,7 +34,22 @@ namespace Azure.ResourceManager.EventGrid.Models
 
         /// <summary> Hybrid connection Properties of the event subscription destination. </summary>
         [WirePath("properties")]
-        internal HybridConnectionEventSubscriptionDestinationProperties Properties { get; set; }
+        internal HybridConnectionEventSubscriptionDestinationProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.DeliveryAttributeMappings is not null && Optional.IsCollectionDefined(_flattenedProperties.DeliveryAttributeMappings))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The Azure Resource ID of an hybrid connection that is the destination of an event subscription. </summary>
         [WirePath("properties.resourceId")]
@@ -43,6 +61,10 @@ namespace Azure.ResourceManager.EventGrid.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new HybridConnectionEventSubscriptionDestinationProperties();
@@ -57,11 +79,8 @@ namespace Azure.ResourceManager.EventGrid.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new HybridConnectionEventSubscriptionDestinationProperties();
-                }
-                return Properties.DeliveryAttributeMappings;
+                _flattenedProperties ??= new HybridConnectionEventSubscriptionDestinationProperties();
+                return _flattenedProperties.DeliveryAttributeMappings;
             }
         }
     }

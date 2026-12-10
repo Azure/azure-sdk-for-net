@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.Billing.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ValidateTransferResponseProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="BillingTransferValidationResult"/>. </summary>
         internal BillingTransferValidationResult()
@@ -33,7 +35,22 @@ namespace Azure.ResourceManager.Billing.Models
 
         /// <summary> The properties of transfer validation response. </summary>
         [WirePath("properties")]
-        internal ValidateTransferResponseProperties Properties { get; }
+        internal ValidateTransferResponseProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Results is not null && Optional.IsCollectionDefined(_flattenedProperties.Results))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The status of validation. </summary>
         [WirePath("properties.status")]

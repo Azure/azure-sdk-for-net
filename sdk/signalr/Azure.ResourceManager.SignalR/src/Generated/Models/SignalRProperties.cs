@@ -16,6 +16,12 @@ namespace Azure.ResourceManager.SignalR.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private SignalRResourceLogConfiguration _flattenedResourceLogConfiguration;
+        private bool _hasFlattenedResourceLogConfiguration;
+        private SignalRCorsSettings _flattenedCors;
+        private bool _hasFlattenedCors;
+        private ServerlessUpstreamSettings _flattenedUpstream;
+        private bool _hasFlattenedUpstream;
 
         /// <summary> Initializes a new instance of <see cref="SignalRProperties"/>. </summary>
         public SignalRProperties()
@@ -162,11 +168,41 @@ namespace Azure.ResourceManager.SignalR.Models
 
         /// <summary> Resource log configuration of a Microsoft.SignalRService resource. </summary>
         [WirePath("resourceLogConfiguration")]
-        internal SignalRResourceLogConfiguration ResourceLogConfiguration { get; set; }
+        internal SignalRResourceLogConfiguration ResourceLogConfiguration
+        {
+            get
+            {
+                if (_hasFlattenedResourceLogConfiguration || _flattenedResourceLogConfiguration is not null && _flattenedResourceLogConfiguration.Categories is not null && Optional.IsCollectionDefined(_flattenedResourceLogConfiguration.Categories))
+                {
+                    return _flattenedResourceLogConfiguration;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedResourceLogConfiguration = value;
+                _hasFlattenedResourceLogConfiguration = value is not null;
+            }
+        }
 
         /// <summary> Cross-Origin Resource Sharing (CORS) settings. </summary>
         [WirePath("cors")]
-        internal SignalRCorsSettings Cors { get; set; }
+        internal SignalRCorsSettings Cors
+        {
+            get
+            {
+                if (_hasFlattenedCors || _flattenedCors is not null && _flattenedCors.AllowedOrigins is not null && Optional.IsCollectionDefined(_flattenedCors.AllowedOrigins))
+                {
+                    return _flattenedCors;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedCors = value;
+                _hasFlattenedCors = value is not null;
+            }
+        }
 
         /// <summary> Serverless settings. </summary>
         [WirePath("serverless")]
@@ -174,7 +210,22 @@ namespace Azure.ResourceManager.SignalR.Models
 
         /// <summary> The settings for the Upstream when the service is in server-less mode. </summary>
         [WirePath("upstream")]
-        internal ServerlessUpstreamSettings Upstream { get; set; }
+        internal ServerlessUpstreamSettings Upstream
+        {
+            get
+            {
+                if (_hasFlattenedUpstream || _flattenedUpstream is not null && _flattenedUpstream.Templates is not null && Optional.IsCollectionDefined(_flattenedUpstream.Templates))
+                {
+                    return _flattenedUpstream;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedUpstream = value;
+                _hasFlattenedUpstream = value is not null;
+            }
+        }
 
         /// <summary> Network ACLs for the resource. </summary>
         [WirePath("networkACLs")]
@@ -252,11 +303,8 @@ namespace Azure.ResourceManager.SignalR.Models
         {
             get
             {
-                if (ResourceLogConfiguration is null)
-                {
-                    ResourceLogConfiguration = new SignalRResourceLogConfiguration();
-                }
-                return ResourceLogConfiguration.Categories;
+                _flattenedResourceLogConfiguration ??= new SignalRResourceLogConfiguration();
+                return _flattenedResourceLogConfiguration.Categories;
             }
         }
 
@@ -266,11 +314,8 @@ namespace Azure.ResourceManager.SignalR.Models
         {
             get
             {
-                if (Cors is null)
-                {
-                    Cors = new SignalRCorsSettings();
-                }
-                return Cors.AllowedOrigins;
+                _flattenedCors ??= new SignalRCorsSettings();
+                return _flattenedCors.AllowedOrigins;
             }
         }
 
@@ -280,11 +325,8 @@ namespace Azure.ResourceManager.SignalR.Models
         {
             get
             {
-                if (Upstream is null)
-                {
-                    Upstream = new ServerlessUpstreamSettings();
-                }
-                return Upstream.Templates;
+                _flattenedUpstream ??= new ServerlessUpstreamSettings();
+                return _flattenedUpstream.Templates;
             }
         }
     }

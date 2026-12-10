@@ -8,12 +8,18 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.ManagedNetworkFabric;
 
 namespace Azure.ResourceManager.ManagedNetworkFabric.Models
 {
     /// <summary> IP Extended Community Properties. </summary>
     public partial class ActionIPExtendedCommunityProperties : IPExtendedCommunityAddOperationProperties
     {
+        private IPExtendedCommunityIdList _flattenedDelete;
+        private bool _hasFlattenedDelete;
+        private IPExtendedCommunityIdList _flattenedSet;
+        private bool _hasFlattenedSet;
+
         /// <summary> Initializes a new instance of <see cref="ActionIPExtendedCommunityProperties"/>. </summary>
         public ActionIPExtendedCommunityProperties()
         {
@@ -31,21 +37,48 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         }
 
         /// <summary> List of IP Extended Community IDs. </summary>
-        internal IPExtendedCommunityIdList Delete { get; set; }
+        internal IPExtendedCommunityIdList Delete
+        {
+            get
+            {
+                if (_hasFlattenedDelete || _flattenedDelete is not null && _flattenedDelete.IPExtendedCommunityIds is not null && Optional.IsCollectionDefined(_flattenedDelete.IPExtendedCommunityIds))
+                {
+                    return _flattenedDelete;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedDelete = value;
+                _hasFlattenedDelete = value is not null;
+            }
+        }
 
         /// <summary> List of IP Extended Community IDs. </summary>
-        internal IPExtendedCommunityIdList Set { get; set; }
+        internal IPExtendedCommunityIdList Set
+        {
+            get
+            {
+                if (_hasFlattenedSet || _flattenedSet is not null && _flattenedSet.IPExtendedCommunityIds is not null && Optional.IsCollectionDefined(_flattenedSet.IPExtendedCommunityIds))
+                {
+                    return _flattenedSet;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedSet = value;
+                _hasFlattenedSet = value is not null;
+            }
+        }
 
         /// <summary> List of IP Extended Community resource IDs. </summary>
         public IList<ResourceIdentifier> DeleteIPExtendedCommunityIds
         {
             get
             {
-                if (Delete is null)
-                {
-                    Delete = new IPExtendedCommunityIdList();
-                }
-                return Delete.IPExtendedCommunityIds;
+                _flattenedDelete ??= new IPExtendedCommunityIdList();
+                return _flattenedDelete.IPExtendedCommunityIds;
             }
         }
 
@@ -54,11 +87,8 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         {
             get
             {
-                if (Set is null)
-                {
-                    Set = new IPExtendedCommunityIdList();
-                }
-                return Set.IPExtendedCommunityIds;
+                _flattenedSet ??= new IPExtendedCommunityIdList();
+                return _flattenedSet.IPExtendedCommunityIds;
             }
         }
     }

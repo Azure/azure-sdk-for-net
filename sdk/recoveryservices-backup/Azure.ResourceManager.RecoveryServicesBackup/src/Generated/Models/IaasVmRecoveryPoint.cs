@@ -15,6 +15,9 @@ namespace Azure.ResourceManager.RecoveryServicesBackup.Models
     /// <summary> IaaS VM workload specific backup copy. </summary>
     public partial class IaasVmRecoveryPoint : BackupGenericRecoveryPoint
     {
+        private DataDiskDetails _flattenedDataDiskMetadata;
+        private bool _hasFlattenedDataDiskMetadata;
+
         /// <summary> Initializes a new instance of <see cref="IaasVmRecoveryPoint"/>. </summary>
         public IaasVmRecoveryPoint() : base("IaasVMRecoveryPoint")
         {
@@ -136,18 +139,30 @@ namespace Azure.ResourceManager.RecoveryServicesBackup.Models
         public ExtendedLocation ExtendedLocation { get; set; }
 
         /// <summary> Data disk metadata for the VM recovery point. </summary>
-        internal DataDiskDetails DataDiskMetadata { get; set; }
+        internal DataDiskDetails DataDiskMetadata
+        {
+            get
+            {
+                if (_hasFlattenedDataDiskMetadata || _flattenedDataDiskMetadata is not null && _flattenedDataDiskMetadata.EncryptedDataDisks is not null && Optional.IsCollectionDefined(_flattenedDataDiskMetadata.EncryptedDataDisks))
+                {
+                    return _flattenedDataDiskMetadata;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedDataDiskMetadata = value;
+                _hasFlattenedDataDiskMetadata = value is not null;
+            }
+        }
 
         /// <summary> List of data disks in the VM which are encrypted at the time of backup. This will be used to provide Disk Encryption Set Id for each data disk. </summary>
         public IList<DiskDetails> EncryptedDataDisks
         {
             get
             {
-                if (DataDiskMetadata is null)
-                {
-                    DataDiskMetadata = new DataDiskDetails();
-                }
-                return DataDiskMetadata.EncryptedDataDisks;
+                _flattenedDataDiskMetadata ??= new DataDiskDetails();
+                return _flattenedDataDiskMetadata.EncryptedDataDisks;
             }
         }
     }

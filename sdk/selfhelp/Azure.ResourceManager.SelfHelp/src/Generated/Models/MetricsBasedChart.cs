@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.SelfHelp;
 
 namespace Azure.ResourceManager.SelfHelp.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.SelfHelp.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ChartFilterGroup _flattenedFilterGroup;
+        private bool _hasFlattenedFilterGroup;
 
         /// <summary> Initializes a new instance of <see cref="MetricsBasedChart"/>. </summary>
         internal MetricsBasedChart()
@@ -53,7 +56,22 @@ namespace Azure.ResourceManager.SelfHelp.Models
         public string Title { get; }
 
         /// <summary> Filter group. </summary>
-        internal ChartFilterGroup FilterGroup { get; }
+        internal ChartFilterGroup FilterGroup
+        {
+            get
+            {
+                if (_hasFlattenedFilterGroup || _flattenedFilterGroup is not null && _flattenedFilterGroup.Filter is not null && Optional.IsCollectionDefined(_flattenedFilterGroup.Filter))
+                {
+                    return _flattenedFilterGroup;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedFilterGroup = value;
+                _hasFlattenedFilterGroup = value is not null;
+            }
+        }
 
         /// <summary> Place holder used in HTML Content replace control with the content. </summary>
         public string ReplacementKey { get; }
@@ -63,7 +81,8 @@ namespace Azure.ResourceManager.SelfHelp.Models
         {
             get
             {
-                return FilterGroup is null ? default : FilterGroup.Filter;
+                _flattenedFilterGroup ??= new ChartFilterGroup();
+                return _flattenedFilterGroup.Filter;
             }
         }
     }

@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Hci
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ExtensionProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ArcExtensionData"/>. </summary>
         public ArcExtensionData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.Hci
 
         /// <summary> Describes Machine Extension Properties. </summary>
         [WirePath("properties")]
-        internal ExtensionProperties Properties { get; set; }
+        internal ExtensionProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.PerNodeExtensionDetails is not null && Optional.IsCollectionDefined(_flattenedProperties.PerNodeExtensionDetails))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Provisioning state of the Extension proxy resource. Indicates the current lifecycle status of the resource, such as whether it's being created, updated, deleted, or has encountered an error. </summary>
         [WirePath("properties.provisioningState")]
@@ -67,11 +84,8 @@ namespace Azure.ResourceManager.Hci
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ExtensionProperties();
-                }
-                return Properties.PerNodeExtensionDetails;
+                _flattenedProperties ??= new ExtensionProperties();
+                return _flattenedProperties.PerNodeExtensionDetails;
             }
         }
 
@@ -95,6 +109,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExtensionProperties();
@@ -113,6 +131,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExtensionProperties();
@@ -131,6 +153,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExtensionProperties();
@@ -149,6 +175,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExtensionProperties();
@@ -167,6 +197,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExtensionProperties();
@@ -185,6 +219,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExtensionProperties();
@@ -203,6 +241,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExtensionProperties();
@@ -221,6 +263,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExtensionProperties();

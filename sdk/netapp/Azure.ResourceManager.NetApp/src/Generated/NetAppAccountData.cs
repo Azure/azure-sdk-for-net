@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.NetApp
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AccountProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="NetAppAccountData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -46,7 +48,22 @@ namespace Azure.ResourceManager.NetApp
         }
 
         /// <summary> NetApp Account properties. </summary>
-        internal AccountProperties Properties { get; set; }
+        internal AccountProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.ActiveDirectories is not null && Optional.IsCollectionDefined(_flattenedProperties.ActiveDirectories))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields."). </summary>
         public ETag? ETag { get; }
@@ -68,11 +85,8 @@ namespace Azure.ResourceManager.NetApp
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AccountProperties();
-                }
-                return Properties.ActiveDirectories;
+                _flattenedProperties ??= new AccountProperties();
+                return _flattenedProperties.ActiveDirectories;
             }
         }
 
@@ -85,6 +99,10 @@ namespace Azure.ResourceManager.NetApp
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AccountProperties();
@@ -111,6 +129,10 @@ namespace Azure.ResourceManager.NetApp
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AccountProperties();

@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Relay
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AuthorizationRuleProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="RelayAuthorizationRuleData"/>. </summary>
         public RelayAuthorizationRuleData()
@@ -40,7 +42,22 @@ namespace Azure.ResourceManager.Relay
         }
 
         /// <summary> Properties supplied to create or update AuthorizationRule. </summary>
-        internal AuthorizationRuleProperties Properties { get; set; }
+        internal AuthorizationRuleProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Rights is not null && Optional.IsCollectionDefined(_flattenedProperties.Rights))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The geo-location where the resource lives. </summary>
         public AzureLocation? Location { get; }
@@ -50,11 +67,8 @@ namespace Azure.ResourceManager.Relay
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AuthorizationRuleProperties();
-                }
-                return Properties.Rights;
+                _flattenedProperties ??= new AuthorizationRuleProperties();
+                return _flattenedProperties.Rights;
             }
         }
     }

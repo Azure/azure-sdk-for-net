@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.KubernetesConfiguration.Extensions
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private KubernetesClusterExtensionProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="KubernetesClusterExtensionData"/>. </summary>
         public KubernetesClusterExtensionData()
@@ -45,7 +47,22 @@ namespace Azure.ResourceManager.KubernetesConfiguration.Extensions
         }
 
         /// <summary> Properties of an Extension resource. </summary>
-        internal KubernetesClusterExtensionProperties Properties { get; set; }
+        internal KubernetesClusterExtensionProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.ConfigurationSettings is not null && Optional.IsCollectionDefined(_flattenedProperties.ConfigurationSettings) || _flattenedProperties.ConfigurationProtectedSettings is not null && Optional.IsCollectionDefined(_flattenedProperties.ConfigurationProtectedSettings) || _flattenedProperties.Statuses is not null && Optional.IsCollectionDefined(_flattenedProperties.Statuses) || _flattenedProperties.CustomLocationSettings is not null && Optional.IsCollectionDefined(_flattenedProperties.CustomLocationSettings)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Identity of the Extension resource. </summary>
         public ManagedServiceIdentity Identity { get; set; }
@@ -65,6 +82,10 @@ namespace Azure.ResourceManager.KubernetesConfiguration.Extensions
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new KubernetesClusterExtensionProperties();
@@ -82,6 +103,10 @@ namespace Azure.ResourceManager.KubernetesConfiguration.Extensions
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new KubernetesClusterExtensionProperties();
@@ -99,6 +124,10 @@ namespace Azure.ResourceManager.KubernetesConfiguration.Extensions
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new KubernetesClusterExtensionProperties();
@@ -116,6 +145,10 @@ namespace Azure.ResourceManager.KubernetesConfiguration.Extensions
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new KubernetesClusterExtensionProperties();
@@ -133,6 +166,10 @@ namespace Azure.ResourceManager.KubernetesConfiguration.Extensions
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new KubernetesClusterExtensionProperties();
@@ -146,11 +183,8 @@ namespace Azure.ResourceManager.KubernetesConfiguration.Extensions
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new KubernetesClusterExtensionProperties();
-                }
-                return Properties.ConfigurationSettings;
+                _flattenedProperties ??= new KubernetesClusterExtensionProperties();
+                return _flattenedProperties.ConfigurationSettings;
             }
         }
 
@@ -159,11 +193,8 @@ namespace Azure.ResourceManager.KubernetesConfiguration.Extensions
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new KubernetesClusterExtensionProperties();
-                }
-                return Properties.ConfigurationProtectedSettings;
+                _flattenedProperties ??= new KubernetesClusterExtensionProperties();
+                return _flattenedProperties.ConfigurationProtectedSettings;
             }
         }
 
@@ -190,11 +221,8 @@ namespace Azure.ResourceManager.KubernetesConfiguration.Extensions
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new KubernetesClusterExtensionProperties();
-                }
-                return Properties.Statuses;
+                _flattenedProperties ??= new KubernetesClusterExtensionProperties();
+                return _flattenedProperties.Statuses;
             }
         }
 
@@ -212,11 +240,8 @@ namespace Azure.ResourceManager.KubernetesConfiguration.Extensions
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new KubernetesClusterExtensionProperties();
-                }
-                return Properties.CustomLocationSettings;
+                _flattenedProperties ??= new KubernetesClusterExtensionProperties();
+                return _flattenedProperties.CustomLocationSettings;
             }
         }
 
@@ -238,6 +263,10 @@ namespace Azure.ResourceManager.KubernetesConfiguration.Extensions
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new KubernetesClusterExtensionProperties();
@@ -267,6 +296,10 @@ namespace Azure.ResourceManager.KubernetesConfiguration.Extensions
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new KubernetesClusterExtensionProperties();
@@ -284,6 +317,10 @@ namespace Azure.ResourceManager.KubernetesConfiguration.Extensions
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new KubernetesClusterExtensionProperties();
@@ -301,6 +338,10 @@ namespace Azure.ResourceManager.KubernetesConfiguration.Extensions
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new KubernetesClusterExtensionProperties();

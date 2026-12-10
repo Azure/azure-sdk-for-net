@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.DevCenter
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private EnvironmentDefinitionProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="EnvironmentDefinitionData"/>. </summary>
         internal EnvironmentDefinitionData()
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.DevCenter
         }
 
         /// <summary> Environment definition properties. </summary>
-        internal EnvironmentDefinitionProperties Properties { get; }
+        internal EnvironmentDefinitionProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Parameters is not null && Optional.IsCollectionDefined(_flattenedProperties.Parameters))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A short description of the environment definition. </summary>
         public string Description
@@ -54,7 +71,8 @@ namespace Azure.ResourceManager.DevCenter
         {
             get
             {
-                return Properties is null ? default : Properties.Parameters;
+                _flattenedProperties ??= new EnvironmentDefinitionProperties();
+                return _flattenedProperties.Parameters;
             }
         }
 

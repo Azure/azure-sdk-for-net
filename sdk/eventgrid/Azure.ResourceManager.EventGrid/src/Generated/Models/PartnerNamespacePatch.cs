@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.EventGrid.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private PartnerNamespaceUpdateParameterProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="PartnerNamespacePatch"/>. </summary>
         public PartnerNamespacePatch()
@@ -40,7 +42,22 @@ namespace Azure.ResourceManager.EventGrid.Models
 
         /// <summary> Properties of the Partner Namespace. </summary>
         [WirePath("properties")]
-        internal PartnerNamespaceUpdateParameterProperties Properties { get; set; }
+        internal PartnerNamespaceUpdateParameterProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.InboundIPRules is not null && Optional.IsCollectionDefined(_flattenedProperties.InboundIPRules))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary>
         /// This determines if traffic is allowed over public network. By default it is enabled.
@@ -55,6 +72,10 @@ namespace Azure.ResourceManager.EventGrid.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PartnerNamespaceUpdateParameterProperties();
@@ -69,11 +90,8 @@ namespace Azure.ResourceManager.EventGrid.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PartnerNamespaceUpdateParameterProperties();
-                }
-                return Properties.InboundIPRules;
+                _flattenedProperties ??= new PartnerNamespaceUpdateParameterProperties();
+                return _flattenedProperties.InboundIPRules;
             }
         }
 
@@ -87,6 +105,10 @@ namespace Azure.ResourceManager.EventGrid.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PartnerNamespaceUpdateParameterProperties();
@@ -105,6 +127,10 @@ namespace Azure.ResourceManager.EventGrid.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PartnerNamespaceUpdateParameterProperties();

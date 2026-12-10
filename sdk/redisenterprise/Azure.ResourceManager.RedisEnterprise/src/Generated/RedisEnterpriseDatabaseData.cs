@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.RedisEnterprise
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DatabaseCreateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="RedisEnterpriseDatabaseData"/>. </summary>
         public RedisEnterpriseDatabaseData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.RedisEnterprise
 
         /// <summary> Other properties of the database. </summary>
         [WirePath("properties")]
-        internal DatabaseCreateProperties Properties { get; set; }
+        internal DatabaseCreateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Modules is not null && Optional.IsCollectionDefined(_flattenedProperties.Modules))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Specifies whether redis clients can connect using TLS-encrypted or plaintext redis protocols. Default is TLS-encrypted. </summary>
         [WirePath("properties.clientProtocol")]
@@ -51,6 +68,10 @@ namespace Azure.ResourceManager.RedisEnterprise
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseCreateProperties();
@@ -69,6 +90,10 @@ namespace Azure.ResourceManager.RedisEnterprise
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseCreateProperties();
@@ -107,6 +132,10 @@ namespace Azure.ResourceManager.RedisEnterprise
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseCreateProperties();
@@ -125,6 +154,10 @@ namespace Azure.ResourceManager.RedisEnterprise
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseCreateProperties();
@@ -143,6 +176,10 @@ namespace Azure.ResourceManager.RedisEnterprise
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseCreateProperties();
@@ -157,11 +194,8 @@ namespace Azure.ResourceManager.RedisEnterprise
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DatabaseCreateProperties();
-                }
-                return Properties.Modules;
+                _flattenedProperties ??= new DatabaseCreateProperties();
+                return _flattenedProperties.Modules;
             }
         }
 
@@ -175,6 +209,10 @@ namespace Azure.ResourceManager.RedisEnterprise
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseCreateProperties();
@@ -203,6 +241,10 @@ namespace Azure.ResourceManager.RedisEnterprise
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseCreateProperties();
@@ -221,6 +263,10 @@ namespace Azure.ResourceManager.RedisEnterprise
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseCreateProperties();
@@ -239,6 +285,10 @@ namespace Azure.ResourceManager.RedisEnterprise
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseCreateProperties();

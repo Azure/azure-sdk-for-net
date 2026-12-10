@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.DataBox;
 
 namespace Azure.ResourceManager.DataBox.Models
 {
@@ -15,6 +16,12 @@ namespace Azure.ResourceManager.DataBox.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ScheduleAvailabilityResult _flattenedScheduleAvailabilityResponse;
+        private bool _hasFlattenedScheduleAvailabilityResponse;
+        private TransportAvailabilityResult _flattenedTransportAvailabilityResponse;
+        private bool _hasFlattenedTransportAvailabilityResponse;
+        private DeviceCapabilityResult _flattenedDeviceCapabilityResponse;
+        private bool _hasFlattenedDeviceCapabilityResponse;
 
         /// <summary> Initializes a new instance of <see cref="RegionConfigurationResult"/>. </summary>
         internal RegionConfigurationResult()
@@ -37,23 +44,69 @@ namespace Azure.ResourceManager.DataBox.Models
         }
 
         /// <summary> Schedule availability for given sku in a region. </summary>
-        internal ScheduleAvailabilityResult ScheduleAvailabilityResponse { get; }
+        internal ScheduleAvailabilityResult ScheduleAvailabilityResponse
+        {
+            get
+            {
+                if (_hasFlattenedScheduleAvailabilityResponse || _flattenedScheduleAvailabilityResponse is not null && _flattenedScheduleAvailabilityResponse.AvailableDates is not null && Optional.IsCollectionDefined(_flattenedScheduleAvailabilityResponse.AvailableDates))
+                {
+                    return _flattenedScheduleAvailabilityResponse;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedScheduleAvailabilityResponse = value;
+                _hasFlattenedScheduleAvailabilityResponse = value is not null;
+            }
+        }
 
         /// <summary> Transport options available for given sku in a region. </summary>
-        internal TransportAvailabilityResult TransportAvailabilityResponse { get; }
+        internal TransportAvailabilityResult TransportAvailabilityResponse
+        {
+            get
+            {
+                if (_hasFlattenedTransportAvailabilityResponse || _flattenedTransportAvailabilityResponse is not null && _flattenedTransportAvailabilityResponse.TransportAvailabilityDetails is not null && Optional.IsCollectionDefined(_flattenedTransportAvailabilityResponse.TransportAvailabilityDetails))
+                {
+                    return _flattenedTransportAvailabilityResponse;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedTransportAvailabilityResponse = value;
+                _hasFlattenedTransportAvailabilityResponse = value is not null;
+            }
+        }
 
         /// <summary> Datacenter address for given sku in a region. </summary>
         public DataCenterAddressResult DataCenterAddressResponse { get; }
 
         /// <summary> Device capabilities available for a given sku in a region. </summary>
-        internal DeviceCapabilityResult DeviceCapabilityResponse { get; }
+        internal DeviceCapabilityResult DeviceCapabilityResponse
+        {
+            get
+            {
+                if (_hasFlattenedDeviceCapabilityResponse || _flattenedDeviceCapabilityResponse is not null && _flattenedDeviceCapabilityResponse.DeviceCapabilityDetails is not null && Optional.IsCollectionDefined(_flattenedDeviceCapabilityResponse.DeviceCapabilityDetails))
+                {
+                    return _flattenedDeviceCapabilityResponse;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedDeviceCapabilityResponse = value;
+                _hasFlattenedDeviceCapabilityResponse = value is not null;
+            }
+        }
 
         /// <summary> List of dates available to schedule. </summary>
         public IReadOnlyList<DateTimeOffset> ScheduleAvailabilityResponseAvailableDates
         {
             get
             {
-                return ScheduleAvailabilityResponse is null ? default : ScheduleAvailabilityResponse.AvailableDates;
+                _flattenedScheduleAvailabilityResponse ??= new ScheduleAvailabilityResult();
+                return _flattenedScheduleAvailabilityResponse.AvailableDates;
             }
         }
 
@@ -62,7 +115,8 @@ namespace Azure.ResourceManager.DataBox.Models
         {
             get
             {
-                return TransportAvailabilityResponse is null ? default : TransportAvailabilityResponse.TransportAvailabilityDetails;
+                _flattenedTransportAvailabilityResponse ??= new TransportAvailabilityResult();
+                return _flattenedTransportAvailabilityResponse.TransportAvailabilityDetails;
             }
         }
 
@@ -71,7 +125,8 @@ namespace Azure.ResourceManager.DataBox.Models
         {
             get
             {
-                return DeviceCapabilityResponse is null ? default : DeviceCapabilityResponse.DeviceCapabilityDetails;
+                _flattenedDeviceCapabilityResponse ??= new DeviceCapabilityResult();
+                return _flattenedDeviceCapabilityResponse.DeviceCapabilityDetails;
             }
         }
     }

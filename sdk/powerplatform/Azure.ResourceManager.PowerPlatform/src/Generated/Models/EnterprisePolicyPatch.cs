@@ -9,12 +9,16 @@ using System;
 using System.Collections.Generic;
 using Azure.Core;
 using Azure.ResourceManager.Models;
+using Azure.ResourceManager.PowerPlatform;
 
 namespace Azure.ResourceManager.PowerPlatform.Models
 {
     /// <summary> Definition of the EnterprisePolicy. </summary>
     public partial class EnterprisePolicyPatch : PowerPlatformTrackedResourcePatch
     {
+        private Properties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="EnterprisePolicyPatch"/>. </summary>
         public EnterprisePolicyPatch()
         {
@@ -45,7 +49,22 @@ namespace Azure.ResourceManager.PowerPlatform.Models
         public EnterprisePolicyKind? Kind { get; set; }
 
         /// <summary> The properties that define configuration for the enterprise policy. </summary>
-        internal Properties Properties { get; set; }
+        internal Properties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.NetworkInjectionVirtualNetworks is not null && Optional.IsCollectionDefined(_flattenedProperties.NetworkInjectionVirtualNetworks))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The internally assigned unique identifier of the resource. </summary>
         public string SystemId
@@ -65,6 +84,10 @@ namespace Azure.ResourceManager.PowerPlatform.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new Properties();
@@ -82,6 +105,10 @@ namespace Azure.ResourceManager.PowerPlatform.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new Properties();
@@ -99,6 +126,10 @@ namespace Azure.ResourceManager.PowerPlatform.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new Properties();
@@ -112,11 +143,8 @@ namespace Azure.ResourceManager.PowerPlatform.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new Properties();
-                }
-                return Properties.NetworkInjectionVirtualNetworks;
+                _flattenedProperties ??= new Properties();
+                return _flattenedProperties.NetworkInjectionVirtualNetworks;
             }
         }
     }

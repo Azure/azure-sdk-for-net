@@ -17,6 +17,9 @@ namespace Azure.ResourceManager.Network.Models
     /// <summary> Redirect configuration of an application gateway. </summary>
     public partial class ApplicationGatewayRedirectConfiguration : NetworkResourceData
     {
+        private ApplicationGatewayRedirectConfigurationPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="ApplicationGatewayRedirectConfiguration"/>. </summary>
         public ApplicationGatewayRedirectConfiguration()
         {
@@ -37,7 +40,22 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> Properties of the application gateway redirect configuration. </summary>
         [WirePath("properties")]
-        internal ApplicationGatewayRedirectConfigurationPropertiesFormat Properties { get; set; }
+        internal ApplicationGatewayRedirectConfigurationPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.RequestRoutingRules is not null && Optional.IsCollectionDefined(_flattenedProperties.RequestRoutingRules) || _flattenedProperties.UrlPathMaps is not null && Optional.IsCollectionDefined(_flattenedProperties.UrlPathMaps) || _flattenedProperties.PathRules is not null && Optional.IsCollectionDefined(_flattenedProperties.PathRules)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -53,6 +71,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationGatewayRedirectConfigurationPropertiesFormat();
@@ -71,6 +93,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationGatewayRedirectConfigurationPropertiesFormat();
@@ -89,6 +115,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationGatewayRedirectConfigurationPropertiesFormat();
@@ -107,6 +137,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationGatewayRedirectConfigurationPropertiesFormat();
@@ -121,11 +155,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ApplicationGatewayRedirectConfigurationPropertiesFormat();
-                }
-                return Properties.RequestRoutingRules;
+                _flattenedProperties ??= new ApplicationGatewayRedirectConfigurationPropertiesFormat();
+                return _flattenedProperties.RequestRoutingRules;
             }
         }
 
@@ -135,11 +166,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ApplicationGatewayRedirectConfigurationPropertiesFormat();
-                }
-                return Properties.UrlPathMaps;
+                _flattenedProperties ??= new ApplicationGatewayRedirectConfigurationPropertiesFormat();
+                return _flattenedProperties.UrlPathMaps;
             }
         }
 
@@ -149,11 +177,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ApplicationGatewayRedirectConfigurationPropertiesFormat();
-                }
-                return Properties.PathRules;
+                _flattenedProperties ??= new ApplicationGatewayRedirectConfigurationPropertiesFormat();
+                return _flattenedProperties.PathRules;
             }
         }
 
@@ -167,6 +192,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationGatewayRedirectConfigurationPropertiesFormat();

@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.Marketplace;
 
 namespace Azure.ResourceManager.Marketplace.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.Marketplace.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private CollectionOffersByContextOffers _flattenedOffers;
+        private bool _hasFlattenedOffers;
 
         /// <summary> Initializes a new instance of <see cref="CollectionOffersByContext"/>. </summary>
         internal CollectionOffersByContext()
@@ -36,6 +39,21 @@ namespace Azure.ResourceManager.Marketplace.Models
         public string Context { get; }
 
         /// <summary> List of offers. </summary>
-        internal CollectionOffersByContextOffers Offers { get; }
+        internal CollectionOffersByContextOffers Offers
+        {
+            get
+            {
+                if (_hasFlattenedOffers || _flattenedOffers is not null && _flattenedOffers.Value is not null && Optional.IsCollectionDefined(_flattenedOffers.Value))
+                {
+                    return _flattenedOffers;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedOffers = value;
+                _hasFlattenedOffers = value is not null;
+            }
+        }
     }
 }

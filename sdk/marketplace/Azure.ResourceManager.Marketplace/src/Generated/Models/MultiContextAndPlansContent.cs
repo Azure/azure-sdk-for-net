@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure;
+using Azure.ResourceManager.Marketplace;
 
 namespace Azure.ResourceManager.Marketplace.Models
 {
@@ -16,6 +17,8 @@ namespace Azure.ResourceManager.Marketplace.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private MultiContextAndPlansProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="MultiContextAndPlansContent"/>. </summary>
         public MultiContextAndPlansContent()
@@ -32,7 +35,22 @@ namespace Azure.ResourceManager.Marketplace.Models
         }
 
         /// <summary> Object describes multiple context and plans. </summary>
-        internal MultiContextAndPlansProperties Properties { get; set; }
+        internal MultiContextAndPlansProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.PlansContext is not null && Optional.IsCollectionDefined(_flattenedProperties.PlansContext))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The offer ID which contains the plans. </summary>
         public string OfferId
@@ -43,6 +61,10 @@ namespace Azure.ResourceManager.Marketplace.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MultiContextAndPlansProperties();
@@ -60,6 +82,10 @@ namespace Azure.ResourceManager.Marketplace.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MultiContextAndPlansProperties();
@@ -73,11 +99,8 @@ namespace Azure.ResourceManager.Marketplace.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MultiContextAndPlansProperties();
-                }
-                return Properties.PlansContext;
+                _flattenedProperties ??= new MultiContextAndPlansProperties();
+                return _flattenedProperties.PlansContext;
             }
         }
     }

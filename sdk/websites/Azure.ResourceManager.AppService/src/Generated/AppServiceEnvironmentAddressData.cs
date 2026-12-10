@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.AppService
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AddressResponseProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="AppServiceEnvironmentAddressData"/>. </summary>
         internal AppServiceEnvironmentAddressData()
@@ -42,7 +44,22 @@ namespace Azure.ResourceManager.AppService
 
         /// <summary> AddressResponse resource specific properties. </summary>
         [WirePath("properties")]
-        internal AddressResponseProperties Properties { get; }
+        internal AddressResponseProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.OutboundIPAddresses is not null && Optional.IsCollectionDefined(_flattenedProperties.OutboundIPAddresses) || _flattenedProperties.VirtualIPMappings is not null && Optional.IsCollectionDefined(_flattenedProperties.VirtualIPMappings)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Kind of resource. </summary>
         [WirePath("kind")]
@@ -74,7 +91,8 @@ namespace Azure.ResourceManager.AppService
         {
             get
             {
-                return Properties is null ? default : Properties.OutboundIPAddresses;
+                _flattenedProperties ??= new AddressResponseProperties();
+                return _flattenedProperties.OutboundIPAddresses;
             }
         }
 
@@ -84,7 +102,8 @@ namespace Azure.ResourceManager.AppService
         {
             get
             {
-                return Properties is null ? default : Properties.VirtualIPMappings;
+                _flattenedProperties ??= new AddressResponseProperties();
+                return _flattenedProperties.VirtualIPMappings;
             }
         }
     }

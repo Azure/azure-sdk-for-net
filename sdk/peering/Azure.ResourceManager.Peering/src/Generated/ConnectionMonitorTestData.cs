@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Peering
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ConnectionMonitorTestProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ConnectionMonitorTestData"/>. </summary>
         public ConnectionMonitorTestData()
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.Peering
         }
 
         /// <summary> The properties that define a Connection Monitor Test. </summary>
-        internal ConnectionMonitorTestProperties Properties { get; set; }
+        internal ConnectionMonitorTestProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Path is not null && Optional.IsCollectionDefined(_flattenedProperties.Path))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The Connection Monitor test source agent. </summary>
         public string SourceAgent
@@ -49,6 +66,10 @@ namespace Azure.ResourceManager.Peering
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ConnectionMonitorTestProperties();
@@ -66,6 +87,10 @@ namespace Azure.ResourceManager.Peering
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ConnectionMonitorTestProperties();
@@ -83,6 +108,10 @@ namespace Azure.ResourceManager.Peering
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ConnectionMonitorTestProperties();
@@ -100,6 +129,10 @@ namespace Azure.ResourceManager.Peering
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ConnectionMonitorTestProperties();
@@ -122,11 +155,8 @@ namespace Azure.ResourceManager.Peering
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ConnectionMonitorTestProperties();
-                }
-                return Properties.Path;
+                _flattenedProperties ??= new ConnectionMonitorTestProperties();
+                return _flattenedProperties.Path;
             }
         }
 

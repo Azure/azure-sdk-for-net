@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Hci
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ArcSettingProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ArcSettingData"/>. </summary>
         public ArcSettingData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.Hci
 
         /// <summary> ArcSetting properties. </summary>
         [WirePath("properties")]
-        internal ArcSettingProperties Properties { get; set; }
+        internal ArcSettingProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.PerNodeDetails is not null && Optional.IsCollectionDefined(_flattenedProperties.PerNodeDetails) || _flattenedProperties.DefaultExtensions is not null && Optional.IsCollectionDefined(_flattenedProperties.DefaultExtensions)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Provisioning state of the ArcSetting proxy resource. </summary>
         [WirePath("properties.provisioningState")]
@@ -61,6 +78,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ArcSettingProperties();
@@ -79,6 +100,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ArcSettingProperties();
@@ -97,6 +122,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ArcSettingProperties();
@@ -115,6 +144,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ArcSettingProperties();
@@ -133,6 +166,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ArcSettingProperties();
@@ -157,11 +194,8 @@ namespace Azure.ResourceManager.Hci
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ArcSettingProperties();
-                }
-                return Properties.PerNodeDetails;
+                _flattenedProperties ??= new ArcSettingProperties();
+                return _flattenedProperties.PerNodeDetails;
             }
         }
 
@@ -175,6 +209,10 @@ namespace Azure.ResourceManager.Hci
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ArcSettingProperties();
@@ -189,11 +227,8 @@ namespace Azure.ResourceManager.Hci
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ArcSettingProperties();
-                }
-                return Properties.DefaultExtensions;
+                _flattenedProperties ??= new ArcSettingProperties();
+                return _flattenedProperties.DefaultExtensions;
             }
         }
     }

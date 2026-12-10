@@ -17,6 +17,9 @@ namespace Azure.ResourceManager.SecurityInsights.Models
     /// <summary> Represents Fusion alert rule. </summary>
     public partial class SecurityInsightsFusionAlertRule : SecurityInsightsAlertRuleData
     {
+        private FusionAlertRuleProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="SecurityInsightsFusionAlertRule"/>. </summary>
         public SecurityInsightsFusionAlertRule() : base(AlertRuleKind.Fusion)
         {
@@ -38,7 +41,22 @@ namespace Azure.ResourceManager.SecurityInsights.Models
 
         /// <summary> Fusion alert rule properties. </summary>
         [WirePath("properties")]
-        internal FusionAlertRuleProperties Properties { get; set; }
+        internal FusionAlertRuleProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.SourceSettings is not null && Optional.IsCollectionDefined(_flattenedProperties.SourceSettings) || _flattenedProperties.ScenarioExclusionPatterns is not null && Optional.IsCollectionDefined(_flattenedProperties.ScenarioExclusionPatterns) || _flattenedProperties.Tactics is not null && Optional.IsCollectionDefined(_flattenedProperties.Tactics) || _flattenedProperties.Techniques is not null && Optional.IsCollectionDefined(_flattenedProperties.Techniques) || _flattenedProperties.SubTechniques is not null && Optional.IsCollectionDefined(_flattenedProperties.SubTechniques)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The Name of the alert rule template used to create this rule. </summary>
         [WirePath("properties.alertRuleTemplateName")]
@@ -50,6 +68,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FusionAlertRuleProperties();
@@ -90,6 +112,13 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             {
                 if (value.HasValue)
                 {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
+                if (value.HasValue)
+                {
                     if (Properties is null)
                     {
                         Properties = new FusionAlertRuleProperties();
@@ -105,11 +134,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new FusionAlertRuleProperties();
-                }
-                return Properties.SourceSettings;
+                _flattenedProperties ??= new FusionAlertRuleProperties();
+                return _flattenedProperties.SourceSettings;
             }
         }
 
@@ -119,11 +145,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new FusionAlertRuleProperties();
-                }
-                return Properties.ScenarioExclusionPatterns;
+                _flattenedProperties ??= new FusionAlertRuleProperties();
+                return _flattenedProperties.ScenarioExclusionPatterns;
             }
         }
 
@@ -153,11 +176,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new FusionAlertRuleProperties();
-                }
-                return Properties.Tactics;
+                _flattenedProperties ??= new FusionAlertRuleProperties();
+                return _flattenedProperties.Tactics;
             }
         }
 
@@ -167,11 +187,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new FusionAlertRuleProperties();
-                }
-                return Properties.Techniques;
+                _flattenedProperties ??= new FusionAlertRuleProperties();
+                return _flattenedProperties.Techniques;
             }
         }
 
@@ -181,11 +198,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new FusionAlertRuleProperties();
-                }
-                return Properties.SubTechniques;
+                _flattenedProperties ??= new FusionAlertRuleProperties();
+                return _flattenedProperties.SubTechniques;
             }
         }
     }

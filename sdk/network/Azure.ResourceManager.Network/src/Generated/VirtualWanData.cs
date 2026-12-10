@@ -17,6 +17,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> VirtualWAN Resource. </summary>
     public partial class VirtualWanData : NetworkTrackedResourceData
     {
+        private VirtualWanProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="VirtualWanData"/>. </summary>
         public VirtualWanData()
         {
@@ -39,7 +42,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the virtual WAN. </summary>
         [WirePath("properties")]
-        internal VirtualWanProperties Properties { get; set; }
+        internal VirtualWanProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.VirtualHubs is not null && Optional.IsCollectionDefined(_flattenedProperties.VirtualHubs) || _flattenedProperties.VpnSites is not null && Optional.IsCollectionDefined(_flattenedProperties.VpnSites)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -55,6 +73,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualWanProperties();
@@ -69,11 +91,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VirtualWanProperties();
-                }
-                return Properties.VirtualHubs;
+                _flattenedProperties ??= new VirtualWanProperties();
+                return _flattenedProperties.VirtualHubs;
             }
         }
 
@@ -83,11 +102,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VirtualWanProperties();
-                }
-                return Properties.VpnSites;
+                _flattenedProperties ??= new VirtualWanProperties();
+                return _flattenedProperties.VpnSites;
             }
         }
 
@@ -101,6 +117,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualWanProperties();
@@ -119,6 +139,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualWanProperties();
@@ -157,6 +181,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualWanProperties();

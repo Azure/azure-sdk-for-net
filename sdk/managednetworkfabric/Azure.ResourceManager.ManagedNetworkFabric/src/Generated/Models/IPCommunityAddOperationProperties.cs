@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.ManagedNetworkFabric;
 
 namespace Azure.ResourceManager.ManagedNetworkFabric.Models
 {
@@ -16,6 +17,8 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private IPCommunityIdList _flattenedAdd;
+        private bool _hasFlattenedAdd;
 
         /// <summary> Initializes a new instance of <see cref="IPCommunityAddOperationProperties"/>. </summary>
         public IPCommunityAddOperationProperties()
@@ -32,18 +35,30 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         }
 
         /// <summary> List of IP community resource IDs to add. </summary>
-        internal IPCommunityIdList Add { get; set; }
+        internal IPCommunityIdList Add
+        {
+            get
+            {
+                if (_hasFlattenedAdd || _flattenedAdd is not null && _flattenedAdd.IPCommunityIds is not null && Optional.IsCollectionDefined(_flattenedAdd.IPCommunityIds))
+                {
+                    return _flattenedAdd;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedAdd = value;
+                _hasFlattenedAdd = value is not null;
+            }
+        }
 
         /// <summary> List of IP Community resource IDs. </summary>
         public IList<ResourceIdentifier> AddIPCommunityIds
         {
             get
             {
-                if (Add is null)
-                {
-                    Add = new IPCommunityIdList();
-                }
-                return Add.IPCommunityIds;
+                _flattenedAdd ??= new IPCommunityIdList();
+                return _flattenedAdd.IPCommunityIds;
             }
         }
     }

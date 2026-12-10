@@ -7,12 +7,16 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.ManagedNetworkFabric;
 
 namespace Azure.ResourceManager.ManagedNetworkFabric.Models
 {
     /// <summary> The Route Policy patch resource definition. </summary>
     public partial class NetworkFabricRoutePolicyPatchContent : NetworkRackPatch
     {
+        private RoutePolicyPatchableProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="NetworkFabricRoutePolicyPatchContent"/>. </summary>
         public NetworkFabricRoutePolicyPatchContent()
         {
@@ -28,7 +32,22 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         }
 
         /// <summary> The RoutePolicy patchable properties. </summary>
-        internal RoutePolicyPatchableProperties Properties { get; set; }
+        internal RoutePolicyPatchableProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.StatementSettings is not null && Optional.IsCollectionDefined(_flattenedProperties.StatementSettings))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Default action that needs to be applied when no condition is matched. Example: Permit | Deny. </summary>
         public CommunityActionType? DefaultAction
@@ -39,6 +58,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RoutePolicyPatchableProperties();
@@ -52,11 +75,8 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new RoutePolicyPatchableProperties();
-                }
-                return Properties.StatementSettings;
+                _flattenedProperties ??= new RoutePolicyPatchableProperties();
+                return _flattenedProperties.StatementSettings;
             }
         }
     }

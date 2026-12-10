@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.RecoveryServicesSiteRecovery;
 
 namespace Azure.ResourceManager.RecoveryServicesSiteRecovery.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.RecoveryServicesSiteRecovery.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private SiteRecoveryCreateProtectionContainerProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SiteRecoveryProtectionContainerCreateOrUpdateContent"/>. </summary>
         public SiteRecoveryProtectionContainerCreateOrUpdateContent()
@@ -31,18 +34,30 @@ namespace Azure.ResourceManager.RecoveryServicesSiteRecovery.Models
         }
 
         /// <summary> Create protection container input properties. </summary>
-        internal SiteRecoveryCreateProtectionContainerProperties Properties { get; set; }
+        internal SiteRecoveryCreateProtectionContainerProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.SiteRecoveryCreateProtectionContainerProviderSpecificContent is not null && Optional.IsCollectionDefined(_flattenedProperties.SiteRecoveryCreateProtectionContainerProviderSpecificContent))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Provider specific inputs for container creation. </summary>
         public IList<ReplicationProviderSpecificContainerCreationContent> SiteRecoveryCreateProtectionContainerProviderSpecificContent
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SiteRecoveryCreateProtectionContainerProperties();
-                }
-                return Properties.SiteRecoveryCreateProtectionContainerProviderSpecificContent;
+                _flattenedProperties ??= new SiteRecoveryCreateProtectionContainerProperties();
+                return _flattenedProperties.SiteRecoveryCreateProtectionContainerProviderSpecificContent;
             }
         }
     }

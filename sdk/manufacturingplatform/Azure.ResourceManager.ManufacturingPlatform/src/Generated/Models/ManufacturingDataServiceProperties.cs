@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.ManufacturingPlatform.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ManagedOnBehalfOfConfiguration _flattenedManagedOnBehalfOfConfiguration;
+        private bool _hasFlattenedManagedOnBehalfOfConfiguration;
 
         /// <summary> Initializes a new instance of <see cref="ManufacturingDataServiceProperties"/>. </summary>
         /// <param name="aadApplicationId"> AAD Application Id. </param>
@@ -133,7 +135,22 @@ namespace Azure.ResourceManager.ManufacturingPlatform.Models
         public ManagedResourceGroupConfiguration ManagedResourceGroupConfiguration { get; }
 
         /// <summary> Managed On Behalf Of Configuration. </summary>
-        internal ManagedOnBehalfOfConfiguration ManagedOnBehalfOfConfiguration { get; }
+        internal ManagedOnBehalfOfConfiguration ManagedOnBehalfOfConfiguration
+        {
+            get
+            {
+                if (_hasFlattenedManagedOnBehalfOfConfiguration || _flattenedManagedOnBehalfOfConfiguration is not null && _flattenedManagedOnBehalfOfConfiguration.BrokerResources is not null && Optional.IsCollectionDefined(_flattenedManagedOnBehalfOfConfiguration.BrokerResources))
+                {
+                    return _flattenedManagedOnBehalfOfConfiguration;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedManagedOnBehalfOfConfiguration = value;
+                _hasFlattenedManagedOnBehalfOfConfiguration = value is not null;
+            }
+        }
 
         /// <summary> Profile of CMK Settings. </summary>
         internal CmkProfile CmkProfile { get; set; }
@@ -212,7 +229,8 @@ namespace Azure.ResourceManager.ManufacturingPlatform.Models
         {
             get
             {
-                return ManagedOnBehalfOfConfiguration is null ? default : ManagedOnBehalfOfConfiguration.BrokerResources;
+                _flattenedManagedOnBehalfOfConfiguration ??= new ManagedOnBehalfOfConfiguration();
+                return _flattenedManagedOnBehalfOfConfiguration.BrokerResources;
             }
         }
 

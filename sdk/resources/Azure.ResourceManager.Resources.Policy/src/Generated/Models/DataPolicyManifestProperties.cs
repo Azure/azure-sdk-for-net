@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.Resources.Policy.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DataManifestResourceFunctionsDefinition _flattenedResourceFunctions;
+        private bool _hasFlattenedResourceFunctions;
 
         /// <summary> Initializes a new instance of <see cref="DataPolicyManifestProperties"/>. </summary>
         internal DataPolicyManifestProperties()
@@ -66,14 +68,30 @@ namespace Azure.ResourceManager.Resources.Policy.Models
         public IList<string> FieldValues { get; } = new ChangeTrackingList<string>();
 
         /// <summary> The resource functions definition specified in the data manifest. </summary>
-        internal DataManifestResourceFunctionsDefinition ResourceFunctions { get; }
+        internal DataManifestResourceFunctionsDefinition ResourceFunctions
+        {
+            get
+            {
+                if (_hasFlattenedResourceFunctions || _flattenedResourceFunctions is not null && (_flattenedResourceFunctions.Standard is not null && Optional.IsCollectionDefined(_flattenedResourceFunctions.Standard) || _flattenedResourceFunctions.Custom is not null && Optional.IsCollectionDefined(_flattenedResourceFunctions.Custom)))
+                {
+                    return _flattenedResourceFunctions;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedResourceFunctions = value;
+                _hasFlattenedResourceFunctions = value is not null;
+            }
+        }
 
         /// <summary> The standard resource functions (subscription and/or resourceGroup). </summary>
         public IList<string> Standard
         {
             get
             {
-                return ResourceFunctions is null ? default : ResourceFunctions.Standard;
+                _flattenedResourceFunctions ??= new DataManifestResourceFunctionsDefinition();
+                return _flattenedResourceFunctions.Standard;
             }
         }
 
@@ -82,7 +100,8 @@ namespace Azure.ResourceManager.Resources.Policy.Models
         {
             get
             {
-                return ResourceFunctions is null ? default : ResourceFunctions.Custom;
+                _flattenedResourceFunctions ??= new DataManifestResourceFunctionsDefinition();
+                return _flattenedResourceFunctions.Custom;
             }
         }
     }

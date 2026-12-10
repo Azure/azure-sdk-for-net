@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.FrontDoor.Models
     /// <summary> A routing rule represents a specification for traffic to treat and where to send it, along with health probe information. </summary>
     public partial class RoutingRuleData : FrontDoorResourceData
     {
+        private RoutingRuleProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="RoutingRuleData"/>. </summary>
         public RoutingRuleData()
         {
@@ -34,7 +37,22 @@ namespace Azure.ResourceManager.FrontDoor.Models
 
         /// <summary> Properties of the Front Door Routing Rule. </summary>
         [WirePath("properties")]
-        internal RoutingRuleProperties Properties { get; set; }
+        internal RoutingRuleProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.FrontendEndpoints is not null && Optional.IsCollectionDefined(_flattenedProperties.FrontendEndpoints) || _flattenedProperties.AcceptedProtocols is not null && Optional.IsCollectionDefined(_flattenedProperties.AcceptedProtocols) || _flattenedProperties.PatternsToMatch is not null && Optional.IsCollectionDefined(_flattenedProperties.PatternsToMatch)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Frontend endpoints associated with this rule. </summary>
         [WirePath("properties.frontendEndpoints")]
@@ -42,11 +60,8 @@ namespace Azure.ResourceManager.FrontDoor.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new RoutingRuleProperties();
-                }
-                return Properties.FrontendEndpoints;
+                _flattenedProperties ??= new RoutingRuleProperties();
+                return _flattenedProperties.FrontendEndpoints;
             }
         }
 
@@ -56,11 +71,8 @@ namespace Azure.ResourceManager.FrontDoor.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new RoutingRuleProperties();
-                }
-                return Properties.AcceptedProtocols;
+                _flattenedProperties ??= new RoutingRuleProperties();
+                return _flattenedProperties.AcceptedProtocols;
             }
         }
 
@@ -70,11 +82,8 @@ namespace Azure.ResourceManager.FrontDoor.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new RoutingRuleProperties();
-                }
-                return Properties.PatternsToMatch;
+                _flattenedProperties ??= new RoutingRuleProperties();
+                return _flattenedProperties.PatternsToMatch;
             }
         }
 
@@ -88,6 +97,10 @@ namespace Azure.ResourceManager.FrontDoor.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RoutingRuleProperties();
@@ -106,6 +119,10 @@ namespace Azure.ResourceManager.FrontDoor.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RoutingRuleProperties();
@@ -124,6 +141,10 @@ namespace Azure.ResourceManager.FrontDoor.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RoutingRuleProperties();
@@ -142,6 +163,10 @@ namespace Azure.ResourceManager.FrontDoor.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RoutingRuleProperties();

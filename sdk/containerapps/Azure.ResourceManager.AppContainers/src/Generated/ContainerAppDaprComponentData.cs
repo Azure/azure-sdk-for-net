@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.AppContainers
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DaprComponentProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ContainerAppDaprComponentData"/>. </summary>
         public ContainerAppDaprComponentData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.AppContainers
 
         /// <summary> Dapr Component resource specific properties. </summary>
         [WirePath("properties")]
-        internal DaprComponentProperties Properties { get; set; }
+        internal DaprComponentProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Secrets is not null && Optional.IsCollectionDefined(_flattenedProperties.Secrets) || _flattenedProperties.Metadata is not null && Optional.IsCollectionDefined(_flattenedProperties.Metadata) || _flattenedProperties.Scopes is not null && Optional.IsCollectionDefined(_flattenedProperties.Scopes)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Component type. </summary>
         [WirePath("properties.componentType")]
@@ -51,6 +68,10 @@ namespace Azure.ResourceManager.AppContainers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DaprComponentProperties();
@@ -69,6 +90,10 @@ namespace Azure.ResourceManager.AppContainers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DaprComponentProperties();
@@ -87,6 +112,10 @@ namespace Azure.ResourceManager.AppContainers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DaprComponentProperties();
@@ -105,6 +134,10 @@ namespace Azure.ResourceManager.AppContainers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DaprComponentProperties();
@@ -119,11 +152,8 @@ namespace Azure.ResourceManager.AppContainers
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DaprComponentProperties();
-                }
-                return Properties.Secrets;
+                _flattenedProperties ??= new DaprComponentProperties();
+                return _flattenedProperties.Secrets;
             }
         }
 
@@ -137,6 +167,10 @@ namespace Azure.ResourceManager.AppContainers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DaprComponentProperties();
@@ -151,11 +185,8 @@ namespace Azure.ResourceManager.AppContainers
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DaprComponentProperties();
-                }
-                return Properties.Metadata;
+                _flattenedProperties ??= new DaprComponentProperties();
+                return _flattenedProperties.Metadata;
             }
         }
 
@@ -165,11 +196,8 @@ namespace Azure.ResourceManager.AppContainers
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DaprComponentProperties();
-                }
-                return Properties.Scopes;
+                _flattenedProperties ??= new DaprComponentProperties();
+                return _flattenedProperties.Scopes;
             }
         }
 

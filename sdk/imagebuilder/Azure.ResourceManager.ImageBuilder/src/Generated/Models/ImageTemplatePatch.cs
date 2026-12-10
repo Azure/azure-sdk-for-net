@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.ImageBuilder.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ImageTemplatePatchProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ImageTemplatePatch"/>. </summary>
         public ImageTemplatePatch()
@@ -43,18 +45,30 @@ namespace Azure.ResourceManager.ImageBuilder.Models
         public IDictionary<string, string> Tags { get; }
 
         /// <summary> Parameters for updating an image template. </summary>
-        internal ImageTemplatePatchProperties Properties { get; set; }
+        internal ImageTemplatePatchProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Distribute is not null && Optional.IsCollectionDefined(_flattenedProperties.Distribute))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The distribution targets where the image output needs to go to. </summary>
         public IList<ImageTemplateDistributor> Distribute
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ImageTemplatePatchProperties();
-                }
-                return Properties.Distribute;
+                _flattenedProperties ??= new ImageTemplatePatchProperties();
+                return _flattenedProperties.Distribute;
             }
         }
 
@@ -67,6 +81,10 @@ namespace Azure.ResourceManager.ImageBuilder.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ImageTemplatePatchProperties();

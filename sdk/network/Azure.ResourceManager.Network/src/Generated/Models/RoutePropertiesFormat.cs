@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.Network.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private RouteNextHopEcmp _flattenedNextHop;
+        private bool _hasFlattenedNextHop;
 
         /// <summary> Initializes a new instance of <see cref="RoutePropertiesFormat"/>. </summary>
         /// <param name="nextHopType"> The type of Azure hop the packet should be sent to. </param>
@@ -57,7 +59,22 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> The next hop definition containing ECMP next hop IP addresses. Only allowed when nextHopType is VirtualApplianceEcmp. </summary>
         [WirePath("nextHop")]
-        internal RouteNextHopEcmp NextHop { get; set; }
+        internal RouteNextHopEcmp NextHop
+        {
+            get
+            {
+                if (_hasFlattenedNextHop || _flattenedNextHop is not null && _flattenedNextHop.NextHopIPAddresses is not null && Optional.IsCollectionDefined(_flattenedNextHop.NextHopIPAddresses))
+                {
+                    return _flattenedNextHop;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedNextHop = value;
+                _hasFlattenedNextHop = value is not null;
+            }
+        }
 
         /// <summary> The provisioning state of the route resource. </summary>
         [WirePath("provisioningState")]
@@ -73,11 +90,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                if (NextHop is null)
-                {
-                    NextHop = new RouteNextHopEcmp();
-                }
-                return NextHop.NextHopIPAddresses;
+                _flattenedNextHop ??= new RouteNextHopEcmp();
+                return _flattenedNextHop.NextHopIPAddresses;
             }
         }
     }

@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.ApplicationInsights
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private WebTestProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ApplicationInsightsWebTestData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -48,7 +50,22 @@ namespace Azure.ResourceManager.ApplicationInsights
 
         /// <summary> Metadata describing a web test for an Azure resource. </summary>
         [WirePath("properties")]
-        internal WebTestProperties Properties { get; set; }
+        internal WebTestProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Locations is not null && Optional.IsCollectionDefined(_flattenedProperties.Locations))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Unique ID of this WebTest. This is typically the same value as the Name field. </summary>
         [WirePath("properties.SyntheticMonitorId")]
@@ -60,6 +77,10 @@ namespace Azure.ResourceManager.ApplicationInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WebTestProperties();
@@ -78,6 +99,10 @@ namespace Azure.ResourceManager.ApplicationInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WebTestProperties();
@@ -96,6 +121,10 @@ namespace Azure.ResourceManager.ApplicationInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WebTestProperties();
@@ -114,6 +143,10 @@ namespace Azure.ResourceManager.ApplicationInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WebTestProperties();
@@ -132,6 +165,10 @@ namespace Azure.ResourceManager.ApplicationInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WebTestProperties();
@@ -150,6 +187,10 @@ namespace Azure.ResourceManager.ApplicationInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WebTestProperties();
@@ -168,6 +209,13 @@ namespace Azure.ResourceManager.ApplicationInsights
             }
             set
             {
+                if (value.HasValue)
+                {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
                 if (value.HasValue)
                 {
                     if (Properties is null)
@@ -189,6 +237,10 @@ namespace Azure.ResourceManager.ApplicationInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WebTestProperties();
@@ -203,11 +255,8 @@ namespace Azure.ResourceManager.ApplicationInsights
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new WebTestProperties();
-                }
-                return Properties.Locations;
+                _flattenedProperties ??= new WebTestProperties();
+                return _flattenedProperties.Locations;
             }
         }
 
@@ -231,6 +280,10 @@ namespace Azure.ResourceManager.ApplicationInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WebTestProperties();
@@ -249,6 +302,10 @@ namespace Azure.ResourceManager.ApplicationInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WebTestProperties();
@@ -267,6 +324,10 @@ namespace Azure.ResourceManager.ApplicationInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WebTestProperties();

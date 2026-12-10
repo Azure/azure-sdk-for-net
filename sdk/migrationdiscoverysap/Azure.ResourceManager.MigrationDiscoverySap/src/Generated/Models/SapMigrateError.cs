@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.MigrationDiscoverySap;
 
 namespace Azure.ResourceManager.MigrationDiscoverySap.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.MigrationDiscoverySap.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private SapDiscoveryErrorDetail _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SapMigrateError"/>. </summary>
         internal SapMigrateError()
@@ -31,7 +34,22 @@ namespace Azure.ResourceManager.MigrationDiscoverySap.Models
         }
 
         /// <summary> The SAP Discovery site resource error body. </summary>
-        internal SapDiscoveryErrorDetail Properties { get; }
+        internal SapDiscoveryErrorDetail Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Details is not null && Optional.IsCollectionDefined(_flattenedProperties.Details))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Service specific error code which serves as the substatus for the HTTP error code. </summary>
         public string Code
@@ -65,7 +83,8 @@ namespace Azure.ResourceManager.MigrationDiscoverySap.Models
         {
             get
             {
-                return Properties is null ? default : Properties.Details;
+                _flattenedProperties ??= new SapDiscoveryErrorDetail();
+                return _flattenedProperties.Details;
             }
         }
     }

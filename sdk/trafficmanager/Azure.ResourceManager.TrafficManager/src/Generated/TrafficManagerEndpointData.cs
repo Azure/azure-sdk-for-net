@@ -15,6 +15,9 @@ namespace Azure.ResourceManager.TrafficManager
     /// <summary> Class representing a Traffic Manager endpoint. </summary>
     public partial class TrafficManagerEndpointData : TrafficManagerProxyResourceData
     {
+        private EndpointProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="TrafficManagerEndpointData"/>. </summary>
         public TrafficManagerEndpointData()
         {
@@ -32,7 +35,22 @@ namespace Azure.ResourceManager.TrafficManager
         }
 
         /// <summary> The properties of the Traffic Manager endpoint. </summary>
-        internal EndpointProperties Properties { get; set; }
+        internal EndpointProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.GeoMapping is not null && Optional.IsCollectionDefined(_flattenedProperties.GeoMapping) || _flattenedProperties.Subnets is not null && Optional.IsCollectionDefined(_flattenedProperties.Subnets) || _flattenedProperties.CustomHeaders is not null && Optional.IsCollectionDefined(_flattenedProperties.CustomHeaders)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The Azure Resource URI of the of the endpoint. Not applicable to endpoints of type 'ExternalEndpoints'. </summary>
         public ResourceIdentifier TargetResourceId
@@ -43,6 +61,10 @@ namespace Azure.ResourceManager.TrafficManager
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EndpointProperties();
@@ -60,6 +82,10 @@ namespace Azure.ResourceManager.TrafficManager
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EndpointProperties();
@@ -77,6 +103,10 @@ namespace Azure.ResourceManager.TrafficManager
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EndpointProperties();
@@ -94,6 +124,10 @@ namespace Azure.ResourceManager.TrafficManager
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EndpointProperties();
@@ -111,6 +145,10 @@ namespace Azure.ResourceManager.TrafficManager
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EndpointProperties();
@@ -128,6 +166,10 @@ namespace Azure.ResourceManager.TrafficManager
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EndpointProperties();
@@ -145,6 +187,10 @@ namespace Azure.ResourceManager.TrafficManager
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EndpointProperties();
@@ -162,6 +208,10 @@ namespace Azure.ResourceManager.TrafficManager
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EndpointProperties();
@@ -179,6 +229,10 @@ namespace Azure.ResourceManager.TrafficManager
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EndpointProperties();
@@ -196,6 +250,10 @@ namespace Azure.ResourceManager.TrafficManager
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EndpointProperties();
@@ -209,11 +267,8 @@ namespace Azure.ResourceManager.TrafficManager
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new EndpointProperties();
-                }
-                return Properties.GeoMapping;
+                _flattenedProperties ??= new EndpointProperties();
+                return _flattenedProperties.GeoMapping;
             }
         }
 
@@ -222,11 +277,8 @@ namespace Azure.ResourceManager.TrafficManager
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new EndpointProperties();
-                }
-                return Properties.Subnets;
+                _flattenedProperties ??= new EndpointProperties();
+                return _flattenedProperties.Subnets;
             }
         }
 
@@ -235,11 +287,8 @@ namespace Azure.ResourceManager.TrafficManager
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new EndpointProperties();
-                }
-                return Properties.CustomHeaders;
+                _flattenedProperties ??= new EndpointProperties();
+                return _flattenedProperties.CustomHeaders;
             }
         }
 
@@ -252,6 +301,10 @@ namespace Azure.ResourceManager.TrafficManager
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EndpointProperties();

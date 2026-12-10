@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Billing
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private SavingsPlanOrderModelProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SavingsPlanOrderModelData"/>. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.Billing
 
         /// <summary> Savings plan order properties. </summary>
         [WirePath("properties")]
-        internal SavingsPlanOrderModelProperties Properties { get; set; }
+        internal SavingsPlanOrderModelProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.SavingsPlans is not null && Optional.IsCollectionDefined(_flattenedProperties.SavingsPlans))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </summary>
         [WirePath("tags")]
@@ -58,6 +75,10 @@ namespace Azure.ResourceManager.Billing
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SavingsPlanOrderModelProperties();
@@ -86,6 +107,10 @@ namespace Azure.ResourceManager.Billing
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SavingsPlanOrderModelProperties();
@@ -134,6 +159,10 @@ namespace Azure.ResourceManager.Billing
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SavingsPlanOrderModelProperties();
@@ -152,6 +181,10 @@ namespace Azure.ResourceManager.Billing
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SavingsPlanOrderModelProperties();
@@ -190,6 +223,10 @@ namespace Azure.ResourceManager.Billing
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SavingsPlanOrderModelProperties();
@@ -204,11 +241,8 @@ namespace Azure.ResourceManager.Billing
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SavingsPlanOrderModelProperties();
-                }
-                return Properties.SavingsPlans;
+                _flattenedProperties ??= new SavingsPlanOrderModelProperties();
+                return _flattenedProperties.SavingsPlans;
             }
         }
 
@@ -232,6 +266,10 @@ namespace Azure.ResourceManager.Billing
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SavingsPlanOrderModelProperties();

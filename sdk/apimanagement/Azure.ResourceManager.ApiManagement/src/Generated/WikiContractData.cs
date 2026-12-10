@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.ApiManagement
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private WikiContractProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="WikiContractData"/>. </summary>
         public WikiContractData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.ApiManagement
 
         /// <summary> Wiki details. </summary>
         [WirePath("properties")]
-        internal WikiContractProperties Properties { get; set; }
+        internal WikiContractProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Documents is not null && Optional.IsCollectionDefined(_flattenedProperties.Documents))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Collection wiki documents included into this wiki. </summary>
         [WirePath("properties.documents")]
@@ -47,11 +64,8 @@ namespace Azure.ResourceManager.ApiManagement
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new WikiContractProperties();
-                }
-                return Properties.Documents;
+                _flattenedProperties ??= new WikiContractProperties();
+                return _flattenedProperties.Documents;
             }
         }
     }

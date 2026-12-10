@@ -18,6 +18,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> FirewallPolicy Resource. </summary>
     public partial class FirewallPolicyData : NetworkTrackedResourceData
     {
+        private FirewallPolicyPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="FirewallPolicyData"/>. </summary>
         public FirewallPolicyData()
         {
@@ -42,7 +45,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the firewall policy. </summary>
         [WirePath("properties")]
-        internal FirewallPolicyPropertiesFormat Properties { get; set; }
+        internal FirewallPolicyPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.RuleCollectionGroups is not null && Optional.IsCollectionDefined(_flattenedProperties.RuleCollectionGroups) || _flattenedProperties.KubeSelectorGroups is not null && Optional.IsCollectionDefined(_flattenedProperties.KubeSelectorGroups) || _flattenedProperties.Firewalls is not null && Optional.IsCollectionDefined(_flattenedProperties.Firewalls) || _flattenedProperties.ChildPolicies is not null && Optional.IsCollectionDefined(_flattenedProperties.ChildPolicies)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -68,11 +86,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new FirewallPolicyPropertiesFormat();
-                }
-                return Properties.RuleCollectionGroups;
+                _flattenedProperties ??= new FirewallPolicyPropertiesFormat();
+                return _flattenedProperties.RuleCollectionGroups;
             }
         }
 
@@ -82,11 +97,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new FirewallPolicyPropertiesFormat();
-                }
-                return Properties.KubeSelectorGroups;
+                _flattenedProperties ??= new FirewallPolicyPropertiesFormat();
+                return _flattenedProperties.KubeSelectorGroups;
             }
         }
 
@@ -106,11 +118,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new FirewallPolicyPropertiesFormat();
-                }
-                return Properties.Firewalls;
+                _flattenedProperties ??= new FirewallPolicyPropertiesFormat();
+                return _flattenedProperties.Firewalls;
             }
         }
 
@@ -120,11 +129,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new FirewallPolicyPropertiesFormat();
-                }
-                return Properties.ChildPolicies;
+                _flattenedProperties ??= new FirewallPolicyPropertiesFormat();
+                return _flattenedProperties.ChildPolicies;
             }
         }
 
@@ -138,6 +144,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FirewallPolicyPropertiesFormat();
@@ -156,6 +166,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FirewallPolicyPropertiesFormat();
@@ -174,6 +188,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FirewallPolicyPropertiesFormat();
@@ -192,6 +210,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FirewallPolicyPropertiesFormat();
@@ -210,6 +232,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FirewallPolicyPropertiesFormat();
@@ -228,6 +254,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FirewallPolicyPropertiesFormat();
@@ -246,6 +276,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FirewallPolicyPropertiesFormat();
@@ -274,6 +308,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FirewallPolicyPropertiesFormat();
@@ -292,6 +330,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FirewallPolicyPropertiesFormat();
@@ -310,6 +352,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FirewallPolicyPropertiesFormat();
@@ -328,6 +374,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FirewallPolicyPropertiesFormat();

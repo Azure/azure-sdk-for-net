@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.NetworkCloud;
 
 namespace Azure.ResourceManager.NetworkCloud.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.NetworkCloud.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private MachineSkuProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="MachineSkuSlot"/>. </summary>
         internal MachineSkuSlot()
@@ -33,7 +36,22 @@ namespace Azure.ResourceManager.NetworkCloud.Models
         }
 
         /// <summary> The list of the resource properties. </summary>
-        internal MachineSkuProperties Properties { get; }
+        internal MachineSkuProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Disks is not null && Optional.IsCollectionDefined(_flattenedProperties.Disks) || _flattenedProperties.NetworkInterfaces is not null && Optional.IsCollectionDefined(_flattenedProperties.NetworkInterfaces)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The position in the rack for the machine. </summary>
         public long? RackSlot { get; }
@@ -70,7 +88,8 @@ namespace Azure.ResourceManager.NetworkCloud.Models
         {
             get
             {
-                return Properties is null ? default : Properties.Disks;
+                _flattenedProperties ??= new MachineSkuProperties();
+                return _flattenedProperties.Disks;
             }
         }
 
@@ -115,7 +134,8 @@ namespace Azure.ResourceManager.NetworkCloud.Models
         {
             get
             {
-                return Properties is null ? default : Properties.NetworkInterfaces;
+                _flattenedProperties ??= new MachineSkuProperties();
+                return _flattenedProperties.NetworkInterfaces;
             }
         }
 

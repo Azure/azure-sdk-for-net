@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Network.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private PerimeterAssociableResourceProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="NetworkSecurityPerimeterAssociableResourceType"/>. </summary>
         internal NetworkSecurityPerimeterAssociableResourceType()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> Properties of the perimeter associable resource. </summary>
         [WirePath("properties")]
-        internal PerimeterAssociableResourceProperties Properties { get; }
+        internal PerimeterAssociableResourceProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.PublicDnsZones is not null && Optional.IsCollectionDefined(_flattenedProperties.PublicDnsZones) || _flattenedProperties.ServiceTags is not null && Optional.IsCollectionDefined(_flattenedProperties.ServiceTags)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A friendly name for the properties of perimeter associable resources. </summary>
         [WirePath("properties.displayName")]
@@ -57,7 +74,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                return Properties is null ? default : Properties.PublicDnsZones;
+                _flattenedProperties ??= new PerimeterAssociableResourceProperties();
+                return _flattenedProperties.PublicDnsZones;
             }
         }
 
@@ -67,7 +85,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                return Properties is null ? default : Properties.ServiceTags;
+                _flattenedProperties ??= new PerimeterAssociableResourceProperties();
+                return _flattenedProperties.ServiceTags;
             }
         }
 

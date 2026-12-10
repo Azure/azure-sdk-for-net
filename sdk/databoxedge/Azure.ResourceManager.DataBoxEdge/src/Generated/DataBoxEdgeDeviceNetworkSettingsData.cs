@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.DataBoxEdge
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private NetworkSettingsProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="DataBoxEdgeDeviceNetworkSettingsData"/>. </summary>
         public DataBoxEdgeDeviceNetworkSettingsData()
@@ -38,14 +40,30 @@ namespace Azure.ResourceManager.DataBoxEdge
         }
 
         /// <summary> The properties of network settings of a device. </summary>
-        internal NetworkSettingsProperties Properties { get; }
+        internal NetworkSettingsProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.NetworkAdapters is not null && Optional.IsCollectionDefined(_flattenedProperties.NetworkAdapters))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The network adapter list on the device. </summary>
         public IReadOnlyList<DataBoxEdgeNetworkAdapter> NetworkAdapters
         {
             get
             {
-                return Properties is null ? default : Properties.NetworkAdapters;
+                _flattenedProperties ??= new NetworkSettingsProperties();
+                return _flattenedProperties.NetworkAdapters;
             }
         }
     }

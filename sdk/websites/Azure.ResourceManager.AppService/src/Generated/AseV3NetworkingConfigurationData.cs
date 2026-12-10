@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.AppService
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AseV3NetworkingConfigurationProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="AseV3NetworkingConfigurationData"/>. </summary>
         public AseV3NetworkingConfigurationData()
@@ -42,7 +44,22 @@ namespace Azure.ResourceManager.AppService
 
         /// <summary> AseV3NetworkingConfiguration resource specific properties. </summary>
         [WirePath("properties")]
-        internal AseV3NetworkingConfigurationProperties Properties { get; set; }
+        internal AseV3NetworkingConfigurationProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.WindowsOutboundIPAddresses is not null && Optional.IsCollectionDefined(_flattenedProperties.WindowsOutboundIPAddresses) || _flattenedProperties.LinuxOutboundIPAddresses is not null && Optional.IsCollectionDefined(_flattenedProperties.LinuxOutboundIPAddresses) || _flattenedProperties.ExternalInboundIPAddresses is not null && Optional.IsCollectionDefined(_flattenedProperties.ExternalInboundIPAddresses) || _flattenedProperties.InternalInboundIPAddresses is not null && Optional.IsCollectionDefined(_flattenedProperties.InternalInboundIPAddresses)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Kind of resource. </summary>
         [WirePath("kind")]
@@ -54,11 +71,8 @@ namespace Azure.ResourceManager.AppService
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AseV3NetworkingConfigurationProperties();
-                }
-                return Properties.WindowsOutboundIPAddresses;
+                _flattenedProperties ??= new AseV3NetworkingConfigurationProperties();
+                return _flattenedProperties.WindowsOutboundIPAddresses;
             }
         }
 
@@ -68,11 +82,8 @@ namespace Azure.ResourceManager.AppService
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AseV3NetworkingConfigurationProperties();
-                }
-                return Properties.LinuxOutboundIPAddresses;
+                _flattenedProperties ??= new AseV3NetworkingConfigurationProperties();
+                return _flattenedProperties.LinuxOutboundIPAddresses;
             }
         }
 
@@ -82,11 +93,8 @@ namespace Azure.ResourceManager.AppService
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AseV3NetworkingConfigurationProperties();
-                }
-                return Properties.ExternalInboundIPAddresses;
+                _flattenedProperties ??= new AseV3NetworkingConfigurationProperties();
+                return _flattenedProperties.ExternalInboundIPAddresses;
             }
         }
 
@@ -96,11 +104,8 @@ namespace Azure.ResourceManager.AppService
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AseV3NetworkingConfigurationProperties();
-                }
-                return Properties.InternalInboundIPAddresses;
+                _flattenedProperties ??= new AseV3NetworkingConfigurationProperties();
+                return _flattenedProperties.InternalInboundIPAddresses;
             }
         }
 
@@ -114,6 +119,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AseV3NetworkingConfigurationProperties();
@@ -132,6 +141,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AseV3NetworkingConfigurationProperties();
@@ -150,6 +163,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AseV3NetworkingConfigurationProperties();
@@ -168,6 +185,10 @@ namespace Azure.ResourceManager.AppService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AseV3NetworkingConfigurationProperties();

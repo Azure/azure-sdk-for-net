@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core.Expressions.DataFactory;
+using Azure.ResourceManager.DataFactory;
 
 namespace Azure.ResourceManager.DataFactory.Models
 {
@@ -16,6 +17,8 @@ namespace Azure.ResourceManager.DataFactory.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private SSISPackageLocationTypeProperties _flattenedTypeProperties;
+        private bool _hasFlattenedTypeProperties;
 
         /// <summary> Initializes a new instance of <see cref="SsisPackageLocation"/>. </summary>
         public SsisPackageLocation()
@@ -42,7 +45,22 @@ namespace Azure.ResourceManager.DataFactory.Models
         public SsisPackageLocationType? LocationType { get; set; }
 
         /// <summary> SSIS package location properties. </summary>
-        internal SSISPackageLocationTypeProperties TypeProperties { get; set; }
+        internal SSISPackageLocationTypeProperties TypeProperties
+        {
+            get
+            {
+                if (_hasFlattenedTypeProperties || _flattenedTypeProperties is not null && _flattenedTypeProperties.ChildPackages is not null && Optional.IsCollectionDefined(_flattenedTypeProperties.ChildPackages))
+                {
+                    return _flattenedTypeProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedTypeProperties = value;
+                _hasFlattenedTypeProperties = value is not null;
+            }
+        }
 
         /// <summary> The package access credential. </summary>
         public SsisAccessCredential AccessCredential
@@ -53,6 +71,10 @@ namespace Azure.ResourceManager.DataFactory.Models
             }
             set
             {
+                if (!_hasFlattenedTypeProperties && _flattenedTypeProperties is not null)
+                {
+                    _hasFlattenedTypeProperties = true;
+                }
                 if (TypeProperties is null)
                 {
                     TypeProperties = new SSISPackageLocationTypeProperties();
@@ -70,6 +92,10 @@ namespace Azure.ResourceManager.DataFactory.Models
             }
             set
             {
+                if (!_hasFlattenedTypeProperties && _flattenedTypeProperties is not null)
+                {
+                    _hasFlattenedTypeProperties = true;
+                }
                 if (TypeProperties is null)
                 {
                     TypeProperties = new SSISPackageLocationTypeProperties();
@@ -87,6 +113,10 @@ namespace Azure.ResourceManager.DataFactory.Models
             }
             set
             {
+                if (!_hasFlattenedTypeProperties && _flattenedTypeProperties is not null)
+                {
+                    _hasFlattenedTypeProperties = true;
+                }
                 if (TypeProperties is null)
                 {
                     TypeProperties = new SSISPackageLocationTypeProperties();
@@ -104,6 +134,10 @@ namespace Azure.ResourceManager.DataFactory.Models
             }
             set
             {
+                if (!_hasFlattenedTypeProperties && _flattenedTypeProperties is not null)
+                {
+                    _hasFlattenedTypeProperties = true;
+                }
                 if (TypeProperties is null)
                 {
                     TypeProperties = new SSISPackageLocationTypeProperties();
@@ -121,6 +155,10 @@ namespace Azure.ResourceManager.DataFactory.Models
             }
             set
             {
+                if (!_hasFlattenedTypeProperties && _flattenedTypeProperties is not null)
+                {
+                    _hasFlattenedTypeProperties = true;
+                }
                 if (TypeProperties is null)
                 {
                     TypeProperties = new SSISPackageLocationTypeProperties();
@@ -138,6 +176,10 @@ namespace Azure.ResourceManager.DataFactory.Models
             }
             set
             {
+                if (!_hasFlattenedTypeProperties && _flattenedTypeProperties is not null)
+                {
+                    _hasFlattenedTypeProperties = true;
+                }
                 if (TypeProperties is null)
                 {
                     TypeProperties = new SSISPackageLocationTypeProperties();
@@ -151,11 +193,8 @@ namespace Azure.ResourceManager.DataFactory.Models
         {
             get
             {
-                if (TypeProperties is null)
-                {
-                    TypeProperties = new SSISPackageLocationTypeProperties();
-                }
-                return TypeProperties.ChildPackages;
+                _flattenedTypeProperties ??= new SSISPackageLocationTypeProperties();
+                return _flattenedTypeProperties.ChildPackages;
             }
         }
     }

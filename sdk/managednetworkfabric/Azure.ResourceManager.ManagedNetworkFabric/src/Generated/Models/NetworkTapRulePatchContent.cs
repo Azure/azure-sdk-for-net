@@ -7,12 +7,16 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.ManagedNetworkFabric;
 
 namespace Azure.ResourceManager.ManagedNetworkFabric.Models
 {
     /// <summary> The NetworkTapRule resource definition. </summary>
     public partial class NetworkTapRulePatchContent : NetworkRackPatch
     {
+        private NetworkTapRulePatchProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="NetworkTapRulePatchContent"/>. </summary>
         public NetworkTapRulePatchContent()
         {
@@ -30,7 +34,22 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         }
 
         /// <summary> Network Tap Rule Patch properties. </summary>
-        internal NetworkTapRulePatchProperties Properties { get; set; }
+        internal NetworkTapRulePatchProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.MatchConfigurationSettings is not null && Optional.IsCollectionDefined(_flattenedProperties.MatchConfigurationSettings) || _flattenedProperties.DynamicMatchConfigurationSettings is not null && Optional.IsCollectionDefined(_flattenedProperties.DynamicMatchConfigurationSettings)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The managed service identities assigned to this resource. </summary>
         public NetworkFabricManagedServiceIdentityPatch Identity { get; set; }
@@ -44,6 +63,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkTapRulePatchProperties();
@@ -61,6 +84,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkTapRulePatchProperties();
@@ -78,6 +105,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkTapRulePatchProperties();
@@ -91,11 +122,8 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkTapRulePatchProperties();
-                }
-                return Properties.MatchConfigurationSettings;
+                _flattenedProperties ??= new NetworkTapRulePatchProperties();
+                return _flattenedProperties.MatchConfigurationSettings;
             }
         }
 
@@ -104,11 +132,8 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkTapRulePatchProperties();
-                }
-                return Properties.DynamicMatchConfigurationSettings;
+                _flattenedProperties ??= new NetworkTapRulePatchProperties();
+                return _flattenedProperties.DynamicMatchConfigurationSettings;
             }
         }
 
@@ -121,6 +146,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkTapRulePatchProperties();
@@ -138,6 +167,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkTapRulePatchProperties();

@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.ManagedServiceIdentities
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private UserAssignedIdentityProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="UserAssignedIdentityData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -42,7 +44,22 @@ namespace Azure.ResourceManager.ManagedServiceIdentities
 
         /// <summary> The properties associated with the identity. </summary>
         [WirePath("properties")]
-        internal UserAssignedIdentityProperties Properties { get; set; }
+        internal UserAssignedIdentityProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.AssignmentRestrictionsProviders is not null && Optional.IsCollectionDefined(_flattenedProperties.AssignmentRestrictionsProviders))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The id of the tenant which the identity belongs to. </summary>
         [WirePath("properties.tenantId")]
@@ -84,6 +101,10 @@ namespace Azure.ResourceManager.ManagedServiceIdentities
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new UserAssignedIdentityProperties();
@@ -98,11 +119,8 @@ namespace Azure.ResourceManager.ManagedServiceIdentities
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new UserAssignedIdentityProperties();
-                }
-                return Properties.AssignmentRestrictionsProviders;
+                _flattenedProperties ??= new UserAssignedIdentityProperties();
+                return _flattenedProperties.AssignmentRestrictionsProviders;
             }
         }
     }

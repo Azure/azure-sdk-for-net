@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.SecurityInsights.Models
     /// <summary> Represents NRT alert rule template. </summary>
     public partial class NrtAlertRuleTemplate : SecurityInsightsAlertRuleTemplateData
     {
+        private NrtAlertRuleTemplateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="NrtAlertRuleTemplate"/>. </summary>
         public NrtAlertRuleTemplate() : base(AlertRuleKind.NRT)
         {
@@ -36,7 +39,22 @@ namespace Azure.ResourceManager.SecurityInsights.Models
 
         /// <summary> NRT alert rule template properties. </summary>
         [WirePath("properties")]
-        internal NrtAlertRuleTemplateProperties Properties { get; set; }
+        internal NrtAlertRuleTemplateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Tactics is not null && Optional.IsCollectionDefined(_flattenedProperties.Tactics) || _flattenedProperties.Techniques is not null && Optional.IsCollectionDefined(_flattenedProperties.Techniques) || _flattenedProperties.RequiredDataConnectors is not null && Optional.IsCollectionDefined(_flattenedProperties.RequiredDataConnectors) || _flattenedProperties.CustomDetails is not null && Optional.IsCollectionDefined(_flattenedProperties.CustomDetails) || _flattenedProperties.EntityMappings is not null && Optional.IsCollectionDefined(_flattenedProperties.EntityMappings) || _flattenedProperties.SentinelEntitiesMappings is not null && Optional.IsCollectionDefined(_flattenedProperties.SentinelEntitiesMappings)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The tactics of the alert rule. </summary>
         [WirePath("properties.tactics")]
@@ -44,11 +62,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NrtAlertRuleTemplateProperties();
-                }
-                return Properties.Tactics;
+                _flattenedProperties ??= new NrtAlertRuleTemplateProperties();
+                return _flattenedProperties.Tactics;
             }
         }
 
@@ -58,11 +73,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NrtAlertRuleTemplateProperties();
-                }
-                return Properties.Techniques;
+                _flattenedProperties ??= new NrtAlertRuleTemplateProperties();
+                return _flattenedProperties.Techniques;
             }
         }
 
@@ -76,6 +88,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NrtAlertRuleTemplateProperties();
@@ -114,6 +130,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NrtAlertRuleTemplateProperties();
@@ -132,6 +152,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NrtAlertRuleTemplateProperties();
@@ -146,11 +170,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NrtAlertRuleTemplateProperties();
-                }
-                return Properties.RequiredDataConnectors;
+                _flattenedProperties ??= new NrtAlertRuleTemplateProperties();
+                return _flattenedProperties.RequiredDataConnectors;
             }
         }
 
@@ -164,6 +185,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NrtAlertRuleTemplateProperties();
@@ -182,6 +207,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NrtAlertRuleTemplateProperties();
@@ -200,6 +229,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NrtAlertRuleTemplateProperties();
@@ -218,6 +251,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NrtAlertRuleTemplateProperties();
@@ -232,11 +269,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NrtAlertRuleTemplateProperties();
-                }
-                return Properties.CustomDetails;
+                _flattenedProperties ??= new NrtAlertRuleTemplateProperties();
+                return _flattenedProperties.CustomDetails;
             }
         }
 
@@ -246,11 +280,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NrtAlertRuleTemplateProperties();
-                }
-                return Properties.EntityMappings;
+                _flattenedProperties ??= new NrtAlertRuleTemplateProperties();
+                return _flattenedProperties.EntityMappings;
             }
         }
 
@@ -264,6 +295,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NrtAlertRuleTemplateProperties();
@@ -278,11 +313,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NrtAlertRuleTemplateProperties();
-                }
-                return Properties.SentinelEntitiesMappings;
+                _flattenedProperties ??= new NrtAlertRuleTemplateProperties();
+                return _flattenedProperties.SentinelEntitiesMappings;
             }
         }
 
@@ -296,6 +328,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NrtAlertRuleTemplateProperties();

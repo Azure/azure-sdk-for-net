@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.Network.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private PrivateDnsZonePropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="PrivateDnsZoneConfig"/>. </summary>
         public PrivateDnsZoneConfig()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.Network.Models
 
         /// <summary> Properties of the private dns zone configuration. </summary>
         [WirePath("properties")]
-        internal PrivateDnsZonePropertiesFormat Properties { get; set; }
+        internal PrivateDnsZonePropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.RecordSets is not null && Optional.IsCollectionDefined(_flattenedProperties.RecordSets))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The resource id of the private dns zone. </summary>
         [WirePath("properties.privateDnsZoneId")]
@@ -51,6 +68,10 @@ namespace Azure.ResourceManager.Network.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PrivateDnsZonePropertiesFormat();
@@ -65,11 +86,8 @@ namespace Azure.ResourceManager.Network.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PrivateDnsZonePropertiesFormat();
-                }
-                return Properties.RecordSets;
+                _flattenedProperties ??= new PrivateDnsZonePropertiesFormat();
+                return _flattenedProperties.RecordSets;
             }
         }
     }

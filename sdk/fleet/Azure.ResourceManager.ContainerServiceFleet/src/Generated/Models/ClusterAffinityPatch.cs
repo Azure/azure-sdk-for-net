@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.ContainerServiceFleet;
 
 namespace Azure.ResourceManager.ContainerServiceFleet.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.ContainerServiceFleet.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ClusterSelectorPatch _flattenedRequiredDuringSchedulingIgnoredDuringExecution;
+        private bool _hasFlattenedRequiredDuringSchedulingIgnoredDuringExecution;
 
         /// <summary> Initializes a new instance of <see cref="ClusterAffinityPatch"/>. </summary>
         public ClusterAffinityPatch()
@@ -31,18 +34,30 @@ namespace Azure.ResourceManager.ContainerServiceFleet.Models
         }
 
         /// <summary> The required cluster selector that can be patched. </summary>
-        internal ClusterSelectorPatch RequiredDuringSchedulingIgnoredDuringExecution { get; set; }
+        internal ClusterSelectorPatch RequiredDuringSchedulingIgnoredDuringExecution
+        {
+            get
+            {
+                if (_hasFlattenedRequiredDuringSchedulingIgnoredDuringExecution || _flattenedRequiredDuringSchedulingIgnoredDuringExecution is not null && _flattenedRequiredDuringSchedulingIgnoredDuringExecution.ClusterSelectorTerms is not null && Optional.IsCollectionDefined(_flattenedRequiredDuringSchedulingIgnoredDuringExecution.ClusterSelectorTerms))
+                {
+                    return _flattenedRequiredDuringSchedulingIgnoredDuringExecution;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedRequiredDuringSchedulingIgnoredDuringExecution = value;
+                _hasFlattenedRequiredDuringSchedulingIgnoredDuringExecution = value is not null;
+            }
+        }
 
         /// <summary> The cluster selector terms that can be patched. </summary>
         public IList<ContainerServiceFleetClusterSelectorTermPatch> RequiredDuringSchedulingIgnoredDuringExecutionClusterSelectorTerms
         {
             get
             {
-                if (RequiredDuringSchedulingIgnoredDuringExecution is null)
-                {
-                    RequiredDuringSchedulingIgnoredDuringExecution = new ClusterSelectorPatch();
-                }
-                return RequiredDuringSchedulingIgnoredDuringExecution.ClusterSelectorTerms;
+                _flattenedRequiredDuringSchedulingIgnoredDuringExecution ??= new ClusterSelectorPatch();
+                return _flattenedRequiredDuringSchedulingIgnoredDuringExecution.ClusterSelectorTerms;
             }
         }
     }

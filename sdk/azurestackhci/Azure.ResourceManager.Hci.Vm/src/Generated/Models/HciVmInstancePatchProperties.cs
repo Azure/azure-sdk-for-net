@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.Hci.Vm;
 
 namespace Azure.ResourceManager.Hci.Vm.Models
 {
@@ -15,6 +16,10 @@ namespace Azure.ResourceManager.Hci.Vm.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private StorageProfileUpdate _flattenedStorageProfile;
+        private bool _hasFlattenedStorageProfile;
+        private NetworkProfileUpdate _flattenedNetworkProfile;
+        private bool _hasFlattenedNetworkProfile;
 
         /// <summary> Initializes a new instance of <see cref="HciVmInstancePatchProperties"/>. </summary>
         public HciVmInstancePatchProperties()
@@ -40,10 +45,40 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         public HciVmInstanceHardwareProfilePatch HardwareProfile { get; set; }
 
         /// <summary> StorageProfile - Specifies the storage settings for the virtual machine instance. </summary>
-        internal StorageProfileUpdate StorageProfile { get; set; }
+        internal StorageProfileUpdate StorageProfile
+        {
+            get
+            {
+                if (_hasFlattenedStorageProfile || _flattenedStorageProfile is not null && _flattenedStorageProfile.DataDisks is not null && Optional.IsCollectionDefined(_flattenedStorageProfile.DataDisks))
+                {
+                    return _flattenedStorageProfile;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedStorageProfile = value;
+                _hasFlattenedStorageProfile = value is not null;
+            }
+        }
 
         /// <summary> NetworkProfile - describes the network update configuration the virtual machine instance. </summary>
-        internal NetworkProfileUpdate NetworkProfile { get; set; }
+        internal NetworkProfileUpdate NetworkProfile
+        {
+            get
+            {
+                if (_hasFlattenedNetworkProfile || _flattenedNetworkProfile is not null && _flattenedNetworkProfile.NetworkInterfaces is not null && Optional.IsCollectionDefined(_flattenedNetworkProfile.NetworkInterfaces))
+                {
+                    return _flattenedNetworkProfile;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedNetworkProfile = value;
+                _hasFlattenedNetworkProfile = value is not null;
+            }
+        }
 
         /// <summary> OsProfile - describes the update configuration of the operating system. </summary>
         public HciVmOSProfile OSProfile { get; set; }
@@ -53,11 +88,8 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         {
             get
             {
-                if (StorageProfile is null)
-                {
-                    StorageProfile = new StorageProfileUpdate();
-                }
-                return StorageProfile.DataDisks;
+                _flattenedStorageProfile ??= new StorageProfileUpdate();
+                return _flattenedStorageProfile.DataDisks;
             }
         }
 
@@ -66,11 +98,8 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         {
             get
             {
-                if (NetworkProfile is null)
-                {
-                    NetworkProfile = new NetworkProfileUpdate();
-                }
-                return NetworkProfile.NetworkInterfaces;
+                _flattenedNetworkProfile ??= new NetworkProfileUpdate();
+                return _flattenedNetworkProfile.NetworkInterfaces;
             }
         }
     }

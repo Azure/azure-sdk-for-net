@@ -17,6 +17,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> LoadBalancer resource. </summary>
     public partial class LoadBalancerData : NetworkTrackedResourceData
     {
+        private LoadBalancerPropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="LoadBalancerData"/>. </summary>
         public LoadBalancerData()
         {
@@ -43,7 +46,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of load balancer. </summary>
         [WirePath("properties")]
-        internal LoadBalancerPropertiesFormat Properties { get; set; }
+        internal LoadBalancerPropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.FrontendIPConfigurations is not null && Optional.IsCollectionDefined(_flattenedProperties.FrontendIPConfigurations) || _flattenedProperties.BackendAddressPools is not null && Optional.IsCollectionDefined(_flattenedProperties.BackendAddressPools) || _flattenedProperties.LoadBalancingRules is not null && Optional.IsCollectionDefined(_flattenedProperties.LoadBalancingRules) || _flattenedProperties.Probes is not null && Optional.IsCollectionDefined(_flattenedProperties.Probes) || _flattenedProperties.InboundNatRules is not null && Optional.IsCollectionDefined(_flattenedProperties.InboundNatRules) || _flattenedProperties.InboundNatPools is not null && Optional.IsCollectionDefined(_flattenedProperties.InboundNatPools) || _flattenedProperties.OutboundRules is not null && Optional.IsCollectionDefined(_flattenedProperties.OutboundRules)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -63,11 +81,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new LoadBalancerPropertiesFormat();
-                }
-                return Properties.FrontendIPConfigurations;
+                _flattenedProperties ??= new LoadBalancerPropertiesFormat();
+                return _flattenedProperties.FrontendIPConfigurations;
             }
         }
 
@@ -77,11 +92,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new LoadBalancerPropertiesFormat();
-                }
-                return Properties.BackendAddressPools;
+                _flattenedProperties ??= new LoadBalancerPropertiesFormat();
+                return _flattenedProperties.BackendAddressPools;
             }
         }
 
@@ -91,11 +103,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new LoadBalancerPropertiesFormat();
-                }
-                return Properties.LoadBalancingRules;
+                _flattenedProperties ??= new LoadBalancerPropertiesFormat();
+                return _flattenedProperties.LoadBalancingRules;
             }
         }
 
@@ -105,11 +114,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new LoadBalancerPropertiesFormat();
-                }
-                return Properties.Probes;
+                _flattenedProperties ??= new LoadBalancerPropertiesFormat();
+                return _flattenedProperties.Probes;
             }
         }
 
@@ -119,11 +125,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new LoadBalancerPropertiesFormat();
-                }
-                return Properties.InboundNatRules;
+                _flattenedProperties ??= new LoadBalancerPropertiesFormat();
+                return _flattenedProperties.InboundNatRules;
             }
         }
 
@@ -133,11 +136,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new LoadBalancerPropertiesFormat();
-                }
-                return Properties.InboundNatPools;
+                _flattenedProperties ??= new LoadBalancerPropertiesFormat();
+                return _flattenedProperties.InboundNatPools;
             }
         }
 
@@ -147,11 +147,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new LoadBalancerPropertiesFormat();
-                }
-                return Properties.OutboundRules;
+                _flattenedProperties ??= new LoadBalancerPropertiesFormat();
+                return _flattenedProperties.OutboundRules;
             }
         }
 
@@ -185,6 +182,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new LoadBalancerPropertiesFormat();
@@ -203,6 +204,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new LoadBalancerPropertiesFormat();

@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.HybridConnectivity;
 
 namespace Azure.ResourceManager.HybridConnectivity.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.HybridConnectivity.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AwsCloudProfileUpdate _flattenedAwsCloudProfile;
+        private bool _hasFlattenedAwsCloudProfile;
 
         /// <summary> Initializes a new instance of <see cref="PublicCloudConnectorPropertiesPatch"/>. </summary>
         public PublicCloudConnectorPropertiesPatch()
@@ -33,7 +36,22 @@ namespace Azure.ResourceManager.HybridConnectivity.Models
         }
 
         /// <summary> Cloud profile for AWS. </summary>
-        internal AwsCloudProfileUpdate AwsCloudProfile { get; set; }
+        internal AwsCloudProfileUpdate AwsCloudProfile
+        {
+            get
+            {
+                if (_hasFlattenedAwsCloudProfile || _flattenedAwsCloudProfile is not null && _flattenedAwsCloudProfile.ExcludedAccounts is not null && Optional.IsCollectionDefined(_flattenedAwsCloudProfile.ExcludedAccounts))
+                {
+                    return _flattenedAwsCloudProfile;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedAwsCloudProfile = value;
+                _hasFlattenedAwsCloudProfile = value is not null;
+            }
+        }
 
         /// <summary> Cloud profile for GCP. </summary>
         internal GcpCloudProfileUpdate GcpCloudProfile { get; set; }
@@ -43,11 +61,8 @@ namespace Azure.ResourceManager.HybridConnectivity.Models
         {
             get
             {
-                if (AwsCloudProfile is null)
-                {
-                    AwsCloudProfile = new AwsCloudProfileUpdate();
-                }
-                return AwsCloudProfile.ExcludedAccounts;
+                _flattenedAwsCloudProfile ??= new AwsCloudProfileUpdate();
+                return _flattenedAwsCloudProfile.ExcludedAccounts;
             }
         }
 

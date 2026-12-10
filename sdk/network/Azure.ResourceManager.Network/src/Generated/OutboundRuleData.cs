@@ -17,6 +17,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> Outbound rule of the load balancer. </summary>
     public partial class OutboundRuleData : NetworkResourceData
     {
+        private OutboundRulePropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="OutboundRuleData"/>. </summary>
         public OutboundRuleData()
         {
@@ -37,7 +40,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of load balancer outbound rule. </summary>
         [WirePath("properties")]
-        internal OutboundRulePropertiesFormat Properties { get; set; }
+        internal OutboundRulePropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.FrontendIPConfigurations is not null && Optional.IsCollectionDefined(_flattenedProperties.FrontendIPConfigurations))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -53,6 +71,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new OutboundRulePropertiesFormat();
@@ -67,11 +89,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new OutboundRulePropertiesFormat();
-                }
-                return Properties.FrontendIPConfigurations;
+                _flattenedProperties ??= new OutboundRulePropertiesFormat();
+                return _flattenedProperties.FrontendIPConfigurations;
             }
         }
 
@@ -97,6 +116,13 @@ namespace Azure.ResourceManager.Network
             {
                 if (value.HasValue)
                 {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
+                if (value.HasValue)
+                {
                     if (Properties is null)
                     {
                         Properties = new OutboundRulePropertiesFormat();
@@ -116,6 +142,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new OutboundRulePropertiesFormat();
@@ -134,6 +164,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new OutboundRulePropertiesFormat();
@@ -152,6 +186,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new OutboundRulePropertiesFormat();

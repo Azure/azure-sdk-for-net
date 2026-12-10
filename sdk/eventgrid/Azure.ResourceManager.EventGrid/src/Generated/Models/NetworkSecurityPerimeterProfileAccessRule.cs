@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.EventGrid.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private NetworkSecurityPerimeterProfileAccessRuleProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="NetworkSecurityPerimeterProfileAccessRule"/>. </summary>
         public NetworkSecurityPerimeterProfileAccessRule()
@@ -51,7 +53,22 @@ namespace Azure.ResourceManager.EventGrid.Models
 
         /// <summary> NSP access rule properties. </summary>
         [WirePath("properties")]
-        internal NetworkSecurityPerimeterProfileAccessRuleProperties Properties { get; set; }
+        internal NetworkSecurityPerimeterProfileAccessRuleProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.AddressPrefixes is not null && Optional.IsCollectionDefined(_flattenedProperties.AddressPrefixes) || _flattenedProperties.Subscriptions is not null && Optional.IsCollectionDefined(_flattenedProperties.Subscriptions) || _flattenedProperties.NetworkSecurityPerimeters is not null && Optional.IsCollectionDefined(_flattenedProperties.NetworkSecurityPerimeters) || _flattenedProperties.FullyQualifiedDomainNames is not null && Optional.IsCollectionDefined(_flattenedProperties.FullyQualifiedDomainNames) || _flattenedProperties.EmailAddresses is not null && Optional.IsCollectionDefined(_flattenedProperties.EmailAddresses) || _flattenedProperties.PhoneNumbers is not null && Optional.IsCollectionDefined(_flattenedProperties.PhoneNumbers)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> NSP access rule direction. </summary>
         [WirePath("properties.direction")]
@@ -63,6 +80,10 @@ namespace Azure.ResourceManager.EventGrid.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkSecurityPerimeterProfileAccessRuleProperties();
@@ -77,11 +98,8 @@ namespace Azure.ResourceManager.EventGrid.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkSecurityPerimeterProfileAccessRuleProperties();
-                }
-                return Properties.AddressPrefixes;
+                _flattenedProperties ??= new NetworkSecurityPerimeterProfileAccessRuleProperties();
+                return _flattenedProperties.AddressPrefixes;
             }
         }
 
@@ -91,11 +109,8 @@ namespace Azure.ResourceManager.EventGrid.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkSecurityPerimeterProfileAccessRuleProperties();
-                }
-                return Properties.Subscriptions;
+                _flattenedProperties ??= new NetworkSecurityPerimeterProfileAccessRuleProperties();
+                return _flattenedProperties.Subscriptions;
             }
         }
 
@@ -105,11 +120,8 @@ namespace Azure.ResourceManager.EventGrid.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkSecurityPerimeterProfileAccessRuleProperties();
-                }
-                return Properties.NetworkSecurityPerimeters;
+                _flattenedProperties ??= new NetworkSecurityPerimeterProfileAccessRuleProperties();
+                return _flattenedProperties.NetworkSecurityPerimeters;
             }
         }
 
@@ -119,11 +131,8 @@ namespace Azure.ResourceManager.EventGrid.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkSecurityPerimeterProfileAccessRuleProperties();
-                }
-                return Properties.FullyQualifiedDomainNames;
+                _flattenedProperties ??= new NetworkSecurityPerimeterProfileAccessRuleProperties();
+                return _flattenedProperties.FullyQualifiedDomainNames;
             }
         }
 
@@ -133,11 +142,8 @@ namespace Azure.ResourceManager.EventGrid.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkSecurityPerimeterProfileAccessRuleProperties();
-                }
-                return Properties.EmailAddresses;
+                _flattenedProperties ??= new NetworkSecurityPerimeterProfileAccessRuleProperties();
+                return _flattenedProperties.EmailAddresses;
             }
         }
 
@@ -147,11 +153,8 @@ namespace Azure.ResourceManager.EventGrid.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkSecurityPerimeterProfileAccessRuleProperties();
-                }
-                return Properties.PhoneNumbers;
+                _flattenedProperties ??= new NetworkSecurityPerimeterProfileAccessRuleProperties();
+                return _flattenedProperties.PhoneNumbers;
             }
         }
     }

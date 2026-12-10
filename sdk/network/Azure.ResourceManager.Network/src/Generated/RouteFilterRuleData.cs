@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> Route Filter Rule Resource. </summary>
     public partial class RouteFilterRuleData : NetworkResourceData
     {
+        private RouteFilterRulePropertiesFormat _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="RouteFilterRuleData"/>. </summary>
         public RouteFilterRuleData()
         {
@@ -38,7 +41,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the route filter rule. </summary>
         [WirePath("properties")]
-        internal RouteFilterRulePropertiesFormat Properties { get; set; }
+        internal RouteFilterRulePropertiesFormat Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Communities is not null && Optional.IsCollectionDefined(_flattenedProperties.Communities))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Resource location. </summary>
         [WirePath("location")]
@@ -58,6 +76,13 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (value.HasValue)
+                {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
                 if (value.HasValue)
                 {
                     if (Properties is null)
@@ -81,6 +106,13 @@ namespace Azure.ResourceManager.Network
             {
                 if (value.HasValue)
                 {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
+                if (value.HasValue)
+                {
                     if (Properties is null)
                     {
                         Properties = new RouteFilterRulePropertiesFormat();
@@ -96,11 +128,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new RouteFilterRulePropertiesFormat();
-                }
-                return Properties.Communities;
+                _flattenedProperties ??= new RouteFilterRulePropertiesFormat();
+                return _flattenedProperties.Communities;
             }
         }
 

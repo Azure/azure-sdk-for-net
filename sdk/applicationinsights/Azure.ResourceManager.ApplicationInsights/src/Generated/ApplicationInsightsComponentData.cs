@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.ApplicationInsights
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ApplicationInsightsComponentProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ApplicationInsightsComponentData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -60,7 +62,22 @@ namespace Azure.ResourceManager.ApplicationInsights
 
         /// <summary> Properties that define an Application Insights component resource. </summary>
         [WirePath("properties")]
-        internal ApplicationInsightsComponentProperties Properties { get; set; }
+        internal ApplicationInsightsComponentProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.PrivateLinkScopedResources is not null && Optional.IsCollectionDefined(_flattenedProperties.PrivateLinkScopedResources))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The unique ID of your application. This field mirrors the 'Name' field and cannot be changed. </summary>
         [WirePath("properties.ApplicationId")]
@@ -104,6 +121,13 @@ namespace Azure.ResourceManager.ApplicationInsights
             {
                 if (value.HasValue)
                 {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
+                if (value.HasValue)
+                {
                     if (Properties is null)
                     {
                         Properties = new ApplicationInsightsComponentProperties();
@@ -123,6 +147,10 @@ namespace Azure.ResourceManager.ApplicationInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationInsightsComponentProperties();
@@ -141,6 +169,10 @@ namespace Azure.ResourceManager.ApplicationInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationInsightsComponentProperties();
@@ -189,6 +221,10 @@ namespace Azure.ResourceManager.ApplicationInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationInsightsComponentProperties();
@@ -227,6 +263,10 @@ namespace Azure.ResourceManager.ApplicationInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationInsightsComponentProperties();
@@ -255,6 +295,10 @@ namespace Azure.ResourceManager.ApplicationInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationInsightsComponentProperties();
@@ -273,6 +317,10 @@ namespace Azure.ResourceManager.ApplicationInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationInsightsComponentProperties();
@@ -291,6 +339,10 @@ namespace Azure.ResourceManager.ApplicationInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationInsightsComponentProperties();
@@ -309,6 +361,10 @@ namespace Azure.ResourceManager.ApplicationInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationInsightsComponentProperties();
@@ -333,11 +389,8 @@ namespace Azure.ResourceManager.ApplicationInsights
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ApplicationInsightsComponentProperties();
-                }
-                return Properties.PrivateLinkScopedResources;
+                _flattenedProperties ??= new ApplicationInsightsComponentProperties();
+                return _flattenedProperties.PrivateLinkScopedResources;
             }
         }
 
@@ -351,6 +404,10 @@ namespace Azure.ResourceManager.ApplicationInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationInsightsComponentProperties();
@@ -369,6 +426,10 @@ namespace Azure.ResourceManager.ApplicationInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationInsightsComponentProperties();
@@ -387,6 +448,10 @@ namespace Azure.ResourceManager.ApplicationInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationInsightsComponentProperties();
@@ -405,6 +470,10 @@ namespace Azure.ResourceManager.ApplicationInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationInsightsComponentProperties();
@@ -423,6 +492,10 @@ namespace Azure.ResourceManager.ApplicationInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationInsightsComponentProperties();
@@ -441,6 +514,10 @@ namespace Azure.ResourceManager.ApplicationInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationInsightsComponentProperties();
@@ -459,6 +536,10 @@ namespace Azure.ResourceManager.ApplicationInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationInsightsComponentProperties();

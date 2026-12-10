@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> P2SVpnGateway Resource. </summary>
     public partial class P2SVpnGatewayData : NetworkTrackedResourceData
     {
+        private P2SVpnGatewayProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="P2SVpnGatewayData"/>. </summary>
         public P2SVpnGatewayData()
         {
@@ -38,7 +41,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the P2SVpnGateway. </summary>
         [WirePath("properties")]
-        internal P2SVpnGatewayProperties Properties { get; set; }
+        internal P2SVpnGatewayProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.P2SConnectionConfigurations is not null && Optional.IsCollectionDefined(_flattenedProperties.P2SConnectionConfigurations) || _flattenedProperties.CustomDnsServers is not null && Optional.IsCollectionDefined(_flattenedProperties.CustomDnsServers)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -50,11 +68,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new P2SVpnGatewayProperties();
-                }
-                return Properties.P2SConnectionConfigurations;
+                _flattenedProperties ??= new P2SVpnGatewayProperties();
+                return _flattenedProperties.P2SConnectionConfigurations;
             }
         }
 
@@ -78,6 +93,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new P2SVpnGatewayProperties();
@@ -102,11 +121,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new P2SVpnGatewayProperties();
-                }
-                return Properties.CustomDnsServers;
+                _flattenedProperties ??= new P2SVpnGatewayProperties();
+                return _flattenedProperties.CustomDnsServers;
             }
         }
 
@@ -120,6 +136,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new P2SVpnGatewayProperties();
@@ -138,6 +158,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new P2SVpnGatewayProperties();
@@ -156,6 +180,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new P2SVpnGatewayProperties();

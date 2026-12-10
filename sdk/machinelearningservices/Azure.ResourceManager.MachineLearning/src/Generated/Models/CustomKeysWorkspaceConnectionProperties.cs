@@ -21,6 +21,9 @@ namespace Azure.ResourceManager.MachineLearning.Models
     /// </summary>
     public partial class CustomKeysWorkspaceConnectionProperties : MachineLearningWorkspaceConnectionProperties
     {
+        private CustomKeys _flattenedCredentials;
+        private bool _hasFlattenedCredentials;
+
         /// <summary> Initializes a new instance of <see cref="CustomKeysWorkspaceConnectionProperties"/>. </summary>
         public CustomKeysWorkspaceConnectionProperties() : base(ConnectionAuthType.CustomKeys)
         {
@@ -49,7 +52,22 @@ namespace Azure.ResourceManager.MachineLearning.Models
 
         /// <summary> Custom Keys credential object. </summary>
         [WirePath("credentials")]
-        internal CustomKeys Credentials { get; set; }
+        internal CustomKeys Credentials
+        {
+            get
+            {
+                if (_hasFlattenedCredentials || _flattenedCredentials is not null && _flattenedCredentials.Keys is not null && Optional.IsCollectionDefined(_flattenedCredentials.Keys))
+                {
+                    return _flattenedCredentials;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedCredentials = value;
+                _hasFlattenedCredentials = value is not null;
+            }
+        }
 
         /// <summary> Gets the Keys. </summary>
         [WirePath("credentials.keys")]
@@ -57,11 +75,8 @@ namespace Azure.ResourceManager.MachineLearning.Models
         {
             get
             {
-                if (Credentials is null)
-                {
-                    Credentials = new CustomKeys();
-                }
-                return Credentials.Keys;
+                _flattenedCredentials ??= new CustomKeys();
+                return _flattenedCredentials.Keys;
             }
         }
     }

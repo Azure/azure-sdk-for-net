@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.SecurityInsights.Models
     /// <summary> Represents an account entity. </summary>
     public partial class SecurityInsightsAccountEntity : SecurityInsightsEntity
     {
+        private AccountEntityProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="SecurityInsightsAccountEntity"/>. </summary>
         public SecurityInsightsAccountEntity() : base(SecurityInsightsEntityKind.Account)
         {
@@ -36,7 +39,22 @@ namespace Azure.ResourceManager.SecurityInsights.Models
 
         /// <summary> Account entity properties. </summary>
         [WirePath("properties")]
-        internal AccountEntityProperties Properties { get; set; }
+        internal AccountEntityProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.AdditionalData is not null && Optional.IsCollectionDefined(_flattenedProperties.AdditionalData))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A bag of custom fields that should be part of the entity and will be presented to the user. </summary>
         [WirePath("properties.additionalData")]
@@ -44,11 +62,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AccountEntityProperties();
-                }
-                return Properties.AdditionalData;
+                _flattenedProperties ??= new AccountEntityProperties();
+                return _flattenedProperties.AdditionalData;
             }
         }
 

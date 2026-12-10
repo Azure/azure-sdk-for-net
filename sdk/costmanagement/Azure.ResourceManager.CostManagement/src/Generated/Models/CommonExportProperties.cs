@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.CostManagement;
 
 namespace Azure.ResourceManager.CostManagement.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.CostManagement.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ExportExecutionListResult _flattenedRunHistory;
+        private bool _hasFlattenedRunHistory;
 
         /// <summary> Initializes a new instance of <see cref="CommonExportProperties"/>. </summary>
         /// <param name="format"> The format of the export being delivered. </param>
@@ -53,7 +56,22 @@ namespace Azure.ResourceManager.CostManagement.Models
         public ExportDefinition Definition { get; set; }
 
         /// <summary> If requested, has the most recent run history for the export. </summary>
-        internal ExportExecutionListResult RunHistory { get; set; }
+        internal ExportExecutionListResult RunHistory
+        {
+            get
+            {
+                if (_hasFlattenedRunHistory || _flattenedRunHistory is not null && _flattenedRunHistory.Value is not null && Optional.IsCollectionDefined(_flattenedRunHistory.Value))
+                {
+                    return _flattenedRunHistory;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedRunHistory = value;
+                _hasFlattenedRunHistory = value is not null;
+            }
+        }
 
         /// <summary> If set to true, exported data will be partitioned by size and placed in a blob directory together with a manifest file. </summary>
         public bool? PartitionData { get; set; }
@@ -91,11 +109,8 @@ namespace Azure.ResourceManager.CostManagement.Models
         {
             get
             {
-                if (RunHistory is null)
-                {
-                    RunHistory = new ExportExecutionListResult();
-                }
-                return RunHistory.Value;
+                _flattenedRunHistory ??= new ExportExecutionListResult();
+                return _flattenedRunHistory.Value;
             }
         }
     }

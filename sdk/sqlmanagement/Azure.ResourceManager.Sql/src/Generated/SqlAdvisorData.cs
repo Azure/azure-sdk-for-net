@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Sql
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AdvisorProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SqlAdvisorData"/>. </summary>
         public SqlAdvisorData()
@@ -43,7 +45,22 @@ namespace Azure.ResourceManager.Sql
 
         /// <summary> Resource properties. </summary>
         [WirePath("properties")]
-        internal AdvisorProperties Properties { get; set; }
+        internal AdvisorProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.RecommendedActions is not null && Optional.IsCollectionDefined(_flattenedProperties.RecommendedActions))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Resource kind. </summary>
         [WirePath("kind")]
@@ -73,6 +90,13 @@ namespace Azure.ResourceManager.Sql
             }
             set
             {
+                if (value.HasValue)
+                {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
                 if (value.HasValue)
                 {
                     if (Properties is null)
@@ -120,11 +144,8 @@ namespace Azure.ResourceManager.Sql
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AdvisorProperties();
-                }
-                return Properties.RecommendedActions;
+                _flattenedProperties ??= new AdvisorProperties();
+                return _flattenedProperties.RecommendedActions;
             }
         }
     }

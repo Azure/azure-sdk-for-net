@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.Network
     /// <summary> VpnServerConfiguration Resource. </summary>
     public partial class VpnServerConfigurationData : NetworkTrackedResourceData
     {
+        private VpnServerConfigurationProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="VpnServerConfigurationData"/>. </summary>
         public VpnServerConfigurationData()
         {
@@ -38,7 +41,22 @@ namespace Azure.ResourceManager.Network
 
         /// <summary> Properties of the P2SVpnServer configuration. </summary>
         [WirePath("properties")]
-        internal VpnServerConfigurationProperties Properties { get; set; }
+        internal VpnServerConfigurationProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.VpnProtocols is not null && Optional.IsCollectionDefined(_flattenedProperties.VpnProtocols) || _flattenedProperties.VpnAuthenticationTypes is not null && Optional.IsCollectionDefined(_flattenedProperties.VpnAuthenticationTypes) || _flattenedProperties.VpnClientRootCertificates is not null && Optional.IsCollectionDefined(_flattenedProperties.VpnClientRootCertificates) || _flattenedProperties.VpnClientRevokedCertificates is not null && Optional.IsCollectionDefined(_flattenedProperties.VpnClientRevokedCertificates) || _flattenedProperties.RadiusServerRootCertificates is not null && Optional.IsCollectionDefined(_flattenedProperties.RadiusServerRootCertificates) || _flattenedProperties.RadiusClientRootCertificates is not null && Optional.IsCollectionDefined(_flattenedProperties.RadiusClientRootCertificates) || _flattenedProperties.VpnClientIPsecPolicies is not null && Optional.IsCollectionDefined(_flattenedProperties.VpnClientIPsecPolicies) || _flattenedProperties.RadiusServers is not null && Optional.IsCollectionDefined(_flattenedProperties.RadiusServers) || _flattenedProperties.P2SVpnGateways is not null && Optional.IsCollectionDefined(_flattenedProperties.P2SVpnGateways) || _flattenedProperties.ConfigurationPolicyGroups is not null && Optional.IsCollectionDefined(_flattenedProperties.ConfigurationPolicyGroups)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -50,11 +68,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VpnServerConfigurationProperties();
-                }
-                return Properties.VpnProtocols;
+                _flattenedProperties ??= new VpnServerConfigurationProperties();
+                return _flattenedProperties.VpnProtocols;
             }
         }
 
@@ -64,11 +79,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VpnServerConfigurationProperties();
-                }
-                return Properties.VpnAuthenticationTypes;
+                _flattenedProperties ??= new VpnServerConfigurationProperties();
+                return _flattenedProperties.VpnAuthenticationTypes;
             }
         }
 
@@ -78,11 +90,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VpnServerConfigurationProperties();
-                }
-                return Properties.VpnClientRootCertificates;
+                _flattenedProperties ??= new VpnServerConfigurationProperties();
+                return _flattenedProperties.VpnClientRootCertificates;
             }
         }
 
@@ -92,11 +101,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VpnServerConfigurationProperties();
-                }
-                return Properties.VpnClientRevokedCertificates;
+                _flattenedProperties ??= new VpnServerConfigurationProperties();
+                return _flattenedProperties.VpnClientRevokedCertificates;
             }
         }
 
@@ -106,11 +112,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VpnServerConfigurationProperties();
-                }
-                return Properties.RadiusServerRootCertificates;
+                _flattenedProperties ??= new VpnServerConfigurationProperties();
+                return _flattenedProperties.RadiusServerRootCertificates;
             }
         }
 
@@ -120,11 +123,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VpnServerConfigurationProperties();
-                }
-                return Properties.RadiusClientRootCertificates;
+                _flattenedProperties ??= new VpnServerConfigurationProperties();
+                return _flattenedProperties.RadiusClientRootCertificates;
             }
         }
 
@@ -134,11 +134,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VpnServerConfigurationProperties();
-                }
-                return Properties.VpnClientIPsecPolicies;
+                _flattenedProperties ??= new VpnServerConfigurationProperties();
+                return _flattenedProperties.VpnClientIPsecPolicies;
             }
         }
 
@@ -152,6 +149,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VpnServerConfigurationProperties();
@@ -170,6 +171,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VpnServerConfigurationProperties();
@@ -184,11 +189,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VpnServerConfigurationProperties();
-                }
-                return Properties.RadiusServers;
+                _flattenedProperties ??= new VpnServerConfigurationProperties();
+                return _flattenedProperties.RadiusServers;
             }
         }
 
@@ -202,6 +204,10 @@ namespace Azure.ResourceManager.Network
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VpnServerConfigurationProperties();
@@ -226,11 +232,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VpnServerConfigurationProperties();
-                }
-                return Properties.P2SVpnGateways;
+                _flattenedProperties ??= new VpnServerConfigurationProperties();
+                return _flattenedProperties.P2SVpnGateways;
             }
         }
 
@@ -240,11 +243,8 @@ namespace Azure.ResourceManager.Network
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VpnServerConfigurationProperties();
-                }
-                return Properties.ConfigurationPolicyGroups;
+                _flattenedProperties ??= new VpnServerConfigurationProperties();
+                return _flattenedProperties.ConfigurationPolicyGroups;
             }
         }
     }

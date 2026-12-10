@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Sql
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private MaintenanceWindowsProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="MaintenanceWindowsData"/>. </summary>
         public MaintenanceWindowsData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.Sql
 
         /// <summary> Resource properties. </summary>
         [WirePath("properties")]
-        internal MaintenanceWindowsProperties Properties { get; set; }
+        internal MaintenanceWindowsProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.TimeRanges is not null && Optional.IsCollectionDefined(_flattenedProperties.TimeRanges))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Gets the TimeRanges. </summary>
         [WirePath("properties.timeRanges")]
@@ -47,11 +64,8 @@ namespace Azure.ResourceManager.Sql
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MaintenanceWindowsProperties();
-                }
-                return Properties.TimeRanges;
+                _flattenedProperties ??= new MaintenanceWindowsProperties();
+                return _flattenedProperties.TimeRanges;
             }
         }
     }

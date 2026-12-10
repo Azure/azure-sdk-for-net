@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Authorization
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DenyAssignmentProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="DenyAssignmentData"/>. </summary>
         public DenyAssignmentData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.Authorization
 
         /// <summary> Deny assignment properties. </summary>
         [WirePath("properties")]
-        internal DenyAssignmentProperties Properties { get; set; }
+        internal DenyAssignmentProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.DeniedPermissions is not null && Optional.IsCollectionDefined(_flattenedProperties.DeniedPermissions) || _flattenedProperties.DeniedPrincipals is not null && Optional.IsCollectionDefined(_flattenedProperties.DeniedPrincipals) || _flattenedProperties.ExcludedPrincipals is not null && Optional.IsCollectionDefined(_flattenedProperties.ExcludedPrincipals)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The display name of the deny assignment. </summary>
         [WirePath("properties.denyAssignmentName")]
@@ -51,6 +68,10 @@ namespace Azure.ResourceManager.Authorization
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DenyAssignmentProperties();
@@ -69,6 +90,10 @@ namespace Azure.ResourceManager.Authorization
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DenyAssignmentProperties();
@@ -83,11 +108,8 @@ namespace Azure.ResourceManager.Authorization
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DenyAssignmentProperties();
-                }
-                return Properties.DeniedPermissions;
+                _flattenedProperties ??= new DenyAssignmentProperties();
+                return _flattenedProperties.DeniedPermissions;
             }
         }
 
@@ -111,6 +133,10 @@ namespace Azure.ResourceManager.Authorization
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DenyAssignmentProperties();
@@ -125,11 +151,8 @@ namespace Azure.ResourceManager.Authorization
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DenyAssignmentProperties();
-                }
-                return Properties.DeniedPrincipals;
+                _flattenedProperties ??= new DenyAssignmentProperties();
+                return _flattenedProperties.DeniedPrincipals;
             }
         }
 
@@ -139,11 +162,8 @@ namespace Azure.ResourceManager.Authorization
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DenyAssignmentProperties();
-                }
-                return Properties.ExcludedPrincipals;
+                _flattenedProperties ??= new DenyAssignmentProperties();
+                return _flattenedProperties.ExcludedPrincipals;
             }
         }
 
@@ -157,6 +177,10 @@ namespace Azure.ResourceManager.Authorization
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DenyAssignmentProperties();
@@ -175,6 +199,10 @@ namespace Azure.ResourceManager.Authorization
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DenyAssignmentProperties();
@@ -193,6 +221,10 @@ namespace Azure.ResourceManager.Authorization
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DenyAssignmentProperties();
@@ -211,6 +243,10 @@ namespace Azure.ResourceManager.Authorization
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DenyAssignmentProperties();

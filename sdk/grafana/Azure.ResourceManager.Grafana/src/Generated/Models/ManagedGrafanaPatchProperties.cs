@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.Grafana.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private GrafanaIntegrations _flattenedGrafanaIntegrations;
+        private bool _hasFlattenedGrafanaIntegrations;
 
         /// <summary> Initializes a new instance of <see cref="ManagedGrafanaPatchProperties"/>. </summary>
         public ManagedGrafanaPatchProperties()
@@ -66,7 +68,22 @@ namespace Azure.ResourceManager.Grafana.Models
         public GrafanaPublicNetworkAccess? PublicNetworkAccess { get; set; }
 
         /// <summary> GrafanaIntegrations is a bundled observability experience (e.g. pre-configured data source, tailored Grafana dashboards, alerting defaults) for common monitoring scenarios. </summary>
-        internal GrafanaIntegrations GrafanaIntegrations { get; set; }
+        internal GrafanaIntegrations GrafanaIntegrations
+        {
+            get
+            {
+                if (_hasFlattenedGrafanaIntegrations || _flattenedGrafanaIntegrations is not null && _flattenedGrafanaIntegrations.MonitorWorkspaceIntegrations is not null && Optional.IsCollectionDefined(_flattenedGrafanaIntegrations.MonitorWorkspaceIntegrations))
+                {
+                    return _flattenedGrafanaIntegrations;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedGrafanaIntegrations = value;
+                _hasFlattenedGrafanaIntegrations = value is not null;
+            }
+        }
 
         /// <summary> Enterprise settings of a Grafana instance. </summary>
         public EnterpriseConfigurations EnterpriseConfigurations { get; set; }
@@ -85,11 +102,8 @@ namespace Azure.ResourceManager.Grafana.Models
         {
             get
             {
-                if (GrafanaIntegrations is null)
-                {
-                    GrafanaIntegrations = new GrafanaIntegrations();
-                }
-                return GrafanaIntegrations.MonitorWorkspaceIntegrations;
+                _flattenedGrafanaIntegrations ??= new GrafanaIntegrations();
+                return _flattenedGrafanaIntegrations.MonitorWorkspaceIntegrations;
             }
         }
     }
