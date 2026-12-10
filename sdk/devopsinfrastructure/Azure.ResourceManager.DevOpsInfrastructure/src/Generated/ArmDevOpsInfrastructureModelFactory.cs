@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using Azure.Core;
 using Azure.ResourceManager.DevOpsInfrastructure;
@@ -67,7 +68,7 @@ namespace Azure.ResourceManager.DevOpsInfrastructure.Models
 
         /// <summary>
         /// Defines the organization in which the pool will be used.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.DevOpsGitHubOrganizationProfile"/> and <see cref="Models.DevOpsAzureOrganizationProfile"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.DevOpsAzureOrganizationProfile"/> and <see cref="Models.DevOpsGitHubOrganizationProfile"/>.
         /// </summary>
         /// <param name="kind"> Discriminator property for DevOpsOrganizationProfile. </param>
         /// <returns> A new <see cref="Models.DevOpsOrganizationProfile"/> instance for mocking. </returns>
@@ -83,7 +84,7 @@ namespace Azure.ResourceManager.DevOpsInfrastructure.Models
         {
             organizations ??= new ChangeTrackingList<DevOpsGitHubOrganization>();
 
-            return new DevOpsGitHubOrganizationProfile(default, default, (organizations ?? new ChangeTrackingList<DevOpsGitHubOrganization>()).ToList());
+            return new DevOpsGitHubOrganizationProfile("GitHub", default, (organizations ?? new ChangeTrackingList<DevOpsGitHubOrganization>()).ToList());
         }
 
         /// <summary> Defines a GitHub organization. </summary>
@@ -98,15 +99,24 @@ namespace Azure.ResourceManager.DevOpsInfrastructure.Models
         }
 
         /// <summary> Azure DevOps organization profile. </summary>
+        /// <param name="description"> An extra description to add to the Azure DevOps pool. </param>
+        /// <param name="updateDescription"> Determines whether the service updates the Azure DevOps pool description. </param>
         /// <param name="organizations"> The list of Azure DevOps organizations the pool should be present in. </param>
         /// <param name="permissionProfile"> The type of permission which determines which accounts are admins on the Azure DevOps pool. </param>
         /// <param name="alias"> An alias to reference the Azure DevOps pool name. </param>
         /// <returns> A new <see cref="Models.DevOpsAzureOrganizationProfile"/> instance for mocking. </returns>
-        public static DevOpsAzureOrganizationProfile DevOpsAzureOrganizationProfile(IEnumerable<DevOpsOrganization> organizations = default, DevOpsAzurePermissionProfile permissionProfile = default, string @alias = default)
+        public static DevOpsAzureOrganizationProfile DevOpsAzureOrganizationProfile(string description = default, bool? updateDescription = default, IEnumerable<DevOpsOrganization> organizations = default, DevOpsAzurePermissionProfile permissionProfile = default, string @alias = default)
         {
             organizations ??= new ChangeTrackingList<DevOpsOrganization>();
 
-            return new DevOpsAzureOrganizationProfile(default, default, (organizations ?? new ChangeTrackingList<DevOpsOrganization>()).ToList(), permissionProfile, @alias);
+            return new DevOpsAzureOrganizationProfile(
+                "AzureDevOps",
+                default,
+                description,
+                updateDescription,
+                (organizations ?? new ChangeTrackingList<DevOpsOrganization>()).ToList(),
+                permissionProfile,
+                @alias);
         }
 
         /// <summary> Defines an Azure DevOps organization. </summary>
@@ -144,7 +154,7 @@ namespace Azure.ResourceManager.DevOpsInfrastructure.Models
 
         /// <summary>
         /// The agent profile of the machines in the pool.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.DevOpsStatelessAgentProfile"/> and <see cref="Models.DevOpsStateful"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.DevOpsStateful"/> and <see cref="Models.DevOpsStatelessAgentProfile"/>.
         /// </summary>
         /// <param name="kind"> Discriminator property for DevOpsPoolAgentProfile. </param>
         /// <param name="resourcePredictions"> Defines pool buffer/stand-by agents. </param>
@@ -164,20 +174,20 @@ namespace Azure.ResourceManager.DevOpsInfrastructure.Models
 
         /// <summary>
         /// Determines how the stand-by scheme should be provided.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.ManualResourcePredictionsProfile"/> and <see cref="Models.AutomaticResourcePredictionsProfile"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.AutomaticResourcePredictionsProfile"/> and <see cref="Models.ManualResourcePredictionsProfile"/>.
         /// </summary>
         /// <param name="kind"> Determines how the stand-by scheme should be provided. </param>
         /// <returns> A new <see cref="Models.ResourcePredictionsProfile"/> instance for mocking. </returns>
         public static ResourcePredictionsProfile ResourcePredictionsProfile(string kind = default)
         {
-            return new UnknownResourcePredictionsProfile(default, default);
+            return new UnknownResourcePredictionsProfile(kind is null ? default : new ResourcePredictionsProfileType(kind), default);
         }
 
         /// <summary> Customer provides the stand-by agent scheme. </summary>
         /// <returns> A new <see cref="Models.ManualResourcePredictionsProfile"/> instance for mocking. </returns>
         public static ManualResourcePredictionsProfile ManualResourcePredictionsProfile()
         {
-            return new ManualResourcePredictionsProfile(default, default);
+            return new ManualResourcePredictionsProfile(ResourcePredictionsProfileType.Manual, default);
         }
 
         /// <summary> The stand-by agent scheme is determined based on historical demand. </summary>
@@ -185,7 +195,7 @@ namespace Azure.ResourceManager.DevOpsInfrastructure.Models
         /// <returns> A new <see cref="Models.AutomaticResourcePredictionsProfile"/> instance for mocking. </returns>
         public static AutomaticResourcePredictionsProfile AutomaticResourcePredictionsProfile(PredictionPreference? predictionPreference = default)
         {
-            return new AutomaticResourcePredictionsProfile(default, default, predictionPreference);
+            return new AutomaticResourcePredictionsProfile(ResourcePredictionsProfileType.Automatic, default, predictionPreference);
         }
 
         /// <summary> Stateless profile meaning that the machines will be cleaned up after running a job. </summary>
@@ -194,7 +204,7 @@ namespace Azure.ResourceManager.DevOpsInfrastructure.Models
         /// <returns> A new <see cref="Models.DevOpsStatelessAgentProfile"/> instance for mocking. </returns>
         public static DevOpsStatelessAgentProfile DevOpsStatelessAgentProfile(ResourcePredictions resourcePredictions = default, ResourcePredictionsProfile resourcePredictionsProfile = default)
         {
-            return new DevOpsStatelessAgentProfile(default, resourcePredictions, resourcePredictionsProfile, default);
+            return new DevOpsStatelessAgentProfile("Stateless", resourcePredictions, resourcePredictionsProfile, default);
         }
 
         /// <summary> Stateful profile meaning that the machines will be returned to the pool after running a job. </summary>
@@ -206,7 +216,7 @@ namespace Azure.ResourceManager.DevOpsInfrastructure.Models
         public static DevOpsStateful DevOpsStateful(ResourcePredictions resourcePredictions = default, ResourcePredictionsProfile resourcePredictionsProfile = default, string maxAgentLifetime = default, string gracePeriodTimeSpan = default)
         {
             return new DevOpsStateful(
-                default,
+                "Stateful",
                 resourcePredictions,
                 resourcePredictionsProfile,
                 default,
@@ -225,24 +235,46 @@ namespace Azure.ResourceManager.DevOpsInfrastructure.Models
             return new UnknownDevOpsFabricProfile(kind, default);
         }
 
-        /// <param name="skuName"> The Azure SKU name of the machines in the pool. </param>
+        /// <summary> The agents will run on Virtual Machine Scale Sets. </summary>
+        /// <param name="sku"> The Azure SKU of the machines in the pool. </param>
         /// <param name="images"> The VM images of the machines in the pool. </param>
         /// <param name="osProfile"> The OS profile of the machines in the pool. </param>
         /// <param name="storageProfile"> The storage profile of the machines in the pool. </param>
         /// <param name="networkProfile"> The network profile of the machines in the pool. </param>
         /// <returns> A new <see cref="Models.DevOpsVmssFabricProfile"/> instance for mocking. </returns>
-        public static DevOpsVmssFabricProfile DevOpsVmssFabricProfile(string skuName = default, IEnumerable<DevOpsPoolVmImage> images = default, DevOpsOSProfile osProfile = default, DevOpsStorageProfile storageProfile = default, DevOpsNetworkProfile networkProfile = default)
+        public static DevOpsVmssFabricProfile DevOpsVmssFabricProfile(DevOpsAzureSku sku = default, IEnumerable<DevOpsPoolVmImage> images = default, DevOpsOSProfile osProfile = default, DevOpsStorageProfile storageProfile = default, DevOpsNetworkProfile networkProfile = default)
         {
             images ??= new ChangeTrackingList<DevOpsPoolVmImage>();
 
             return new DevOpsVmssFabricProfile(
+                "Vmss",
                 default,
-                default,
-                skuName is null ? default : new DevOpsAzureSku(skuName, default),
+                sku,
                 (images ?? new ChangeTrackingList<DevOpsPoolVmImage>()).ToList(),
                 osProfile,
                 storageProfile,
                 networkProfile);
+        }
+
+        /// <summary> The Azure SKU of the machines in the pool. </summary>
+        /// <param name="name"> The Azure SKU name of the machines in the pool. </param>
+        /// <param name="windowsNvmeDrive"> The drive letter for the NVMe striped volume on Windows (e.g., 'N'). Defaults to 'N' when not specified. </param>
+        /// <param name="linuxNvmePath"> The mount path for the NVMe striped volume on Linux (e.g., '/mnt/azure_nvme_temp'). Defaults to '/mnt/azure_nvme_temp' when not specified. </param>
+        /// <param name="vmSizes"> Specifies VM sizes for instance-mix allocation. </param>
+        /// <returns> A new <see cref="Models.DevOpsAzureSku"/> instance for mocking. </returns>
+        public static DevOpsAzureSku DevOpsAzureSku(string name = default, string windowsNvmeDrive = default, string linuxNvmePath = default, IEnumerable<DevOpsVmSize> vmSizes = default)
+        {
+            vmSizes ??= new ChangeTrackingList<DevOpsVmSize>();
+
+            return new DevOpsAzureSku(name, windowsNvmeDrive, linuxNvmePath, (vmSizes ?? new ChangeTrackingList<DevOpsVmSize>()).ToList(), default);
+        }
+
+        /// <summary> Specifies the VM Size. </summary>
+        /// <param name="name"> Specifies the name of the VM Size. </param>
+        /// <returns> A new <see cref="Models.DevOpsVmSize"/> instance for mocking. </returns>
+        public static DevOpsVmSize DevOpsVmSize(string name = default)
+        {
+            return new DevOpsVmSize(name, default);
         }
 
         /// <summary> The VM image of the machines in the pool. </summary>
@@ -252,8 +284,12 @@ namespace Azure.ResourceManager.DevOpsInfrastructure.Models
         /// <param name="buffer"> The percentage of the buffer to be allocated to this image. </param>
         /// <param name="ephemeralType"> The ephemeral type of the image. </param>
         /// <param name="isEphemeral"> Read only. Determines if the image is ephemeral. </param>
+        /// <param name="provisioningScriptStorageAccountResourceId"> The ARM resource ID of the storage account hosting provisioning scripts for this image. </param>
+        /// <param name="provisioningScriptManagedIdentityClientId"> The managed identity client ID used to access provisioning script content for this image. </param>
+        /// <param name="provisioningScriptShouldRestart"> Determines whether the machine should be restarted after provisioning script execution for this image. </param>
+        /// <param name="provisioningScriptEntryPoint"> The provisioning script entry point for this image. </param>
         /// <returns> A new <see cref="Models.DevOpsPoolVmImage"/> instance for mocking. </returns>
-        public static DevOpsPoolVmImage DevOpsPoolVmImage(string resourceId = default, string wellKnownImageName = default, IEnumerable<string> aliases = default, string buffer = default, DevOpsEphemeralType? ephemeralType = default, bool? isEphemeral = default)
+        public static DevOpsPoolVmImage DevOpsPoolVmImage(string resourceId = default, string wellKnownImageName = default, IEnumerable<string> aliases = default, string buffer = default, DevOpsEphemeralType? ephemeralType = default, bool? isEphemeral = default, ResourceIdentifier provisioningScriptStorageAccountResourceId = default, string provisioningScriptManagedIdentityClientId = default, bool? provisioningScriptShouldRestart = default, string provisioningScriptEntryPoint = default)
         {
             aliases ??= new ChangeTrackingList<string>();
 
@@ -264,6 +300,10 @@ namespace Azure.ResourceManager.DevOpsInfrastructure.Models
                 buffer,
                 ephemeralType,
                 isEphemeral,
+                provisioningScriptStorageAccountResourceId,
+                provisioningScriptManagedIdentityClientId,
+                provisioningScriptShouldRestart,
+                provisioningScriptEntryPoint,
                 default);
         }
 
@@ -561,6 +601,69 @@ namespace Azure.ResourceManager.DevOpsInfrastructure.Models
                 resourceType,
                 systemData,
                 imageVersion is null ? default : new ImageVersionProperties(imageVersion, default),
+                default);
+        }
+
+        /// <summary> Azure DevOps organization profile. </summary>
+        /// <param name="organizations"> The list of Azure DevOps organizations the pool should be present in. </param>
+        /// <param name="permissionProfile"> The type of permission which determines which accounts are admins on the Azure DevOps pool. </param>
+        /// <param name="alias"> An alias to reference the Azure DevOps pool name. </param>
+        /// <returns> A new <see cref="Models.DevOpsAzureOrganizationProfile"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DevOpsAzureOrganizationProfile DevOpsAzureOrganizationProfile(IEnumerable<DevOpsOrganization> organizations, DevOpsAzurePermissionProfile permissionProfile, string @alias)
+        {
+            return new DevOpsAzureOrganizationProfile(
+                "AzureDevOps",
+                default,
+                default,
+                default,
+                (organizations ?? new ChangeTrackingList<DevOpsOrganization>()).ToList(),
+                permissionProfile,
+                @alias);
+        }
+
+        /// <summary> The agents will run on Virtual Machine Scale Sets. </summary>
+        /// <param name="skuName"> The Azure SKU name of the machines in the pool. </param>
+        /// <param name="images"> The VM images of the machines in the pool. </param>
+        /// <param name="osProfile"> The OS profile of the machines in the pool. </param>
+        /// <param name="storageProfile"> The storage profile of the machines in the pool. </param>
+        /// <param name="networkProfile"> The network profile of the machines in the pool. </param>
+        /// <returns> A new <see cref="Models.DevOpsVmssFabricProfile"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DevOpsVmssFabricProfile DevOpsVmssFabricProfile(string skuName, IEnumerable<DevOpsPoolVmImage> images, DevOpsOSProfile osProfile, DevOpsStorageProfile storageProfile, DevOpsNetworkProfile networkProfile)
+        {
+            return new DevOpsVmssFabricProfile(
+                "Vmss",
+                default,
+                skuName is null ? default : new DevOpsAzureSku(skuName, default, default, default, default),
+                (images ?? new ChangeTrackingList<DevOpsPoolVmImage>()).ToList(),
+                osProfile,
+                storageProfile,
+                networkProfile);
+        }
+
+        /// <summary> The VM image of the machines in the pool. </summary>
+        /// <param name="resourceId"> The resource id of the image. </param>
+        /// <param name="wellKnownImageName"> The image to use from a well-known set of images made available to customers. </param>
+        /// <param name="aliases"> List of aliases to reference the image by. </param>
+        /// <param name="buffer"> The percentage of the buffer to be allocated to this image. </param>
+        /// <param name="ephemeralType"> The ephemeral type of the image. </param>
+        /// <param name="isEphemeral"> Read only. Determines if the image is ephemeral. </param>
+        /// <returns> A new <see cref="Models.DevOpsPoolVmImage"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DevOpsPoolVmImage DevOpsPoolVmImage(string resourceId, string wellKnownImageName, IEnumerable<string> aliases, string buffer, DevOpsEphemeralType? ephemeralType, bool? isEphemeral)
+        {
+            return new DevOpsPoolVmImage(
+                resourceId,
+                wellKnownImageName,
+                (aliases ?? new ChangeTrackingList<string>()).ToList(),
+                buffer,
+                ephemeralType,
+                isEphemeral,
+                default,
+                default,
+                default,
+                default,
                 default);
         }
     }

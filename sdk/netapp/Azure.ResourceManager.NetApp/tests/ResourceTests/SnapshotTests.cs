@@ -138,8 +138,15 @@ namespace Azure.ResourceManager.NetApp.Tests
                 else if (snapshot.Id.Name.Equals(snapshotName2))
                     snapshotResource4 = snapshot;
             }
-            snapshotResource3.Should().BeEquivalentTo(snapshotGetResource1, options => options.IncludingAllDeclaredProperties());
-            snapshotResource4.Should().BeEquivalentTo(snapshotGetResource2, options => options.IncludingAllDeclaredProperties());
+            // Background snapshot processing can update modification metadata between GET and LIST.
+            snapshotResource3.Should().BeEquivalentTo(snapshotGetResource1, options => options.IncludingAllDeclaredProperties()
+                .Excluding(snapshot => snapshot.Data.SystemData.LastModifiedBy)
+                .Excluding(snapshot => snapshot.Data.SystemData.LastModifiedByType)
+                .Excluding(snapshot => snapshot.Data.SystemData.LastModifiedOn));
+            snapshotResource4.Should().BeEquivalentTo(snapshotGetResource2, options => options.IncludingAllDeclaredProperties()
+                .Excluding(snapshot => snapshot.Data.SystemData.LastModifiedBy)
+                .Excluding(snapshot => snapshot.Data.SystemData.LastModifiedByType)
+                .Excluding(snapshot => snapshot.Data.SystemData.LastModifiedOn));
             await LiveDelay(20000);
             //Check deletion
             await snapshotResource2.DeleteAsync(WaitUntil.Completed);
@@ -175,6 +182,14 @@ namespace Azure.ResourceManager.NetApp.Tests
             NetAppVolumeResource newVolumeResource2 = await _volumeCollection.GetAsync(newVolumeName);
             Assert.IsNotNull(newVolumeResource2);
             Assert.AreEqual(newVolumeName, newVolumeResource2.Id.Name.Split('/').Last());
+            // Provisioning can succeed before cloning releases the source snapshot.
+            for (int attempt = 0; attempt < 20 && newVolumeResource2.Data.CloneProgress is < 100; attempt++)
+            {
+                await LiveDelay(60000);
+                newVolumeResource2 = await newVolumeResource2.GetAsync();
+            }
+            Assert.That(newVolumeResource2.Data.CloneProgress, Is.Null.Or.EqualTo(100),
+                "Cloning must complete before the source snapshot can be deleted during cleanup.");
             //check if exists
             RequestFailedException exception = Assert.ThrowsAsync<RequestFailedException>(async () => { await _snapshotCollection.GetAsync(snapshotName + "1"); });
             Assert.AreEqual(404, exception.Status);

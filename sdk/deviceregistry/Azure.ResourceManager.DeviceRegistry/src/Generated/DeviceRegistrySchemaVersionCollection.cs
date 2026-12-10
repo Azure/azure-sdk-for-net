@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.DeviceRegistry
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DeviceRegistrySchemaVersionData, DeviceRegistrySchemaVersionResource>(new SchemaVersionsGetBySchemaAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DeviceRegistrySchemaVersionData, DeviceRegistrySchemaVersionResource>(new SchemaVersions.GetBySchemaAsyncCollectionResultOfT(
                 _schemaVersionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -322,7 +322,7 @@ namespace Azure.ResourceManager.DeviceRegistry
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DeviceRegistrySchemaVersionData, DeviceRegistrySchemaVersionResource>(new SchemaVersionsGetBySchemaCollectionResultOfT(
+            return new PageableWrapper<DeviceRegistrySchemaVersionData, DeviceRegistrySchemaVersionResource>(new SchemaVersions.GetBySchemaCollectionResultOfT(
                 _schemaVersionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

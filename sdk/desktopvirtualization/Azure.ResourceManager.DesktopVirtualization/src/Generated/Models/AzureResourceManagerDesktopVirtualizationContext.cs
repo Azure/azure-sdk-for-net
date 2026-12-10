@@ -62,7 +62,6 @@ namespace Azure.ResourceManager.DesktopVirtualization
     [ModelReaderWriterBuildable(typeof(DesktopVirtualizationPrivateLinkResourceListResult))]
     [ModelReaderWriterBuildable(typeof(DesktopVirtualizationPrivateLinkResourceProperties))]
     [ModelReaderWriterBuildable(typeof(DesktopVirtualizationPrivateLinkServiceConnectionState))]
-    [ModelReaderWriterBuildable(typeof(DesktopVirtualizationRegistrationTokenList))]
     [ModelReaderWriterBuildable(typeof(DesktopVirtualizationRegistrationTokenMinimal))]
     [ModelReaderWriterBuildable(typeof(DesktopVirtualizationSecurityInfoPatchProperties))]
     [ModelReaderWriterBuildable(typeof(DesktopVirtualizationSecurityInfoProperties))]

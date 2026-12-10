@@ -64,8 +64,8 @@ public sealed class DistributedTracingProtocolTests : IDisposable
         public TestableActivitySource(string? name) : base(name) { }
     }
 
-    private async IAsyncEnumerable<Azure.AI.AgentServer.Responses.Models.ResponseStreamEvent> CaptureAndYieldDefault(
-        Azure.AI.AgentServer.Responses.Models.CreateResponse request,
+    private async IAsyncEnumerable<ResponseStreamEvent> CaptureAndYieldDefault(
+        CreateResponse request,
         ResponseContext context,
         [System.Runtime.CompilerServices.EnumeratorCancellation] CancellationToken ct)
     {
@@ -75,15 +75,16 @@ public sealed class DistributedTracingProtocolTests : IDisposable
         {
             foreach (var baggage in activity.Baggage)
             {
-                _capturedBaggage[baggage.Key] = baggage.Value;
+                // Activity.Baggage enumerates newest first; keep the effective value for duplicate keys.
+                _capturedBaggage.TryAdd(baggage.Key, baggage.Value);
             }
         }
 
         // Yield default lifecycle
-        var response = new Azure.AI.AgentServer.Responses.Models.ResponseObject(context.ResponseId, request.Model ?? "test-model");
-        yield return new Azure.AI.AgentServer.Responses.Models.ResponseCreatedEvent(0, response);
+        var response = new ResponseObject { Id = context.ResponseId, Model = request.Model ?? "test-model" };
+        yield return new ResponseCreatedEvent { SequenceNumber = (int)(0), Response = response };
         response.SetCompleted();
-        yield return new Azure.AI.AgentServer.Responses.Models.ResponseCompletedEvent(0, response);
+        yield return new ResponseCompletedEvent { SequenceNumber = (int)(0), Response = response };
     }
 
     // --- US3: Baggage (T018-T020) ---
@@ -113,6 +114,22 @@ public sealed class DistributedTracingProtocolTests : IDisposable
 
         Assert.That(_capturedBaggage[ResponsesTracingConstants.Baggage.ConversationId], Is.EqualTo("conv_xyz"));
         // Agent baggage no longer set (short-key baggage removed)
+    }
+
+    [Test]
+    public async Task Baggage_InboundConversationId_IsPreserved()
+    {
+        var request = new HttpRequestMessage(HttpMethod.Post, "/responses")
+        {
+            Content = new StringContent(
+                JsonSerializer.Serialize(new { model = "test", conversation = "conv_agent" }),
+                System.Text.Encoding.UTF8, "application/json")
+        };
+        request.Headers.Add("traceparent", "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01");
+        request.Headers.Add("baggage", $"{ResponsesTracingConstants.Baggage.ConversationId}=conv_workflow");
+        await _client.SendAsync(request);
+
+        Assert.That(_capturedBaggage[ResponsesTracingConstants.Baggage.ConversationId], Is.EqualTo("conv_workflow"));
     }
 
     [Test]

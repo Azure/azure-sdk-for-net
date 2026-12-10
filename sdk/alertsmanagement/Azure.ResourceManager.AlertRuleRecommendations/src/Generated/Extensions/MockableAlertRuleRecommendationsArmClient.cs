@@ -67,7 +67,7 @@ namespace Azure.ResourceManager.AlertRuleRecommendations.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AlertRuleRecommendationsOperationGroupGetAlertRuleRecommendationsAsyncCollectionResultOfT(AlertRuleRecommendationsOperationGroupRestClient, scope.ToString(), context, "MockableAlertRuleRecommendationsArmClient.GetAlertRuleRecommendations");
+            return new AlertRuleRecommendationsOperationGroup.GetAlertRuleRecommendationsAsyncCollectionResultOfT(AlertRuleRecommendationsOperationGroupRestClient, scope.ToString(), context, "MockableAlertRuleRecommendationsArmClient.GetAlertRuleRecommendations");
         }
 
         /// <summary>
@@ -99,7 +99,7 @@ namespace Azure.ResourceManager.AlertRuleRecommendations.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AlertRuleRecommendationsOperationGroupGetAlertRuleRecommendationsCollectionResultOfT(AlertRuleRecommendationsOperationGroupRestClient, scope.ToString(), context, "MockableAlertRuleRecommendationsArmClient.GetAlertRuleRecommendations");
+            return new AlertRuleRecommendationsOperationGroup.GetAlertRuleRecommendationsCollectionResultOfT(AlertRuleRecommendationsOperationGroupRestClient, scope.ToString(), context, "MockableAlertRuleRecommendationsArmClient.GetAlertRuleRecommendations");
         }
     }
 }

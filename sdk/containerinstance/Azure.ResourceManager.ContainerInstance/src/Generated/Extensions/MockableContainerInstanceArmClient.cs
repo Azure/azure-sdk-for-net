@@ -36,14 +36,13 @@ namespace Azure.ResourceManager.ContainerInstance.Mocking
 
         private ClientDiagnostics SubnetServiceAssociationLinkClientDiagnostics => _subnetServiceAssociationLinkClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.ContainerInstance.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private SubnetServiceAssociationLink SubnetServiceAssociationLinkRestClient => _subnetServiceAssociationLinkRestClient ??= new SubnetServiceAssociationLink(SubnetServiceAssociationLinkClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2025-09-01");
+        private SubnetServiceAssociationLink SubnetServiceAssociationLinkRestClient => _subnetServiceAssociationLinkRestClient ??= new SubnetServiceAssociationLink(SubnetServiceAssociationLinkClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-07-01");
 
         /// <summary> Gets an object representing a <see cref="ContainerGroupResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <returns> Returns a <see cref="ContainerGroupResource"/> object. </returns>
         public virtual ContainerGroupResource GetContainerGroupResource(ResourceIdentifier id)
         {
-            ContainerGroupResource.ValidateResourceId(id);
             return new ContainerGroupResource(Client, id);
         }
 
@@ -52,7 +51,6 @@ namespace Azure.ResourceManager.ContainerInstance.Mocking
         /// <returns> Returns a <see cref="NGroupResource"/> object. </returns>
         public virtual NGroupResource GetNGroupResource(ResourceIdentifier id)
         {
-            NGroupResource.ValidateResourceId(id);
             return new NGroupResource(Client, id);
         }
 
@@ -61,7 +59,6 @@ namespace Azure.ResourceManager.ContainerInstance.Mocking
         /// <returns> Returns a <see cref="ContainerGroupProfileRevisionResource"/> object. </returns>
         public virtual ContainerGroupProfileRevisionResource GetContainerGroupProfileRevisionResource(ResourceIdentifier id)
         {
-            ContainerGroupProfileRevisionResource.ValidateResourceId(id);
             return new ContainerGroupProfileRevisionResource(Client, id);
         }
 
@@ -70,8 +67,15 @@ namespace Azure.ResourceManager.ContainerInstance.Mocking
         /// <returns> Returns a <see cref="ContainerGroupProfileResource"/> object. </returns>
         public virtual ContainerGroupProfileResource GetContainerGroupProfileResource(ResourceIdentifier id)
         {
-            ContainerGroupProfileResource.ValidateResourceId(id);
             return new ContainerGroupProfileResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="ContainerGroupSandboxResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="ContainerGroupSandboxResource"/> object. </returns>
+        public virtual ContainerGroupSandboxResource GetContainerGroupSandboxResource(ResourceIdentifier id)
+        {
+            return new ContainerGroupSandboxResource(Client, id);
         }
 
         /// <summary>
@@ -87,7 +91,7 @@ namespace Azure.ResourceManager.ContainerInstance.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-09-01. </description>
+        /// <description> 2026-07-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -136,7 +140,7 @@ namespace Azure.ResourceManager.ContainerInstance.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-09-01. </description>
+        /// <description> 2026-07-01. </description>
         /// </item>
         /// </list>
         /// </summary>

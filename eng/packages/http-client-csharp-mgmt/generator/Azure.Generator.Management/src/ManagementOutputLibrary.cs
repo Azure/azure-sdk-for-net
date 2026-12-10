@@ -42,8 +42,15 @@ namespace Azure.Generator.Management
         private CodeGenTagPatchHookAttributeDefinition? _codeGenTagPatchHookAttributeProvider;
         internal CustomCodeAttributeDefinition CodeGenTagPatchHookAttributeDefinition => _codeGenTagPatchHookAttributeProvider ??= new CodeGenTagPatchHookAttributeDefinition();
 
+        private ManagementModelReaderWriterContextDefinition? _modelReaderWriterContext;
+        internal ManagementModelReaderWriterContextDefinition ModelReaderWriterContext => _modelReaderWriterContext ??= new ManagementModelReaderWriterContextDefinition();
+
         private CSharpType? _modelReaderWriterContextType;
-        internal CSharpType ModelReaderWriterContextType => _modelReaderWriterContextType ??= new ModelReaderWriterContextDefinition().Type;
+        internal CSharpType ModelReaderWriterContextType => _modelReaderWriterContextType ??= ModelReaderWriterContext.Type;
+
+        private readonly HashSet<ModelProvider> _flattenedModels = new();
+        internal IReadOnlyCollection<ModelProvider> FlattenedModels => _flattenedModels;
+        internal void RegisterFlattenedModel(ModelProvider model) => _flattenedModels.Add(model);
 
         private IReadOnlyDictionary<RequestPathPattern, ResourceClientProvider>? _resourcesByIdDict;
         private IReadOnlyList<ResourceClientProvider>? _resources;
@@ -53,7 +60,32 @@ namespace Azure.Generator.Management
         private ExtensionProvider? _extensionProvider;
 
         private IReadOnlyDictionary<CSharpType, OperationSourceProvider>? _operationSourceDict;
+        private readonly Dictionary<(ClientProvider Client, InputOperation Operation, bool IsAsync), ArrayResponseCollectionResultDefinition> _arrayResponseCollectionResults = new();
+
         internal IReadOnlyDictionary<CSharpType, OperationSourceProvider> OperationSourceDict => _operationSourceDict ??= BuildOperationSources();
+
+        internal ArrayResponseCollectionResultDefinition GetOrCreateArrayResponseCollectionResultDefinition(
+            ClientProvider restClient,
+            InputServiceMethod serviceMethod,
+            CSharpType itemType,
+            bool isAsync,
+            IReadOnlyList<ParameterProvider> constructorParameters)
+        {
+            var key = (restClient, serviceMethod.Operation, isAsync);
+            if (!_arrayResponseCollectionResults.TryGetValue(key, out var collectionResult))
+            {
+                collectionResult = new ArrayResponseCollectionResultDefinition(
+                    restClient,
+                    serviceMethod,
+                    itemType,
+                    isAsync,
+                    constructorParameters);
+                _arrayResponseCollectionResults.Add(key, collectionResult);
+            }
+
+            return collectionResult;
+        }
+
         internal OperationSourceProvider GetOperationSource(ResourceClientProvider resource)
         {
             var operationSources = OperationSourceDict;
@@ -332,9 +364,23 @@ namespace Azure.Generator.Management
 
             // Extract array response collection results from all methods
             var arrayResponseCollectionResults = ExtractArrayResponseCollectionResults();
+            var baseTypes = base.BuildTypeProviders().Where(t => t is not SystemObjectModelProvider and not ModelReaderWriterContextDefinition).ToList();
+            var baseTypeSet = new HashSet<TypeProvider>(baseTypes);
+            var additionalCollectionProviders = new List<TypeProvider>();
+
+            foreach (var group in arrayResponseCollectionResults.GroupBy(r => r.RestClient))
+            {
+                var collectionsProvider = group.Key.CollectionResultProviders;
+                collectionsProvider.Update(nestedTypes: [.. collectionsProvider.NestedTypes.Concat(group).Distinct()]);
+                if (baseTypeSet.Add(collectionsProvider))
+                {
+                    additionalCollectionProviders.Add(collectionsProvider);
+                }
+            }
 
             return [
-                .. base.BuildTypeProviders().Where(t => t is not SystemObjectModelProvider),
+                .. baseTypes,
+                ModelReaderWriterContext,
                 WirePathAttributeDefinition,
                 ArmOperation,
                 ArmOperationOfT,
@@ -346,7 +392,7 @@ namespace Azure.Generator.Management
                 ExtensionProvider,
                 PageableWrapper,
                 AsyncPageableWrapper,
-                .. arrayResponseCollectionResults,
+                .. additionalCollectionProviders,
                 .. ResourceProviders.SelectMany(r => r.SerializationProviders)];
         }
 

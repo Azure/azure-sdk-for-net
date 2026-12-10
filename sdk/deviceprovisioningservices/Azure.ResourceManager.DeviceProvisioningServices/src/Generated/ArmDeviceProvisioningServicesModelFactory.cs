@@ -152,7 +152,7 @@ namespace Azure.ResourceManager.DeviceProvisioningServices.Models
         /// <param name="privateEndpointConnections"> Private endpoint connections created on this IotHub. </param>
         /// <param name="provisioningState"> The ARM provisioning state of the provisioning service. </param>
         /// <param name="iotHubs"> List of IoT hubs associated with this provisioning service. </param>
-        /// <param name="deviceRegistryNamespace"> The Device Registry namespace that is linked to the provisioning service. </param>
+        /// <param name="deviceRegistryNamespaces"> The Device Registry namespaces linked to the provisioning service. </param>
         /// <param name="allocationPolicy"> Allocation policy to be used by this provisioning service. </param>
         /// <param name="serviceOperationsHostName"> Service endpoint for provisioning service. </param>
         /// <param name="deviceProvisioningHostName"> Device endpoint for this provisioning service. </param>
@@ -163,12 +163,14 @@ namespace Azure.ResourceManager.DeviceProvisioningServices.Models
         /// Indicates if the DPS instance has Data Residency enabled, removing the cross geo-pair disaster recovery.
         /// </param>
         /// <param name="portalOperationsHostName"> Portal endpoint to enable CORS for this provisioning service. </param>
+        /// <param name="disableLocalAuth"> Disables all authentication methods other than Azure RBAC. </param>
         /// <returns> A new <see cref="Models.DeviceProvisioningServiceProperties"/> instance for mocking. </returns>
-        public static DeviceProvisioningServiceProperties DeviceProvisioningServiceProperties(DeviceProvisioningServicesState? state = default, DeviceProvisioningServicesPublicNetworkAccess? publicNetworkAccess = default, IEnumerable<DeviceProvisioningServicesIPFilterRule> ipFilterRules = default, IEnumerable<DeviceProvisioningServicesPrivateEndpointConnectionData> privateEndpointConnections = default, string provisioningState = default, IEnumerable<IotHubDefinitionDescription> iotHubs = default, DeviceRegistryNamespaceDescription deviceRegistryNamespace = default, DeviceProvisioningServicesAllocationPolicy? allocationPolicy = default, string serviceOperationsHostName = default, string deviceProvisioningHostName = default, string idScope = default, IEnumerable<DeviceProvisioningServicesSharedAccessKey> authorizationPolicies = default, bool? isDataResidencyEnabled = default, string portalOperationsHostName = default)
+        public static DeviceProvisioningServiceProperties DeviceProvisioningServiceProperties(DeviceProvisioningServicesState? state = default, DeviceProvisioningServicesPublicNetworkAccess? publicNetworkAccess = default, IEnumerable<DeviceProvisioningServicesIPFilterRule> ipFilterRules = default, IEnumerable<DeviceProvisioningServicesPrivateEndpointConnectionData> privateEndpointConnections = default, string provisioningState = default, IEnumerable<IotHubDefinitionDescription> iotHubs = default, IEnumerable<DeviceRegistryNamespaceDescription> deviceRegistryNamespaces = default, DeviceProvisioningServicesAllocationPolicy? allocationPolicy = default, string serviceOperationsHostName = default, string deviceProvisioningHostName = default, string idScope = default, IEnumerable<DeviceProvisioningServicesSharedAccessKey> authorizationPolicies = default, bool? isDataResidencyEnabled = default, string portalOperationsHostName = default, bool? disableLocalAuth = default)
         {
             ipFilterRules ??= new ChangeTrackingList<DeviceProvisioningServicesIPFilterRule>();
             privateEndpointConnections ??= new ChangeTrackingList<DeviceProvisioningServicesPrivateEndpointConnectionData>();
             iotHubs ??= new ChangeTrackingList<IotHubDefinitionDescription>();
+            deviceRegistryNamespaces ??= new ChangeTrackingList<DeviceRegistryNamespaceDescription>();
             authorizationPolicies ??= new ChangeTrackingList<DeviceProvisioningServicesSharedAccessKey>();
 
             return new DeviceProvisioningServiceProperties(
@@ -178,7 +180,7 @@ namespace Azure.ResourceManager.DeviceProvisioningServices.Models
                 (privateEndpointConnections ?? new ChangeTrackingList<DeviceProvisioningServicesPrivateEndpointConnectionData>()).ToList(),
                 provisioningState,
                 (iotHubs ?? new ChangeTrackingList<IotHubDefinitionDescription>()).ToList(),
-                deviceRegistryNamespace,
+                (deviceRegistryNamespaces ?? new ChangeTrackingList<DeviceRegistryNamespaceDescription>()).ToList(),
                 allocationPolicy,
                 serviceOperationsHostName,
                 deviceProvisioningHostName,
@@ -186,6 +188,7 @@ namespace Azure.ResourceManager.DeviceProvisioningServices.Models
                 (authorizationPolicies ?? new ChangeTrackingList<DeviceProvisioningServicesSharedAccessKey>()).ToList(),
                 isDataResidencyEnabled,
                 portalOperationsHostName,
+                disableLocalAuth,
                 default);
         }
 
@@ -240,15 +243,21 @@ namespace Azure.ResourceManager.DeviceProvisioningServices.Models
         /// <param name="applyAllocationPolicy"> flag for applying allocationPolicy or not for a given iot hub. </param>
         /// <param name="allocationWeight"> weight to apply for a given iot h. </param>
         /// <param name="name"> Host name of the IoT hub. </param>
-        /// <param name="connectionString"> Connection string of the IoT hub. </param>
+        /// <param name="hostName"> Host name of the IoT hub. This is required when connectionString is not provided. </param>
+        /// <param name="authenticationType"> IotHub MI authentication type: KeyBased, UserAssigned, SystemAssigned. </param>
+        /// <param name="selectedUserAssignedIdentityResourceId"> The selected user-assigned identity resource Id associated with IoT hub. This is required when authenticationType is UserAssigned. </param>
+        /// <param name="connectionString"> Connection string of the IoT hub. This is required when authenticationType is KeyBased. </param>
         /// <param name="location"> ARM region of the IoT hub. </param>
         /// <returns> A new <see cref="Models.IotHubDefinitionDescription"/> instance for mocking. </returns>
-        public static IotHubDefinitionDescription IotHubDefinitionDescription(bool? applyAllocationPolicy = default, int? allocationWeight = default, string name = default, string connectionString = default, AzureLocation location = default)
+        public static IotHubDefinitionDescription IotHubDefinitionDescription(bool? applyAllocationPolicy = default, int? allocationWeight = default, string name = default, string hostName = default, IotHubAuthenticationType? authenticationType = default, ResourceIdentifier selectedUserAssignedIdentityResourceId = default, string connectionString = default, AzureLocation location = default)
         {
             return new IotHubDefinitionDescription(
                 applyAllocationPolicy,
                 allocationWeight,
                 name,
+                hostName,
+                authenticationType,
+                selectedUserAssignedIdentityResourceId,
                 connectionString,
                 location,
                 default);
@@ -258,10 +267,22 @@ namespace Azure.ResourceManager.DeviceProvisioningServices.Models
         /// <param name="resourceId"> The ARM resource ID of the Device Registry namespace. </param>
         /// <param name="authenticationType"> Device Registry Namespace MI authentication type: UserAssigned, SystemAssigned. </param>
         /// <param name="selectedUserAssignedIdentityResourceId"> The selected user-assigned identity resource Id associated with Device Registry namespace. This is required when authenticationType is UserAssigned. </param>
+        /// <param name="namespaceUuid"> Unique identifier of the linked Device Registry namespace. </param>
+        /// <param name="dataAddress"> The data plane address of the linked Azure Device Registry namespace. </param>
+        /// <param name="location"> Azure location of the linked Device Registry namespace. </param>
+        /// <param name="linkingState"> The linking state of this namespace. </param>
         /// <returns> A new <see cref="Models.DeviceRegistryNamespaceDescription"/> instance for mocking. </returns>
-        public static DeviceRegistryNamespaceDescription DeviceRegistryNamespaceDescription(ResourceIdentifier resourceId = default, DeviceRegistryNamespaceAuthenticationType authenticationType = default, ResourceIdentifier selectedUserAssignedIdentityResourceId = default)
+        public static DeviceRegistryNamespaceDescription DeviceRegistryNamespaceDescription(ResourceIdentifier resourceId = default, DeviceRegistryNamespaceAuthenticationType authenticationType = default, ResourceIdentifier selectedUserAssignedIdentityResourceId = default, string namespaceUuid = default, string dataAddress = default, AzureLocation? location = default, LinkingState? linkingState = default)
         {
-            return new DeviceRegistryNamespaceDescription(resourceId, authenticationType, selectedUserAssignedIdentityResourceId, default);
+            return new DeviceRegistryNamespaceDescription(
+                resourceId,
+                authenticationType,
+                selectedUserAssignedIdentityResourceId,
+                namespaceUuid,
+                dataAddress,
+                location,
+                linkingState,
+                default);
         }
 
         /// <summary> Description of the shared access key. </summary>
@@ -352,6 +373,47 @@ namespace Azure.ResourceManager.DeviceProvisioningServices.Models
             return new DeviceProvisioningServicesNameAvailabilityResult(isNameAvailable, reason, message, default);
         }
 
+        /// <summary> the service specific properties of a provisioning service, including keys, linked iot hubs, current state, and system generated properties such as hostname and idScope. </summary>
+        /// <param name="state"> Current state of the provisioning service. </param>
+        /// <param name="publicNetworkAccess"> Whether requests from Public Network are allowed. </param>
+        /// <param name="ipFilterRules"> The IP filter rules. </param>
+        /// <param name="privateEndpointConnections"> Private endpoint connections created on this IotHub. </param>
+        /// <param name="provisioningState"> The ARM provisioning state of the provisioning service. </param>
+        /// <param name="iotHubs"> List of IoT hubs associated with this provisioning service. </param>
+        /// <param name="allocationPolicy"> Allocation policy to be used by this provisioning service. </param>
+        /// <param name="serviceOperationsHostName"> Service endpoint for provisioning service. </param>
+        /// <param name="deviceProvisioningHostName"> Device endpoint for this provisioning service. </param>
+        /// <param name="idScope"> Unique identifier of this provisioning service. </param>
+        /// <param name="authorizationPolicies"> List of authorization keys for a provisioning service. </param>
+        /// <param name="isDataResidencyEnabled">
+        /// Optional.
+        /// Indicates if the DPS instance has Data Residency enabled, removing the cross geo-pair disaster recovery.
+        /// </param>
+        /// <param name="portalOperationsHostName"> Portal endpoint to enable CORS for this provisioning service. </param>
+        /// <param name="disableLocalAuth"> Disables all authentication methods other than Azure RBAC. </param>
+        /// <returns> A new <see cref="Models.DeviceProvisioningServiceProperties"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DeviceProvisioningServiceProperties DeviceProvisioningServiceProperties(DeviceProvisioningServicesState? state, DeviceProvisioningServicesPublicNetworkAccess? publicNetworkAccess, IEnumerable<DeviceProvisioningServicesIPFilterRule> ipFilterRules, IEnumerable<DeviceProvisioningServicesPrivateEndpointConnectionData> privateEndpointConnections, string provisioningState, IEnumerable<IotHubDefinitionDescription> iotHubs, DeviceProvisioningServicesAllocationPolicy? allocationPolicy, string serviceOperationsHostName, string deviceProvisioningHostName, string idScope, IEnumerable<DeviceProvisioningServicesSharedAccessKey> authorizationPolicies, bool? isDataResidencyEnabled, string portalOperationsHostName, bool? disableLocalAuth)
+        {
+            return new DeviceProvisioningServiceProperties(
+                state,
+                publicNetworkAccess,
+                (ipFilterRules ?? new ChangeTrackingList<DeviceProvisioningServicesIPFilterRule>()).ToList(),
+                (privateEndpointConnections ?? new ChangeTrackingList<DeviceProvisioningServicesPrivateEndpointConnectionData>()).ToList(),
+                provisioningState,
+                (iotHubs ?? new ChangeTrackingList<IotHubDefinitionDescription>()).ToList(),
+                default,
+                allocationPolicy,
+                serviceOperationsHostName,
+                deviceProvisioningHostName,
+                idScope,
+                (authorizationPolicies ?? new ChangeTrackingList<DeviceProvisioningServicesSharedAccessKey>()).ToList(),
+                isDataResidencyEnabled,
+                portalOperationsHostName,
+                disableLocalAuth,
+                default);
+        }
+
         /// <summary> The description of the provisioning service. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
@@ -364,7 +426,7 @@ namespace Azure.ResourceManager.DeviceProvisioningServices.Models
         /// <param name="sku"> Sku info for a provisioning Service. </param>
         /// <returns> A new <see cref="DeviceProvisioningServices.DeviceProvisioningServiceData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static DeviceProvisioningServiceData DeviceProvisioningServiceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ETag? etag = default, DeviceProvisioningServiceProperties properties = default, DeviceProvisioningServicesSkuInfo sku = default)
+        public static DeviceProvisioningServiceData DeviceProvisioningServiceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ETag? etag, DeviceProvisioningServiceProperties properties, DeviceProvisioningServicesSkuInfo sku)
         {
             return new DeviceProvisioningServiceData(
                 id,
@@ -400,7 +462,7 @@ namespace Azure.ResourceManager.DeviceProvisioningServices.Models
         /// </param>
         /// <returns> A new <see cref="Models.DeviceProvisioningServiceProperties"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static DeviceProvisioningServiceProperties DeviceProvisioningServiceProperties(DeviceProvisioningServicesState? state = default, DeviceProvisioningServicesPublicNetworkAccess? publicNetworkAccess = default, IEnumerable<DeviceProvisioningServicesIPFilterRule> ipFilterRules = default, IEnumerable<DeviceProvisioningServicesPrivateEndpointConnectionData> privateEndpointConnections = default, string provisioningState = default, IEnumerable<IotHubDefinitionDescription> iotHubs = default, DeviceProvisioningServicesAllocationPolicy? allocationPolicy = default, string serviceOperationsHostName = default, string deviceProvisioningHostName = default, string idScope = default, IEnumerable<DeviceProvisioningServicesSharedAccessKey> authorizationPolicies = default, bool? isDataResidencyEnabled = default)
+        public static DeviceProvisioningServiceProperties DeviceProvisioningServiceProperties(DeviceProvisioningServicesState? state, DeviceProvisioningServicesPublicNetworkAccess? publicNetworkAccess, IEnumerable<DeviceProvisioningServicesIPFilterRule> ipFilterRules, IEnumerable<DeviceProvisioningServicesPrivateEndpointConnectionData> privateEndpointConnections, string provisioningState, IEnumerable<IotHubDefinitionDescription> iotHubs, DeviceProvisioningServicesAllocationPolicy? allocationPolicy, string serviceOperationsHostName, string deviceProvisioningHostName, string idScope, IEnumerable<DeviceProvisioningServicesSharedAccessKey> authorizationPolicies, bool? isDataResidencyEnabled)
         {
             return new DeviceProvisioningServiceProperties(
                 state,
@@ -417,6 +479,29 @@ namespace Azure.ResourceManager.DeviceProvisioningServices.Models
                 (authorizationPolicies ?? new ChangeTrackingList<DeviceProvisioningServicesSharedAccessKey>()).ToList(),
                 isDataResidencyEnabled,
                 default,
+                default,
+                default);
+        }
+
+        /// <summary> Description of the IoT hub. </summary>
+        /// <param name="applyAllocationPolicy"> flag for applying allocationPolicy or not for a given iot hub. </param>
+        /// <param name="allocationWeight"> weight to apply for a given iot h. </param>
+        /// <param name="name"> Host name of the IoT hub. </param>
+        /// <param name="connectionString"> Connection string of the IoT hub. This is required when authenticationType is KeyBased. </param>
+        /// <param name="location"> ARM region of the IoT hub. </param>
+        /// <returns> A new <see cref="Models.IotHubDefinitionDescription"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static IotHubDefinitionDescription IotHubDefinitionDescription(bool? applyAllocationPolicy, int? allocationWeight, string name, string connectionString, AzureLocation location)
+        {
+            return new IotHubDefinitionDescription(
+                applyAllocationPolicy,
+                allocationWeight,
+                name,
+                default,
+                default,
+                default,
+                connectionString,
+                location,
                 default);
         }
     }

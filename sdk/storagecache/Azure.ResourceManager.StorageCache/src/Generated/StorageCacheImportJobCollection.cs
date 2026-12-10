@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.StorageCache
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<StorageCacheImportJobData, StorageCacheImportJobResource>(new ImportJobsGetByAmlFilesystemAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<StorageCacheImportJobData, StorageCacheImportJobResource>(new ImportJobs.GetByAmlFilesystemAsyncCollectionResultOfT(
                 _importJobsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.StorageCache
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<StorageCacheImportJobData, StorageCacheImportJobResource>(new ImportJobsGetByAmlFilesystemCollectionResultOfT(
+            return new PageableWrapper<StorageCacheImportJobData, StorageCacheImportJobResource>(new ImportJobs.GetByAmlFilesystemCollectionResultOfT(
                 _importJobsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

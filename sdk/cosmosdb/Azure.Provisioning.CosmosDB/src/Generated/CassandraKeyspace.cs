@@ -23,7 +23,7 @@ namespace Azure.Provisioning.CosmosDB
         private BicepValue<AzureLocation> _location;
         private CassandraKeyspaceProperties _properties;
         private ManagedServiceIdentity _identity;
-        private ResourceReference<CosmosDBAccount> _parent;
+        private ProvisioningResourceReference<CosmosDBAccount> _parent;
 
         /// <summary> Creates a new CassandraKeyspace. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
@@ -142,23 +142,6 @@ namespace Azure.Provisioning.CosmosDB
             }
         }
 
-        /// <summary> Gets or sets the Resource. </summary>
-        public ExtendedCassandraKeyspaceResourceInfo Resource
-        {
-            get
-            {
-                return Properties is null ? default : Properties.Resource;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new CassandraKeyspaceProperties();
-                }
-                Properties.Resource = value;
-            }
-        }
-
         /// <summary> Gets or sets the Options. </summary>
         [CodeGenMember("Options")]
         public CosmosDBCreateUpdateConfig Options
@@ -177,6 +160,23 @@ namespace Azure.Provisioning.CosmosDB
             }
         }
 
+        /// <summary> Gets or sets the Resource. </summary>
+        public ExtendedCassandraKeyspaceResourceInfo Resource
+        {
+            get
+            {
+                return Properties is null ? default : Properties.Resource;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new CassandraKeyspaceProperties();
+                }
+                Properties.Resource = value;
+            }
+        }
+
         /// <summary> Define all the provisionable properties for CassandraKeyspace. </summary>
         protected override void DefineProvisionableProperties()
         {
@@ -188,7 +188,7 @@ namespace Azure.Provisioning.CosmosDB
             _location = DefineProperty<AzureLocation>(nameof(Location), new string[] { "location" }, isRequired: true);
             _properties = DefineModelProperty<CassandraKeyspaceProperties>(nameof(Properties), new string[] { "properties" });
             _identity = DefineModelProperty<ManagedServiceIdentity>(nameof(Identity), new string[] { "identity" });
-            _parent = DefineResource<CosmosDBAccount>(nameof(Parent), new string[] { "parent" }, isRequired: true);
+            _parent = new ProvisioningResourceReference<CosmosDBAccount>(DefineProperty<string>(nameof(Parent), new string[] { "parent" }));
             DefineAdditionalProperties();
         }
 

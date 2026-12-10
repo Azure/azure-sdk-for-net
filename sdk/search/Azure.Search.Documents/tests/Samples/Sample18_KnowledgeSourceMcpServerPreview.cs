@@ -6,6 +6,8 @@ using System.Threading;
 using System.Threading.Tasks;
 using Azure.Core.TestFramework;
 #region Snippet:Azure_Search_Tests_Samples_Sample18_McpServerKS_Namespaces
+using Azure.Identity;
+using Azure.Core;
 using Azure.Search.Documents.Indexes;
 using Azure.Search.Documents.Indexes.Models;
 using Azure.Search.Documents.KnowledgeBases;
@@ -15,7 +17,7 @@ using NUnit.Framework;
 
 namespace Azure.Search.Documents.Tests.Samples
 {
-    [ServiceVersion(Min = SearchClientOptions.ServiceVersion.V2026_08_01_Preview)]
+    [ServiceVersion(Min = SearchClientOptions.ServiceVersion.V2026_11_01_Preview)]
     public partial class KnowledgeSourceMcpServerPreview : SearchTestBase
     {
         public KnowledgeSourceMcpServerPreview(bool async, SearchClientOptions.ServiceVersion serviceVersion)
@@ -30,9 +32,7 @@ namespace Azure.Search.Documents.Tests.Samples
             await using SearchResources resources = SearchResources.CreateWithNoIndexes(this);
 
             Environment.SetEnvironmentVariable("SEARCH_ENDPOINT", resources.Endpoint.ToString());
-            Environment.SetEnvironmentVariable("SEARCH_API_KEY", resources.PrimaryApiKey);
             Environment.SetEnvironmentVariable("OPENAI_ENDPOINT", TestEnvironment.OpenAIEndpoint);
-            Environment.SetEnvironmentVariable("OPENAI_KEY", TestEnvironment.OpenAIKey);
 
             string testSourceName = Recording.Random.GetName();
             string testBaseName = Recording.Random.GetName();
@@ -42,8 +42,10 @@ namespace Azure.Search.Documents.Tests.Samples
             {
                 #region Snippet:Azure_Search_Tests_Samples_Sample18_McpServerKS_Create
                 Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
-                AzureKeyCredential credential = new AzureKeyCredential(
-                    Environment.GetEnvironmentVariable("SEARCH_API_KEY"));
+                TokenCredential credential = new DefaultAzureCredential();
+#if !SNIPPET
+                credential = TestEnvironment.Credential;
+#endif
 
                 SearchIndexClient indexClient = new SearchIndexClient(endpoint, credential);
 #if !SNIPPET
@@ -68,7 +70,7 @@ namespace Azure.Search.Documents.Tests.Samples
 
                 // Configure the MCP server parameters
                 McpServerKnowledgeSourceParameters mcpParams = new McpServerKnowledgeSourceParameters(
-                    serverURL: "https://learn.microsoft.com/api/mcp",
+                    serverUri: new Uri("https://learn.microsoft.com/api/mcp"),
                     tools: new[] { searchTool });
 
                 McpServerKnowledgeSource mcpSource = new McpServerKnowledgeSource(
@@ -93,7 +95,7 @@ namespace Azure.Search.Documents.Tests.Samples
 
                 if (retrievedSource is McpServerKnowledgeSource retrievedMcp)
                 {
-                    Console.WriteLine($"  Server URL: {retrievedMcp.McpServerParameters.ServerURL}");
+                    Console.WriteLine($"  Server URI: {retrievedMcp.McpServerParameters.ServerUri}");
                     Console.WriteLine($"  Tools: {retrievedMcp.McpServerParameters.Tools.Count}");
                     foreach (McpServerTool tool in retrievedMcp.McpServerParameters.Tools)
                     {
@@ -127,7 +129,6 @@ namespace Azure.Search.Documents.Tests.Samples
                 };
 
                 string openAIEndpoint = Environment.GetEnvironmentVariable("OPENAI_ENDPOINT");
-                string openAIKey = Environment.GetEnvironmentVariable("OPENAI_KEY");
 #if !SNIPPET
                 if (!string.IsNullOrEmpty(openAIEndpoint))
                 {
@@ -137,7 +138,6 @@ namespace Azure.Search.Documents.Tests.Samples
                             new AzureOpenAIVectorizerParameters
                             {
                                 ResourceUri = new Uri(openAIEndpoint),
-                                ApiKey = openAIKey,
                                 DeploymentName = "gpt-5.4-mini",
                                 ModelName = AzureOpenAIModelName.Gpt54Mini
                             }));

@@ -20,144 +20,144 @@ namespace Azure.ResourceManager.MachineLearning.Models
     public static partial class ArmMachineLearningModelFactory
     {
 
-        /// <summary> EndpointDeploymentResourcePropertiesBasicResource is preview-only. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="properties"></param>
-        /// <returns> A new <see cref="MachineLearning.MachineLearningWorkspaceConnectionDeploymentData"/> instance for mocking. </returns>
-        public static MachineLearningWorkspaceConnectionDeploymentData MachineLearningWorkspaceConnectionDeploymentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, EndpointDeploymentResourceProperties properties = default)
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="allowPublicAccessWhenBehindVnet"> The flag to indicate whether to allow public access when behind VNet. </param>
+        /// <param name="applicationInsights"> ARM id of the application insights associated with this workspace. </param>
+        /// <param name="associatedWorkspaces"> Gets the AssociatedWorkspaces. </param>
+        /// <param name="containerRegistry"> ARM id of the container registry associated with this workspace. </param>
+        /// <param name="description"> The description of this workspace. </param>
+        /// <param name="discoveryUri"> Url for the discovery service to identify regional endpoints for machine learning experimentation services. </param>
+        /// <param name="enableDataIsolation"> Gets or sets the EnableDataIsolation. </param>
+        /// <param name="enableServiceSideCMKEncryption"> Gets or sets the EnableServiceSideCMKEncryption. </param>
+        /// <param name="encryptionProperty"> Gets or sets the EncryptionProperty. </param>
+        /// <param name="featureStoreSettings"> Settings for feature store type workspace. </param>
+        /// <param name="friendlyName"> The friendly name for this workspace. This name in mutable. </param>
+        /// <param name="isHbiWorkspace"> The flag to signal HBI data in the workspace and reduce diagnostic data collected by the service. </param>
+        /// <param name="hubResourceId"> Gets or sets the HubResourceId. </param>
+        /// <param name="imageBuildCompute"> The compute name for image build. </param>
+        /// <param name="keyVault"> ARM id of the key vault associated with this workspace. This cannot be changed once the workspace has been created. </param>
+        /// <param name="managedNetwork"> Gets or sets the ManagedNetwork. </param>
+        /// <param name="mlFlowTrackingUri"> The URI associated with this workspace that machine learning flow must point at to set up tracking. </param>
+        /// <param name="notebookInfo"> The notebook info of Azure ML workspace. </param>
+        /// <param name="primaryUserAssignedIdentity"> The user assigned identity resource id that represents the workspace identity. </param>
+        /// <param name="privateEndpointConnections"> The list of private endpoint connections in the workspace. </param>
+        /// <param name="privateLinkCount"> Count of private connections in the workspace. </param>
+        /// <param name="isProvisionNetworkNow"> Set to trigger the provisioning of the managed VNet with the default Options when creating a Workspace with the managed VNet enabled, or else it does nothing. </param>
+        /// <param name="provisioningState"> The current deployment state of workspace resource. The provisioningState is to indicate states for resource provisioning. </param>
+        /// <param name="publicNetworkAccess"> Whether requests from Public Network are allowed. </param>
+        /// <param name="serverlessComputeSettings"> Settings for serverless compute in a workspace. </param>
+        /// <param name="serviceProvisionedResourceGroup"> The name of the managed resource group created by workspace RP in customer subscription if the workspace is CMK workspace. </param>
+        /// <param name="sharedPrivateLinkResources"> The list of shared private link resources in this workspace. </param>
+        /// <param name="storageAccount"> ARM id of the storage account associated with this workspace. This cannot be changed once the workspace has been created. </param>
+        /// <param name="isStorageHnsEnabled"> If the storage associated with the workspace has hierarchical namespace(HNS) enabled. </param>
+        /// <param name="systemDatastoresAuthMode"> The auth mode used for accessing the system datastores of the workspace. </param>
+        /// <param name="tenantId"> The tenant id associated with this workspace. </param>
+        /// <param name="isV1LegacyMode"> Enabling v1_legacy_mode may prevent you from using features provided by the v2 API. </param>
+        /// <param name="workspaceHubConfig"> WorkspaceHub's configuration object. </param>
+        /// <param name="workspaceId"> The immutable id associated with this workspace. </param>
+        /// <param name="serviceManagedResourcesCosmosDBCollectionsThroughput"> Gets or sets the CollectionsThroughput. </param>
+        /// <param name="identity"> The managed service identities assigned to this resource. </param>
+        /// <param name="kind"></param>
+        /// <param name="sku"> Optional. This field is required to be implemented by the RP because AML is supporting more than one tier. </param>
+        /// <returns> A new <see cref="MachineLearning.MachineLearningWorkspaceData"/> instance for mocking. </returns>
+        public static MachineLearningWorkspaceData MachineLearningWorkspaceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, bool? allowPublicAccessWhenBehindVnet = default, string applicationInsights = default, IEnumerable<string> associatedWorkspaces = default, string containerRegistry = default, string description = default, Uri discoveryUri = default, bool? enableDataIsolation = default, bool? enableServiceSideCMKEncryption = default, MachineLearningEncryptionProperty encryptionProperty = default, FeatureStoreSettings featureStoreSettings = default, string friendlyName = default, bool? isHbiWorkspace = default, ResourceIdentifier hubResourceId = default, string imageBuildCompute = default, string keyVault = default, ManagedNetworkSettings managedNetwork = default, Uri mlFlowTrackingUri = default, MachineLearningNotebookResourceInfo notebookInfo = default, string primaryUserAssignedIdentity = default, IEnumerable<MachineLearningPrivateEndpointConnectionData> privateEndpointConnections = default, int? privateLinkCount = default, bool? isProvisionNetworkNow = default, MachineLearningProvisioningState? provisioningState = default, PublicNetworkAccess? publicNetworkAccess = default, ServerlessComputeSettings serverlessComputeSettings = default, string serviceProvisionedResourceGroup = default, IEnumerable<MachineLearningSharedPrivateLinkResource> sharedPrivateLinkResources = default, string storageAccount = default, bool? isStorageHnsEnabled = default, SystemDatastoresAuthMode? systemDatastoresAuthMode = default, Guid? tenantId = default, bool? isV1LegacyMode = default, WorkspaceHubConfig workspaceHubConfig = default, string workspaceId = default, int? serviceManagedResourcesCosmosDBCollectionsThroughput = default, ManagedServiceIdentity identity = default, string kind = default, MachineLearningSku sku = default)
         {
-            return new MachineLearningWorkspaceConnectionDeploymentData(
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new MachineLearningWorkspaceData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                properties,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                allowPublicAccessWhenBehindVnet is null && applicationInsights is null && associatedWorkspaces is null && containerRegistry is null && description is null && discoveryUri is null && enableDataIsolation is null && enableServiceSideCMKEncryption is null && encryptionProperty is null && featureStoreSettings is null && friendlyName is null && isHbiWorkspace is null && hubResourceId is null && imageBuildCompute is null && keyVault is null && managedNetwork is null && mlFlowTrackingUri is null && notebookInfo is null && primaryUserAssignedIdentity is null && privateEndpointConnections is null && privateLinkCount is null && isProvisionNetworkNow is null && provisioningState is null && publicNetworkAccess is null && serverlessComputeSettings is null && serviceManagedResourcesCosmosDBCollectionsThroughput is null && serviceProvisionedResourceGroup is null && sharedPrivateLinkResources is null && storageAccount is null && isStorageHnsEnabled is null && systemDatastoresAuthMode is null && tenantId is null && isV1LegacyMode is null && workspaceHubConfig is null && workspaceId is null ? default : new WorkspaceProperties(
+                    allowPublicAccessWhenBehindVnet,
+                    applicationInsights,
+                    (associatedWorkspaces ?? new ChangeTrackingList<string>()).ToList(),
+                    containerRegistry,
+                    description,
+                    discoveryUri,
+                    enableDataIsolation,
+                    enableServiceSideCMKEncryption,
+                    encryptionProperty,
+                    featureStoreSettings,
+                    friendlyName,
+                    isHbiWorkspace,
+                    hubResourceId,
+                    imageBuildCompute,
+                    keyVault,
+                    managedNetwork,
+                    mlFlowTrackingUri,
+                    notebookInfo,
+                    primaryUserAssignedIdentity,
+                    (privateEndpointConnections ?? new ChangeTrackingList<MachineLearningPrivateEndpointConnectionData>()).ToList(),
+                    privateLinkCount,
+                    isProvisionNetworkNow,
+                    provisioningState,
+                    publicNetworkAccess,
+                    serverlessComputeSettings,
+                    serviceManagedResourcesCosmosDBCollectionsThroughput is null ? default : new ServiceManagedResourcesSettings(serviceManagedResourcesCosmosDBCollectionsThroughput is null ? default : new CosmosDBSettings(serviceManagedResourcesCosmosDBCollectionsThroughput, default), default),
+                    serviceProvisionedResourceGroup,
+                    (sharedPrivateLinkResources ?? new ChangeTrackingList<MachineLearningSharedPrivateLinkResource>()).ToList(),
+                    storageAccount,
+                    isStorageHnsEnabled,
+                    systemDatastoresAuthMode,
+                    tenantId,
+                    isV1LegacyMode,
+                    workspaceHubConfig,
+                    workspaceId,
+                    default),
+                identity,
+                kind,
+                sku,
                 default);
         }
 
-        /// <summary>
-        /// The EndpointDeploymentResourceProperties.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.ContentSafetyEndpointDeploymentResourceProperties"/>, <see cref="Models.ManagedOnlineEndpointDeploymentResourceProperties"/>, <see cref="Models.OpenAIEndpointDeploymentResourceProperties"/>, and <see cref="Models.SpeechEndpointDeploymentResourceProperties"/>.
-        /// </summary>
-        /// <param name="failureReason"> The failure reason if the creation failed. </param>
-        /// <param name="provisioningState"> Read-only provision state status property. </param>
-        /// <param name="type"> Kind of the deployment. </param>
-        /// <returns> A new <see cref="Models.EndpointDeploymentResourceProperties"/> instance for mocking. </returns>
-        public static EndpointDeploymentResourceProperties EndpointDeploymentResourceProperties(string failureReason = default, DefaultResourceProvisioningState? provisioningState = default, string @type = default)
+        /// <param name="cosmosDBResourceId">
+        /// The byok cosmosdb account that customer brings to store customer's data
+        /// with encryption
+        /// </param>
+        /// <param name="userAssignedIdentity"> UserAssignedIdentity to be used to fetch the encryption key from keyVault. </param>
+        /// <param name="keyVaultProperties"> KeyVault details to do the encryption. </param>
+        /// <param name="searchAccountResourceId">
+        /// The byok search account that customer brings to store customer's data
+        /// with encryption
+        /// </param>
+        /// <param name="status"> Indicates whether or not the encryption is enabled for the workspace. </param>
+        /// <param name="storageAccountResourceId">
+        /// The byok storage account that customer brings to store customer's data
+        /// with encryption
+        /// </param>
+        /// <returns> A new <see cref="Models.MachineLearningEncryptionProperty"/> instance for mocking. </returns>
+        public static MachineLearningEncryptionProperty MachineLearningEncryptionProperty(ResourceIdentifier cosmosDBResourceId = default, string userAssignedIdentity = default, MachineLearningKeyVaultProperties keyVaultProperties = default, ResourceIdentifier searchAccountResourceId = default, MachineLearningEncryptionStatus status = default, ResourceIdentifier storageAccountResourceId = default)
         {
-            return new UnknownEndpointDeploymentResourceProperties(failureReason, provisioningState, @type, default);
-        }
-
-        /// <summary> The ContentSafetyEndpointDeploymentResourceProperties. </summary>
-        /// <param name="failureReason"> The failure reason if the creation failed. </param>
-        /// <param name="provisioningState"> Read-only provision state status property. </param>
-        /// <param name="model"> Model used for the endpoint deployment. </param>
-        /// <param name="raiPolicyName"> The name of RAI policy. </param>
-        /// <param name="sku"></param>
-        /// <param name="versionUpgradeOption"> Deployment model version upgrade option. </param>
-        /// <returns> A new <see cref="Models.ContentSafetyEndpointDeploymentResourceProperties"/> instance for mocking. </returns>
-        public static ContentSafetyEndpointDeploymentResourceProperties ContentSafetyEndpointDeploymentResourceProperties(string failureReason = default, DefaultResourceProvisioningState? provisioningState = default, EndpointDeploymentModel model = default, string raiPolicyName = default, CognitiveServicesSku sku = default, DeploymentModelVersionUpgradeOption? versionUpgradeOption = default)
-        {
-            return new ContentSafetyEndpointDeploymentResourceProperties(
-                failureReason,
-                provisioningState,
-                default,
-                default,
-                model,
-                raiPolicyName,
-                sku,
-                versionUpgradeOption);
-        }
-
-        /// <summary> The EndpointDeploymentModel. </summary>
-        /// <param name="format"> Model format. </param>
-        /// <param name="name"> Model name. </param>
-        /// <param name="source"> Optional. Deployment model source ARM resource ID. </param>
-        /// <param name="version"> Model version. </param>
-        /// <returns> A new <see cref="Models.EndpointDeploymentModel"/> instance for mocking. </returns>
-        public static EndpointDeploymentModel EndpointDeploymentModel(string format = default, string name = default, string source = default, string version = default)
-        {
-            return new EndpointDeploymentModel(format, name, source, version, default);
-        }
-
-        /// <summary> The CognitiveServicesSku. </summary>
-        /// <param name="capacity"></param>
-        /// <param name="family"></param>
-        /// <param name="name"></param>
-        /// <param name="size"></param>
-        /// <param name="tier"></param>
-        /// <returns> A new <see cref="Models.CognitiveServicesSku"/> instance for mocking. </returns>
-        public static CognitiveServicesSku CognitiveServicesSku(int? capacity = default, string family = default, string name = default, string size = default, string tier = default)
-        {
-            return new CognitiveServicesSku(
-                capacity,
-                family,
-                name,
-                size,
-                tier,
+            return new MachineLearningEncryptionProperty(
+                cosmosDBResourceId,
+                userAssignedIdentity is null ? default : new IdentityForCmk(userAssignedIdentity, default),
+                keyVaultProperties,
+                searchAccountResourceId,
+                status,
+                storageAccountResourceId,
                 default);
         }
 
-        /// <summary> The ManagedOnlineEndpointDeploymentResourceProperties. </summary>
-        /// <param name="failureReason"> The failure reason if the creation failed. </param>
-        /// <param name="provisioningState"> Read-only provision state status property. </param>
-        /// <param name="endpointComputeType"> Enum to determine endpoint compute type. </param>
-        /// <param name="model"></param>
-        /// <returns> A new <see cref="Models.ManagedOnlineEndpointDeploymentResourceProperties"/> instance for mocking. </returns>
-        public static ManagedOnlineEndpointDeploymentResourceProperties ManagedOnlineEndpointDeploymentResourceProperties(string failureReason = default, DefaultResourceProvisioningState? provisioningState = default, MachineLearningEndpointComputeType? endpointComputeType = default, string model = default)
+        /// <summary> Customer Key vault properties. </summary>
+        /// <param name="identityClientId">
+        /// Currently, we support only SystemAssigned MSI.
+        /// We need this when we support UserAssignedIdentities
+        /// </param>
+        /// <param name="keyIdentifier"> KeyVault key identifier to encrypt the data. </param>
+        /// <param name="keyVaultArmId"> KeyVault Arm Id that contains the data encryption key. </param>
+        /// <returns> A new <see cref="Models.MachineLearningKeyVaultProperties"/> instance for mocking. </returns>
+        public static MachineLearningKeyVaultProperties MachineLearningKeyVaultProperties(string identityClientId = default, string keyIdentifier = default, ResourceIdentifier keyVaultArmId = default)
         {
-            return new ManagedOnlineEndpointDeploymentResourceProperties(
-                failureReason,
-                provisioningState,
-                default,
-                default,
-                endpointComputeType,
-                model);
-        }
-
-        /// <summary> The OpenAIEndpointDeploymentResourceProperties. </summary>
-        /// <param name="failureReason"> The failure reason if the creation failed. </param>
-        /// <param name="provisioningState"> Read-only provision state status property. </param>
-        /// <param name="model"> Model used for the endpoint deployment. </param>
-        /// <param name="raiPolicyName"> The name of RAI policy. </param>
-        /// <param name="sku"></param>
-        /// <param name="versionUpgradeOption"> Deployment model version upgrade option. </param>
-        /// <returns> A new <see cref="Models.OpenAIEndpointDeploymentResourceProperties"/> instance for mocking. </returns>
-        public static OpenAIEndpointDeploymentResourceProperties OpenAIEndpointDeploymentResourceProperties(string failureReason = default, DefaultResourceProvisioningState? provisioningState = default, EndpointDeploymentModel model = default, string raiPolicyName = default, CognitiveServicesSku sku = default, DeploymentModelVersionUpgradeOption? versionUpgradeOption = default)
-        {
-            return new OpenAIEndpointDeploymentResourceProperties(
-                failureReason,
-                provisioningState,
-                default,
-                default,
-                model,
-                raiPolicyName,
-                sku,
-                versionUpgradeOption);
-        }
-
-        /// <summary> The SpeechEndpointDeploymentResourceProperties. </summary>
-        /// <param name="failureReason"> The failure reason if the creation failed. </param>
-        /// <param name="provisioningState"> Read-only provision state status property. </param>
-        /// <param name="model"> Model used for the endpoint deployment. </param>
-        /// <param name="raiPolicyName"> The name of RAI policy. </param>
-        /// <param name="sku"></param>
-        /// <param name="versionUpgradeOption"> Deployment model version upgrade option. </param>
-        /// <returns> A new <see cref="Models.SpeechEndpointDeploymentResourceProperties"/> instance for mocking. </returns>
-        public static SpeechEndpointDeploymentResourceProperties SpeechEndpointDeploymentResourceProperties(string failureReason = default, DefaultResourceProvisioningState? provisioningState = default, EndpointDeploymentModel model = default, string raiPolicyName = default, CognitiveServicesSku sku = default, DeploymentModelVersionUpgradeOption? versionUpgradeOption = default)
-        {
-            return new SpeechEndpointDeploymentResourceProperties(
-                failureReason,
-                provisioningState,
-                default,
-                default,
-                model,
-                raiPolicyName,
-                sku,
-                versionUpgradeOption);
+            return new MachineLearningKeyVaultProperties(identityClientId, keyIdentifier, keyVaultArmId, default);
         }
 
         /// <param name="sparkRuntimeVersion"> Gets or sets the SparkRuntimeVersion. </param>
@@ -212,7 +212,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
             return new UnknownOutboundRule(
                 category,
                 status,
-                default,
+                @type is null ? default : new RuleType(@type),
                 errorInformation,
                 (parentRuleNames ?? new ChangeTrackingList<string>()).ToList(),
                 default);
@@ -232,7 +232,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
             return new FqdnOutboundRule(
                 category,
                 status,
-                default,
+                RuleType.FQDN,
                 errorInformation,
                 (parentRuleNames ?? new ChangeTrackingList<string>()).ToList(),
                 default,
@@ -255,7 +255,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
             return new PrivateEndpointOutboundRule(
                 category,
                 status,
-                default,
+                RuleType.PrivateEndpoint,
                 errorInformation,
                 (parentRuleNames ?? new ChangeTrackingList<string>()).ToList(),
                 default,
@@ -288,7 +288,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
             return new ServiceTagOutboundRule(
                 category,
                 status,
-                default,
+                RuleType.ServiceTag,
                 errorInformation,
                 (parentRuleNames ?? new ChangeTrackingList<string>()).ToList(),
                 default,
@@ -322,25 +322,6 @@ namespace Azure.ResourceManager.MachineLearning.Models
         public static ManagedNetworkProvisionStatus ManagedNetworkProvisionStatus(bool? sparkReady = default, ManagedNetworkStatus? status = default)
         {
             return new ManagedNetworkProvisionStatus(sparkReady, status, default);
-        }
-
-        /// <summary> The NetworkAcls. </summary>
-        /// <param name="defaultAction"> The default action when no rule from ipRules and from virtualNetworkRules match. This is only used after the bypass property has been evaluated. </param>
-        /// <param name="ipRules"> Rules governing the accessibility of a resource from a specific ip address or ip range. </param>
-        /// <returns> A new <see cref="Models.NetworkAcls"/> instance for mocking. </returns>
-        public static NetworkAcls NetworkAcls(DefaultActionType? defaultAction = default, IEnumerable<IPRule> ipRules = default)
-        {
-            ipRules ??= new ChangeTrackingList<IPRule>();
-
-            return new NetworkAcls(defaultAction, (ipRules ?? new ChangeTrackingList<IPRule>()).ToList(), default);
-        }
-
-        /// <summary> Contains an IPv4 address range in CIDR notation, such as '124.56.78.91' (simple IP address) or '124.56.78.0/24' (all addresses that start with 124.56.78). Value could be 'Allow' or  'Deny'. </summary>
-        /// <param name="value"> An IPv4 address range in CIDR notation, such as '124.56.78.91' (simple IP address) or '124.56.78.0/24' (all addresses that start with 124.56.78). Value could be 'Allow' or  'Deny'. </param>
-        /// <returns> A new <see cref="Models.IPRule"/> instance for mocking. </returns>
-        public static IPRule IPRule(string value = default)
-        {
-            return new IPRule(value, default);
         }
 
         /// <summary> The MachineLearningNotebookResourceInfo. </summary>
@@ -423,100 +404,78 @@ namespace Azure.ResourceManager.MachineLearning.Models
         }
 
         /// <param name="identity"></param>
-        /// <param name="allowRoleAssignmentOnRG"> Gets or sets the AllowRoleAssignmentOnRG. </param>
         /// <param name="applicationInsights"> ARM id of the application insights associated with this workspace. </param>
         /// <param name="containerRegistry"> ARM id of the container registry associated with this workspace. </param>
         /// <param name="description"> The description of this workspace. </param>
         /// <param name="enableDataIsolation"> Gets or sets the EnableDataIsolation. </param>
-        /// <param name="enableSoftwareBillOfMaterials"> Flag to tell if SoftwareBillOfMaterials should be enabled for this workspace. </param>
         /// <param name="featureStoreSettings"> Settings for feature store type workspace. </param>
         /// <param name="friendlyName"> The friendly name for this workspace. This name in mutable. </param>
         /// <param name="imageBuildCompute"> The compute name for image build. </param>
-        /// <param name="ipAllowlist"> The list of IPv4 addresses that are allowed to access the workspace. </param>
         /// <param name="managedNetwork"> Gets or sets the ManagedNetwork. </param>
-        /// <param name="networkAcls"> A set of rules governing the network accessibility of the workspace. </param>
         /// <param name="primaryUserAssignedIdentity"> The user assigned identity resource id that represents the workspace identity. </param>
         /// <param name="publicNetworkAccessType"> Whether requests from Public Network are allowed. </param>
         /// <param name="serverlessComputeSettings"> Settings for serverless compute in a workspace. </param>
-        /// <param name="softDeleteRetentionInDays"> Retention time in days after workspace get soft deleted. </param>
         /// <param name="systemDatastoresAuthMode"> The auth mode used for accessing the system datastores of the workspace. </param>
         /// <param name="isV1LegacyMode"> Enabling v1_legacy_mode may prevent you from using features provided by the v2 API. </param>
         /// <param name="serviceManagedResourcesCosmosDBCollectionsThroughput"> Gets or sets the CollectionsThroughput. </param>
         /// <param name="sku"> Optional. This field is required to be implemented by the RP because AML is supporting more than one tier. </param>
         /// <param name="tags"> The resource tags for the machine learning workspace. </param>
         /// <returns> A new <see cref="Models.MachineLearningWorkspacePatch"/> instance for mocking. </returns>
-        public static MachineLearningWorkspacePatch MachineLearningWorkspacePatch(ManagedServiceIdentity identity = default, bool? allowRoleAssignmentOnRG = default, string applicationInsights = default, string containerRegistry = default, string description = default, bool? enableDataIsolation = default, bool? enableSoftwareBillOfMaterials = default, FeatureStoreSettings featureStoreSettings = default, string friendlyName = default, string imageBuildCompute = default, IEnumerable<string> ipAllowlist = default, ManagedNetworkSettings managedNetwork = default, NetworkAcls networkAcls = default, string primaryUserAssignedIdentity = default, PublicNetworkAccess? publicNetworkAccessType = default, ServerlessComputeSettings serverlessComputeSettings = default, int? softDeleteRetentionInDays = default, SystemDatastoresAuthMode? systemDatastoresAuthMode = default, bool? isV1LegacyMode = default, int? serviceManagedResourcesCosmosDBCollectionsThroughput = default, MachineLearningSku sku = default, IDictionary<string, string> tags = default)
+        public static MachineLearningWorkspacePatch MachineLearningWorkspacePatch(ManagedServiceIdentity identity = default, string applicationInsights = default, string containerRegistry = default, string description = default, bool? enableDataIsolation = default, FeatureStoreSettings featureStoreSettings = default, string friendlyName = default, string imageBuildCompute = default, ManagedNetworkSettings managedNetwork = default, string primaryUserAssignedIdentity = default, PublicNetworkAccess? publicNetworkAccessType = default, ServerlessComputeSettings serverlessComputeSettings = default, SystemDatastoresAuthMode? systemDatastoresAuthMode = default, bool? isV1LegacyMode = default, int? serviceManagedResourcesCosmosDBCollectionsThroughput = default, MachineLearningSku sku = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new MachineLearningWorkspacePatch(identity, allowRoleAssignmentOnRG is null && applicationInsights is null && containerRegistry is null && description is null && enableDataIsolation is null && enableSoftwareBillOfMaterials is null && featureStoreSettings is null && friendlyName is null && imageBuildCompute is null && ipAllowlist is null && managedNetwork is null && networkAcls is null && primaryUserAssignedIdentity is null && publicNetworkAccessType is null && serverlessComputeSettings is null && serviceManagedResourcesCosmosDBCollectionsThroughput is null && softDeleteRetentionInDays is null && systemDatastoresAuthMode is null && isV1LegacyMode is null ? default : new MachineLearningWorkspacePropertiesPatch(
-                allowRoleAssignmentOnRG,
+            return new MachineLearningWorkspacePatch(identity, applicationInsights is null && containerRegistry is null && description is null && enableDataIsolation is null && featureStoreSettings is null && friendlyName is null && imageBuildCompute is null && managedNetwork is null && primaryUserAssignedIdentity is null && publicNetworkAccessType is null && serverlessComputeSettings is null && serviceManagedResourcesCosmosDBCollectionsThroughput is null && systemDatastoresAuthMode is null && isV1LegacyMode is null ? default : new MachineLearningWorkspacePropertiesPatch(
                 applicationInsights,
                 containerRegistry,
                 description,
                 enableDataIsolation,
-                enableSoftwareBillOfMaterials,
                 default,
                 featureStoreSettings,
                 friendlyName,
                 imageBuildCompute,
-                (ipAllowlist ?? new ChangeTrackingList<string>()).ToList(),
                 managedNetwork,
-                networkAcls,
                 primaryUserAssignedIdentity,
                 publicNetworkAccessType,
                 serverlessComputeSettings,
-                new ServiceManagedResourcesSettings(new CosmosDBSettings(serviceManagedResourcesCosmosDBCollectionsThroughput, default), default),
-                softDeleteRetentionInDays,
+                serviceManagedResourcesCosmosDBCollectionsThroughput is null ? default : new ServiceManagedResourcesSettings(serviceManagedResourcesCosmosDBCollectionsThroughput is null ? default : new CosmosDBSettings(serviceManagedResourcesCosmosDBCollectionsThroughput, default), default),
                 systemDatastoresAuthMode,
                 isV1LegacyMode,
                 default), sku, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
-        /// <param name="allowRoleAssignmentOnRG"></param>
         /// <param name="applicationInsights"> ARM id of the application insights associated with this workspace. </param>
         /// <param name="containerRegistry"> ARM id of the container registry associated with this workspace. </param>
         /// <param name="description"> The description of this workspace. </param>
         /// <param name="enableDataIsolation"></param>
-        /// <param name="enableSoftwareBillOfMaterials"> Flag to tell if SoftwareBillOfMaterials should be enabled for this workspace. </param>
         /// <param name="encryptionKeyIdentifier"> Gets the KeyIdentifier. </param>
         /// <param name="featureStoreSettings"> Settings for feature store type workspace. </param>
         /// <param name="friendlyName"> The friendly name for this workspace. This name in mutable. </param>
         /// <param name="imageBuildCompute"> The compute name for image build. </param>
-        /// <param name="ipAllowlist"> The list of IPv4 addresses that are allowed to access the workspace. </param>
         /// <param name="managedNetwork"></param>
-        /// <param name="networkAcls"> A set of rules governing the network accessibility of the workspace. </param>
         /// <param name="primaryUserAssignedIdentity"> The user assigned identity resource id that represents the workspace identity. </param>
         /// <param name="publicNetworkAccessType"> Whether requests from Public Network are allowed. </param>
         /// <param name="serverlessComputeSettings"> Settings for serverless compute in a workspace. </param>
         /// <param name="serviceManagedResourcesCosmosDBCollectionsThroughput"> Gets or sets the CollectionsThroughput. </param>
-        /// <param name="softDeleteRetentionInDays"> Retention time in days after workspace get soft deleted. </param>
         /// <param name="systemDatastoresAuthMode"> The auth mode used for accessing the system datastores of the workspace. </param>
         /// <param name="isV1LegacyMode"> Enabling v1_legacy_mode may prevent you from using features provided by the v2 API. </param>
         /// <returns> A new <see cref="Models.MachineLearningWorkspacePropertiesPatch"/> instance for mocking. </returns>
-        public static MachineLearningWorkspacePropertiesPatch MachineLearningWorkspacePropertiesPatch(bool? allowRoleAssignmentOnRG = default, string applicationInsights = default, string containerRegistry = default, string description = default, bool? enableDataIsolation = default, bool? enableSoftwareBillOfMaterials = default, string encryptionKeyIdentifier = default, FeatureStoreSettings featureStoreSettings = default, string friendlyName = default, string imageBuildCompute = default, IEnumerable<string> ipAllowlist = default, ManagedNetworkSettings managedNetwork = default, NetworkAcls networkAcls = default, string primaryUserAssignedIdentity = default, PublicNetworkAccess? publicNetworkAccessType = default, ServerlessComputeSettings serverlessComputeSettings = default, int? serviceManagedResourcesCosmosDBCollectionsThroughput = default, int? softDeleteRetentionInDays = default, SystemDatastoresAuthMode? systemDatastoresAuthMode = default, bool? isV1LegacyMode = default)
+        public static MachineLearningWorkspacePropertiesPatch MachineLearningWorkspacePropertiesPatch(string applicationInsights = default, string containerRegistry = default, string description = default, bool? enableDataIsolation = default, string encryptionKeyIdentifier = default, FeatureStoreSettings featureStoreSettings = default, string friendlyName = default, string imageBuildCompute = default, ManagedNetworkSettings managedNetwork = default, string primaryUserAssignedIdentity = default, PublicNetworkAccess? publicNetworkAccessType = default, ServerlessComputeSettings serverlessComputeSettings = default, int? serviceManagedResourcesCosmosDBCollectionsThroughput = default, SystemDatastoresAuthMode? systemDatastoresAuthMode = default, bool? isV1LegacyMode = default)
         {
-            ipAllowlist ??= new ChangeTrackingList<string>();
-
             return new MachineLearningWorkspacePropertiesPatch(
-                allowRoleAssignmentOnRG,
                 applicationInsights,
                 containerRegistry,
                 description,
                 enableDataIsolation,
-                enableSoftwareBillOfMaterials,
                 default,
                 featureStoreSettings,
                 friendlyName,
                 imageBuildCompute,
-                (ipAllowlist ?? new ChangeTrackingList<string>()).ToList(),
                 managedNetwork,
-                networkAcls,
                 primaryUserAssignedIdentity,
                 publicNetworkAccessType,
                 serverlessComputeSettings,
-                serviceManagedResourcesCosmosDBCollectionsThroughput is null ? default : new ServiceManagedResourcesSettings(new CosmosDBSettings(serviceManagedResourcesCosmosDBCollectionsThroughput, default), default),
-                softDeleteRetentionInDays,
+                serviceManagedResourcesCosmosDBCollectionsThroughput is null ? default : new ServiceManagedResourcesSettings(serviceManagedResourcesCosmosDBCollectionsThroughput is null ? default : new CosmosDBSettings(serviceManagedResourcesCosmosDBCollectionsThroughput, default), default),
                 systemDatastoresAuthMode,
                 isV1LegacyMode,
                 default);
@@ -850,15 +809,15 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                managedResourceId is null && managedResourceGroupAssignedIdentities is null && mlFlowRegistryUri is null && registryPrivateEndpointConnections is null ? default : new RegistryProperties(
-                    default,
-                    default,
-                    new ArmResourceId(managedResourceId, default),
-                    new ManagedResourceGroupSettings((managedResourceGroupAssignedIdentities ?? new ChangeTrackingList<ManagedResourceGroupAssignedIdentities>()).ToList(), default),
+                discoveryUri is null && intellectualPropertyPublisher is null && managedResourceId is null && managedResourceGroupAssignedIdentities is null && mlFlowRegistryUri is null && registryPrivateEndpointConnections is null && publicNetworkAccess is null && regionDetails is null ? default : new RegistryProperties(
+                    discoveryUri,
+                    intellectualPropertyPublisher,
+                    managedResourceId is null ? default : new ArmResourceId(managedResourceId, default),
+                    managedResourceGroupAssignedIdentities is null ? default : new ManagedResourceGroupSettings((managedResourceGroupAssignedIdentities ?? new ChangeTrackingList<ManagedResourceGroupAssignedIdentities>()).ToList(), default),
                     mlFlowRegistryUri,
                     (registryPrivateEndpointConnections ?? new ChangeTrackingList<RegistryPrivateEndpointConnection>()).ToList(),
-                    default,
-                    default,
+                    publicNetworkAccess,
+                    (regionDetails ?? new ChangeTrackingList<RegistryRegionArmDetails>()).ToList(),
                     default),
                 identity,
                 kind,
@@ -872,21 +831,6 @@ namespace Azure.ResourceManager.MachineLearning.Models
         public static ManagedResourceGroupAssignedIdentities ManagedResourceGroupAssignedIdentities(Guid? principalId = default)
         {
             return new ManagedResourceGroupAssignedIdentities(principalId, default);
-        }
-
-        /// <param name="id">
-        /// This is the private endpoint connection name created on SRP
-        /// Full resource id: /subscriptions/{subId}/resourceGroups/{rgName}/providers/Microsoft.MachineLearningServices/{resourceType}/{resourceName}/registryPrivateEndpointConnections/{peConnectionName}
-        /// </param>
-        /// <param name="location"> Same as workspace location. </param>
-        /// <param name="groupIds"> The group ids. </param>
-        /// <param name="privateEndpoint"> The PE network resource that is linked to this PE connection. </param>
-        /// <param name="registryPrivateLinkServiceConnectionState"> The connection state. </param>
-        /// <param name="provisioningState"> One of null, "Succeeded", "Provisioning", "Failed". While not approved, it's null. </param>
-        /// <returns> A new <see cref="Models.RegistryPrivateEndpointConnection"/> instance for mocking. </returns>
-        public static RegistryPrivateEndpointConnection RegistryPrivateEndpointConnection(ResourceIdentifier id = default, AzureLocation? location = default, IEnumerable<string> groupIds = default, RegistryPrivateEndpoint privateEndpoint = default, RegistryPrivateLinkServiceConnectionState registryPrivateLinkServiceConnectionState = default, string provisioningState = default)
-        {
-            return new RegistryPrivateEndpointConnection(id, location, groupIds is null && privateEndpoint is null && registryPrivateLinkServiceConnectionState is null && provisioningState is null ? default : new RegistryPrivateEndpointConnectionProperties((groupIds ?? new ChangeTrackingList<string>()).ToList(), privateEndpoint, registryPrivateLinkServiceConnectionState, provisioningState, default), default);
         }
 
         /// <summary> The connection state. </summary>
@@ -1114,7 +1058,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.PendingUploadCredentialDto"/> instance for mocking. </returns>
         public static PendingUploadCredentialDto PendingUploadCredentialDto(string credentialType = default)
         {
-            return new UnknownPendingUploadCredentialDto(default, default);
+            return new UnknownPendingUploadCredentialDto(credentialType is null ? default : new PendingUploadCredentialType(credentialType), default);
         }
 
         /// <summary> The SasCredentialDto. </summary>
@@ -1122,7 +1066,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.SasCredentialDto"/> instance for mocking. </returns>
         public static SasCredentialDto SasCredentialDto(Uri sasUri = default)
         {
-            return new SasCredentialDto(default, default, sasUri);
+            return new SasCredentialDto(PendingUploadCredentialType.SAS, default, sasUri);
         }
 
         /// <summary> Azure Resource Manager resource envelope. </summary>
@@ -1302,7 +1246,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 default,
                 isAnonymous,
                 isArchived,
-                default,
+                dataType is null ? default : new MachineLearningDataType(dataType),
                 dataUri);
         }
 
@@ -1328,7 +1272,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 default,
                 isAnonymous,
                 isArchived,
-                default,
+                MachineLearningDataType.Mltable,
                 dataUri,
                 (referencedUris ?? new ChangeTrackingList<Uri>()).ToList());
         }
@@ -1353,7 +1297,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 default,
                 isAnonymous,
                 isArchived,
-                default,
+                MachineLearningDataType.UriFile,
                 dataUri);
         }
 
@@ -1377,7 +1321,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 default,
                 isAnonymous,
                 isArchived,
-                default,
+                MachineLearningDataType.UriFolder,
                 dataUri);
         }
 
@@ -1462,13 +1406,12 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// Name of the image that will be used for the environment.
         /// &lt;seealso href="https://docs.microsoft.com/en-us/azure/machine-learning/how-to-deploy-custom-docker-image#use-a-custom-base-image" /&gt;
         /// </param>
-        /// <param name="imageDetails"> Environment image details. </param>
         /// <param name="inferenceConfig"> Defines configuration specific to inference. </param>
         /// <param name="osType"> The type of operating system. </param>
         /// <param name="provisioningState"> Provisioning state for the environment version. </param>
         /// <param name="stage"> Stage in the environment lifecycle assigned to this environment. </param>
         /// <returns> A new <see cref="Models.MachineLearningEnvironmentVersionProperties"/> instance for mocking. </returns>
-        public static MachineLearningEnvironmentVersionProperties MachineLearningEnvironmentVersionProperties(string description = default, IDictionary<string, string> properties = default, IDictionary<string, string> tags = default, bool? isAnonymous = default, bool? isArchived = default, AutoRebuildSetting? autoRebuild = default, MachineLearningBuildContext build = default, string condaFile = default, MachineLearningEnvironmentType? environmentType = default, string image = default, ImageDetails imageDetails = default, MachineLearningInferenceContainerProperties inferenceConfig = default, MachineLearningOperatingSystemType? osType = default, RegistryAssetProvisioningState? provisioningState = default, string stage = default)
+        public static MachineLearningEnvironmentVersionProperties MachineLearningEnvironmentVersionProperties(string description = default, IDictionary<string, string> properties = default, IDictionary<string, string> tags = default, bool? isAnonymous = default, bool? isArchived = default, AutoRebuildSetting? autoRebuild = default, MachineLearningBuildContext build = default, string condaFile = default, MachineLearningEnvironmentType? environmentType = default, string image = default, MachineLearningInferenceContainerProperties inferenceConfig = default, MachineLearningOperatingSystemType? osType = default, RegistryAssetProvisioningState? provisioningState = default, string stage = default)
         {
             properties ??= new ChangeTrackingDictionary<string, string>();
             tags ??= new ChangeTrackingDictionary<string, string>();
@@ -1485,7 +1428,6 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 condaFile,
                 environmentType,
                 image,
-                imageDetails,
                 inferenceConfig,
                 osType,
                 provisioningState,
@@ -1505,102 +1447,6 @@ namespace Azure.ResourceManager.MachineLearning.Models
         public static MachineLearningBuildContext MachineLearningBuildContext(Uri contextUri = default, string dockerfilePath = default)
         {
             return new MachineLearningBuildContext(contextUri, dockerfilePath, default);
-        }
-
-        /// <summary> The ImageDetails. </summary>
-        /// <param name="doesExist"> Indicates if image exists. </param>
-        /// <param name="image"> Container image details. </param>
-        /// <param name="vulnerabilityFindings"> Vulnerability findings details. </param>
-        /// <returns> A new <see cref="Models.ImageDetails"/> instance for mocking. </returns>
-        public static ImageDetails ImageDetails(bool? doesExist = default, ImageInfo image = default, VulnerabilityFindings vulnerabilityFindings = default)
-        {
-            return new ImageDetails(doesExist, image, vulnerabilityFindings, default);
-        }
-
-        /// <summary> The ImageInfo. </summary>
-        /// <param name="digest"> Image digest. </param>
-        /// <param name="hostname"> Container registry host name. </param>
-        /// <param name="repository"> Repository name. </param>
-        /// <param name="tag"> Image tag. </param>
-        /// <returns> A new <see cref="Models.ImageInfo"/> instance for mocking. </returns>
-        public static ImageInfo ImageInfo(string digest = default, string hostname = default, string repository = default, string tag = default)
-        {
-            return new ImageInfo(digest, hostname, repository, tag, default);
-        }
-
-        /// <summary> The VulnerabilityFindings. </summary>
-        /// <param name="assetId"> AssetId (Image digest). </param>
-        /// <param name="criticalFindingsCount"> Number of critical findings. </param>
-        /// <param name="data"> List of vulnerability findings. </param>
-        /// <param name="generatedOn"> Time the report was generated. </param>
-        /// <param name="highFindingsCount"> Number of high findings. </param>
-        /// <param name="lastScanOn"> Scan result date. </param>
-        /// <param name="scanner"> Vulnerability scanner name. </param>
-        /// <param name="source"> Data source (internal). </param>
-        /// <param name="totalFindingsCount"> Total findings count. </param>
-        /// <returns> A new <see cref="Models.VulnerabilityFindings"/> instance for mocking. </returns>
-        public static VulnerabilityFindings VulnerabilityFindings(string assetId = default, int? criticalFindingsCount = default, IEnumerable<VulnerabilityDetails> data = default, DateTimeOffset? generatedOn = default, int? highFindingsCount = default, DateTimeOffset? lastScanOn = default, string scanner = default, string source = default, int? totalFindingsCount = default)
-        {
-            data ??= new ChangeTrackingList<VulnerabilityDetails>();
-
-            return new VulnerabilityFindings(
-                assetId,
-                criticalFindingsCount,
-                (data ?? new ChangeTrackingList<VulnerabilityDetails>()).ToList(),
-                generatedOn,
-                highFindingsCount,
-                lastScanOn,
-                scanner,
-                source,
-                totalFindingsCount,
-                default);
-        }
-
-        /// <summary> The VulnerabilityDetails. </summary>
-        /// <param name="cve"> CVE id. </param>
-        /// <param name="cveUri"> CVE url. </param>
-        /// <param name="dueOn"> DueDate for vulnerability. Provider data or PublishDate + 30 days. </param>
-        /// <param name="id"> Vulnerability ID. </param>
-        /// <param name="packageDetails"> Dependency details. </param>
-        /// <param name="isPatchable"> Indicates if there is a known patch for vulnerability. </param>
-        /// <param name="providerId"> Vulnerability ID from provider. </param>
-        /// <param name="publishOn"> Vulnerability publish date. </param>
-        /// <param name="risk"> Vulnerability Risk value. </param>
-        /// <param name="solution"> Vulnerability description. </param>
-        /// <param name="title"> Vulnerability name. </param>
-        /// <param name="vendorId"> Vendor vulnerability ID (USN, GH Advisory, etc). </param>
-        /// <param name="vendorUri"> Vendor vulnerability url. </param>
-        /// <returns> A new <see cref="Models.VulnerabilityDetails"/> instance for mocking. </returns>
-        public static VulnerabilityDetails VulnerabilityDetails(string cve = default, string cveUri = default, DateTimeOffset? dueOn = default, string id = default, IEnumerable<PackageDetails> packageDetails = default, bool? isPatchable = default, string providerId = default, DateTimeOffset? publishOn = default, VulnerabilityRisk? risk = default, string solution = default, string title = default, string vendorId = default, string vendorUri = default)
-        {
-            packageDetails ??= new ChangeTrackingList<PackageDetails>();
-
-            return new VulnerabilityDetails(
-                cve,
-                cveUri,
-                dueOn,
-                id,
-                (packageDetails ?? new ChangeTrackingList<PackageDetails>()).ToList(),
-                isPatchable,
-                providerId,
-                publishOn,
-                risk,
-                solution,
-                title,
-                vendorId,
-                vendorUri,
-                default);
-        }
-
-        /// <summary> The PackageDetails. </summary>
-        /// <param name="installPath"> Install path. </param>
-        /// <param name="installedVersion"> Installed version. </param>
-        /// <param name="name"> Package or dependency name. </param>
-        /// <param name="patchedVersion"> Patched version. </param>
-        /// <returns> A new <see cref="Models.PackageDetails"/> instance for mocking. </returns>
-        public static PackageDetails PackageDetails(string installPath = default, string installedVersion = default, string name = default, string patchedVersion = default)
-        {
-            return new PackageDetails(installPath, installedVersion, name, patchedVersion, default);
         }
 
         /// <summary> The MachineLearningInferenceContainerProperties. </summary>
@@ -1959,7 +1805,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.BatchDeploymentConfiguration"/> instance for mocking. </returns>
         public static BatchDeploymentConfiguration BatchDeploymentConfiguration(string deploymentConfigurationType = default)
         {
-            return new UnknownBatchDeploymentConfiguration(default, default);
+            return new UnknownBatchDeploymentConfiguration(deploymentConfigurationType is null ? default : new BatchDeploymentConfigurationType(deploymentConfigurationType), default);
         }
 
         /// <summary> Properties for a Batch Pipeline Component Deployment. </summary>
@@ -1974,7 +1820,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new BatchPipelineComponentDeploymentConfiguration(
-                default,
+                BatchDeploymentConfigurationType.PipelineComponent,
                 default,
                 componentId,
                 description,
@@ -1987,18 +1833,18 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.MachineLearningIdAssetReference"/> instance for mocking. </returns>
         public static MachineLearningIdAssetReference MachineLearningIdAssetReference(ResourceIdentifier assetId = default)
         {
-            return new MachineLearningIdAssetReference(default, default, assetId);
+            return new MachineLearningIdAssetReference(ReferenceType.Id, default, assetId);
         }
 
         /// <summary>
         /// Base definition for asset references.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.MachineLearningIdAssetReference"/>, <see cref="Models.MachineLearningDataPathAssetReference"/>, and <see cref="Models.MachineLearningOutputPathAssetReference"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.MachineLearningDataPathAssetReference"/>, <see cref="Models.MachineLearningIdAssetReference"/>, and <see cref="Models.MachineLearningOutputPathAssetReference"/>.
         /// </summary>
         /// <param name="referenceType"> [Required] Specifies the type of asset reference. </param>
         /// <returns> A new <see cref="Models.MachineLearningAssetReferenceBase"/> instance for mocking. </returns>
         public static MachineLearningAssetReferenceBase MachineLearningAssetReferenceBase(string referenceType = default)
         {
-            return new UnknownAssetReferenceBase(default, default);
+            return new UnknownAssetReferenceBase(referenceType is null ? default : new ReferenceType(referenceType), default);
         }
 
         /// <summary> Reference to an asset via its path in a datastore. </summary>
@@ -2007,7 +1853,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.MachineLearningDataPathAssetReference"/> instance for mocking. </returns>
         public static MachineLearningDataPathAssetReference MachineLearningDataPathAssetReference(string datastoreId = default, string path = default)
         {
-            return new MachineLearningDataPathAssetReference(default, default, datastoreId, path);
+            return new MachineLearningDataPathAssetReference(ReferenceType.DataPath, default, datastoreId, path);
         }
 
         /// <summary> Reference to an asset via its path in a job output. </summary>
@@ -2016,7 +1862,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.MachineLearningOutputPathAssetReference"/> instance for mocking. </returns>
         public static MachineLearningOutputPathAssetReference MachineLearningOutputPathAssetReference(ResourceIdentifier jobId = default, string path = default)
         {
-            return new MachineLearningOutputPathAssetReference(default, default, jobId, path);
+            return new MachineLearningOutputPathAssetReference(ReferenceType.OutputPath, default, jobId, path);
         }
 
         /// <summary> The MachineLearningDeploymentResourceConfiguration. </summary>
@@ -2191,7 +2037,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 default,
                 credentials,
-                default,
+                datastoreType is null ? default : new DatastoreType(datastoreType),
                 isDefault);
         }
 
@@ -2203,7 +2049,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.MachineLearningDatastoreCredentials"/> instance for mocking. </returns>
         public static MachineLearningDatastoreCredentials MachineLearningDatastoreCredentials(string credentialsType = default)
         {
-            return new UnknownDatastoreCredentials(default, default);
+            return new UnknownDatastoreCredentials(credentialsType is null ? default : new CredentialsType(credentialsType), default);
         }
 
         /// <summary> Account key datastore credentials configuration. </summary>
@@ -2211,7 +2057,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.MachineLearningAccountKeyDatastoreCredentials"/> instance for mocking. </returns>
         public static MachineLearningAccountKeyDatastoreCredentials MachineLearningAccountKeyDatastoreCredentials(MachineLearningAccountKeyDatastoreSecrets secrets = default)
         {
-            return new MachineLearningAccountKeyDatastoreCredentials(default, default, secrets);
+            return new MachineLearningAccountKeyDatastoreCredentials(CredentialsType.AccountKey, default, secrets);
         }
 
         /// <summary> Datastore account key secrets. </summary>
@@ -2219,7 +2065,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.MachineLearningAccountKeyDatastoreSecrets"/> instance for mocking. </returns>
         public static MachineLearningAccountKeyDatastoreSecrets MachineLearningAccountKeyDatastoreSecrets(string key = default)
         {
-            return new MachineLearningAccountKeyDatastoreSecrets(default, default, key);
+            return new MachineLearningAccountKeyDatastoreSecrets(SecretsType.AccountKey, default, key);
         }
 
         /// <summary>
@@ -2230,7 +2076,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.MachineLearningDatastoreSecrets"/> instance for mocking. </returns>
         public static MachineLearningDatastoreSecrets MachineLearningDatastoreSecrets(string secretsType = default)
         {
-            return new UnknownDatastoreSecrets(default, default);
+            return new UnknownDatastoreSecrets(secretsType is null ? default : new SecretsType(secretsType), default);
         }
 
         /// <summary> Datastore certificate secrets. </summary>
@@ -2238,7 +2084,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.MachineLearningCertificateDatastoreSecrets"/> instance for mocking. </returns>
         public static MachineLearningCertificateDatastoreSecrets MachineLearningCertificateDatastoreSecrets(string certificate = default)
         {
-            return new MachineLearningCertificateDatastoreSecrets(default, default, certificate);
+            return new MachineLearningCertificateDatastoreSecrets(SecretsType.Certificate, default, certificate);
         }
 
         /// <summary> Datastore SAS secrets. </summary>
@@ -2246,7 +2092,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.MachineLearningSasDatastoreSecrets"/> instance for mocking. </returns>
         public static MachineLearningSasDatastoreSecrets MachineLearningSasDatastoreSecrets(string sasToken = default)
         {
-            return new MachineLearningSasDatastoreSecrets(default, default, sasToken);
+            return new MachineLearningSasDatastoreSecrets(SecretsType.Sas, default, sasToken);
         }
 
         /// <summary> Datastore Service Principal secrets. </summary>
@@ -2254,7 +2100,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.MachineLearningServicePrincipalDatastoreSecrets"/> instance for mocking. </returns>
         public static MachineLearningServicePrincipalDatastoreSecrets MachineLearningServicePrincipalDatastoreSecrets(string clientSecret = default)
         {
-            return new MachineLearningServicePrincipalDatastoreSecrets(default, default, clientSecret);
+            return new MachineLearningServicePrincipalDatastoreSecrets(SecretsType.ServicePrincipal, default, clientSecret);
         }
 
         /// <summary> Certificate datastore credentials configuration. </summary>
@@ -2268,7 +2114,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         public static MachineLearningCertificateDatastoreCredentials MachineLearningCertificateDatastoreCredentials(Uri authorityUri = default, Guid clientId = default, Uri resourceUri = default, MachineLearningCertificateDatastoreSecrets secrets = default, Guid tenantId = default, string thumbprint = default)
         {
             return new MachineLearningCertificateDatastoreCredentials(
-                default,
+                CredentialsType.Certificate,
                 default,
                 authorityUri,
                 clientId,
@@ -2282,7 +2128,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.MachineLearningNoneDatastoreCredentials"/> instance for mocking. </returns>
         public static MachineLearningNoneDatastoreCredentials MachineLearningNoneDatastoreCredentials()
         {
-            return new MachineLearningNoneDatastoreCredentials(default, default);
+            return new MachineLearningNoneDatastoreCredentials(CredentialsType.None, default);
         }
 
         /// <summary> SAS datastore credentials configuration. </summary>
@@ -2290,7 +2136,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.MachineLearningSasDatastoreCredentials"/> instance for mocking. </returns>
         public static MachineLearningSasDatastoreCredentials MachineLearningSasDatastoreCredentials(MachineLearningSasDatastoreSecrets secrets = default)
         {
-            return new MachineLearningSasDatastoreCredentials(default, default, secrets);
+            return new MachineLearningSasDatastoreCredentials(CredentialsType.Sas, default, secrets);
         }
 
         /// <summary> Service Principal datastore credentials configuration. </summary>
@@ -2303,7 +2149,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         public static MachineLearningServicePrincipalDatastoreCredentials MachineLearningServicePrincipalDatastoreCredentials(Uri authorityUri = default, Guid clientId = default, Uri resourceUri = default, MachineLearningServicePrincipalDatastoreSecrets secrets = default, Guid tenantId = default)
         {
             return new MachineLearningServicePrincipalDatastoreCredentials(
-                default,
+                CredentialsType.ServicePrincipal,
                 default,
                 authorityUri,
                 clientId,
@@ -2337,7 +2183,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 default,
                 credentials,
-                default,
+                DatastoreType.AzureBlob,
                 isDefault,
                 resourceGroup,
                 subscriptionId,
@@ -2370,7 +2216,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 default,
                 credentials,
-                default,
+                DatastoreType.AzureDataLakeGen1,
                 isDefault,
                 resourceGroup,
                 subscriptionId,
@@ -2403,7 +2249,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 default,
                 credentials,
-                default,
+                DatastoreType.AzureDataLakeGen2,
                 isDefault,
                 resourceGroup,
                 subscriptionId,
@@ -2439,7 +2285,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 default,
                 credentials,
-                default,
+                DatastoreType.AzureFile,
                 isDefault,
                 resourceGroup,
                 subscriptionId,
@@ -2472,7 +2318,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 default,
                 credentials,
-                default,
+                DatastoreType.OneLake,
                 isDefault,
                 artifact,
                 endpoint,
@@ -2489,7 +2335,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.OneLakeArtifact"/> instance for mocking. </returns>
         public static OneLakeArtifact OneLakeArtifact(string artifactName = default, string artifactType = default)
         {
-            return new UnknownOneLakeArtifact(artifactName, default, default);
+            return new UnknownOneLakeArtifact(artifactName, artifactType is null ? default : new OneLakeArtifactType(artifactType), default);
         }
 
         /// <summary> The LakeHouseArtifact. </summary>
@@ -2497,7 +2343,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.LakeHouseArtifact"/> instance for mocking. </returns>
         public static LakeHouseArtifact LakeHouseArtifact(string artifactName = default)
         {
-            return new LakeHouseArtifact(artifactName, default, default);
+            return new LakeHouseArtifact(artifactName, OneLakeArtifactType.LakeHouse, default);
         }
 
         /// <summary> Secret expiration configuration. </summary>
@@ -2682,7 +2528,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.MachineLearningWebhook"/> instance for mocking. </returns>
         public static MachineLearningWebhook MachineLearningWebhook(string eventType = default, string webhookType = default)
         {
-            return new UnknownWebhook(eventType, default, default);
+            return new UnknownWebhook(eventType, webhookType is null ? default : new WebhookType(webhookType), default);
         }
 
         /// <summary> Webhook details specific for Azure DevOps. </summary>
@@ -2690,7 +2536,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.AzureDevOpsWebhook"/> instance for mocking. </returns>
         public static AzureDevOpsWebhook AzureDevOpsWebhook(string eventType = default)
         {
-            return new AzureDevOpsWebhook(eventType, default, default);
+            return new AzureDevOpsWebhook(eventType, WebhookType.AzureDevOps, default);
         }
 
         /// <summary> The MachineLearningRecurrenceTrigger. </summary>
@@ -2714,7 +2560,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 endTime,
                 startTime,
                 timeZone,
-                default,
+                MachineLearningTriggerType.Recurrence,
                 default,
                 frequency,
                 interval,
@@ -2739,7 +2585,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
 
         /// <summary>
         /// The MachineLearningTriggerBase.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.MachineLearningRecurrenceTrigger"/> and <see cref="Models.CronTrigger"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.CronTrigger"/> and <see cref="Models.MachineLearningRecurrenceTrigger"/>.
         /// </summary>
         /// <param name="endTime">
         /// Specifies end time of schedule in ISO 8601, but without a UTC offset. Refer https://en.wikipedia.org/wiki/ISO_8601.
@@ -2755,7 +2601,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.MachineLearningTriggerBase"/> instance for mocking. </returns>
         public static MachineLearningTriggerBase MachineLearningTriggerBase(string endTime = default, string startTime = default, string timeZone = default, string triggerType = default)
         {
-            return new UnknownTriggerBase(endTime, startTime, timeZone, default, default);
+            return new UnknownTriggerBase(endTime, startTime, timeZone, triggerType is null ? default : new MachineLearningTriggerType(triggerType), default);
         }
 
         /// <summary> The CronTrigger. </summary>
@@ -2780,7 +2626,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 endTime,
                 startTime,
                 timeZone,
-                default,
+                MachineLearningTriggerType.Cron,
                 default,
                 expression);
         }
@@ -2930,382 +2776,6 @@ namespace Azure.ResourceManager.MachineLearning.Models
         public static IndexColumn IndexColumn(string columnName = default, FeatureDataType? dataType = default)
         {
             return new IndexColumn(columnName, dataType, default);
-        }
-
-        /// <summary> InferencePool is a preview-only resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
-        /// <param name="identity"> Managed service identity (system assigned and/or user assigned identities). </param>
-        /// <param name="kind"> Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type. </param>
-        /// <param name="sku"> Sku details required for ARM contract for Autoscaling. </param>
-        /// <returns> A new <see cref="MachineLearning.InferencePoolData"/> instance for mocking. </returns>
-        public static InferencePoolData InferencePoolData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, InferencePoolProperties properties = default, ManagedServiceIdentity identity = default, string kind = default, MachineLearningSku sku = default)
-        {
-            tags ??= new ChangeTrackingDictionary<string, string>();
-
-            return new InferencePoolData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                properties,
-                identity,
-                kind,
-                sku,
-                default);
-        }
-
-        /// <summary> Inference pool configuration. </summary>
-        /// <param name="description"> Description of the resource. </param>
-        /// <param name="properties"> Property dictionary. Properties can be added, but not removed or altered. </param>
-        /// <param name="provisioningState"> Provisioning state for the pool. </param>
-        /// <param name="scaleUnitConfiguration"> Gets or sets ScaleUnitConfiguration for the inference pool. Used if PoolType=ScaleUnit. </param>
-        /// <returns> A new <see cref="Models.InferencePoolProperties"/> instance for mocking. </returns>
-        public static InferencePoolProperties InferencePoolProperties(string description = default, IEnumerable<StringStringKeyValuePair> properties = default, PoolProvisioningState? provisioningState = default, ScaleUnitConfiguration scaleUnitConfiguration = default)
-        {
-            properties ??= new ChangeTrackingList<StringStringKeyValuePair>();
-
-            return new InferencePoolProperties(description, (properties ?? new ChangeTrackingList<StringStringKeyValuePair>()).ToList(), default, provisioningState, scaleUnitConfiguration);
-        }
-
-        /// <summary> Configuration for ScaleUnit pool. </summary>
-        /// <param name="disablePublicEgress"> Gets or sets a value indicating whether PublicEgress is disabled. </param>
-        /// <param name="registries"> Gets or sets a list of Registry sources that will be used to confirm identity, storage, ACR. </param>
-        /// <returns> A new <see cref="Models.ScaleUnitConfiguration"/> instance for mocking. </returns>
-        public static ScaleUnitConfiguration ScaleUnitConfiguration(bool? disablePublicEgress = default, IEnumerable<string> registries = default)
-        {
-            registries ??= new ChangeTrackingList<string>();
-
-            return new ScaleUnitConfiguration(disablePublicEgress, (registries ?? new ChangeTrackingList<string>()).ToList(), default);
-        }
-
-        /// <summary> Base definition for pool resources. </summary>
-        /// <param name="description"> Description of the resource. </param>
-        /// <param name="properties"> Property dictionary. Properties can be added, but not removed or altered. </param>
-        /// <returns> A new <see cref="Models.PropertiesBase"/> instance for mocking. </returns>
-        public static PropertiesBase PropertiesBase(string description = default, IEnumerable<StringStringKeyValuePair> properties = default)
-        {
-            properties ??= new ChangeTrackingList<StringStringKeyValuePair>();
-
-            return new PropertiesBase(description, (properties ?? new ChangeTrackingList<StringStringKeyValuePair>()).ToList(), default);
-        }
-
-        /// <summary> The StringStringKeyValuePair. </summary>
-        /// <param name="key"></param>
-        /// <param name="value"></param>
-        /// <returns> A new <see cref="Models.StringStringKeyValuePair"/> instance for mocking. </returns>
-        public static StringStringKeyValuePair StringStringKeyValuePair(string key = default, string value = default)
-        {
-            return new StringStringKeyValuePair(key, value, default);
-        }
-
-        /// <summary> Strictly used in update requests. </summary>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="identity"> Managed service identity (system assigned and/or user assigned identities). </param>
-        /// <param name="sku"> Sku details required for ARM contract for Autoscaling. </param>
-        /// <returns> A new <see cref="Models.MachineLearningServerlessEndpointPatch"/> instance for mocking. </returns>
-        public static MachineLearningServerlessEndpointPatch MachineLearningServerlessEndpointPatch(IDictionary<string, string> tags = default, MachineLearningPartialManagedServiceIdentity identity = default, MachineLearningSkuPatch sku = default)
-        {
-            tags ??= new ChangeTrackingDictionary<string, string>();
-
-            return new MachineLearningServerlessEndpointPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default, identity, sku);
-        }
-
-        /// <summary> InferenceEndpoint is a preview-only resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
-        /// <param name="identity"> Managed service identity (system assigned and/or user assigned identities). </param>
-        /// <param name="kind"> Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type. </param>
-        /// <param name="sku"> Sku details required for ARM contract for Autoscaling. </param>
-        /// <returns> A new <see cref="MachineLearning.InferenceEndpointData"/> instance for mocking. </returns>
-        public static InferenceEndpointData InferenceEndpointData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, InferenceEndpointProperties properties = default, ManagedServiceIdentity identity = default, string kind = default, MachineLearningSku sku = default)
-        {
-            tags ??= new ChangeTrackingDictionary<string, string>();
-
-            return new InferenceEndpointData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                properties,
-                identity,
-                kind,
-                sku,
-                default);
-        }
-
-        /// <summary> InferenceEndpoint configuration. </summary>
-        /// <param name="description"> Description of the resource. </param>
-        /// <param name="properties"> Property dictionary. Properties can be added, but not removed or altered. </param>
-        /// <param name="authMode"> [Required] Authentication mode for the endpoint. </param>
-        /// <param name="endpointUri"> Endpoint URI for the inference endpoint. </param>
-        /// <param name="groupName"> [Required] Group within the same pool with which this endpoint needs to be associated with. </param>
-        /// <param name="provisioningState"> Provisioning state for the endpoint. </param>
-        /// <param name="requestConfiguration"> RequestConfiguration for endpoint. </param>
-        /// <returns> A new <see cref="Models.InferenceEndpointProperties"/> instance for mocking. </returns>
-        public static InferenceEndpointProperties InferenceEndpointProperties(string description = default, IEnumerable<StringStringKeyValuePair> properties = default, AuthMode authMode = default, Uri endpointUri = default, string groupName = default, PoolProvisioningState? provisioningState = default, RequestConfiguration requestConfiguration = default)
-        {
-            properties ??= new ChangeTrackingList<StringStringKeyValuePair>();
-
-            return new InferenceEndpointProperties(
-                description,
-                (properties ?? new ChangeTrackingList<StringStringKeyValuePair>()).ToList(),
-                default,
-                authMode,
-                endpointUri,
-                groupName,
-                provisioningState,
-                requestConfiguration);
-        }
-
-        /// <summary> Scoring requests configuration. </summary>
-        /// <param name="maxConcurrentRequestsPerInstance"> The number of maximum concurrent requests per node allowed per deployment. Defaults to 1. </param>
-        /// <param name="requestTimeout">
-        /// The scoring timeout in ISO 8601 format.
-        /// Defaults to 5000ms.
-        /// </param>
-        /// <returns> A new <see cref="Models.RequestConfiguration"/> instance for mocking. </returns>
-        public static RequestConfiguration RequestConfiguration(int? maxConcurrentRequestsPerInstance = default, TimeSpan? requestTimeout = default)
-        {
-            return new RequestConfiguration(maxConcurrentRequestsPerInstance, requestTimeout, default);
-        }
-
-        /// <summary> InferenceGroup is a preview-only resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="properties"> [Required] Additional attributes of the entity. </param>
-        /// <param name="identity"> Managed service identity (system assigned and/or user assigned identities). </param>
-        /// <param name="kind"> Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type. </param>
-        /// <param name="sku"> Sku details required for ARM contract for Autoscaling. </param>
-        /// <returns> A new <see cref="MachineLearning.InferenceGroupData"/> instance for mocking. </returns>
-        public static InferenceGroupData InferenceGroupData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, InferenceGroupProperties properties = default, ManagedServiceIdentity identity = default, string kind = default, MachineLearningSku sku = default)
-        {
-            tags ??= new ChangeTrackingDictionary<string, string>();
-
-            return new InferenceGroupData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                properties,
-                identity,
-                kind,
-                sku,
-                default);
-        }
-
-        /// <param name="description"> Description of the resource. </param>
-        /// <param name="properties"> Property dictionary. Properties can be added, but not removed or altered. </param>
-        /// <param name="environmentConfiguration"> Gets or sets environment configuration for the inference group. Used if PoolType=ScaleUnit. </param>
-        /// <param name="modelId"> The URI path to the model. </param>
-        /// <param name="nodeSkuType"> Gets or sets compute instance type. </param>
-        /// <param name="provisioningState"> Provisioning state for the inference group. </param>
-        /// <param name="scaleUnitSize"> Gets or sets Scale Unit size. </param>
-        /// <returns> A new <see cref="Models.InferenceGroupProperties"/> instance for mocking. </returns>
-        public static InferenceGroupProperties InferenceGroupProperties(string description = default, IEnumerable<StringStringKeyValuePair> properties = default, GroupEnvironmentConfiguration environmentConfiguration = default, string modelId = default, string nodeSkuType = default, PoolProvisioningState? provisioningState = default, int? scaleUnitSize = default)
-        {
-            properties ??= new ChangeTrackingList<StringStringKeyValuePair>();
-
-            return new InferenceGroupProperties(
-                description,
-                (properties ?? new ChangeTrackingList<StringStringKeyValuePair>()).ToList(),
-                default,
-                environmentConfiguration,
-                modelId is null ? default : new GroupModelConfiguration(modelId, default),
-                nodeSkuType,
-                provisioningState,
-                scaleUnitSize);
-        }
-
-        /// <summary> Environment configuration options. </summary>
-        /// <param name="environmentId"> ARM resource ID of the environment specification for the inference pool. </param>
-        /// <param name="environmentVariables"> Environment variables configuration for the inference pool. </param>
-        /// <param name="livenessProbe"> Liveness probe monitors the health of the container regularly. </param>
-        /// <param name="readinessProbe"> Readiness probe validates if the container is ready to serve traffic. The properties and defaults are the same as liveness probe. </param>
-        /// <param name="startupProbe"> This verifies whether the application within a container is started. Startup probes run before any other probe, and, unless it finishes successfully, disables other probes. </param>
-        /// <returns> A new <see cref="Models.GroupEnvironmentConfiguration"/> instance for mocking. </returns>
-        public static GroupEnvironmentConfiguration GroupEnvironmentConfiguration(string environmentId = default, IEnumerable<StringStringKeyValuePair> environmentVariables = default, MachineLearningProbeSettings livenessProbe = default, MachineLearningProbeSettings readinessProbe = default, MachineLearningProbeSettings startupProbe = default)
-        {
-            environmentVariables ??= new ChangeTrackingList<StringStringKeyValuePair>();
-
-            return new GroupEnvironmentConfiguration(
-                environmentId,
-                (environmentVariables ?? new ChangeTrackingList<StringStringKeyValuePair>()).ToList(),
-                livenessProbe,
-                readinessProbe,
-                startupProbe,
-                default);
-        }
-
-        /// <summary> Deployment container liveness/readiness probe configuration. </summary>
-        /// <param name="failureThreshold"> The number of failures to allow before returning an unhealthy status. </param>
-        /// <param name="initialDelay"> The delay before the first probe in ISO 8601 format. </param>
-        /// <param name="period"> The length of time between probes in ISO 8601 format. </param>
-        /// <param name="successThreshold"> The number of successful probes before returning a healthy status. </param>
-        /// <param name="timeout"> The probe timeout in ISO 8601 format. </param>
-        /// <returns> A new <see cref="Models.MachineLearningProbeSettings"/> instance for mocking. </returns>
-        public static MachineLearningProbeSettings MachineLearningProbeSettings(int? failureThreshold = default, TimeSpan? initialDelay = default, TimeSpan? period = default, int? successThreshold = default, TimeSpan? timeout = default)
-        {
-            return new MachineLearningProbeSettings(
-                failureThreshold,
-                initialDelay,
-                period,
-                successThreshold,
-                timeout,
-                default);
-        }
-
-        /// <summary> Strictly used in update requests. </summary>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="sku"> Sku details required for ARM contract for Autoscaling. </param>
-        /// <returns> A new <see cref="Models.MachineLearningOnlineDeploymentPatch"/> instance for mocking. </returns>
-        public static MachineLearningOnlineDeploymentPatch MachineLearningOnlineDeploymentPatch(IDictionary<string, string> tags = default, MachineLearningSkuPatch sku = default)
-        {
-            tags ??= new ChangeTrackingDictionary<string, string>();
-
-            return new MachineLearningOnlineDeploymentPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default, sku);
-        }
-
-        /// <summary> The DeltaModelStatusContent. </summary>
-        /// <param name="deltaModels"> Gets or sets collection of delta models to retrieve status for. </param>
-        /// <param name="targetBaseModel"> Gets or sets target base model. </param>
-        /// <returns> A new <see cref="Models.DeltaModelStatusContent"/> instance for mocking. </returns>
-        public static DeltaModelStatusContent DeltaModelStatusContent(IEnumerable<string> deltaModels = default, string targetBaseModel = default)
-        {
-            deltaModels ??= new ChangeTrackingList<string>();
-
-            return new DeltaModelStatusContent((deltaModels ?? new ChangeTrackingList<string>()).ToList(), targetBaseModel, default);
-        }
-
-        /// <summary> Contract returning to user the delta models. </summary>
-        /// <param name="actualInstanceCount"> Gets or sets actual instance count. </param>
-        /// <param name="deltaModels"> Gets or sets dictionary representing modelID and its current state. </param>
-        /// <param name="expectedInstanceCount"> Gets or sets expected instance count. </param>
-        /// <param name="revisionId"> Gets or sets revision ID. </param>
-        /// <param name="targetBaseModel"> Gets or sets target base model. </param>
-        /// <returns> A new <see cref="Models.DeltaModelStatusResult"/> instance for mocking. </returns>
-        public static DeltaModelStatusResult DeltaModelStatusResult(int? actualInstanceCount = default, IDictionary<string, IList<DeltaModelCurrentState>> deltaModels = default, int? expectedInstanceCount = default, string revisionId = default, string targetBaseModel = default)
-        {
-            deltaModels ??= new ChangeTrackingDictionary<string, IList<DeltaModelCurrentState>>();
-
-            return new DeltaModelStatusResult(
-                actualInstanceCount,
-                deltaModels ?? new ChangeTrackingDictionary<string, IList<DeltaModelCurrentState>>(),
-                expectedInstanceCount,
-                revisionId,
-                targetBaseModel,
-                default);
-        }
-
-        /// <summary> Contract for DeltaModelCurrentState. </summary>
-        /// <param name="count"> Gets or sets Count of instances with model. </param>
-        /// <param name="sampleInstanceID"> Gets or sets sample of instances with model. </param>
-        /// <param name="status"> Gets or sets status. </param>
-        /// <returns> A new <see cref="Models.DeltaModelCurrentState"/> instance for mocking. </returns>
-        public static DeltaModelCurrentState DeltaModelCurrentState(int? count = default, string sampleInstanceID = default, string status = default)
-        {
-            return new DeltaModelCurrentState(count, sampleInstanceID, status, default);
-        }
-
-        /// <summary> The DeltaModelListContent. </summary>
-        /// <param name="count"> Gets or sets number of delta models to return. Default: -1, means that all will be returned. </param>
-        /// <param name="skipToken"> Gets or sets skip token for paginated response. </param>
-        /// <param name="targetBaseModel"> Gets or sets target base model. </param>
-        /// <returns> A new <see cref="Models.DeltaModelListContent"/> instance for mocking. </returns>
-        public static DeltaModelListContent DeltaModelListContent(int? count = default, string skipToken = default, string targetBaseModel = default)
-        {
-            return new DeltaModelListContent(count, skipToken, targetBaseModel, default);
-        }
-
-        /// <summary> Contract base for DeltaModelChangeRequest. Used for adding or removing. </summary>
-        /// <param name="addDeltaModels"> Gets or sets delta models to remove. </param>
-        /// <param name="removeDeltaModels"> Gets or sets delta models to remove. </param>
-        /// <param name="targetBaseModel"> Gets or sets target base model. </param>
-        /// <returns> A new <see cref="Models.DeltaModelModifyContent"/> instance for mocking. </returns>
-        public static DeltaModelModifyContent DeltaModelModifyContent(IEnumerable<string> addDeltaModels = default, IEnumerable<string> removeDeltaModels = default, string targetBaseModel = default)
-        {
-            addDeltaModels ??= new ChangeTrackingList<string>();
-            removeDeltaModels ??= new ChangeTrackingList<string>();
-
-            return new DeltaModelModifyContent((addDeltaModels ?? new ChangeTrackingList<string>()).ToList(), (removeDeltaModels ?? new ChangeTrackingList<string>()).ToList(), targetBaseModel, default);
-        }
-
-        /// <summary> The GroupStatus. </summary>
-        /// <param name="actualCapacityInfo"> Gets or sets the actual capacity info for the group. </param>
-        /// <param name="endpointCount"> Gets or sets the actual number of endpoints in the group. </param>
-        /// <param name="requestedCapacity"> Gets or sets the request number of instances for the group. </param>
-        /// <returns> A new <see cref="Models.GroupStatus"/> instance for mocking. </returns>
-        public static GroupStatus GroupStatus(ActualCapacityInfo actualCapacityInfo = default, int? endpointCount = default, int? requestedCapacity = default)
-        {
-            return new GroupStatus(actualCapacityInfo, endpointCount, requestedCapacity, default);
-        }
-
-        /// <summary> The ActualCapacityInfo. </summary>
-        /// <param name="total"> Gets or sets the total number of instances (scale units) regardless of provisioning state or whether current group payload version matches the target group payload. </param>
-        /// <param name="succeeded"> Gets or sets the number of instances (scale units) which have Succeeded provisioning state and target group payload. </param>
-        /// <param name="failed"> Gets or sets the number of instances (scale units) which have Failed provisioning state and have target group payload. </param>
-        /// <param name="outdatedSucceeded"> Gets or sets the number of instances (scale units) which have Succeeded provisioning state but do not have target group payload. </param>
-        /// <param name="outdatedFailed"> Gets or sets the number of instances (scale units) which have Failed provisioning state but do not have target group payload. </param>
-        /// <returns> A new <see cref="Models.ActualCapacityInfo"/> instance for mocking. </returns>
-        public static ActualCapacityInfo ActualCapacityInfo(int? total = default, int? succeeded = default, int? failed = default, int? outdatedSucceeded = default, int? outdatedFailed = default)
-        {
-            return new ActualCapacityInfo(
-                total,
-                succeeded,
-                failed,
-                outdatedSucceeded,
-                outdatedFailed,
-                default);
-        }
-
-        /// <summary> Fulfills ARM Contract requirement to list all available SKUS for a resource. </summary>
-        /// <param name="capacity"> Gets or sets the Sku Capacity. </param>
-        /// <param name="resourceType"> The resource type name. </param>
-        /// <param name="sku"> Gets or sets the Sku. </param>
-        /// <returns> A new <see cref="Models.MachineLearningSkuDetail"/> instance for mocking. </returns>
-        public static MachineLearningSkuDetail MachineLearningSkuDetail(MachineLearningSkuCapacity capacity = default, string resourceType = default, MachineLearningSkuSetting sku = default)
-        {
-            return new MachineLearningSkuDetail(capacity, resourceType, sku, default);
-        }
-
-        /// <summary> SKU capacity information. </summary>
-        /// <param name="minimum"> Gets or sets the minimum. </param>
-        /// <param name="maximum"> Gets or sets the maximum. </param>
-        /// <param name="default"> Gets or sets the default capacity. </param>
-        /// <param name="scaleType"> Node scaling setting for the compute sku. </param>
-        /// <returns> A new <see cref="Models.MachineLearningSkuCapacity"/> instance for mocking. </returns>
-        public static MachineLearningSkuCapacity MachineLearningSkuCapacity(int? minimum = default, int? maximum = default, int? @default = default, MachineLearningSkuScaleType? scaleType = default)
-        {
-            return new MachineLearningSkuCapacity(@default, maximum, minimum, scaleType, default);
-        }
-
-        /// <summary> SkuSetting fulfills the need for stripped down SKU info in ARM contract. </summary>
-        /// <param name="name"> [Required] The name of the SKU. Ex - P3. It is typically a letter+number code. </param>
-        /// <param name="tier"> This field is required to be implemented by the Resource Provider if the service has more than one tier, but is not required on a PUT. </param>
-        /// <returns> A new <see cref="Models.MachineLearningSkuSetting"/> instance for mocking. </returns>
-        public static MachineLearningSkuSetting MachineLearningSkuSetting(string name = default, MachineLearningSkuTier? tier = default)
-        {
-            return new MachineLearningSkuSetting(name, tier, default);
         }
 
         /// <summary> Azure Resource Manager resource envelope. </summary>
@@ -3510,7 +2980,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 appInsightsEnabled,
                 dataCollector,
                 egressPublicNetworkAccess,
-                default,
+                endpointComputeType is null ? default : new MachineLearningEndpointComputeType(endpointComputeType),
                 instanceType,
                 livenessProbe,
                 model,
@@ -3522,25 +2992,6 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 startupProbe);
         }
 
-        /// <param name="collections">
-        /// [Required] The collection configuration. Each collection has it own configuration to collect model data and the name of collection can be arbitrary string.
-        /// Model data collector can be used for either payload logging or custom logging or both of them. Collection request and response are reserved for payload logging, others are for custom logging.
-        /// </param>
-        /// <param name="requestLoggingCaptureHeaders"> For payload logging, we only collect payload by default. If customers also want to collect the specified headers, they can set them in captureHeaders so that backend will collect those headers along with payload. </param>
-        /// <param name="rollingRate">
-        /// When model data is collected to blob storage, we need to roll the data to different path to avoid logging all of them in a single blob file.
-        /// If the rolling rate is hour, all data will be collected in the blob path /yyyy/MM/dd/HH/.
-        /// If it's day, all data will be collected in blob path /yyyy/MM/dd/.
-        /// The other benefit of rolling path is that model monitoring ui is able to select a time range of data very quickly.
-        /// </param>
-        /// <returns> A new <see cref="Models.DataCollector"/> instance for mocking. </returns>
-        public static DataCollector DataCollector(IDictionary<string, DataCollectionConfiguration> collections = default, IEnumerable<string> requestLoggingCaptureHeaders = default, RollingRateType? rollingRate = default)
-        {
-            collections ??= new ChangeTrackingDictionary<string, DataCollectionConfiguration>();
-
-            return new DataCollector(collections ?? new ChangeTrackingDictionary<string, DataCollectionConfiguration>(), requestLoggingCaptureHeaders is null ? default : new RequestLogging((requestLoggingCaptureHeaders ?? new ChangeTrackingList<string>()).ToList(), default), rollingRate, default);
-        }
-
         /// <summary> The DataCollectionConfiguration. </summary>
         /// <param name="clientId"> The msi client id used to collect logging to blob storage. If it's null,backend will pick a registered endpoint identity to auth. </param>
         /// <param name="dataCollectionMode"> Enable or disable data collection. </param>
@@ -3550,6 +3001,24 @@ namespace Azure.ResourceManager.MachineLearning.Models
         public static DataCollectionConfiguration DataCollectionConfiguration(string clientId = default, DataCollectionMode? dataCollectionMode = default, string dataId = default, double? samplingRate = default)
         {
             return new DataCollectionConfiguration(clientId, dataCollectionMode, dataId, samplingRate, default);
+        }
+
+        /// <summary> Deployment container liveness/readiness probe configuration. </summary>
+        /// <param name="failureThreshold"> The number of failures to allow before returning an unhealthy status. </param>
+        /// <param name="initialDelay"> The delay before the first probe in ISO 8601 format. </param>
+        /// <param name="period"> The length of time between probes in ISO 8601 format. </param>
+        /// <param name="successThreshold"> The number of successful probes before returning a healthy status. </param>
+        /// <param name="timeout"> The probe timeout in ISO 8601 format. </param>
+        /// <returns> A new <see cref="Models.MachineLearningProbeSettings"/> instance for mocking. </returns>
+        public static MachineLearningProbeSettings MachineLearningProbeSettings(int? failureThreshold = default, TimeSpan? initialDelay = default, TimeSpan? period = default, int? successThreshold = default, TimeSpan? timeout = default)
+        {
+            return new MachineLearningProbeSettings(
+                failureThreshold,
+                initialDelay,
+                period,
+                successThreshold,
+                timeout,
+                default);
         }
 
         /// <summary> Online deployment scoring requests configuration. </summary>
@@ -3577,14 +3046,14 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.MachineLearningOnlineScaleSettings"/> instance for mocking. </returns>
         public static MachineLearningOnlineScaleSettings MachineLearningOnlineScaleSettings(string scaleType = default)
         {
-            return new UnknownOnlineScaleSettings(default, default);
+            return new UnknownOnlineScaleSettings(scaleType is null ? default : new ScaleType(scaleType), default);
         }
 
         /// <summary> The MachineLearningDefaultScaleSettings. </summary>
         /// <returns> A new <see cref="Models.MachineLearningDefaultScaleSettings"/> instance for mocking. </returns>
         public static MachineLearningDefaultScaleSettings MachineLearningDefaultScaleSettings()
         {
-            return new MachineLearningDefaultScaleSettings(default, default);
+            return new MachineLearningDefaultScaleSettings(ScaleType.Default, default);
         }
 
         /// <summary> The MachineLearningTargetUtilizationScaleSettings. </summary>
@@ -3596,7 +3065,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         public static MachineLearningTargetUtilizationScaleSettings MachineLearningTargetUtilizationScaleSettings(int? maxInstances = default, int? minInstances = default, TimeSpan? pollingInterval = default, int? targetUtilizationPercentage = default)
         {
             return new MachineLearningTargetUtilizationScaleSettings(
-                default,
+                ScaleType.TargetUtilization,
                 default,
                 maxInstances,
                 minInstances,
@@ -3644,7 +3113,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 appInsightsEnabled,
                 dataCollector,
                 egressPublicNetworkAccess,
-                default,
+                MachineLearningEndpointComputeType.Kubernetes,
                 instanceType,
                 livenessProbe,
                 model,
@@ -3724,7 +3193,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 appInsightsEnabled,
                 dataCollector,
                 egressPublicNetworkAccess,
-                default,
+                MachineLearningEndpointComputeType.Managed,
                 instanceType,
                 livenessProbe,
                 model,
@@ -3734,6 +3203,17 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 requestSettings,
                 scaleSettings,
                 startupProbe);
+        }
+
+        /// <summary> Strictly used in update requests. </summary>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="sku"> Sku details required for ARM contract for Autoscaling. </param>
+        /// <returns> A new <see cref="Models.MachineLearningOnlineDeploymentPatch"/> instance for mocking. </returns>
+        public static MachineLearningOnlineDeploymentPatch MachineLearningOnlineDeploymentPatch(IDictionary<string, string> tags = default, MachineLearningSkuPatch sku = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new MachineLearningOnlineDeploymentPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default, sku);
         }
 
         /// <summary> The MachineLearningDeploymentLogsContent. </summary>
@@ -3751,6 +3231,36 @@ namespace Azure.ResourceManager.MachineLearning.Models
         public static MachineLearningDeploymentLogs MachineLearningDeploymentLogs(string content = default)
         {
             return new MachineLearningDeploymentLogs(content, default);
+        }
+
+        /// <summary> Fulfills ARM Contract requirement to list all available SKUS for a resource. </summary>
+        /// <param name="capacity"> Gets or sets the Sku Capacity. </param>
+        /// <param name="resourceType"> The resource type name. </param>
+        /// <param name="sku"> Gets or sets the Sku. </param>
+        /// <returns> A new <see cref="Models.MachineLearningSkuDetail"/> instance for mocking. </returns>
+        public static MachineLearningSkuDetail MachineLearningSkuDetail(MachineLearningSkuCapacity capacity = default, string resourceType = default, MachineLearningSkuSetting sku = default)
+        {
+            return new MachineLearningSkuDetail(capacity, resourceType, sku, default);
+        }
+
+        /// <summary> SKU capacity information. </summary>
+        /// <param name="minimum"> Gets or sets the minimum. </param>
+        /// <param name="maximum"> Gets or sets the maximum. </param>
+        /// <param name="default"> Gets or sets the default capacity. </param>
+        /// <param name="scaleType"> Node scaling setting for the compute sku. </param>
+        /// <returns> A new <see cref="Models.MachineLearningSkuCapacity"/> instance for mocking. </returns>
+        public static MachineLearningSkuCapacity MachineLearningSkuCapacity(int? minimum = default, int? maximum = default, int? @default = default, MachineLearningSkuScaleType? scaleType = default)
+        {
+            return new MachineLearningSkuCapacity(@default, maximum, minimum, scaleType, default);
+        }
+
+        /// <summary> SkuSetting fulfills the need for stripped down SKU info in ARM contract. </summary>
+        /// <param name="name"> [Required] The name of the SKU. Ex - P3. It is typically a letter+number code. </param>
+        /// <param name="tier"> This field is required to be implemented by the Resource Provider if the service has more than one tier, but is not required on a PUT. </param>
+        /// <returns> A new <see cref="Models.MachineLearningSkuSetting"/> instance for mocking. </returns>
+        public static MachineLearningSkuSetting MachineLearningSkuSetting(string name = default, MachineLearningSkuTier? tier = default)
+        {
+            return new MachineLearningSkuSetting(name, tier, default);
         }
 
         /// <summary> Azure Resource Manager resource envelope. </summary>
@@ -3806,7 +3316,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.MachineLearningScheduleAction"/> instance for mocking. </returns>
         public static MachineLearningScheduleAction MachineLearningScheduleAction(string actionType = default)
         {
-            return new UnknownScheduleActionBase(default, default);
+            return new UnknownScheduleActionBase(actionType is null ? default : new ScheduleActionType(actionType), default);
         }
 
         /// <summary> The CreateMonitorAction. </summary>
@@ -3814,7 +3324,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.CreateMonitorAction"/> instance for mocking. </returns>
         public static CreateMonitorAction CreateMonitorAction(MonitorDefinition monitorDefinition = default)
         {
-            return new CreateMonitorAction(default, default, monitorDefinition);
+            return new CreateMonitorAction(ScheduleActionType.CreateMonitor, default, monitorDefinition);
         }
 
         /// <param name="alertNotificationEmails"> The email recipient list which has a limitation of 499 characters in total. </param>
@@ -3837,7 +3347,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.MonitorComputeConfigurationBase"/> instance for mocking. </returns>
         public static MonitorComputeConfigurationBase MonitorComputeConfigurationBase(string computeType = default)
         {
-            return new UnknownMonitorComputeConfigurationBase(default, default);
+            return new UnknownMonitorComputeConfigurationBase(computeType is null ? default : new MonitorComputeType(computeType), default);
         }
 
         /// <summary> Monitor serverless spark compute definition. </summary>
@@ -3847,7 +3357,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.MonitorServerlessSparkCompute"/> instance for mocking. </returns>
         public static MonitorServerlessSparkCompute MonitorServerlessSparkCompute(MonitorComputeIdentityBase computeIdentity = default, string instanceType = default, string runtimeVersion = default)
         {
-            return new MonitorServerlessSparkCompute(default, default, computeIdentity, instanceType, runtimeVersion);
+            return new MonitorServerlessSparkCompute(MonitorComputeType.ServerlessSpark, default, computeIdentity, instanceType, runtimeVersion);
         }
 
         /// <summary>
@@ -3858,14 +3368,14 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.MonitorComputeIdentityBase"/> instance for mocking. </returns>
         public static MonitorComputeIdentityBase MonitorComputeIdentityBase(string computeIdentityType = default)
         {
-            return new UnknownMonitorComputeIdentityBase(default, default);
+            return new UnknownMonitorComputeIdentityBase(computeIdentityType is null ? default : new MonitorComputeIdentityType(computeIdentityType), default);
         }
 
         /// <summary> AML token compute identity definition. </summary>
         /// <returns> A new <see cref="Models.AmlTokenComputeIdentity"/> instance for mocking. </returns>
         public static AmlTokenComputeIdentity AmlTokenComputeIdentity()
         {
-            return new AmlTokenComputeIdentity(default, default);
+            return new AmlTokenComputeIdentity(MonitorComputeIdentityType.AmlToken, default);
         }
 
         /// <summary> Managed compute identity definition. </summary>
@@ -3873,7 +3383,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.ManagedComputeIdentity"/> instance for mocking. </returns>
         public static ManagedComputeIdentity ManagedComputeIdentity(ManagedServiceIdentity identity = default)
         {
-            return new ManagedComputeIdentity(default, default, identity);
+            return new ManagedComputeIdentity(MonitorComputeIdentityType.ManagedIdentity, default, identity);
         }
 
         /// <summary> Monitoring target definition. </summary>
@@ -3899,7 +3409,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
             notificationTypes ??= new ChangeTrackingList<MonitoringNotificationType>();
             properties ??= new ChangeTrackingDictionary<string, string>();
 
-            return new UnknownMonitoringSignalBase((notificationTypes ?? new ChangeTrackingList<MonitoringNotificationType>()).ToList(), properties ?? new ChangeTrackingDictionary<string, string>(), default, default);
+            return new UnknownMonitoringSignalBase((notificationTypes ?? new ChangeTrackingList<MonitoringNotificationType>()).ToList(), properties ?? new ChangeTrackingDictionary<string, string>(), signalType is null ? default : new MonitoringSignalType(signalType), default);
         }
 
         /// <summary> The CustomMonitoringSignal. </summary>
@@ -3921,7 +3431,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
             return new CustomMonitoringSignal(
                 (notificationTypes ?? new ChangeTrackingList<MonitoringNotificationType>()).ToList(),
                 properties ?? new ChangeTrackingDictionary<string, string>(),
-                default,
+                MonitoringSignalType.Custom,
                 default,
                 componentId,
                 inputAssets ?? new ChangeTrackingDictionary<string, MonitoringInputDataBase>(),
@@ -3946,7 +3456,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
             return new UnknownMonitoringInputDataBase(
                 columns ?? new ChangeTrackingDictionary<string, string>(),
                 dataContext,
-                default,
+                inputDataType is null ? default : new MonitoringInputDataType(inputDataType),
                 jobInputType,
                 uri,
                 default);
@@ -3965,7 +3475,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
             return new FixedInputData(
                 columns ?? new ChangeTrackingDictionary<string, string>(),
                 dataContext,
-                default,
+                MonitoringInputDataType.Fixed,
                 jobInputType,
                 uri,
                 default);
@@ -3987,7 +3497,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
             return new RollingInputData(
                 columns ?? new ChangeTrackingDictionary<string, string>(),
                 dataContext,
-                default,
+                MonitoringInputDataType.Rolling,
                 jobInputType,
                 uri,
                 default,
@@ -4012,7 +3522,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
             return new StaticInputData(
                 columns ?? new ChangeTrackingDictionary<string, string>(),
                 dataContext,
-                default,
+                MonitoringInputDataType.Static,
                 jobInputType,
                 uri,
                 default,
@@ -4023,14 +3533,14 @@ namespace Azure.ResourceManager.MachineLearning.Models
 
         /// <summary>
         /// Command job definition.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.MachineLearningTableJobInput"/>, <see cref="Models.MachineLearningCustomModelJobInput"/>, <see cref="Models.MachineLearningFlowModelJobInput"/>, <see cref="Models.MachineLearningLiteralJobInput"/>, <see cref="Models.MachineLearningTritonModelJobInput"/>, <see cref="Models.MachineLearningUriFileJobInput"/>, and <see cref="Models.MachineLearningUriFolderJobInput"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.MachineLearningCustomModelJobInput"/>, <see cref="Models.MachineLearningFlowModelJobInput"/>, <see cref="Models.MachineLearningLiteralJobInput"/>, <see cref="Models.MachineLearningTableJobInput"/>, <see cref="Models.MachineLearningTritonModelJobInput"/>, <see cref="Models.MachineLearningUriFileJobInput"/>, and <see cref="Models.MachineLearningUriFolderJobInput"/>.
         /// </summary>
         /// <param name="description"> Description for the input. </param>
         /// <param name="jobInputType"> [Required] Specifies the type of job. </param>
         /// <returns> A new <see cref="Models.MachineLearningJobInput"/> instance for mocking. </returns>
         public static MachineLearningJobInput MachineLearningJobInput(string description = default, string jobInputType = default)
         {
-            return new UnknownJobInput(description, default, default);
+            return new UnknownJobInput(description, jobInputType is null ? default : new JobInputType(jobInputType), default);
         }
 
         /// <summary> The MachineLearningTableJobInput. </summary>
@@ -4040,7 +3550,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.MachineLearningTableJobInput"/> instance for mocking. </returns>
         public static MachineLearningTableJobInput MachineLearningTableJobInput(string description = default, MachineLearningInputDeliveryMode? mode = default, Uri uri = default)
         {
-            return new MachineLearningTableJobInput(description, default, default, mode, uri);
+            return new MachineLearningTableJobInput(description, JobInputType.Mltable, default, mode, uri);
         }
 
         /// <summary> The MachineLearningCustomModelJobInput. </summary>
@@ -4050,7 +3560,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.MachineLearningCustomModelJobInput"/> instance for mocking. </returns>
         public static MachineLearningCustomModelJobInput MachineLearningCustomModelJobInput(string description = default, MachineLearningInputDeliveryMode? mode = default, Uri uri = default)
         {
-            return new MachineLearningCustomModelJobInput(description, default, default, mode, uri);
+            return new MachineLearningCustomModelJobInput(description, JobInputType.CustomModel, default, mode, uri);
         }
 
         /// <summary> The MachineLearningFlowModelJobInput. </summary>
@@ -4060,7 +3570,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.MachineLearningFlowModelJobInput"/> instance for mocking. </returns>
         public static MachineLearningFlowModelJobInput MachineLearningFlowModelJobInput(string description = default, MachineLearningInputDeliveryMode? mode = default, Uri uri = default)
         {
-            return new MachineLearningFlowModelJobInput(description, default, default, mode, uri);
+            return new MachineLearningFlowModelJobInput(description, JobInputType.MlflowModel, default, mode, uri);
         }
 
         /// <summary> Literal input type. </summary>
@@ -4069,7 +3579,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.MachineLearningLiteralJobInput"/> instance for mocking. </returns>
         public static MachineLearningLiteralJobInput MachineLearningLiteralJobInput(string description = default, string value = default)
         {
-            return new MachineLearningLiteralJobInput(description, default, default, value);
+            return new MachineLearningLiteralJobInput(description, JobInputType.Literal, default, value);
         }
 
         /// <summary> The MachineLearningTritonModelJobInput. </summary>
@@ -4079,7 +3589,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.MachineLearningTritonModelJobInput"/> instance for mocking. </returns>
         public static MachineLearningTritonModelJobInput MachineLearningTritonModelJobInput(string description = default, MachineLearningInputDeliveryMode? mode = default, Uri uri = default)
         {
-            return new MachineLearningTritonModelJobInput(description, default, default, mode, uri);
+            return new MachineLearningTritonModelJobInput(description, JobInputType.TritonModel, default, mode, uri);
         }
 
         /// <summary> The MachineLearningUriFileJobInput. </summary>
@@ -4089,7 +3599,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.MachineLearningUriFileJobInput"/> instance for mocking. </returns>
         public static MachineLearningUriFileJobInput MachineLearningUriFileJobInput(string description = default, MachineLearningInputDeliveryMode? mode = default, Uri uri = default)
         {
-            return new MachineLearningUriFileJobInput(description, default, default, mode, uri);
+            return new MachineLearningUriFileJobInput(description, JobInputType.UriFile, default, mode, uri);
         }
 
         /// <summary> The MachineLearningUriFolderJobInput. </summary>
@@ -4099,7 +3609,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.MachineLearningUriFolderJobInput"/> instance for mocking. </returns>
         public static MachineLearningUriFolderJobInput MachineLearningUriFolderJobInput(string description = default, MachineLearningInputDeliveryMode? mode = default, Uri uri = default)
         {
-            return new MachineLearningUriFolderJobInput(description, default, default, mode, uri);
+            return new MachineLearningUriFolderJobInput(description, JobInputType.UriFolder, default, mode, uri);
         }
 
         /// <param name="metric"> [Required] The user-defined metric to calculate. </param>
@@ -4130,7 +3640,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
             return new DataDriftMonitoringSignal(
                 (notificationTypes ?? new ChangeTrackingList<MonitoringNotificationType>()).ToList(),
                 properties ?? new ChangeTrackingDictionary<string, string>(),
-                default,
+                MonitoringSignalType.DataDrift,
                 default,
                 featureDataTypeOverride ?? new ChangeTrackingDictionary<string, MonitoringFeatureDataType>(),
                 featureImportanceSettings,
@@ -4151,20 +3661,20 @@ namespace Azure.ResourceManager.MachineLearning.Models
 
         /// <summary>
         /// The MonitoringFeatureFilterBase.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.MachineLearningAllFeatures"/>, <see cref="Models.FeatureSubset"/>, and <see cref="Models.TopNFeaturesByAttribution"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.FeatureSubset"/>, <see cref="Models.MachineLearningAllFeatures"/>, and <see cref="Models.TopNFeaturesByAttribution"/>.
         /// </summary>
         /// <param name="filterType"> [Required] Specifies the feature filter to leverage when selecting features to calculate metrics over. </param>
         /// <returns> A new <see cref="Models.MonitoringFeatureFilterBase"/> instance for mocking. </returns>
         public static MonitoringFeatureFilterBase MonitoringFeatureFilterBase(string filterType = default)
         {
-            return new UnknownMonitoringFeatureFilterBase(default, default);
+            return new UnknownMonitoringFeatureFilterBase(filterType is null ? default : new MonitoringFeatureFilterType(filterType), default);
         }
 
         /// <summary> The MachineLearningAllFeatures. </summary>
         /// <returns> A new <see cref="Models.MachineLearningAllFeatures"/> instance for mocking. </returns>
         public static MachineLearningAllFeatures MachineLearningAllFeatures()
         {
-            return new MachineLearningAllFeatures(default, default);
+            return new MachineLearningAllFeatures(MonitoringFeatureFilterType.AllFeatures, default);
         }
 
         /// <summary> The FeatureSubset. </summary>
@@ -4174,7 +3684,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         {
             features ??= new ChangeTrackingList<string>();
 
-            return new FeatureSubset(default, default, (features ?? new ChangeTrackingList<string>()).ToList());
+            return new FeatureSubset(MonitoringFeatureFilterType.FeatureSubset, default, (features ?? new ChangeTrackingList<string>()).ToList());
         }
 
         /// <summary> The TopNFeaturesByAttribution. </summary>
@@ -4182,7 +3692,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.TopNFeaturesByAttribution"/> instance for mocking. </returns>
         public static TopNFeaturesByAttribution TopNFeaturesByAttribution(int? top = default)
         {
-            return new TopNFeaturesByAttribution(default, default, top);
+            return new TopNFeaturesByAttribution(MonitoringFeatureFilterType.TopNByAttribution, default, top);
         }
 
         /// <param name="dataType"> [Required] Specifies the data type of the metric threshold. </param>
@@ -4190,7 +3700,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.DataDriftMetricThresholdBase"/> instance for mocking. </returns>
         public static DataDriftMetricThresholdBase DataDriftMetricThresholdBase(string dataType = default, double? thresholdValue = default)
         {
-            return new UnknownDataDriftMetricThresholdBase(default, thresholdValue is null ? default : new MonitoringThreshold(thresholdValue, default), default);
+            return new UnknownDataDriftMetricThresholdBase(dataType is null ? default : new MonitoringFeatureDataType(dataType), thresholdValue is null ? default : new MonitoringThreshold(thresholdValue, default), default);
         }
 
         /// <param name="thresholdValue"> The threshold value. If null, the set default is dependent on the metric type. </param>
@@ -4198,7 +3708,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.CategoricalDataDriftMetricThreshold"/> instance for mocking. </returns>
         public static CategoricalDataDriftMetricThreshold CategoricalDataDriftMetricThreshold(double? thresholdValue = default, CategoricalDataDriftMetric metric = default)
         {
-            return new CategoricalDataDriftMetricThreshold(default, thresholdValue is null ? default : new MonitoringThreshold(thresholdValue, default), default, metric);
+            return new CategoricalDataDriftMetricThreshold(MonitoringFeatureDataType.Categorical, thresholdValue is null ? default : new MonitoringThreshold(thresholdValue, default), default, metric);
         }
 
         /// <param name="thresholdValue"> The threshold value. If null, the set default is dependent on the metric type. </param>
@@ -4206,7 +3716,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.NumericalDataDriftMetricThreshold"/> instance for mocking. </returns>
         public static NumericalDataDriftMetricThreshold NumericalDataDriftMetricThreshold(double? thresholdValue = default, NumericalDataDriftMetric metric = default)
         {
-            return new NumericalDataDriftMetricThreshold(default, thresholdValue is null ? default : new MonitoringThreshold(thresholdValue, default), default, metric);
+            return new NumericalDataDriftMetricThreshold(MonitoringFeatureDataType.Numerical, thresholdValue is null ? default : new MonitoringThreshold(thresholdValue, default), default, metric);
         }
 
         /// <summary> The DataQualityMonitoringSignal. </summary>
@@ -4229,7 +3739,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
             return new DataQualityMonitoringSignal(
                 (notificationTypes ?? new ChangeTrackingList<MonitoringNotificationType>()).ToList(),
                 properties ?? new ChangeTrackingDictionary<string, string>(),
-                default,
+                MonitoringSignalType.DataQuality,
                 default,
                 featureDataTypeOverride ?? new ChangeTrackingDictionary<string, MonitoringFeatureDataType>(),
                 featureImportanceSettings,
@@ -4244,7 +3754,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.DataQualityMetricThresholdBase"/> instance for mocking. </returns>
         public static DataQualityMetricThresholdBase DataQualityMetricThresholdBase(string dataType = default, double? thresholdValue = default)
         {
-            return new UnknownDataQualityMetricThresholdBase(default, thresholdValue is null ? default : new MonitoringThreshold(thresholdValue, default), default);
+            return new UnknownDataQualityMetricThresholdBase(dataType is null ? default : new MonitoringFeatureDataType(dataType), thresholdValue is null ? default : new MonitoringThreshold(thresholdValue, default), default);
         }
 
         /// <param name="thresholdValue"> The threshold value. If null, the set default is dependent on the metric type. </param>
@@ -4252,7 +3762,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.CategoricalDataQualityMetricThreshold"/> instance for mocking. </returns>
         public static CategoricalDataQualityMetricThreshold CategoricalDataQualityMetricThreshold(double? thresholdValue = default, CategoricalDataQualityMetric metric = default)
         {
-            return new CategoricalDataQualityMetricThreshold(default, thresholdValue is null ? default : new MonitoringThreshold(thresholdValue, default), default, metric);
+            return new CategoricalDataQualityMetricThreshold(MonitoringFeatureDataType.Categorical, thresholdValue is null ? default : new MonitoringThreshold(thresholdValue, default), default, metric);
         }
 
         /// <param name="thresholdValue"> The threshold value. If null, the set default is dependent on the metric type. </param>
@@ -4260,7 +3770,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.NumericalDataQualityMetricThreshold"/> instance for mocking. </returns>
         public static NumericalDataQualityMetricThreshold NumericalDataQualityMetricThreshold(double? thresholdValue = default, NumericalDataQualityMetric metric = default)
         {
-            return new NumericalDataQualityMetricThreshold(default, thresholdValue is null ? default : new MonitoringThreshold(thresholdValue, default), default, metric);
+            return new NumericalDataQualityMetricThreshold(MonitoringFeatureDataType.Numerical, thresholdValue is null ? default : new MonitoringThreshold(thresholdValue, default), default, metric);
         }
 
         /// <summary> The FeatureAttributionDriftMonitoringSignal. </summary>
@@ -4282,7 +3792,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
             return new FeatureAttributionDriftMonitoringSignal(
                 (notificationTypes ?? new ChangeTrackingList<MonitoringNotificationType>()).ToList(),
                 properties ?? new ChangeTrackingDictionary<string, string>(),
-                default,
+                MonitoringSignalType.FeatureAttributionDrift,
                 default,
                 featureDataTypeOverride ?? new ChangeTrackingDictionary<string, MonitoringFeatureDataType>(),
                 featureImportanceSettings,
@@ -4317,7 +3827,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
             return new PredictionDriftMonitoringSignal(
                 (notificationTypes ?? new ChangeTrackingList<MonitoringNotificationType>()).ToList(),
                 properties ?? new ChangeTrackingDictionary<string, string>(),
-                default,
+                MonitoringSignalType.PredictionDrift,
                 default,
                 featureDataTypeOverride ?? new ChangeTrackingDictionary<string, MonitoringFeatureDataType>(),
                 (metricThresholds ?? new ChangeTrackingList<PredictionDriftMetricThresholdBase>()).ToList(),
@@ -4330,7 +3840,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.PredictionDriftMetricThresholdBase"/> instance for mocking. </returns>
         public static PredictionDriftMetricThresholdBase PredictionDriftMetricThresholdBase(string dataType = default, double? thresholdValue = default)
         {
-            return new UnknownPredictionDriftMetricThresholdBase(default, thresholdValue is null ? default : new MonitoringThreshold(thresholdValue, default), default);
+            return new UnknownPredictionDriftMetricThresholdBase(dataType is null ? default : new MonitoringFeatureDataType(dataType), thresholdValue is null ? default : new MonitoringThreshold(thresholdValue, default), default);
         }
 
         /// <param name="thresholdValue"> The threshold value. If null, the set default is dependent on the metric type. </param>
@@ -4338,7 +3848,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.CategoricalPredictionDriftMetricThreshold"/> instance for mocking. </returns>
         public static CategoricalPredictionDriftMetricThreshold CategoricalPredictionDriftMetricThreshold(double? thresholdValue = default, CategoricalPredictionDriftMetric metric = default)
         {
-            return new CategoricalPredictionDriftMetricThreshold(default, thresholdValue is null ? default : new MonitoringThreshold(thresholdValue, default), default, metric);
+            return new CategoricalPredictionDriftMetricThreshold(MonitoringFeatureDataType.Categorical, thresholdValue is null ? default : new MonitoringThreshold(thresholdValue, default), default, metric);
         }
 
         /// <param name="thresholdValue"> The threshold value. If null, the set default is dependent on the metric type. </param>
@@ -4346,7 +3856,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.NumericalPredictionDriftMetricThreshold"/> instance for mocking. </returns>
         public static NumericalPredictionDriftMetricThreshold NumericalPredictionDriftMetricThreshold(double? thresholdValue = default, NumericalPredictionDriftMetric metric = default)
         {
-            return new NumericalPredictionDriftMetricThreshold(default, thresholdValue is null ? default : new MonitoringThreshold(thresholdValue, default), default, metric);
+            return new NumericalPredictionDriftMetricThreshold(MonitoringFeatureDataType.Numerical, thresholdValue is null ? default : new MonitoringThreshold(thresholdValue, default), default, metric);
         }
 
         /// <summary> The MachineLearningEndpointScheduleAction. </summary>
@@ -4357,7 +3867,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.MachineLearningEndpointScheduleAction"/> instance for mocking. </returns>
         public static MachineLearningEndpointScheduleAction MachineLearningEndpointScheduleAction(BinaryData endpointInvocationDefinition = default)
         {
-            return new MachineLearningEndpointScheduleAction(default, default, endpointInvocationDefinition);
+            return new MachineLearningEndpointScheduleAction(ScheduleActionType.InvokeBatchEndpoint, default, endpointInvocationDefinition);
         }
 
         /// <summary> The MachineLearningJobScheduleAction. </summary>
@@ -4365,12 +3875,12 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.MachineLearningJobScheduleAction"/> instance for mocking. </returns>
         public static MachineLearningJobScheduleAction MachineLearningJobScheduleAction(MachineLearningJobProperties jobDefinition = default)
         {
-            return new MachineLearningJobScheduleAction(default, default, jobDefinition);
+            return new MachineLearningJobScheduleAction(ScheduleActionType.CreateJob, default, jobDefinition);
         }
 
         /// <summary>
         /// Base definition for a job.
-        /// Please note this is the base class. The derived classes available for instantiation are: <see cref="Models.AutoMLJob"/>, <see cref="Models.MachineLearningCommandJob"/>, <see cref="Models.DistillationJob"/>, <see cref="Models.FineTuningJob"/>, <see cref="Models.MachineLearningPipelineJob"/>, <see cref="Models.SparkJob"/>, and <see cref="Models.MachineLearningSweepJob"/>.
+        /// Please note this is the base class. The derived classes available for instantiation are: <see cref="Models.AutoMLJob"/>, <see cref="Models.MachineLearningCommandJob"/>, <see cref="Models.MachineLearningPipelineJob"/>, <see cref="Models.MachineLearningSweepJob"/>, and <see cref="Models.SparkJob"/>.
         /// </summary>
         /// <param name="description"> The asset description text. </param>
         /// <param name="properties"> The asset property dictionary. </param>
@@ -4386,14 +3896,13 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="isArchived"> Is the asset archived?. </param>
         /// <param name="jobType"> [Required] Specifies the type of job. </param>
         /// <param name="notificationSetting"> Notification setting for the job. </param>
-        /// <param name="parentJobName"> Parent job name. </param>
         /// <param name="services">
         /// List of JobEndpoints.
         /// For local jobs, a job endpoint will have an endpoint value of FileStreamObject.
         /// </param>
         /// <param name="status"> Status of the job. </param>
         /// <returns> A new <see cref="Models.MachineLearningJobProperties"/> instance for mocking. </returns>
-        public static MachineLearningJobProperties MachineLearningJobProperties(string description = default, IDictionary<string, string> properties = default, IDictionary<string, string> tags = default, ResourceIdentifier componentId = default, ResourceIdentifier computeId = default, string displayName = default, string experimentName = default, MachineLearningIdentityConfiguration identity = default, bool? isArchived = default, string jobType = default, NotificationSetting notificationSetting = default, string parentJobName = default, IDictionary<string, MachineLearningJobService> services = default, MachineLearningJobStatus? status = default)
+        public static MachineLearningJobProperties MachineLearningJobProperties(string description = default, IDictionary<string, string> properties = default, IDictionary<string, string> tags = default, ResourceIdentifier componentId = default, ResourceIdentifier computeId = default, string displayName = default, string experimentName = default, MachineLearningIdentityConfiguration identity = default, bool? isArchived = default, string jobType = default, NotificationSetting notificationSetting = default, IDictionary<string, MachineLearningJobService> services = default, MachineLearningJobStatus? status = default)
         {
             properties ??= new ChangeTrackingDictionary<string, string>();
             tags ??= new ChangeTrackingDictionary<string, string>();
@@ -4410,9 +3919,8 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 experimentName,
                 identity,
                 isArchived,
-                default,
+                jobType is null ? default : new JobType(jobType),
                 notificationSetting,
-                parentJobName,
                 services ?? new ChangeTrackingDictionary<string, MachineLearningJobService>(),
                 status);
         }
@@ -4425,14 +3933,14 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.MachineLearningIdentityConfiguration"/> instance for mocking. </returns>
         public static MachineLearningIdentityConfiguration MachineLearningIdentityConfiguration(string identityType = default)
         {
-            return new UnknownIdentityConfiguration(default, default);
+            return new UnknownIdentityConfiguration(identityType is null ? default : new IdentityConfigurationType(identityType), default);
         }
 
         /// <summary> AML Token identity configuration. </summary>
         /// <returns> A new <see cref="Models.AmlToken"/> instance for mocking. </returns>
         public static AmlToken AmlToken()
         {
-            return new AmlToken(default, default);
+            return new AmlToken(IdentityConfigurationType.AMLToken, default);
         }
 
         /// <summary> Managed identity configuration. </summary>
@@ -4442,14 +3950,14 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.MachineLearningManagedIdentity"/> instance for mocking. </returns>
         public static MachineLearningManagedIdentity MachineLearningManagedIdentity(Guid? clientId = default, Guid? objectId = default, ResourceIdentifier resourceId = default)
         {
-            return new MachineLearningManagedIdentity(default, default, clientId, objectId, resourceId);
+            return new MachineLearningManagedIdentity(IdentityConfigurationType.Managed, default, clientId, objectId, resourceId);
         }
 
         /// <summary> User identity configuration. </summary>
         /// <returns> A new <see cref="Models.MachineLearningUserIdentity"/> instance for mocking. </returns>
         public static MachineLearningUserIdentity MachineLearningUserIdentity()
         {
-            return new MachineLearningUserIdentity(default, default);
+            return new MachineLearningUserIdentity(IdentityConfigurationType.UserIdentity, default);
         }
 
         /// <summary> Job endpoint definition. </summary>
@@ -4487,14 +3995,14 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.JobNodes"/> instance for mocking. </returns>
         public static JobNodes JobNodes(string nodesValueType = default)
         {
-            return new UnknownNodes(default, default);
+            return new UnknownNodes(nodesValueType is null ? default : new NodesValueType(nodesValueType), default);
         }
 
         /// <summary> All nodes means the service will be running on all of the nodes of the job. </summary>
         /// <returns> A new <see cref="Models.JobAllNodes"/> instance for mocking. </returns>
         public static JobAllNodes JobAllNodes()
         {
-            return new JobAllNodes(default, default);
+            return new JobAllNodes(NodesValueType.All, default);
         }
 
         /// <param name="description"> The asset description text. </param>
@@ -4510,7 +4018,6 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// </param>
         /// <param name="isArchived"> Is the asset archived?. </param>
         /// <param name="notificationSetting"> Notification setting for the job. </param>
-        /// <param name="parentJobName"> Parent job name. </param>
         /// <param name="services">
         /// List of JobEndpoints.
         /// For local jobs, a job endpoint will have an endpoint value of FileStreamObject.
@@ -4526,7 +4033,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="resources"> Compute Resource configuration for the job. </param>
         /// <param name="taskDetails"> [Required] This represents scenario which can be one of Tables/NLP/Image. </param>
         /// <returns> A new <see cref="Models.AutoMLJob"/> instance for mocking. </returns>
-        public static AutoMLJob AutoMLJob(string description = default, IDictionary<string, string> properties = default, IDictionary<string, string> tags = default, ResourceIdentifier componentId = default, ResourceIdentifier computeId = default, string displayName = default, string experimentName = default, MachineLearningIdentityConfiguration identity = default, bool? isArchived = default, NotificationSetting notificationSetting = default, string parentJobName = default, IDictionary<string, MachineLearningJobService> services = default, MachineLearningJobStatus? status = default, string environmentId = default, IDictionary<string, string> environmentVariables = default, IDictionary<string, MachineLearningJobOutput> outputs = default, JobTier? queueJobTier = default, MachineLearningJobResourceConfiguration resources = default, AutoMLVertical taskDetails = default)
+        public static AutoMLJob AutoMLJob(string description = default, IDictionary<string, string> properties = default, IDictionary<string, string> tags = default, ResourceIdentifier componentId = default, ResourceIdentifier computeId = default, string displayName = default, string experimentName = default, MachineLearningIdentityConfiguration identity = default, bool? isArchived = default, NotificationSetting notificationSetting = default, IDictionary<string, MachineLearningJobService> services = default, MachineLearningJobStatus? status = default, string environmentId = default, IDictionary<string, string> environmentVariables = default, IDictionary<string, MachineLearningJobOutput> outputs = default, JobTier? queueJobTier = default, MachineLearningJobResourceConfiguration resources = default, AutoMLVertical taskDetails = default)
         {
             properties ??= new ChangeTrackingDictionary<string, string>();
             tags ??= new ChangeTrackingDictionary<string, string>();
@@ -4545,9 +4052,8 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 experimentName,
                 identity,
                 isArchived,
-                default,
+                JobType.AutoML,
                 notificationSetting,
-                parentJobName,
                 services ?? new ChangeTrackingDictionary<string, MachineLearningJobService>(),
                 status,
                 environmentId,
@@ -4567,7 +4073,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.MachineLearningJobOutput"/> instance for mocking. </returns>
         public static MachineLearningJobOutput MachineLearningJobOutput(string description = default, string jobOutputType = default)
         {
-            return new UnknownJobOutput(description, default, default);
+            return new UnknownJobOutput(description, jobOutputType is null ? default : new JobOutputType(jobOutputType), default);
         }
 
         /// <summary> The MachineLearningCustomModelJobOutput. </summary>
@@ -4580,7 +4086,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         {
             return new MachineLearningCustomModelJobOutput(
                 description,
-                default,
+                JobOutputType.CustomModel,
                 default,
                 assetName,
                 mode,
@@ -4597,7 +4103,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         {
             return new MachineLearningFlowModelJobOutput(
                 description,
-                default,
+                JobOutputType.MlflowModel,
                 default,
                 assetName,
                 mode,
@@ -4614,7 +4120,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         {
             return new MachineLearningTableJobOutput(
                 description,
-                default,
+                JobOutputType.Mltable,
                 default,
                 assetName,
                 mode,
@@ -4631,7 +4137,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         {
             return new MachineLearningTritonModelJobOutput(
                 description,
-                default,
+                JobOutputType.TritonModel,
                 default,
                 assetName,
                 mode,
@@ -4648,7 +4154,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         {
             return new MachineLearningUriFileJobOutput(
                 description,
-                default,
+                JobOutputType.UriFile,
                 default,
                 assetName,
                 mode,
@@ -4665,7 +4171,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         {
             return new MachineLearningUriFolderJobOutput(
                 description,
-                default,
+                JobOutputType.UriFolder,
                 default,
                 assetName,
                 mode,
@@ -4698,7 +4204,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <summary>
         /// AutoML vertical class.
         /// Base class for AutoML verticals - TableVertical/ImageVertical/NLPVertical
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.ClassificationTask"/>, <see cref="Models.MachineLearningForecasting"/>, <see cref="Models.ImageClassification"/>, <see cref="Models.ImageClassificationMultilabel"/>, <see cref="Models.ImageInstanceSegmentation"/>, <see cref="Models.ImageObjectDetection"/>, <see cref="Models.AutoMLVerticalRegression"/>, <see cref="Models.TextClassification"/>, <see cref="Models.TextClassificationMultilabel"/>, and <see cref="Models.TextNer"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.AutoMLVerticalRegression"/>, <see cref="Models.ClassificationTask"/>, <see cref="Models.ImageClassification"/>, <see cref="Models.ImageClassificationMultilabel"/>, <see cref="Models.ImageInstanceSegmentation"/>, <see cref="Models.ImageObjectDetection"/>, <see cref="Models.MachineLearningForecasting"/>, <see cref="Models.TextClassification"/>, <see cref="Models.TextClassificationMultilabel"/>, and <see cref="Models.TextNer"/>.
         /// </summary>
         /// <param name="logVerbosity"> Enum for setting log verbosity. </param>
         /// <param name="targetColumnName">
@@ -4710,7 +4216,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.AutoMLVertical"/> instance for mocking. </returns>
         public static AutoMLVertical AutoMLVertical(MachineLearningLogVerbosity? logVerbosity = default, string targetColumnName = default, string taskType = default, MachineLearningTableJobInput trainingData = default)
         {
-            return new UnknownAutoMLVertical(logVerbosity, targetColumnName, default, trainingData, default);
+            return new UnknownAutoMLVertical(logVerbosity, targetColumnName, taskType is null ? default : new TaskType(taskType), trainingData, default);
         }
 
         /// <summary> Classification task in AutoML Table vertical. </summary>
@@ -4751,7 +4257,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
             return new ClassificationTask(
                 logVerbosity,
                 targetColumnName,
-                default,
+                TaskType.Classification,
                 trainingData,
                 default,
                 (cvSplitColumnNames ?? new ChangeTrackingList<string>()).ToList(),
@@ -4848,14 +4354,14 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.NCrossValidations"/> instance for mocking. </returns>
         public static NCrossValidations NCrossValidations(string mode = default)
         {
-            return new UnknownNCrossValidations(default, default);
+            return new UnknownNCrossValidations(mode is null ? default : new NCrossValidationsMode(mode), default);
         }
 
         /// <summary> N-Cross validations determined automatically. </summary>
         /// <returns> A new <see cref="Models.AutoNCrossValidations"/> instance for mocking. </returns>
         public static AutoNCrossValidations AutoNCrossValidations()
         {
-            return new AutoNCrossValidations(default, default);
+            return new AutoNCrossValidations(NCrossValidationsMode.Auto, default);
         }
 
         /// <summary> N-Cross validations are specified by user. </summary>
@@ -4863,7 +4369,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.CustomNCrossValidations"/> instance for mocking. </returns>
         public static CustomNCrossValidations CustomNCrossValidations(int value = default)
         {
-            return new CustomNCrossValidations(default, default, value);
+            return new CustomNCrossValidations(NCrossValidationsMode.Custom, default, value);
         }
 
         /// <summary> Classification Training related configuration. </summary>
@@ -4971,7 +4477,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
             return new MachineLearningForecasting(
                 logVerbosity,
                 targetColumnName,
-                default,
+                TaskType.Forecasting,
                 trainingData,
                 default,
                 (cvSplitColumnNames ?? new ChangeTrackingList<string>()).ToList(),
@@ -5045,14 +4551,14 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.ForecastHorizon"/> instance for mocking. </returns>
         public static ForecastHorizon ForecastHorizon(string mode = default)
         {
-            return new UnknownForecastHorizon(default, default);
+            return new UnknownForecastHorizon(mode is null ? default : new ForecastHorizonMode(mode), default);
         }
 
         /// <summary> Forecast horizon determined automatically by system. </summary>
         /// <returns> A new <see cref="Models.AutoForecastHorizon"/> instance for mocking. </returns>
         public static AutoForecastHorizon AutoForecastHorizon()
         {
-            return new AutoForecastHorizon(default, default);
+            return new AutoForecastHorizon(ForecastHorizonMode.Auto, default);
         }
 
         /// <summary> The desired maximum forecast horizon in units of time-series frequency. </summary>
@@ -5060,7 +4566,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.CustomForecastHorizon"/> instance for mocking. </returns>
         public static CustomForecastHorizon CustomForecastHorizon(int value = default)
         {
-            return new CustomForecastHorizon(default, default, value);
+            return new CustomForecastHorizon(ForecastHorizonMode.Custom, default, value);
         }
 
         /// <summary>
@@ -5071,14 +4577,14 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.ForecastingSeasonality"/> instance for mocking. </returns>
         public static ForecastingSeasonality ForecastingSeasonality(string mode = default)
         {
-            return new UnknownSeasonality(default, default);
+            return new UnknownSeasonality(mode is null ? default : new SeasonalityMode(mode), default);
         }
 
         /// <summary> The AutoSeasonality. </summary>
         /// <returns> A new <see cref="Models.AutoSeasonality"/> instance for mocking. </returns>
         public static AutoSeasonality AutoSeasonality()
         {
-            return new AutoSeasonality(default, default);
+            return new AutoSeasonality(SeasonalityMode.Auto, default);
         }
 
         /// <summary> The CustomSeasonality. </summary>
@@ -5086,7 +4592,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.CustomSeasonality"/> instance for mocking. </returns>
         public static CustomSeasonality CustomSeasonality(int value = default)
         {
-            return new CustomSeasonality(default, default, value);
+            return new CustomSeasonality(SeasonalityMode.Custom, default, value);
         }
 
         /// <summary>
@@ -5097,14 +4603,14 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.TargetLags"/> instance for mocking. </returns>
         public static TargetLags TargetLags(string mode = default)
         {
-            return new UnknownTargetLags(default, default);
+            return new UnknownTargetLags(mode is null ? default : new TargetLagsMode(mode), default);
         }
 
         /// <summary> The AutoTargetLags. </summary>
         /// <returns> A new <see cref="Models.AutoTargetLags"/> instance for mocking. </returns>
         public static AutoTargetLags AutoTargetLags()
         {
-            return new AutoTargetLags(default, default);
+            return new AutoTargetLags(TargetLagsMode.Auto, default);
         }
 
         /// <summary> The CustomTargetLags. </summary>
@@ -5114,7 +4620,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         {
             values ??= new ChangeTrackingList<int>();
 
-            return new CustomTargetLags(default, default, (values ?? new ChangeTrackingList<int>()).ToList());
+            return new CustomTargetLags(TargetLagsMode.Custom, default, (values ?? new ChangeTrackingList<int>()).ToList());
         }
 
         /// <summary>
@@ -5125,14 +4631,14 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.TargetRollingWindowSize"/> instance for mocking. </returns>
         public static TargetRollingWindowSize TargetRollingWindowSize(string mode = default)
         {
-            return new UnknownTargetRollingWindowSize(default, default);
+            return new UnknownTargetRollingWindowSize(mode is null ? default : new TargetRollingWindowSizeMode(mode), default);
         }
 
         /// <summary> Target lags rolling window determined automatically. </summary>
         /// <returns> A new <see cref="Models.AutoTargetRollingWindowSize"/> instance for mocking. </returns>
         public static AutoTargetRollingWindowSize AutoTargetRollingWindowSize()
         {
-            return new AutoTargetRollingWindowSize(default, default);
+            return new AutoTargetRollingWindowSize(TargetRollingWindowSizeMode.Auto, default);
         }
 
         /// <summary> The CustomTargetRollingWindowSize. </summary>
@@ -5140,7 +4646,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.CustomTargetRollingWindowSize"/> instance for mocking. </returns>
         public static CustomTargetRollingWindowSize CustomTargetRollingWindowSize(int value = default)
         {
-            return new CustomTargetRollingWindowSize(default, default, value);
+            return new CustomTargetRollingWindowSize(TargetRollingWindowSizeMode.Custom, default, value);
         }
 
         /// <summary> Forecasting Training related configuration. </summary>
@@ -5204,7 +4710,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
             return new ImageClassification(
                 logVerbosity,
                 targetColumnName,
-                default,
+                TaskType.ImageClassification,
                 trainingData,
                 default,
                 modelSettings,
@@ -5651,7 +5157,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.MachineLearningEarlyTerminationPolicy"/> instance for mocking. </returns>
         public static MachineLearningEarlyTerminationPolicy MachineLearningEarlyTerminationPolicy(int? delayEvaluation = default, int? evaluationInterval = default, string policyType = default)
         {
-            return new UnknownEarlyTerminationPolicy(delayEvaluation, evaluationInterval, default, default);
+            return new UnknownEarlyTerminationPolicy(delayEvaluation, evaluationInterval, policyType is null ? default : new EarlyTerminationPolicyType(policyType), default);
         }
 
         /// <summary> Defines an early termination policy based on slack criteria, and a frequency and delay interval for evaluation. </summary>
@@ -5665,7 +5171,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
             return new BanditPolicy(
                 delayEvaluation,
                 evaluationInterval,
-                default,
+                EarlyTerminationPolicyType.Bandit,
                 default,
                 slackAmount,
                 slackFactor);
@@ -5677,7 +5183,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.MedianStoppingPolicy"/> instance for mocking. </returns>
         public static MedianStoppingPolicy MedianStoppingPolicy(int? delayEvaluation = default, int? evaluationInterval = default)
         {
-            return new MedianStoppingPolicy(delayEvaluation, evaluationInterval, default, default);
+            return new MedianStoppingPolicy(delayEvaluation, evaluationInterval, EarlyTerminationPolicyType.MedianStopping, default);
         }
 
         /// <summary> Defines an early termination policy that cancels a given percentage of runs at each evaluation interval. </summary>
@@ -5687,7 +5193,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.TruncationSelectionPolicy"/> instance for mocking. </returns>
         public static TruncationSelectionPolicy TruncationSelectionPolicy(int? delayEvaluation = default, int? evaluationInterval = default, int? truncationPercentage = default)
         {
-            return new TruncationSelectionPolicy(delayEvaluation, evaluationInterval, default, default, truncationPercentage);
+            return new TruncationSelectionPolicy(delayEvaluation, evaluationInterval, EarlyTerminationPolicyType.TruncationSelection, default, truncationPercentage);
         }
 
         /// <summary>
@@ -5719,7 +5225,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
             return new ImageClassificationMultilabel(
                 logVerbosity,
                 targetColumnName,
-                default,
+                TaskType.ImageClassificationMultilabel,
                 trainingData,
                 default,
                 modelSettings,
@@ -5760,7 +5266,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
             return new ImageInstanceSegmentation(
                 logVerbosity,
                 targetColumnName,
-                default,
+                TaskType.ImageInstanceSegmentation,
                 trainingData,
                 default,
                 modelSettings,
@@ -6115,7 +5621,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
             return new ImageObjectDetection(
                 logVerbosity,
                 targetColumnName,
-                default,
+                TaskType.ImageObjectDetection,
                 trainingData,
                 default,
                 modelSettings,
@@ -6164,7 +5670,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
             return new AutoMLVerticalRegression(
                 logVerbosity,
                 targetColumnName,
-                default,
+                TaskType.Regression,
                 trainingData,
                 default,
                 (cvSplitColumnNames ?? new ChangeTrackingList<string>()).ToList(),
@@ -6228,7 +5734,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
             return new TextClassification(
                 logVerbosity,
                 targetColumnName,
-                default,
+                TaskType.TextClassification,
                 trainingData,
                 default,
                 featurizationDatasetLanguage is null ? default : new NlpVerticalFeaturizationSettings(featurizationDatasetLanguage, default),
@@ -6266,7 +5772,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
             return new TextClassificationMultilabel(
                 logVerbosity,
                 targetColumnName,
-                default,
+                TaskType.TextClassificationMultilabel,
                 trainingData,
                 default,
                 featurizationDatasetLanguage is null ? default : new NlpVerticalFeaturizationSettings(featurizationDatasetLanguage, default),
@@ -6294,7 +5800,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
             return new TextNer(
                 logVerbosity,
                 targetColumnName,
-                default,
+                TaskType.TextNER,
                 trainingData,
                 default,
                 featurizationDatasetLanguage is null ? default : new NlpVerticalFeaturizationSettings(featurizationDatasetLanguage, default),
@@ -6316,7 +5822,6 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// </param>
         /// <param name="isArchived"> Is the asset archived?. </param>
         /// <param name="notificationSetting"> Notification setting for the job. </param>
-        /// <param name="parentJobName"> Parent job name. </param>
         /// <param name="services">
         /// List of JobEndpoints.
         /// For local jobs, a job endpoint will have an endpoint value of FileStreamObject.
@@ -6334,7 +5839,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="queueJobTier"> Enum to determine the job tier. </param>
         /// <param name="resources"> Compute Resource configuration for the job. </param>
         /// <returns> A new <see cref="Models.MachineLearningCommandJob"/> instance for mocking. </returns>
-        public static MachineLearningCommandJob MachineLearningCommandJob(string description = default, IDictionary<string, string> properties = default, IDictionary<string, string> tags = default, ResourceIdentifier componentId = default, ResourceIdentifier computeId = default, string displayName = default, string experimentName = default, MachineLearningIdentityConfiguration identity = default, bool? isArchived = default, NotificationSetting notificationSetting = default, string parentJobName = default, IDictionary<string, MachineLearningJobService> services = default, MachineLearningJobStatus? status = default, ResourceIdentifier codeId = default, string command = default, MachineLearningDistributionConfiguration distribution = default, ResourceIdentifier environmentId = default, IDictionary<string, string> environmentVariables = default, IDictionary<string, MachineLearningJobInput> inputs = default, MachineLearningCommandJobLimits limits = default, IDictionary<string, MachineLearningJobOutput> outputs = default, BinaryData parameters = default, JobTier? queueJobTier = default, MachineLearningJobResourceConfiguration resources = default)
+        public static MachineLearningCommandJob MachineLearningCommandJob(string description = default, IDictionary<string, string> properties = default, IDictionary<string, string> tags = default, ResourceIdentifier componentId = default, ResourceIdentifier computeId = default, string displayName = default, string experimentName = default, MachineLearningIdentityConfiguration identity = default, bool? isArchived = default, NotificationSetting notificationSetting = default, IDictionary<string, MachineLearningJobService> services = default, MachineLearningJobStatus? status = default, ResourceIdentifier codeId = default, string command = default, MachineLearningDistributionConfiguration distribution = default, ResourceIdentifier environmentId = default, IDictionary<string, string> environmentVariables = default, IDictionary<string, MachineLearningJobInput> inputs = default, MachineLearningCommandJobLimits limits = default, IDictionary<string, MachineLearningJobOutput> outputs = default, BinaryData parameters = default, JobTier? queueJobTier = default, MachineLearningJobResourceConfiguration resources = default)
         {
             properties ??= new ChangeTrackingDictionary<string, string>();
             tags ??= new ChangeTrackingDictionary<string, string>();
@@ -6354,9 +5859,8 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 experimentName,
                 identity,
                 isArchived,
-                default,
+                JobType.Command,
                 notificationSetting,
-                parentJobName,
                 services ?? new ChangeTrackingDictionary<string, MachineLearningJobService>(),
                 status,
                 codeId,
@@ -6374,13 +5878,13 @@ namespace Azure.ResourceManager.MachineLearning.Models
 
         /// <summary>
         /// Base definition for job distribution configuration.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.MpiDistributionConfiguration"/>, <see cref="Models.PyTorchDistributionConfiguration"/>, <see cref="Models.Ray"/>, and <see cref="Models.TensorFlowDistributionConfiguration"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.MpiDistributionConfiguration"/>, <see cref="Models.PyTorchDistributionConfiguration"/>, and <see cref="Models.TensorFlowDistributionConfiguration"/>.
         /// </summary>
         /// <param name="distributionType"> [Required] Specifies the type of distribution framework. </param>
         /// <returns> A new <see cref="Models.MachineLearningDistributionConfiguration"/> instance for mocking. </returns>
         public static MachineLearningDistributionConfiguration MachineLearningDistributionConfiguration(string distributionType = default)
         {
-            return new UnknownDistributionConfiguration(default, default);
+            return new UnknownDistributionConfiguration(distributionType is null ? default : new DistributionType(distributionType), default);
         }
 
         /// <summary> MPI distribution configuration. </summary>
@@ -6388,7 +5892,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.MpiDistributionConfiguration"/> instance for mocking. </returns>
         public static MpiDistributionConfiguration MpiDistributionConfiguration(int? processCountPerInstance = default)
         {
-            return new MpiDistributionConfiguration(default, default, processCountPerInstance);
+            return new MpiDistributionConfiguration(DistributionType.Mpi, default, processCountPerInstance);
         }
 
         /// <summary> PyTorch distribution configuration. </summary>
@@ -6396,31 +5900,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.PyTorchDistributionConfiguration"/> instance for mocking. </returns>
         public static PyTorchDistributionConfiguration PyTorchDistributionConfiguration(int? processCountPerInstance = default)
         {
-            return new PyTorchDistributionConfiguration(default, default, processCountPerInstance);
-        }
-
-        /// <summary>
-        /// Ray distribution configuration.
-        /// A class for managing the configuration for a distributed Ray job.
-        /// </summary>
-        /// <param name="port"> The port of the head ray process. </param>
-        /// <param name="address"> The address of Ray head node. </param>
-        /// <param name="isIncludeDashboard"> Provide this argument to start the Ray dashboard GUI. </param>
-        /// <param name="dashboardPort"> The port to bind the dashboard server to. </param>
-        /// <param name="headNodeAdditionalArgs"> Additional arguments passed to ray start in head node. </param>
-        /// <param name="workerNodeAdditionalArgs"> Additional arguments passed to ray start in worker node. </param>
-        /// <returns> A new <see cref="Models.Ray"/> instance for mocking. </returns>
-        public static Ray Ray(int? port = default, string address = default, bool? isIncludeDashboard = default, int? dashboardPort = default, string headNodeAdditionalArgs = default, string workerNodeAdditionalArgs = default)
-        {
-            return new Ray(
-                default,
-                default,
-                port,
-                address,
-                isIncludeDashboard,
-                dashboardPort,
-                headNodeAdditionalArgs,
-                workerNodeAdditionalArgs);
+            return new PyTorchDistributionConfiguration(DistributionType.PyTorch, default, processCountPerInstance);
         }
 
         /// <summary> TensorFlow distribution configuration. </summary>
@@ -6429,7 +5909,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.TensorFlowDistributionConfiguration"/> instance for mocking. </returns>
         public static TensorFlowDistributionConfiguration TensorFlowDistributionConfiguration(int? parameterServerCount = default, int? workerCount = default)
         {
-            return new TensorFlowDistributionConfiguration(default, default, parameterServerCount, workerCount);
+            return new TensorFlowDistributionConfiguration(DistributionType.TensorFlow, default, parameterServerCount, workerCount);
         }
 
         /// <summary> Command Job limit class. </summary>
@@ -6437,7 +5917,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.MachineLearningCommandJobLimits"/> instance for mocking. </returns>
         public static MachineLearningCommandJobLimits MachineLearningCommandJobLimits(TimeSpan? timeout = default)
         {
-            return new MachineLearningCommandJobLimits(default, timeout, default);
+            return new MachineLearningCommandJobLimits(JobLimitsType.Command, timeout, default);
         }
 
         /// <summary>
@@ -6449,7 +5929,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.MachineLearningJobLimits"/> instance for mocking. </returns>
         public static MachineLearningJobLimits MachineLearningJobLimits(string jobLimitsType = default, TimeSpan? timeout = default)
         {
-            return new UnknownJobLimits(default, timeout, default);
+            return new UnknownJobLimits(jobLimitsType is null ? default : new JobLimitsType(jobLimitsType), timeout, default);
         }
 
         /// <summary> Sweep Job limit class. </summary>
@@ -6461,269 +5941,12 @@ namespace Azure.ResourceManager.MachineLearning.Models
         public static MachineLearningSweepJobLimits MachineLearningSweepJobLimits(TimeSpan? timeout = default, int? maxConcurrentTrials = default, int? maxTotalTrials = default, TimeSpan? trialTimeout = default)
         {
             return new MachineLearningSweepJobLimits(
-                default,
+                JobLimitsType.Sweep,
                 timeout,
                 default,
                 maxConcurrentTrials,
                 maxTotalTrials,
                 trialTimeout);
-        }
-
-        /// <param name="description"> The asset description text. </param>
-        /// <param name="properties"> The asset property dictionary. </param>
-        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
-        /// <param name="componentId"> ARM resource ID of the component resource. </param>
-        /// <param name="computeId"> ARM resource ID of the compute resource. </param>
-        /// <param name="displayName"> Display name of job. </param>
-        /// <param name="experimentName"> The name of the experiment the job belongs to. If not set, the job is placed in the "Default" experiment. </param>
-        /// <param name="identity">
-        /// Identity configuration. If set, this should be one of AmlToken, ManagedIdentity, UserIdentity or null.
-        /// Defaults to AmlToken if null.
-        /// </param>
-        /// <param name="isArchived"> Is the asset archived?. </param>
-        /// <param name="notificationSetting"> Notification setting for the job. </param>
-        /// <param name="parentJobName"> Parent job name. </param>
-        /// <param name="services">
-        /// List of JobEndpoints.
-        /// For local jobs, a job endpoint will have an endpoint value of FileStreamObject.
-        /// </param>
-        /// <param name="status"> Status of the job. </param>
-        /// <param name="dataGenerationDetails"> [Required]. </param>
-        /// <param name="finetuningDetails"> [Required]. </param>
-        /// <param name="outputs"> [Required]. </param>
-        /// <param name="queueJobTier"> Enum to determine the job tier. </param>
-        /// <param name="resourcesInstanceTypes"> List of instance types to choose from. </param>
-        /// <returns> A new <see cref="Models.DistillationJob"/> instance for mocking. </returns>
-        public static DistillationJob DistillationJob(string description = default, IDictionary<string, string> properties = default, IDictionary<string, string> tags = default, ResourceIdentifier componentId = default, ResourceIdentifier computeId = default, string displayName = default, string experimentName = default, MachineLearningIdentityConfiguration identity = default, bool? isArchived = default, NotificationSetting notificationSetting = default, string parentJobName = default, IDictionary<string, MachineLearningJobService> services = default, MachineLearningJobStatus? status = default, DataGenerationVertical dataGenerationDetails = default, FineTuningDetails finetuningDetails = default, IDictionary<string, MachineLearningJobOutput> outputs = default, JobTier? queueJobTier = default, IEnumerable<string> resourcesInstanceTypes = default)
-        {
-            properties ??= new ChangeTrackingDictionary<string, string>();
-            tags ??= new ChangeTrackingDictionary<string, string>();
-            services ??= new ChangeTrackingDictionary<string, MachineLearningJobService>();
-            outputs ??= new ChangeTrackingDictionary<string, MachineLearningJobOutput>();
-
-            return new DistillationJob(
-                description,
-                properties ?? new ChangeTrackingDictionary<string, string>(),
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default,
-                componentId,
-                computeId,
-                displayName,
-                experimentName,
-                identity,
-                isArchived,
-                default,
-                notificationSetting,
-                parentJobName,
-                services ?? new ChangeTrackingDictionary<string, MachineLearningJobService>(),
-                status,
-                dataGenerationDetails,
-                finetuningDetails,
-                outputs ?? new ChangeTrackingDictionary<string, MachineLearningJobOutput>(),
-                queueJobTier is null ? default : new QueueSettings(queueJobTier, default),
-                resourcesInstanceTypes is null ? default : new JobResources((resourcesInstanceTypes ?? new ChangeTrackingList<string>()).ToList(), default));
-        }
-
-        /// <param name="dataGenerationTaskType"> [Required] DataGeneration Task type. </param>
-        /// <param name="dataGenerationType"> [Required] Enum to determine the type of Data Generation. </param>
-        /// <param name="promptSettings"> Prompt Settings. </param>
-        /// <param name="endpointName"> Gets or sets the EndpointName. </param>
-        /// <param name="teacherModelSettings"></param>
-        /// <returns> A new <see cref="Models.DataGenerationVertical"/> instance for mocking. </returns>
-        public static DataGenerationVertical DataGenerationVertical(DataGenerationTaskType dataGenerationTaskType = default, string dataGenerationType = default, PromptSettings promptSettings = default, string endpointName = default, TeacherModelSettings teacherModelSettings = default)
-        {
-            return new UnknownDataGenerationVertical(
-                dataGenerationTaskType,
-                default,
-                promptSettings,
-                endpointName is null ? default : new TeacherModelEndpoint(endpointName, default),
-                teacherModelSettings,
-                default);
-        }
-
-        /// <summary> The PromptSettings. </summary>
-        /// <param name="enableChainOfDensity"></param>
-        /// <param name="enableChainOfThought"></param>
-        /// <param name="maxLenSummary"></param>
-        /// <returns> A new <see cref="Models.PromptSettings"/> instance for mocking. </returns>
-        public static PromptSettings PromptSettings(bool? enableChainOfDensity = default, bool? enableChainOfThought = default, int? maxLenSummary = default)
-        {
-            return new PromptSettings(enableChainOfDensity, enableChainOfThought, maxLenSummary, default);
-        }
-
-        /// <summary> The TeacherModelSettings. </summary>
-        /// <param name="teacherModelEndpointRequestSettings"> Teacher Model Request Settings. </param>
-        /// <param name="teacherModelInferenceParameters"> Teacher Model Inference Settings. </param>
-        /// <returns> A new <see cref="Models.TeacherModelSettings"/> instance for mocking. </returns>
-        public static TeacherModelSettings TeacherModelSettings(TeacherModelEndpointRequestSettings teacherModelEndpointRequestSettings = default, IDictionary<string, string> teacherModelInferenceParameters = default)
-        {
-            teacherModelInferenceParameters ??= new ChangeTrackingDictionary<string, string>();
-
-            return new TeacherModelSettings(teacherModelEndpointRequestSettings, teacherModelInferenceParameters ?? new ChangeTrackingDictionary<string, string>(), default);
-        }
-
-        /// <summary> The TeacherModelEndpointRequestSettings. </summary>
-        /// <param name="minEndpointSuccessRatio"></param>
-        /// <param name="requestBatchSize"></param>
-        /// <returns> A new <see cref="Models.TeacherModelEndpointRequestSettings"/> instance for mocking. </returns>
-        public static TeacherModelEndpointRequestSettings TeacherModelEndpointRequestSettings(double? minEndpointSuccessRatio = default, int? requestBatchSize = default)
-        {
-            return new TeacherModelEndpointRequestSettings(minEndpointSuccessRatio, requestBatchSize, default);
-        }
-
-        /// <param name="dataGenerationTaskType"> [Required] DataGeneration Task type. </param>
-        /// <param name="promptSettings"> Prompt Settings. </param>
-        /// <param name="endpointName"> Gets or sets the EndpointName. </param>
-        /// <param name="teacherModelSettings"></param>
-        /// <param name="trainingData"> Training data for fine tuning. </param>
-        /// <param name="validationData"> Validation data for fine tuning. </param>
-        /// <returns> A new <see cref="Models.LabelGeneration"/> instance for mocking. </returns>
-        public static LabelGeneration LabelGeneration(DataGenerationTaskType dataGenerationTaskType = default, PromptSettings promptSettings = default, string endpointName = default, TeacherModelSettings teacherModelSettings = default, MachineLearningJobInput trainingData = default, MachineLearningJobInput validationData = default)
-        {
-            return new LabelGeneration(
-                dataGenerationTaskType,
-                default,
-                promptSettings,
-                endpointName is null ? default : new TeacherModelEndpoint(endpointName, default),
-                teacherModelSettings,
-                default,
-                trainingData,
-                validationData);
-        }
-
-        /// <summary> The FineTuningDetails. </summary>
-        /// <param name="hyperParameters"> Finetuning Hyperparameters. </param>
-        /// <param name="studentModel"> [Required] Student model for fine tuning. </param>
-        /// <returns> A new <see cref="Models.FineTuningDetails"/> instance for mocking. </returns>
-        public static FineTuningDetails FineTuningDetails(IDictionary<string, string> hyperParameters = default, MachineLearningJobInput studentModel = default)
-        {
-            hyperParameters ??= new ChangeTrackingDictionary<string, string>();
-
-            return new FineTuningDetails(hyperParameters ?? new ChangeTrackingDictionary<string, string>(), studentModel, default);
-        }
-
-        /// <param name="description"> The asset description text. </param>
-        /// <param name="properties"> The asset property dictionary. </param>
-        /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
-        /// <param name="componentId"> ARM resource ID of the component resource. </param>
-        /// <param name="computeId"> ARM resource ID of the compute resource. </param>
-        /// <param name="displayName"> Display name of job. </param>
-        /// <param name="experimentName"> The name of the experiment the job belongs to. If not set, the job is placed in the "Default" experiment. </param>
-        /// <param name="identity">
-        /// Identity configuration. If set, this should be one of AmlToken, ManagedIdentity, UserIdentity or null.
-        /// Defaults to AmlToken if null.
-        /// </param>
-        /// <param name="isArchived"> Is the asset archived?. </param>
-        /// <param name="notificationSetting"> Notification setting for the job. </param>
-        /// <param name="parentJobName"> Parent job name. </param>
-        /// <param name="services">
-        /// List of JobEndpoints.
-        /// For local jobs, a job endpoint will have an endpoint value of FileStreamObject.
-        /// </param>
-        /// <param name="status"> Status of the job. </param>
-        /// <param name="fineTuningDetails"> [Required]. </param>
-        /// <param name="outputs"> [Required]. </param>
-        /// <param name="queueJobTier"> Enum to determine the job tier. </param>
-        /// <param name="resourcesInstanceTypes"> List of instance types to choose from. </param>
-        /// <returns> A new <see cref="Models.FineTuningJob"/> instance for mocking. </returns>
-        public static FineTuningJob FineTuningJob(string description = default, IDictionary<string, string> properties = default, IDictionary<string, string> tags = default, ResourceIdentifier componentId = default, ResourceIdentifier computeId = default, string displayName = default, string experimentName = default, MachineLearningIdentityConfiguration identity = default, bool? isArchived = default, NotificationSetting notificationSetting = default, string parentJobName = default, IDictionary<string, MachineLearningJobService> services = default, MachineLearningJobStatus? status = default, FineTuningVertical fineTuningDetails = default, IDictionary<string, MachineLearningJobOutput> outputs = default, JobTier? queueJobTier = default, IEnumerable<string> resourcesInstanceTypes = default)
-        {
-            properties ??= new ChangeTrackingDictionary<string, string>();
-            tags ??= new ChangeTrackingDictionary<string, string>();
-            services ??= new ChangeTrackingDictionary<string, MachineLearningJobService>();
-            outputs ??= new ChangeTrackingDictionary<string, MachineLearningJobOutput>();
-
-            return new FineTuningJob(
-                description,
-                properties ?? new ChangeTrackingDictionary<string, string>(),
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default,
-                componentId,
-                computeId,
-                displayName,
-                experimentName,
-                identity,
-                isArchived,
-                default,
-                notificationSetting,
-                parentJobName,
-                services ?? new ChangeTrackingDictionary<string, MachineLearningJobService>(),
-                status,
-                fineTuningDetails,
-                outputs ?? new ChangeTrackingDictionary<string, MachineLearningJobOutput>(),
-                queueJobTier is null ? default : new QueueSettings(queueJobTier, default),
-                resourcesInstanceTypes is null ? default : new JobResources((resourcesInstanceTypes ?? new ChangeTrackingList<string>()).ToList(), default));
-        }
-
-        /// <summary>
-        /// The FineTuningVertical.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.AzureOpenAiFineTuning"/> and <see cref="Models.CustomModelFineTuning"/>.
-        /// </summary>
-        /// <param name="model"> [Required] Input model for fine tuning. </param>
-        /// <param name="modelProvider"> [Required] Enum to determine the type of fine tuning. </param>
-        /// <param name="taskType"> [Required] Fine tuning task type. </param>
-        /// <param name="trainingData"> [Required] Training data for fine tuning. </param>
-        /// <param name="validationData"> Validation data for fine tuning. </param>
-        /// <returns> A new <see cref="Models.FineTuningVertical"/> instance for mocking. </returns>
-        public static FineTuningVertical FineTuningVertical(MachineLearningJobInput model = default, string modelProvider = default, FineTuningTaskType taskType = default, MachineLearningJobInput trainingData = default, MachineLearningJobInput validationData = default)
-        {
-            return new UnknownFineTuningVertical(
-                model,
-                default,
-                taskType,
-                trainingData,
-                validationData,
-                default);
-        }
-
-        /// <summary> The AzureOpenAiFineTuning. </summary>
-        /// <param name="model"> [Required] Input model for fine tuning. </param>
-        /// <param name="taskType"> [Required] Fine tuning task type. </param>
-        /// <param name="trainingData"> [Required] Training data for fine tuning. </param>
-        /// <param name="validationData"> Validation data for fine tuning. </param>
-        /// <param name="hyperParameters"> HyperParameters for fine tuning Azure Open AI model. </param>
-        /// <returns> A new <see cref="Models.AzureOpenAiFineTuning"/> instance for mocking. </returns>
-        public static AzureOpenAiFineTuning AzureOpenAiFineTuning(MachineLearningJobInput model = default, FineTuningTaskType taskType = default, MachineLearningJobInput trainingData = default, MachineLearningJobInput validationData = default, AzureOpenAiHyperContent hyperParameters = default)
-        {
-            return new AzureOpenAiFineTuning(
-                model,
-                default,
-                taskType,
-                trainingData,
-                validationData,
-                default,
-                hyperParameters);
-        }
-
-        /// <summary> Azure Open AI hyperparameters for fine tuning. </summary>
-        /// <param name="batchSize"> Number of examples in each batch. A larger batch size means that model parameters are updated less frequently, but with lower variance. </param>
-        /// <param name="learningRateMultiplier"> Scaling factor for the learning rate. A smaller learning rate may be useful to avoid over fitting. </param>
-        /// <param name="nEpochs"> The number of epochs to train the model for. An epoch refers to one full cycle through the training dataset. </param>
-        /// <returns> A new <see cref="Models.AzureOpenAiHyperContent"/> instance for mocking. </returns>
-        public static AzureOpenAiHyperContent AzureOpenAiHyperContent(int? batchSize = default, double? learningRateMultiplier = default, int? nEpochs = default)
-        {
-            return new AzureOpenAiHyperContent(batchSize, learningRateMultiplier, nEpochs, default);
-        }
-
-        /// <summary> The CustomModelFineTuning. </summary>
-        /// <param name="model"> [Required] Input model for fine tuning. </param>
-        /// <param name="taskType"> [Required] Fine tuning task type. </param>
-        /// <param name="trainingData"> [Required] Training data for fine tuning. </param>
-        /// <param name="validationData"> Validation data for fine tuning. </param>
-        /// <param name="hyperParameters"> HyperParameters for fine tuning custom model. </param>
-        /// <returns> A new <see cref="Models.CustomModelFineTuning"/> instance for mocking. </returns>
-        public static CustomModelFineTuning CustomModelFineTuning(MachineLearningJobInput model = default, FineTuningTaskType taskType = default, MachineLearningJobInput trainingData = default, MachineLearningJobInput validationData = default, IDictionary<string, string> hyperParameters = default)
-        {
-            hyperParameters ??= new ChangeTrackingDictionary<string, string>();
-
-            return new CustomModelFineTuning(
-                model,
-                default,
-                taskType,
-                trainingData,
-                validationData,
-                default,
-                hyperParameters ?? new ChangeTrackingDictionary<string, string>());
         }
 
         /// <summary> Pipeline Job definition: defines generic to MFE attributes. </summary>
@@ -6740,7 +5963,6 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// </param>
         /// <param name="isArchived"> Is the asset archived?. </param>
         /// <param name="notificationSetting"> Notification setting for the job. </param>
-        /// <param name="parentJobName"> Parent job name. </param>
         /// <param name="services">
         /// List of JobEndpoints.
         /// For local jobs, a job endpoint will have an endpoint value of FileStreamObject.
@@ -6752,7 +5974,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="settings"> Pipeline settings, for things like ContinueRunOnStepFailure etc. </param>
         /// <param name="sourceJobId"> ARM resource ID of source job. </param>
         /// <returns> A new <see cref="Models.MachineLearningPipelineJob"/> instance for mocking. </returns>
-        public static MachineLearningPipelineJob MachineLearningPipelineJob(string description = default, IDictionary<string, string> properties = default, IDictionary<string, string> tags = default, ResourceIdentifier componentId = default, ResourceIdentifier computeId = default, string displayName = default, string experimentName = default, MachineLearningIdentityConfiguration identity = default, bool? isArchived = default, NotificationSetting notificationSetting = default, string parentJobName = default, IDictionary<string, MachineLearningJobService> services = default, MachineLearningJobStatus? status = default, IDictionary<string, MachineLearningJobInput> inputs = default, IDictionary<string, BinaryData> jobs = default, IDictionary<string, MachineLearningJobOutput> outputs = default, BinaryData settings = default, ResourceIdentifier sourceJobId = default)
+        public static MachineLearningPipelineJob MachineLearningPipelineJob(string description = default, IDictionary<string, string> properties = default, IDictionary<string, string> tags = default, ResourceIdentifier componentId = default, ResourceIdentifier computeId = default, string displayName = default, string experimentName = default, MachineLearningIdentityConfiguration identity = default, bool? isArchived = default, NotificationSetting notificationSetting = default, IDictionary<string, MachineLearningJobService> services = default, MachineLearningJobStatus? status = default, IDictionary<string, MachineLearningJobInput> inputs = default, IDictionary<string, BinaryData> jobs = default, IDictionary<string, MachineLearningJobOutput> outputs = default, BinaryData settings = default, ResourceIdentifier sourceJobId = default)
         {
             properties ??= new ChangeTrackingDictionary<string, string>();
             tags ??= new ChangeTrackingDictionary<string, string>();
@@ -6772,9 +5994,8 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 experimentName,
                 identity,
                 isArchived,
-                default,
+                JobType.Pipeline,
                 notificationSetting,
-                parentJobName,
                 services ?? new ChangeTrackingDictionary<string, MachineLearningJobService>(),
                 status,
                 inputs ?? new ChangeTrackingDictionary<string, MachineLearningJobInput>(),
@@ -6797,7 +6018,6 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// </param>
         /// <param name="isArchived"> Is the asset archived?. </param>
         /// <param name="notificationSetting"> Notification setting for the job. </param>
-        /// <param name="parentJobName"> Parent job name. </param>
         /// <param name="services">
         /// List of JobEndpoints.
         /// For local jobs, a job endpoint will have an endpoint value of FileStreamObject.
@@ -6818,7 +6038,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="queueJobTier"> Enum to determine the job tier. </param>
         /// <param name="resources"> Compute Resource configuration for the job. </param>
         /// <returns> A new <see cref="Models.SparkJob"/> instance for mocking. </returns>
-        public static SparkJob SparkJob(string description = default, IDictionary<string, string> properties = default, IDictionary<string, string> tags = default, ResourceIdentifier componentId = default, ResourceIdentifier computeId = default, string displayName = default, string experimentName = default, MachineLearningIdentityConfiguration identity = default, bool? isArchived = default, NotificationSetting notificationSetting = default, string parentJobName = default, IDictionary<string, MachineLearningJobService> services = default, MachineLearningJobStatus? status = default, IEnumerable<string> archives = default, string args = default, ResourceIdentifier codeId = default, IDictionary<string, string> conf = default, SparkJobEntry entry = default, ResourceIdentifier environmentId = default, IDictionary<string, string> environmentVariables = default, IEnumerable<string> files = default, IDictionary<string, MachineLearningJobInput> inputs = default, IEnumerable<string> jars = default, IDictionary<string, MachineLearningJobOutput> outputs = default, IEnumerable<string> pyFiles = default, JobTier? queueJobTier = default, SparkResourceConfiguration resources = default)
+        public static SparkJob SparkJob(string description = default, IDictionary<string, string> properties = default, IDictionary<string, string> tags = default, ResourceIdentifier componentId = default, ResourceIdentifier computeId = default, string displayName = default, string experimentName = default, MachineLearningIdentityConfiguration identity = default, bool? isArchived = default, NotificationSetting notificationSetting = default, IDictionary<string, MachineLearningJobService> services = default, MachineLearningJobStatus? status = default, IEnumerable<string> archives = default, string args = default, ResourceIdentifier codeId = default, IDictionary<string, string> conf = default, SparkJobEntry entry = default, ResourceIdentifier environmentId = default, IDictionary<string, string> environmentVariables = default, IEnumerable<string> files = default, IDictionary<string, MachineLearningJobInput> inputs = default, IEnumerable<string> jars = default, IDictionary<string, MachineLearningJobOutput> outputs = default, IEnumerable<string> pyFiles = default, JobTier? queueJobTier = default, SparkResourceConfiguration resources = default)
         {
             properties ??= new ChangeTrackingDictionary<string, string>();
             tags ??= new ChangeTrackingDictionary<string, string>();
@@ -6843,9 +6063,8 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 experimentName,
                 identity,
                 isArchived,
-                default,
+                JobType.Spark,
                 notificationSetting,
-                parentJobName,
                 services ?? new ChangeTrackingDictionary<string, MachineLearningJobService>(),
                 status,
                 (archives ?? new ChangeTrackingList<string>()).ToList(),
@@ -6872,7 +6091,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.SparkJobEntry"/> instance for mocking. </returns>
         public static SparkJobEntry SparkJobEntry(string sparkJobEntryType = default)
         {
-            return new UnknownSparkJobEntry(default, default);
+            return new UnknownSparkJobEntry(sparkJobEntryType is null ? default : new SparkJobEntryType(sparkJobEntryType), default);
         }
 
         /// <summary> The SparkJobPythonEntry. </summary>
@@ -6880,7 +6099,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.SparkJobPythonEntry"/> instance for mocking. </returns>
         public static SparkJobPythonEntry SparkJobPythonEntry(string @file = default)
         {
-            return new SparkJobPythonEntry(default, default, @file);
+            return new SparkJobPythonEntry(SparkJobEntryType.SparkJobPythonEntry, default, @file);
         }
 
         /// <summary> The SparkJobScalaEntry. </summary>
@@ -6888,7 +6107,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.SparkJobScalaEntry"/> instance for mocking. </returns>
         public static SparkJobScalaEntry SparkJobScalaEntry(string className = default)
         {
-            return new SparkJobScalaEntry(default, default, className);
+            return new SparkJobScalaEntry(SparkJobEntryType.SparkJobScalaEntry, default, className);
         }
 
         /// <summary> The SparkResourceConfiguration. </summary>
@@ -6913,7 +6132,6 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// </param>
         /// <param name="isArchived"> Is the asset archived?. </param>
         /// <param name="notificationSetting"> Notification setting for the job. </param>
-        /// <param name="parentJobName"> Parent job name. </param>
         /// <param name="services">
         /// List of JobEndpoints.
         /// For local jobs, a job endpoint will have an endpoint value of FileStreamObject.
@@ -6929,7 +6147,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="searchSpace"> [Required] A dictionary containing each parameter and its distribution. The dictionary key is the name of the parameter. </param>
         /// <param name="trial"> [Required] Trial component definition. </param>
         /// <returns> A new <see cref="Models.MachineLearningSweepJob"/> instance for mocking. </returns>
-        public static MachineLearningSweepJob MachineLearningSweepJob(string description = default, IDictionary<string, string> properties = default, IDictionary<string, string> tags = default, ResourceIdentifier componentId = default, ResourceIdentifier computeId = default, string displayName = default, string experimentName = default, MachineLearningIdentityConfiguration identity = default, bool? isArchived = default, NotificationSetting notificationSetting = default, string parentJobName = default, IDictionary<string, MachineLearningJobService> services = default, MachineLearningJobStatus? status = default, MachineLearningEarlyTerminationPolicy earlyTermination = default, IDictionary<string, MachineLearningJobInput> inputs = default, MachineLearningSweepJobLimits limits = default, MachineLearningObjective objective = default, IDictionary<string, MachineLearningJobOutput> outputs = default, JobTier? queueJobTier = default, SamplingAlgorithm samplingAlgorithm = default, BinaryData searchSpace = default, MachineLearningTrialComponent trial = default)
+        public static MachineLearningSweepJob MachineLearningSweepJob(string description = default, IDictionary<string, string> properties = default, IDictionary<string, string> tags = default, ResourceIdentifier componentId = default, ResourceIdentifier computeId = default, string displayName = default, string experimentName = default, MachineLearningIdentityConfiguration identity = default, bool? isArchived = default, NotificationSetting notificationSetting = default, IDictionary<string, MachineLearningJobService> services = default, MachineLearningJobStatus? status = default, MachineLearningEarlyTerminationPolicy earlyTermination = default, IDictionary<string, MachineLearningJobInput> inputs = default, MachineLearningSweepJobLimits limits = default, MachineLearningObjective objective = default, IDictionary<string, MachineLearningJobOutput> outputs = default, JobTier? queueJobTier = default, SamplingAlgorithm samplingAlgorithm = default, BinaryData searchSpace = default, MachineLearningTrialComponent trial = default)
         {
             properties ??= new ChangeTrackingDictionary<string, string>();
             tags ??= new ChangeTrackingDictionary<string, string>();
@@ -6948,9 +6166,8 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 experimentName,
                 identity,
                 isArchived,
-                default,
+                JobType.Sweep,
                 notificationSetting,
-                parentJobName,
                 services ?? new ChangeTrackingDictionary<string, MachineLearningJobService>(),
                 status,
                 earlyTermination,
@@ -6982,21 +6199,21 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.SamplingAlgorithm"/> instance for mocking. </returns>
         public static SamplingAlgorithm SamplingAlgorithm(string samplingAlgorithmType = default)
         {
-            return new UnknownSamplingAlgorithm(default, default);
+            return new UnknownSamplingAlgorithm(samplingAlgorithmType is null ? default : new SamplingAlgorithmType(samplingAlgorithmType), default);
         }
 
         /// <summary> Defines a Sampling Algorithm that generates values based on previous values. </summary>
         /// <returns> A new <see cref="Models.BayesianSamplingAlgorithm"/> instance for mocking. </returns>
         public static BayesianSamplingAlgorithm BayesianSamplingAlgorithm()
         {
-            return new BayesianSamplingAlgorithm(default, default);
+            return new BayesianSamplingAlgorithm(SamplingAlgorithmType.Bayesian, default);
         }
 
         /// <summary> Defines a Sampling Algorithm that exhaustively generates every value combination in the space. </summary>
         /// <returns> A new <see cref="Models.GridSamplingAlgorithm"/> instance for mocking. </returns>
         public static GridSamplingAlgorithm GridSamplingAlgorithm()
         {
-            return new GridSamplingAlgorithm(default, default);
+            return new GridSamplingAlgorithm(SamplingAlgorithmType.Grid, default);
         }
 
         /// <summary> Defines a Sampling Algorithm that generates values randomly. </summary>
@@ -7005,7 +6222,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.RandomSamplingAlgorithm"/> instance for mocking. </returns>
         public static RandomSamplingAlgorithm RandomSamplingAlgorithm(RandomSamplingAlgorithmRule? rule = default, int? seed = default)
         {
-            return new RandomSamplingAlgorithm(default, default, rule, seed);
+            return new RandomSamplingAlgorithm(SamplingAlgorithmType.Random, default, rule, seed);
         }
 
         /// <summary> Trial component definition. </summary>
@@ -7061,33 +6278,24 @@ namespace Azure.ResourceManager.MachineLearning.Models
         }
 
         /// <param name="authMode"> [Required] Specifies the authentication mode for the Serverless endpoint. </param>
-        /// <param name="contentSafety"> Specifies the content safety options. If omitted, the default content safety settings will be configured. </param>
+        /// <param name="contentSafetyStatus"> [Required] Specifies the status of content safety. </param>
         /// <param name="endpointState"> The current state of the ServerlessEndpoint. </param>
         /// <param name="inferenceEndpoint"> The inference uri to target when making requests against the serverless endpoint. </param>
         /// <param name="marketplaceSubscriptionId"> The MarketplaceSubscription Azure ID associated to this ServerlessEndpoint. </param>
         /// <param name="modelId"> The unique model identifier that this ServerlessEndpoint should provision. </param>
         /// <param name="provisioningState"> State of endpoint provisioning. </param>
         /// <returns> A new <see cref="Models.ServerlessEndpointProperties"/> instance for mocking. </returns>
-        public static ServerlessEndpointProperties ServerlessEndpointProperties(ServerlessInferenceEndpointAuthMode authMode = default, ContentSafety contentSafety = default, ServerlessEndpointState? endpointState = default, ServerlessInferenceEndpoint inferenceEndpoint = default, string marketplaceSubscriptionId = default, string modelId = default, MachineLearningEndpointProvisioningState? provisioningState = default)
+        public static ServerlessEndpointProperties ServerlessEndpointProperties(ServerlessInferenceEndpointAuthMode authMode = default, ContentSafetyStatus? contentSafetyStatus = default, ServerlessEndpointState? endpointState = default, ServerlessInferenceEndpoint inferenceEndpoint = default, string marketplaceSubscriptionId = default, string modelId = default, MachineLearningEndpointProvisioningState? provisioningState = default)
         {
             return new ServerlessEndpointProperties(
                 authMode,
-                contentSafety,
+                contentSafetyStatus is null ? default : new ContentSafety(contentSafetyStatus.GetValueOrDefault(), default),
                 endpointState,
                 inferenceEndpoint,
                 marketplaceSubscriptionId,
                 modelId is null ? default : new ModelSettings(modelId, default),
                 provisioningState,
                 default);
-        }
-
-        /// <summary> The ContentSafety. </summary>
-        /// <param name="contentSafetyLevel"> Specifies the current safety level for content safety. </param>
-        /// <param name="contentSafetyStatus"> [Required] Specifies the status of content safety. </param>
-        /// <returns> A new <see cref="Models.ContentSafety"/> instance for mocking. </returns>
-        public static ContentSafety ContentSafety(ContentSafetyLevel? contentSafetyLevel = default, ContentSafetyStatus contentSafetyStatus = default)
-        {
-            return new ContentSafety(contentSafetyLevel, contentSafetyStatus, default);
         }
 
         /// <summary> The ServerlessInferenceEndpoint. </summary>
@@ -7101,73 +6309,16 @@ namespace Azure.ResourceManager.MachineLearning.Models
             return new ServerlessInferenceEndpoint(headers ?? new ChangeTrackingDictionary<string, string>(), uri, default);
         }
 
-        /// <summary> Azure OpenAI Content Filters resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="properties"> Azure OpenAI Content Filters properties. </param>
-        /// <returns> A new <see cref="MachineLearning.RaiPolicyData"/> instance for mocking. </returns>
-        public static RaiPolicyData RaiPolicyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, RaiPolicyProperties properties = default)
+        /// <summary> Strictly used in update requests. </summary>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="identity"> Managed service identity (system assigned and/or user assigned identities). </param>
+        /// <param name="sku"> Sku details required for ARM contract for Autoscaling. </param>
+        /// <returns> A new <see cref="Models.MachineLearningServerlessEndpointPatch"/> instance for mocking. </returns>
+        public static MachineLearningServerlessEndpointPatch MachineLearningServerlessEndpointPatch(IDictionary<string, string> tags = default, MachineLearningPartialManagedServiceIdentity identity = default, MachineLearningSkuPatch sku = default)
         {
-            return new RaiPolicyData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
-        }
+            tags ??= new ChangeTrackingDictionary<string, string>();
 
-        /// <summary> Azure OpenAI Content Filters properties. </summary>
-        /// <param name="basePolicyName"> Name of the base Content Filters. </param>
-        /// <param name="completionBlocklists"></param>
-        /// <param name="contentFilters"></param>
-        /// <param name="mode"> Content Filters mode. </param>
-        /// <param name="promptBlocklists"></param>
-        /// <param name="type"> Content Filters policy type. </param>
-        /// <returns> A new <see cref="Models.RaiPolicyProperties"/> instance for mocking. </returns>
-        public static RaiPolicyProperties RaiPolicyProperties(string basePolicyName = default, IEnumerable<RaiBlocklistConfig> completionBlocklists = default, IEnumerable<RaiPolicyContentFilter> contentFilters = default, RaiPolicyMode? mode = default, IEnumerable<RaiBlocklistConfig> promptBlocklists = default, RaiPolicyType? @type = default)
-        {
-            completionBlocklists ??= new ChangeTrackingList<RaiBlocklistConfig>();
-            contentFilters ??= new ChangeTrackingList<RaiPolicyContentFilter>();
-            promptBlocklists ??= new ChangeTrackingList<RaiBlocklistConfig>();
-
-            return new RaiPolicyProperties(
-                basePolicyName,
-                (completionBlocklists ?? new ChangeTrackingList<RaiBlocklistConfig>()).ToList(),
-                (contentFilters ?? new ChangeTrackingList<RaiPolicyContentFilter>()).ToList(),
-                mode,
-                (promptBlocklists ?? new ChangeTrackingList<RaiBlocklistConfig>()).ToList(),
-                @type,
-                default);
-        }
-
-        /// <summary> Azure OpenAI blocklist config. </summary>
-        /// <param name="isBlocking"> If blocking would occur. </param>
-        /// <param name="blocklistName"> Name of ContentFilter. </param>
-        /// <returns> A new <see cref="Models.RaiBlocklistConfig"/> instance for mocking. </returns>
-        public static RaiBlocklistConfig RaiBlocklistConfig(bool? isBlocking = default, string blocklistName = default)
-        {
-            return new RaiBlocklistConfig(isBlocking, blocklistName, default);
-        }
-
-        /// <summary> Azure OpenAI Content Filter. </summary>
-        /// <param name="allowedContentLevel"> Level at which content is filtered. </param>
-        /// <param name="isBlocking"> If blocking would occur. </param>
-        /// <param name="enabled"> If the ContentFilter is enabled. </param>
-        /// <param name="name"> Name of ContentFilter. </param>
-        /// <param name="source"> Content source to apply the Content Filters. </param>
-        /// <returns> A new <see cref="Models.RaiPolicyContentFilter"/> instance for mocking. </returns>
-        public static RaiPolicyContentFilter RaiPolicyContentFilter(AllowedContentLevel? allowedContentLevel = default, bool? isBlocking = default, bool? enabled = default, string name = default, RaiPolicyContentSource? source = default)
-        {
-            return new RaiPolicyContentFilter(
-                allowedContentLevel,
-                isBlocking,
-                enabled,
-                name,
-                source,
-                default);
+            return new MachineLearningServerlessEndpointPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default, identity, sku);
         }
 
         /// <summary> Machine Learning compute object wrapped into ARM resource envelope. </summary>
@@ -7827,7 +6978,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.MachineLearningComputePatch"/> instance for mocking. </returns>
         public static MachineLearningComputePatch MachineLearningComputePatch(AmlComputeScaleSettings scaleSettings = default)
         {
-            return new MachineLearningComputePatch(scaleSettings is null ? default : new ClusterUpdateProperties(new ScaleSettingsInformation(scaleSettings, default), default), default);
+            return new MachineLearningComputePatch(scaleSettings is null ? default : new ClusterUpdateProperties(scaleSettings is null ? default : new ScaleSettingsInformation(scaleSettings, default), default), default);
         }
 
         /// <summary> Compute node information related to a AmlCompute. </summary>
@@ -7852,13 +7003,13 @@ namespace Azure.ResourceManager.MachineLearning.Models
 
         /// <summary>
         /// Secrets related to a Machine Learning compute. Might differ for every type of compute.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.MachineLearningAksComputeSecrets"/>, <see cref="Models.MachineLearningVirtualMachineSecrets"/>, and <see cref="Models.MachineLearningDatabricksComputeSecrets"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.MachineLearningAksComputeSecrets"/>, <see cref="Models.MachineLearningDatabricksComputeSecrets"/>, and <see cref="Models.MachineLearningVirtualMachineSecrets"/>.
         /// </summary>
         /// <param name="computeType"> The type of compute. </param>
         /// <returns> A new <see cref="Models.MachineLearningComputeSecrets"/> instance for mocking. </returns>
         public static MachineLearningComputeSecrets MachineLearningComputeSecrets(string computeType = default)
         {
-            return new UnknownComputeSecrets(default, default);
+            return new UnknownComputeSecrets(computeType is null ? default : new ComputeType(computeType), default);
         }
 
         /// <summary> Secrets related to a Machine Learning compute based on AKS. </summary>
@@ -7868,7 +7019,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.MachineLearningAksComputeSecrets"/> instance for mocking. </returns>
         public static MachineLearningAksComputeSecrets MachineLearningAksComputeSecrets(string userKubeConfig = default, string adminKubeConfig = default, string imagePullSecretName = default)
         {
-            return new MachineLearningAksComputeSecrets(default, default, userKubeConfig, adminKubeConfig, imagePullSecretName);
+            return new MachineLearningAksComputeSecrets(ComputeType.AKS, default, userKubeConfig, adminKubeConfig, imagePullSecretName);
         }
 
         /// <summary> Secrets related to a Machine Learning compute based on AKS. </summary>
@@ -7876,7 +7027,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.MachineLearningVirtualMachineSecrets"/> instance for mocking. </returns>
         public static MachineLearningVirtualMachineSecrets MachineLearningVirtualMachineSecrets(MachineLearningVmSshCredentials administratorAccount = default)
         {
-            return new MachineLearningVirtualMachineSecrets(default, default, administratorAccount);
+            return new MachineLearningVirtualMachineSecrets(ComputeType.VirtualMachine, default, administratorAccount);
         }
 
         /// <summary> Secrets related to a Machine Learning compute based on Databricks. </summary>
@@ -7884,86 +7035,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.MachineLearningDatabricksComputeSecrets"/> instance for mocking. </returns>
         public static MachineLearningDatabricksComputeSecrets MachineLearningDatabricksComputeSecrets(string databricksAccessToken = default)
         {
-            return new MachineLearningDatabricksComputeSecrets(default, default, databricksAccessToken);
-        }
-
-        /// <summary> Stops compute instance after user defined period of inactivity. </summary>
-        /// <param name="idleTimeBeforeShutdown"> Time is defined in ISO8601 format. Minimum is 15 min, maximum is 3 days. </param>
-        /// <returns> A new <see cref="Models.IdleShutdownSetting"/> instance for mocking. </returns>
-        public static IdleShutdownSetting IdleShutdownSetting(string idleTimeBeforeShutdown = default)
-        {
-            return new IdleShutdownSetting(idleTimeBeforeShutdown, default);
-        }
-
-        /// <summary> The List Virtual Machine size operation response. </summary>
-        /// <param name="value"> The list of virtual machine sizes supported by AmlCompute. </param>
-        /// <returns> A new <see cref="Models.VirtualMachineSizeListResult"/> instance for mocking. </returns>
-        public static VirtualMachineSizeListResult VirtualMachineSizeListResult(IEnumerable<MachineLearningVmSize> value = default)
-        {
-            value ??= new ChangeTrackingList<MachineLearningVmSize>();
-
-            return new VirtualMachineSizeListResult((value ?? new ChangeTrackingList<MachineLearningVmSize>()).ToList(), default);
-        }
-
-        /// <param name="name"> The name of the virtual machine size. </param>
-        /// <param name="family"> The family name of the virtual machine size. </param>
-        /// <param name="vCpus"> The number of vCPUs supported by the virtual machine size. </param>
-        /// <param name="gpus"> The number of gPUs supported by the virtual machine size. </param>
-        /// <param name="osVhdSizeMB"> The OS VHD disk size, in MB, allowed by the virtual machine size. </param>
-        /// <param name="maxResourceVolumeMB"> The resource volume size, in MB, allowed by the virtual machine size. </param>
-        /// <param name="memoryGB"> The amount of memory, in GB, supported by the virtual machine size. </param>
-        /// <param name="lowPriorityCapable"> Specifies if the virtual machine size supports low priority VMs. </param>
-        /// <param name="isPremiumIOSupported"> Specifies if the virtual machine size supports premium IO. </param>
-        /// <param name="estimatedVmPrices"> The estimated price information for using a VM. </param>
-        /// <param name="supportedComputeTypes"> Specifies the compute types supported by the virtual machine size. </param>
-        /// <returns> A new <see cref="Models.MachineLearningVmSize"/> instance for mocking. </returns>
-        public static MachineLearningVmSize MachineLearningVmSize(string name = default, string family = default, int? vCpus = default, int? gpus = default, int? osVhdSizeMB = default, int? maxResourceVolumeMB = default, double? memoryGB = default, bool? lowPriorityCapable = default, bool? isPremiumIOSupported = default, MachineLearningEstimatedVmPrices estimatedVmPrices = default, IEnumerable<string> supportedComputeTypes = default)
-        {
-            supportedComputeTypes ??= new ChangeTrackingList<string>();
-
-            return new MachineLearningVmSize(
-                name,
-                family,
-                vCpus,
-                gpus,
-                osVhdSizeMB,
-                maxResourceVolumeMB,
-                memoryGB,
-                lowPriorityCapable,
-                default,
-                estimatedVmPrices,
-                (supportedComputeTypes ?? new ChangeTrackingList<string>()).ToList(),
-                default);
-        }
-
-        /// <summary> The estimated price info for using a VM. </summary>
-        /// <param name="billingCurrency"> Three lettered code specifying the currency of the VM price. Example: USD. </param>
-        /// <param name="unitOfMeasure"> The unit of time measurement for the specified VM price. Example: OneHour. </param>
-        /// <param name="values"> The list of estimated prices for using a VM of a particular OS type, tier, etc. </param>
-        /// <returns> A new <see cref="Models.MachineLearningEstimatedVmPrices"/> instance for mocking. </returns>
-        public static MachineLearningEstimatedVmPrices MachineLearningEstimatedVmPrices(MachineLearningBillingCurrency billingCurrency = default, MachineLearningUnitOfMeasure unitOfMeasure = default, IEnumerable<MachineLearningEstimatedVmPrice> values = default)
-        {
-            values ??= new ChangeTrackingList<MachineLearningEstimatedVmPrice>();
-
-            return new MachineLearningEstimatedVmPrices(billingCurrency, unitOfMeasure, (values ?? new ChangeTrackingList<MachineLearningEstimatedVmPrice>()).ToList(), default);
-        }
-
-        /// <summary> The estimated price info for using a VM of a particular OS type, tier, etc. </summary>
-        /// <param name="retailPrice"> The price charged for using the VM. </param>
-        /// <param name="osType"> Operating system type used by the VM. </param>
-        /// <param name="vmTier"> The type of the VM. </param>
-        /// <returns> A new <see cref="Models.MachineLearningEstimatedVmPrice"/> instance for mocking. </returns>
-        public static MachineLearningEstimatedVmPrice MachineLearningEstimatedVmPrice(double retailPrice = default, MachineLearningVmPriceOSType osType = default, MachineLearningVmTier vmTier = default)
-        {
-            return new MachineLearningEstimatedVmPrice(retailPrice, osType, vmTier, default);
-        }
-
-        /// <summary> Schema for Compute Instance resize. </summary>
-        /// <param name="targetVMSize"> The name of the virtual machine size. </param>
-        /// <returns> A new <see cref="Models.ResizeSchema"/> instance for mocking. </returns>
-        public static ResizeSchema ResizeSchema(string targetVMSize = default)
-        {
-            return new ResizeSchema(targetVMSize, default);
+            return new MachineLearningDatabricksComputeSecrets(ComputeType.Databricks, default, databricksAccessToken);
         }
 
         /// <summary> Features enabled for a workspace. </summary>
@@ -7974,135 +7046,6 @@ namespace Azure.ResourceManager.MachineLearning.Models
         public static MachineLearningUserFeature MachineLearningUserFeature(string id = default, string displayName = default, string description = default)
         {
             return new MachineLearningUserFeature(id, displayName, description, default);
-        }
-
-        /// <summary> Paged collection of EndpointModelProperties items. </summary>
-        /// <param name="value"> The EndpointModelProperties items on this page. </param>
-        /// <param name="nextLink"> The link to the next page of items. </param>
-        /// <returns> A new <see cref="Models.EndpointModels"/> instance for mocking. </returns>
-        public static EndpointModels EndpointModels(IEnumerable<EndpointModelProperties> value = default, Uri nextLink = default)
-        {
-            value ??= new ChangeTrackingList<EndpointModelProperties>();
-
-            return new EndpointModels((value ?? new ChangeTrackingList<EndpointModelProperties>()).ToList(), nextLink, default);
-        }
-
-        /// <summary> Endpoint Model properties. </summary>
-        /// <param name="capabilities"> The capabilities. </param>
-        /// <param name="deprecation"></param>
-        /// <param name="finetuneCapabilities"> The capabilities for finetune models. </param>
-        /// <param name="format"> Deployment model format. </param>
-        /// <param name="isDefaultVersion"> If the model is default version. </param>
-        /// <param name="lifecycleStatus"> Model lifecycle status. </param>
-        /// <param name="maxCapacity"> The max capacity. </param>
-        /// <param name="name"> Deployment model name. </param>
-        /// <param name="skus"> The list of Model Sku. </param>
-        /// <param name="systemData"></param>
-        /// <param name="version"> Optional. Deployment model version. If version is not specified, a default version will be assigned. The default version is different for different models and might change when there is new version available for a model. Default version for a model could be found from list models API. </param>
-        /// <returns> A new <see cref="Models.EndpointModelProperties"/> instance for mocking. </returns>
-        public static EndpointModelProperties EndpointModelProperties(IDictionary<string, string> capabilities = default, EndpointModelDeprecationProperties deprecation = default, IDictionary<string, string> finetuneCapabilities = default, string format = default, bool? isDefaultVersion = default, ModelLifecycleStatus? lifecycleStatus = default, int? maxCapacity = default, string name = default, IEnumerable<EndpointModelSkuProperties> skus = default, SystemData systemData = default, string version = default)
-        {
-            capabilities ??= new ChangeTrackingDictionary<string, string>();
-            finetuneCapabilities ??= new ChangeTrackingDictionary<string, string>();
-            skus ??= new ChangeTrackingList<EndpointModelSkuProperties>();
-
-            return new EndpointModelProperties(
-                capabilities ?? new ChangeTrackingDictionary<string, string>(),
-                deprecation,
-                finetuneCapabilities ?? new ChangeTrackingDictionary<string, string>(),
-                format,
-                isDefaultVersion,
-                lifecycleStatus,
-                maxCapacity,
-                name,
-                (skus ?? new ChangeTrackingList<EndpointModelSkuProperties>()).ToList(),
-                systemData,
-                version,
-                default);
-        }
-
-        /// <summary> The EndpointModelDeprecationProperties. </summary>
-        /// <param name="fineTuneOn"> The datetime of deprecation of the fineTune Model. </param>
-        /// <param name="inferenceOn"> The datetime of deprecation of the inference Model. </param>
-        /// <returns> A new <see cref="Models.EndpointModelDeprecationProperties"/> instance for mocking. </returns>
-        public static EndpointModelDeprecationProperties EndpointModelDeprecationProperties(DateTimeOffset? fineTuneOn = default, DateTimeOffset? inferenceOn = default)
-        {
-            return new EndpointModelDeprecationProperties(fineTuneOn, inferenceOn, default);
-        }
-
-        /// <summary> The EndpointModelSkuProperties. </summary>
-        /// <param name="capacity"></param>
-        /// <param name="connectionIds"> The list of ARM id for the connection support this SKU. </param>
-        /// <param name="deprecationOn"> The datetime of deprecation of the model SKU. </param>
-        /// <param name="name"> The name of the model SKU. </param>
-        /// <param name="rateLimits"></param>
-        /// <param name="usageName"> The usage name of the model SKU. </param>
-        /// <returns> A new <see cref="Models.EndpointModelSkuProperties"/> instance for mocking. </returns>
-        public static EndpointModelSkuProperties EndpointModelSkuProperties(EndpointModelSkuCapacityProperties capacity = default, IEnumerable<ResourceIdentifier> connectionIds = default, DateTimeOffset? deprecationOn = default, string name = default, IEnumerable<EndpointModelSkuRateLimitProperties> rateLimits = default, string usageName = default)
-        {
-            connectionIds ??= new ChangeTrackingList<ResourceIdentifier>();
-            rateLimits ??= new ChangeTrackingList<EndpointModelSkuRateLimitProperties>();
-
-            return new EndpointModelSkuProperties(
-                capacity,
-                (connectionIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
-                deprecationOn,
-                name,
-                (rateLimits ?? new ChangeTrackingList<EndpointModelSkuRateLimitProperties>()).ToList(),
-                usageName,
-                default);
-        }
-
-        /// <summary> The EndpointModelSkuCapacityProperties. </summary>
-        /// <param name="default"> The default capacity. </param>
-        /// <param name="maximum"> The maximum capacity. </param>
-        /// <returns> A new <see cref="Models.EndpointModelSkuCapacityProperties"/> instance for mocking. </returns>
-        public static EndpointModelSkuCapacityProperties EndpointModelSkuCapacityProperties(int? @default = default, int? maximum = default)
-        {
-            return new EndpointModelSkuCapacityProperties(@default, maximum, default);
-        }
-
-        /// <summary> The EndpointModelSkuRateLimitProperties. </summary>
-        /// <param name="count"> The count value of Call Rate Limit. </param>
-        /// <param name="renewalPeriod"> The renewal period in seconds of Call Rate Limit. </param>
-        /// <param name="rules"> The call rate limit for the model. </param>
-        /// <returns> A new <see cref="Models.EndpointModelSkuRateLimitProperties"/> instance for mocking. </returns>
-        public static EndpointModelSkuRateLimitProperties EndpointModelSkuRateLimitProperties(float? count = default, float? renewalPeriod = default, IEnumerable<EndpointModelSkuRateLimitRuleProperties> rules = default)
-        {
-            rules ??= new ChangeTrackingList<EndpointModelSkuRateLimitRuleProperties>();
-
-            return new EndpointModelSkuRateLimitProperties(count, renewalPeriod, (rules ?? new ChangeTrackingList<EndpointModelSkuRateLimitRuleProperties>()).ToList(), default);
-        }
-
-        /// <summary> The EndpointModelSkuRateLimitRuleProperties. </summary>
-        /// <param name="count"></param>
-        /// <param name="isDynamicThrottlingEnabled"> If the dynamic throttling is enabled. </param>
-        /// <param name="key"></param>
-        /// <param name="matchPatterns"></param>
-        /// <param name="minCount"></param>
-        /// <param name="renewalPeriod"></param>
-        /// <returns> A new <see cref="Models.EndpointModelSkuRateLimitRuleProperties"/> instance for mocking. </returns>
-        public static EndpointModelSkuRateLimitRuleProperties EndpointModelSkuRateLimitRuleProperties(float? count = default, bool? isDynamicThrottlingEnabled = default, string key = default, IEnumerable<EndpointModelSkuRateLimitRulePatternProperties> matchPatterns = default, float? minCount = default, float? renewalPeriod = default)
-        {
-            matchPatterns ??= new ChangeTrackingList<EndpointModelSkuRateLimitRulePatternProperties>();
-
-            return new EndpointModelSkuRateLimitRuleProperties(
-                count,
-                isDynamicThrottlingEnabled,
-                key,
-                (matchPatterns ?? new ChangeTrackingList<EndpointModelSkuRateLimitRulePatternProperties>()).ToList(),
-                minCount,
-                renewalPeriod,
-                default);
-        }
-
-        /// <summary> The EndpointModelSkuRateLimitRulePatternProperties. </summary>
-        /// <param name="method"></param>
-        /// <param name="path"></param>
-        /// <returns> A new <see cref="Models.EndpointModelSkuRateLimitRulePatternProperties"/> instance for mocking. </returns>
-        public static EndpointModelSkuRateLimitRulePatternProperties EndpointModelSkuRateLimitRulePatternProperties(string @method = default, string path = default)
-        {
-            return new EndpointModelSkuRateLimitRulePatternProperties(@method, path, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -8177,14 +7120,14 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.DataReferenceCredential"/> instance for mocking. </returns>
         public static DataReferenceCredential DataReferenceCredential(string credentialType = default)
         {
-            return new UnknownDataReferenceCredential(default, default);
+            return new UnknownDataReferenceCredential(credentialType is null ? default : new DataReferenceCredentialType(credentialType), default);
         }
 
         /// <summary> Access credential with no credentials. </summary>
         /// <returns> A new <see cref="Models.AnonymousAccessCredential"/> instance for mocking. </returns>
         public static AnonymousAccessCredential AnonymousAccessCredential()
         {
-            return new AnonymousAccessCredential(default, default);
+            return new AnonymousAccessCredential(DataReferenceCredentialType.NoCredentials, default);
         }
 
         /// <summary> Credential for docker with username and password. </summary>
@@ -8193,7 +7136,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.DockerCredential"/> instance for mocking. </returns>
         public static DockerCredential DockerCredential(string userName = default, string password = default)
         {
-            return new DockerCredential(default, default, password, userName);
+            return new DockerCredential(DataReferenceCredentialType.DockerCredentials, default, password, userName);
         }
 
         /// <summary> Credential for user managed identity. </summary>
@@ -8206,7 +7149,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         public static ManagedIdentityCredential ManagedIdentityCredential(string managedIdentityType = default, string userManagedIdentityResourceId = default, string userManagedIdentityClientId = default, string userManagedIdentityPrincipalId = default, string userManagedIdentityTenantId = default)
         {
             return new ManagedIdentityCredential(
-                default,
+                DataReferenceCredentialType.ManagedIdentity,
                 default,
                 managedIdentityType,
                 userManagedIdentityClientId,
@@ -8220,7 +7163,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <returns> A new <see cref="Models.SasCredential"/> instance for mocking. </returns>
         public static SasCredential SasCredential(Uri sasUri = default)
         {
-            return new SasCredential(default, default, sasUri);
+            return new SasCredential(DataReferenceCredentialType.SAS, default, sasUri);
         }
 
         /// <summary> Azure Resource Manager resource envelope. </summary>
@@ -8261,7 +7204,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
 
         /// <summary>
         /// The MachineLearningWorkspaceConnectionProperties.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.AadAuthTypeWorkspaceConnectionProperties"/>, <see cref="Models.AccessKeyAuthTypeWorkspaceConnectionProperties"/>, <see cref="Models.AccountKeyAuthTypeWorkspaceConnectionProperties"/>, <see cref="Models.ApiKeyAuthWorkspaceConnectionProperties"/>, <see cref="Models.CustomKeysWorkspaceConnectionProperties"/>, <see cref="Models.MachineLearningManagedIdentityAuthTypeWorkspaceConnection"/>, <see cref="Models.MachineLearningNoneAuthTypeWorkspaceConnection"/>, <see cref="Models.OAuth2AuthTypeWorkspaceConnectionProperties"/>, <see cref="Models.MachineLearningPatAuthTypeWorkspaceConnection"/>, <see cref="Models.MachineLearningSasAuthTypeWorkspaceConnection"/>, <see cref="Models.ServicePrincipalAuthTypeWorkspaceConnectionProperties"/>, and <see cref="Models.MachineLearningUsernamePasswordAuthTypeWorkspaceConnection"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.AadAuthTypeWorkspaceConnectionProperties"/>, <see cref="Models.AccessKeyAuthTypeWorkspaceConnectionProperties"/>, <see cref="Models.AccountKeyAuthTypeWorkspaceConnectionProperties"/>, <see cref="Models.ApiKeyAuthWorkspaceConnectionProperties"/>, <see cref="Models.CustomKeysWorkspaceConnectionProperties"/>, <see cref="Models.MachineLearningManagedIdentityAuthTypeWorkspaceConnection"/>, <see cref="Models.MachineLearningNoneAuthTypeWorkspaceConnection"/>, <see cref="Models.MachineLearningPatAuthTypeWorkspaceConnection"/>, <see cref="Models.MachineLearningSasAuthTypeWorkspaceConnection"/>, <see cref="Models.MachineLearningUsernamePasswordAuthTypeWorkspaceConnection"/>, <see cref="Models.OAuth2AuthTypeWorkspaceConnectionProperties"/>, and <see cref="Models.ServicePrincipalAuthTypeWorkspaceConnectionProperties"/>.
         /// </summary>
         /// <param name="authType"> Authentication type of the connection target. </param>
         /// <param name="category"> Category of the connection. </param>
@@ -8283,7 +7226,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
             sharedUserList ??= new ChangeTrackingList<string>();
 
             return new UnknownWorkspaceConnectionPropertiesV2(
-                default,
+                authType is null ? default : new ConnectionAuthType(authType),
                 category,
                 createdByWorkspaceArmId,
                 error,
@@ -8319,7 +7262,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
             sharedUserList ??= new ChangeTrackingList<string>();
 
             return new AadAuthTypeWorkspaceConnectionProperties(
-                default,
+                ConnectionAuthType.AAD,
                 category,
                 createdByWorkspaceArmId,
                 error,
@@ -8356,7 +7299,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
             sharedUserList ??= new ChangeTrackingList<string>();
 
             return new AccessKeyAuthTypeWorkspaceConnectionProperties(
-                default,
+                ConnectionAuthType.AccessKey,
                 category,
                 createdByWorkspaceArmId,
                 error,
@@ -8402,7 +7345,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
             sharedUserList ??= new ChangeTrackingList<string>();
 
             return new AccountKeyAuthTypeWorkspaceConnectionProperties(
-                default,
+                ConnectionAuthType.AccountKey,
                 category,
                 createdByWorkspaceArmId,
                 error,
@@ -8439,7 +7382,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
             sharedUserList ??= new ChangeTrackingList<string>();
 
             return new ApiKeyAuthWorkspaceConnectionProperties(
-                default,
+                ConnectionAuthType.ApiKey,
                 category,
                 createdByWorkspaceArmId,
                 error,
@@ -8476,7 +7419,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
             sharedUserList ??= new ChangeTrackingList<string>();
 
             return new CustomKeysWorkspaceConnectionProperties(
-                default,
+                ConnectionAuthType.CustomKeys,
                 category,
                 createdByWorkspaceArmId,
                 error,
@@ -8514,7 +7457,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
             sharedUserList ??= new ChangeTrackingList<string>();
 
             return new MachineLearningManagedIdentityAuthTypeWorkspaceConnection(
-                default,
+                ConnectionAuthType.ManagedIdentity,
                 category,
                 createdByWorkspaceArmId,
                 error,
@@ -8560,7 +7503,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
             sharedUserList ??= new ChangeTrackingList<string>();
 
             return new MachineLearningNoneAuthTypeWorkspaceConnection(
-                default,
+                ConnectionAuthType.None,
                 category,
                 createdByWorkspaceArmId,
                 error,
@@ -8597,7 +7540,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
             sharedUserList ??= new ChangeTrackingList<string>();
 
             return new OAuth2AuthTypeWorkspaceConnectionProperties(
-                default,
+                ConnectionAuthType.OAuth2,
                 category,
                 createdByWorkspaceArmId,
                 error,
@@ -8667,7 +7610,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
             sharedUserList ??= new ChangeTrackingList<string>();
 
             return new MachineLearningPatAuthTypeWorkspaceConnection(
-                default,
+                ConnectionAuthType.PAT,
                 category,
                 createdByWorkspaceArmId,
                 error,
@@ -8704,7 +7647,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
             sharedUserList ??= new ChangeTrackingList<string>();
 
             return new MachineLearningSasAuthTypeWorkspaceConnection(
-                default,
+                ConnectionAuthType.SAS,
                 category,
                 createdByWorkspaceArmId,
                 error,
@@ -8742,7 +7685,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
             sharedUserList ??= new ChangeTrackingList<string>();
 
             return new ServicePrincipalAuthTypeWorkspaceConnectionProperties(
-                default,
+                ConnectionAuthType.ServicePrincipal,
                 category,
                 createdByWorkspaceArmId,
                 error,
@@ -8790,7 +7733,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
             sharedUserList ??= new ChangeTrackingList<string>();
 
             return new MachineLearningUsernamePasswordAuthTypeWorkspaceConnection(
-                default,
+                ConnectionAuthType.UsernamePassword,
                 category,
                 createdByWorkspaceArmId,
                 error,
@@ -8825,358 +7768,6 @@ namespace Azure.ResourceManager.MachineLearning.Models
             return new MachineLearningWorkspaceConnectionPatch(properties, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="raiBlocklistDescription"> Description of the block list. </param>
-        /// <returns> A new <see cref="MachineLearning.RaiBlocklistData"/> instance for mocking. </returns>
-        public static RaiBlocklistData RaiBlocklistData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string raiBlocklistDescription = default)
-        {
-            return new RaiBlocklistData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                raiBlocklistDescription is null ? default : new RaiBlocklistProperties(raiBlocklistDescription, default),
-                default);
-        }
-
-        /// <summary> The Cognitive Services RaiBlocklist Item request body. </summary>
-        /// <param name="name"></param>
-        /// <param name="properties"> Properties of Cognitive Services RaiBlocklist Item. </param>
-        /// <returns> A new <see cref="Models.RaiBlocklistItemBulkContent"/> instance for mocking. </returns>
-        public static RaiBlocklistItemBulkContent RaiBlocklistItemBulkContent(string name = default, RaiBlocklistItemProperties properties = default)
-        {
-            return new RaiBlocklistItemBulkContent(name, properties, default);
-        }
-
-        /// <summary> RAI Custom Blocklist Item properties. </summary>
-        /// <param name="isRegex"> If the pattern is a regex pattern. </param>
-        /// <param name="pattern"> Pattern to match against. </param>
-        /// <returns> A new <see cref="Models.RaiBlocklistItemProperties"/> instance for mocking. </returns>
-        public static RaiBlocklistItemProperties RaiBlocklistItemProperties(bool? isRegex = default, string pattern = default)
-        {
-            return new RaiBlocklistItemProperties(isRegex, pattern, default);
-        }
-
-        /// <summary> RaiBlocklistItemPropertiesBasicResource is a preview-only resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="properties"> RAI Custom Blocklist Item properties. </param>
-        /// <returns> A new <see cref="MachineLearning.RaiBlocklistItemData"/> instance for mocking. </returns>
-        public static RaiBlocklistItemData RaiBlocklistItemData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, RaiBlocklistItemProperties properties = default)
-        {
-            return new RaiBlocklistItemData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
-        }
-
-        /// <summary> EndpointResourcePropertiesBasicResource is a preview-only resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="properties"></param>
-        /// <returns> A new <see cref="MachineLearning.MachineLearningEndpointData"/> instance for mocking. </returns>
-        public static MachineLearningEndpointData MachineLearningEndpointData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, EndpointResourceProperties properties = default)
-        {
-            return new MachineLearningEndpointData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
-        }
-
-        /// <summary>
-        /// The EndpointResourceProperties.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.ContentSafetyEndpointResourceProperties"/>, <see cref="Models.ManagedOnlineEndpointResourceProperties"/>, <see cref="Models.OpenAIEndpointResourceProperties"/>, <see cref="Models.ServerlessEndpointResourceProperties"/>, and <see cref="Models.SpeechEndpointResourceProperties"/>.
-        /// </summary>
-        /// <param name="associatedResourceId"> Byo resource id for creating the built-in model service endpoints. </param>
-        /// <param name="deployments"> Deployments info. </param>
-        /// <param name="endpointType"> Type of the endpoint. </param>
-        /// <param name="endpointUri"> Uri of the endpoint. </param>
-        /// <param name="failureReason"> The failure reason if the creation failed. </param>
-        /// <param name="location">
-        /// Location of the endpoint.
-        /// Since input dto and when parse endpoint resource share the same contract
-        /// this Location field is just for parse the endpoint resource info
-        /// we won't let customer specify the endpoint resource location since we will create it the same location as workspace
-        /// </param>
-        /// <param name="name"> Name of the endpoint. </param>
-        /// <param name="provisioningState"> Read-only provision state status property. </param>
-        /// <param name="shouldCreateAiServicesEndpoint"> Whether the proxy (non-byo) endpoint is a regular endpoint or a OneKeyV2 AI services account endpoint. </param>
-        /// <returns> A new <see cref="Models.EndpointResourceProperties"/> instance for mocking. </returns>
-        public static EndpointResourceProperties EndpointResourceProperties(ResourceIdentifier associatedResourceId = default, IEnumerable<MachineLearningWorkspaceConnectionDeploymentData> deployments = default, string endpointType = default, Uri endpointUri = default, string failureReason = default, AzureLocation? location = default, string name = default, DefaultResourceProvisioningState? provisioningState = default, bool? shouldCreateAiServicesEndpoint = default)
-        {
-            deployments ??= new ChangeTrackingList<MachineLearningWorkspaceConnectionDeploymentData>();
-
-            return new UnknownEndpointResourceProperties(
-                associatedResourceId,
-                (deployments ?? new ChangeTrackingList<MachineLearningWorkspaceConnectionDeploymentData>()).ToList(),
-                default,
-                endpointUri,
-                failureReason,
-                location,
-                name,
-                provisioningState,
-                shouldCreateAiServicesEndpoint,
-                default);
-        }
-
-        /// <summary> The ContentSafetyEndpointResourceProperties. </summary>
-        /// <param name="associatedResourceId"> Byo resource id for creating the built-in model service endpoints. </param>
-        /// <param name="deployments"> Deployments info. </param>
-        /// <param name="endpointUri"> Uri of the endpoint. </param>
-        /// <param name="failureReason"> The failure reason if the creation failed. </param>
-        /// <param name="location">
-        /// Location of the endpoint.
-        /// Since input dto and when parse endpoint resource share the same contract
-        /// this Location field is just for parse the endpoint resource info
-        /// we won't let customer specify the endpoint resource location since we will create it the same location as workspace
-        /// </param>
-        /// <param name="name"> Name of the endpoint. </param>
-        /// <param name="provisioningState"> Read-only provision state status property. </param>
-        /// <param name="shouldCreateAiServicesEndpoint"> Whether the proxy (non-byo) endpoint is a regular endpoint or a OneKeyV2 AI services account endpoint. </param>
-        /// <returns> A new <see cref="Models.ContentSafetyEndpointResourceProperties"/> instance for mocking. </returns>
-        public static ContentSafetyEndpointResourceProperties ContentSafetyEndpointResourceProperties(ResourceIdentifier associatedResourceId = default, IEnumerable<MachineLearningWorkspaceConnectionDeploymentData> deployments = default, Uri endpointUri = default, string failureReason = default, AzureLocation? location = default, string name = default, DefaultResourceProvisioningState? provisioningState = default, bool? shouldCreateAiServicesEndpoint = default)
-        {
-            deployments ??= new ChangeTrackingList<MachineLearningWorkspaceConnectionDeploymentData>();
-
-            return new ContentSafetyEndpointResourceProperties(
-                associatedResourceId,
-                (deployments ?? new ChangeTrackingList<MachineLearningWorkspaceConnectionDeploymentData>()).ToList(),
-                default,
-                endpointUri,
-                failureReason,
-                location,
-                name,
-                provisioningState,
-                shouldCreateAiServicesEndpoint,
-                default);
-        }
-
-        /// <summary> The ManagedOnlineEndpointResourceProperties. </summary>
-        /// <param name="associatedResourceId"> Byo resource id for creating the built-in model service endpoints. </param>
-        /// <param name="deployments"> Deployments info. </param>
-        /// <param name="endpointUri"> Uri of the endpoint. </param>
-        /// <param name="failureReason"> The failure reason if the creation failed. </param>
-        /// <param name="location">
-        /// Location of the endpoint.
-        /// Since input dto and when parse endpoint resource share the same contract
-        /// this Location field is just for parse the endpoint resource info
-        /// we won't let customer specify the endpoint resource location since we will create it the same location as workspace
-        /// </param>
-        /// <param name="name"> Name of the endpoint. </param>
-        /// <param name="provisioningState"> Read-only provision state status property. </param>
-        /// <param name="shouldCreateAiServicesEndpoint"> Whether the proxy (non-byo) endpoint is a regular endpoint or a OneKeyV2 AI services account endpoint. </param>
-        /// <param name="authMode"> Enum to determine endpoint authentication mode. </param>
-        /// <param name="compute"></param>
-        /// <param name="description"></param>
-        /// <param name="mirrorTraffic"></param>
-        /// <param name="scoringUri"></param>
-        /// <param name="traffic"></param>
-        /// <returns> A new <see cref="Models.ManagedOnlineEndpointResourceProperties"/> instance for mocking. </returns>
-        public static ManagedOnlineEndpointResourceProperties ManagedOnlineEndpointResourceProperties(ResourceIdentifier associatedResourceId = default, IEnumerable<MachineLearningWorkspaceConnectionDeploymentData> deployments = default, Uri endpointUri = default, string failureReason = default, AzureLocation? location = default, string name = default, DefaultResourceProvisioningState? provisioningState = default, bool? shouldCreateAiServicesEndpoint = default, MachineLearningEndpointAuthMode? authMode = default, string compute = default, string description = default, IDictionary<string, int> mirrorTraffic = default, Uri scoringUri = default, IDictionary<string, int> traffic = default)
-        {
-            deployments ??= new ChangeTrackingList<MachineLearningWorkspaceConnectionDeploymentData>();
-            mirrorTraffic ??= new ChangeTrackingDictionary<string, int>();
-            traffic ??= new ChangeTrackingDictionary<string, int>();
-
-            return new ManagedOnlineEndpointResourceProperties(
-                associatedResourceId,
-                (deployments ?? new ChangeTrackingList<MachineLearningWorkspaceConnectionDeploymentData>()).ToList(),
-                default,
-                endpointUri,
-                failureReason,
-                location,
-                name,
-                provisioningState,
-                shouldCreateAiServicesEndpoint,
-                default,
-                authMode,
-                compute,
-                description,
-                mirrorTraffic ?? new ChangeTrackingDictionary<string, int>(),
-                scoringUri,
-                traffic ?? new ChangeTrackingDictionary<string, int>());
-        }
-
-        /// <summary> The OpenAIEndpointResourceProperties. </summary>
-        /// <param name="associatedResourceId"> Byo resource id for creating the built-in model service endpoints. </param>
-        /// <param name="deployments"> Deployments info. </param>
-        /// <param name="endpointUri"> Uri of the endpoint. </param>
-        /// <param name="failureReason"> The failure reason if the creation failed. </param>
-        /// <param name="location">
-        /// Location of the endpoint.
-        /// Since input dto and when parse endpoint resource share the same contract
-        /// this Location field is just for parse the endpoint resource info
-        /// we won't let customer specify the endpoint resource location since we will create it the same location as workspace
-        /// </param>
-        /// <param name="name"> Name of the endpoint. </param>
-        /// <param name="provisioningState"> Read-only provision state status property. </param>
-        /// <param name="shouldCreateAiServicesEndpoint"> Whether the proxy (non-byo) endpoint is a regular endpoint or a OneKeyV2 AI services account endpoint. </param>
-        /// <returns> A new <see cref="Models.OpenAIEndpointResourceProperties"/> instance for mocking. </returns>
-        public static OpenAIEndpointResourceProperties OpenAIEndpointResourceProperties(ResourceIdentifier associatedResourceId = default, IEnumerable<MachineLearningWorkspaceConnectionDeploymentData> deployments = default, Uri endpointUri = default, string failureReason = default, AzureLocation? location = default, string name = default, DefaultResourceProvisioningState? provisioningState = default, bool? shouldCreateAiServicesEndpoint = default)
-        {
-            deployments ??= new ChangeTrackingList<MachineLearningWorkspaceConnectionDeploymentData>();
-
-            return new OpenAIEndpointResourceProperties(
-                associatedResourceId,
-                (deployments ?? new ChangeTrackingList<MachineLearningWorkspaceConnectionDeploymentData>()).ToList(),
-                default,
-                endpointUri,
-                failureReason,
-                location,
-                name,
-                provisioningState,
-                shouldCreateAiServicesEndpoint,
-                default);
-        }
-
-        /// <param name="associatedResourceId"> Byo resource id for creating the built-in model service endpoints. </param>
-        /// <param name="deployments"> Deployments info. </param>
-        /// <param name="endpointUri"> Uri of the endpoint. </param>
-        /// <param name="failureReason"> The failure reason if the creation failed. </param>
-        /// <param name="location">
-        /// Location of the endpoint.
-        /// Since input dto and when parse endpoint resource share the same contract
-        /// this Location field is just for parse the endpoint resource info
-        /// we won't let customer specify the endpoint resource location since we will create it the same location as workspace
-        /// </param>
-        /// <param name="name"> Name of the endpoint. </param>
-        /// <param name="provisioningState"> Read-only provision state status property. </param>
-        /// <param name="shouldCreateAiServicesEndpoint"> Whether the proxy (non-byo) endpoint is a regular endpoint or a OneKeyV2 AI services account endpoint. </param>
-        /// <param name="authMode"></param>
-        /// <param name="capacityReservation"></param>
-        /// <param name="contentSafetyStatus"> Specifies the status of content safety. </param>
-        /// <param name="endpointState"> State of the Serverless Endpoint. </param>
-        /// <param name="inferenceEndpoint"></param>
-        /// <param name="marketplaceSubscriptionId"></param>
-        /// <param name="metadata"></param>
-        /// <param name="modelId"> Gets or sets the ModelId. </param>
-        /// <param name="offer"></param>
-        /// <returns> A new <see cref="Models.ServerlessEndpointResourceProperties"/> instance for mocking. </returns>
-        public static ServerlessEndpointResourceProperties ServerlessEndpointResourceProperties(ResourceIdentifier associatedResourceId = default, IEnumerable<MachineLearningWorkspaceConnectionDeploymentData> deployments = default, Uri endpointUri = default, string failureReason = default, AzureLocation? location = default, string name = default, DefaultResourceProvisioningState? provisioningState = default, bool? shouldCreateAiServicesEndpoint = default, ServerlessInferenceEndpointAuthMode? authMode = default, ServerlessEndpointCapacityReservation capacityReservation = default, ContentSafetyStatus? contentSafetyStatus = default, ServerlessEndpointState? endpointState = default, ServerlessEndpointInferenceEndpoint inferenceEndpoint = default, string marketplaceSubscriptionId = default, BinaryData metadata = default, string modelId = default, ServerlessOffer offer = default)
-        {
-            deployments ??= new ChangeTrackingList<MachineLearningWorkspaceConnectionDeploymentData>();
-
-            return new ServerlessEndpointResourceProperties(
-                associatedResourceId,
-                (deployments ?? new ChangeTrackingList<MachineLearningWorkspaceConnectionDeploymentData>()).ToList(),
-                default,
-                endpointUri,
-                failureReason,
-                location,
-                name,
-                provisioningState,
-                shouldCreateAiServicesEndpoint,
-                default,
-                authMode,
-                capacityReservation,
-                contentSafetyStatus is null ? default : new ServerlessEndpointContentSafety(contentSafetyStatus.GetValueOrDefault(), default),
-                endpointState,
-                inferenceEndpoint,
-                marketplaceSubscriptionId,
-                metadata,
-                modelId is null ? default : new ServerlessEndpointModelSettings(modelId, default),
-                offer);
-        }
-
-        /// <summary> The ServerlessEndpointCapacityReservation. </summary>
-        /// <param name="capacityReservationGroupId"></param>
-        /// <param name="endpointReservedCapacity"></param>
-        /// <returns> A new <see cref="Models.ServerlessEndpointCapacityReservation"/> instance for mocking. </returns>
-        public static ServerlessEndpointCapacityReservation ServerlessEndpointCapacityReservation(string capacityReservationGroupId = default, int? endpointReservedCapacity = default)
-        {
-            return new ServerlessEndpointCapacityReservation(capacityReservationGroupId, endpointReservedCapacity, default);
-        }
-
-        /// <summary> The ServerlessEndpointInferenceEndpoint. </summary>
-        /// <param name="headers"></param>
-        /// <param name="uri"></param>
-        /// <returns> A new <see cref="Models.ServerlessEndpointInferenceEndpoint"/> instance for mocking. </returns>
-        public static ServerlessEndpointInferenceEndpoint ServerlessEndpointInferenceEndpoint(IReadOnlyDictionary<string, string> headers = default, Uri uri = default)
-        {
-            headers ??= new ChangeTrackingDictionary<string, string>();
-
-            return new ServerlessEndpointInferenceEndpoint(headers ?? new ChangeTrackingDictionary<string, string>(), uri, default);
-        }
-
-        /// <summary> The ServerlessOffer. </summary>
-        /// <param name="offerName"></param>
-        /// <param name="publisher"></param>
-        /// <returns> A new <see cref="Models.ServerlessOffer"/> instance for mocking. </returns>
-        public static ServerlessOffer ServerlessOffer(string offerName = default, string publisher = default)
-        {
-            return new ServerlessOffer(offerName, publisher, default);
-        }
-
-        /// <summary> The SpeechEndpointResourceProperties. </summary>
-        /// <param name="associatedResourceId"> Byo resource id for creating the built-in model service endpoints. </param>
-        /// <param name="deployments"> Deployments info. </param>
-        /// <param name="endpointUri"> Uri of the endpoint. </param>
-        /// <param name="failureReason"> The failure reason if the creation failed. </param>
-        /// <param name="location">
-        /// Location of the endpoint.
-        /// Since input dto and when parse endpoint resource share the same contract
-        /// this Location field is just for parse the endpoint resource info
-        /// we won't let customer specify the endpoint resource location since we will create it the same location as workspace
-        /// </param>
-        /// <param name="name"> Name of the endpoint. </param>
-        /// <param name="provisioningState"> Read-only provision state status property. </param>
-        /// <param name="shouldCreateAiServicesEndpoint"> Whether the proxy (non-byo) endpoint is a regular endpoint or a OneKeyV2 AI services account endpoint. </param>
-        /// <returns> A new <see cref="Models.SpeechEndpointResourceProperties"/> instance for mocking. </returns>
-        public static SpeechEndpointResourceProperties SpeechEndpointResourceProperties(ResourceIdentifier associatedResourceId = default, IEnumerable<MachineLearningWorkspaceConnectionDeploymentData> deployments = default, Uri endpointUri = default, string failureReason = default, AzureLocation? location = default, string name = default, DefaultResourceProvisioningState? provisioningState = default, bool? shouldCreateAiServicesEndpoint = default)
-        {
-            deployments ??= new ChangeTrackingList<MachineLearningWorkspaceConnectionDeploymentData>();
-
-            return new SpeechEndpointResourceProperties(
-                associatedResourceId,
-                (deployments ?? new ChangeTrackingList<MachineLearningWorkspaceConnectionDeploymentData>()).ToList(),
-                default,
-                endpointUri,
-                failureReason,
-                location,
-                name,
-                provisioningState,
-                shouldCreateAiServicesEndpoint,
-                default);
-        }
-
-        /// <summary> The EndpointKeys. </summary>
-        /// <param name="keys"> Dictionary of Keys for the endpoint. </param>
-        /// <returns> A new <see cref="Models.EndpointKeys"/> instance for mocking. </returns>
-        public static EndpointKeys EndpointKeys(AccountApiKeys keys = default)
-        {
-            return new EndpointKeys(keys, default);
-        }
-
-        /// <summary> The AccountApiKeys. </summary>
-        /// <param name="key1"></param>
-        /// <param name="key2"></param>
-        /// <returns> A new <see cref="Models.AccountApiKeys"/> instance for mocking. </returns>
-        public static AccountApiKeys AccountApiKeys(string key1 = default, string key2 = default)
-        {
-            return new AccountApiKeys(key1, key2, default);
-        }
-
-        /// <summary> The RegenerateServiceAccountKeyContent. </summary>
-        /// <param name="keyName"></param>
-        /// <returns> A new <see cref="Models.RegenerateServiceAccountKeyContent"/> instance for mocking. </returns>
-        public static RegenerateServiceAccountKeyContent RegenerateServiceAccountKeyContent(ServiceAccountKeyName? keyName = default)
-        {
-            return new RegenerateServiceAccountKeyContent(keyName, default);
-        }
-
         /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
@@ -9193,62 +7784,6 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 systemData,
                 properties,
                 default);
-        }
-
-        /// <summary> ManagedNetworkSettingsPropertiesBasicResource is a preview-only resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="properties"> The properties of the managed network settings of a machine learning workspace. </param>
-        /// <returns> A new <see cref="MachineLearning.MachineLearningManagedNetworkSettingsData"/> instance for mocking. </returns>
-        public static MachineLearningManagedNetworkSettingsData MachineLearningManagedNetworkSettingsData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ManagedNetworkSettingsProperties properties = default)
-        {
-            return new MachineLearningManagedNetworkSettingsData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
-        }
-
-        /// <summary> The properties of the managed network settings of a machine learning workspace. </summary>
-        /// <param name="managedNetwork"> Managed Network settings for a machine learning workspace. </param>
-        /// <param name="provisioningState"> The current deployment state of the managed network resource. The provisioningState is to indicate states for resource provisioning. </param>
-        /// <returns> A new <see cref="Models.ManagedNetworkSettingsProperties"/> instance for mocking. </returns>
-        public static ManagedNetworkSettingsProperties ManagedNetworkSettingsProperties(MachineLearningManagedNetworkSettingsDetails managedNetwork = default, ManagedNetworkProvisioningState? provisioningState = default)
-        {
-            return new ManagedNetworkSettingsProperties(managedNetwork, provisioningState, default);
-        }
-
-        /// <summary> The MachineLearningManagedNetworkSettingsDetails. </summary>
-        /// <param name="enableNetworkMonitor"> A flag to indicate if monitoring needs to be enabled for the managed network. </param>
-        /// <param name="isolationMode"> Isolation mode for the managed network of a machine learning workspace. </param>
-        /// <param name="networkId"></param>
-        /// <param name="outboundRules"> Dictionary of &lt;OutboundRule&gt;. </param>
-        /// <param name="status"> Status of the Provisioning for the managed network of a machine learning workspace. </param>
-        /// <param name="firewallSku"> Firewall Sku used for FQDN Rules. </param>
-        /// <param name="managedNetworkKind"> The Kind of the managed network. Users can switch from V1 to V2 for granular access controls, but cannot switch back to V1 once V2 is enabled. </param>
-        /// <param name="firewallPublicIPAddress"> Public IP address assigned to the Azure Firewall. </param>
-        /// <param name="changeableIsolationModes"></param>
-        /// <returns> A new <see cref="Models.MachineLearningManagedNetworkSettingsDetails"/> instance for mocking. </returns>
-        public static MachineLearningManagedNetworkSettingsDetails MachineLearningManagedNetworkSettingsDetails(bool? enableNetworkMonitor = default, IsolationMode? isolationMode = default, string networkId = default, IDictionary<string, MachineLearningOutboundRule> outboundRules = default, ManagedNetworkProvisionStatus status = default, FirewallSku? firewallSku = default, ManagedNetworkKind? managedNetworkKind = default, string firewallPublicIPAddress = default, IEnumerable<IsolationMode> changeableIsolationModes = default)
-        {
-            outboundRules ??= new ChangeTrackingDictionary<string, MachineLearningOutboundRule>();
-            changeableIsolationModes ??= new ChangeTrackingList<IsolationMode>();
-
-            return new MachineLearningManagedNetworkSettingsDetails(
-                enableNetworkMonitor,
-                isolationMode,
-                networkId,
-                outboundRules ?? new ChangeTrackingDictionary<string, MachineLearningOutboundRule>(),
-                status,
-                firewallSku,
-                managedNetworkKind,
-                firewallPublicIPAddress,
-                default,
-                (changeableIsolationModes ?? new ChangeTrackingList<IsolationMode>()).ToList());
         }
 
         /// <param name="id"> Specifies the resource ID. </param>
@@ -9279,6 +7814,59 @@ namespace Azure.ResourceManager.MachineLearning.Models
         public static MachineLearningUsageName MachineLearningUsageName(string value = default, string localizedValue = default)
         {
             return new MachineLearningUsageName(value, localizedValue, default);
+        }
+
+        /// <param name="name"> The name of the virtual machine size. </param>
+        /// <param name="family"> The family name of the virtual machine size. </param>
+        /// <param name="vCpus"> The number of vCPUs supported by the virtual machine size. </param>
+        /// <param name="gpus"> The number of gPUs supported by the virtual machine size. </param>
+        /// <param name="osVhdSizeMB"> The OS VHD disk size, in MB, allowed by the virtual machine size. </param>
+        /// <param name="maxResourceVolumeMB"> The resource volume size, in MB, allowed by the virtual machine size. </param>
+        /// <param name="memoryGB"> The amount of memory, in GB, supported by the virtual machine size. </param>
+        /// <param name="lowPriorityCapable"> Specifies if the virtual machine size supports low priority VMs. </param>
+        /// <param name="isPremiumIOSupported"> Specifies if the virtual machine size supports premium IO. </param>
+        /// <param name="estimatedVmPrices"> The estimated price information for using a VM. </param>
+        /// <param name="supportedComputeTypes"> Specifies the compute types supported by the virtual machine size. </param>
+        /// <returns> A new <see cref="Models.MachineLearningVmSize"/> instance for mocking. </returns>
+        public static MachineLearningVmSize MachineLearningVmSize(string name = default, string family = default, int? vCpus = default, int? gpus = default, int? osVhdSizeMB = default, int? maxResourceVolumeMB = default, double? memoryGB = default, bool? lowPriorityCapable = default, bool? isPremiumIOSupported = default, MachineLearningEstimatedVmPrices estimatedVmPrices = default, IEnumerable<string> supportedComputeTypes = default)
+        {
+            supportedComputeTypes ??= new ChangeTrackingList<string>();
+
+            return new MachineLearningVmSize(
+                name,
+                family,
+                vCpus,
+                gpus,
+                osVhdSizeMB,
+                maxResourceVolumeMB,
+                memoryGB,
+                lowPriorityCapable,
+                default,
+                estimatedVmPrices,
+                (supportedComputeTypes ?? new ChangeTrackingList<string>()).ToList(),
+                default);
+        }
+
+        /// <summary> The estimated price info for using a VM. </summary>
+        /// <param name="billingCurrency"> Three lettered code specifying the currency of the VM price. Example: USD. </param>
+        /// <param name="unitOfMeasure"> The unit of time measurement for the specified VM price. Example: OneHour. </param>
+        /// <param name="values"> The list of estimated prices for using a VM of a particular OS type, tier, etc. </param>
+        /// <returns> A new <see cref="Models.MachineLearningEstimatedVmPrices"/> instance for mocking. </returns>
+        public static MachineLearningEstimatedVmPrices MachineLearningEstimatedVmPrices(MachineLearningBillingCurrency billingCurrency = default, MachineLearningUnitOfMeasure unitOfMeasure = default, IEnumerable<MachineLearningEstimatedVmPrice> values = default)
+        {
+            values ??= new ChangeTrackingList<MachineLearningEstimatedVmPrice>();
+
+            return new MachineLearningEstimatedVmPrices(billingCurrency, unitOfMeasure, (values ?? new ChangeTrackingList<MachineLearningEstimatedVmPrice>()).ToList(), default);
+        }
+
+        /// <summary> The estimated price info for using a VM of a particular OS type, tier, etc. </summary>
+        /// <param name="retailPrice"> The price charged for using the VM. </param>
+        /// <param name="osType"> Operating system type used by the VM. </param>
+        /// <param name="vmTier"> The type of the VM. </param>
+        /// <returns> A new <see cref="Models.MachineLearningEstimatedVmPrice"/> instance for mocking. </returns>
+        public static MachineLearningEstimatedVmPrice MachineLearningEstimatedVmPrice(double retailPrice = default, MachineLearningVmPriceOSType osType = default, MachineLearningVmTier vmTier = default)
+        {
+            return new MachineLearningEstimatedVmPrice(retailPrice, osType, vmTier, default);
         }
 
         /// <summary> Quota update parameters. </summary>
@@ -9360,41 +7948,40 @@ namespace Azure.ResourceManager.MachineLearning.Models
             return new MachineLearningResourceName(value, localizedValue, default);
         }
 
-        /// <param name="availableQuotaTotal"> The number of available quota. </param>
-        /// <returns> A new <see cref="Models.AvailableQuota"/> instance for mocking. </returns>
-        public static AvailableQuota AvailableQuota(long? availableQuotaTotal = default)
+        /// <summary> Private endpoint connection definition. </summary>
+        /// <param name="id">
+        /// This is the private endpoint connection name created on SRP
+        /// Full resource id: /subscriptions/{subId}/resourceGroups/{rgName}/providers/Microsoft.MachineLearningServices/{resourceType}/{resourceName}/registryPrivateEndpointConnections/{peConnectionName}
+        /// </param>
+        /// <param name="location"> Same as workspace location. </param>
+        /// <param name="groupIds"> The group ids. </param>
+        /// <param name="privateEndpoint"> The PE network resource that is linked to this PE connection. </param>
+        /// <param name="registryPrivateLinkServiceConnectionState"> The connection state. </param>
+        /// <param name="provisioningState"> One of null, "Succeeded", "Provisioning", "Failed". While not approved, it's null. </param>
+        /// <returns> A new <see cref="Models.RegistryPrivateEndpointConnection"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RegistryPrivateEndpointConnection RegistryPrivateEndpointConnection(ResourceIdentifier id, AzureLocation? location, IEnumerable<string> groupIds, RegistryPrivateEndpoint privateEndpoint, RegistryPrivateLinkServiceConnectionState registryPrivateLinkServiceConnectionState, string provisioningState)
         {
-            return new AvailableQuota(availableQuotaTotal is null ? default : new AvailableQuotaProperties(availableQuotaTotal, default), default);
+            return new RegistryPrivateEndpointConnection(id, location, groupIds is null && privateEndpoint is null && registryPrivateLinkServiceConnectionState is null && provisioningState is null ? default : new RegistryPrivateEndpointConnectionProperties((groupIds ?? new ChangeTrackingList<string>()).ToList(), privateEndpoint, registryPrivateLinkServiceConnectionState, provisioningState, default), default);
         }
 
-        /// <summary> The UsageAndQuotaDetails. </summary>
-        /// <param name="modelCollection"> Model collection name. </param>
-        /// <param name="quota"> The total number of quota. </param>
-        /// <param name="usageDetails"> Usage details for each deployment. </param>
-        /// <returns> A new <see cref="Models.UsageAndQuotaDetails"/> instance for mocking. </returns>
-        public static UsageAndQuotaDetails UsageAndQuotaDetails(string modelCollection = default, long? quota = default, IEnumerable<PtuDeploymentUsage> usageDetails = default)
+        /// <summary> The DataCollector. </summary>
+        /// <param name="collections">
+        /// [Required] The collection configuration. Each collection has it own configuration to collect model data and the name of collection can be arbitrary string.
+        /// Model data collector can be used for either payload logging or custom logging or both of them. Collection request and response are reserved for payload logging, others are for custom logging.
+        /// </param>
+        /// <param name="requestLoggingCaptureHeaders"> For payload logging, we only collect payload by default. If customers also want to collect the specified headers, they can set them in captureHeaders so that backend will collect those headers along with payload. </param>
+        /// <param name="rollingRate">
+        /// When model data is collected to blob storage, we need to roll the data to different path to avoid logging all of them in a single blob file.
+        /// If the rolling rate is hour, all data will be collected in the blob path /yyyy/MM/dd/HH/.
+        /// If it's day, all data will be collected in blob path /yyyy/MM/dd/.
+        /// The other benefit of rolling path is that model monitoring ui is able to select a time range of data very quickly.
+        /// </param>
+        /// <returns> A new <see cref="Models.DataCollector"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataCollector DataCollector(IDictionary<string, DataCollectionConfiguration> collections, IEnumerable<string> requestLoggingCaptureHeaders, RollingRateType? rollingRate)
         {
-            usageDetails ??= new ChangeTrackingList<PtuDeploymentUsage>();
-
-            return new UsageAndQuotaDetails(modelCollection, quota, (usageDetails ?? new ChangeTrackingList<PtuDeploymentUsage>()).ToList(), default);
-        }
-
-        /// <summary> The PtuDeploymentUsage. </summary>
-        /// <param name="collectionQuotaUsage"> Usage number from the collection level quota. </param>
-        /// <param name="deploymentName"> Deployment name. </param>
-        /// <param name="resourceGroup"> Resource group name. </param>
-        /// <param name="usage"> Usage number from subscription level quota. </param>
-        /// <param name="workspaceName"> Workspace name. </param>
-        /// <returns> A new <see cref="Models.PtuDeploymentUsage"/> instance for mocking. </returns>
-        public static PtuDeploymentUsage PtuDeploymentUsage(long? collectionQuotaUsage = default, string deploymentName = default, string resourceGroup = default, long? usage = default, string workspaceName = default)
-        {
-            return new PtuDeploymentUsage(
-                collectionQuotaUsage,
-                deploymentName,
-                resourceGroup,
-                usage,
-                workspaceName,
-                default);
+            return new DataCollector(collections ?? new ChangeTrackingDictionary<string, DataCollectionConfiguration>(), requestLoggingCaptureHeaders is null ? default : new RequestLogging((requestLoggingCaptureHeaders ?? new ChangeTrackingList<string>()).ToList(), default), rollingRate, default);
         }
 
         /// <summary> An object that represents a machine learning workspace. </summary>
@@ -9441,7 +8028,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="workspaceHubConfig"> WorkspaceHub's configuration object. </param>
         /// <returns> A new <see cref="MachineLearning.MachineLearningWorkspaceData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MachineLearningWorkspaceData MachineLearningWorkspaceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ManagedServiceIdentity identity = default, string kind = default, MachineLearningSku sku = default, string workspaceId = default, string description = default, string friendlyName = default, string keyVault = default, string applicationInsights = default, string containerRegistry = default, string storageAccount = default, Uri discoveryUri = default, MachineLearningProvisioningState? provisioningState = default, MachineLearningEncryptionSetting encryption = default, bool? isHbiWorkspace = default, string serviceProvisionedResourceGroup = default, int? privateLinkCount = default, string imageBuildCompute = default, bool? allowPublicAccessWhenBehindVnet = default, PublicNetworkAccess? publicNetworkAccessType = default, IEnumerable<MachineLearningPrivateEndpointConnectionData> privateEndpointConnections = default, ServerlessComputeSettings serverlessComputeSettings = default, IEnumerable<MachineLearningSharedPrivateLinkResource> sharedPrivateLinkResources = default, MachineLearningNotebookResourceInfo notebookInfo = default, int? cosmosDbCollectionsThroughput = default, string primaryUserAssignedIdentity = default, Guid? tenantId = default, bool? isStorageHnsEnabled = default, Uri mlFlowTrackingUri = default, bool? isV1LegacyMode = default, ManagedNetworkSettings managedNetwork = default, FeatureStoreSettings featureStoreSettings = default, IEnumerable<string> associatedWorkspaces = default, bool? enableDataIsolation = default, ResourceIdentifier hubResourceId = default, WorkspaceHubConfig workspaceHubConfig = default)
+        public static MachineLearningWorkspaceData MachineLearningWorkspaceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ManagedServiceIdentity identity, string kind, MachineLearningSku sku, string workspaceId, string description, string friendlyName, string keyVault, string applicationInsights, string containerRegistry, string storageAccount, Uri discoveryUri, MachineLearningProvisioningState? provisioningState, MachineLearningEncryptionSetting encryption, bool? isHbiWorkspace, string serviceProvisionedResourceGroup, int? privateLinkCount, string imageBuildCompute, bool? allowPublicAccessWhenBehindVnet, PublicNetworkAccess? publicNetworkAccessType, IEnumerable<MachineLearningPrivateEndpointConnectionData> privateEndpointConnections, ServerlessComputeSettings serverlessComputeSettings, IEnumerable<MachineLearningSharedPrivateLinkResource> sharedPrivateLinkResources, MachineLearningNotebookResourceInfo notebookInfo, int? cosmosDbCollectionsThroughput, string primaryUserAssignedIdentity, Guid? tenantId, bool? isStorageHnsEnabled, Uri mlFlowTrackingUri, bool? isV1LegacyMode, ManagedNetworkSettings managedNetwork, FeatureStoreSettings featureStoreSettings, IEnumerable<string> associatedWorkspaces, bool? enableDataIsolation, ResourceIdentifier hubResourceId, WorkspaceHubConfig workspaceHubConfig)
         {
             return new MachineLearningWorkspaceData(
                 id,
@@ -9451,39 +8038,30 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
                 allowPublicAccessWhenBehindVnet is null && applicationInsights is null && associatedWorkspaces is null && containerRegistry is null && description is null && discoveryUri is null && enableDataIsolation is null && primaryUserAssignedIdentity is null && featureStoreSettings is null && friendlyName is null && isHbiWorkspace is null && hubResourceId is null && imageBuildCompute is null && keyVault is null && managedNetwork is null && mlFlowTrackingUri is null && notebookInfo is null && primaryUserAssignedIdentity is null && privateEndpointConnections is null && privateLinkCount is null && provisioningState is null && serverlessComputeSettings is null && cosmosDbCollectionsThroughput is null && serviceProvisionedResourceGroup is null && sharedPrivateLinkResources is null && storageAccount is null && isStorageHnsEnabled is null && tenantId is null && isV1LegacyMode is null && workspaceHubConfig is null && workspaceId is null ? default : new WorkspaceProperties(
-                    default,
                     allowPublicAccessWhenBehindVnet,
-                    default,
                     applicationInsights,
                     (associatedWorkspaces ?? new ChangeTrackingList<string>()).ToList(),
-                    default,
                     containerRegistry,
                     description,
                     discoveryUri,
                     enableDataIsolation,
                     default,
-                    default,
-                    default,
-                    new EncryptionProperty(
+                    primaryUserAssignedIdentity is null ? default : new MachineLearningEncryptionProperty(
                         default,
-                        new IdentityForCmk(primaryUserAssignedIdentity, default),
+                        primaryUserAssignedIdentity is null ? default : new IdentityForCmk(primaryUserAssignedIdentity, default),
                         default,
                         default,
                         default,
                         default,
                         default),
-                    default,
                     featureStoreSettings,
                     friendlyName,
                     isHbiWorkspace,
                     hubResourceId,
                     imageBuildCompute,
-                    default,
                     keyVault,
-                    default,
                     managedNetwork,
                     mlFlowTrackingUri,
-                    default,
                     notebookInfo,
                     primaryUserAssignedIdentity,
                     (privateEndpointConnections ?? new ChangeTrackingList<MachineLearningPrivateEndpointConnectionData>()).ToList(),
@@ -9492,12 +8070,10 @@ namespace Azure.ResourceManager.MachineLearning.Models
                     provisioningState,
                     default,
                     serverlessComputeSettings,
-                    new ServiceManagedResourcesSettings(new CosmosDBSettings(cosmosDbCollectionsThroughput, default), default),
+                    cosmosDbCollectionsThroughput is null ? default : new ServiceManagedResourcesSettings(cosmosDbCollectionsThroughput is null ? default : new CosmosDBSettings(cosmosDbCollectionsThroughput, default), default),
                     serviceProvisionedResourceGroup,
                     (sharedPrivateLinkResources ?? new ChangeTrackingList<MachineLearningSharedPrivateLinkResource>()).ToList(),
-                    default,
                     storageAccount,
-                    default,
                     isStorageHnsEnabled,
                     default,
                     tenantId,
@@ -9525,7 +8101,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="provisioningState"> The current provisioning state. </param>
         /// <returns> A new <see cref="MachineLearning.MachineLearningPrivateEndpointConnectionData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MachineLearningPrivateEndpointConnectionData MachineLearningPrivateEndpointConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ManagedServiceIdentity identity = default, MachineLearningSku sku = default, ResourceIdentifier subResourceId = default, MachineLearningPrivateLinkServiceConnectionState connectionState = default, MachineLearningPrivateEndpointConnectionProvisioningState? provisioningState = default)
+        public static MachineLearningPrivateEndpointConnectionData MachineLearningPrivateEndpointConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ManagedServiceIdentity identity, MachineLearningSku sku, ResourceIdentifier subResourceId, MachineLearningPrivateLinkServiceConnectionState connectionState, MachineLearningPrivateEndpointConnectionProvisioningState? provisioningState)
         {
             return new MachineLearningPrivateEndpointConnectionData(
                 id,
@@ -9546,7 +8122,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="notebookPreparationError"> The error that occurs when preparing notebook. </param>
         /// <returns> A new <see cref="Models.MachineLearningNotebookResourceInfo"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MachineLearningNotebookResourceInfo MachineLearningNotebookResourceInfo(string fqdn = default, string resourceId = default, MachineLearningNotebookPreparationError notebookPreparationError = default)
+        public static MachineLearningNotebookResourceInfo MachineLearningNotebookResourceInfo(string fqdn, string resourceId, MachineLearningNotebookPreparationError notebookPreparationError)
         {
             return new MachineLearningNotebookResourceInfo(fqdn, default, notebookPreparationError, resourceId, default);
         }
@@ -9558,7 +8134,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="status"> Status of the Provisioning for the managed network of a machine learning workspace. </param>
         /// <returns> A new <see cref="Models.ManagedNetworkSettings"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static ManagedNetworkSettings ManagedNetworkSettings(IsolationMode? isolationMode = default, string networkId = default, IDictionary<string, MachineLearningOutboundRule> outboundRules = default, ManagedNetworkProvisionStatus status = default)
+        public static ManagedNetworkSettings ManagedNetworkSettings(IsolationMode? isolationMode, string networkId, IDictionary<string, MachineLearningOutboundRule> outboundRules, ManagedNetworkProvisionStatus status)
         {
             return new ManagedNetworkSettings(
                 default,
@@ -9580,7 +8156,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="notebookAccessKeys"></param>
         /// <returns> A new <see cref="Models.MachineLearningWorkspaceGetKeysResult"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MachineLearningWorkspaceGetKeysResult MachineLearningWorkspaceGetKeysResult(string userStorageKey = default, string userStorageResourceId = default, string appInsightsInstrumentationKey = default, MachineLearningContainerRegistryCredentials containerRegistryCredentials = default, MachineLearningWorkspaceGetNotebookKeysResult notebookAccessKeys = default)
+        public static MachineLearningWorkspaceGetKeysResult MachineLearningWorkspaceGetKeysResult(string userStorageKey, string userStorageResourceId, string appInsightsInstrumentationKey, MachineLearningContainerRegistryCredentials containerRegistryCredentials, MachineLearningWorkspaceGetNotebookKeysResult notebookAccessKeys)
         {
             return new MachineLearningWorkspaceGetKeysResult(
                 appInsightsInstrumentationKey,
@@ -9603,7 +8179,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <returns> A new <see cref="MachineLearning.MachineLearningComputeData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MachineLearningComputeData MachineLearningComputeData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ManagedServiceIdentity identity = default, MachineLearningSku sku = default, MachineLearningComputeProperties properties = default)
+        public static MachineLearningComputeData MachineLearningComputeData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ManagedServiceIdentity identity, MachineLearningSku sku, MachineLearningComputeProperties properties)
         {
             return new MachineLearningComputeData(
                 id,
@@ -9629,7 +8205,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="scope"></param>
         /// <returns> A new <see cref="Models.MachineLearningWorkspaceNotebookAccessTokenResult"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MachineLearningWorkspaceNotebookAccessTokenResult MachineLearningWorkspaceNotebookAccessTokenResult(string notebookResourceId = default, string hostName = default, string publicDns = default, string accessToken = default, string tokenType = default, int? expiresIn = default, string refreshToken = default, string scope = default)
+        public static MachineLearningWorkspaceNotebookAccessTokenResult MachineLearningWorkspaceNotebookAccessTokenResult(string notebookResourceId, string hostName, string publicDns, string accessToken, string tokenType, int? expiresIn, string refreshToken, string scope)
         {
             return new MachineLearningWorkspaceNotebookAccessTokenResult(
                 accessToken,
@@ -9657,7 +8233,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="requiredZoneNames"> The private link resource Private link DNS zone name. </param>
         /// <returns> A new <see cref="Models.MachineLearningPrivateLinkResource"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MachineLearningPrivateLinkResource MachineLearningPrivateLinkResource(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ManagedServiceIdentity identity = default, MachineLearningSku sku = default, string groupId = default, IEnumerable<string> requiredMembers = default, IEnumerable<string> requiredZoneNames = default)
+        public static MachineLearningPrivateLinkResource MachineLearningPrivateLinkResource(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ManagedServiceIdentity identity, MachineLearningSku sku, string groupId, IEnumerable<string> requiredMembers, IEnumerable<string> requiredZoneNames)
         {
             return new MachineLearningPrivateLinkResource(
                 id,
@@ -9676,7 +8252,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="properties"></param>
         /// <returns> A new <see cref="Models.MachineLearningFqdnEndpoints"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MachineLearningFqdnEndpoints MachineLearningFqdnEndpoints(MachineLearningFqdnEndpointsProperties properties = default)
+        public static MachineLearningFqdnEndpoints MachineLearningFqdnEndpoints(MachineLearningFqdnEndpointsProperties properties)
         {
             return new MachineLearningFqdnEndpoints(default, default, default);
         }
@@ -9690,7 +8266,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="credential"> Credential info to access storage account. </param>
         /// <returns> A new <see cref="Models.BlobReferenceForConsumptionDto"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static BlobReferenceForConsumptionDto BlobReferenceForConsumptionDto(Uri blobUri = default, ResourceIdentifier storageAccountArmId = default, PendingUploadCredentialDto credential = default)
+        public static BlobReferenceForConsumptionDto BlobReferenceForConsumptionDto(Uri blobUri, ResourceIdentifier storageAccountArmId, PendingUploadCredentialDto credential)
         {
             return new BlobReferenceForConsumptionDto(blobUri, credential, storageAccountArmId, default);
         }
@@ -9701,7 +8277,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="credential"> Credential info to access storage account. </param>
         /// <returns> A new <see cref="Models.GetBlobReferenceForConsumptionDto"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static GetBlobReferenceForConsumptionDto GetBlobReferenceForConsumptionDto(Uri blobUri = default, string storageAccountArmId = default, DataReferenceCredential credential = default)
+        public static GetBlobReferenceForConsumptionDto GetBlobReferenceForConsumptionDto(Uri blobUri, string storageAccountArmId, DataReferenceCredential credential)
         {
             return new GetBlobReferenceForConsumptionDto(blobUri, credential, storageAccountArmId, default);
         }
@@ -9732,7 +8308,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="stage"> Stage in the environment lifecycle assigned to this environment. </param>
         /// <returns> A new <see cref="Models.MachineLearningEnvironmentVersionProperties"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MachineLearningEnvironmentVersionProperties MachineLearningEnvironmentVersionProperties(string description = default, IDictionary<string, string> tags = default, IDictionary<string, string> properties = default, bool? isArchived = default, bool? isAnonymous = default, MachineLearningEnvironmentType? environmentType = default, string image = default, string condaFile = default, MachineLearningBuildContext build = default, MachineLearningOperatingSystemType? osType = default, MachineLearningInferenceContainerProperties inferenceConfig = default, AutoRebuildSetting? autoRebuild = default, RegistryAssetProvisioningState? provisioningState = default, string stage = default)
+        public static MachineLearningEnvironmentVersionProperties MachineLearningEnvironmentVersionProperties(string description, IDictionary<string, string> tags, IDictionary<string, string> properties, bool? isArchived, bool? isAnonymous, MachineLearningEnvironmentType? environmentType, string image, string condaFile, MachineLearningBuildContext build, MachineLearningOperatingSystemType? osType, MachineLearningInferenceContainerProperties inferenceConfig, AutoRebuildSetting? autoRebuild, RegistryAssetProvisioningState? provisioningState, string stage)
         {
             return new MachineLearningEnvironmentVersionProperties(
                 description,
@@ -9746,7 +8322,6 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 condaFile,
                 environmentType,
                 image,
-                default,
                 inferenceConfig,
                 osType,
                 provisioningState,
@@ -9767,7 +8342,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="stage"> Stage in the model lifecycle assigned to this model. </param>
         /// <returns> A new <see cref="Models.MachineLearningModelVersionProperties"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MachineLearningModelVersionProperties MachineLearningModelVersionProperties(string description = default, IDictionary<string, string> tags = default, IDictionary<string, string> properties = default, bool? isArchived = default, bool? isAnonymous = default, IDictionary<string, MachineLearningFlavorData> flavors = default, string modelType = default, Uri modelUri = default, string jobName = default, RegistryAssetProvisioningState? provisioningState = default, string stage = default)
+        public static MachineLearningModelVersionProperties MachineLearningModelVersionProperties(string description, IDictionary<string, string> tags, IDictionary<string, string> properties, bool? isArchived, bool? isAnonymous, IDictionary<string, MachineLearningFlavorData> flavors, string modelType, Uri modelUri, string jobName, RegistryAssetProvisioningState? provisioningState, string stage)
         {
             return new MachineLearningModelVersionProperties(
                 description,
@@ -9798,7 +8373,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="sku"> Sku details required for ARM contract for Autoscaling. </param>
         /// <returns> A new <see cref="MachineLearning.MachineLearningBatchEndpointData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MachineLearningBatchEndpointData MachineLearningBatchEndpointData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, MachineLearningBatchEndpointProperties properties = default, string kind = default, ManagedServiceIdentity identity = default, MachineLearningSku sku = default)
+        public static MachineLearningBatchEndpointData MachineLearningBatchEndpointData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, MachineLearningBatchEndpointProperties properties, string kind, ManagedServiceIdentity identity, MachineLearningSku sku)
         {
             return new MachineLearningBatchEndpointData(
                 id,
@@ -9831,7 +8406,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="provisioningState"> Provisioning state for the endpoint. </param>
         /// <returns> A new <see cref="Models.MachineLearningBatchEndpointProperties"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MachineLearningBatchEndpointProperties MachineLearningBatchEndpointProperties(string description = default, IDictionary<string, string> properties = default, Uri scoringUri = default, Uri swaggerUri = default, MachineLearningEndpointAuthMode authMode = default, MachineLearningEndpointAuthKeys keys = default, string defaultsDeploymentName = default, MachineLearningEndpointProvisioningState? provisioningState = default)
+        public static MachineLearningBatchEndpointProperties MachineLearningBatchEndpointProperties(string description, IDictionary<string, string> properties, Uri scoringUri, Uri swaggerUri, MachineLearningEndpointAuthMode authMode, MachineLearningEndpointAuthKeys keys, string defaultsDeploymentName, MachineLearningEndpointProvisioningState? provisioningState)
         {
             return new MachineLearningBatchEndpointProperties(
                 authMode,
@@ -9857,7 +8432,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// </param>
         /// <returns> A new <see cref="Models.MachineLearningEndpointProperties"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MachineLearningEndpointProperties MachineLearningEndpointProperties(string description = default, IDictionary<string, string> properties = default, Uri scoringUri = default, Uri swaggerUri = default, MachineLearningEndpointAuthMode authMode = default, MachineLearningEndpointAuthKeys keys = default)
+        public static MachineLearningEndpointProperties MachineLearningEndpointProperties(string description, IDictionary<string, string> properties, Uri scoringUri, Uri swaggerUri, MachineLearningEndpointAuthMode authMode, MachineLearningEndpointAuthKeys keys)
         {
             return new MachineLearningEndpointProperties(
                 authMode,
@@ -9882,7 +8457,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="sku"> Sku details required for ARM contract for Autoscaling. </param>
         /// <returns> A new <see cref="MachineLearning.MachineLearningBatchDeploymentData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MachineLearningBatchDeploymentData MachineLearningBatchDeploymentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, MachineLearningBatchDeploymentProperties properties = default, string kind = default, ManagedServiceIdentity identity = default, MachineLearningSku sku = default)
+        public static MachineLearningBatchDeploymentData MachineLearningBatchDeploymentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, MachineLearningBatchDeploymentProperties properties, string kind, ManagedServiceIdentity identity, MachineLearningSku sku)
         {
             return new MachineLearningBatchDeploymentData(
                 id,
@@ -9938,7 +8513,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="provisioningState"> Provisioning state for the endpoint deployment. </param>
         /// <returns> A new <see cref="Models.MachineLearningBatchDeploymentProperties"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MachineLearningBatchDeploymentProperties MachineLearningBatchDeploymentProperties(string description = default, IDictionary<string, string> properties = default, MachineLearningCodeConfiguration codeConfiguration = default, string environmentId = default, IDictionary<string, string> environmentVariables = default, string compute = default, BatchDeploymentConfiguration deploymentConfiguration = default, int? errorThreshold = default, MachineLearningBatchRetrySettings retrySettings = default, long? miniBatchSize = default, MachineLearningBatchLoggingLevel? loggingLevel = default, MachineLearningAssetReferenceBase model = default, int? maxConcurrencyPerInstance = default, MachineLearningBatchOutputAction? outputAction = default, string outputFileName = default, MachineLearningDeploymentResourceConfiguration resources = default, MachineLearningDeploymentProvisioningState? provisioningState = default)
+        public static MachineLearningBatchDeploymentProperties MachineLearningBatchDeploymentProperties(string description, IDictionary<string, string> properties, MachineLearningCodeConfiguration codeConfiguration, string environmentId, IDictionary<string, string> environmentVariables, string compute, BatchDeploymentConfiguration deploymentConfiguration, int? errorThreshold, MachineLearningBatchRetrySettings retrySettings, long? miniBatchSize, MachineLearningBatchLoggingLevel? loggingLevel, MachineLearningAssetReferenceBase model, int? maxConcurrencyPerInstance, MachineLearningBatchOutputAction? outputAction, string outputFileName, MachineLearningDeploymentResourceConfiguration resources, MachineLearningDeploymentProvisioningState? provisioningState)
         {
             return new MachineLearningBatchDeploymentProperties(
                 codeConfiguration,
@@ -9973,7 +8548,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="credentials"> [Required] Account credentials. </param>
         /// <returns> A new <see cref="Models.MachineLearningDatastoreProperties"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MachineLearningDatastoreProperties MachineLearningDatastoreProperties(string description = default, IDictionary<string, string> tags = default, IDictionary<string, string> properties = default, string datastoreType = default, bool? isDefault = default, MachineLearningDatastoreCredentials credentials = default)
+        public static MachineLearningDatastoreProperties MachineLearningDatastoreProperties(string description, IDictionary<string, string> tags, IDictionary<string, string> properties, string datastoreType, bool? isDefault, MachineLearningDatastoreCredentials credentials)
         {
             return new MachineLearningDatastoreProperties(
                 description,
@@ -9981,7 +8556,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 default,
                 credentials,
-                default,
+                datastoreType is null ? default : new DatastoreType(datastoreType),
                 isDefault);
         }
 
@@ -9998,7 +8573,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="provisioningState"> Provisioning state for the featureset version container. </param>
         /// <returns> A new <see cref="Models.MachineLearningFeatureSetVersionProperties"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MachineLearningFeatureSetVersionProperties MachineLearningFeatureSetVersionProperties(string description = default, IDictionary<string, string> tags = default, IDictionary<string, string> properties = default, bool? isArchived = default, bool? isAnonymous = default, string specificationPath = default, MaterializationSettings materializationSettings = default, string stage = default, IEnumerable<string> entities = default, RegistryAssetProvisioningState? provisioningState = default)
+        public static MachineLearningFeatureSetVersionProperties MachineLearningFeatureSetVersionProperties(string description, IDictionary<string, string> tags, IDictionary<string, string> properties, bool? isArchived, bool? isAnonymous, string specificationPath, MaterializationSettings materializationSettings, string stage, IEnumerable<string> entities, RegistryAssetProvisioningState? provisioningState)
         {
             return new MachineLearningFeatureSetVersionProperties(
                 description,
@@ -10025,7 +8600,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="provisioningState"> Provisioning state for the featurestore entity version. </param>
         /// <returns> A new <see cref="Models.MachineLearningFeatureStoreEntityVersionProperties"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MachineLearningFeatureStoreEntityVersionProperties MachineLearningFeatureStoreEntityVersionProperties(string description = default, IDictionary<string, string> tags = default, IDictionary<string, string> properties = default, bool? isArchived = default, bool? isAnonymous = default, IEnumerable<IndexColumn> indexColumns = default, string stage = default, RegistryAssetProvisioningState? provisioningState = default)
+        public static MachineLearningFeatureStoreEntityVersionProperties MachineLearningFeatureStoreEntityVersionProperties(string description, IDictionary<string, string> tags, IDictionary<string, string> properties, bool? isArchived, bool? isAnonymous, IEnumerable<IndexColumn> indexColumns, string stage, RegistryAssetProvisioningState? provisioningState)
         {
             return new MachineLearningFeatureStoreEntityVersionProperties(
                 description,
@@ -10041,7 +8616,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
 
         /// <summary>
         /// Base definition for a job.
-        /// Please note this is the base class. The derived classes available for instantiation are: <see cref="Models.AutoMLJob"/>, <see cref="Models.MachineLearningCommandJob"/>, <see cref="Models.DistillationJob"/>, <see cref="Models.FineTuningJob"/>, <see cref="Models.MachineLearningPipelineJob"/>, <see cref="Models.SparkJob"/>, and <see cref="Models.MachineLearningSweepJob"/>.
+        /// Please note this is the base class. The derived classes available for instantiation are: <see cref="Models.AutoMLJob"/>, <see cref="Models.MachineLearningCommandJob"/>, <see cref="Models.MachineLearningPipelineJob"/>, <see cref="Models.MachineLearningSweepJob"/>, and <see cref="Models.SparkJob"/>.
         /// </summary>
         /// <param name="description"> The asset description text. </param>
         /// <param name="tags"> Tag dictionary. Tags can be added, removed, and updated. </param>
@@ -10064,7 +8639,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="notificationSetting"> Notification setting for the job. </param>
         /// <returns> A new <see cref="Models.MachineLearningJobProperties"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MachineLearningJobProperties MachineLearningJobProperties(string description = default, IDictionary<string, string> tags = default, IDictionary<string, string> properties = default, string jobType = default, string displayName = default, MachineLearningJobStatus? status = default, string experimentName = default, IDictionary<string, MachineLearningJobService> services = default, ResourceIdentifier computeId = default, bool? isArchived = default, MachineLearningIdentityConfiguration identity = default, ResourceIdentifier componentId = default, NotificationSetting notificationSetting = default)
+        public static MachineLearningJobProperties MachineLearningJobProperties(string description, IDictionary<string, string> tags, IDictionary<string, string> properties, string jobType, string displayName, MachineLearningJobStatus? status, string experimentName, IDictionary<string, MachineLearningJobService> services, ResourceIdentifier computeId, bool? isArchived, MachineLearningIdentityConfiguration identity, ResourceIdentifier componentId, NotificationSetting notificationSetting)
         {
             return new MachineLearningJobProperties(
                 description,
@@ -10077,9 +8652,8 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 experimentName,
                 identity,
                 isArchived,
-                default,
+                jobType is null ? default : new JobType(jobType),
                 notificationSetting,
-                default,
                 services ?? new ChangeTrackingDictionary<string, MachineLearningJobService>(),
                 status);
         }
@@ -10097,7 +8671,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// </param>
         /// <returns> A new <see cref="Models.MachineLearningJobService"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MachineLearningJobService MachineLearningJobService(string jobServiceType = default, int? port = default, string endpoint = default, string status = default, string errorMessage = default, IDictionary<string, string> properties = default, JobNodes nodes = default)
+        public static MachineLearningJobService MachineLearningJobService(string jobServiceType, int? port, string endpoint, string status, string errorMessage, IDictionary<string, string> properties, JobNodes nodes)
         {
             return new MachineLearningJobService(
                 endpoint,
@@ -10117,7 +8691,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="provisioningState"> Provisioning State of the Marketplace Subscription. </param>
         /// <returns> A new <see cref="Models.MachineLearningMarketplaceSubscriptionProperties"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MachineLearningMarketplaceSubscriptionProperties MachineLearningMarketplaceSubscriptionProperties(string modelId = default, MachineLearningMarketplacePlan marketplacePlan = default, MarketplaceSubscriptionStatus? marketplaceSubscriptionStatus = default, MarketplaceSubscriptionProvisioningState? provisioningState = default)
+        public static MachineLearningMarketplaceSubscriptionProperties MachineLearningMarketplaceSubscriptionProperties(string modelId, MachineLearningMarketplacePlan marketplacePlan, MarketplaceSubscriptionStatus? marketplaceSubscriptionStatus, MarketplaceSubscriptionProvisioningState? provisioningState)
         {
             return new MachineLearningMarketplaceSubscriptionProperties(marketplacePlan, marketplaceSubscriptionStatus, modelId, provisioningState, default);
         }
@@ -10135,7 +8709,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="sku"> Sku details required for ARM contract for Autoscaling. </param>
         /// <returns> A new <see cref="MachineLearning.MachineLearningOnlineEndpointData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MachineLearningOnlineEndpointData MachineLearningOnlineEndpointData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, MachineLearningOnlineEndpointProperties properties = default, string kind = default, ManagedServiceIdentity identity = default, MachineLearningSku sku = default)
+        public static MachineLearningOnlineEndpointData MachineLearningOnlineEndpointData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, MachineLearningOnlineEndpointProperties properties, string kind, ManagedServiceIdentity identity, MachineLearningSku sku)
         {
             return new MachineLearningOnlineEndpointData(
                 id,
@@ -10171,7 +8745,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="mirrorTraffic"> Percentage of traffic to be mirrored to each deployment without using returned scoring. Traffic values need to sum to utmost 50. </param>
         /// <returns> A new <see cref="Models.MachineLearningOnlineEndpointProperties"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MachineLearningOnlineEndpointProperties MachineLearningOnlineEndpointProperties(string description = default, IDictionary<string, string> properties = default, Uri scoringUri = default, Uri swaggerUri = default, MachineLearningEndpointAuthMode authMode = default, MachineLearningEndpointAuthKeys keys = default, MachineLearningEndpointProvisioningState? provisioningState = default, string compute = default, MachineLearningPublicNetworkAccessType? publicNetworkAccess = default, IDictionary<string, int> traffic = default, IDictionary<string, int> mirrorTraffic = default)
+        public static MachineLearningOnlineEndpointProperties MachineLearningOnlineEndpointProperties(string description, IDictionary<string, string> properties, Uri scoringUri, Uri swaggerUri, MachineLearningEndpointAuthMode authMode, MachineLearningEndpointAuthKeys keys, MachineLearningEndpointProvisioningState? provisioningState, string compute, MachineLearningPublicNetworkAccessType? publicNetworkAccess, IDictionary<string, int> traffic, IDictionary<string, int> mirrorTraffic)
         {
             return new MachineLearningOnlineEndpointProperties(
                 authMode,
@@ -10201,7 +8775,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="sku"> Sku details required for ARM contract for Autoscaling. </param>
         /// <returns> A new <see cref="MachineLearning.MachineLearningOnlineDeploymentData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MachineLearningOnlineDeploymentData MachineLearningOnlineDeploymentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, MachineLearningOnlineDeploymentProperties properties = default, string kind = default, ManagedServiceIdentity identity = default, MachineLearningSku sku = default)
+        public static MachineLearningOnlineDeploymentData MachineLearningOnlineDeploymentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, MachineLearningOnlineDeploymentProperties properties, string kind, ManagedServiceIdentity identity, MachineLearningSku sku)
         {
             return new MachineLearningOnlineDeploymentData(
                 id,
@@ -10245,7 +8819,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="dataCollector"> The mdc configuration, we disable mdc when it's null. </param>
         /// <returns> A new <see cref="Models.MachineLearningOnlineDeploymentProperties"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MachineLearningOnlineDeploymentProperties MachineLearningOnlineDeploymentProperties(string description = default, IDictionary<string, string> properties = default, MachineLearningCodeConfiguration codeConfiguration = default, string environmentId = default, IDictionary<string, string> environmentVariables = default, string endpointComputeType = default, MachineLearningOnlineScaleSettings scaleSettings = default, MachineLearningOnlineRequestSettings requestSettings = default, string modelMountPath = default, bool? appInsightsEnabled = default, MachineLearningProbeSettings livenessProbe = default, MachineLearningProbeSettings readinessProbe = default, MachineLearningDeploymentProvisioningState? provisioningState = default, string instanceType = default, string model = default, MachineLearningEgressPublicNetworkAccessType? egressPublicNetworkAccess = default, DataCollector dataCollector = default)
+        public static MachineLearningOnlineDeploymentProperties MachineLearningOnlineDeploymentProperties(string description, IDictionary<string, string> properties, MachineLearningCodeConfiguration codeConfiguration, string environmentId, IDictionary<string, string> environmentVariables, string endpointComputeType, MachineLearningOnlineScaleSettings scaleSettings, MachineLearningOnlineRequestSettings requestSettings, string modelMountPath, bool? appInsightsEnabled, MachineLearningProbeSettings livenessProbe, MachineLearningProbeSettings readinessProbe, MachineLearningDeploymentProvisioningState? provisioningState, string instanceType, string model, MachineLearningEgressPublicNetworkAccessType? egressPublicNetworkAccess, DataCollector dataCollector)
         {
             return new MachineLearningOnlineDeploymentProperties(
                 codeConfiguration,
@@ -10257,7 +8831,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 appInsightsEnabled,
                 dataCollector,
                 egressPublicNetworkAccess,
-                default,
+                endpointComputeType is null ? default : new MachineLearningEndpointComputeType(endpointComputeType),
                 instanceType,
                 livenessProbe,
                 model,
@@ -10275,7 +8849,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="capacity"> Gets or sets the Sku Capacity. </param>
         /// <returns> A new <see cref="Models.MachineLearningSkuDetail"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MachineLearningSkuDetail MachineLearningSkuDetail(string resourceType = default, MachineLearningSkuSetting sku = default, MachineLearningSkuCapacity capacity = default)
+        public static MachineLearningSkuDetail MachineLearningSkuDetail(string resourceType, MachineLearningSkuSetting sku, MachineLearningSkuCapacity capacity)
         {
             return new MachineLearningSkuDetail(capacity, resourceType, sku, default);
         }
@@ -10287,7 +8861,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="refreshOn"></param>
         /// <returns> A new <see cref="Models.MachineLearningEndpointAuthToken"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MachineLearningEndpointAuthToken MachineLearningEndpointAuthToken(string accessToken = default, string tokenType = default, DateTimeOffset? expireOn = default, DateTimeOffset? refreshOn = default)
+        public static MachineLearningEndpointAuthToken MachineLearningEndpointAuthToken(string accessToken, string tokenType, DateTimeOffset? expireOn, DateTimeOffset? refreshOn)
         {
             return new MachineLearningEndpointAuthToken(accessToken, default, default, tokenType, default);
         }
@@ -10303,7 +8877,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="provisioningState"> Provisioning state for the schedule. </param>
         /// <returns> A new <see cref="Models.MachineLearningScheduleProperties"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MachineLearningScheduleProperties MachineLearningScheduleProperties(string description = default, IDictionary<string, string> tags = default, IDictionary<string, string> properties = default, string displayName = default, bool? isEnabled = default, MachineLearningTriggerBase trigger = default, MachineLearningScheduleAction action = default, MachineLearningScheduleProvisioningStatus? provisioningState = default)
+        public static MachineLearningScheduleProperties MachineLearningScheduleProperties(string description, IDictionary<string, string> tags, IDictionary<string, string> properties, string displayName, bool? isEnabled, MachineLearningTriggerBase trigger, MachineLearningScheduleAction action, MachineLearningScheduleProvisioningStatus? provisioningState)
         {
             return new MachineLearningScheduleProperties(
                 description,
@@ -10330,7 +8904,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="sku"> Sku details required for ARM contract for Autoscaling. </param>
         /// <returns> A new <see cref="MachineLearning.MachineLearningServerlessEndpointData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MachineLearningServerlessEndpointData MachineLearningServerlessEndpointData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ServerlessEndpointProperties properties = default, string kind = default, ManagedServiceIdentity identity = default, MachineLearningSku sku = default)
+        public static MachineLearningServerlessEndpointData MachineLearningServerlessEndpointData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ServerlessEndpointProperties properties, string kind, ManagedServiceIdentity identity, MachineLearningSku sku)
         {
             return new MachineLearningServerlessEndpointData(
                 id,
@@ -10356,11 +8930,11 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="contentSafetyStatus"> [Required] Specifies the status of content safety. </param>
         /// <returns> A new <see cref="Models.ServerlessEndpointProperties"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static ServerlessEndpointProperties ServerlessEndpointProperties(string modelId = default, ServerlessInferenceEndpointAuthMode authMode = default, ServerlessInferenceEndpoint inferenceEndpoint = default, MachineLearningEndpointProvisioningState? provisioningState = default, ServerlessEndpointState? endpointState = default, string marketplaceSubscriptionId = default, ContentSafetyStatus? contentSafetyStatus = default)
+        public static ServerlessEndpointProperties ServerlessEndpointProperties(string modelId, ServerlessInferenceEndpointAuthMode authMode, ServerlessInferenceEndpoint inferenceEndpoint, MachineLearningEndpointProvisioningState? provisioningState, ServerlessEndpointState? endpointState, string marketplaceSubscriptionId, ContentSafetyStatus? contentSafetyStatus)
         {
             return new ServerlessEndpointProperties(
                 authMode,
-                contentSafetyStatus is null ? default : new ContentSafety(default, contentSafetyStatus.GetValueOrDefault(), default),
+                contentSafetyStatus is null ? default : new ContentSafety(contentSafetyStatus.GetValueOrDefault(), default),
                 endpointState,
                 inferenceEndpoint,
                 marketplaceSubscriptionId,
@@ -10374,7 +8948,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="headers"> Specifies any required headers to target this serverless endpoint. </param>
         /// <returns> A new <see cref="Models.ServerlessInferenceEndpoint"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static ServerlessInferenceEndpoint ServerlessInferenceEndpoint(Uri uri = default, IReadOnlyDictionary<string, string> headers = default)
+        public static ServerlessInferenceEndpoint ServerlessInferenceEndpoint(Uri uri, IReadOnlyDictionary<string, string> headers)
         {
             return new ServerlessInferenceEndpoint(headers ?? new ChangeTrackingDictionary<string, string>(), uri, default);
         }
@@ -10404,7 +8978,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="regionDetails"> Details of each region the registry is in. </param>
         /// <returns> A new <see cref="MachineLearning.MachineLearningRegistryData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MachineLearningRegistryData MachineLearningRegistryData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ManagedServiceIdentity identity = default, string kind = default, MachineLearningSku sku = default, Uri discoveryUri = default, string intellectualPropertyPublisher = default, ResourceIdentifier managedResourceId = default, Uri mlFlowRegistryUri = default, IEnumerable<RegistryPrivateEndpointConnection> registryPrivateEndpointConnections = default, string publicNetworkAccess = default, IEnumerable<RegistryRegionArmDetails> regionDetails = default)
+        public static MachineLearningRegistryData MachineLearningRegistryData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ManagedServiceIdentity identity, string kind, MachineLearningSku sku, Uri discoveryUri, string intellectualPropertyPublisher, ResourceIdentifier managedResourceId, Uri mlFlowRegistryUri, IEnumerable<RegistryPrivateEndpointConnection> registryPrivateEndpointConnections, string publicNetworkAccess, IEnumerable<RegistryRegionArmDetails> regionDetails)
         {
             return new MachineLearningRegistryData(
                 id,
@@ -10416,7 +8990,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 discoveryUri is null && intellectualPropertyPublisher is null && managedResourceId is null && mlFlowRegistryUri is null && registryPrivateEndpointConnections is null && publicNetworkAccess is null && regionDetails is null ? default : new RegistryProperties(
                     discoveryUri,
                     intellectualPropertyPublisher,
-                    new ArmResourceId(managedResourceId, default),
+                    managedResourceId is null ? default : new ArmResourceId(managedResourceId, default),
                     default,
                     mlFlowRegistryUri,
                     (registryPrivateEndpointConnections ?? new ChangeTrackingList<RegistryPrivateEndpointConnection>()).ToList(),
@@ -10435,7 +9009,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="isLatestOSImageVersion"> Specifies whether this compute instance is running on the latest operating system image. </param>
         /// <returns> A new <see cref="Models.ImageMetadata"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static ImageMetadata ImageMetadata(string currentImageVersion = default, string latestImageVersion = default, bool? isLatestOSImageVersion = default)
+        public static ImageMetadata ImageMetadata(string currentImageVersion, string latestImageVersion, bool? isLatestOSImageVersion)
         {
             return new ImageMetadata(currentImageVersion, latestImageVersion, isLatestOSImageVersion, default, default);
         }
@@ -10452,7 +9026,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="error"> Error of this data mount. </param>
         /// <returns> A new <see cref="Models.MachineLearningComputeInstanceDataMount"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MachineLearningComputeInstanceDataMount MachineLearningComputeInstanceDataMount(string source = default, MachineLearningSourceType? sourceType = default, string mountName = default, MachineLearningMountAction? mountAction = default, string createdBy = default, string mountPath = default, MachineLearningMountState? mountState = default, DateTimeOffset? mountedOn = default, string error = default)
+        public static MachineLearningComputeInstanceDataMount MachineLearningComputeInstanceDataMount(string source, MachineLearningSourceType? sourceType, string mountName, MachineLearningMountAction? mountAction, string createdBy, string mountPath, MachineLearningMountState? mountState, DateTimeOffset? mountedOn, string error)
         {
             return new MachineLearningComputeInstanceDataMount(
                 source,
@@ -10482,10 +9056,10 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="credentialsPat"></param>
         /// <returns> A new <see cref="Models.MachineLearningPatAuthTypeWorkspaceConnection"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MachineLearningPatAuthTypeWorkspaceConnection MachineLearningPatAuthTypeWorkspaceConnection(MachineLearningConnectionCategory? category = default, ResourceIdentifier createdByWorkspaceArmId = default, DateTimeOffset? expiryOn = default, WorkspaceConnectionGroup? @group = default, bool? isSharedToAll = default, string target = default, IDictionary<string, string> metadata = default, IEnumerable<string> sharedUserList = default, string value = default, MachineLearningValueFormat? valueFormat = default, string credentialsPat = default)
+        public static MachineLearningPatAuthTypeWorkspaceConnection MachineLearningPatAuthTypeWorkspaceConnection(MachineLearningConnectionCategory? category, ResourceIdentifier createdByWorkspaceArmId, DateTimeOffset? expiryOn, WorkspaceConnectionGroup? @group, bool? isSharedToAll, string target, IDictionary<string, string> metadata, IEnumerable<string> sharedUserList, string value, MachineLearningValueFormat? valueFormat, string credentialsPat)
         {
             return new MachineLearningPatAuthTypeWorkspaceConnection(
-                default,
+                ConnectionAuthType.PAT,
                 category,
                 createdByWorkspaceArmId,
                 default,
@@ -10516,10 +9090,10 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="credentialsSas"></param>
         /// <returns> A new <see cref="Models.MachineLearningSasAuthTypeWorkspaceConnection"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MachineLearningSasAuthTypeWorkspaceConnection MachineLearningSasAuthTypeWorkspaceConnection(MachineLearningConnectionCategory? category = default, ResourceIdentifier createdByWorkspaceArmId = default, DateTimeOffset? expiryOn = default, WorkspaceConnectionGroup? @group = default, bool? isSharedToAll = default, string target = default, IDictionary<string, string> metadata = default, IEnumerable<string> sharedUserList = default, string value = default, MachineLearningValueFormat? valueFormat = default, string credentialsSas = default)
+        public static MachineLearningSasAuthTypeWorkspaceConnection MachineLearningSasAuthTypeWorkspaceConnection(MachineLearningConnectionCategory? category, ResourceIdentifier createdByWorkspaceArmId, DateTimeOffset? expiryOn, WorkspaceConnectionGroup? @group, bool? isSharedToAll, string target, IDictionary<string, string> metadata, IEnumerable<string> sharedUserList, string value, MachineLearningValueFormat? valueFormat, string credentialsSas)
         {
             return new MachineLearningSasAuthTypeWorkspaceConnection(
-                default,
+                ConnectionAuthType.SAS,
                 category,
                 createdByWorkspaceArmId,
                 default,
@@ -10550,10 +9124,10 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="credentials"></param>
         /// <returns> A new <see cref="Models.MachineLearningUsernamePasswordAuthTypeWorkspaceConnection"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MachineLearningUsernamePasswordAuthTypeWorkspaceConnection MachineLearningUsernamePasswordAuthTypeWorkspaceConnection(MachineLearningConnectionCategory? category = default, ResourceIdentifier createdByWorkspaceArmId = default, DateTimeOffset? expiryOn = default, WorkspaceConnectionGroup? @group = default, bool? isSharedToAll = default, string target = default, IDictionary<string, string> metadata = default, IEnumerable<string> sharedUserList = default, string value = default, MachineLearningValueFormat? valueFormat = default, MachineLearningWorkspaceConnectionUsernamePassword credentials = default)
+        public static MachineLearningUsernamePasswordAuthTypeWorkspaceConnection MachineLearningUsernamePasswordAuthTypeWorkspaceConnection(MachineLearningConnectionCategory? category, ResourceIdentifier createdByWorkspaceArmId, DateTimeOffset? expiryOn, WorkspaceConnectionGroup? @group, bool? isSharedToAll, string target, IDictionary<string, string> metadata, IEnumerable<string> sharedUserList, string value, MachineLearningValueFormat? valueFormat, MachineLearningWorkspaceConnectionUsernamePassword credentials)
         {
             return new MachineLearningUsernamePasswordAuthTypeWorkspaceConnection(
-                default,
+                ConnectionAuthType.UsernamePassword,
                 category,
                 createdByWorkspaceArmId,
                 default,
@@ -10583,10 +9157,10 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="valueFormat"></param>
         /// <returns> A new <see cref="Models.MachineLearningNoneAuthTypeWorkspaceConnection"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MachineLearningNoneAuthTypeWorkspaceConnection MachineLearningNoneAuthTypeWorkspaceConnection(MachineLearningConnectionCategory? category = default, ResourceIdentifier createdByWorkspaceArmId = default, DateTimeOffset? expiryOn = default, WorkspaceConnectionGroup? @group = default, bool? isSharedToAll = default, string target = default, IDictionary<string, string> metadata = default, IEnumerable<string> sharedUserList = default, string value = default, MachineLearningValueFormat? valueFormat = default)
+        public static MachineLearningNoneAuthTypeWorkspaceConnection MachineLearningNoneAuthTypeWorkspaceConnection(MachineLearningConnectionCategory? category, ResourceIdentifier createdByWorkspaceArmId, DateTimeOffset? expiryOn, WorkspaceConnectionGroup? @group, bool? isSharedToAll, string target, IDictionary<string, string> metadata, IEnumerable<string> sharedUserList, string value, MachineLearningValueFormat? valueFormat)
         {
             return new MachineLearningNoneAuthTypeWorkspaceConnection(
-                default,
+                ConnectionAuthType.None,
                 category,
                 createdByWorkspaceArmId,
                 default,
@@ -10616,10 +9190,10 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="credentials"></param>
         /// <returns> A new <see cref="Models.MachineLearningManagedIdentityAuthTypeWorkspaceConnection"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MachineLearningManagedIdentityAuthTypeWorkspaceConnection MachineLearningManagedIdentityAuthTypeWorkspaceConnection(MachineLearningConnectionCategory? category = default, ResourceIdentifier createdByWorkspaceArmId = default, DateTimeOffset? expiryOn = default, WorkspaceConnectionGroup? @group = default, bool? isSharedToAll = default, string target = default, IDictionary<string, string> metadata = default, IEnumerable<string> sharedUserList = default, string value = default, MachineLearningValueFormat? valueFormat = default, MachineLearningWorkspaceConnectionManagedIdentity credentials = default)
+        public static MachineLearningManagedIdentityAuthTypeWorkspaceConnection MachineLearningManagedIdentityAuthTypeWorkspaceConnection(MachineLearningConnectionCategory? category, ResourceIdentifier createdByWorkspaceArmId, DateTimeOffset? expiryOn, WorkspaceConnectionGroup? @group, bool? isSharedToAll, string target, IDictionary<string, string> metadata, IEnumerable<string> sharedUserList, string value, MachineLearningValueFormat? valueFormat, MachineLearningWorkspaceConnectionManagedIdentity credentials)
         {
             return new MachineLearningManagedIdentityAuthTypeWorkspaceConnection(
-                default,
+                ConnectionAuthType.ManagedIdentity,
                 category,
                 createdByWorkspaceArmId,
                 default,
@@ -10649,10 +9223,10 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="valueFormat"></param>
         /// <returns> A new <see cref="Models.AadAuthTypeWorkspaceConnectionProperties"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static AadAuthTypeWorkspaceConnectionProperties AadAuthTypeWorkspaceConnectionProperties(MachineLearningConnectionCategory? category = default, ResourceIdentifier createdByWorkspaceArmId = default, DateTimeOffset? expiryOn = default, WorkspaceConnectionGroup? @group = default, bool? isSharedToAll = default, string target = default, IDictionary<string, string> metadata = default, IEnumerable<string> sharedUserList = default, string value = default, MachineLearningValueFormat? valueFormat = default)
+        public static AadAuthTypeWorkspaceConnectionProperties AadAuthTypeWorkspaceConnectionProperties(MachineLearningConnectionCategory? category, ResourceIdentifier createdByWorkspaceArmId, DateTimeOffset? expiryOn, WorkspaceConnectionGroup? @group, bool? isSharedToAll, string target, IDictionary<string, string> metadata, IEnumerable<string> sharedUserList, string value, MachineLearningValueFormat? valueFormat)
         {
             return new AadAuthTypeWorkspaceConnectionProperties(
-                default,
+                ConnectionAuthType.AAD,
                 category,
                 createdByWorkspaceArmId,
                 default,
@@ -10682,10 +9256,10 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="credentials"></param>
         /// <returns> A new <see cref="Models.AccessKeyAuthTypeWorkspaceConnectionProperties"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static AccessKeyAuthTypeWorkspaceConnectionProperties AccessKeyAuthTypeWorkspaceConnectionProperties(MachineLearningConnectionCategory? category = default, ResourceIdentifier createdByWorkspaceArmId = default, DateTimeOffset? expiryOn = default, WorkspaceConnectionGroup? @group = default, bool? isSharedToAll = default, string target = default, IDictionary<string, string> metadata = default, IEnumerable<string> sharedUserList = default, string value = default, MachineLearningValueFormat? valueFormat = default, WorkspaceConnectionAccessKey credentials = default)
+        public static AccessKeyAuthTypeWorkspaceConnectionProperties AccessKeyAuthTypeWorkspaceConnectionProperties(MachineLearningConnectionCategory? category, ResourceIdentifier createdByWorkspaceArmId, DateTimeOffset? expiryOn, WorkspaceConnectionGroup? @group, bool? isSharedToAll, string target, IDictionary<string, string> metadata, IEnumerable<string> sharedUserList, string value, MachineLearningValueFormat? valueFormat, WorkspaceConnectionAccessKey credentials)
         {
             return new AccessKeyAuthTypeWorkspaceConnectionProperties(
-                default,
+                ConnectionAuthType.AccessKey,
                 category,
                 createdByWorkspaceArmId,
                 default,
@@ -10716,10 +9290,10 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="credentialsKey"></param>
         /// <returns> A new <see cref="Models.AccountKeyAuthTypeWorkspaceConnectionProperties"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static AccountKeyAuthTypeWorkspaceConnectionProperties AccountKeyAuthTypeWorkspaceConnectionProperties(MachineLearningConnectionCategory? category = default, ResourceIdentifier createdByWorkspaceArmId = default, DateTimeOffset? expiryOn = default, WorkspaceConnectionGroup? @group = default, bool? isSharedToAll = default, string target = default, IDictionary<string, string> metadata = default, IEnumerable<string> sharedUserList = default, string value = default, MachineLearningValueFormat? valueFormat = default, string credentialsKey = default)
+        public static AccountKeyAuthTypeWorkspaceConnectionProperties AccountKeyAuthTypeWorkspaceConnectionProperties(MachineLearningConnectionCategory? category, ResourceIdentifier createdByWorkspaceArmId, DateTimeOffset? expiryOn, WorkspaceConnectionGroup? @group, bool? isSharedToAll, string target, IDictionary<string, string> metadata, IEnumerable<string> sharedUserList, string value, MachineLearningValueFormat? valueFormat, string credentialsKey)
         {
             return new AccountKeyAuthTypeWorkspaceConnectionProperties(
-                default,
+                ConnectionAuthType.AccountKey,
                 category,
                 createdByWorkspaceArmId,
                 default,
@@ -10768,10 +9342,10 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="credentialsKey"></param>
         /// <returns> A new <see cref="Models.ApiKeyAuthWorkspaceConnectionProperties"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static ApiKeyAuthWorkspaceConnectionProperties ApiKeyAuthWorkspaceConnectionProperties(MachineLearningConnectionCategory? category = default, ResourceIdentifier createdByWorkspaceArmId = default, DateTimeOffset? expiryOn = default, WorkspaceConnectionGroup? @group = default, bool? isSharedToAll = default, string target = default, IDictionary<string, string> metadata = default, IEnumerable<string> sharedUserList = default, string value = default, MachineLearningValueFormat? valueFormat = default, string credentialsKey = default)
+        public static ApiKeyAuthWorkspaceConnectionProperties ApiKeyAuthWorkspaceConnectionProperties(MachineLearningConnectionCategory? category, ResourceIdentifier createdByWorkspaceArmId, DateTimeOffset? expiryOn, WorkspaceConnectionGroup? @group, bool? isSharedToAll, string target, IDictionary<string, string> metadata, IEnumerable<string> sharedUserList, string value, MachineLearningValueFormat? valueFormat, string credentialsKey)
         {
             return new ApiKeyAuthWorkspaceConnectionProperties(
-                default,
+                ConnectionAuthType.ApiKey,
                 category,
                 createdByWorkspaceArmId,
                 default,
@@ -10808,10 +9382,10 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="credentialsKeys"></param>
         /// <returns> A new <see cref="Models.CustomKeysWorkspaceConnectionProperties"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static CustomKeysWorkspaceConnectionProperties CustomKeysWorkspaceConnectionProperties(MachineLearningConnectionCategory? category = default, ResourceIdentifier createdByWorkspaceArmId = default, DateTimeOffset? expiryOn = default, WorkspaceConnectionGroup? @group = default, bool? isSharedToAll = default, string target = default, IDictionary<string, string> metadata = default, IEnumerable<string> sharedUserList = default, string value = default, MachineLearningValueFormat? valueFormat = default, IDictionary<string, string> credentialsKeys = default)
+        public static CustomKeysWorkspaceConnectionProperties CustomKeysWorkspaceConnectionProperties(MachineLearningConnectionCategory? category, ResourceIdentifier createdByWorkspaceArmId, DateTimeOffset? expiryOn, WorkspaceConnectionGroup? @group, bool? isSharedToAll, string target, IDictionary<string, string> metadata, IEnumerable<string> sharedUserList, string value, MachineLearningValueFormat? valueFormat, IDictionary<string, string> credentialsKeys)
         {
             return new CustomKeysWorkspaceConnectionProperties(
-                default,
+                ConnectionAuthType.CustomKeys,
                 category,
                 createdByWorkspaceArmId,
                 default,
@@ -10842,10 +9416,10 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="credentials"></param>
         /// <returns> A new <see cref="Models.OAuth2AuthTypeWorkspaceConnectionProperties"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static OAuth2AuthTypeWorkspaceConnectionProperties OAuth2AuthTypeWorkspaceConnectionProperties(MachineLearningConnectionCategory? category = default, ResourceIdentifier createdByWorkspaceArmId = default, DateTimeOffset? expiryOn = default, WorkspaceConnectionGroup? @group = default, bool? isSharedToAll = default, string target = default, IDictionary<string, string> metadata = default, IEnumerable<string> sharedUserList = default, string value = default, MachineLearningValueFormat? valueFormat = default, WorkspaceConnectionOAuth2 credentials = default)
+        public static OAuth2AuthTypeWorkspaceConnectionProperties OAuth2AuthTypeWorkspaceConnectionProperties(MachineLearningConnectionCategory? category, ResourceIdentifier createdByWorkspaceArmId, DateTimeOffset? expiryOn, WorkspaceConnectionGroup? @group, bool? isSharedToAll, string target, IDictionary<string, string> metadata, IEnumerable<string> sharedUserList, string value, MachineLearningValueFormat? valueFormat, WorkspaceConnectionOAuth2 credentials)
         {
             return new OAuth2AuthTypeWorkspaceConnectionProperties(
-                default,
+                ConnectionAuthType.OAuth2,
                 category,
                 createdByWorkspaceArmId,
                 default,
@@ -10876,10 +9450,10 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="credentials"></param>
         /// <returns> A new <see cref="Models.ServicePrincipalAuthTypeWorkspaceConnectionProperties"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static ServicePrincipalAuthTypeWorkspaceConnectionProperties ServicePrincipalAuthTypeWorkspaceConnectionProperties(MachineLearningConnectionCategory? category = default, ResourceIdentifier createdByWorkspaceArmId = default, DateTimeOffset? expiryOn = default, WorkspaceConnectionGroup? @group = default, bool? isSharedToAll = default, string target = default, IDictionary<string, string> metadata = default, IEnumerable<string> sharedUserList = default, string value = default, MachineLearningValueFormat? valueFormat = default, WorkspaceConnectionServicePrincipal credentials = default)
+        public static ServicePrincipalAuthTypeWorkspaceConnectionProperties ServicePrincipalAuthTypeWorkspaceConnectionProperties(MachineLearningConnectionCategory? category, ResourceIdentifier createdByWorkspaceArmId, DateTimeOffset? expiryOn, WorkspaceConnectionGroup? @group, bool? isSharedToAll, string target, IDictionary<string, string> metadata, IEnumerable<string> sharedUserList, string value, MachineLearningValueFormat? valueFormat, WorkspaceConnectionServicePrincipal credentials)
         {
             return new ServicePrincipalAuthTypeWorkspaceConnectionProperties(
-                default,
+                ConnectionAuthType.ServicePrincipal,
                 category,
                 createdByWorkspaceArmId,
                 default,
@@ -10930,7 +9504,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="queueJobTier"> Enum to determine the job tier. </param>
         /// <returns> A new <see cref="Models.AutoMLJob"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static AutoMLJob AutoMLJob(string description = default, IDictionary<string, string> tags = default, IDictionary<string, string> properties = default, string displayName = default, MachineLearningJobStatus? status = default, string experimentName = default, IDictionary<string, MachineLearningJobService> services = default, ResourceIdentifier computeId = default, bool? isArchived = default, MachineLearningIdentityConfiguration identity = default, ResourceIdentifier componentId = default, NotificationSetting notificationSetting = default, MachineLearningJobResourceConfiguration resources = default, string environmentId = default, IDictionary<string, string> environmentVariables = default, AutoMLVertical taskDetails = default, IDictionary<string, MachineLearningJobOutput> outputs = default, JobTier? queueJobTier = default)
+        public static AutoMLJob AutoMLJob(string description, IDictionary<string, string> tags, IDictionary<string, string> properties, string displayName, MachineLearningJobStatus? status, string experimentName, IDictionary<string, MachineLearningJobService> services, ResourceIdentifier computeId, bool? isArchived, MachineLearningIdentityConfiguration identity, ResourceIdentifier componentId, NotificationSetting notificationSetting, MachineLearningJobResourceConfiguration resources, string environmentId, IDictionary<string, string> environmentVariables, AutoMLVertical taskDetails, IDictionary<string, MachineLearningJobOutput> outputs, JobTier? queueJobTier)
         {
             return new AutoMLJob(
                 description,
@@ -10943,9 +9517,8 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 experimentName,
                 identity,
                 isArchived,
-                default,
+                JobType.AutoML,
                 notificationSetting,
-                default,
                 services ?? new ChangeTrackingDictionary<string, MachineLearningJobService>(),
                 status,
                 environmentId,
@@ -10971,7 +9544,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="resourceGroup"> Azure Resource Group name. </param>
         /// <returns> A new <see cref="Models.MachineLearningAzureBlobDatastore"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MachineLearningAzureBlobDatastore MachineLearningAzureBlobDatastore(string description = default, IDictionary<string, string> tags = default, IDictionary<string, string> properties = default, bool? isDefault = default, MachineLearningDatastoreCredentials credentials = default, string accountName = default, string containerName = default, string endpoint = default, string protocol = default, MachineLearningServiceDataAccessAuthIdentity? serviceDataAccessAuthIdentity = default, string subscriptionId = default, string resourceGroup = default)
+        public static MachineLearningAzureBlobDatastore MachineLearningAzureBlobDatastore(string description, IDictionary<string, string> tags, IDictionary<string, string> properties, bool? isDefault, MachineLearningDatastoreCredentials credentials, string accountName, string containerName, string endpoint, string protocol, MachineLearningServiceDataAccessAuthIdentity? serviceDataAccessAuthIdentity, string subscriptionId, string resourceGroup)
         {
             return new MachineLearningAzureBlobDatastore(
                 description,
@@ -10979,7 +9552,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 default,
                 credentials,
-                default,
+                DatastoreType.AzureBlob,
                 isDefault,
                 resourceGroup,
                 subscriptionId,
@@ -11002,7 +9575,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="resourceGroup"> Azure Resource Group name. </param>
         /// <returns> A new <see cref="Models.MachineLearningAzureDataLakeGen1Datastore"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MachineLearningAzureDataLakeGen1Datastore MachineLearningAzureDataLakeGen1Datastore(string description = default, IDictionary<string, string> tags = default, IDictionary<string, string> properties = default, bool? isDefault = default, MachineLearningDatastoreCredentials credentials = default, string storeName = default, MachineLearningServiceDataAccessAuthIdentity? serviceDataAccessAuthIdentity = default, string subscriptionId = default, string resourceGroup = default)
+        public static MachineLearningAzureDataLakeGen1Datastore MachineLearningAzureDataLakeGen1Datastore(string description, IDictionary<string, string> tags, IDictionary<string, string> properties, bool? isDefault, MachineLearningDatastoreCredentials credentials, string storeName, MachineLearningServiceDataAccessAuthIdentity? serviceDataAccessAuthIdentity, string subscriptionId, string resourceGroup)
         {
             return new MachineLearningAzureDataLakeGen1Datastore(
                 description,
@@ -11010,7 +9583,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 default,
                 credentials,
-                default,
+                DatastoreType.AzureDataLakeGen1,
                 isDefault,
                 resourceGroup,
                 subscriptionId,
@@ -11033,7 +9606,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="resourceGroup"> Azure Resource Group name. </param>
         /// <returns> A new <see cref="Models.MachineLearningAzureDataLakeGen2Datastore"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MachineLearningAzureDataLakeGen2Datastore MachineLearningAzureDataLakeGen2Datastore(string description = default, IDictionary<string, string> tags = default, IDictionary<string, string> properties = default, bool? isDefault = default, MachineLearningDatastoreCredentials credentials = default, string filesystem = default, string accountName = default, string endpoint = default, string protocol = default, MachineLearningServiceDataAccessAuthIdentity? serviceDataAccessAuthIdentity = default, string subscriptionId = default, string resourceGroup = default)
+        public static MachineLearningAzureDataLakeGen2Datastore MachineLearningAzureDataLakeGen2Datastore(string description, IDictionary<string, string> tags, IDictionary<string, string> properties, bool? isDefault, MachineLearningDatastoreCredentials credentials, string filesystem, string accountName, string endpoint, string protocol, MachineLearningServiceDataAccessAuthIdentity? serviceDataAccessAuthIdentity, string subscriptionId, string resourceGroup)
         {
             return new MachineLearningAzureDataLakeGen2Datastore(
                 description,
@@ -11041,7 +9614,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 default,
                 credentials,
-                default,
+                DatastoreType.AzureDataLakeGen2,
                 isDefault,
                 resourceGroup,
                 subscriptionId,
@@ -11067,7 +9640,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="resourceGroup"> Azure Resource Group name. </param>
         /// <returns> A new <see cref="Models.MachineLearningAzureFileDatastore"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MachineLearningAzureFileDatastore MachineLearningAzureFileDatastore(string description = default, IDictionary<string, string> tags = default, IDictionary<string, string> properties = default, bool? isDefault = default, MachineLearningDatastoreCredentials credentials = default, string accountName = default, string fileShareName = default, string endpoint = default, string protocol = default, MachineLearningServiceDataAccessAuthIdentity? serviceDataAccessAuthIdentity = default, string subscriptionId = default, string resourceGroup = default)
+        public static MachineLearningAzureFileDatastore MachineLearningAzureFileDatastore(string description, IDictionary<string, string> tags, IDictionary<string, string> properties, bool? isDefault, MachineLearningDatastoreCredentials credentials, string accountName, string fileShareName, string endpoint, string protocol, MachineLearningServiceDataAccessAuthIdentity? serviceDataAccessAuthIdentity, string subscriptionId, string resourceGroup)
         {
             return new MachineLearningAzureFileDatastore(
                 description,
@@ -11075,7 +9648,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 default,
                 credentials,
-                default,
+                DatastoreType.AzureFile,
                 isDefault,
                 resourceGroup,
                 subscriptionId,
@@ -11118,7 +9691,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="queueJobTier"> Enum to determine the job tier. </param>
         /// <returns> A new <see cref="Models.MachineLearningCommandJob"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MachineLearningCommandJob MachineLearningCommandJob(string description = default, IDictionary<string, string> tags = default, IDictionary<string, string> properties = default, string displayName = default, MachineLearningJobStatus? status = default, string experimentName = default, IDictionary<string, MachineLearningJobService> services = default, ResourceIdentifier computeId = default, bool? isArchived = default, MachineLearningIdentityConfiguration identity = default, ResourceIdentifier componentId = default, NotificationSetting notificationSetting = default, MachineLearningJobResourceConfiguration resources = default, ResourceIdentifier codeId = default, string command = default, ResourceIdentifier environmentId = default, IDictionary<string, MachineLearningJobInput> inputs = default, IDictionary<string, MachineLearningJobOutput> outputs = default, MachineLearningDistributionConfiguration distribution = default, MachineLearningCommandJobLimits limits = default, IDictionary<string, string> environmentVariables = default, BinaryData parameters = default, JobTier? queueJobTier = default)
+        public static MachineLearningCommandJob MachineLearningCommandJob(string description, IDictionary<string, string> tags, IDictionary<string, string> properties, string displayName, MachineLearningJobStatus? status, string experimentName, IDictionary<string, MachineLearningJobService> services, ResourceIdentifier computeId, bool? isArchived, MachineLearningIdentityConfiguration identity, ResourceIdentifier componentId, NotificationSetting notificationSetting, MachineLearningJobResourceConfiguration resources, ResourceIdentifier codeId, string command, ResourceIdentifier environmentId, IDictionary<string, MachineLearningJobInput> inputs, IDictionary<string, MachineLearningJobOutput> outputs, MachineLearningDistributionConfiguration distribution, MachineLearningCommandJobLimits limits, IDictionary<string, string> environmentVariables, BinaryData parameters, JobTier? queueJobTier)
         {
             return new MachineLearningCommandJob(
                 description,
@@ -11131,9 +9704,8 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 experimentName,
                 identity,
                 isArchived,
-                default,
+                JobType.Command,
                 notificationSetting,
-                default,
                 services ?? new ChangeTrackingDictionary<string, MachineLearningJobService>(),
                 status,
                 codeId,
@@ -11174,7 +9746,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="containerResourceRequirements"> The resource requirements for the container (cpu and memory). </param>
         /// <returns> A new <see cref="Models.MachineLearningKubernetesOnlineDeployment"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MachineLearningKubernetesOnlineDeployment MachineLearningKubernetesOnlineDeployment(string description = default, IDictionary<string, string> properties = default, MachineLearningCodeConfiguration codeConfiguration = default, string environmentId = default, IDictionary<string, string> environmentVariables = default, MachineLearningOnlineScaleSettings scaleSettings = default, MachineLearningOnlineRequestSettings requestSettings = default, string modelMountPath = default, bool? appInsightsEnabled = default, MachineLearningProbeSettings livenessProbe = default, MachineLearningProbeSettings readinessProbe = default, MachineLearningDeploymentProvisioningState? provisioningState = default, string instanceType = default, string model = default, MachineLearningEgressPublicNetworkAccessType? egressPublicNetworkAccess = default, DataCollector dataCollector = default, MachineLearningContainerResourceRequirements containerResourceRequirements = default)
+        public static MachineLearningKubernetesOnlineDeployment MachineLearningKubernetesOnlineDeployment(string description, IDictionary<string, string> properties, MachineLearningCodeConfiguration codeConfiguration, string environmentId, IDictionary<string, string> environmentVariables, MachineLearningOnlineScaleSettings scaleSettings, MachineLearningOnlineRequestSettings requestSettings, string modelMountPath, bool? appInsightsEnabled, MachineLearningProbeSettings livenessProbe, MachineLearningProbeSettings readinessProbe, MachineLearningDeploymentProvisioningState? provisioningState, string instanceType, string model, MachineLearningEgressPublicNetworkAccessType? egressPublicNetworkAccess, DataCollector dataCollector, MachineLearningContainerResourceRequirements containerResourceRequirements)
         {
             return new MachineLearningKubernetesOnlineDeployment(
                 codeConfiguration,
@@ -11186,7 +9758,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 appInsightsEnabled,
                 dataCollector,
                 egressPublicNetworkAccess,
-                default,
+                MachineLearningEndpointComputeType.Kubernetes,
                 instanceType,
                 livenessProbe,
                 model,
@@ -11223,7 +9795,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="dataCollector"> The mdc configuration, we disable mdc when it's null. </param>
         /// <returns> A new <see cref="Models.MachineLearningManagedOnlineDeployment"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MachineLearningManagedOnlineDeployment MachineLearningManagedOnlineDeployment(string description = default, IDictionary<string, string> properties = default, MachineLearningCodeConfiguration codeConfiguration = default, string environmentId = default, IDictionary<string, string> environmentVariables = default, MachineLearningOnlineScaleSettings scaleSettings = default, MachineLearningOnlineRequestSettings requestSettings = default, string modelMountPath = default, bool? appInsightsEnabled = default, MachineLearningProbeSettings livenessProbe = default, MachineLearningProbeSettings readinessProbe = default, MachineLearningDeploymentProvisioningState? provisioningState = default, string instanceType = default, string model = default, MachineLearningEgressPublicNetworkAccessType? egressPublicNetworkAccess = default, DataCollector dataCollector = default)
+        public static MachineLearningManagedOnlineDeployment MachineLearningManagedOnlineDeployment(string description, IDictionary<string, string> properties, MachineLearningCodeConfiguration codeConfiguration, string environmentId, IDictionary<string, string> environmentVariables, MachineLearningOnlineScaleSettings scaleSettings, MachineLearningOnlineRequestSettings requestSettings, string modelMountPath, bool? appInsightsEnabled, MachineLearningProbeSettings livenessProbe, MachineLearningProbeSettings readinessProbe, MachineLearningDeploymentProvisioningState? provisioningState, string instanceType, string model, MachineLearningEgressPublicNetworkAccessType? egressPublicNetworkAccess, DataCollector dataCollector)
         {
             return new MachineLearningManagedOnlineDeployment(
                 codeConfiguration,
@@ -11235,7 +9807,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 appInsightsEnabled,
                 dataCollector,
                 egressPublicNetworkAccess,
-                default,
+                MachineLearningEndpointComputeType.Managed,
                 instanceType,
                 livenessProbe,
                 model,
@@ -11259,7 +9831,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="serviceDataAccessAuthIdentity"> Indicates which identity to use to authenticate service data access to customer's storage. </param>
         /// <returns> A new <see cref="Models.OneLakeDatastore"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static OneLakeDatastore OneLakeDatastore(string description = default, IDictionary<string, string> tags = default, IDictionary<string, string> properties = default, bool? isDefault = default, MachineLearningDatastoreCredentials credentials = default, OneLakeArtifact artifact = default, string oneLakeWorkspaceName = default, string endpoint = default, MachineLearningServiceDataAccessAuthIdentity? serviceDataAccessAuthIdentity = default)
+        public static OneLakeDatastore OneLakeDatastore(string description, IDictionary<string, string> tags, IDictionary<string, string> properties, bool? isDefault, MachineLearningDatastoreCredentials credentials, OneLakeArtifact artifact, string oneLakeWorkspaceName, string endpoint, MachineLearningServiceDataAccessAuthIdentity? serviceDataAccessAuthIdentity)
         {
             return new OneLakeDatastore(
                 description,
@@ -11267,7 +9839,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 default,
                 credentials,
-                default,
+                DatastoreType.OneLake,
                 isDefault,
                 artifact,
                 endpoint,
@@ -11301,7 +9873,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="sourceJobId"> ARM resource ID of source job. </param>
         /// <returns> A new <see cref="Models.MachineLearningPipelineJob"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MachineLearningPipelineJob MachineLearningPipelineJob(string description = default, IDictionary<string, string> tags = default, IDictionary<string, string> properties = default, string displayName = default, MachineLearningJobStatus? status = default, string experimentName = default, IDictionary<string, MachineLearningJobService> services = default, ResourceIdentifier computeId = default, bool? isArchived = default, MachineLearningIdentityConfiguration identity = default, ResourceIdentifier componentId = default, NotificationSetting notificationSetting = default, BinaryData settings = default, IDictionary<string, BinaryData> jobs = default, IDictionary<string, MachineLearningJobInput> inputs = default, IDictionary<string, MachineLearningJobOutput> outputs = default, ResourceIdentifier sourceJobId = default)
+        public static MachineLearningPipelineJob MachineLearningPipelineJob(string description, IDictionary<string, string> tags, IDictionary<string, string> properties, string displayName, MachineLearningJobStatus? status, string experimentName, IDictionary<string, MachineLearningJobService> services, ResourceIdentifier computeId, bool? isArchived, MachineLearningIdentityConfiguration identity, ResourceIdentifier componentId, NotificationSetting notificationSetting, BinaryData settings, IDictionary<string, BinaryData> jobs, IDictionary<string, MachineLearningJobInput> inputs, IDictionary<string, MachineLearningJobOutput> outputs, ResourceIdentifier sourceJobId)
         {
             return new MachineLearningPipelineJob(
                 description,
@@ -11314,9 +9886,8 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 experimentName,
                 identity,
                 isArchived,
-                default,
+                JobType.Pipeline,
                 notificationSetting,
-                default,
                 services ?? new ChangeTrackingDictionary<string, MachineLearningJobService>(),
                 status,
                 inputs ?? new ChangeTrackingDictionary<string, MachineLearningJobInput>(),
@@ -11361,7 +9932,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="environmentVariables"> Environment variables included in the job. </param>
         /// <returns> A new <see cref="Models.SparkJob"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static SparkJob SparkJob(string description = default, IDictionary<string, string> tags = default, IDictionary<string, string> properties = default, string displayName = default, MachineLearningJobStatus? status = default, string experimentName = default, IDictionary<string, MachineLearningJobService> services = default, ResourceIdentifier computeId = default, bool? isArchived = default, MachineLearningIdentityConfiguration identity = default, ResourceIdentifier componentId = default, NotificationSetting notificationSetting = default, SparkResourceConfiguration resources = default, string args = default, ResourceIdentifier codeId = default, SparkJobEntry entry = default, ResourceIdentifier environmentId = default, IDictionary<string, MachineLearningJobInput> inputs = default, IDictionary<string, MachineLearningJobOutput> outputs = default, IEnumerable<string> pyFiles = default, IEnumerable<string> jars = default, IEnumerable<string> files = default, IEnumerable<string> archives = default, IDictionary<string, string> conf = default, JobTier? queueJobTier = default, IDictionary<string, string> environmentVariables = default)
+        public static SparkJob SparkJob(string description, IDictionary<string, string> tags, IDictionary<string, string> properties, string displayName, MachineLearningJobStatus? status, string experimentName, IDictionary<string, MachineLearningJobService> services, ResourceIdentifier computeId, bool? isArchived, MachineLearningIdentityConfiguration identity, ResourceIdentifier componentId, NotificationSetting notificationSetting, SparkResourceConfiguration resources, string args, ResourceIdentifier codeId, SparkJobEntry entry, ResourceIdentifier environmentId, IDictionary<string, MachineLearningJobInput> inputs, IDictionary<string, MachineLearningJobOutput> outputs, IEnumerable<string> pyFiles, IEnumerable<string> jars, IEnumerable<string> files, IEnumerable<string> archives, IDictionary<string, string> conf, JobTier? queueJobTier, IDictionary<string, string> environmentVariables)
         {
             return new SparkJob(
                 description,
@@ -11374,9 +9945,8 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 experimentName,
                 identity,
                 isArchived,
-                default,
+                JobType.Spark,
                 notificationSetting,
-                default,
                 services ?? new ChangeTrackingDictionary<string, MachineLearningJobService>(),
                 status,
                 (archives ?? new ChangeTrackingList<string>()).ToList(),
@@ -11425,7 +9995,7 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="queueJobTier"> Enum to determine the job tier. </param>
         /// <returns> A new <see cref="Models.MachineLearningSweepJob"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MachineLearningSweepJob MachineLearningSweepJob(string description = default, IDictionary<string, string> tags = default, IDictionary<string, string> properties = default, string displayName = default, MachineLearningJobStatus? status = default, string experimentName = default, IDictionary<string, MachineLearningJobService> services = default, ResourceIdentifier computeId = default, bool? isArchived = default, MachineLearningIdentityConfiguration identity = default, ResourceIdentifier componentId = default, NotificationSetting notificationSetting = default, BinaryData searchSpace = default, SamplingAlgorithm samplingAlgorithm = default, MachineLearningSweepJobLimits limits = default, MachineLearningEarlyTerminationPolicy earlyTermination = default, MachineLearningObjective objective = default, MachineLearningTrialComponent trial = default, IDictionary<string, MachineLearningJobInput> inputs = default, IDictionary<string, MachineLearningJobOutput> outputs = default, JobTier? queueJobTier = default)
+        public static MachineLearningSweepJob MachineLearningSweepJob(string description, IDictionary<string, string> tags, IDictionary<string, string> properties, string displayName, MachineLearningJobStatus? status, string experimentName, IDictionary<string, MachineLearningJobService> services, ResourceIdentifier computeId, bool? isArchived, MachineLearningIdentityConfiguration identity, ResourceIdentifier componentId, NotificationSetting notificationSetting, BinaryData searchSpace, SamplingAlgorithm samplingAlgorithm, MachineLearningSweepJobLimits limits, MachineLearningEarlyTerminationPolicy earlyTermination, MachineLearningObjective objective, MachineLearningTrialComponent trial, IDictionary<string, MachineLearningJobInput> inputs, IDictionary<string, MachineLearningJobOutput> outputs, JobTier? queueJobTier)
         {
             return new MachineLearningSweepJob(
                 description,
@@ -11438,9 +10008,8 @@ namespace Azure.ResourceManager.MachineLearning.Models
                 experimentName,
                 identity,
                 isArchived,
-                default,
+                JobType.Sweep,
                 notificationSetting,
-                default,
                 services ?? new ChangeTrackingDictionary<string, MachineLearningJobService>(),
                 status,
                 earlyTermination,
@@ -11473,12 +10042,12 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="validationData"> Validation data inputs. </param>
         /// <returns> A new <see cref="Models.TextClassificationMultilabel"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static TextClassificationMultilabel TextClassificationMultilabel(MachineLearningLogVerbosity? logVerbosity = default, MachineLearningTableJobInput trainingData = default, string targetColumnName = default, ClassificationMultilabelPrimaryMetric? primaryMetric = default, NlpVerticalLimitSettings limitSettings = default, string featurizationDatasetLanguage = default, MachineLearningTableJobInput validationData = default)
+        public static TextClassificationMultilabel TextClassificationMultilabel(MachineLearningLogVerbosity? logVerbosity, MachineLearningTableJobInput trainingData, string targetColumnName, ClassificationMultilabelPrimaryMetric? primaryMetric, NlpVerticalLimitSettings limitSettings, string featurizationDatasetLanguage, MachineLearningTableJobInput validationData)
         {
             return new TextClassificationMultilabel(
                 logVerbosity,
                 targetColumnName,
-                default,
+                TaskType.TextClassificationMultilabel,
                 trainingData,
                 default,
                 featurizationDatasetLanguage is null ? default : new NlpVerticalFeaturizationSettings(featurizationDatasetLanguage, default),
@@ -11507,12 +10076,12 @@ namespace Azure.ResourceManager.MachineLearning.Models
         /// <param name="validationData"> Validation data inputs. </param>
         /// <returns> A new <see cref="Models.TextNer"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static TextNer TextNer(MachineLearningLogVerbosity? logVerbosity = default, MachineLearningTableJobInput trainingData = default, string targetColumnName = default, ClassificationPrimaryMetric? primaryMetric = default, NlpVerticalLimitSettings limitSettings = default, string featurizationDatasetLanguage = default, MachineLearningTableJobInput validationData = default)
+        public static TextNer TextNer(MachineLearningLogVerbosity? logVerbosity, MachineLearningTableJobInput trainingData, string targetColumnName, ClassificationPrimaryMetric? primaryMetric, NlpVerticalLimitSettings limitSettings, string featurizationDatasetLanguage, MachineLearningTableJobInput validationData)
         {
             return new TextNer(
                 logVerbosity,
                 targetColumnName,
-                default,
+                TaskType.TextNER,
                 trainingData,
                 default,
                 featurizationDatasetLanguage is null ? default : new NlpVerticalFeaturizationSettings(featurizationDatasetLanguage, default),

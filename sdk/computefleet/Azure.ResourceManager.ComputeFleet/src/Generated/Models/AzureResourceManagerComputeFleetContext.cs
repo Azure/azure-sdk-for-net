@@ -85,9 +85,7 @@ namespace Azure.ResourceManager.ComputeFleet
     [ModelReaderWriterBuildable(typeof(ComputeFleetWindowsConfiguration))]
     [ModelReaderWriterBuildable(typeof(ComputeFleetWindowsVmGuestPatchAutomaticByPlatformSettings))]
     [ModelReaderWriterBuildable(typeof(ComputeFleetWinRMListener))]
-    [ModelReaderWriterBuildable(typeof(ComputeFleetZoneAllocationPolicy))]
     [ModelReaderWriterBuildable(typeof(DiskEncryptionSetParameters))]
-    [ModelReaderWriterBuildable(typeof(FleetListResult))]
     [ModelReaderWriterBuildable(typeof(LocationProfile))]
     [ModelReaderWriterBuildable(typeof(ManagedServiceIdentity))]
     [ModelReaderWriterBuildable(typeof(RegularPriorityProfile))]
@@ -96,12 +94,9 @@ namespace Azure.ResourceManager.ComputeFleet
     [ModelReaderWriterBuildable(typeof(Models.SubResource))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
     [ModelReaderWriterBuildable(typeof(UserAssignedIdentity))]
-    [ModelReaderWriterBuildable(typeof(VirtualMachineListResult))]
-    [ModelReaderWriterBuildable(typeof(VirtualMachineScaleSetListResult))]
     [ModelReaderWriterBuildable(typeof(WindowsSetupAdditionalInformation))]
     [ModelReaderWriterBuildable(typeof(WinRMConfiguration))]
     [ModelReaderWriterBuildable(typeof(WritableSubResource))]
-    [ModelReaderWriterBuildable(typeof(ZonePreference))]
     public partial class AzureResourceManagerComputeFleetContext : ModelReaderWriterContext
     {
     }

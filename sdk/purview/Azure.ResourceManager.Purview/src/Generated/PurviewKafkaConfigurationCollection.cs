@@ -288,7 +288,7 @@ namespace Azure.ResourceManager.Purview
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PurviewKafkaConfigurationData, PurviewKafkaConfigurationResource>(new KafkaConfigurationsGetByAccountAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<PurviewKafkaConfigurationData, PurviewKafkaConfigurationResource>(new KafkaConfigurations.GetByAccountAsyncCollectionResultOfT(
                 _kafkaConfigurationsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -324,7 +324,7 @@ namespace Azure.ResourceManager.Purview
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PurviewKafkaConfigurationData, PurviewKafkaConfigurationResource>(new KafkaConfigurationsGetByAccountCollectionResultOfT(
+            return new PageableWrapper<PurviewKafkaConfigurationData, PurviewKafkaConfigurationResource>(new KafkaConfigurations.GetByAccountCollectionResultOfT(
                 _kafkaConfigurationsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

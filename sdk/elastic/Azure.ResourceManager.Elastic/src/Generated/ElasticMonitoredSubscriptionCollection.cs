@@ -291,7 +291,7 @@ namespace Azure.ResourceManager.Elastic
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ElasticMonitoredSubscriptionData, ElasticMonitoredSubscriptionResource>(new MonitoredSubscriptionsGetAllAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ElasticMonitoredSubscriptionData, ElasticMonitoredSubscriptionResource>(new MonitoredSubscriptions.GetAllAsyncCollectionResultOfT(
                 _monitoredSubscriptionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -325,7 +325,7 @@ namespace Azure.ResourceManager.Elastic
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ElasticMonitoredSubscriptionData, ElasticMonitoredSubscriptionResource>(new MonitoredSubscriptionsGetAllCollectionResultOfT(
+            return new PageableWrapper<ElasticMonitoredSubscriptionData, ElasticMonitoredSubscriptionResource>(new MonitoredSubscriptions.GetAllCollectionResultOfT(
                 _monitoredSubscriptionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
