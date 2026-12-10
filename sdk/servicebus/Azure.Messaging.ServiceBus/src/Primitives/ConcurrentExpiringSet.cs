@@ -23,10 +23,17 @@ namespace Azure.Messaging.ServiceBus.Primitives
 
         public bool IsDisposed { get; private set; }
 
-        private static readonly TimeSpan DelayBetweenCleanups = TimeSpan.FromSeconds(30);
+        private static readonly TimeSpan DefaultDelayBetweenCleanups = TimeSpan.FromSeconds(30);
 
-        public ConcurrentExpiringSet()
+        private readonly TimeSpan _delayBetweenCleanups;
+
+        public ConcurrentExpiringSet() : this(DefaultDelayBetweenCleanups)
         {
+        }
+
+        internal ConcurrentExpiringSet(TimeSpan delayBetweenCleanups)
+        {
+            _delayBetweenCleanups = delayBetweenCleanups;
             _dictionary = new ConcurrentDictionary<TKey, DateTimeOffset>();
             _dictionaryAsCollection = _dictionary;
             _ = CollectExpiredEntriesAsync(_tokenSource.Token);
@@ -37,6 +44,12 @@ namespace Azure.Messaging.ServiceBus.Primitives
             ThrowIfDisposed();
 
             _dictionary[key] = expiration;
+            if (IsDisposed)
+            {
+                _dictionary.TryRemove(key, out _);
+                ThrowIfDisposed();
+            }
+
             _cleanupTaskCompletionSource.TrySetResult(true);
         }
 
@@ -69,28 +82,30 @@ namespace Azure.Messaging.ServiceBus.Primitives
                 try
                 {
                     await _cleanupTaskCompletionSource.Task.ConfigureAwait(false);
-                    await Task.Delay(DelayBetweenCleanups, token).ConfigureAwait(false);
+                    await Task.Delay(_delayBetweenCleanups, token).ConfigureAwait(false);
                 }
                 catch (OperationCanceledException)
                 {
                     return;
                 }
 
-                var isEmpty = true;
                 var utcNow = DateTimeOffset.UtcNow;
                 foreach (var kvp in _dictionary)
                 {
-                    isEmpty = false;
-                    var expiration = kvp.Value;
-                    if (utcNow > expiration)
+                    if (utcNow > kvp.Value)
                     {
                         _dictionaryAsCollection.Remove(kvp);
                     }
                 }
 
-                if (isEmpty)
+                if (_dictionary.IsEmpty)
                 {
-                    _cleanupTaskCompletionSource = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+                    var newTcs = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+                    _cleanupTaskCompletionSource = newTcs;
+                    if (!_dictionary.IsEmpty || _disposeSignaled != 0)
+                    {
+                        newTcs.TrySetResult(true);
+                    }
                 }
             }
         }
