@@ -11,4 +11,5 @@ overrides:
       - msix
       - redirector
       - ssoadfs
+      - Nvme
       - SSDLRS
