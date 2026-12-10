@@ -24,7 +24,6 @@ namespace Azure.ResourceManager.Monitor.Slis
     [ModelReaderWriterBuildable(typeof(SliBaselineProperties))]
     [ModelReaderWriterBuildable(typeof(SliCondition))]
     [ModelReaderWriterBuildable(typeof(SliExecutionState))]
-    [ModelReaderWriterBuildable(typeof(SliListResult))]
     [ModelReaderWriterBuildable(typeof(SliMetric))]
     [ModelReaderWriterBuildable(typeof(SliProperties))]
     [ModelReaderWriterBuildable(typeof(SliSignal))]

@@ -65,7 +65,13 @@ namespace Azure.ResourceManager.Kusto
         {
             TryGetApiVersion(ResourceType, out string kustoClusterApiVersion);
             _clustersClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Kusto", ResourceType.Namespace, Diagnostics);
-            _clustersRestClient = new Clusters(_clustersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, kustoClusterApiVersion ?? "2025-02-14");
+            _clustersRestClient = new Clusters(
+                _clustersClientDiagnostics,
+                Pipeline,
+                Diagnostics.ApplicationId,
+                Endpoint,
+                kustoClusterApiVersion ?? "2025-02-14",
+                resourceType => TryGetApiVersion(resourceType, out string apiVersion) ? apiVersion : null);
             _attachedDatabaseConfigurationsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Kusto", ResourceType.Namespace, Diagnostics);
             _attachedDatabaseConfigurationsRestClient = new AttachedDatabaseConfigurations(_attachedDatabaseConfigurationsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, kustoClusterApiVersion ?? "2025-02-14");
             _clusterPrincipalAssignmentsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Kusto", ResourceType.Namespace, Diagnostics);
@@ -1198,7 +1204,7 @@ namespace Azure.ResourceManager.Kusto
             {
                 CancellationToken = cancellationToken
             };
-            return new KustoCalloutPolicyAsyncCollectionResultOfT(
+            return new Clusters.GetCalloutPoliciesAsyncCollectionResultOfT(
                 _clustersRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1236,7 +1242,7 @@ namespace Azure.ResourceManager.Kusto
             {
                 CancellationToken = cancellationToken
             };
-            return new KustoCalloutPolicyCollectionResultOfT(
+            return new Clusters.GetCalloutPoliciesCollectionResultOfT(
                 _clustersRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1274,7 +1280,7 @@ namespace Azure.ResourceManager.Kusto
             {
                 CancellationToken = cancellationToken
             };
-            return new KustoFollowerDatabaseDefinitionAsyncCollectionResultOfT(
+            return new Clusters.GetFollowerDatabasesAsyncCollectionResultOfT(
                 _clustersRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1312,7 +1318,7 @@ namespace Azure.ResourceManager.Kusto
             {
                 CancellationToken = cancellationToken
             };
-            return new KustoFollowerDatabaseDefinitionCollectionResultOfT(
+            return new Clusters.GetFollowerDatabasesCollectionResultOfT(
                 _clustersRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1350,7 +1356,7 @@ namespace Azure.ResourceManager.Kusto
             {
                 CancellationToken = cancellationToken
             };
-            return new KustoFollowerDatabaseAsyncCollectionResultOfT(
+            return new Clusters.GetFollowerDatabasesGetAsyncCollectionResultOfT(
                 _clustersRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1388,7 +1394,7 @@ namespace Azure.ResourceManager.Kusto
             {
                 CancellationToken = cancellationToken
             };
-            return new KustoFollowerDatabaseCollectionResultOfT(
+            return new Clusters.GetFollowerDatabasesGetCollectionResultOfT(
                 _clustersRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1426,7 +1432,7 @@ namespace Azure.ResourceManager.Kusto
             {
                 CancellationToken = cancellationToken
             };
-            return new KustoLanguageExtensionAsyncCollectionResultOfT(
+            return new Clusters.GetLanguageExtensionsAsyncCollectionResultOfT(
                 _clustersRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1464,7 +1470,7 @@ namespace Azure.ResourceManager.Kusto
             {
                 CancellationToken = cancellationToken
             };
-            return new KustoLanguageExtensionCollectionResultOfT(
+            return new Clusters.GetLanguageExtensionsCollectionResultOfT(
                 _clustersRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1502,7 +1508,7 @@ namespace Azure.ResourceManager.Kusto
             {
                 CancellationToken = cancellationToken
             };
-            return new OutboundNetworkDependenciesEndpointAsyncCollectionResultOfT(
+            return new Clusters.GetOutboundNetworkDependenciesEndpointsAsyncCollectionResultOfT(
                 _clustersRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1540,7 +1546,7 @@ namespace Azure.ResourceManager.Kusto
             {
                 CancellationToken = cancellationToken
             };
-            return new OutboundNetworkDependenciesEndpointCollectionResultOfT(
+            return new Clusters.GetOutboundNetworkDependenciesEndpointsCollectionResultOfT(
                 _clustersRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1578,7 +1584,7 @@ namespace Azure.ResourceManager.Kusto
             {
                 CancellationToken = cancellationToken
             };
-            return new KustoAvailableSkuDetailsAsyncCollectionResultOfT(
+            return new Clusters.GetAvailableSkusAsyncCollectionResultOfT(
                 _clustersRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1616,7 +1622,7 @@ namespace Azure.ResourceManager.Kusto
             {
                 CancellationToken = cancellationToken
             };
-            return new KustoAvailableSkuDetailsCollectionResultOfT(
+            return new Clusters.GetAvailableSkusCollectionResultOfT(
                 _clustersRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

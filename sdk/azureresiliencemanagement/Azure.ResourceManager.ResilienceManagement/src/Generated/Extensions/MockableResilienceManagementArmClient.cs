@@ -35,7 +35,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Mocking
         /// <returns> Returns a <see cref="GoalAssignmentResource"/> object. </returns>
         public virtual GoalAssignmentResource GetGoalAssignmentResource(ResourceIdentifier id)
         {
-            GoalAssignmentResource.ValidateResourceId(id);
             return new GoalAssignmentResource(Client, id);
         }
 
@@ -47,9 +46,9 @@ namespace Azure.ResourceManager.ResilienceManagement.Mocking
             return new GoalAssignmentCollection(Client, scope);
         }
 
-        /// <summary> Get a GoalAssignment. </summary>
+        /// <summary> Gets a goal assignment. </summary>
         /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="goalAssignmentName"> The name of the GoalAssignment. </param>
+        /// <param name="goalAssignmentName"> The name of the goal assignment. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="goalAssignmentName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="goalAssignmentName"/> is an empty string, and was expected to be non-empty. </exception>
@@ -61,9 +60,9 @@ namespace Azure.ResourceManager.ResilienceManagement.Mocking
             return GetGoalAssignments(scope).Get(goalAssignmentName, cancellationToken);
         }
 
-        /// <summary> Get a GoalAssignment. </summary>
+        /// <summary> Gets a goal assignment. </summary>
         /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="goalAssignmentName"> The name of the GoalAssignment. </param>
+        /// <param name="goalAssignmentName"> The name of the goal assignment. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="goalAssignmentName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="goalAssignmentName"/> is an empty string, and was expected to be non-empty. </exception>
@@ -75,57 +74,11 @@ namespace Azure.ResourceManager.ResilienceManagement.Mocking
             return await GetGoalAssignments(scope).GetAsync(goalAssignmentName, cancellationToken).ConfigureAwait(false);
         }
 
-        /// <summary> Gets an object representing a <see cref="GoalTemplateResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="GoalTemplateResource"/> object. </returns>
-        public virtual GoalTemplateResource GetGoalTemplateResource(ResourceIdentifier id)
-        {
-            GoalTemplateResource.ValidateResourceId(id);
-            return new GoalTemplateResource(Client, id);
-        }
-
-        /// <summary> Gets a collection of <see cref="GoalTemplateCollection"/> objects within the specified scope. </summary>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <returns> Returns a collection of <see cref="GoalTemplateResource"/> objects. </returns>
-        public virtual GoalTemplateCollection GetGoalTemplates(ResourceIdentifier scope)
-        {
-            return new GoalTemplateCollection(Client, scope);
-        }
-
-        /// <summary> Get a GoalTemplate. </summary>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="goalTemplateName"> The name of the goalTemplate. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="goalTemplateName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="goalTemplateName"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual Response<GoalTemplateResource> GetGoalTemplate(ResourceIdentifier scope, string goalTemplateName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(goalTemplateName, nameof(goalTemplateName));
-
-            return GetGoalTemplates(scope).Get(goalTemplateName, cancellationToken);
-        }
-
-        /// <summary> Get a GoalTemplate. </summary>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="goalTemplateName"> The name of the goalTemplate. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="goalTemplateName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="goalTemplateName"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual async Task<Response<GoalTemplateResource>> GetGoalTemplateAsync(ResourceIdentifier scope, string goalTemplateName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(goalTemplateName, nameof(goalTemplateName));
-
-            return await GetGoalTemplates(scope).GetAsync(goalTemplateName, cancellationToken).ConfigureAwait(false);
-        }
-
         /// <summary> Gets an object representing a <see cref="GoalMembersResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <returns> Returns a <see cref="GoalMembersResource"/> object. </returns>
         public virtual GoalMembersResource GetGoalMembersResource(ResourceIdentifier id)
         {
-            GoalMembersResource.ValidateResourceId(id);
             return new GoalMembersResource(Client, id);
         }
 
@@ -137,9 +90,9 @@ namespace Azure.ResourceManager.ResilienceManagement.Mocking
             return new GoalMembersCollection(Client, scope);
         }
 
-        /// <summary> Get a GoalResource. </summary>
+        /// <summary> Gets a goal resource. </summary>
         /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="goalResourceName"> The name of the GoalAssignment. </param>
+        /// <param name="goalResourceName"> The name of the goal resource. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="goalResourceName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="goalResourceName"/> is an empty string, and was expected to be non-empty. </exception>
@@ -151,9 +104,9 @@ namespace Azure.ResourceManager.ResilienceManagement.Mocking
             return GetAllGoalMembers(scope).Get(goalResourceName, cancellationToken);
         }
 
-        /// <summary> Get a GoalResource. </summary>
+        /// <summary> Gets a goal resource. </summary>
         /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="goalResourceName"> The name of the GoalAssignment. </param>
+        /// <param name="goalResourceName"> The name of the goal resource. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="goalResourceName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="goalResourceName"/> is an empty string, and was expected to be non-empty. </exception>
@@ -170,7 +123,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Mocking
         /// <returns> Returns a <see cref="RecoveryPlanResource"/> object. </returns>
         public virtual RecoveryPlanResource GetRecoveryPlanResource(ResourceIdentifier id)
         {
-            RecoveryPlanResource.ValidateResourceId(id);
             return new RecoveryPlanResource(Client, id);
         }
 
@@ -215,7 +167,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Mocking
         /// <returns> Returns a <see cref="RecoveryMembersResource"/> object. </returns>
         public virtual RecoveryMembersResource GetRecoveryMembersResource(ResourceIdentifier id)
         {
-            RecoveryMembersResource.ValidateResourceId(id);
             return new RecoveryMembersResource(Client, id);
         }
 
@@ -260,7 +211,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Mocking
         /// <returns> Returns a <see cref="RecoveryJobResource"/> object. </returns>
         public virtual RecoveryJobResource GetRecoveryJobResource(ResourceIdentifier id)
         {
-            RecoveryJobResource.ValidateResourceId(id);
             return new RecoveryJobResource(Client, id);
         }
 
@@ -305,7 +255,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Mocking
         /// <returns> Returns a <see cref="RecoveryJobTargetResource"/> object. </returns>
         public virtual RecoveryJobTargetResource GetRecoveryJobTargetResource(ResourceIdentifier id)
         {
-            RecoveryJobTargetResource.ValidateResourceId(id);
             return new RecoveryJobTargetResource(Client, id);
         }
 
@@ -350,7 +299,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Mocking
         /// <returns> Returns a <see cref="ResilienceManagementDrillResource"/> object. </returns>
         public virtual ResilienceManagementDrillResource GetResilienceManagementDrillResource(ResourceIdentifier id)
         {
-            ResilienceManagementDrillResource.ValidateResourceId(id);
             return new ResilienceManagementDrillResource(Client, id);
         }
 
@@ -395,7 +343,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Mocking
         /// <returns> Returns a <see cref="DrillTargetResource"/> object. </returns>
         public virtual DrillTargetResource GetDrillTargetResource(ResourceIdentifier id)
         {
-            DrillTargetResource.ValidateResourceId(id);
             return new DrillTargetResource(Client, id);
         }
 
@@ -440,7 +387,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Mocking
         /// <returns> Returns a <see cref="DrillRunResource"/> object. </returns>
         public virtual DrillRunResource GetDrillRunResource(ResourceIdentifier id)
         {
-            DrillRunResource.ValidateResourceId(id);
             return new DrillRunResource(Client, id);
         }
 
@@ -485,7 +431,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Mocking
         /// <returns> Returns a <see cref="DrillRunTargetResource"/> object. </returns>
         public virtual DrillRunTargetResource GetDrillRunTargetResource(ResourceIdentifier id)
         {
-            DrillRunTargetResource.ValidateResourceId(id);
             return new DrillRunTargetResource(Client, id);
         }
 
@@ -530,7 +475,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Mocking
         /// <returns> Returns a <see cref="UnifiedResilienceItemResource"/> object. </returns>
         public virtual UnifiedResilienceItemResource GetUnifiedResilienceItemResource(ResourceIdentifier id)
         {
-            UnifiedResilienceItemResource.ValidateResourceId(id);
             return new UnifiedResilienceItemResource(Client, id);
         }
 
@@ -575,7 +519,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Mocking
         /// <returns> Returns a <see cref="UsagePlanResource"/> object. </returns>
         public virtual UsagePlanResource GetUsagePlanResource(ResourceIdentifier id)
         {
-            UsagePlanResource.ValidateResourceId(id);
             return new UsagePlanResource(Client, id);
         }
 
@@ -584,7 +527,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Mocking
         /// <returns> Returns a <see cref="UsagePlanEnrollmentResource"/> object. </returns>
         public virtual UsagePlanEnrollmentResource GetUsagePlanEnrollmentResource(ResourceIdentifier id)
         {
-            UsagePlanEnrollmentResource.ValidateResourceId(id);
             return new UsagePlanEnrollmentResource(Client, id);
         }
     }

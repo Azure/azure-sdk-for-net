@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Avs
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AvsCloudLinkData, AvsCloudLinkResource>(new AvsCloudLinkDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<AvsCloudLinkData, AvsCloudLinkResource>(new CloudLinks.GetAllAsyncCollectionResultOfT(
                 _cloudLinksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Avs
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AvsCloudLinkData, AvsCloudLinkResource>(new AvsCloudLinkDataCollectionResultOfT(
+            return new PageableWrapper<AvsCloudLinkData, AvsCloudLinkResource>(new CloudLinks.GetAllCollectionResultOfT(
                 _cloudLinksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

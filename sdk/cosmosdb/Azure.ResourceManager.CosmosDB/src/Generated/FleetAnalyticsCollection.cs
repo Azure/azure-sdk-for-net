@@ -21,7 +21,7 @@ namespace Azure.ResourceManager.CosmosDB
     /// <summary>
     /// A class representing a collection of <see cref="FleetAnalyticsResource"/> and their operations.
     /// Each <see cref="FleetAnalyticsResource"/> in the collection will belong to the same instance of <see cref="CosmosDBFleetResource"/>.
-    /// To get a <see cref="FleetAnalyticsCollection"/> instance call the GetFleetAnalytics method from an instance of <see cref="CosmosDBFleetResource"/>.
+    /// To get a <see cref="FleetAnalyticsCollection"/> instance call the GetAllFleetAnalytics method from an instance of <see cref="CosmosDBFleetResource"/>.
     /// </summary>
     public partial class FleetAnalyticsCollection : ArmCollection, IEnumerable<FleetAnalyticsResource>, IAsyncEnumerable<FleetAnalyticsResource>
     {
@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<FleetAnalyticsData, FleetAnalyticsResource>(new FleetAnalyticsDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<FleetAnalyticsData, FleetAnalyticsResource>(new FleetAnalytics.GetAllAsyncCollectionResultOfT(
                 _fleetAnalyticsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<FleetAnalyticsData, FleetAnalyticsResource>(new FleetAnalyticsDataCollectionResultOfT(
+            return new PageableWrapper<FleetAnalyticsData, FleetAnalyticsResource>(new FleetAnalytics.GetAllCollectionResultOfT(
                 _fleetAnalyticsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -54,7 +54,7 @@ namespace Azure.ResourceManager.AppService
         {
             TryGetApiVersion(ResourceType, out string appServiceEnvironmentApiVersion);
             _appServiceEnvironmentResourcesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.AppService", ResourceType.Namespace, Diagnostics);
-            _appServiceEnvironmentResourcesRestClient = new AppServiceEnvironmentResources(_appServiceEnvironmentResourcesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, appServiceEnvironmentApiVersion ?? "2026-03-15");
+            _appServiceEnvironmentResourcesRestClient = new AppServiceEnvironmentResources(_appServiceEnvironmentResourcesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Web/hostingEnvironments", out string appServiceEnvironmentResourcesApiVersionOverride) ? appServiceEnvironmentResourcesApiVersionOverride : "2026-03-15");
             _appServiceEnvironmentRecommendationsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.AppService", ResourceType.Namespace, Diagnostics);
             _appServiceEnvironmentRecommendationsRestClient = new AppServiceEnvironmentRecommendations(_appServiceEnvironmentRecommendationsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, appServiceEnvironmentApiVersion ?? "2026-03-15");
             ValidateResourceId(id);
@@ -523,7 +523,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AppServiceRecommendationAsyncCollectionResultOfT(
+            return new AppServiceEnvironmentRecommendations.GetHistoryForHostingEnvironmentRecommendationsAsyncCollectionResultOfT(
                 _appServiceEnvironmentRecommendationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -565,7 +565,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AppServiceRecommendationCollectionResultOfT(
+            return new AppServiceEnvironmentRecommendations.GetHistoryForHostingEnvironmentRecommendationsCollectionResultOfT(
                 _appServiceEnvironmentRecommendationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -607,7 +607,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AppServiceRecommendationAsync0CollectionResultOfT(
+            return new AppServiceEnvironmentRecommendations.GetRecommendedRulesForHostingEnvironmentRecommendationsAsyncCollectionResultOfT(
                 _appServiceEnvironmentRecommendationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -649,7 +649,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AppServiceRecommendation0CollectionResultOfT(
+            return new AppServiceEnvironmentRecommendations.GetRecommendedRulesForHostingEnvironmentRecommendationsCollectionResultOfT(
                 _appServiceEnvironmentRecommendationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1003,7 +1003,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new InboundEnvironmentEndpointAsyncCollectionResultOfT(
+            return new AppServiceEnvironmentResources.GetInboundNetworkDependenciesEndpointsAsyncCollectionResultOfT(
                 _appServiceEnvironmentResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1041,7 +1041,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new InboundEnvironmentEndpointCollectionResultOfT(
+            return new AppServiceEnvironmentResources.GetInboundNetworkDependenciesEndpointsCollectionResultOfT(
                 _appServiceEnvironmentResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1079,7 +1079,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new OutboundEnvironmentEndpointAsyncCollectionResultOfT(
+            return new AppServiceEnvironmentResources.GetOutboundNetworkDependenciesEndpointsAsyncCollectionResultOfT(
                 _appServiceEnvironmentResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1117,7 +1117,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new OutboundEnvironmentEndpointCollectionResultOfT(
+            return new AppServiceEnvironmentResources.GetOutboundNetworkDependenciesEndpointsCollectionResultOfT(
                 _appServiceEnvironmentResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1155,7 +1155,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AppServicePlanData, AppServicePlanResource>(new AppServicePlanDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<AppServicePlanData, AppServicePlanResource>(new AppServiceEnvironmentResources.GetAppServicePlansAsyncCollectionResultOfT(
                 _appServiceEnvironmentResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1193,7 +1193,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AppServicePlanData, AppServicePlanResource>(new AppServicePlanDataCollectionResultOfT(
+            return new PageableWrapper<AppServicePlanData, AppServicePlanResource>(new AppServiceEnvironmentResources.GetAppServicePlansCollectionResultOfT(
                 _appServiceEnvironmentResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1231,7 +1231,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new StampCapacityAsyncCollectionResultOfT(
+            return new AppServiceEnvironmentResources.GetCapacitiesAsyncCollectionResultOfT(
                 _appServiceEnvironmentResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1269,7 +1269,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new StampCapacityCollectionResultOfT(
+            return new AppServiceEnvironmentResources.GetCapacitiesCollectionResultOfT(
                 _appServiceEnvironmentResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1307,7 +1307,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AppServiceEnvironmentResourceGetDiagnosticsAsyncCollectionResultOfT(
+            return new AppServiceEnvironmentResources.GetDiagnosticsAsyncCollectionResultOfT(
                 _appServiceEnvironmentResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1345,7 +1345,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AppServiceEnvironmentResourceGetDiagnosticsCollectionResultOfT(
+            return new AppServiceEnvironmentResources.GetDiagnosticsCollectionResultOfT(
                 _appServiceEnvironmentResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1383,7 +1383,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AppServiceEnvironmentResourceGetOperationsAsyncCollectionResultOfT(
+            return new AppServiceEnvironmentResources.GetOperationsAsyncCollectionResultOfT(
                 _appServiceEnvironmentResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1421,7 +1421,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AppServiceEnvironmentResourceGetOperationsCollectionResultOfT(
+            return new AppServiceEnvironmentResources.GetOperationsCollectionResultOfT(
                 _appServiceEnvironmentResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1460,7 +1460,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new CsmUsageQuotaAsyncCollectionResultOfT(
+            return new AppServiceEnvironmentResources.GetUsagesAsyncCollectionResultOfT(
                 _appServiceEnvironmentResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1500,7 +1500,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new CsmUsageQuotaCollectionResultOfT(
+            return new AppServiceEnvironmentResources.GetUsagesCollectionResultOfT(
                 _appServiceEnvironmentResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

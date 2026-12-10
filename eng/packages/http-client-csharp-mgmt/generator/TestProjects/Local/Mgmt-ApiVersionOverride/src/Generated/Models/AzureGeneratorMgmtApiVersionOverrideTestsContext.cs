@@ -16,11 +16,13 @@ namespace Azure.Generator.MgmtApiVersionOverride.Tests
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
     [ModelReaderWriterBuildable(typeof(EscapedWireVersionTestData))]
-    [ModelReaderWriterBuildable(typeof(EscapedWireVersionTestListResult))]
     [ModelReaderWriterBuildable(typeof(EscapedWireVersionTestResource))]
+    [ModelReaderWriterBuildable(typeof(FilteredExistenceTestData))]
+    [ModelReaderWriterBuildable(typeof(FilteredExistenceTestResource))]
+    [ModelReaderWriterBuildable(typeof(OrdinaryWireVersionTestData))]
+    [ModelReaderWriterBuildable(typeof(OrdinaryWireVersionTestResource))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
     [ModelReaderWriterBuildable(typeof(WireVersionTestData))]
-    [ModelReaderWriterBuildable(typeof(WireVersionTestListResult))]
     [ModelReaderWriterBuildable(typeof(WireVersionTestProperties))]
     [ModelReaderWriterBuildable(typeof(WireVersionTestResource))]
     public partial class AzureGeneratorMgmtApiVersionOverrideTestsContext : ModelReaderWriterContext

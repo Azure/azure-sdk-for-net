@@ -84,7 +84,7 @@ namespace Azure.AI.Projects.Agents
             }
             writer.WritePropertyName("model"u8);
             writer.WriteStringValue(Model);
-            if (_instructionsIsDefined || Optional.IsDefined(Instructions))
+            if (Optional.IsDefined(Instructions, _instructionsIsDefined))
             {
                 if (Instructions != null)
                 {
@@ -100,13 +100,13 @@ namespace Azure.AI.Projects.Agents
             {
                 writer.WritePropertyName("skills"u8);
                 writer.WriteStartArray();
-                foreach (SkillReference item in Skills)
+                foreach (AgentSkillReference item in Skills)
                 {
                     writer.WriteObjectValue(item, options);
                 }
                 writer.WriteEndArray();
             }
-            if (_temperatureIsDefined || Optional.IsDefined(Temperature))
+            if (Optional.IsDefined(Temperature, _temperatureIsDefined))
             {
                 if (Temperature != null)
                 {
@@ -118,7 +118,7 @@ namespace Azure.AI.Projects.Agents
                     writer.WriteNull("temperature"u8);
                 }
             }
-            if (_topPIsDefined || Optional.IsDefined(TopP))
+            if (Optional.IsDefined(TopP, _topPIsDefined))
             {
                 if (TopP != null)
                 {
@@ -141,6 +141,11 @@ namespace Azure.AI.Projects.Agents
                 writer.WriteStartArray();
                 foreach (ResponseTool item in Tools)
                 {
+                    if (item == null)
+                    {
+                        writer.WriteNullValue();
+                        continue;
+                    }
                     writer.WriteObjectValue(item, options);
                 }
                 writer.WriteEndArray();
@@ -207,7 +212,7 @@ namespace Azure.AI.Projects.Agents
             string model = default;
             bool instructionsIsDefined = false;
             string instructions = default;
-            IList<SkillReference> skills = default;
+            IList<AgentSkillReference> skills = default;
             bool temperatureIsDefined = false;
             float? temperature = default;
             bool topPIsDefined = false;
@@ -264,10 +269,10 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    List<SkillReference> array = new List<SkillReference>();
+                    List<AgentSkillReference> array = new List<AgentSkillReference>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SkillReference.DeserializeSkillReference(item, options));
+                        array.Add(AgentSkillReference.DeserializeAgentSkillReference(item, options));
                     }
                     skills = array;
                     continue;
@@ -344,7 +349,7 @@ namespace Azure.AI.Projects.Agents
                 harness,
                 model,
                 instructions,
-                skills ?? new ChangeTrackingList<SkillReference>(),
+                skills ?? new ChangeTrackingList<AgentSkillReference>(),
                 temperature,
                 topP,
                 reasoningOptions,

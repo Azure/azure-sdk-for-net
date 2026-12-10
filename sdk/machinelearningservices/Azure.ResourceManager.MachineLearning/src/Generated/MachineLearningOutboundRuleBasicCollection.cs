@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.MachineLearning
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<MachineLearningOutboundRuleBasicData, MachineLearningOutboundRuleBasicResource>(new MachineLearningOutboundRuleBasicDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<MachineLearningOutboundRuleBasicData, MachineLearningOutboundRuleBasicResource>(new ManagedNetworkSettingsRule.GetAllAsyncCollectionResultOfT(
                 _managedNetworkSettingsRuleRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.MachineLearning
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<MachineLearningOutboundRuleBasicData, MachineLearningOutboundRuleBasicResource>(new MachineLearningOutboundRuleBasicDataCollectionResultOfT(
+            return new PageableWrapper<MachineLearningOutboundRuleBasicData, MachineLearningOutboundRuleBasicResource>(new ManagedNetworkSettingsRule.GetAllCollectionResultOfT(
                 _managedNetworkSettingsRuleRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

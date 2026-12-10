@@ -44,23 +44,23 @@ namespace Azure.ResourceManager.DesktopVirtualization.Mocking
 
         private ClientDiagnostics AppAttachPackageClientDiagnostics => _appAttachPackageClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.DesktopVirtualization.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private AppAttachPackage AppAttachPackageRestClient => _appAttachPackageRestClient ??= new AppAttachPackage(AppAttachPackageClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-03-01-preview");
+        private AppAttachPackage AppAttachPackageRestClient => _appAttachPackageRestClient ??= new AppAttachPackage(AppAttachPackageClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.DesktopVirtualization/appAttachPackages", out string apiVersion) ? apiVersion : "2026-03-01-preview");
 
         private ClientDiagnostics ApplicationGroupsClientDiagnostics => _applicationGroupsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.DesktopVirtualization.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private ApplicationGroups ApplicationGroupsRestClient => _applicationGroupsRestClient ??= new ApplicationGroups(ApplicationGroupsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-03-01-preview");
+        private ApplicationGroups ApplicationGroupsRestClient => _applicationGroupsRestClient ??= new ApplicationGroups(ApplicationGroupsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.DesktopVirtualization/applicationGroups", out string apiVersion0) ? apiVersion0 : "2026-03-01-preview");
 
         private ClientDiagnostics HostPoolsClientDiagnostics => _hostPoolsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.DesktopVirtualization.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private HostPools HostPoolsRestClient => _hostPoolsRestClient ??= new HostPools(HostPoolsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-03-01-preview");
+        private HostPools HostPoolsRestClient => _hostPoolsRestClient ??= new HostPools(HostPoolsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.DesktopVirtualization/hostPools", out string apiVersion1) ? apiVersion1 : "2026-03-01-preview");
 
         private ClientDiagnostics ScalingPlansClientDiagnostics => _scalingPlansClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.DesktopVirtualization.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private ScalingPlans ScalingPlansRestClient => _scalingPlansRestClient ??= new ScalingPlans(ScalingPlansClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-03-01-preview");
+        private ScalingPlans ScalingPlansRestClient => _scalingPlansRestClient ??= new ScalingPlans(ScalingPlansClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, resourceType => TryGetApiVersion(resourceType, out string apiVersion2) ? apiVersion2 : null);
 
         private ClientDiagnostics WorkspacesClientDiagnostics => _workspacesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.DesktopVirtualization.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private Workspaces WorkspacesRestClient => _workspacesRestClient ??= new Workspaces(WorkspacesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-03-01-preview");
+        private Workspaces WorkspacesRestClient => _workspacesRestClient ??= new Workspaces(WorkspacesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.DesktopVirtualization/workspaces", out string apiVersion3) ? apiVersion3 : "2026-03-01-preview");
 
         /// <summary>
         /// List App Attach packages in subscription.
@@ -88,7 +88,7 @@ namespace Azure.ResourceManager.DesktopVirtualization.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AppAttachPackageData, AppAttachPackageResource>(new AppAttachPackageDataAsync0CollectionResultOfT(AppAttachPackageRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "MockableDesktopVirtualizationSubscriptionResource.GetAppAttachPackages"), data => new AppAttachPackageResource(Client, data));
+            return new AsyncPageableWrapper<AppAttachPackageData, AppAttachPackageResource>(new AppAttachPackage.GetBySubscriptionAsyncCollectionResultOfT(AppAttachPackageRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "MockableDesktopVirtualizationSubscriptionResource.GetAppAttachPackages"), data => new AppAttachPackageResource(Client, data));
         }
 
         /// <summary>
@@ -117,7 +117,7 @@ namespace Azure.ResourceManager.DesktopVirtualization.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AppAttachPackageData, AppAttachPackageResource>(new AppAttachPackageData0CollectionResultOfT(AppAttachPackageRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "MockableDesktopVirtualizationSubscriptionResource.GetAppAttachPackages"), data => new AppAttachPackageResource(Client, data));
+            return new PageableWrapper<AppAttachPackageData, AppAttachPackageResource>(new AppAttachPackage.GetBySubscriptionCollectionResultOfT(AppAttachPackageRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "MockableDesktopVirtualizationSubscriptionResource.GetAppAttachPackages"), data => new AppAttachPackageResource(Client, data));
         }
 
         /// <summary>
@@ -146,7 +146,7 @@ namespace Azure.ResourceManager.DesktopVirtualization.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<VirtualApplicationGroupData, VirtualApplicationGroupResource>(new VirtualApplicationGroupDataAsync0CollectionResultOfT(ApplicationGroupsRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "MockableDesktopVirtualizationSubscriptionResource.GetVirtualApplicationGroups"), data => new VirtualApplicationGroupResource(Client, data));
+            return new AsyncPageableWrapper<VirtualApplicationGroupData, VirtualApplicationGroupResource>(new ApplicationGroups.GetBySubscriptionAsyncCollectionResultOfT(ApplicationGroupsRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "MockableDesktopVirtualizationSubscriptionResource.GetVirtualApplicationGroups"), data => new VirtualApplicationGroupResource(Client, data));
         }
 
         /// <summary>
@@ -175,7 +175,7 @@ namespace Azure.ResourceManager.DesktopVirtualization.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<VirtualApplicationGroupData, VirtualApplicationGroupResource>(new VirtualApplicationGroupData0CollectionResultOfT(ApplicationGroupsRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "MockableDesktopVirtualizationSubscriptionResource.GetVirtualApplicationGroups"), data => new VirtualApplicationGroupResource(Client, data));
+            return new PageableWrapper<VirtualApplicationGroupData, VirtualApplicationGroupResource>(new ApplicationGroups.GetBySubscriptionCollectionResultOfT(ApplicationGroupsRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "MockableDesktopVirtualizationSubscriptionResource.GetVirtualApplicationGroups"), data => new VirtualApplicationGroupResource(Client, data));
         }
 
         /// <summary>
@@ -206,7 +206,7 @@ namespace Azure.ResourceManager.DesktopVirtualization.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HostPoolData, HostPoolResource>(new HostPoolDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<HostPoolData, HostPoolResource>(new HostPools.GetAllAsyncCollectionResultOfT(
                 HostPoolsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 pageSize,
@@ -244,7 +244,7 @@ namespace Azure.ResourceManager.DesktopVirtualization.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HostPoolData, HostPoolResource>(new HostPoolData0CollectionResultOfT(
+            return new PageableWrapper<HostPoolData, HostPoolResource>(new HostPools.GetAllCollectionResultOfT(
                 HostPoolsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 pageSize,
@@ -282,7 +282,7 @@ namespace Azure.ResourceManager.DesktopVirtualization.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ScalingPlanData, ScalingPlanResource>(new ScalingPlanDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<ScalingPlanData, ScalingPlanResource>(new ScalingPlans.GetBySubscriptionAsyncCollectionResultOfT(
                 ScalingPlansRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 pageSize,
@@ -320,7 +320,7 @@ namespace Azure.ResourceManager.DesktopVirtualization.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ScalingPlanData, ScalingPlanResource>(new ScalingPlanData0CollectionResultOfT(
+            return new PageableWrapper<ScalingPlanData, ScalingPlanResource>(new ScalingPlans.GetBySubscriptionCollectionResultOfT(
                 ScalingPlansRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 pageSize,
@@ -355,7 +355,7 @@ namespace Azure.ResourceManager.DesktopVirtualization.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<VirtualWorkspaceData, VirtualWorkspaceResource>(new VirtualWorkspaceDataAsync0CollectionResultOfT(WorkspacesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDesktopVirtualizationSubscriptionResource.GetVirtualWorkspaces"), data => new VirtualWorkspaceResource(Client, data));
+            return new AsyncPageableWrapper<VirtualWorkspaceData, VirtualWorkspaceResource>(new Workspaces.GetBySubscriptionAsyncCollectionResultOfT(WorkspacesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDesktopVirtualizationSubscriptionResource.GetVirtualWorkspaces"), data => new VirtualWorkspaceResource(Client, data));
         }
 
         /// <summary>
@@ -383,7 +383,7 @@ namespace Azure.ResourceManager.DesktopVirtualization.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<VirtualWorkspaceData, VirtualWorkspaceResource>(new VirtualWorkspaceData0CollectionResultOfT(WorkspacesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDesktopVirtualizationSubscriptionResource.GetVirtualWorkspaces"), data => new VirtualWorkspaceResource(Client, data));
+            return new PageableWrapper<VirtualWorkspaceData, VirtualWorkspaceResource>(new Workspaces.GetBySubscriptionCollectionResultOfT(WorkspacesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDesktopVirtualizationSubscriptionResource.GetVirtualWorkspaces"), data => new VirtualWorkspaceResource(Client, data));
         }
     }
 }

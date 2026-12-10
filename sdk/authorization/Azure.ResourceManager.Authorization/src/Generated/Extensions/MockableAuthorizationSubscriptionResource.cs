@@ -42,11 +42,23 @@ namespace Azure.ResourceManager.Authorization.Mocking
 
         private ClientDiagnostics DenyAssignmentsClientDiagnostics => _denyAssignmentsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Authorization.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private DenyAssignments DenyAssignmentsRestClient => _denyAssignmentsRestClient ??= new DenyAssignments(DenyAssignmentsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2024-07-01-preview");
+        private DenyAssignments DenyAssignmentsRestClient => _denyAssignmentsRestClient ??= new DenyAssignments(
+            DenyAssignmentsClientDiagnostics,
+            Pipeline,
+            Diagnostics.ApplicationId,
+            Endpoint,
+            "2024-07-01-preview",
+            resourceType => TryGetApiVersion(resourceType, out string apiVersion) ? apiVersion : null);
 
         private ClientDiagnostics RoleAssignmentsClientDiagnostics => _roleAssignmentsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Authorization.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private RoleAssignments RoleAssignmentsRestClient => _roleAssignmentsRestClient ??= new RoleAssignments(RoleAssignmentsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2022-04-01");
+        private RoleAssignments RoleAssignmentsRestClient => _roleAssignmentsRestClient ??= new RoleAssignments(
+            RoleAssignmentsClientDiagnostics,
+            Pipeline,
+            Diagnostics.ApplicationId,
+            Endpoint,
+            "2022-04-01",
+            resourceType => TryGetApiVersion(resourceType, out string apiVersion) ? apiVersion : null);
 
         private ClientDiagnostics ClassicAdministratorsClientDiagnostics => _classicAdministratorsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Authorization.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
@@ -235,7 +247,7 @@ namespace Azure.ResourceManager.Authorization.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DenyAssignmentData, DenyAssignmentResource>(new DenyAssignmentDataAsync1CollectionResultOfT(DenyAssignmentsRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "MockableAuthorizationSubscriptionResource.GetDenyAssignments"), data => new DenyAssignmentResource(Client, data));
+            return new AsyncPageableWrapper<DenyAssignmentData, DenyAssignmentResource>(new DenyAssignments.GetAllAsyncCollectionResultOfT(DenyAssignmentsRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "MockableAuthorizationSubscriptionResource.GetDenyAssignments"), data => new DenyAssignmentResource(Client, data));
         }
 
         /// <summary>
@@ -264,7 +276,7 @@ namespace Azure.ResourceManager.Authorization.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DenyAssignmentData, DenyAssignmentResource>(new DenyAssignmentData1CollectionResultOfT(DenyAssignmentsRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "MockableAuthorizationSubscriptionResource.GetDenyAssignments"), data => new DenyAssignmentResource(Client, data));
+            return new PageableWrapper<DenyAssignmentData, DenyAssignmentResource>(new DenyAssignments.GetAllCollectionResultOfT(DenyAssignmentsRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "MockableAuthorizationSubscriptionResource.GetDenyAssignments"), data => new DenyAssignmentResource(Client, data));
         }
 
         /// <summary>
@@ -294,7 +306,7 @@ namespace Azure.ResourceManager.Authorization.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<RoleAssignmentData, RoleAssignmentResource>(new RoleAssignmentDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<RoleAssignmentData, RoleAssignmentResource>(new RoleAssignments.GetForSubscriptionAsyncCollectionResultOfT(
                 RoleAssignmentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
@@ -330,7 +342,7 @@ namespace Azure.ResourceManager.Authorization.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<RoleAssignmentData, RoleAssignmentResource>(new RoleAssignmentData0CollectionResultOfT(
+            return new PageableWrapper<RoleAssignmentData, RoleAssignmentResource>(new RoleAssignments.GetForSubscriptionCollectionResultOfT(
                 RoleAssignmentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
@@ -364,7 +376,7 @@ namespace Azure.ResourceManager.Authorization.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AuthorizationClassicAdministratorAsyncCollectionResultOfT(ClassicAdministratorsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAuthorizationSubscriptionResource.GetClassicAdministrators");
+            return new ClassicAdministrators.GetClassicAdministratorsAsyncCollectionResultOfT(ClassicAdministratorsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAuthorizationSubscriptionResource.GetClassicAdministrators");
         }
 
         /// <summary>
@@ -392,7 +404,7 @@ namespace Azure.ResourceManager.Authorization.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AuthorizationClassicAdministratorCollectionResultOfT(ClassicAdministratorsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAuthorizationSubscriptionResource.GetClassicAdministrators");
+            return new ClassicAdministrators.GetClassicAdministratorsCollectionResultOfT(ClassicAdministratorsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAuthorizationSubscriptionResource.GetClassicAdministrators");
         }
     }
 }
