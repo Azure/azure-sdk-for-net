@@ -15,6 +15,9 @@ namespace Azure.ResourceManager.Compute
     /// <summary> Specifies information about the gallery image version that you want to create or update. </summary>
     public partial class CommunityGalleryImageVersionData : PirCommunityGalleryResourceData
     {
+        private CommunityGalleryImageVersionProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="CommunityGalleryImageVersionData"/>. </summary>
         internal CommunityGalleryImageVersionData()
         {
@@ -33,7 +36,22 @@ namespace Azure.ResourceManager.Compute
         }
 
         /// <summary> Describes the properties of a gallery image version. </summary>
-        internal CommunityGalleryImageVersionProperties Properties { get; }
+        internal CommunityGalleryImageVersionProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.ArtifactTags is not null && Optional.IsCollectionDefined(_flattenedProperties.ArtifactTags))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The published date of the gallery image version Definition. This property can be used for decommissioning purposes. This property is updatable. </summary>
         public DateTimeOffset? PublishedOn

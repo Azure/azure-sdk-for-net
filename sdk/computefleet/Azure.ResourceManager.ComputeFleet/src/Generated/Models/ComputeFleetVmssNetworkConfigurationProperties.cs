@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.ComputeFleet.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ComputeFleetVmssNetworkDnsSettings _flattenedDnsSettings;
+        private bool _hasFlattenedDnsSettings;
 
         /// <summary> Initializes a new instance of <see cref="ComputeFleetVmssNetworkConfigurationProperties"/>. </summary>
         /// <param name="ipConfigurations"> Specifies the IP configurations of the network interface. </param>
@@ -86,7 +88,22 @@ namespace Azure.ResourceManager.ComputeFleet.Models
         internal SubResource NetworkSecurityGroup { get; set; }
 
         /// <summary> The dns settings to be applied on the network interfaces. </summary>
-        internal ComputeFleetVmssNetworkDnsSettings DnsSettings { get; set; }
+        internal ComputeFleetVmssNetworkDnsSettings DnsSettings
+        {
+            get
+            {
+                if (_hasFlattenedDnsSettings || _flattenedDnsSettings is not null && _flattenedDnsSettings.DnsServers is not null && Optional.IsCollectionDefined(_flattenedDnsSettings.DnsServers))
+                {
+                    return _flattenedDnsSettings;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedDnsSettings = value;
+                _hasFlattenedDnsSettings = value is not null;
+            }
+        }
 
         /// <summary> Specifies the IP configurations of the network interface. </summary>
         public IList<ComputeFleetVmssIPConfiguration> IPConfigurations { get; }
@@ -131,11 +148,8 @@ namespace Azure.ResourceManager.ComputeFleet.Models
         {
             get
             {
-                if (DnsSettings is null)
-                {
-                    DnsSettings = new ComputeFleetVmssNetworkDnsSettings();
-                }
-                return DnsSettings.DnsServers;
+                _flattenedDnsSettings ??= new ComputeFleetVmssNetworkDnsSettings();
+                return _flattenedDnsSettings.DnsServers;
             }
         }
     }

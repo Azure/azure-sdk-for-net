@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Compute
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DedicatedHostGroupProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="DedicatedHostGroupData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -44,7 +46,22 @@ namespace Azure.ResourceManager.Compute
         }
 
         /// <summary> Dedicated Host Group Properties. </summary>
-        internal DedicatedHostGroupProperties Properties { get; set; }
+        internal DedicatedHostGroupProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.DedicatedHostResources is not null && Optional.IsCollectionDefined(_flattenedProperties.DedicatedHostResources) || _flattenedProperties.InstanceViewHosts is not null && Optional.IsCollectionDefined(_flattenedProperties.InstanceViewHosts)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The availability zones. </summary>
         public IList<string> Zones { get; }
@@ -58,6 +75,13 @@ namespace Azure.ResourceManager.Compute
             }
             set
             {
+                if (value.HasValue)
+                {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
                 if (value.HasValue)
                 {
                     if (Properties is null)
@@ -74,11 +98,8 @@ namespace Azure.ResourceManager.Compute
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DedicatedHostGroupProperties();
-                }
-                return Properties.DedicatedHostResources;
+                _flattenedProperties ??= new DedicatedHostGroupProperties();
+                return _flattenedProperties.DedicatedHostResources;
             }
         }
 
@@ -91,6 +112,10 @@ namespace Azure.ResourceManager.Compute
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DedicatedHostGroupProperties();
@@ -108,6 +133,10 @@ namespace Azure.ResourceManager.Compute
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DedicatedHostGroupProperties();

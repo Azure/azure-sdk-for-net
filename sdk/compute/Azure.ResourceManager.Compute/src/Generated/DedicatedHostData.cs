@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Compute
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DedicatedHostProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="DedicatedHostData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -48,7 +50,22 @@ namespace Azure.ResourceManager.Compute
         }
 
         /// <summary> Properties of the dedicated host. </summary>
-        internal DedicatedHostProperties Properties { get; set; }
+        internal DedicatedHostProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.VirtualMachineResources is not null && Optional.IsCollectionDefined(_flattenedProperties.VirtualMachineResources))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> SKU of the dedicated host for Hardware Generation and VM family. Only name is required to be set. List Microsoft.Compute SKUs for a list of possible values. </summary>
         public ComputeSku Sku { get; set; }
@@ -62,6 +79,10 @@ namespace Azure.ResourceManager.Compute
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DedicatedHostProperties();
@@ -79,6 +100,10 @@ namespace Azure.ResourceManager.Compute
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DedicatedHostProperties();
@@ -101,11 +126,8 @@ namespace Azure.ResourceManager.Compute
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DedicatedHostProperties();
-                }
-                return Properties.VirtualMachineResources;
+                _flattenedProperties ??= new DedicatedHostProperties();
+                return _flattenedProperties.VirtualMachineResources;
             }
         }
 
@@ -118,6 +140,10 @@ namespace Azure.ResourceManager.Compute
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DedicatedHostProperties();

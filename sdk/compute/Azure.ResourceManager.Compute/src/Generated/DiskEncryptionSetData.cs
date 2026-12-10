@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Compute
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private EncryptionSetProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="DiskEncryptionSetData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -43,7 +45,22 @@ namespace Azure.ResourceManager.Compute
         }
 
         /// <summary> Gets or sets the Properties. </summary>
-        internal EncryptionSetProperties Properties { get; set; }
+        internal EncryptionSetProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.PreviousKeys is not null && Optional.IsCollectionDefined(_flattenedProperties.PreviousKeys))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The managed identity for the disk encryption set. It should be given permission on the key vault before it can be used to encrypt disks. </summary>
         public ManagedServiceIdentity Identity { get; set; }
@@ -57,6 +74,10 @@ namespace Azure.ResourceManager.Compute
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EncryptionSetProperties();
@@ -74,6 +95,10 @@ namespace Azure.ResourceManager.Compute
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EncryptionSetProperties();
@@ -87,11 +112,8 @@ namespace Azure.ResourceManager.Compute
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new EncryptionSetProperties();
-                }
-                return Properties.PreviousKeys;
+                _flattenedProperties ??= new EncryptionSetProperties();
+                return _flattenedProperties.PreviousKeys;
             }
         }
 
@@ -113,6 +135,10 @@ namespace Azure.ResourceManager.Compute
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EncryptionSetProperties();
@@ -148,6 +174,10 @@ namespace Azure.ResourceManager.Compute
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EncryptionSetProperties();

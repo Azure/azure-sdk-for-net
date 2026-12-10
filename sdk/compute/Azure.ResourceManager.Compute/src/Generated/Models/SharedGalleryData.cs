@@ -15,6 +15,9 @@ namespace Azure.ResourceManager.Compute
     /// <summary> Specifies information about the Shared Gallery that you want to create or update. </summary>
     public partial class SharedGalleryData : PirSharedGalleryResourceData
     {
+        private SharedGalleryProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="SharedGalleryData"/>. </summary>
         internal SharedGalleryData()
         {
@@ -32,14 +35,30 @@ namespace Azure.ResourceManager.Compute
         }
 
         /// <summary> Specifies the properties of a shared gallery. </summary>
-        internal SharedGalleryProperties Properties { get; }
+        internal SharedGalleryProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.ArtifactTags is not null && Optional.IsCollectionDefined(_flattenedProperties.ArtifactTags))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The artifact tags of a shared gallery resource. </summary>
         public IReadOnlyDictionary<string, string> ArtifactTags
         {
             get
             {
-                return Properties is null ? default : Properties.ArtifactTags;
+                _flattenedProperties ??= new SharedGalleryProperties();
+                return _flattenedProperties.ArtifactTags;
             }
         }
     }

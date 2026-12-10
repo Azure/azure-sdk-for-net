@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private WinRMConfiguration _flattenedWinRM;
+        private bool _hasFlattenedWinRM;
 
         /// <summary> Initializes a new instance of <see cref="ComputeBulkActionsWindowsConfiguration"/>. </summary>
         public ComputeBulkActionsWindowsConfiguration()
@@ -58,18 +60,30 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         public ComputeBulkActionsPatchSettings PatchSettings { get; set; }
 
         /// <summary> Specifies the Windows Remote Management listeners. This enables remote Windows PowerShell. </summary>
-        internal WinRMConfiguration WinRM { get; set; }
+        internal WinRMConfiguration WinRM
+        {
+            get
+            {
+                if (_hasFlattenedWinRM || _flattenedWinRM is not null && _flattenedWinRM.Listeners is not null && Optional.IsCollectionDefined(_flattenedWinRM.Listeners))
+                {
+                    return _flattenedWinRM;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedWinRM = value;
+                _hasFlattenedWinRM = value is not null;
+            }
+        }
 
         /// <summary> The list of Windows Remote Management listeners. </summary>
         public IList<ComputeBulkActionsWinRMListener> WinRMListeners
         {
             get
             {
-                if (WinRM is null)
-                {
-                    WinRM = new WinRMConfiguration();
-                }
-                return WinRM.Listeners;
+                _flattenedWinRM ??= new WinRMConfiguration();
+                return _flattenedWinRM.Listeners;
             }
         }
     }

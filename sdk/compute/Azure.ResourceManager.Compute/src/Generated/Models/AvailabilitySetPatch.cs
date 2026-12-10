@@ -8,12 +8,16 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.Compute;
 
 namespace Azure.ResourceManager.Compute.Models
 {
     /// <summary> Specifies information about the availability set that the virtual machine should be assigned to. Only tags may be updated. </summary>
     public partial class AvailabilitySetPatch : ComputeResourcePatch
     {
+        private AvailabilitySetProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="AvailabilitySetPatch"/>. </summary>
         public AvailabilitySetPatch()
         {
@@ -31,7 +35,22 @@ namespace Azure.ResourceManager.Compute.Models
         }
 
         /// <summary> The instance view of a resource. </summary>
-        internal AvailabilitySetProperties Properties { get; set; }
+        internal AvailabilitySetProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.VirtualMachineResources is not null && Optional.IsCollectionDefined(_flattenedProperties.VirtualMachineResources) || _flattenedProperties.Statuses is not null && Optional.IsCollectionDefined(_flattenedProperties.Statuses)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Sku of the availability set. </summary>
         public ComputeSku Sku { get; set; }
@@ -45,6 +64,10 @@ namespace Azure.ResourceManager.Compute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AvailabilitySetProperties();
@@ -62,6 +85,10 @@ namespace Azure.ResourceManager.Compute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AvailabilitySetProperties();
@@ -75,11 +102,8 @@ namespace Azure.ResourceManager.Compute.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AvailabilitySetProperties();
-                }
-                return Properties.VirtualMachineResources;
+                _flattenedProperties ??= new AvailabilitySetProperties();
+                return _flattenedProperties.VirtualMachineResources;
             }
         }
 
@@ -88,11 +112,8 @@ namespace Azure.ResourceManager.Compute.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AvailabilitySetProperties();
-                }
-                return Properties.Statuses;
+                _flattenedProperties ??= new AvailabilitySetProperties();
+                return _flattenedProperties.Statuses;
             }
         }
 
@@ -105,6 +126,10 @@ namespace Azure.ResourceManager.Compute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AvailabilitySetProperties();
@@ -131,6 +156,10 @@ namespace Azure.ResourceManager.Compute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AvailabilitySetProperties();

@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.Compute.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private Disallowed _flattenedDisallowed;
+        private bool _hasFlattenedDisallowed;
 
         /// <summary> Initializes a new instance of <see cref="GalleryImageProperties"/>. </summary>
         /// <param name="osType"> This property allows you to specify the type of the OS that is included in the disk when creating a VM from a managed image. Possible values are: <b>Windows,</b> <b>Linux.</b>. </param>
@@ -102,7 +104,22 @@ namespace Azure.ResourceManager.Compute.Models
         public RecommendedMachineConfiguration Recommended { get; set; }
 
         /// <summary> Describes the disallowed disk types. </summary>
-        internal Disallowed Disallowed { get; set; }
+        internal Disallowed Disallowed
+        {
+            get
+            {
+                if (_hasFlattenedDisallowed || _flattenedDisallowed is not null && _flattenedDisallowed.DiskTypes is not null && Optional.IsCollectionDefined(_flattenedDisallowed.DiskTypes))
+                {
+                    return _flattenedDisallowed;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedDisallowed = value;
+                _hasFlattenedDisallowed = value is not null;
+            }
+        }
 
         /// <summary> Describes the gallery image definition purchase plan. This is used by marketplace images. </summary>
         public ImagePurchasePlan PurchasePlan { get; set; }
@@ -124,11 +141,8 @@ namespace Azure.ResourceManager.Compute.Models
         {
             get
             {
-                if (Disallowed is null)
-                {
-                    Disallowed = new Disallowed();
-                }
-                return Disallowed.DiskTypes;
+                _flattenedDisallowed ??= new Disallowed();
+                return _flattenedDisallowed.DiskTypes;
             }
         }
     }

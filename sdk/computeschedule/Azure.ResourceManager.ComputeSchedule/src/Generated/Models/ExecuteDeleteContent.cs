@@ -36,7 +36,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         public ScheduledActionExecutionParameterDetail ExecutionParameters { get; }
 
         /// <summary> The resources for the request. </summary>
-        internal UserRequestResources Resources { get; }
+        internal UserRequestResources Resources { get; } = new UserRequestResources();
 
         /// <summary> CorrelationId item. </summary>
         public string CorrelationId { get; set; }

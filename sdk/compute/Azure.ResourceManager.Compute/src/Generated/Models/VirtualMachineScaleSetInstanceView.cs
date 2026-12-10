@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.Compute.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private VirtualMachineScaleSetInstanceViewStatusesSummary _flattenedVirtualMachine;
+        private bool _hasFlattenedVirtualMachine;
 
         /// <summary> Initializes a new instance of <see cref="VirtualMachineScaleSetInstanceView"/>. </summary>
         internal VirtualMachineScaleSetInstanceView()
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.Compute.Models
         }
 
         /// <summary> The instance view status summary for the virtual machine scale set. </summary>
-        internal VirtualMachineScaleSetInstanceViewStatusesSummary VirtualMachine { get; }
+        internal VirtualMachineScaleSetInstanceViewStatusesSummary VirtualMachine
+        {
+            get
+            {
+                if (_hasFlattenedVirtualMachine || _flattenedVirtualMachine is not null && _flattenedVirtualMachine.StatusesSummary is not null && Optional.IsCollectionDefined(_flattenedVirtualMachine.StatusesSummary))
+                {
+                    return _flattenedVirtualMachine;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedVirtualMachine = value;
+                _hasFlattenedVirtualMachine = value is not null;
+            }
+        }
 
         /// <summary> The extensions information. </summary>
         public IReadOnlyList<VirtualMachineScaleSetVmExtensionsSummary> Extensions { get; }
@@ -57,7 +74,8 @@ namespace Azure.ResourceManager.Compute.Models
         {
             get
             {
-                return VirtualMachine is null ? default : VirtualMachine.StatusesSummary;
+                _flattenedVirtualMachine ??= new VirtualMachineScaleSetInstanceViewStatusesSummary();
+                return _flattenedVirtualMachine.StatusesSummary;
             }
         }
     }

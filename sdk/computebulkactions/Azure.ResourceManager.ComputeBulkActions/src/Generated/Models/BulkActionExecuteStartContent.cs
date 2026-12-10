@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private Resources _flattenedResources;
+        private bool _hasFlattenedResources;
 
         /// <summary> Initializes a new instance of <see cref="BulkActionExecuteStartContent"/>. </summary>
         /// <param name="executionParameters"> The execution parameters for the request. </param>
@@ -48,7 +50,22 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         public BulkActionExecutionConfig ExecutionParameters { get; }
 
         /// <summary> The resources for the request. </summary>
-        internal Resources Resources { get; set; }
+        internal Resources Resources
+        {
+            get
+            {
+                if (_hasFlattenedResources || _flattenedResources is not null && _flattenedResources.Ids is not null && Optional.IsCollectionDefined(_flattenedResources.Ids))
+                {
+                    return _flattenedResources;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedResources = value;
+                _hasFlattenedResources = value is not null;
+            }
+        }
 
         /// <summary> CorrelationId item. </summary>
         public string CorrelationId { get; }
@@ -58,11 +75,8 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         {
             get
             {
-                if (Resources is null)
-                {
-                    Resources = new Resources();
-                }
-                return Resources.Ids;
+                _flattenedResources ??= new Resources();
+                return _flattenedResources.Ids;
             }
         }
     }

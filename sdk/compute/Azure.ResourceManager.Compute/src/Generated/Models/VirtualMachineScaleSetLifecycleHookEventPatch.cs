@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.Compute;
 
 namespace Azure.ResourceManager.Compute.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.Compute.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private VirtualMachineScaleSetLifecycleHookEventProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="VirtualMachineScaleSetLifecycleHookEventPatch"/>. </summary>
         public VirtualMachineScaleSetLifecycleHookEventPatch()
@@ -31,7 +34,22 @@ namespace Azure.ResourceManager.Compute.Models
         }
 
         /// <summary> virtual machine scale set lifecycle hook event properties. </summary>
-        internal VirtualMachineScaleSetLifecycleHookEventProperties Properties { get; set; }
+        internal VirtualMachineScaleSetLifecycleHookEventProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.TargetResources is not null && Optional.IsCollectionDefined(_flattenedProperties.TargetResources))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Defines the type or scenario for sending a virtual machine scale set lifecycle hook event to the customer. </summary>
         public VirtualMachineScaleSetLifecycleHookEventType? EventType
@@ -42,6 +60,10 @@ namespace Azure.ResourceManager.Compute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualMachineScaleSetLifecycleHookEventProperties();
@@ -59,6 +81,10 @@ namespace Azure.ResourceManager.Compute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualMachineScaleSetLifecycleHookEventProperties();
@@ -99,11 +125,8 @@ namespace Azure.ResourceManager.Compute.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VirtualMachineScaleSetLifecycleHookEventProperties();
-                }
-                return Properties.TargetResources;
+                _flattenedProperties ??= new VirtualMachineScaleSetLifecycleHookEventProperties();
+                return _flattenedProperties.TargetResources;
             }
         }
 
@@ -128,6 +151,10 @@ namespace Azure.ResourceManager.Compute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualMachineScaleSetLifecycleHookEventProperties();

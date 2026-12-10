@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.Compute.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private VirtualMachineScaleSetPublicIPAddressConfigurationProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="VirtualMachineScaleSetPublicIPAddressConfiguration"/>. </summary>
         /// <param name="name"> The publicIP address configuration name. </param>
@@ -48,7 +50,22 @@ namespace Azure.ResourceManager.Compute.Models
         public string Name { get; set; }
 
         /// <summary> Describes a virtual machines scale set IP Configuration's PublicIPAddress configuration. </summary>
-        internal VirtualMachineScaleSetPublicIPAddressConfigurationProperties Properties { get; set; }
+        internal VirtualMachineScaleSetPublicIPAddressConfigurationProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.IPTags is not null && Optional.IsCollectionDefined(_flattenedProperties.IPTags))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Describes the public IP Sku. It can only be set with OrchestrationMode as Flexible. </summary>
         public ComputePublicIPAddressSku Sku { get; set; }
@@ -65,6 +82,10 @@ namespace Azure.ResourceManager.Compute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualMachineScaleSetPublicIPAddressConfigurationProperties();
@@ -82,6 +103,10 @@ namespace Azure.ResourceManager.Compute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualMachineScaleSetPublicIPAddressConfigurationProperties();
@@ -95,11 +120,8 @@ namespace Azure.ResourceManager.Compute.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VirtualMachineScaleSetPublicIPAddressConfigurationProperties();
-                }
-                return Properties.IPTags;
+                _flattenedProperties ??= new VirtualMachineScaleSetPublicIPAddressConfigurationProperties();
+                return _flattenedProperties.IPTags;
             }
         }
 
@@ -112,6 +134,10 @@ namespace Azure.ResourceManager.Compute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualMachineScaleSetPublicIPAddressConfigurationProperties();
@@ -129,6 +155,10 @@ namespace Azure.ResourceManager.Compute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualMachineScaleSetPublicIPAddressConfigurationProperties();
@@ -146,6 +176,10 @@ namespace Azure.ResourceManager.Compute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualMachineScaleSetPublicIPAddressConfigurationProperties();

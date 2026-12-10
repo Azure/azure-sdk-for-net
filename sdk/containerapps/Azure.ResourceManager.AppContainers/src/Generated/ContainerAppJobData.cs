@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.AppContainers
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private JobProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ContainerAppJobData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -44,7 +46,22 @@ namespace Azure.ResourceManager.AppContainers
 
         /// <summary> Container Apps Job resource specific properties. </summary>
         [WirePath("properties")]
-        internal JobProperties Properties { get; set; }
+        internal JobProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.OutboundIPAddresses is not null && Optional.IsCollectionDefined(_flattenedProperties.OutboundIPAddresses))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The managed service identities assigned to this resource. </summary>
         [WirePath("identity")]
@@ -80,6 +97,10 @@ namespace Azure.ResourceManager.AppContainers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new JobProperties();
@@ -98,6 +119,10 @@ namespace Azure.ResourceManager.AppContainers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new JobProperties();
@@ -116,6 +141,10 @@ namespace Azure.ResourceManager.AppContainers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new JobProperties();
@@ -134,6 +163,10 @@ namespace Azure.ResourceManager.AppContainers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new JobProperties();
@@ -148,11 +181,8 @@ namespace Azure.ResourceManager.AppContainers
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new JobProperties();
-                }
-                return Properties.OutboundIPAddresses;
+                _flattenedProperties ??= new JobProperties();
+                return _flattenedProperties.OutboundIPAddresses;
             }
         }
 

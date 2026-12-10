@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.AppContainers.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ExecutionStatus _flattenedDetailedStatus;
+        private bool _hasFlattenedDetailedStatus;
 
         /// <summary> Initializes a new instance of <see cref="JobExecutionProperties"/>. </summary>
         internal JobExecutionProperties()
@@ -61,7 +63,22 @@ namespace Azure.ResourceManager.AppContainers.Models
 
         /// <summary> Detailed status of the job execution. </summary>
         [WirePath("detailedStatus")]
-        internal ExecutionStatus DetailedStatus { get; }
+        internal ExecutionStatus DetailedStatus
+        {
+            get
+            {
+                if (_hasFlattenedDetailedStatus || _flattenedDetailedStatus is not null && _flattenedDetailedStatus.Replicas is not null && Optional.IsCollectionDefined(_flattenedDetailedStatus.Replicas))
+                {
+                    return _flattenedDetailedStatus;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedDetailedStatus = value;
+                _hasFlattenedDetailedStatus = value is not null;
+            }
+        }
 
         /// <summary> Reason for the current condition of job execution. </summary>
         [WirePath("reason")]
@@ -77,7 +94,8 @@ namespace Azure.ResourceManager.AppContainers.Models
         {
             get
             {
-                return DetailedStatus is null ? default : DetailedStatus.Replicas;
+                _flattenedDetailedStatus ??= new ExecutionStatus();
+                return _flattenedDetailedStatus.Replicas;
             }
         }
     }

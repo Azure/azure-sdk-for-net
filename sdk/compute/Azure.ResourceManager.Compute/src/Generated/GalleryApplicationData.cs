@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Compute
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private GalleryApplicationProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="GalleryApplicationData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.Compute
         }
 
         /// <summary> Describes the properties of a gallery Application Definition. </summary>
-        internal GalleryApplicationProperties Properties { get; set; }
+        internal GalleryApplicationProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.CustomActions is not null && Optional.IsCollectionDefined(_flattenedProperties.CustomActions))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The description of this gallery Application Definition resource. This property is updatable. </summary>
         public string Description
@@ -52,6 +69,10 @@ namespace Azure.ResourceManager.Compute
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new GalleryApplicationProperties();
@@ -69,6 +90,10 @@ namespace Azure.ResourceManager.Compute
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new GalleryApplicationProperties();
@@ -86,6 +111,10 @@ namespace Azure.ResourceManager.Compute
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new GalleryApplicationProperties();
@@ -103,6 +132,10 @@ namespace Azure.ResourceManager.Compute
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new GalleryApplicationProperties();
@@ -120,6 +153,10 @@ namespace Azure.ResourceManager.Compute
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new GalleryApplicationProperties();
@@ -139,6 +176,13 @@ namespace Azure.ResourceManager.Compute
             {
                 if (value.HasValue)
                 {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
+                if (value.HasValue)
+                {
                     if (Properties is null)
                     {
                         Properties = new GalleryApplicationProperties();
@@ -153,11 +197,8 @@ namespace Azure.ResourceManager.Compute
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new GalleryApplicationProperties();
-                }
-                return Properties.CustomActions;
+                _flattenedProperties ??= new GalleryApplicationProperties();
+                return _flattenedProperties.CustomActions;
             }
         }
     }

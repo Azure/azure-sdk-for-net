@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.Compute;
 
 namespace Azure.ResourceManager.Compute.Models
 {
@@ -16,6 +17,8 @@ namespace Azure.ResourceManager.Compute.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ApplicationProfile _flattenedApplicationProfile;
+        private bool _hasFlattenedApplicationProfile;
 
         /// <summary> Initializes a new instance of <see cref="VirtualMachineScaleSetVmProfile"/>. </summary>
         public VirtualMachineScaleSetVmProfile()
@@ -110,7 +113,22 @@ namespace Azure.ResourceManager.Compute.Models
         internal InterconnectBlockProfile InterconnectBlockProfile { get; set; }
 
         /// <summary> Specifies the gallery applications that should be made available to the VM/VMSS. </summary>
-        internal ApplicationProfile ApplicationProfile { get; set; }
+        internal ApplicationProfile ApplicationProfile
+        {
+            get
+            {
+                if (_hasFlattenedApplicationProfile || _flattenedApplicationProfile is not null && _flattenedApplicationProfile.GalleryApplications is not null && Optional.IsCollectionDefined(_flattenedApplicationProfile.GalleryApplications))
+                {
+                    return _flattenedApplicationProfile;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedApplicationProfile = value;
+                _hasFlattenedApplicationProfile = value is not null;
+            }
+        }
 
         /// <summary> Specifies the hardware profile related details of a scale set. Minimum api-version: 2021-11-01. </summary>
         public VirtualMachineScaleSetHardwareProfile HardwareProfile { get; set; }
@@ -180,11 +198,8 @@ namespace Azure.ResourceManager.Compute.Models
         {
             get
             {
-                if (ApplicationProfile is null)
-                {
-                    ApplicationProfile = new ApplicationProfile();
-                }
-                return ApplicationProfile.GalleryApplications;
+                _flattenedApplicationProfile ??= new ApplicationProfile();
+                return _flattenedApplicationProfile.GalleryApplications;
             }
         }
 

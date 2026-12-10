@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.Compute.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private Disallowed _flattenedDisallowed;
+        private bool _hasFlattenedDisallowed;
 
         /// <summary> Initializes a new instance of <see cref="SharedGalleryImageProperties"/>. </summary>
         /// <param name="osType"> This property allows you to specify the type of the OS that is included in the disk when creating a VM from a managed image. Possible values are: <b>Windows,</b> <b>Linux.</b>. </param>
@@ -79,7 +81,22 @@ namespace Azure.ResourceManager.Compute.Models
         public RecommendedMachineConfiguration Recommended { get; }
 
         /// <summary> Describes the disallowed disk types. </summary>
-        internal Disallowed Disallowed { get; }
+        internal Disallowed Disallowed
+        {
+            get
+            {
+                if (_hasFlattenedDisallowed || _flattenedDisallowed is not null && _flattenedDisallowed.DiskTypes is not null && Optional.IsCollectionDefined(_flattenedDisallowed.DiskTypes))
+                {
+                    return _flattenedDisallowed;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedDisallowed = value;
+                _hasFlattenedDisallowed = value is not null;
+            }
+        }
 
         /// <summary> The hypervisor generation of the Virtual Machine. Applicable to OS disks only. </summary>
         public HyperVGeneration? HyperVGeneration { get; }
@@ -107,7 +124,8 @@ namespace Azure.ResourceManager.Compute.Models
         {
             get
             {
-                return Disallowed is null ? default : Disallowed.DiskTypes;
+                _flattenedDisallowed ??= new Disallowed();
+                return _flattenedDisallowed.DiskTypes;
             }
         }
     }

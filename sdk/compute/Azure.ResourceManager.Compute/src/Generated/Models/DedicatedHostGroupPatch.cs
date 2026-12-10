@@ -14,6 +14,9 @@ namespace Azure.ResourceManager.Compute.Models
     /// <summary> Specifies information about the dedicated host group that the dedicated host should be assigned to. Only tags may be updated. </summary>
     public partial class DedicatedHostGroupPatch : ComputeResourcePatch
     {
+        private DedicatedHostGroupProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="DedicatedHostGroupPatch"/>. </summary>
         public DedicatedHostGroupPatch()
         {
@@ -32,7 +35,22 @@ namespace Azure.ResourceManager.Compute.Models
         }
 
         /// <summary> Dedicated Host Group Properties. </summary>
-        internal DedicatedHostGroupProperties Properties { get; set; }
+        internal DedicatedHostGroupProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.DedicatedHostResources is not null && Optional.IsCollectionDefined(_flattenedProperties.DedicatedHostResources) || _flattenedProperties.InstanceViewHosts is not null && Optional.IsCollectionDefined(_flattenedProperties.InstanceViewHosts)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Availability Zone to use for this host group. Only single zone is supported. The zone can be assigned only during creation. If not provided, the group supports all zones in the region. If provided, enforces each host in the group to be in the same zone. </summary>
         public IList<string> Zones { get; }
@@ -46,6 +64,13 @@ namespace Azure.ResourceManager.Compute.Models
             }
             set
             {
+                if (value.HasValue)
+                {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
                 if (value.HasValue)
                 {
                     if (Properties is null)
@@ -62,11 +87,8 @@ namespace Azure.ResourceManager.Compute.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DedicatedHostGroupProperties();
-                }
-                return Properties.DedicatedHostResources;
+                _flattenedProperties ??= new DedicatedHostGroupProperties();
+                return _flattenedProperties.DedicatedHostResources;
             }
         }
 
@@ -79,6 +101,10 @@ namespace Azure.ResourceManager.Compute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DedicatedHostGroupProperties();
@@ -96,6 +122,10 @@ namespace Azure.ResourceManager.Compute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DedicatedHostGroupProperties();

@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.AppContainers
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ContainerAppMaintenanceScheduledEntries _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ContainerAppMaintenanceConfigurationData"/>. </summary>
         public ContainerAppMaintenanceConfigurationData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.AppContainers
 
         /// <summary> The resource-specific properties for this resource. </summary>
         [WirePath("properties")]
-        internal ContainerAppMaintenanceScheduledEntries Properties { get; set; }
+        internal ContainerAppMaintenanceScheduledEntries Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.ScheduledEntries is not null && Optional.IsCollectionDefined(_flattenedProperties.ScheduledEntries))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> List of maintenance schedules for a managed environment. </summary>
         [WirePath("properties.scheduledEntries")]
@@ -47,11 +64,8 @@ namespace Azure.ResourceManager.AppContainers
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ContainerAppMaintenanceScheduledEntries();
-                }
-                return Properties.ScheduledEntries;
+                _flattenedProperties ??= new ContainerAppMaintenanceScheduledEntries();
+                return _flattenedProperties.ScheduledEntries;
             }
         }
     }

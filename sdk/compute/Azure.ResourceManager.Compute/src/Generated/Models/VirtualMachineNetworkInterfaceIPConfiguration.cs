@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.Compute.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private VirtualMachineNetworkInterfaceIPConfigurationProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="VirtualMachineNetworkInterfaceIPConfiguration"/>. </summary>
         /// <param name="name"> The IP configuration name. </param>
@@ -43,7 +45,22 @@ namespace Azure.ResourceManager.Compute.Models
         public string Name { get; set; }
 
         /// <summary> Describes a virtual machine network interface IP configuration properties. </summary>
-        internal VirtualMachineNetworkInterfaceIPConfigurationProperties Properties { get; set; }
+        internal VirtualMachineNetworkInterfaceIPConfigurationProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.ApplicationSecurityGroupResources is not null && Optional.IsCollectionDefined(_flattenedProperties.ApplicationSecurityGroupResources) || _flattenedProperties.ApplicationGatewayBackendAddressPoolResources is not null && Optional.IsCollectionDefined(_flattenedProperties.ApplicationGatewayBackendAddressPoolResources) || _flattenedProperties.LoadBalancerBackendAddressPoolResources is not null && Optional.IsCollectionDefined(_flattenedProperties.LoadBalancerBackendAddressPoolResources)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Specifies the primary network interface in case the virtual machine has more than 1 network interface. </summary>
         public bool? Primary
@@ -54,6 +71,10 @@ namespace Azure.ResourceManager.Compute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualMachineNetworkInterfaceIPConfigurationProperties();
@@ -71,6 +92,10 @@ namespace Azure.ResourceManager.Compute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualMachineNetworkInterfaceIPConfigurationProperties();
@@ -88,6 +113,10 @@ namespace Azure.ResourceManager.Compute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualMachineNetworkInterfaceIPConfigurationProperties();
@@ -105,6 +134,10 @@ namespace Azure.ResourceManager.Compute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualMachineNetworkInterfaceIPConfigurationProperties();
@@ -118,11 +151,8 @@ namespace Azure.ResourceManager.Compute.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VirtualMachineNetworkInterfaceIPConfigurationProperties();
-                }
-                return Properties.ApplicationSecurityGroupResources;
+                _flattenedProperties ??= new VirtualMachineNetworkInterfaceIPConfigurationProperties();
+                return _flattenedProperties.ApplicationSecurityGroupResources;
             }
         }
 
@@ -131,11 +161,8 @@ namespace Azure.ResourceManager.Compute.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VirtualMachineNetworkInterfaceIPConfigurationProperties();
-                }
-                return Properties.ApplicationGatewayBackendAddressPoolResources;
+                _flattenedProperties ??= new VirtualMachineNetworkInterfaceIPConfigurationProperties();
+                return _flattenedProperties.ApplicationGatewayBackendAddressPoolResources;
             }
         }
 
@@ -144,11 +171,8 @@ namespace Azure.ResourceManager.Compute.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VirtualMachineNetworkInterfaceIPConfigurationProperties();
-                }
-                return Properties.LoadBalancerBackendAddressPoolResources;
+                _flattenedProperties ??= new VirtualMachineNetworkInterfaceIPConfigurationProperties();
+                return _flattenedProperties.LoadBalancerBackendAddressPoolResources;
             }
         }
 
@@ -161,6 +185,10 @@ namespace Azure.ResourceManager.Compute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VirtualMachineNetworkInterfaceIPConfigurationProperties();

@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.ComputeBulkActions;
 
 namespace Azure.ResourceManager.ComputeBulkActions.Models
 {
@@ -16,6 +17,8 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ApplicationProfile _flattenedApplicationProfile;
+        private bool _hasFlattenedApplicationProfile;
 
         /// <summary> Initializes a new instance of <see cref="ComputeBulkActionsVirtualMachineProfile"/>. </summary>
         public ComputeBulkActionsVirtualMachineProfile()
@@ -92,7 +95,22 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         internal CapacityReservationProfile CapacityReservation { get; set; }
 
         /// <summary> Specifies the gallery applications that should be made available to the VM. </summary>
-        internal ApplicationProfile ApplicationProfile { get; set; }
+        internal ApplicationProfile ApplicationProfile
+        {
+            get
+            {
+                if (_hasFlattenedApplicationProfile || _flattenedApplicationProfile is not null && _flattenedApplicationProfile.GalleryApplications is not null && Optional.IsCollectionDefined(_flattenedApplicationProfile.GalleryApplications))
+                {
+                    return _flattenedApplicationProfile;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedApplicationProfile = value;
+                _hasFlattenedApplicationProfile = value is not null;
+            }
+        }
 
         /// <summary> Boot Diagnostics is a debugging feature which allows you to view Console Output and Screenshot to diagnose VM status. <b>NOTE</b>: If storageUri is being specified then ensure that the storage account is in the same region and subscription as the VM. You can easily view the output of your console log. Azure also enables you to see a screenshot of the VM from the hypervisor. </summary>
         public ComputeBulkActionsBootDiagnostics BootDiagnostics
@@ -133,11 +151,8 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         {
             get
             {
-                if (ApplicationProfile is null)
-                {
-                    ApplicationProfile = new ApplicationProfile();
-                }
-                return ApplicationProfile.GalleryApplications;
+                _flattenedApplicationProfile ??= new ApplicationProfile();
+                return _flattenedApplicationProfile.GalleryApplications;
             }
         }
     }

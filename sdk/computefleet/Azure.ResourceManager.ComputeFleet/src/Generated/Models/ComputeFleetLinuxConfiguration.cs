@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.ComputeFleet;
 
 namespace Azure.ResourceManager.ComputeFleet.Models
 {
@@ -19,6 +20,8 @@ namespace Azure.ResourceManager.ComputeFleet.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ComputeFleetSshConfiguration _flattenedSsh;
+        private bool _hasFlattenedSsh;
 
         /// <summary> Initializes a new instance of <see cref="ComputeFleetLinuxConfiguration"/>. </summary>
         public ComputeFleetLinuxConfiguration()
@@ -54,7 +57,22 @@ namespace Azure.ResourceManager.ComputeFleet.Models
         public bool? IsPasswordAuthenticationDisabled { get; set; }
 
         /// <summary> Specifies the ssh key configuration for a Linux OS. </summary>
-        internal ComputeFleetSshConfiguration Ssh { get; set; }
+        internal ComputeFleetSshConfiguration Ssh
+        {
+            get
+            {
+                if (_hasFlattenedSsh || _flattenedSsh is not null && _flattenedSsh.PublicKeys is not null && Optional.IsCollectionDefined(_flattenedSsh.PublicKeys))
+                {
+                    return _flattenedSsh;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedSsh = value;
+                _hasFlattenedSsh = value is not null;
+            }
+        }
 
         /// <summary>
         /// Indicates whether virtual machine agent should be provisioned on the virtual
@@ -78,11 +96,8 @@ namespace Azure.ResourceManager.ComputeFleet.Models
         {
             get
             {
-                if (Ssh is null)
-                {
-                    Ssh = new ComputeFleetSshConfiguration();
-                }
-                return Ssh.PublicKeys;
+                _flattenedSsh ??= new ComputeFleetSshConfiguration();
+                return _flattenedSsh.PublicKeys;
             }
         }
     }

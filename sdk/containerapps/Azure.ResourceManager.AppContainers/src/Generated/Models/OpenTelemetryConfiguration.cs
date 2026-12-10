@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.AppContainers.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private LogsConfiguration _flattenedLogsConfiguration;
+        private bool _hasFlattenedLogsConfiguration;
 
         /// <summary> Initializes a new instance of <see cref="OpenTelemetryConfiguration"/>. </summary>
         public OpenTelemetryConfiguration()
@@ -47,7 +49,22 @@ namespace Azure.ResourceManager.AppContainers.Models
 
         /// <summary> Open telemetry logs configuration. </summary>
         [WirePath("logsConfiguration")]
-        internal LogsConfiguration LogsConfiguration { get; set; }
+        internal LogsConfiguration LogsConfiguration
+        {
+            get
+            {
+                if (_hasFlattenedLogsConfiguration || _flattenedLogsConfiguration is not null && _flattenedLogsConfiguration.Destinations is not null && Optional.IsCollectionDefined(_flattenedLogsConfiguration.Destinations))
+                {
+                    return _flattenedLogsConfiguration;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedLogsConfiguration = value;
+                _hasFlattenedLogsConfiguration = value is not null;
+            }
+        }
 
         /// <summary> Open telemetry metrics configuration. </summary>
         [WirePath("metricsConfiguration")]
@@ -59,11 +76,8 @@ namespace Azure.ResourceManager.AppContainers.Models
         {
             get
             {
-                if (LogsConfiguration is null)
-                {
-                    LogsConfiguration = new LogsConfiguration();
-                }
-                return LogsConfiguration.Destinations;
+                _flattenedLogsConfiguration ??= new LogsConfiguration();
+                return _flattenedLogsConfiguration.Destinations;
             }
         }
     }

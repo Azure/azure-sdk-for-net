@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.AppContainers
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private SessionPoolProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SessionPoolData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -44,7 +46,22 @@ namespace Azure.ResourceManager.AppContainers
 
         /// <summary> Container App session pool resource specific properties. </summary>
         [WirePath("properties")]
-        internal SessionPoolProperties Properties { get; set; }
+        internal SessionPoolProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Secrets is not null && Optional.IsCollectionDefined(_flattenedProperties.Secrets) || _flattenedProperties.ManagedIdentitySettings is not null && Optional.IsCollectionDefined(_flattenedProperties.ManagedIdentitySettings)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The managed service identities assigned to this resource. </summary>
         [WirePath("identity")]
@@ -60,6 +77,10 @@ namespace Azure.ResourceManager.AppContainers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SessionPoolProperties();
@@ -78,6 +99,10 @@ namespace Azure.ResourceManager.AppContainers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SessionPoolProperties();
@@ -96,6 +121,10 @@ namespace Azure.ResourceManager.AppContainers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SessionPoolProperties();
@@ -124,6 +153,10 @@ namespace Azure.ResourceManager.AppContainers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SessionPoolProperties();
@@ -138,11 +171,8 @@ namespace Azure.ResourceManager.AppContainers
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SessionPoolProperties();
-                }
-                return Properties.Secrets;
+                _flattenedProperties ??= new SessionPoolProperties();
+                return _flattenedProperties.Secrets;
             }
         }
 
@@ -156,6 +186,10 @@ namespace Azure.ResourceManager.AppContainers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SessionPoolProperties();
@@ -190,11 +224,8 @@ namespace Azure.ResourceManager.AppContainers
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SessionPoolProperties();
-                }
-                return Properties.ManagedIdentitySettings;
+                _flattenedProperties ??= new SessionPoolProperties();
+                return _flattenedProperties.ManagedIdentitySettings;
             }
         }
 
@@ -208,6 +239,10 @@ namespace Azure.ResourceManager.AppContainers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SessionPoolProperties();
@@ -226,6 +261,10 @@ namespace Azure.ResourceManager.AppContainers
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SessionPoolProperties();

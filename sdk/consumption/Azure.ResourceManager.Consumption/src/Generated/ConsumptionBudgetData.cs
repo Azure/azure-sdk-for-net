@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.Consumption
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private BudgetProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ConsumptionBudgetData"/>. </summary>
         public ConsumptionBudgetData()
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.Consumption
         }
 
         /// <summary> The properties of the budget. </summary>
-        internal BudgetProperties Properties { get; set; }
+        internal BudgetProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Notifications is not null && Optional.IsCollectionDefined(_flattenedProperties.Notifications))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> eTag of the resource. To handle concurrent update scenario, this field will be used to determine whether the user is updating the latest version or not. </summary>
         public ETag? ETag { get; set; }
@@ -55,6 +72,10 @@ namespace Azure.ResourceManager.Consumption
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BudgetProperties();
@@ -72,6 +93,10 @@ namespace Azure.ResourceManager.Consumption
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BudgetProperties();
@@ -89,6 +114,10 @@ namespace Azure.ResourceManager.Consumption
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BudgetProperties();
@@ -106,6 +135,10 @@ namespace Azure.ResourceManager.Consumption
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BudgetProperties();
@@ -123,6 +156,10 @@ namespace Azure.ResourceManager.Consumption
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BudgetProperties();
@@ -145,11 +182,8 @@ namespace Azure.ResourceManager.Consumption
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new BudgetProperties();
-                }
-                return Properties.Notifications;
+                _flattenedProperties ??= new BudgetProperties();
+                return _flattenedProperties.Notifications;
             }
         }
 

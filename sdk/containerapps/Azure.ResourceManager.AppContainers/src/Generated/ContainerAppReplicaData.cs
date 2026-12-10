@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.AppContainers
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ReplicaProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ContainerAppReplicaData"/>. </summary>
         public ContainerAppReplicaData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.AppContainers
 
         /// <summary> Replica resource specific properties. </summary>
         [WirePath("properties")]
-        internal ReplicaProperties Properties { get; set; }
+        internal ReplicaProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Containers is not null && Optional.IsCollectionDefined(_flattenedProperties.Containers) || _flattenedProperties.InitContainers is not null && Optional.IsCollectionDefined(_flattenedProperties.InitContainers)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Timestamp describing when the pod was created by controller. </summary>
         [WirePath("properties.createdTime")]
@@ -77,11 +94,8 @@ namespace Azure.ResourceManager.AppContainers
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ReplicaProperties();
-                }
-                return Properties.Containers;
+                _flattenedProperties ??= new ReplicaProperties();
+                return _flattenedProperties.Containers;
             }
         }
 
@@ -91,11 +105,8 @@ namespace Azure.ResourceManager.AppContainers
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ReplicaProperties();
-                }
-                return Properties.InitContainers;
+                _flattenedProperties ??= new ReplicaProperties();
+                return _flattenedProperties.InitContainers;
             }
         }
     }

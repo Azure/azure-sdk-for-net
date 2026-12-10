@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.ComputeFleet.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AdditionalLocationsProfile _flattenedAdditionalLocationsProfile;
+        private bool _hasFlattenedAdditionalLocationsProfile;
 
         /// <summary> Initializes a new instance of <see cref="ComputeFleetProperties"/>. </summary>
         /// <param name="vmSizesProfile"> List of VM sizes supported for Compute Fleet. </param>
@@ -82,7 +84,22 @@ namespace Azure.ResourceManager.ComputeFleet.Models
         public ComputeFleetVmAttributes VmAttributes { get; set; }
 
         /// <summary> Represents the configuration for additional locations where Fleet resources may be deployed. </summary>
-        internal AdditionalLocationsProfile AdditionalLocationsProfile { get; set; }
+        internal AdditionalLocationsProfile AdditionalLocationsProfile
+        {
+            get
+            {
+                if (_hasFlattenedAdditionalLocationsProfile || _flattenedAdditionalLocationsProfile is not null && _flattenedAdditionalLocationsProfile.LocationProfiles is not null && Optional.IsCollectionDefined(_flattenedAdditionalLocationsProfile.LocationProfiles))
+                {
+                    return _flattenedAdditionalLocationsProfile;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedAdditionalLocationsProfile = value;
+                _hasFlattenedAdditionalLocationsProfile = value is not null;
+            }
+        }
 
         /// <summary> Compute Profile to use for running user's workloads. </summary>
         public ComputeFleetComputeProfile ComputeProfile { get; set; }

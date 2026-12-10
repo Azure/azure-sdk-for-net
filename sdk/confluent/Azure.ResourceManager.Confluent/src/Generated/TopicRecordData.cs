@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Confluent
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private TopicProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="TopicRecordData"/>. </summary>
         public TopicRecordData()
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.Confluent
         }
 
         /// <summary> Topic Properties. </summary>
-        internal TopicProperties Properties { get; set; }
+        internal TopicProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.InputConfigs is not null && Optional.IsCollectionDefined(_flattenedProperties.InputConfigs))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Type of topic. </summary>
         public string Kind
@@ -49,6 +66,10 @@ namespace Azure.ResourceManager.Confluent
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new TopicProperties();
@@ -66,6 +87,10 @@ namespace Azure.ResourceManager.Confluent
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new TopicProperties();
@@ -83,6 +108,10 @@ namespace Azure.ResourceManager.Confluent
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new TopicProperties();
@@ -96,11 +125,8 @@ namespace Azure.ResourceManager.Confluent
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new TopicProperties();
-                }
-                return Properties.InputConfigs;
+                _flattenedProperties ??= new TopicProperties();
+                return _flattenedProperties.InputConfigs;
             }
         }
 
@@ -113,6 +139,10 @@ namespace Azure.ResourceManager.Confluent
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new TopicProperties();
@@ -130,6 +160,10 @@ namespace Azure.ResourceManager.Confluent
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new TopicProperties();
@@ -147,6 +181,10 @@ namespace Azure.ResourceManager.Confluent
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new TopicProperties();
@@ -164,6 +202,10 @@ namespace Azure.ResourceManager.Confluent
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new TopicProperties();
@@ -181,6 +223,10 @@ namespace Azure.ResourceManager.Confluent
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new TopicProperties();

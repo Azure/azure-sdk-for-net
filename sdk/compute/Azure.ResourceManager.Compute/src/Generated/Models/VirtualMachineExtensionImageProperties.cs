@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.Compute.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ExtensionFeatureMetadata _flattenedExtensionFeatureMetadata;
+        private bool _hasFlattenedExtensionFeatureMetadata;
 
         /// <summary> Initializes a new instance of <see cref="VirtualMachineExtensionImageProperties"/>. </summary>
         /// <param name="operatingSystem"> The operating system this extension supports. </param>
@@ -88,14 +90,30 @@ namespace Azure.ResourceManager.Compute.Models
         public RunProfile? RunProfile { get; }
 
         /// <summary> Additional metadata about extension features, including compliance and capability tags. </summary>
-        internal ExtensionFeatureMetadata ExtensionFeatureMetadata { get; }
+        internal ExtensionFeatureMetadata ExtensionFeatureMetadata
+        {
+            get
+            {
+                if (_hasFlattenedExtensionFeatureMetadata || _flattenedExtensionFeatureMetadata is not null && _flattenedExtensionFeatureMetadata.ExtensionFeatureTags is not null && Optional.IsCollectionDefined(_flattenedExtensionFeatureMetadata.ExtensionFeatureTags))
+                {
+                    return _flattenedExtensionFeatureMetadata;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedExtensionFeatureMetadata = value;
+                _hasFlattenedExtensionFeatureMetadata = value is not null;
+            }
+        }
 
         /// <summary> List of additional metadata properties (e.g., compliance flags, supported features). </summary>
         public IList<ExtensionFeatureTag> ExtensionFeatureTags
         {
             get
             {
-                return ExtensionFeatureMetadata is null ? default : ExtensionFeatureMetadata.ExtensionFeatureTags;
+                _flattenedExtensionFeatureMetadata ??= new ExtensionFeatureMetadata();
+                return _flattenedExtensionFeatureMetadata.ExtensionFeatureTags;
             }
         }
     }

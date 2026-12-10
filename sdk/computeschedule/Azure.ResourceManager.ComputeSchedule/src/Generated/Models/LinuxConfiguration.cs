@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.ComputeSchedule;
 
 namespace Azure.ResourceManager.ComputeSchedule.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private SshConfiguration _flattenedSsh;
+        private bool _hasFlattenedSsh;
 
         /// <summary> Initializes a new instance of <see cref="LinuxConfiguration"/>. </summary>
         public LinuxConfiguration()
@@ -42,7 +45,22 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         public bool? IsPasswordAuthenticationDisabled { get; set; }
 
         /// <summary> Specifies the ssh key configuration for a Linux OS. </summary>
-        internal SshConfiguration Ssh { get; set; }
+        internal SshConfiguration Ssh
+        {
+            get
+            {
+                if (_hasFlattenedSsh || _flattenedSsh is not null && _flattenedSsh.PublicKeys is not null && Optional.IsCollectionDefined(_flattenedSsh.PublicKeys))
+                {
+                    return _flattenedSsh;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedSsh = value;
+                _hasFlattenedSsh = value is not null;
+            }
+        }
 
         /// <summary> Indicates whether virtual machine agent should be provisioned on the virtual machine. When this property is not specified in the request body, default behavior is to set it to true. This will ensure that VM Agent is installed on the VM so that extensions can be added to the VM later. </summary>
         public bool? ProvisionVmAgent { get; set; }
@@ -58,11 +76,8 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         {
             get
             {
-                if (Ssh is null)
-                {
-                    Ssh = new SshConfiguration();
-                }
-                return Ssh.PublicKeys;
+                _flattenedSsh ??= new SshConfiguration();
+                return _flattenedSsh.PublicKeys;
             }
         }
     }

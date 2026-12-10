@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.Compute.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ResourceSharingProfile _flattenedSharingProfile;
+        private bool _hasFlattenedSharingProfile;
 
         /// <summary> Initializes a new instance of <see cref="CapacityReservationGroupProperties"/>. </summary>
         public CapacityReservationGroupProperties()
@@ -51,7 +53,22 @@ namespace Azure.ResourceManager.Compute.Models
         public CapacityReservationGroupInstanceView InstanceView { get; }
 
         /// <summary> Specifies the settings to enable sharing across subscriptions for the capacity reservation group resource. The capacity reservation group resource can be shared only across subscriptions belonging to the same Microsoft Entra ID tenant. Sharing across tenants is not supported. Block capacity reservation does not support sharing across subscriptions. <b>Note:</b> Minimum api-version: 2023-09-01. Please refer to https://aka.ms/computereservationsharing for more details. </summary>
-        internal ResourceSharingProfile SharingProfile { get; set; }
+        internal ResourceSharingProfile SharingProfile
+        {
+            get
+            {
+                if (_hasFlattenedSharingProfile || _flattenedSharingProfile is not null && _flattenedSharingProfile.SharingSubscriptionResources is not null && Optional.IsCollectionDefined(_flattenedSharingProfile.SharingSubscriptionResources))
+                {
+                    return _flattenedSharingProfile;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedSharingProfile = value;
+                _hasFlattenedSharingProfile = value is not null;
+            }
+        }
 
         /// <summary> Indicates the type of capacity reservation. Allowed values are 'Block' for block capacity reservations that enable a VM to consume capacity only from this capacity block when it is associated using a capacity reservation group, 'Targeted' for reservations that enable a VM to consume capacity from an explicitly associated capacity reservation group and fall back to the publicly available capacity if the reservation is full, and 'Open' for reservations that a VM consumes when it is eligible from an implicitly associated capacity reservation group with the matching VM size and zone without associating that capacity reservation group and fall back to the publicly available capacity if the reservation is full. The reservation type is immutable and cannot be changed after the capacity reservation group is created. </summary>
         public CapacityReservationType? ReservationType { get; set; }
@@ -61,11 +78,8 @@ namespace Azure.ResourceManager.Compute.Models
         {
             get
             {
-                if (SharingProfile is null)
-                {
-                    SharingProfile = new ResourceSharingProfile();
-                }
-                return SharingProfile.SharingSubscriptionResources;
+                _flattenedSharingProfile ??= new ResourceSharingProfile();
+                return _flattenedSharingProfile.SharingSubscriptionResources;
             }
         }
     }

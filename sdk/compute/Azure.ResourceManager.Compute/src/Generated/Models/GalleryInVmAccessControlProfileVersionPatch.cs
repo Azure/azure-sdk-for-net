@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Compute.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private GalleryInVmAccessControlProfileVersionProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="GalleryInVmAccessControlProfileVersionPatch"/>. </summary>
         public GalleryInVmAccessControlProfileVersionPatch()
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.Compute.Models
         }
 
         /// <summary> Describes the properties of an inVMAccessControlProfile version. </summary>
-        internal GalleryInVmAccessControlProfileVersionProperties Properties { get; set; }
+        internal GalleryInVmAccessControlProfileVersionProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.TargetLocations is not null && Optional.IsCollectionDefined(_flattenedProperties.TargetLocations))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Resource tags. </summary>
         public IDictionary<string, string> Tags { get; }
@@ -51,11 +68,8 @@ namespace Azure.ResourceManager.Compute.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new GalleryInVmAccessControlProfileVersionProperties();
-                }
-                return Properties.TargetLocations;
+                _flattenedProperties ??= new GalleryInVmAccessControlProfileVersionProperties();
+                return _flattenedProperties.TargetLocations;
             }
         }
 
@@ -68,6 +82,10 @@ namespace Azure.ResourceManager.Compute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new GalleryInVmAccessControlProfileVersionProperties();
@@ -114,6 +132,13 @@ namespace Azure.ResourceManager.Compute.Models
             {
                 if (value.HasValue)
                 {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
+                if (value.HasValue)
+                {
                     if (Properties is null)
                     {
                         Properties = new GalleryInVmAccessControlProfileVersionProperties();
@@ -134,6 +159,13 @@ namespace Azure.ResourceManager.Compute.Models
             {
                 if (value.HasValue)
                 {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
+                if (value.HasValue)
+                {
                     if (Properties is null)
                     {
                         Properties = new GalleryInVmAccessControlProfileVersionProperties();
@@ -152,6 +184,10 @@ namespace Azure.ResourceManager.Compute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new GalleryInVmAccessControlProfileVersionProperties();

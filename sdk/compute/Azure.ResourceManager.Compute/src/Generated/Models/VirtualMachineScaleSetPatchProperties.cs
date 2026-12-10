@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.Compute;
 
 namespace Azure.ResourceManager.Compute.Models
 {
@@ -16,6 +17,8 @@ namespace Azure.ResourceManager.Compute.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private LifecycleHooksProfile _flattenedLifecycleHooksProfile;
+        private bool _hasFlattenedLifecycleHooksProfile;
 
         /// <summary> Initializes a new instance of <see cref="VirtualMachineScaleSetPatchProperties"/>. </summary>
         public VirtualMachineScaleSetPatchProperties()
@@ -102,7 +105,22 @@ namespace Azure.ResourceManager.Compute.Models
         public ComputeSkuProfile SkuProfile { get; set; }
 
         /// <summary> Specifies the lifecycle hooks profile for the virtual machine scale set. </summary>
-        internal LifecycleHooksProfile LifecycleHooksProfile { get; set; }
+        internal LifecycleHooksProfile LifecycleHooksProfile
+        {
+            get
+            {
+                if (_hasFlattenedLifecycleHooksProfile || _flattenedLifecycleHooksProfile is not null && _flattenedLifecycleHooksProfile.LifecycleHooks is not null && Optional.IsCollectionDefined(_flattenedLifecycleHooksProfile.LifecycleHooks))
+                {
+                    return _flattenedLifecycleHooksProfile;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedLifecycleHooksProfile = value;
+                _hasFlattenedLifecycleHooksProfile = value is not null;
+            }
+        }
 
         /// <summary> Resource Id. </summary>
         public virtual ResourceIdentifier ProximityPlacementGroupId
@@ -122,11 +140,8 @@ namespace Azure.ResourceManager.Compute.Models
         {
             get
             {
-                if (LifecycleHooksProfile is null)
-                {
-                    LifecycleHooksProfile = new LifecycleHooksProfile();
-                }
-                return LifecycleHooksProfile.LifecycleHooks;
+                _flattenedLifecycleHooksProfile ??= new LifecycleHooksProfile();
+                return _flattenedLifecycleHooksProfile.LifecycleHooks;
             }
         }
     }

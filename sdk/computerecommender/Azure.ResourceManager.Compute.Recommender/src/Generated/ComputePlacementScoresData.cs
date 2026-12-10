@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Compute.Recommender
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ComputeRecommenderPlacementScoresProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ComputePlacementScoresData"/>. </summary>
         internal ComputePlacementScoresData()
@@ -38,6 +40,21 @@ namespace Azure.ResourceManager.Compute.Recommender
         }
 
         /// <summary> Contains additional properties of a placement scores resource. </summary>
-        internal ComputeRecommenderPlacementScoresProperties Properties { get; }
+        internal ComputeRecommenderPlacementScoresProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.ComputeRecommenderDiagnosticSupportedResourceTypes is not null && Optional.IsCollectionDefined(_flattenedProperties.ComputeRecommenderDiagnosticSupportedResourceTypes))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
     }
 }
