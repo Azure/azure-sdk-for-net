@@ -9,6 +9,7 @@ using System;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure.Core;
+using Azure.ResourceManager.ApiCenter;
 
 namespace Azure.ResourceManager.ApiCenter.Models
 {
@@ -17,6 +18,8 @@ namespace Azure.ResourceManager.ApiCenter.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ApiCenterDeploymentServer _flattenedServer;
+        private bool _hasFlattenedServer;
 
         /// <summary> Initializes a new instance of <see cref="ApiCenterDeploymentProperties"/>. </summary>
         public ApiCenterDeploymentProperties()
@@ -60,7 +63,22 @@ namespace Azure.ResourceManager.ApiCenter.Models
         public ApiCenterDeploymentState? State { get; set; }
 
         /// <summary> The deployment server. </summary>
-        internal ApiCenterDeploymentServer Server { get; set; }
+        internal ApiCenterDeploymentServer Server
+        {
+            get
+            {
+                if (_hasFlattenedServer || _flattenedServer is not null && _flattenedServer.RuntimeUri is not null && Optional.IsCollectionDefined(_flattenedServer.RuntimeUri))
+                {
+                    return _flattenedServer;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedServer = value;
+                _hasFlattenedServer = value is not null;
+            }
+        }
 
         /// <summary>
         /// The custom metadata defined for API catalog entities.
@@ -95,11 +113,8 @@ namespace Azure.ResourceManager.ApiCenter.Models
         {
             get
             {
-                if (Server is null)
-                {
-                    Server = new ApiCenterDeploymentServer();
-                }
-                return Server.RuntimeUri;
+                _flattenedServer ??= new ApiCenterDeploymentServer();
+                return _flattenedServer.RuntimeUri;
             }
         }
     }

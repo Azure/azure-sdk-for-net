@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.ApiManagement.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private PortalConfigCorsProperties _flattenedCors;
+        private bool _hasFlattenedCors;
 
         /// <summary> Initializes a new instance of <see cref="PortalConfigProperties"/>. </summary>
         public PortalConfigProperties()
@@ -59,7 +61,22 @@ namespace Azure.ResourceManager.ApiManagement.Models
 
         /// <summary> The developer portal Cross-Origin Resource Sharing (CORS) settings. </summary>
         [WirePath("cors")]
-        internal PortalConfigCorsProperties Cors { get; set; }
+        internal PortalConfigCorsProperties Cors
+        {
+            get
+            {
+                if (_hasFlattenedCors || _flattenedCors is not null && _flattenedCors.AllowedOrigins is not null && Optional.IsCollectionDefined(_flattenedCors.AllowedOrigins))
+                {
+                    return _flattenedCors;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedCors = value;
+                _hasFlattenedCors = value is not null;
+            }
+        }
 
         /// <summary> The developer portal Content Security Policy (CSP) settings. </summary>
         [WirePath("csp")]
@@ -107,11 +124,8 @@ namespace Azure.ResourceManager.ApiManagement.Models
         {
             get
             {
-                if (Cors is null)
-                {
-                    Cors = new PortalConfigCorsProperties();
-                }
-                return Cors.AllowedOrigins;
+                _flattenedCors ??= new PortalConfigCorsProperties();
+                return _flattenedCors.AllowedOrigins;
             }
         }
     }

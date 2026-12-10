@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.ApiManagement.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private BackendUpdateParameterProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ApiManagementBackendPatch"/>. </summary>
         public ApiManagementBackendPatch()
@@ -33,7 +35,22 @@ namespace Azure.ResourceManager.ApiManagement.Models
 
         /// <summary> Backend entity update contract properties. </summary>
         [WirePath("properties")]
-        internal BackendUpdateParameterProperties Properties { get; set; }
+        internal BackendUpdateParameterProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.CircuitBreakerRules is not null && Optional.IsCollectionDefined(_flattenedProperties.CircuitBreakerRules) || _flattenedProperties.PoolServices is not null && Optional.IsCollectionDefined(_flattenedProperties.PoolServices)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Backend Title. </summary>
         [WirePath("properties.title")]
@@ -45,6 +62,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BackendUpdateParameterProperties();
@@ -63,6 +84,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BackendUpdateParameterProperties();
@@ -81,6 +106,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BackendUpdateParameterProperties();
@@ -99,6 +128,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BackendUpdateParameterProperties();
@@ -117,6 +150,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BackendUpdateParameterProperties();
@@ -135,6 +172,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BackendUpdateParameterProperties();
@@ -153,6 +194,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BackendUpdateParameterProperties();
@@ -171,6 +216,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BackendUpdateParameterProperties();
@@ -189,6 +238,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BackendUpdateParameterProperties();
@@ -203,11 +256,8 @@ namespace Azure.ResourceManager.ApiManagement.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new BackendUpdateParameterProperties();
-                }
-                return Properties.CircuitBreakerRules;
+                _flattenedProperties ??= new BackendUpdateParameterProperties();
+                return _flattenedProperties.CircuitBreakerRules;
             }
         }
 
@@ -217,11 +267,8 @@ namespace Azure.ResourceManager.ApiManagement.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new BackendUpdateParameterProperties();
-                }
-                return Properties.PoolServices;
+                _flattenedProperties ??= new BackendUpdateParameterProperties();
+                return _flattenedProperties.PoolServices;
             }
         }
 
@@ -235,6 +282,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BackendUpdateParameterProperties();
@@ -253,6 +304,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BackendUpdateParameterProperties();
@@ -271,6 +326,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BackendUpdateParameterProperties();
@@ -289,6 +348,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BackendUpdateParameterProperties();

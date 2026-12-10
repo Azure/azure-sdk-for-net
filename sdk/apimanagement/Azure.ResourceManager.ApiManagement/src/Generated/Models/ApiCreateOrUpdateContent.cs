@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.ApiManagement.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ApiCreateOrUpdateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ApiCreateOrUpdateContent"/>. </summary>
         public ApiCreateOrUpdateContent()
@@ -34,7 +36,22 @@ namespace Azure.ResourceManager.ApiManagement.Models
 
         /// <summary> API entity create of update properties. </summary>
         [WirePath("properties")]
-        internal ApiCreateOrUpdateProperties Properties { get; set; }
+        internal ApiCreateOrUpdateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Protocols is not null && Optional.IsCollectionDefined(_flattenedProperties.Protocols))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Description of the API. May include HTML formatting tags. </summary>
         [WirePath("properties.description")]
@@ -46,6 +63,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApiCreateOrUpdateProperties();
@@ -64,6 +85,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApiCreateOrUpdateProperties();
@@ -82,6 +107,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApiCreateOrUpdateProperties();
@@ -100,6 +129,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApiCreateOrUpdateProperties();
@@ -118,6 +151,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApiCreateOrUpdateProperties();
@@ -136,6 +173,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApiCreateOrUpdateProperties();
@@ -154,6 +195,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApiCreateOrUpdateProperties();
@@ -182,6 +227,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApiCreateOrUpdateProperties();
@@ -200,6 +249,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApiCreateOrUpdateProperties();
@@ -218,6 +271,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApiCreateOrUpdateProperties();
@@ -236,6 +293,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApiCreateOrUpdateProperties();
@@ -254,6 +315,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApiCreateOrUpdateProperties();
@@ -272,6 +337,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApiCreateOrUpdateProperties();
@@ -290,6 +359,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApiCreateOrUpdateProperties();
@@ -308,6 +381,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApiCreateOrUpdateProperties();
@@ -326,6 +403,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApiCreateOrUpdateProperties();
@@ -344,6 +425,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApiCreateOrUpdateProperties();
@@ -362,6 +447,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApiCreateOrUpdateProperties();
@@ -380,6 +469,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApiCreateOrUpdateProperties();
@@ -394,11 +487,8 @@ namespace Azure.ResourceManager.ApiManagement.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ApiCreateOrUpdateProperties();
-                }
-                return Properties.Protocols;
+                _flattenedProperties ??= new ApiCreateOrUpdateProperties();
+                return _flattenedProperties.Protocols;
             }
         }
 
@@ -412,6 +502,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApiCreateOrUpdateProperties();
@@ -440,6 +534,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApiCreateOrUpdateProperties();
@@ -458,6 +556,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApiCreateOrUpdateProperties();
@@ -476,6 +578,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApiCreateOrUpdateProperties();
@@ -501,6 +607,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApiCreateOrUpdateProperties();
@@ -519,6 +629,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApiCreateOrUpdateProperties();

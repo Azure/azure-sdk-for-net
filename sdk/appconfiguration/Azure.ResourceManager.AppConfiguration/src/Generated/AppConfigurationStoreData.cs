@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.AppConfiguration
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ConfigurationStoreProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="AppConfigurationStoreData"/>. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -40,7 +42,22 @@ namespace Azure.ResourceManager.AppConfiguration
 
         /// <summary> The properties of a configuration store. </summary>
         [WirePath("properties")]
-        internal ConfigurationStoreProperties Properties { get; set; }
+        internal ConfigurationStoreProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.PrivateEndpointConnections is not null && Optional.IsCollectionDefined(_flattenedProperties.PrivateEndpointConnections) || _flattenedProperties.ManagedOnBehalfOfMoboBrokerResources is not null && Optional.IsCollectionDefined(_flattenedProperties.ManagedOnBehalfOfMoboBrokerResources)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The managed identity information, if configured. </summary>
         [WirePath("identity")]
@@ -86,11 +103,8 @@ namespace Azure.ResourceManager.AppConfiguration
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ConfigurationStoreProperties();
-                }
-                return Properties.PrivateEndpointConnections;
+                _flattenedProperties ??= new ConfigurationStoreProperties();
+                return _flattenedProperties.PrivateEndpointConnections;
             }
         }
 
@@ -104,6 +118,10 @@ namespace Azure.ResourceManager.AppConfiguration
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ConfigurationStoreProperties();
@@ -122,6 +140,10 @@ namespace Azure.ResourceManager.AppConfiguration
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ConfigurationStoreProperties();
@@ -140,6 +162,10 @@ namespace Azure.ResourceManager.AppConfiguration
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ConfigurationStoreProperties();
@@ -158,6 +184,10 @@ namespace Azure.ResourceManager.AppConfiguration
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ConfigurationStoreProperties();
@@ -176,6 +206,10 @@ namespace Azure.ResourceManager.AppConfiguration
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ConfigurationStoreProperties();
@@ -194,6 +228,10 @@ namespace Azure.ResourceManager.AppConfiguration
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ConfigurationStoreProperties();
@@ -212,6 +250,10 @@ namespace Azure.ResourceManager.AppConfiguration
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ConfigurationStoreProperties();
@@ -230,6 +272,10 @@ namespace Azure.ResourceManager.AppConfiguration
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ConfigurationStoreProperties();
@@ -248,6 +294,10 @@ namespace Azure.ResourceManager.AppConfiguration
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ConfigurationStoreProperties();
@@ -262,11 +312,8 @@ namespace Azure.ResourceManager.AppConfiguration
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ConfigurationStoreProperties();
-                }
-                return Properties.ManagedOnBehalfOfMoboBrokerResources;
+                _flattenedProperties ??= new ConfigurationStoreProperties();
+                return _flattenedProperties.ManagedOnBehalfOfMoboBrokerResources;
             }
         }
 
@@ -280,6 +327,10 @@ namespace Azure.ResourceManager.AppConfiguration
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ConfigurationStoreProperties();

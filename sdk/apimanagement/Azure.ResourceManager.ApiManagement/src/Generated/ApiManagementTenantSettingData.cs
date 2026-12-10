@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.ApiManagement
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private TenantSettingsContractProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ApiManagementTenantSettingData"/>. </summary>
         public ApiManagementTenantSettingData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.ApiManagement
 
         /// <summary> TenantSettings entity contract properties. </summary>
         [WirePath("properties")]
-        internal TenantSettingsContractProperties Properties { get; set; }
+        internal TenantSettingsContractProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Settings is not null && Optional.IsCollectionDefined(_flattenedProperties.Settings))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Tenant settings. </summary>
         [WirePath("properties.settings")]
@@ -47,11 +64,8 @@ namespace Azure.ResourceManager.ApiManagement
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new TenantSettingsContractProperties();
-                }
-                return Properties.Settings;
+                _flattenedProperties ??= new TenantSettingsContractProperties();
+                return _flattenedProperties.Settings;
             }
         }
     }

@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.ApiManagement.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private LoggerUpdateParameters _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ApiManagementLoggerPatch"/>. </summary>
         public ApiManagementLoggerPatch()
@@ -33,7 +35,22 @@ namespace Azure.ResourceManager.ApiManagement.Models
 
         /// <summary> Logger entity update contract properties. </summary>
         [WirePath("properties")]
-        internal LoggerUpdateParameters Properties { get; set; }
+        internal LoggerUpdateParameters Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Credentials is not null && Optional.IsCollectionDefined(_flattenedProperties.Credentials))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Logger type. </summary>
         [WirePath("properties.loggerType")]
@@ -45,6 +62,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new LoggerUpdateParameters();
@@ -63,6 +84,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new LoggerUpdateParameters();
@@ -77,11 +102,8 @@ namespace Azure.ResourceManager.ApiManagement.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new LoggerUpdateParameters();
-                }
-                return Properties.Credentials;
+                _flattenedProperties ??= new LoggerUpdateParameters();
+                return _flattenedProperties.Credentials;
             }
         }
 
@@ -95,6 +117,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new LoggerUpdateParameters();

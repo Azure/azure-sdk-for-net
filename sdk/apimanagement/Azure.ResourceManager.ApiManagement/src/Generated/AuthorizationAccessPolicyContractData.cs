@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.ApiManagement
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AuthorizationAccessPolicyContractProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="AuthorizationAccessPolicyContractData"/>. </summary>
         public AuthorizationAccessPolicyContractData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.ApiManagement
 
         /// <summary> Properties of the Authorization Contract. </summary>
         [WirePath("properties")]
-        internal AuthorizationAccessPolicyContractProperties Properties { get; set; }
+        internal AuthorizationAccessPolicyContractProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.AppIds is not null && Optional.IsCollectionDefined(_flattenedProperties.AppIds))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The allowed Azure Active Directory Application IDs. </summary>
         [WirePath("properties.appIds")]
@@ -47,11 +64,8 @@ namespace Azure.ResourceManager.ApiManagement
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AuthorizationAccessPolicyContractProperties();
-                }
-                return Properties.AppIds;
+                _flattenedProperties ??= new AuthorizationAccessPolicyContractProperties();
+                return _flattenedProperties.AppIds;
             }
         }
 
@@ -65,6 +79,10 @@ namespace Azure.ResourceManager.ApiManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AuthorizationAccessPolicyContractProperties();
@@ -83,6 +101,10 @@ namespace Azure.ResourceManager.ApiManagement
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AuthorizationAccessPolicyContractProperties();

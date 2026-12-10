@@ -16,6 +16,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private BackendCircuitBreaker _flattenedCircuitBreaker;
+        private bool _hasFlattenedCircuitBreaker;
+        private BackendBaseParametersPool _flattenedPool;
+        private bool _hasFlattenedPool;
 
         /// <summary> Initializes a new instance of <see cref="BackendBaseParameters"/>. </summary>
         public BackendBaseParameters()
@@ -81,7 +85,22 @@ namespace Azure.ResourceManager.ApiManagement.Models
 
         /// <summary> Backend Circuit Breaker Configuration. </summary>
         [WirePath("circuitBreaker")]
-        internal BackendCircuitBreaker CircuitBreaker { get; set; }
+        internal BackendCircuitBreaker CircuitBreaker
+        {
+            get
+            {
+                if (_hasFlattenedCircuitBreaker || _flattenedCircuitBreaker is not null && _flattenedCircuitBreaker.Rules is not null && Optional.IsCollectionDefined(_flattenedCircuitBreaker.Rules))
+                {
+                    return _flattenedCircuitBreaker;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedCircuitBreaker = value;
+                _hasFlattenedCircuitBreaker = value is not null;
+            }
+        }
 
         /// <summary> Azure region in which the backend is deployed. Can be optionally specified to use features such as carbon-optimized load balancer. </summary>
         [WirePath("azureRegion")]
@@ -89,7 +108,22 @@ namespace Azure.ResourceManager.ApiManagement.Models
 
         /// <summary> Backend Pool Properties. </summary>
         [WirePath("pool")]
-        internal BackendBaseParametersPool Pool { get; set; }
+        internal BackendBaseParametersPool Pool
+        {
+            get
+            {
+                if (_hasFlattenedPool || _flattenedPool is not null && _flattenedPool.PoolServices is not null && Optional.IsCollectionDefined(_flattenedPool.PoolServices))
+                {
+                    return _flattenedPool;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedPool = value;
+                _hasFlattenedPool = value is not null;
+            }
+        }
 
         /// <summary> Type of the backend. A backend can be either Single or Pool. </summary>
         [WirePath("type")]
@@ -119,11 +153,8 @@ namespace Azure.ResourceManager.ApiManagement.Models
         {
             get
             {
-                if (CircuitBreaker is null)
-                {
-                    CircuitBreaker = new BackendCircuitBreaker();
-                }
-                return CircuitBreaker.Rules;
+                _flattenedCircuitBreaker ??= new BackendCircuitBreaker();
+                return _flattenedCircuitBreaker.Rules;
             }
         }
 
@@ -133,11 +164,8 @@ namespace Azure.ResourceManager.ApiManagement.Models
         {
             get
             {
-                if (Pool is null)
-                {
-                    Pool = new BackendBaseParametersPool();
-                }
-                return Pool.PoolServices;
+                _flattenedPool ??= new BackendBaseParametersPool();
+                return _flattenedPool.PoolServices;
             }
         }
 
@@ -151,6 +179,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedPool && _flattenedPool is not null)
+                {
+                    _hasFlattenedPool = true;
+                }
                 if (Pool is null)
                 {
                     Pool = new BackendBaseParametersPool();
@@ -169,6 +201,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedPool && _flattenedPool is not null)
+                {
+                    _hasFlattenedPool = true;
+                }
                 if (Pool is null)
                 {
                     Pool = new BackendBaseParametersPool();

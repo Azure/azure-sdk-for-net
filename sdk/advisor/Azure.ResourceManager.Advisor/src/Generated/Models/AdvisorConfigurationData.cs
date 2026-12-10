@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.Advisor;
 using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.Advisor.Models
@@ -17,6 +18,8 @@ namespace Azure.ResourceManager.Advisor.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AdvisorConfigurationProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="AdvisorConfigurationData"/>. </summary>
         public AdvisorConfigurationData()
@@ -37,7 +40,22 @@ namespace Azure.ResourceManager.Advisor.Models
         }
 
         /// <summary> The Advisor configuration data structure. </summary>
-        internal AdvisorConfigurationProperties Properties { get; set; }
+        internal AdvisorConfigurationProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Digests is not null && Optional.IsCollectionDefined(_flattenedProperties.Digests))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Exclude the resource from Advisor evaluations. Valid values: False (default) or True. </summary>
         public bool? IsExcluded
@@ -48,6 +66,10 @@ namespace Azure.ResourceManager.Advisor.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AdvisorConfigurationProperties();
@@ -65,6 +87,10 @@ namespace Azure.ResourceManager.Advisor.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AdvisorConfigurationProperties();
@@ -82,6 +108,10 @@ namespace Azure.ResourceManager.Advisor.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AdvisorConfigurationProperties();
@@ -95,11 +125,8 @@ namespace Azure.ResourceManager.Advisor.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AdvisorConfigurationProperties();
-                }
-                return Properties.Digests;
+                _flattenedProperties ??= new AdvisorConfigurationProperties();
+                return _flattenedProperties.Digests;
             }
         }
     }

@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.AppConfiguration
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DeletedConfigurationStoreProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="DeletedAppConfigurationStoreData"/>. </summary>
         internal DeletedAppConfigurationStoreData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.AppConfiguration
 
         /// <summary> Properties of the deleted configuration store. </summary>
         [WirePath("properties")]
-        internal DeletedConfigurationStoreProperties Properties { get; }
+        internal DeletedConfigurationStoreProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Tags is not null && Optional.IsCollectionDefined(_flattenedProperties.Tags))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The resource id of the original configuration store. </summary>
         [WirePath("properties.configurationStoreId")]
@@ -87,7 +104,8 @@ namespace Azure.ResourceManager.AppConfiguration
         {
             get
             {
-                return Properties is null ? default : Properties.Tags;
+                _flattenedProperties ??= new DeletedConfigurationStoreProperties();
+                return _flattenedProperties.Tags;
             }
         }
 

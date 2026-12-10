@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.AgriculturePlatform.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ManagedOnBehalfOfConfiguration _flattenedManagedOnBehalfOfConfiguration;
+        private bool _hasFlattenedManagedOnBehalfOfConfiguration;
 
         /// <summary> Initializes a new instance of <see cref="AgricultureServiceProperties"/>. </summary>
         public AgricultureServiceProperties()
@@ -49,7 +51,22 @@ namespace Azure.ResourceManager.AgriculturePlatform.Models
         public AgricultureServiceConfig Config { get; set; }
 
         /// <summary> Managed On Behalf Of Configuration. </summary>
-        internal ManagedOnBehalfOfConfiguration ManagedOnBehalfOfConfiguration { get; }
+        internal ManagedOnBehalfOfConfiguration ManagedOnBehalfOfConfiguration
+        {
+            get
+            {
+                if (_hasFlattenedManagedOnBehalfOfConfiguration || _flattenedManagedOnBehalfOfConfiguration is not null && _flattenedManagedOnBehalfOfConfiguration.MoboBrokerResources is not null && Optional.IsCollectionDefined(_flattenedManagedOnBehalfOfConfiguration.MoboBrokerResources))
+                {
+                    return _flattenedManagedOnBehalfOfConfiguration;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedManagedOnBehalfOfConfiguration = value;
+                _hasFlattenedManagedOnBehalfOfConfiguration = value is not null;
+            }
+        }
 
         /// <summary> Data connector credentials of AgriService instance. </summary>
         public IList<DataConnectorCredentialMap> DataConnectorCredentials { get; }
@@ -62,7 +79,8 @@ namespace Azure.ResourceManager.AgriculturePlatform.Models
         {
             get
             {
-                return ManagedOnBehalfOfConfiguration is null ? default : ManagedOnBehalfOfConfiguration.MoboBrokerResources;
+                _flattenedManagedOnBehalfOfConfiguration ??= new ManagedOnBehalfOfConfiguration();
+                return _flattenedManagedOnBehalfOfConfiguration.MoboBrokerResources;
             }
         }
     }

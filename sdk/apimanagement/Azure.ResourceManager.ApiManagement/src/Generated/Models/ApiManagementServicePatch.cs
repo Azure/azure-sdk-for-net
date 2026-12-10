@@ -24,6 +24,8 @@ namespace Azure.ResourceManager.ApiManagement.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ApiManagementServiceUpdateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ApiManagementServicePatch"/>. </summary>
         public ApiManagementServicePatch()
@@ -57,7 +59,22 @@ namespace Azure.ResourceManager.ApiManagement.Models
 
         /// <summary> Properties of the API Management service. </summary>
         [WirePath("properties")]
-        internal ApiManagementServiceUpdateProperties Properties { get; set; }
+        internal ApiManagementServiceUpdateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.HostnameConfigurations is not null && Optional.IsCollectionDefined(_flattenedProperties.HostnameConfigurations) || _flattenedProperties.PublicIPAddresses is not null && Optional.IsCollectionDefined(_flattenedProperties.PublicIPAddresses) || _flattenedProperties.PrivateIPAddresses is not null && Optional.IsCollectionDefined(_flattenedProperties.PrivateIPAddresses) || _flattenedProperties.AdditionalLocations is not null && Optional.IsCollectionDefined(_flattenedProperties.AdditionalLocations) || _flattenedProperties.CustomProperties is not null && Optional.IsCollectionDefined(_flattenedProperties.CustomProperties) || _flattenedProperties.Certificates is not null && Optional.IsCollectionDefined(_flattenedProperties.Certificates) || _flattenedProperties.OutboundPublicIPAddresses is not null && Optional.IsCollectionDefined(_flattenedProperties.OutboundPublicIPAddresses) || _flattenedProperties.PrivateEndpointConnections is not null && Optional.IsCollectionDefined(_flattenedProperties.PrivateEndpointConnections)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> SKU properties of the API Management service. </summary>
         [WirePath("sku")]
@@ -89,6 +106,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApiManagementServiceUpdateProperties();
@@ -193,11 +214,8 @@ namespace Azure.ResourceManager.ApiManagement.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ApiManagementServiceUpdateProperties();
-                }
-                return Properties.HostnameConfigurations;
+                _flattenedProperties ??= new ApiManagementServiceUpdateProperties();
+                return _flattenedProperties.HostnameConfigurations;
             }
         }
 
@@ -207,11 +225,8 @@ namespace Azure.ResourceManager.ApiManagement.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ApiManagementServiceUpdateProperties();
-                }
-                return Properties.PublicIPAddresses;
+                _flattenedProperties ??= new ApiManagementServiceUpdateProperties();
+                return _flattenedProperties.PublicIPAddresses;
             }
         }
 
@@ -221,11 +236,8 @@ namespace Azure.ResourceManager.ApiManagement.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ApiManagementServiceUpdateProperties();
-                }
-                return Properties.PrivateIPAddresses;
+                _flattenedProperties ??= new ApiManagementServiceUpdateProperties();
+                return _flattenedProperties.PrivateIPAddresses;
             }
         }
 
@@ -239,6 +251,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApiManagementServiceUpdateProperties();
@@ -257,6 +273,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApiManagementServiceUpdateProperties();
@@ -275,6 +295,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApiManagementServiceUpdateProperties();
@@ -289,11 +313,8 @@ namespace Azure.ResourceManager.ApiManagement.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ApiManagementServiceUpdateProperties();
-                }
-                return Properties.AdditionalLocations;
+                _flattenedProperties ??= new ApiManagementServiceUpdateProperties();
+                return _flattenedProperties.AdditionalLocations;
             }
         }
 
@@ -303,11 +324,8 @@ namespace Azure.ResourceManager.ApiManagement.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ApiManagementServiceUpdateProperties();
-                }
-                return Properties.CustomProperties;
+                _flattenedProperties ??= new ApiManagementServiceUpdateProperties();
+                return _flattenedProperties.CustomProperties;
             }
         }
 
@@ -317,11 +335,8 @@ namespace Azure.ResourceManager.ApiManagement.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ApiManagementServiceUpdateProperties();
-                }
-                return Properties.Certificates;
+                _flattenedProperties ??= new ApiManagementServiceUpdateProperties();
+                return _flattenedProperties.Certificates;
             }
         }
 
@@ -335,6 +350,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApiManagementServiceUpdateProperties();
@@ -353,6 +372,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApiManagementServiceUpdateProperties();
@@ -367,11 +390,8 @@ namespace Azure.ResourceManager.ApiManagement.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ApiManagementServiceUpdateProperties();
-                }
-                return Properties.OutboundPublicIPAddresses;
+                _flattenedProperties ??= new ApiManagementServiceUpdateProperties();
+                return _flattenedProperties.OutboundPublicIPAddresses;
             }
         }
 
@@ -385,6 +405,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApiManagementServiceUpdateProperties();
@@ -403,6 +427,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApiManagementServiceUpdateProperties();
@@ -421,6 +449,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApiManagementServiceUpdateProperties();
@@ -435,11 +467,8 @@ namespace Azure.ResourceManager.ApiManagement.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ApiManagementServiceUpdateProperties();
-                }
-                return Properties.PrivateEndpointConnections;
+                _flattenedProperties ??= new ApiManagementServiceUpdateProperties();
+                return _flattenedProperties.PrivateEndpointConnections;
             }
         }
 
@@ -463,6 +492,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApiManagementServiceUpdateProperties();
@@ -481,6 +514,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApiManagementServiceUpdateProperties();
@@ -499,6 +536,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApiManagementServiceUpdateProperties();
@@ -517,6 +558,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApiManagementServiceUpdateProperties();
@@ -535,6 +580,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApiManagementServiceUpdateProperties();
@@ -553,6 +602,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApiManagementServiceUpdateProperties();
@@ -571,6 +624,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApiManagementServiceUpdateProperties();
@@ -589,6 +646,10 @@ namespace Azure.ResourceManager.ApiManagement.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApiManagementServiceUpdateProperties();

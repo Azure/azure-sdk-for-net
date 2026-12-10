@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.AppConfiguration.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AppConfigurationManagedOnBehalfOfConfiguration _flattenedManagedOnBehalfOfConfiguration;
+        private bool _hasFlattenedManagedOnBehalfOfConfiguration;
 
         /// <summary> Initializes a new instance of <see cref="ConfigurationStoreProperties"/>. </summary>
         public ConfigurationStoreProperties()
@@ -115,7 +117,22 @@ namespace Azure.ResourceManager.AppConfiguration.Models
 
         /// <summary> Managed On Behalf Of Configuration. </summary>
         [WirePath("managedOnBehalfOfConfiguration")]
-        internal AppConfigurationManagedOnBehalfOfConfiguration ManagedOnBehalfOfConfiguration { get; }
+        internal AppConfigurationManagedOnBehalfOfConfiguration ManagedOnBehalfOfConfiguration
+        {
+            get
+            {
+                if (_hasFlattenedManagedOnBehalfOfConfiguration || _flattenedManagedOnBehalfOfConfiguration is not null && _flattenedManagedOnBehalfOfConfiguration.MoboBrokerResources is not null && Optional.IsCollectionDefined(_flattenedManagedOnBehalfOfConfiguration.MoboBrokerResources))
+                {
+                    return _flattenedManagedOnBehalfOfConfiguration;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedManagedOnBehalfOfConfiguration = value;
+                _hasFlattenedManagedOnBehalfOfConfiguration = value is not null;
+            }
+        }
 
         /// <summary> Property specifying the configuration of Azure Front Door for this configuration store. </summary>
         [WirePath("azureFrontDoor")]
@@ -163,7 +180,8 @@ namespace Azure.ResourceManager.AppConfiguration.Models
         {
             get
             {
-                return ManagedOnBehalfOfConfiguration is null ? default : ManagedOnBehalfOfConfiguration.MoboBrokerResources;
+                _flattenedManagedOnBehalfOfConfiguration ??= new AppConfigurationManagedOnBehalfOfConfiguration();
+                return _flattenedManagedOnBehalfOfConfiguration.MoboBrokerResources;
             }
         }
 
