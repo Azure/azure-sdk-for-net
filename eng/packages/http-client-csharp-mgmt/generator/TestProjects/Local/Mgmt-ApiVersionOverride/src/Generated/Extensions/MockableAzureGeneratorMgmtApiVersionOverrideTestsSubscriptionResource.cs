@@ -83,7 +83,7 @@ namespace Azure.Generator.MgmtApiVersionOverride.Tests.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EscapedWireVersionTestData, EscapedWireVersionTestResource>(new EscapedWireVersionTestDataAsyncCollectionResultOfT(EscapedWireVersionReadsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAzureGeneratorMgmtApiVersionOverrideTestsSubscriptionResource.GetEscapedWireVersionTests"), data => new EscapedWireVersionTestResource(Client, data));
+            return new AsyncPageableWrapper<EscapedWireVersionTestData, EscapedWireVersionTestResource>(new EscapedWireVersionReads.GetBySubscriptionAsyncCollectionResultOfT(EscapedWireVersionReadsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAzureGeneratorMgmtApiVersionOverrideTestsSubscriptionResource.GetEscapedWireVersionTests"), data => new EscapedWireVersionTestResource(Client, data));
         }
 
         /// <summary>
@@ -111,7 +111,7 @@ namespace Azure.Generator.MgmtApiVersionOverride.Tests.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EscapedWireVersionTestData, EscapedWireVersionTestResource>(new EscapedWireVersionTestDataCollectionResultOfT(EscapedWireVersionReadsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAzureGeneratorMgmtApiVersionOverrideTestsSubscriptionResource.GetEscapedWireVersionTests"), data => new EscapedWireVersionTestResource(Client, data));
+            return new PageableWrapper<EscapedWireVersionTestData, EscapedWireVersionTestResource>(new EscapedWireVersionReads.GetBySubscriptionCollectionResultOfT(EscapedWireVersionReadsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAzureGeneratorMgmtApiVersionOverrideTestsSubscriptionResource.GetEscapedWireVersionTests"), data => new EscapedWireVersionTestResource(Client, data));
         }
 
         /// <summary>
@@ -139,7 +139,7 @@ namespace Azure.Generator.MgmtApiVersionOverride.Tests.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<WireVersionTestData, WireVersionTestResource>(new WireVersionTestDataAsyncCollectionResultOfT(WireVersionOperationsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAzureGeneratorMgmtApiVersionOverrideTestsSubscriptionResource.GetWireVersionTests"), data => new WireVersionTestResource(Client, data));
+            return new AsyncPageableWrapper<WireVersionTestData, WireVersionTestResource>(new WireVersionOperations.GetBySubscriptionAsyncCollectionResultOfT(WireVersionOperationsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAzureGeneratorMgmtApiVersionOverrideTestsSubscriptionResource.GetWireVersionTests"), data => new WireVersionTestResource(Client, data));
         }
 
         /// <summary>
@@ -167,7 +167,7 @@ namespace Azure.Generator.MgmtApiVersionOverride.Tests.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<WireVersionTestData, WireVersionTestResource>(new WireVersionTestDataCollectionResultOfT(WireVersionOperationsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAzureGeneratorMgmtApiVersionOverrideTestsSubscriptionResource.GetWireVersionTests"), data => new WireVersionTestResource(Client, data));
+            return new PageableWrapper<WireVersionTestData, WireVersionTestResource>(new WireVersionOperations.GetBySubscriptionCollectionResultOfT(WireVersionOperationsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAzureGeneratorMgmtApiVersionOverrideTestsSubscriptionResource.GetWireVersionTests"), data => new WireVersionTestResource(Client, data));
         }
 
         /// <summary>
@@ -195,7 +195,7 @@ namespace Azure.Generator.MgmtApiVersionOverride.Tests.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<OrdinaryWireVersionTestData, OrdinaryWireVersionTestResource>(new OrdinaryWireVersionTestDataAsyncCollectionResultOfT(OrdinaryWireVersionOperationsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAzureGeneratorMgmtApiVersionOverrideTestsSubscriptionResource.GetOrdinaryWireVersionTests"), data => new OrdinaryWireVersionTestResource(Client, data));
+            return new AsyncPageableWrapper<OrdinaryWireVersionTestData, OrdinaryWireVersionTestResource>(new OrdinaryWireVersionOperations.GetBySubscriptionAsyncCollectionResultOfT(OrdinaryWireVersionOperationsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAzureGeneratorMgmtApiVersionOverrideTestsSubscriptionResource.GetOrdinaryWireVersionTests"), data => new OrdinaryWireVersionTestResource(Client, data));
         }
 
         /// <summary>
@@ -223,7 +223,7 @@ namespace Azure.Generator.MgmtApiVersionOverride.Tests.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<OrdinaryWireVersionTestData, OrdinaryWireVersionTestResource>(new OrdinaryWireVersionTestDataCollectionResultOfT(OrdinaryWireVersionOperationsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAzureGeneratorMgmtApiVersionOverrideTestsSubscriptionResource.GetOrdinaryWireVersionTests"), data => new OrdinaryWireVersionTestResource(Client, data));
+            return new PageableWrapper<OrdinaryWireVersionTestData, OrdinaryWireVersionTestResource>(new OrdinaryWireVersionOperations.GetBySubscriptionCollectionResultOfT(OrdinaryWireVersionOperationsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAzureGeneratorMgmtApiVersionOverrideTestsSubscriptionResource.GetOrdinaryWireVersionTests"), data => new OrdinaryWireVersionTestResource(Client, data));
         }
 
         /// <summary>

@@ -3,6 +3,7 @@
 #nullable disable
 
 using System.ClientModel.Primitives;
+using Azure.AI.Extensions.OpenAI;
 using Azure.AI.Projects.Agents;
 using Azure.AI.Projects.Evaluation;
 using Azure.AI.Projects.Memory;
@@ -116,7 +117,7 @@ namespace Azure.AI.Projects
     [ModelReaderWriterBuildable(typeof(ChartCoordinate))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Evaluation.ChartCoordinate is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Memory.ChatSummaryMemoryItem is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(ChatSummaryMemoryItem))]
+    [ModelReaderWriterBuildable(typeof(Memory.ChatSummaryMemoryItem))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Memory.ChatSummaryMemoryItem is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.ClusterInsightResult is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(ClusterInsightResult))]
@@ -278,6 +279,9 @@ namespace Azure.AI.Projects
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Memory.MemorySearchOptions is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(MemorySearchOptions))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Memory.MemorySearchOptions is experimental and may change in future versions.
+#pragma warning disable AAIP001 // global::Azure.AI.Extensions.OpenAI.MemorySearchResultOptions is experimental and may change in future versions.
+    [ModelReaderWriterBuildable(typeof(MemorySearchResultOptions))]
+#pragma warning restore AAIP001 // global::Azure.AI.Extensions.OpenAI.MemorySearchResultOptions is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Memory.MemoryStore is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(MemoryStore))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Memory.MemoryStore is experimental and may change in future versions.
@@ -395,6 +399,9 @@ namespace Azure.AI.Projects
 #pragma warning disable OPENAI001 // global::OpenAI.Responses.ResponseInputTokenUsageDetails is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(ResponseInputTokenUsageDetails))]
 #pragma warning restore OPENAI001 // global::OpenAI.Responses.ResponseInputTokenUsageDetails is experimental and may change in future versions.
+#pragma warning disable OPENAI001 // global::OpenAI.Responses.ResponseItem is experimental and may change in future versions.
+    [ModelReaderWriterBuildable(typeof(ResponseItem))]
+#pragma warning restore OPENAI001 // global::OpenAI.Responses.ResponseItem is experimental and may change in future versions.
 #pragma warning disable OPENAI001 // global::OpenAI.Responses.ResponseOutputTokenUsageDetails is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(ResponseOutputTokenUsageDetails))]
 #pragma warning restore OPENAI001 // global::OpenAI.Responses.ResponseOutputTokenUsageDetails is experimental and may change in future versions.
@@ -496,7 +503,7 @@ namespace Azure.AI.Projects
     [ModelReaderWriterBuildable(typeof(UpdateModelVersionOptions))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.UpdateModelVersionOptions is experimental and may change in future versions.
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Memory.UserProfileMemoryItem is experimental and may change in future versions.
-    [ModelReaderWriterBuildable(typeof(UserProfileMemoryItem))]
+    [ModelReaderWriterBuildable(typeof(Memory.UserProfileMemoryItem))]
 #pragma warning restore AAIP001 // global::Azure.AI.Projects.Memory.UserProfileMemoryItem is experimental and may change in future versions.
     [ModelReaderWriterBuildable(typeof(VersionedDatasetReference))]
 #pragma warning disable AAIP001 // global::Azure.AI.Projects.Evaluation.WeeklyRecurrenceSchedule is experimental and may change in future versions.

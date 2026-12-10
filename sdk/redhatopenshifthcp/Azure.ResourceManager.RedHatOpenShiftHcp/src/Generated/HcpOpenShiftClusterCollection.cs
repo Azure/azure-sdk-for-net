@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.RedHatOpenShiftHcp
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HcpOpenShiftClusterData, HcpOpenShiftClusterResource>(new HcpOpenShiftClusterDataAsyncCollectionResultOfT(_hcpOpenShiftClustersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "HcpOpenShiftClusterCollection.GetAll"), data => new HcpOpenShiftClusterResource(Client, data));
+            return new AsyncPageableWrapper<HcpOpenShiftClusterData, HcpOpenShiftClusterResource>(new HcpOpenShiftClusters.GetByResourceGroupAsyncCollectionResultOfT(_hcpOpenShiftClustersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "HcpOpenShiftClusterCollection.GetAll"), data => new HcpOpenShiftClusterResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.RedHatOpenShiftHcp
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HcpOpenShiftClusterData, HcpOpenShiftClusterResource>(new HcpOpenShiftClusterDataCollectionResultOfT(_hcpOpenShiftClustersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "HcpOpenShiftClusterCollection.GetAll"), data => new HcpOpenShiftClusterResource(Client, data));
+            return new PageableWrapper<HcpOpenShiftClusterData, HcpOpenShiftClusterResource>(new HcpOpenShiftClusters.GetByResourceGroupCollectionResultOfT(_hcpOpenShiftClustersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "HcpOpenShiftClusterCollection.GetAll"), data => new HcpOpenShiftClusterResource(Client, data));
         }
 
         /// <summary>

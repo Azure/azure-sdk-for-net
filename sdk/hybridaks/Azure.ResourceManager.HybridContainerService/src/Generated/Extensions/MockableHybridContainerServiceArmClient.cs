@@ -32,10 +32,16 @@ namespace Azure.ResourceManager.HybridContainerService.Mocking
 
         /// <summary> Gets an object representing a <see cref="ProvisionedClusterResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="ProvisionedClusterResource"/> object. </returns>
         public virtual ProvisionedClusterResource GetProvisionedClusterResource(ResourceIdentifier id)
         {
-            ProvisionedClusterResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == ProvisionedClusterResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new ProvisionedClusterResource(Client, id);
         }
 
@@ -49,10 +55,16 @@ namespace Azure.ResourceManager.HybridContainerService.Mocking
 
         /// <summary> Gets an object representing a <see cref="ProvisionedClusterUpgradeProfileResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="ProvisionedClusterUpgradeProfileResource"/> object. </returns>
         public virtual ProvisionedClusterUpgradeProfileResource GetProvisionedClusterUpgradeProfileResource(ResourceIdentifier id)
         {
-            ProvisionedClusterUpgradeProfileResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == ProvisionedClusterUpgradeProfileResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new ProvisionedClusterUpgradeProfileResource(Client, id);
         }
 
@@ -66,10 +78,16 @@ namespace Azure.ResourceManager.HybridContainerService.Mocking
 
         /// <summary> Gets an object representing a <see cref="HybridIdentityMetadataResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="HybridIdentityMetadataResource"/> object. </returns>
         public virtual HybridIdentityMetadataResource GetHybridIdentityMetadataResource(ResourceIdentifier id)
         {
-            HybridIdentityMetadataResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == HybridIdentityMetadataResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new HybridIdentityMetadataResource(Client, id);
         }
 
@@ -86,7 +104,6 @@ namespace Azure.ResourceManager.HybridContainerService.Mocking
         /// <returns> Returns a <see cref="HybridContainerServiceAgentPoolResource"/> object. </returns>
         public virtual HybridContainerServiceAgentPoolResource GetHybridContainerServiceAgentPoolResource(ResourceIdentifier id)
         {
-            HybridContainerServiceAgentPoolResource.ValidateResourceId(id);
             return new HybridContainerServiceAgentPoolResource(Client, id);
         }
 
@@ -128,10 +145,16 @@ namespace Azure.ResourceManager.HybridContainerService.Mocking
 
         /// <summary> Gets an object representing a <see cref="KubernetesVersionProfileResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="KubernetesVersionProfileResource"/> object. </returns>
         public virtual KubernetesVersionProfileResource GetKubernetesVersionProfileResource(ResourceIdentifier id)
         {
-            KubernetesVersionProfileResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == KubernetesVersionProfileResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new KubernetesVersionProfileResource(Client, id);
         }
 
@@ -145,10 +168,16 @@ namespace Azure.ResourceManager.HybridContainerService.Mocking
 
         /// <summary> Gets an object representing a <see cref="HybridContainerServiceVmSkuResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="HybridContainerServiceVmSkuResource"/> object. </returns>
         public virtual HybridContainerServiceVmSkuResource GetHybridContainerServiceVmSkuResource(ResourceIdentifier id)
         {
-            HybridContainerServiceVmSkuResource.ValidateResourceId(id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == HybridContainerServiceVmSkuResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new HybridContainerServiceVmSkuResource(Client, id);
         }
 
@@ -165,7 +194,6 @@ namespace Azure.ResourceManager.HybridContainerService.Mocking
         /// <returns> Returns a <see cref="HybridContainerServiceVirtualNetworkResource"/> object. </returns>
         public virtual HybridContainerServiceVirtualNetworkResource GetHybridContainerServiceVirtualNetworkResource(ResourceIdentifier id)
         {
-            HybridContainerServiceVirtualNetworkResource.ValidateResourceId(id);
             return new HybridContainerServiceVirtualNetworkResource(Client, id);
         }
     }

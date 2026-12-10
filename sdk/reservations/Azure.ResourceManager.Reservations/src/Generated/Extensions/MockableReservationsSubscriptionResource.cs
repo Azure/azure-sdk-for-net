@@ -207,7 +207,7 @@ namespace Azure.ResourceManager.Reservations.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ReservationCatalogAsyncCollectionResultOfT(
+            return new ReservationsClient.GetCatalogAsyncCollectionResultOfT(
                 ReservationsClientRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 reservedResourceType,
@@ -255,7 +255,7 @@ namespace Azure.ResourceManager.Reservations.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ReservationCatalogCollectionResultOfT(
+            return new ReservationsClient.GetCatalogCollectionResultOfT(
                 ReservationsClientRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 reservedResourceType,

@@ -15,6 +15,7 @@ namespace Azure.ResourceManager.ImpactReporting
     /// Context class which will be filled in by the System.ClientModel.SourceGeneration.
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
+    [ModelReaderWriterBuildable(typeof(ConnectorUpdateProperties))]
     [ModelReaderWriterBuildable(typeof(ImpactCategoryData))]
     [ModelReaderWriterBuildable(typeof(ImpactCategoryProperties))]
     [ModelReaderWriterBuildable(typeof(ImpactCategoryResource))]
@@ -33,6 +34,7 @@ namespace Azure.ResourceManager.ImpactReporting
     [ModelReaderWriterBuildable(typeof(ImpactInsightResource))]
     [ModelReaderWriterBuildable(typeof(ImpactMetricExpectedValueRange))]
     [ModelReaderWriterBuildable(typeof(ImpactPerformance))]
+    [ModelReaderWriterBuildable(typeof(ImpactSourceOrTarget))]
     [ModelReaderWriterBuildable(typeof(RequiredImpactProperties))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
     [ModelReaderWriterBuildable(typeof(WorkloadImpactData))]

@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.AppContainers
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<JavaComponentData, JavaComponentResource>(new JavaComponentDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<JavaComponentData, JavaComponentResource>(new JavaComponents.GetAllAsyncCollectionResultOfT(
                 _javaComponentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.AppContainers
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<JavaComponentData, JavaComponentResource>(new JavaComponentDataCollectionResultOfT(
+            return new PageableWrapper<JavaComponentData, JavaComponentResource>(new JavaComponents.GetAllCollectionResultOfT(
                 _javaComponentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

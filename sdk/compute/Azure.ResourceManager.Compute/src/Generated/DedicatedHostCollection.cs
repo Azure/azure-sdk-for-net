@@ -296,7 +296,7 @@ namespace Azure.ResourceManager.Compute
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DedicatedHostData, DedicatedHostResource>(new DedicatedHostDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DedicatedHostData, DedicatedHostResource>(new DedicatedHosts.GetByHostGroupAsyncCollectionResultOfT(
                 _dedicatedHostsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -330,7 +330,7 @@ namespace Azure.ResourceManager.Compute
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DedicatedHostData, DedicatedHostResource>(new DedicatedHostDataCollectionResultOfT(
+            return new PageableWrapper<DedicatedHostData, DedicatedHostResource>(new DedicatedHosts.GetByHostGroupCollectionResultOfT(
                 _dedicatedHostsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
