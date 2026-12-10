@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Azure.Monitor.CloudHealth.csproj" />
+  <Project Path="tests/Azure.Monitor.CloudHealth.Tests.csproj" />
+</Solution>
