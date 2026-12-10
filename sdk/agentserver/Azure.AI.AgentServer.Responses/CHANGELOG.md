@@ -16,6 +16,7 @@
   supported through OpenAI's `ResponseImageDetailLevel` (`new ResponseImageDetailLevel("original")`).
 
 ### Breaking Changes
+- Updated the `Azure.AI.AgentServer.Core` dependency to `1.0.0`. See its [1.0.0 breaking changes](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/agentserver/Azure.AI.AgentServer.Core/CHANGELOG.md#100-2026-11-24).
 - The package no longer emits its own copies of the OpenAI Responses models. Public handler,
   context, and event-stream APIs now use the shared types from the `OpenAI` package and
   `Azure.AI.Extensions.OpenAI`, so handlers and tests that referenced the removed types must
