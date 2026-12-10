@@ -2025,12 +2025,12 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <param name="tags"> Proxy Resource tags. </param>
-        /// <returns> A new <see cref="DataProtectionBackup.CrossTenantBackupInstanceResourceData"/> instance for mocking. </returns>
-        public static CrossTenantBackupInstanceResourceData CrossTenantBackupInstanceResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CrossTenantBackupInstance properties = default, IDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="DataProtectionBackup.CrossTenantBackupInstanceData"/> instance for mocking. </returns>
+        public static CrossTenantBackupInstanceData CrossTenantBackupInstanceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CrossTenantBackupInstance properties = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new CrossTenantBackupInstanceResourceData(
+            return new CrossTenantBackupInstanceData(
                 id,
                 name,
                 resourceType,
@@ -2118,31 +2118,6 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
         public static CrossTenantSecretStore CrossTenantSecretStore(Uri uri = default, SecretStoreType secretStoreType = default)
         {
             return new CrossTenantSecretStore(uri, secretStoreType, default);
-        }
-
-        /// <summary> The status of a Data Protection operation. </summary>
-        /// <param name="endsOn"> End time of the operation. </param>
-        /// <param name="error">
-        /// Required if status == failed or status == canceled. This is the OData v4 error format, used by the RPC and will go into the v2.2 Azure REST API guidelines.
-        /// The full set of optional properties (e.g. inner errors / details) can be found in the `Error Response` section.
-        /// </param>
-        /// <param name="id"> It should match what is used to GET the operation result. </param>
-        /// <param name="name"> It must match the last segment of the `id` field, and will typically be a GUID / system generated value. </param>
-        /// <param name="properties"> Additional information about the operation, including the backup job identifier. </param>
-        /// <param name="startsOn"> Start time of the operation. </param>
-        /// <param name="status"></param>
-        /// <returns> A new <see cref="Models.DataProtectionOperationStatusResult"/> instance for mocking. </returns>
-        public static DataProtectionOperationStatusResult DataProtectionOperationStatusResult(DateTimeOffset? endsOn = default, ResponseError error = default, string id = default, string name = default, DataProtectionOperationExtendedInfo properties = default, DateTimeOffset? startsOn = default, string status = default)
-        {
-            return new DataProtectionOperationStatusResult(
-                endsOn,
-                error,
-                id,
-                name,
-                properties,
-                startsOn,
-                status,
-                default);
         }
 
         /// <summary> CheckNameAvailability Request. </summary>

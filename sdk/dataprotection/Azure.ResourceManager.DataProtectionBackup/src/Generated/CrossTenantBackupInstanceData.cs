@@ -17,18 +17,18 @@ namespace Azure.ResourceManager.DataProtectionBackup
     /// BackupInstance resource as returned by the cross-tenant read surface; its
     /// properties exclude SecretStoreResource.value.
     /// </summary>
-    public partial class CrossTenantBackupInstanceResourceData : ResourceData
+    public partial class CrossTenantBackupInstanceData : ResourceData
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="CrossTenantBackupInstanceResourceData"/>. </summary>
-        internal CrossTenantBackupInstanceResourceData()
+        /// <summary> Initializes a new instance of <see cref="CrossTenantBackupInstanceData"/>. </summary>
+        internal CrossTenantBackupInstanceData()
         {
             Tags = new ChangeTrackingDictionary<string, string>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="CrossTenantBackupInstanceResourceData"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="CrossTenantBackupInstanceData"/>. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
@@ -36,7 +36,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <param name="tags"> Proxy Resource tags. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CrossTenantBackupInstanceResourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CrossTenantBackupInstance properties, IDictionary<string, string> tags, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal CrossTenantBackupInstanceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CrossTenantBackupInstance properties, IDictionary<string, string> tags, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
         {
             Properties = properties;
             Tags = tags;

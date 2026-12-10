@@ -12,7 +12,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
     public partial class CrossTenantBackupInstanceResource
     {
         // The response identifies the source resource, not the cross-tenant proxy used for requests.
-        internal CrossTenantBackupInstanceResource(ArmClient client, ResourceIdentifier proxyId, CrossTenantBackupInstanceResourceData data)
+        internal CrossTenantBackupInstanceResource(ArmClient client, ResourceIdentifier proxyId, CrossTenantBackupInstanceData data)
             : this(client, proxyId)
         {
             HasData = true;
@@ -31,7 +31,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
                 HttpMessage message = _backupInstanceFromDppCrossTenantVaultRestClient.CreateGetRequest(
                     Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                CrossTenantBackupInstanceResourceData data = CrossTenantBackupInstanceResourceData.FromResponse(response);
+                CrossTenantBackupInstanceData data = CrossTenantBackupInstanceData.FromResponse(response);
                 if (data == null)
                 {
                     throw new RequestFailedException(response);
@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
                 HttpMessage message = _backupInstanceFromDppCrossTenantVaultRestClient.CreateGetRequest(
                     Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, context);
                 Response response = Pipeline.ProcessMessage(message, context);
-                CrossTenantBackupInstanceResourceData data = CrossTenantBackupInstanceResourceData.FromResponse(response);
+                CrossTenantBackupInstanceData data = CrossTenantBackupInstanceData.FromResponse(response);
                 if (data == null)
                 {
                     throw new RequestFailedException(response);

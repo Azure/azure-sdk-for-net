@@ -26,17 +26,13 @@ namespace Azure.ResourceManager.DataProtectionBackup
     {
         private readonly ClientDiagnostics _backupInstanceFromDppCrossTenantVaultClientDiagnostics;
         private readonly BackupInstanceFromDppCrossTenantVault _backupInstanceFromDppCrossTenantVaultRestClient;
-        private readonly ClientDiagnostics _backupInstanceOperationResultFromDppCrossTenantVaultClientDiagnostics;
-        private readonly BackupInstanceOperationResultFromDppCrossTenantVault _backupInstanceOperationResultFromDppCrossTenantVaultRestClient;
-        private readonly ClientDiagnostics _backupInstanceOperationStatusFromDppCrossTenantVaultClientDiagnostics;
-        private readonly BackupInstanceOperationStatusFromDppCrossTenantVault _backupInstanceOperationStatusFromDppCrossTenantVaultRestClient;
         private readonly ClientDiagnostics _restorableTimeRangesFromDppCrossTenantVaultClientDiagnostics;
         private readonly RestorableTimeRangesFromDppCrossTenantVault _restorableTimeRangesFromDppCrossTenantVaultRestClient;
         private readonly ClientDiagnostics _restoresFromDppCrossTenantVaultClientDiagnostics;
         private readonly RestoresFromDppCrossTenantVault _restoresFromDppCrossTenantVaultRestClient;
         private readonly ClientDiagnostics _validateRestoreFromDppCrossTenantVaultClientDiagnostics;
         private readonly ValidateRestoreFromDppCrossTenantVault _validateRestoreFromDppCrossTenantVaultRestClient;
-        private readonly CrossTenantBackupInstanceResourceData _data;
+        private readonly CrossTenantBackupInstanceData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.DataProtection/backupVaults/crossTenantVaultMappings/backupInstances";
 
@@ -48,7 +44,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
         /// <summary> Initializes a new instance of <see cref="CrossTenantBackupInstanceResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="data"> The resource that is the target of operations. </param>
-        internal CrossTenantBackupInstanceResource(ArmClient client, CrossTenantBackupInstanceResourceData data) : this(client, data.Id)
+        internal CrossTenantBackupInstanceResource(ArmClient client, CrossTenantBackupInstanceData data) : this(client, data.Id)
         {
             HasData = true;
             _data = data;
@@ -62,10 +58,6 @@ namespace Azure.ResourceManager.DataProtectionBackup
             TryGetApiVersion(ResourceType, out string crossTenantBackupInstanceApiVersion);
             _backupInstanceFromDppCrossTenantVaultClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.DataProtectionBackup", ResourceType.Namespace, Diagnostics);
             _backupInstanceFromDppCrossTenantVaultRestClient = new BackupInstanceFromDppCrossTenantVault(_backupInstanceFromDppCrossTenantVaultClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, crossTenantBackupInstanceApiVersion ?? "2026-08-31-preview");
-            _backupInstanceOperationResultFromDppCrossTenantVaultClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.DataProtectionBackup", ResourceType.Namespace, Diagnostics);
-            _backupInstanceOperationResultFromDppCrossTenantVaultRestClient = new BackupInstanceOperationResultFromDppCrossTenantVault(_backupInstanceOperationResultFromDppCrossTenantVaultClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, crossTenantBackupInstanceApiVersion ?? "2026-08-31-preview");
-            _backupInstanceOperationStatusFromDppCrossTenantVaultClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.DataProtectionBackup", ResourceType.Namespace, Diagnostics);
-            _backupInstanceOperationStatusFromDppCrossTenantVaultRestClient = new BackupInstanceOperationStatusFromDppCrossTenantVault(_backupInstanceOperationStatusFromDppCrossTenantVaultClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, crossTenantBackupInstanceApiVersion ?? "2026-08-31-preview");
             _restorableTimeRangesFromDppCrossTenantVaultClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.DataProtectionBackup", ResourceType.Namespace, Diagnostics);
             _restorableTimeRangesFromDppCrossTenantVaultRestClient = new RestorableTimeRangesFromDppCrossTenantVault(_restorableTimeRangesFromDppCrossTenantVaultClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, crossTenantBackupInstanceApiVersion ?? "2026-08-31-preview");
             _restoresFromDppCrossTenantVaultClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.DataProtectionBackup", ResourceType.Namespace, Diagnostics);
@@ -79,7 +71,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
         public virtual bool HasData { get; }
 
         /// <summary> Gets the data representing this Feature. </summary>
-        public virtual CrossTenantBackupInstanceResourceData Data
+        public virtual CrossTenantBackupInstanceData Data
         {
             get
             {
@@ -110,222 +102,6 @@ namespace Azure.ResourceManager.DataProtectionBackup
             if (id.ResourceType != ResourceType)
             {
                 throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, ResourceType), nameof(id));
-            }
-        }
-
-        /// <summary>
-        /// Fetches the result of a cross-tenant operation (e.g. a cross-tenant restore) for a backup instance of the
-        /// mapped source vault - the leg the restore's Location header points at. Returns 202 with Location/Retry-After
-        /// while pending, and 200 with the operation result body when complete.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/backupVaults/{vaultName}/crossTenantVaultMappings/{mappingName}/backupInstances/{backupInstanceName}/operationResults/{operationId}. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> BackupInstanceOperationResultFromDppCrossTenantVault_Get. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2026-08-31-preview. </description>
-        /// </item>
-        /// <item>
-        /// <term> Resource. </term>
-        /// <description> <see cref="CrossTenantBackupInstanceResource"/>. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="operationId"> The name of the BackupInstanceResource. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Response<DataProtectionOperationJobExtendedInfo>> GetOperationResultAsync(string operationId, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
-
-            using DiagnosticScope scope = _backupInstanceOperationResultFromDppCrossTenantVaultClientDiagnostics.CreateScope("CrossTenantBackupInstanceResource.GetOperationResult");
-            scope.Start();
-            try
-            {
-                RequestContext context = new RequestContext
-                {
-                    CancellationToken = cancellationToken
-                };
-                HttpMessage message = _backupInstanceOperationResultFromDppCrossTenantVaultRestClient.CreateGetOperationResultRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, operationId, context);
-                Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<DataProtectionOperationJobExtendedInfo> response = Response.FromValue(DataProtectionOperationJobExtendedInfo.FromResponse(result), result);
-                if (response.Value == null)
-                {
-                    throw new RequestFailedException(response.GetRawResponse());
-                }
-                return response;
-            }
-            catch (Exception e)
-            {
-                scope.Failed(e);
-                throw;
-            }
-        }
-
-        /// <summary>
-        /// Fetches the result of a cross-tenant operation (e.g. a cross-tenant restore) for a backup instance of the
-        /// mapped source vault - the leg the restore's Location header points at. Returns 202 with Location/Retry-After
-        /// while pending, and 200 with the operation result body when complete.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/backupVaults/{vaultName}/crossTenantVaultMappings/{mappingName}/backupInstances/{backupInstanceName}/operationResults/{operationId}. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> BackupInstanceOperationResultFromDppCrossTenantVault_Get. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2026-08-31-preview. </description>
-        /// </item>
-        /// <item>
-        /// <term> Resource. </term>
-        /// <description> <see cref="CrossTenantBackupInstanceResource"/>. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="operationId"> The name of the BackupInstanceResource. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Response<DataProtectionOperationJobExtendedInfo> GetOperationResult(string operationId, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
-
-            using DiagnosticScope scope = _backupInstanceOperationResultFromDppCrossTenantVaultClientDiagnostics.CreateScope("CrossTenantBackupInstanceResource.GetOperationResult");
-            scope.Start();
-            try
-            {
-                RequestContext context = new RequestContext
-                {
-                    CancellationToken = cancellationToken
-                };
-                HttpMessage message = _backupInstanceOperationResultFromDppCrossTenantVaultRestClient.CreateGetOperationResultRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, operationId, context);
-                Response result = Pipeline.ProcessMessage(message, context);
-                Response<DataProtectionOperationJobExtendedInfo> response = Response.FromValue(DataProtectionOperationJobExtendedInfo.FromResponse(result), result);
-                if (response.Value == null)
-                {
-                    throw new RequestFailedException(response.GetRawResponse());
-                }
-                return response;
-            }
-            catch (Exception e)
-            {
-                scope.Failed(e);
-                throw;
-            }
-        }
-
-        /// <summary>
-        /// Gets the status of a cross-tenant operation (e.g. a cross-tenant restore) for a backup instance of the mapped source vault.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/backupVaults/{vaultName}/crossTenantVaultMappings/{mappingName}/backupInstances/{backupInstanceName}/operationStatus/{operationId}. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> BackupInstanceOperationStatusFromDppCrossTenantVault_Get. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2026-08-31-preview. </description>
-        /// </item>
-        /// <item>
-        /// <term> Resource. </term>
-        /// <description> <see cref="CrossTenantBackupInstanceResource"/>. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="operationId"> The name of the BackupInstanceResource. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Response<DataProtectionOperationStatusResult>> GetOperationStatusAsync(string operationId, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
-
-            using DiagnosticScope scope = _backupInstanceOperationStatusFromDppCrossTenantVaultClientDiagnostics.CreateScope("CrossTenantBackupInstanceResource.GetOperationStatus");
-            scope.Start();
-            try
-            {
-                RequestContext context = new RequestContext
-                {
-                    CancellationToken = cancellationToken
-                };
-                HttpMessage message = _backupInstanceOperationStatusFromDppCrossTenantVaultRestClient.CreateGetOperationStatusRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, operationId, context);
-                Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<DataProtectionOperationStatusResult> response = Response.FromValue(DataProtectionOperationStatusResult.FromResponse(result), result);
-                if (response.Value == null)
-                {
-                    throw new RequestFailedException(response.GetRawResponse());
-                }
-                return response;
-            }
-            catch (Exception e)
-            {
-                scope.Failed(e);
-                throw;
-            }
-        }
-
-        /// <summary>
-        /// Gets the status of a cross-tenant operation (e.g. a cross-tenant restore) for a backup instance of the mapped source vault.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/backupVaults/{vaultName}/crossTenantVaultMappings/{mappingName}/backupInstances/{backupInstanceName}/operationStatus/{operationId}. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> BackupInstanceOperationStatusFromDppCrossTenantVault_Get. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2026-08-31-preview. </description>
-        /// </item>
-        /// <item>
-        /// <term> Resource. </term>
-        /// <description> <see cref="CrossTenantBackupInstanceResource"/>. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="operationId"> The name of the BackupInstanceResource. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Response<DataProtectionOperationStatusResult> GetOperationStatus(string operationId, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
-
-            using DiagnosticScope scope = _backupInstanceOperationStatusFromDppCrossTenantVaultClientDiagnostics.CreateScope("CrossTenantBackupInstanceResource.GetOperationStatus");
-            scope.Start();
-            try
-            {
-                RequestContext context = new RequestContext
-                {
-                    CancellationToken = cancellationToken
-                };
-                HttpMessage message = _backupInstanceOperationStatusFromDppCrossTenantVaultRestClient.CreateGetOperationStatusRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, operationId, context);
-                Response result = Pipeline.ProcessMessage(message, context);
-                Response<DataProtectionOperationStatusResult> response = Response.FromValue(DataProtectionOperationStatusResult.FromResponse(result), result);
-                if (response.Value == null)
-                {
-                    throw new RequestFailedException(response.GetRawResponse());
-                }
-                return response;
-            }
-            catch (Exception e)
-            {
-                scope.Failed(e);
-                throw;
             }
         }
 

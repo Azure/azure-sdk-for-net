@@ -94,14 +94,14 @@ namespace Azure.ResourceManager.DataProtectionBackup
                 HttpMessage message = _backupInstanceFromDppCrossTenantVaultRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, backupInstanceName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<CrossTenantBackupInstanceResourceData> response = default;
+                Response<CrossTenantBackupInstanceData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(CrossTenantBackupInstanceResourceData.FromResponse(result), result);
+                        response = Response.FromValue(CrossTenantBackupInstanceData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((CrossTenantBackupInstanceResourceData)null, result);
+                        response = Response.FromValue((CrossTenantBackupInstanceData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -151,14 +151,14 @@ namespace Azure.ResourceManager.DataProtectionBackup
                 HttpMessage message = _backupInstanceFromDppCrossTenantVaultRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, backupInstanceName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<CrossTenantBackupInstanceResourceData> response = default;
+                Response<CrossTenantBackupInstanceData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(CrossTenantBackupInstanceResourceData.FromResponse(result), result);
+                        response = Response.FromValue(CrossTenantBackupInstanceData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((CrossTenantBackupInstanceResourceData)null, result);
+                        response = Response.FromValue((CrossTenantBackupInstanceData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);

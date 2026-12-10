@@ -12,28 +12,28 @@ using System.Text.Json;
 namespace Azure.ResourceManager.DataProtectionBackup
 {
     /// <summary></summary>
-    public partial class CrossTenantBackupInstanceResource : IJsonModel<CrossTenantBackupInstanceResourceData>
+    public partial class CrossTenantBackupInstanceResource : IJsonModel<CrossTenantBackupInstanceData>
     {
-        private static IJsonModel<CrossTenantBackupInstanceResourceData> s_dataDeserializationInstance;
+        private static IJsonModel<CrossTenantBackupInstanceData> s_dataDeserializationInstance;
 
-        private static IJsonModel<CrossTenantBackupInstanceResourceData> DataDeserializationInstance => s_dataDeserializationInstance ??= new CrossTenantBackupInstanceResourceData();
+        private static IJsonModel<CrossTenantBackupInstanceData> DataDeserializationInstance => s_dataDeserializationInstance ??= new CrossTenantBackupInstanceData();
 
         /// <param name="writer"> The writer to serialize the model to. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<CrossTenantBackupInstanceResourceData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<CrossTenantBackupInstanceResourceData>)Data).Write(writer, options);
+        void IJsonModel<CrossTenantBackupInstanceData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<CrossTenantBackupInstanceData>)Data).Write(writer, options);
 
         /// <param name="reader"> The reader for deserializing the model. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        CrossTenantBackupInstanceResourceData IJsonModel<CrossTenantBackupInstanceResourceData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
+        CrossTenantBackupInstanceData IJsonModel<CrossTenantBackupInstanceData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<CrossTenantBackupInstanceResourceData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<CrossTenantBackupInstanceResourceData>(Data, options, AzureResourceManagerDataProtectionBackupContext.Default);
+        BinaryData IPersistableModel<CrossTenantBackupInstanceData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<CrossTenantBackupInstanceData>(Data, options, AzureResourceManagerDataProtectionBackupContext.Default);
 
         /// <param name="data"> The binary data to be processed. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        CrossTenantBackupInstanceResourceData IPersistableModel<CrossTenantBackupInstanceResourceData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<CrossTenantBackupInstanceResourceData>(data, options, AzureResourceManagerDataProtectionBackupContext.Default);
+        CrossTenantBackupInstanceData IPersistableModel<CrossTenantBackupInstanceData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<CrossTenantBackupInstanceData>(data, options, AzureResourceManagerDataProtectionBackupContext.Default);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<CrossTenantBackupInstanceResourceData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
+        string IPersistableModel<CrossTenantBackupInstanceData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
     }
 }

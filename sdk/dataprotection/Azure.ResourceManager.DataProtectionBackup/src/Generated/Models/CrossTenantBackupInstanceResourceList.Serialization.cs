@@ -87,7 +87,7 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (CrossTenantBackupInstanceResourceData item in Value)
+                foreach (CrossTenantBackupInstanceData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -122,7 +122,7 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
             }
             string nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
-            IList<CrossTenantBackupInstanceResourceData> value = default;
+            IList<CrossTenantBackupInstanceData> value = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("nextLink"u8))
@@ -136,10 +136,10 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
                     {
                         continue;
                     }
-                    List<CrossTenantBackupInstanceResourceData> array = new List<CrossTenantBackupInstanceResourceData>();
+                    List<CrossTenantBackupInstanceData> array = new List<CrossTenantBackupInstanceData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(CrossTenantBackupInstanceResourceData.DeserializeCrossTenantBackupInstanceResourceData(item, options));
+                        array.Add(CrossTenantBackupInstanceData.DeserializeCrossTenantBackupInstanceData(item, options));
                     }
                     value = array;
                     continue;
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new CrossTenantBackupInstanceResourceList(nextLink, additionalBinaryDataProperties, value ?? new ChangeTrackingList<CrossTenantBackupInstanceResourceData>());
+            return new CrossTenantBackupInstanceResourceList(nextLink, additionalBinaryDataProperties, value ?? new ChangeTrackingList<CrossTenantBackupInstanceData>());
         }
     }
 }

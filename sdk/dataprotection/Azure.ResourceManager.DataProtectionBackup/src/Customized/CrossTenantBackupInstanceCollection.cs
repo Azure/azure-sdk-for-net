@@ -26,7 +26,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
                 HttpMessage message = _backupInstanceFromDppCrossTenantVaultRestClient.CreateGetRequest(
                     Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, backupInstanceName, context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                CrossTenantBackupInstanceResourceData data = CrossTenantBackupInstanceResourceData.FromResponse(response);
+                CrossTenantBackupInstanceData data = CrossTenantBackupInstanceData.FromResponse(response);
                 if (data == null)
                 {
                     throw new RequestFailedException(response);
@@ -54,7 +54,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
                 HttpMessage message = _backupInstanceFromDppCrossTenantVaultRestClient.CreateGetRequest(
                     Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, backupInstanceName, context);
                 Response response = Pipeline.ProcessMessage(message, context);
-                CrossTenantBackupInstanceResourceData data = CrossTenantBackupInstanceResourceData.FromResponse(response);
+                CrossTenantBackupInstanceData data = CrossTenantBackupInstanceData.FromResponse(response);
                 if (data == null)
                 {
                     throw new RequestFailedException(response);
@@ -73,13 +73,13 @@ namespace Azure.ResourceManager.DataProtectionBackup
         public virtual AsyncPageable<CrossTenantBackupInstanceResource> GetAllAsync(CancellationToken cancellationToken = default)
         {
             var context = new RequestContext { CancellationToken = cancellationToken };
-            return new AsyncPageableWrapper<CrossTenantBackupInstanceResourceData, CrossTenantBackupInstanceResource>(
+            return new AsyncPageableWrapper<CrossTenantBackupInstanceData, CrossTenantBackupInstanceResource>(
                 PageableHelpers.CreateAsyncPageable(
                     _ => _backupInstancesFromDppCrossTenantVaultRestClient.CreateGetAllRequest(
                         Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context),
                     (_, nextLink) => _backupInstancesFromDppCrossTenantVaultRestClient.CreateNextGetAllRequest(
                         new Uri(nextLink, UriKind.RelativeOrAbsolute), Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context),
-                    element => CrossTenantBackupInstanceResourceData.DeserializeCrossTenantBackupInstanceResourceData(element, ModelSerializationExtensions.WireOptions),
+                    element => CrossTenantBackupInstanceData.DeserializeCrossTenantBackupInstanceData(element, ModelSerializationExtensions.WireOptions),
                     _backupInstancesFromDppCrossTenantVaultRestClient.ClientDiagnostics, Pipeline,
                     "CrossTenantBackupInstanceCollection.GetAll", "value", "nextLink", context),
                 data => new CrossTenantBackupInstanceResource(Client, Id.AppendChildResource("backupInstances", data.Name), data));
@@ -90,13 +90,13 @@ namespace Azure.ResourceManager.DataProtectionBackup
         public virtual Pageable<CrossTenantBackupInstanceResource> GetAll(CancellationToken cancellationToken = default)
         {
             var context = new RequestContext { CancellationToken = cancellationToken };
-            return new PageableWrapper<CrossTenantBackupInstanceResourceData, CrossTenantBackupInstanceResource>(
+            return new PageableWrapper<CrossTenantBackupInstanceData, CrossTenantBackupInstanceResource>(
                 PageableHelpers.CreatePageable(
                     _ => _backupInstancesFromDppCrossTenantVaultRestClient.CreateGetAllRequest(
                         Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context),
                     (_, nextLink) => _backupInstancesFromDppCrossTenantVaultRestClient.CreateNextGetAllRequest(
                         new Uri(nextLink, UriKind.RelativeOrAbsolute), Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context),
-                    element => CrossTenantBackupInstanceResourceData.DeserializeCrossTenantBackupInstanceResourceData(element, ModelSerializationExtensions.WireOptions),
+                    element => CrossTenantBackupInstanceData.DeserializeCrossTenantBackupInstanceData(element, ModelSerializationExtensions.WireOptions),
                     _backupInstancesFromDppCrossTenantVaultRestClient.ClientDiagnostics, Pipeline,
                     "CrossTenantBackupInstanceCollection.GetAll", "value", "nextLink", context),
                 data => new CrossTenantBackupInstanceResource(Client, Id.AppendChildResource("backupInstances", data.Name), data));
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
                 {
                     throw new RequestFailedException(response);
                 }
-                CrossTenantBackupInstanceResourceData data = CrossTenantBackupInstanceResourceData.FromResponse(response);
+                CrossTenantBackupInstanceData data = CrossTenantBackupInstanceData.FromResponse(response);
                 return data == null
                     ? new NoValueResponse<CrossTenantBackupInstanceResource>(response)
                     : Response.FromValue(new CrossTenantBackupInstanceResource(Client, Id.AppendChildResource("backupInstances", backupInstanceName), data), response);
@@ -160,7 +160,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
                 {
                     throw new RequestFailedException(response);
                 }
-                CrossTenantBackupInstanceResourceData data = CrossTenantBackupInstanceResourceData.FromResponse(response);
+                CrossTenantBackupInstanceData data = CrossTenantBackupInstanceData.FromResponse(response);
                 return data == null
                     ? new NoValueResponse<CrossTenantBackupInstanceResource>(response)
                     : Response.FromValue(new CrossTenantBackupInstanceResource(Client, Id.AppendChildResource("backupInstances", backupInstanceName), data), response);

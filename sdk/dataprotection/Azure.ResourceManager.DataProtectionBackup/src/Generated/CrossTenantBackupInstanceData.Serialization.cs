@@ -21,58 +21,58 @@ namespace Azure.ResourceManager.DataProtectionBackup
     /// BackupInstance resource as returned by the cross-tenant read surface; its
     /// properties exclude SecretStoreResource.value.
     /// </summary>
-    public partial class CrossTenantBackupInstanceResourceData : ResourceData, IJsonModel<CrossTenantBackupInstanceResourceData>
+    public partial class CrossTenantBackupInstanceData : ResourceData, IJsonModel<CrossTenantBackupInstanceData>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ResourceData PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CrossTenantBackupInstanceResourceData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<CrossTenantBackupInstanceData>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeCrossTenantBackupInstanceResourceData(document.RootElement, options);
+                        return DeserializeCrossTenantBackupInstanceData(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(CrossTenantBackupInstanceResourceData)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(CrossTenantBackupInstanceData)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CrossTenantBackupInstanceResourceData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<CrossTenantBackupInstanceData>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerDataProtectionBackupContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(CrossTenantBackupInstanceResourceData)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(CrossTenantBackupInstanceData)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<CrossTenantBackupInstanceResourceData>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<CrossTenantBackupInstanceData>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        CrossTenantBackupInstanceResourceData IPersistableModel<CrossTenantBackupInstanceResourceData>.Create(BinaryData data, ModelReaderWriterOptions options) => (CrossTenantBackupInstanceResourceData)PersistableModelCreateCore(data, options);
+        CrossTenantBackupInstanceData IPersistableModel<CrossTenantBackupInstanceData>.Create(BinaryData data, ModelReaderWriterOptions options) => (CrossTenantBackupInstanceData)PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<CrossTenantBackupInstanceResourceData>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<CrossTenantBackupInstanceData>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="CrossTenantBackupInstanceResourceData"/> from. </param>
-        internal static CrossTenantBackupInstanceResourceData FromResponse(Response response)
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="CrossTenantBackupInstanceData"/> from. </param>
+        internal static CrossTenantBackupInstanceData FromResponse(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeCrossTenantBackupInstanceResourceData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeserializeCrossTenantBackupInstanceData(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<CrossTenantBackupInstanceResourceData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<CrossTenantBackupInstanceData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -83,10 +83,10 @@ namespace Azure.ResourceManager.DataProtectionBackup
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CrossTenantBackupInstanceResourceData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<CrossTenantBackupInstanceData>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(CrossTenantBackupInstanceResourceData)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(CrossTenantBackupInstanceData)} does not support writing '{format}' format.");
             }
             base.JsonModelWriteCore(writer, options);
             if (Optional.IsDefined(Properties))
@@ -129,24 +129,24 @@ namespace Azure.ResourceManager.DataProtectionBackup
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        CrossTenantBackupInstanceResourceData IJsonModel<CrossTenantBackupInstanceResourceData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (CrossTenantBackupInstanceResourceData)JsonModelCreateCore(ref reader, options);
+        CrossTenantBackupInstanceData IJsonModel<CrossTenantBackupInstanceData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (CrossTenantBackupInstanceData)JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ResourceData JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<CrossTenantBackupInstanceResourceData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<CrossTenantBackupInstanceData>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(CrossTenantBackupInstanceResourceData)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(CrossTenantBackupInstanceData)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeCrossTenantBackupInstanceResourceData(document.RootElement, options);
+            return DeserializeCrossTenantBackupInstanceData(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static CrossTenantBackupInstanceResourceData DeserializeCrossTenantBackupInstanceResourceData(JsonElement element, ModelReaderWriterOptions options)
+        internal static CrossTenantBackupInstanceData DeserializeCrossTenantBackupInstanceData(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -228,7 +228,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new CrossTenantBackupInstanceResourceData(
+            return new CrossTenantBackupInstanceData(
                 id,
                 name,
                 resourceType,

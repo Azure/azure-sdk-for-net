@@ -17,19 +17,19 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
         /// <summary> Initializes a new instance of <see cref="CrossTenantBackupInstanceResourceList"/>. </summary>
         internal CrossTenantBackupInstanceResourceList()
         {
-            Value = new ChangeTrackingList<CrossTenantBackupInstanceResourceData>();
+            Value = new ChangeTrackingList<CrossTenantBackupInstanceData>();
         }
 
         /// <summary> Initializes a new instance of <see cref="CrossTenantBackupInstanceResourceList"/>. </summary>
         /// <param name="nextLink"> The uri to fetch the next page of resources. Call ListNext() fetches next page of resources. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="value"> List of resources. </param>
-        internal CrossTenantBackupInstanceResourceList(string nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties, IList<CrossTenantBackupInstanceResourceData> value) : base(nextLink, additionalBinaryDataProperties)
+        internal CrossTenantBackupInstanceResourceList(string nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties, IList<CrossTenantBackupInstanceData> value) : base(nextLink, additionalBinaryDataProperties)
         {
             Value = value;
         }
 
         /// <summary> List of resources. </summary>
-        public IList<CrossTenantBackupInstanceResourceData> Value { get; }
+        public IList<CrossTenantBackupInstanceData> Value { get; }
     }
 }

@@ -46,50 +46,45 @@ namespace Azure.ResourceManager.DataProtectionBackup.Tests.Unit
         }
 
         [Test]
-        public async Task OperationStatusPreservesTypedExtendedInformation([Values] bool isAsync)
+        public async Task CrossTenantRestorePollingHandlesEmptyAcceptedResponses([Values] bool isAsync, [Values] bool validateRestore)
         {
-            var response = new MockResponse(200).SetContent("{\"status\":\"Succeeded\",\"properties\":{\"objectType\":\"OperationJobExtendedInfo\",\"jobId\":\"job\"}}");
-            var transport = new MockTransport(response);
-            var client = new ArmClient(new MockCredential(), SubscriptionId, new ArmClientOptions { Transport = transport });
-            var resource = client.GetCrossTenantBackupInstanceResource(
-                CrossTenantBackupInstanceResource.CreateResourceIdentifier(SubscriptionId, "group", "vault", "mapping", "instance"));
-            Response<DataProtectionOperationStatusResult> result = isAsync
-                ? await resource.GetOperationStatusAsync("operation")
-                : resource.GetOperationStatus("operation");
-            Assert.AreEqual("Succeeded", result.Value.Status);
-            Assert.AreEqual("job", ((DataProtectionOperationJobExtendedInfo)result.Value.Properties).JobIdentifier);
-            StringAssert.EndsWith("/crossTenantVaultMappings/mapping/backupInstances/instance/operationStatus/operation", transport.SingleRequest.Uri.ToUri().AbsolutePath);
-        }
-
-        [Test]
-        public async Task OperationStatusPreservesCommonErrorAndExtendedInformation([Values] bool isAsync)
-        {
-            const string errorJson = "{\"code\":\"Failed\",\"message\":\"Restore failed\",\"target\":\"instance\",\"details\":[{\"code\":\"Nested\",\"message\":\"Nested failure\"}],\"additionalInfo\":[{\"type\":\"PolicyViolation\",\"info\":{\"policy\":\"policy-id\"}}]}";
-            var response = new MockResponse(200).SetContent($"{{\"status\":\"Failed\",\"error\":{errorJson},\"properties\":{{\"objectType\":\"OperationJobExtendedInfo\",\"jobId\":\"job\"}}}}");
-            var transport = new MockTransport(response);
-            var resource = CreateClient(transport).GetCrossTenantBackupInstanceResource(MappingId.AppendChildResource("backupInstances", "requested"));
-            Response<DataProtectionOperationStatusResult> operation = isAsync
-                ? await resource.GetOperationStatusAsync("operation")
-                : resource.GetOperationStatus("operation");
-            DataProtectionOperationStatusResult result = operation.Value;
-            ResponseError error = result.Error;
-            Assert.AreEqual("Failed", error.Code);
-            Assert.AreEqual("Restore failed", error.Message);
-            StringAssert.Contains("Nested failure", error.ToString());
-            StringAssert.Contains("policy-id", error.ToString());
-            Assert.AreEqual("job", ((DataProtectionOperationJobExtendedInfo)result.Properties).JobIdentifier);
-            using JsonDocument serialized = JsonDocument.Parse(ModelReaderWriter.Write(result, new ModelReaderWriterOptions("W")));
-            JsonElement serializedError = serialized.RootElement.GetProperty("error");
-            Assert.AreEqual("Nested", serializedError.GetProperty("details")[0].GetProperty("code").GetString());
-            Assert.AreSame(response, operation.GetRawResponse());
+            ResourceIdentifier instanceId = MappingId.AppendChildResource("backupInstances", "requested");
+            string resultUri = $"https://management.azure.com{instanceId}/operationResults/operation?api-version=2026-08-31-preview";
+            var accepted = new MockResponse(202);
+            accepted.AddHeader("Location", resultUri);
+            var pending = new MockResponse(202);
+            pending.AddHeader("Location", resultUri);
+            var completed = new MockResponse(200).SetContent("{\"objectType\":\"OperationJobExtendedInfo\",\"jobId\":\"job\"}");
+            var transport = new MockTransport(accepted, pending, completed);
+            var resource = CreateClient(transport).GetCrossTenantBackupInstanceResource(instanceId);
+            var target = new RestoreFilesTargetInfo(RecoverySetting.FailIfExists,
+                new RestoreFilesTargetDetails("restored", "AzureBlobs", new Uri("https://example.test/restore")));
+            var content = new BackupRecoveryPointBasedRestoreContent(target, SourceDataStoreType.VaultStore, "point");
+            ArmOperation<DataProtectionOperationJobExtendedInfo> operation = validateRestore
+                ? isAsync
+                    ? await resource.ValidateRestoreAsync(WaitUntil.Started, new BackupValidateRestoreContent(content))
+                    : resource.ValidateRestore(WaitUntil.Started, new BackupValidateRestoreContent(content))
+                : isAsync
+                    ? await resource.TriggerRestoreAsync(WaitUntil.Started, content)
+                    : resource.TriggerRestore(WaitUntil.Started, content);
+            Assert.IsFalse(operation.HasCompleted);
+            Response firstPoll = isAsync ? await operation.UpdateStatusAsync() : operation.UpdateStatus();
+            Assert.AreSame(pending, firstPoll);
+            Assert.IsFalse(operation.HasCompleted);
+            Response finalPoll = isAsync ? await operation.UpdateStatusAsync() : operation.UpdateStatus();
+            Assert.AreSame(completed, finalPoll);
+            Assert.IsTrue(operation.HasCompleted);
+            Assert.AreEqual("job", operation.Value.JobIdentifier);
+            Assert.AreEqual(RequestMethod.Post, transport.Requests[0].Method);
+            Assert.AreEqual($"{instanceId}/{(validateRestore ? "validateRestore" : "restore")}", transport.Requests[0].Uri.ToUri().AbsolutePath);
+            Assert.IsTrue(transport.Requests.Skip(1).All(request => request.Method == RequestMethod.Get && request.Uri.ToUri() == new Uri(resultUri)));
         }
 
         [Test]
         public async Task BackupInstanceProxyRetainsRequestedIdentity([Values] bool isAsync, [Values] ProxyAcquisition acquisition)
         {
             var responses = Enumerable.Range(0, 3).Select(_ => new MockResponse(200).SetContent(ProxyJson("backupInstances"))).ToArray();
-            var status = new MockResponse(200).SetContent("{\"status\":\"Succeeded\"}");
-            var transport = new MockTransport(responses.Concat(new[] { status }).ToArray());
+            var transport = new MockTransport(responses);
             ArmClient client = CreateClient(transport);
             var collection = client.GetCrossTenantVaultMappingResource(MappingId).GetCrossTenantBackupInstances();
             ResourceIdentifier requestedId = MappingId.AppendChildResource("backupInstances", "requested");
@@ -104,15 +99,6 @@ namespace Azure.ResourceManager.DataProtectionBackup.Tests.Unit
                 first, requestedId, responses, value => value.Data, value => isAsync ? value.GetAsync() : Task.FromResult(value.Get()), transport);
             Assert.IsTrue(resource.HasData);
             Assert.AreEqual(requestedId, resource.GetCrossTenantBackupRecoveryPoints().Id);
-            if (isAsync)
-            {
-                await resource.GetOperationStatusAsync("operation");
-            }
-            else
-            {
-                resource.GetOperationStatus("operation");
-            }
-            Assert.AreEqual($"{requestedId}/operationStatus/operation", transport.Requests[3].Uri.ToUri().AbsolutePath);
         }
 
         [Test]

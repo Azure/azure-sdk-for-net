@@ -10,9 +10,6 @@
 
 ### Bugs Fixed
 
-- Preserved existing job and recovery-point resource APIs when adding cross-tenant routes.
-- Preserved cross-tenant proxy identifiers when reading, listing, and refreshing mapped backup instances, jobs, and recovery points.
-
 ### Other Changes
 
 ## 1.10.0 (2026-12-01)
