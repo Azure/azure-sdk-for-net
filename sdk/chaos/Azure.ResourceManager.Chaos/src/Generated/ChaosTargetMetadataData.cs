@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.Chaos
         }
 
         /// <summary> The properties of the target type resource. </summary>
-        internal TargetTypeProperties Properties { get; }
+        internal TargetTypeProperties Properties { get; } = new TargetTypeProperties();
 
         /// <summary> Localized string of the display name. </summary>
         public string DisplayName

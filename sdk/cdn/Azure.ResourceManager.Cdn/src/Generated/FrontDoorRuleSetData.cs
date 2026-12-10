@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Cdn
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private CdnRuleSetProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="FrontDoorRuleSetData"/>. </summary>
         public FrontDoorRuleSetData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.Cdn
 
         /// <summary> The JSON object that contains the properties of the Rule Set to create. </summary>
         [WirePath("properties")]
-        internal CdnRuleSetProperties Properties { get; set; }
+        internal CdnRuleSetProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Rules is not null && Optional.IsCollectionDefined(_flattenedProperties.Rules))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Provisioning status. </summary>
         [WirePath("properties.provisioningState")]
@@ -86,6 +103,10 @@ namespace Azure.ResourceManager.Cdn
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CdnRuleSetProperties();
@@ -103,11 +124,8 @@ namespace Azure.ResourceManager.Cdn
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CdnRuleSetProperties();
-                }
-                return Properties.Rules;
+                _flattenedProperties ??= new CdnRuleSetProperties();
+                return _flattenedProperties.Rules;
             }
         }
     }

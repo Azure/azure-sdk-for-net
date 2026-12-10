@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.CertificateRegistration;
 using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.CertificateRegistration.Models
@@ -17,6 +18,8 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AppServiceCertificateOrderPatchResourceProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="AppServiceCertificateOrderPatch"/>. </summary>
         public AppServiceCertificateOrderPatch()
@@ -39,7 +42,22 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
         }
 
         /// <summary> AppServiceCertificateOrderPatchResource resource specific properties. </summary>
-        internal AppServiceCertificateOrderPatchResourceProperties Properties { get; set; }
+        internal AppServiceCertificateOrderPatchResourceProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Certificates is not null && Optional.IsCollectionDefined(_flattenedProperties.Certificates) || _flattenedProperties.AppServiceCertificateNotRenewableReasons is not null && Optional.IsCollectionDefined(_flattenedProperties.AppServiceCertificateNotRenewableReasons)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Kind of resource. </summary>
         public string Kind { get; set; }
@@ -49,11 +67,8 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AppServiceCertificateOrderPatchResourceProperties();
-                }
-                return Properties.Certificates;
+                _flattenedProperties ??= new AppServiceCertificateOrderPatchResourceProperties();
+                return _flattenedProperties.Certificates;
             }
         }
 
@@ -66,6 +81,10 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AppServiceCertificateOrderPatchResourceProperties();
@@ -92,6 +111,10 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AppServiceCertificateOrderPatchResourceProperties();
@@ -109,6 +132,10 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AppServiceCertificateOrderPatchResourceProperties();
@@ -135,6 +162,10 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AppServiceCertificateOrderPatchResourceProperties();
@@ -179,6 +210,10 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AppServiceCertificateOrderPatchResourceProperties();
@@ -246,11 +281,8 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AppServiceCertificateOrderPatchResourceProperties();
-                }
-                return Properties.AppServiceCertificateNotRenewableReasons;
+                _flattenedProperties ??= new AppServiceCertificateOrderPatchResourceProperties();
+                return _flattenedProperties.AppServiceCertificateNotRenewableReasons;
             }
         }
 

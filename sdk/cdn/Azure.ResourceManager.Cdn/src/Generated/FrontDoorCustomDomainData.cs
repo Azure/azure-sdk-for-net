@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Cdn
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private FrontDoorCustomDomainProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="FrontDoorCustomDomainData"/>. </summary>
         public FrontDoorCustomDomainData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.Cdn
 
         /// <summary> The JSON object that contains the properties of the domain to create. </summary>
         [WirePath("properties")]
-        internal FrontDoorCustomDomainProperties Properties { get; set; }
+        internal FrontDoorCustomDomainProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.ExtendedProperties is not null && Optional.IsCollectionDefined(_flattenedProperties.ExtendedProperties))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The name of the profile which holds the domain. </summary>
         [WirePath("properties.profileName")]
@@ -61,6 +78,10 @@ namespace Azure.ResourceManager.Cdn
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FrontDoorCustomDomainProperties();
@@ -79,6 +100,10 @@ namespace Azure.ResourceManager.Cdn
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FrontDoorCustomDomainProperties();
@@ -127,6 +152,10 @@ namespace Azure.ResourceManager.Cdn
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FrontDoorCustomDomainProperties();
@@ -141,11 +170,8 @@ namespace Azure.ResourceManager.Cdn
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new FrontDoorCustomDomainProperties();
-                }
-                return Properties.ExtendedProperties;
+                _flattenedProperties ??= new FrontDoorCustomDomainProperties();
+                return _flattenedProperties.ExtendedProperties;
             }
         }
 
@@ -169,6 +195,10 @@ namespace Azure.ResourceManager.Cdn
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FrontDoorCustomDomainProperties();
@@ -187,6 +217,10 @@ namespace Azure.ResourceManager.Cdn
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FrontDoorCustomDomainProperties();

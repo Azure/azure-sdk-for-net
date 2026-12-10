@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.Cdn.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private EndpointPropertiesUpdateParameters _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="CdnEndpointPatch"/>. </summary>
         public CdnEndpointPatch()
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.Cdn.Models
 
         /// <summary> The JSON object containing endpoint update parameters. </summary>
         [WirePath("properties")]
-        internal EndpointPropertiesUpdateParameters Properties { get; set; }
+        internal EndpointPropertiesUpdateParameters Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.ContentTypesToCompress is not null && Optional.IsCollectionDefined(_flattenedProperties.ContentTypesToCompress) || _flattenedProperties.GeoFilters is not null && Optional.IsCollectionDefined(_flattenedProperties.GeoFilters) || _flattenedProperties.UriSigningKeys is not null && Optional.IsCollectionDefined(_flattenedProperties.UriSigningKeys)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A directory path on the origin that CDN can use to retrieve content from, e.g. contoso.cloudapp.net/originpath. </summary>
         [WirePath("properties.originPath")]
@@ -53,6 +70,10 @@ namespace Azure.ResourceManager.Cdn.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EndpointPropertiesUpdateParameters();
@@ -67,11 +88,8 @@ namespace Azure.ResourceManager.Cdn.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new EndpointPropertiesUpdateParameters();
-                }
-                return Properties.ContentTypesToCompress;
+                _flattenedProperties ??= new EndpointPropertiesUpdateParameters();
+                return _flattenedProperties.ContentTypesToCompress;
             }
         }
 
@@ -85,6 +103,10 @@ namespace Azure.ResourceManager.Cdn.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EndpointPropertiesUpdateParameters();
@@ -103,6 +125,10 @@ namespace Azure.ResourceManager.Cdn.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EndpointPropertiesUpdateParameters();
@@ -121,6 +147,10 @@ namespace Azure.ResourceManager.Cdn.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EndpointPropertiesUpdateParameters();
@@ -139,6 +169,10 @@ namespace Azure.ResourceManager.Cdn.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EndpointPropertiesUpdateParameters();
@@ -157,6 +191,10 @@ namespace Azure.ResourceManager.Cdn.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EndpointPropertiesUpdateParameters();
@@ -175,6 +213,10 @@ namespace Azure.ResourceManager.Cdn.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EndpointPropertiesUpdateParameters();
@@ -193,6 +235,10 @@ namespace Azure.ResourceManager.Cdn.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EndpointPropertiesUpdateParameters();
@@ -207,11 +253,8 @@ namespace Azure.ResourceManager.Cdn.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new EndpointPropertiesUpdateParameters();
-                }
-                return Properties.GeoFilters;
+                _flattenedProperties ??= new EndpointPropertiesUpdateParameters();
+                return _flattenedProperties.GeoFilters;
             }
         }
 
@@ -225,6 +268,10 @@ namespace Azure.ResourceManager.Cdn.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EndpointPropertiesUpdateParameters();
@@ -243,6 +290,10 @@ namespace Azure.ResourceManager.Cdn.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EndpointPropertiesUpdateParameters();
@@ -261,6 +312,10 @@ namespace Azure.ResourceManager.Cdn.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EndpointPropertiesUpdateParameters();

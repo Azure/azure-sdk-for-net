@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.Cdn.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private CanMigrateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="CanMigrateResult"/>. </summary>
         internal CanMigrateResult()
@@ -44,9 +46,24 @@ namespace Azure.ResourceManager.Cdn.Models
         [WirePath("type")]
         public string CanMigrateResultType { get; }
 
-        /// <summary> Gets the Properties. </summary>
+        /// <summary> Gets or sets the Properties. </summary>
         [WirePath("properties")]
-        internal CanMigrateProperties Properties { get; }
+        internal CanMigrateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Errors is not null && Optional.IsCollectionDefined(_flattenedProperties.Errors))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Flag that says if the profile can be migrated. </summary>
         [WirePath("properties.canMigrate")]
@@ -74,7 +91,8 @@ namespace Azure.ResourceManager.Cdn.Models
         {
             get
             {
-                return Properties is null ? default : Properties.Errors;
+                _flattenedProperties ??= new CanMigrateProperties();
+                return _flattenedProperties.Errors;
             }
         }
     }

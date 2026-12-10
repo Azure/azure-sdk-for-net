@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.Batch
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private PrivateEndpointConnectionProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="BatchPrivateEndpointConnectionData"/>. </summary>
         public BatchPrivateEndpointConnectionData()
@@ -44,7 +46,22 @@ namespace Azure.ResourceManager.Batch
         }
 
         /// <summary> The properties associated with the private endpoint connection. </summary>
-        internal PrivateEndpointConnectionProperties Properties { get; set; }
+        internal PrivateEndpointConnectionProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.GroupIds is not null && Optional.IsCollectionDefined(_flattenedProperties.GroupIds))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The ETag of the resource, used for concurrency statements. </summary>
         public ETag? ETag { get; }
@@ -66,11 +83,8 @@ namespace Azure.ResourceManager.Batch
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PrivateEndpointConnectionProperties();
-                }
-                return Properties.GroupIds;
+                _flattenedProperties ??= new PrivateEndpointConnectionProperties();
+                return _flattenedProperties.GroupIds;
             }
         }
 
@@ -83,6 +97,10 @@ namespace Azure.ResourceManager.Batch
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PrivateEndpointConnectionProperties();

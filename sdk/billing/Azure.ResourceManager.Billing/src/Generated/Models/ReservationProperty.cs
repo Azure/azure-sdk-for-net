@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.Billing.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ReservationPropertyUtilization _flattenedUtilization;
+        private bool _hasFlattenedUtilization;
 
         /// <summary> Initializes a new instance of <see cref="ReservationProperty"/>. </summary>
         public ReservationProperty()
@@ -240,7 +242,22 @@ namespace Azure.ResourceManager.Billing.Models
 
         /// <summary> Reservation utilization. </summary>
         [WirePath("utilization")]
-        internal ReservationPropertyUtilization Utilization { get; }
+        internal ReservationPropertyUtilization Utilization
+        {
+            get
+            {
+                if (_hasFlattenedUtilization || _flattenedUtilization is not null && _flattenedUtilization.Aggregates is not null && Optional.IsCollectionDefined(_flattenedUtilization.Aggregates))
+                {
+                    return _flattenedUtilization;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedUtilization = value;
+                _hasFlattenedUtilization = value is not null;
+            }
+        }
 
         /// <summary> Represents UPN. </summary>
         [WirePath("productCode")]
@@ -262,7 +279,8 @@ namespace Azure.ResourceManager.Billing.Models
         {
             get
             {
-                return Utilization is null ? default : Utilization.Aggregates;
+                _flattenedUtilization ??= new ReservationPropertyUtilization();
+                return _flattenedUtilization.Aggregates;
             }
         }
     }

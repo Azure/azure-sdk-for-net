@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.BillingBenefits.Models
     /// <summary> Credits validate model. </summary>
     public partial class CreditsValidateModel : BenefitValidateModel
     {
+        private CreditData _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="CreditsValidateModel"/>. </summary>
         public CreditsValidateModel() : base(BenefitType.Credits)
         {
@@ -31,7 +34,22 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         }
 
         /// <summary> Credits validate properties. </summary>
-        internal CreditData Properties { get; set; }
+        internal CreditData Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Tags is not null && Optional.IsCollectionDefined(_flattenedProperties.Tags) || _flattenedProperties.Breakdown is not null && Optional.IsCollectionDefined(_flattenedProperties.Breakdown)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </summary>
         public ResourceIdentifier Id
@@ -74,11 +92,8 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CreditData();
-                }
-                return Properties.Tags;
+                _flattenedProperties ??= new CreditData();
+                return _flattenedProperties.Tags;
             }
         }
 
@@ -91,6 +106,13 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             }
             set
             {
+                if (value.HasValue)
+                {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
                 if (value.HasValue)
                 {
                     if (Properties is null)
@@ -111,6 +133,10 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CreditData();
@@ -128,6 +154,10 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CreditData();
@@ -154,6 +184,10 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CreditData();
@@ -171,6 +205,10 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CreditData();
@@ -188,6 +226,10 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CreditData();
@@ -205,6 +247,10 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CreditData();
@@ -222,6 +268,10 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CreditData();
@@ -239,6 +289,10 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CreditData();
@@ -256,6 +310,10 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CreditData();
@@ -273,6 +331,10 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CreditData();
@@ -290,6 +352,10 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CreditData();
@@ -307,6 +373,10 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CreditData();
@@ -324,6 +394,10 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CreditData();
@@ -346,11 +420,8 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CreditData();
-                }
-                return Properties.Breakdown;
+                _flattenedProperties ??= new CreditData();
+                return _flattenedProperties.Breakdown;
             }
         }
 
@@ -372,6 +443,10 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CreditData();
@@ -398,6 +473,10 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CreditData();

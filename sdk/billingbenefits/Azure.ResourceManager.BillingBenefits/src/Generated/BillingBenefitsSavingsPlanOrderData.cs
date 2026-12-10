@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.BillingBenefits
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private SavingsPlanOrderModelProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="BillingBenefitsSavingsPlanOrderData"/>. </summary>
         public BillingBenefitsSavingsPlanOrderData()
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.BillingBenefits
         }
 
         /// <summary> Savings plan order properties. </summary>
-        internal SavingsPlanOrderModelProperties Properties { get; set; }
+        internal SavingsPlanOrderModelProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.SavingsPlans is not null && Optional.IsCollectionDefined(_flattenedProperties.SavingsPlans))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Savings plan SKU. </summary>
         internal ResourceSku Sku { get; set; }
@@ -55,6 +72,10 @@ namespace Azure.ResourceManager.BillingBenefits
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SavingsPlanOrderModelProperties();
@@ -81,6 +102,10 @@ namespace Azure.ResourceManager.BillingBenefits
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SavingsPlanOrderModelProperties();
@@ -125,6 +150,10 @@ namespace Azure.ResourceManager.BillingBenefits
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SavingsPlanOrderModelProperties();
@@ -142,6 +171,10 @@ namespace Azure.ResourceManager.BillingBenefits
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SavingsPlanOrderModelProperties();
@@ -168,6 +201,10 @@ namespace Azure.ResourceManager.BillingBenefits
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SavingsPlanOrderModelProperties();
@@ -185,6 +222,10 @@ namespace Azure.ResourceManager.BillingBenefits
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SavingsPlanOrderModelProperties();
@@ -198,11 +239,8 @@ namespace Azure.ResourceManager.BillingBenefits
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SavingsPlanOrderModelProperties();
-                }
-                return Properties.SavingsPlans;
+                _flattenedProperties ??= new SavingsPlanOrderModelProperties();
+                return _flattenedProperties.SavingsPlans;
             }
         }
 

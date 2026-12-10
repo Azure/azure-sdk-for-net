@@ -17,6 +17,12 @@ namespace Azure.ResourceManager.Cdn.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private RateLimitRuleList _flattenedRateLimitSettings;
+        private bool _hasFlattenedRateLimitSettings;
+        private CustomRuleList _flattenedCustomSettings;
+        private bool _hasFlattenedCustomSettings;
+        private ManagedRuleSetList _flattenedManagedRules;
+        private bool _hasFlattenedManagedRules;
 
         /// <summary> Initializes a new instance of <see cref="CdnWebApplicationFirewallPolicyProperties"/>. </summary>
         public CdnWebApplicationFirewallPolicyProperties()
@@ -54,15 +60,60 @@ namespace Azure.ResourceManager.Cdn.Models
 
         /// <summary> Describes rate limit rules inside the policy. </summary>
         [WirePath("rateLimitRules")]
-        internal RateLimitRuleList RateLimitSettings { get; set; }
+        internal RateLimitRuleList RateLimitSettings
+        {
+            get
+            {
+                if (_hasFlattenedRateLimitSettings || _flattenedRateLimitSettings is not null && _flattenedRateLimitSettings.Rules is not null && Optional.IsCollectionDefined(_flattenedRateLimitSettings.Rules))
+                {
+                    return _flattenedRateLimitSettings;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedRateLimitSettings = value;
+                _hasFlattenedRateLimitSettings = value is not null;
+            }
+        }
 
         /// <summary> Describes custom rules inside the policy. </summary>
         [WirePath("customRules")]
-        internal CustomRuleList CustomSettings { get; set; }
+        internal CustomRuleList CustomSettings
+        {
+            get
+            {
+                if (_hasFlattenedCustomSettings || _flattenedCustomSettings is not null && _flattenedCustomSettings.Rules is not null && Optional.IsCollectionDefined(_flattenedCustomSettings.Rules))
+                {
+                    return _flattenedCustomSettings;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedCustomSettings = value;
+                _hasFlattenedCustomSettings = value is not null;
+            }
+        }
 
         /// <summary> Describes managed rules inside the policy. </summary>
         [WirePath("managedRules")]
-        internal ManagedRuleSetList ManagedRules { get; set; }
+        internal ManagedRuleSetList ManagedRules
+        {
+            get
+            {
+                if (_hasFlattenedManagedRules || _flattenedManagedRules is not null && _flattenedManagedRules.ManagedRuleSets is not null && Optional.IsCollectionDefined(_flattenedManagedRules.ManagedRuleSets))
+                {
+                    return _flattenedManagedRules;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedManagedRules = value;
+                _hasFlattenedManagedRules = value is not null;
+            }
+        }
 
         /// <summary> Describes Azure CDN endpoints associated with this Web Application Firewall policy. </summary>
         [WirePath("endpointLinks")]
@@ -86,11 +137,8 @@ namespace Azure.ResourceManager.Cdn.Models
         {
             get
             {
-                if (RateLimitSettings is null)
-                {
-                    RateLimitSettings = new RateLimitRuleList();
-                }
-                return RateLimitSettings.Rules;
+                _flattenedRateLimitSettings ??= new RateLimitRuleList();
+                return _flattenedRateLimitSettings.Rules;
             }
         }
 
@@ -100,11 +148,8 @@ namespace Azure.ResourceManager.Cdn.Models
         {
             get
             {
-                if (CustomSettings is null)
-                {
-                    CustomSettings = new CustomRuleList();
-                }
-                return CustomSettings.Rules;
+                _flattenedCustomSettings ??= new CustomRuleList();
+                return _flattenedCustomSettings.Rules;
             }
         }
 
@@ -114,11 +159,8 @@ namespace Azure.ResourceManager.Cdn.Models
         {
             get
             {
-                if (ManagedRules is null)
-                {
-                    ManagedRules = new ManagedRuleSetList();
-                }
-                return ManagedRules.ManagedRuleSets;
+                _flattenedManagedRules ??= new ManagedRuleSetList();
+                return _flattenedManagedRules.ManagedRuleSets;
             }
         }
     }

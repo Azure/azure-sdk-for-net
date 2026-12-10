@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.CognitiveServices
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private CognitiveServicesPrivateEndpointConnectionProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="CognitiveServicesPrivateEndpointConnectionData"/>. </summary>
         public CognitiveServicesPrivateEndpointConnectionData()
@@ -44,7 +46,22 @@ namespace Azure.ResourceManager.CognitiveServices
 
         /// <summary> Resource properties. </summary>
         [WirePath("properties")]
-        internal CognitiveServicesPrivateEndpointConnectionProperties Properties { get; set; }
+        internal CognitiveServicesPrivateEndpointConnectionProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.GroupIds is not null && Optional.IsCollectionDefined(_flattenedProperties.GroupIds))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Resource Etag. </summary>
         [WirePath("etag")]
@@ -64,6 +81,10 @@ namespace Azure.ResourceManager.CognitiveServices
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CognitiveServicesPrivateEndpointConnectionProperties();
@@ -88,11 +109,8 @@ namespace Azure.ResourceManager.CognitiveServices
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CognitiveServicesPrivateEndpointConnectionProperties();
-                }
-                return Properties.GroupIds;
+                _flattenedProperties ??= new CognitiveServicesPrivateEndpointConnectionProperties();
+                return _flattenedProperties.GroupIds;
             }
         }
 

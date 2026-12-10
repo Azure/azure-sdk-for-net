@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.Cdn
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private CdnRouteProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="FrontDoorRouteData"/>. </summary>
         public FrontDoorRouteData()
@@ -40,7 +42,22 @@ namespace Azure.ResourceManager.Cdn
 
         /// <summary> The JSON object that contains the properties of the Routes to create. </summary>
         [WirePath("properties")]
-        internal CdnRouteProperties Properties { get; set; }
+        internal CdnRouteProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.CustomDomains is not null && Optional.IsCollectionDefined(_flattenedProperties.CustomDomains) || _flattenedProperties.RuleSets is not null && Optional.IsCollectionDefined(_flattenedProperties.RuleSets) || _flattenedProperties.SupportedProtocols is not null && Optional.IsCollectionDefined(_flattenedProperties.SupportedProtocols) || _flattenedProperties.PatternsToMatch is not null && Optional.IsCollectionDefined(_flattenedProperties.PatternsToMatch)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The name of the endpoint which holds the route. </summary>
         [WirePath("properties.endpointName")]
@@ -58,11 +75,8 @@ namespace Azure.ResourceManager.Cdn
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CdnRouteProperties();
-                }
-                return Properties.CustomDomains;
+                _flattenedProperties ??= new CdnRouteProperties();
+                return _flattenedProperties.CustomDomains;
             }
         }
 
@@ -76,6 +90,10 @@ namespace Azure.ResourceManager.Cdn
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CdnRouteProperties();
@@ -90,11 +108,8 @@ namespace Azure.ResourceManager.Cdn
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CdnRouteProperties();
-                }
-                return Properties.RuleSets;
+                _flattenedProperties ??= new CdnRouteProperties();
+                return _flattenedProperties.RuleSets;
             }
         }
 
@@ -104,11 +119,8 @@ namespace Azure.ResourceManager.Cdn
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CdnRouteProperties();
-                }
-                return Properties.SupportedProtocols;
+                _flattenedProperties ??= new CdnRouteProperties();
+                return _flattenedProperties.SupportedProtocols;
             }
         }
 
@@ -118,11 +130,8 @@ namespace Azure.ResourceManager.Cdn
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CdnRouteProperties();
-                }
-                return Properties.PatternsToMatch;
+                _flattenedProperties ??= new CdnRouteProperties();
+                return _flattenedProperties.PatternsToMatch;
             }
         }
 
@@ -136,6 +145,10 @@ namespace Azure.ResourceManager.Cdn
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CdnRouteProperties();
@@ -154,6 +167,10 @@ namespace Azure.ResourceManager.Cdn
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CdnRouteProperties();
@@ -172,6 +189,10 @@ namespace Azure.ResourceManager.Cdn
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CdnRouteProperties();
@@ -190,6 +211,10 @@ namespace Azure.ResourceManager.Cdn
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CdnRouteProperties();
@@ -208,6 +233,10 @@ namespace Azure.ResourceManager.Cdn
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CdnRouteProperties();
@@ -246,6 +275,10 @@ namespace Azure.ResourceManager.Cdn
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CdnRouteProperties();

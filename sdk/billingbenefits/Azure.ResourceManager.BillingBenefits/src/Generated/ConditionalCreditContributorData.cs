@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.BillingBenefits
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ContributorConditionalCreditProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ConditionalCreditContributorData"/>. </summary>
         internal ConditionalCreditContributorData()
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.BillingBenefits
         }
 
         /// <summary> Conditional credit contributor properties. </summary>
-        internal ContributorConditionalCreditProperties Properties { get; }
+        internal ContributorConditionalCreditProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Milestones is not null && Optional.IsCollectionDefined(_flattenedProperties.Milestones))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Display name for the conditional credit. </summary>
         public string DisplayName
@@ -144,7 +161,8 @@ namespace Azure.ResourceManager.BillingBenefits
         {
             get
             {
-                return Properties is null ? default : Properties.Milestones;
+                _flattenedProperties ??= new ContributorConditionalCreditProperties();
+                return _flattenedProperties.Milestones;
             }
         }
 

@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Batch
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private BatchAccountProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="BatchAccountData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -52,7 +54,22 @@ namespace Azure.ResourceManager.Batch
         }
 
         /// <summary> The properties associated with the account. </summary>
-        internal BatchAccountProperties Properties { get; set; }
+        internal BatchAccountProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.PrivateEndpointConnections is not null && Optional.IsCollectionDefined(_flattenedProperties.PrivateEndpointConnections) || _flattenedProperties.DedicatedCoreQuotaPerVmFamily is not null && Optional.IsCollectionDefined(_flattenedProperties.DedicatedCoreQuotaPerVmFamily) || _flattenedProperties.AllowedAuthenticationModes is not null && Optional.IsCollectionDefined(_flattenedProperties.AllowedAuthenticationModes)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The identity of the Batch account. </summary>
         public ManagedServiceIdentity Identity { get; set; }
@@ -111,6 +128,10 @@ namespace Azure.ResourceManager.Batch
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BatchAccountProperties();
@@ -128,6 +149,10 @@ namespace Azure.ResourceManager.Batch
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BatchAccountProperties();
@@ -141,11 +166,8 @@ namespace Azure.ResourceManager.Batch
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new BatchAccountProperties();
-                }
-                return Properties.PrivateEndpointConnections;
+                _flattenedProperties ??= new BatchAccountProperties();
+                return _flattenedProperties.PrivateEndpointConnections;
             }
         }
 
@@ -190,11 +212,8 @@ namespace Azure.ResourceManager.Batch
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new BatchAccountProperties();
-                }
-                return Properties.DedicatedCoreQuotaPerVmFamily;
+                _flattenedProperties ??= new BatchAccountProperties();
+                return _flattenedProperties.DedicatedCoreQuotaPerVmFamily;
             }
         }
 
@@ -230,11 +249,8 @@ namespace Azure.ResourceManager.Batch
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new BatchAccountProperties();
-                }
-                return Properties.AllowedAuthenticationModes;
+                _flattenedProperties ??= new BatchAccountProperties();
+                return _flattenedProperties.AllowedAuthenticationModes;
             }
         }
     }

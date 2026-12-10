@@ -20,6 +20,8 @@ namespace Azure.ResourceManager.Cdn
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private CdnWebApplicationFirewallPolicyProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="CdnWebApplicationFirewallPolicyData"/>. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -42,7 +44,22 @@ namespace Azure.ResourceManager.Cdn
 
         /// <summary> Properties of the web application firewall policy. </summary>
         [WirePath("properties")]
-        internal CdnWebApplicationFirewallPolicyProperties Properties { get; set; }
+        internal CdnWebApplicationFirewallPolicyProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.EndpointLinks is not null && Optional.IsCollectionDefined(_flattenedProperties.EndpointLinks) || _flattenedProperties.ExtendedProperties is not null && Optional.IsCollectionDefined(_flattenedProperties.ExtendedProperties) || _flattenedProperties.RateLimitRules is not null && Optional.IsCollectionDefined(_flattenedProperties.RateLimitRules) || _flattenedProperties.CustomRules is not null && Optional.IsCollectionDefined(_flattenedProperties.CustomRules) || _flattenedProperties.ManagedRuleSets is not null && Optional.IsCollectionDefined(_flattenedProperties.ManagedRuleSets)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Gets a unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -62,6 +79,10 @@ namespace Azure.ResourceManager.Cdn
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CdnWebApplicationFirewallPolicyProperties();
@@ -76,11 +97,8 @@ namespace Azure.ResourceManager.Cdn
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CdnWebApplicationFirewallPolicyProperties();
-                }
-                return Properties.EndpointLinks;
+                _flattenedProperties ??= new CdnWebApplicationFirewallPolicyProperties();
+                return _flattenedProperties.EndpointLinks;
             }
         }
 
@@ -90,11 +108,8 @@ namespace Azure.ResourceManager.Cdn
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CdnWebApplicationFirewallPolicyProperties();
-                }
-                return Properties.ExtendedProperties;
+                _flattenedProperties ??= new CdnWebApplicationFirewallPolicyProperties();
+                return _flattenedProperties.ExtendedProperties;
             }
         }
 
@@ -124,11 +139,8 @@ namespace Azure.ResourceManager.Cdn
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CdnWebApplicationFirewallPolicyProperties();
-                }
-                return Properties.RateLimitRules;
+                _flattenedProperties ??= new CdnWebApplicationFirewallPolicyProperties();
+                return _flattenedProperties.RateLimitRules;
             }
         }
 
@@ -138,11 +150,8 @@ namespace Azure.ResourceManager.Cdn
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CdnWebApplicationFirewallPolicyProperties();
-                }
-                return Properties.CustomRules;
+                _flattenedProperties ??= new CdnWebApplicationFirewallPolicyProperties();
+                return _flattenedProperties.CustomRules;
             }
         }
 
@@ -152,11 +161,8 @@ namespace Azure.ResourceManager.Cdn
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CdnWebApplicationFirewallPolicyProperties();
-                }
-                return Properties.ManagedRuleSets;
+                _flattenedProperties ??= new CdnWebApplicationFirewallPolicyProperties();
+                return _flattenedProperties.ManagedRuleSets;
             }
         }
 

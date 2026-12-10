@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.Batch;
 
 namespace Azure.ResourceManager.Batch.Models
 {
@@ -16,6 +17,8 @@ namespace Azure.ResourceManager.Batch.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private PoolEndpointConfiguration _flattenedEndpointConfiguration;
+        private bool _hasFlattenedEndpointConfiguration;
 
         /// <summary> Initializes a new instance of <see cref="BatchNetworkConfiguration"/>. </summary>
         public BatchNetworkConfiguration()
@@ -46,7 +49,22 @@ namespace Azure.ResourceManager.Batch.Models
         public DynamicVNetAssignmentScope? DynamicVNetAssignmentScope { get; set; }
 
         /// <summary> The endpoint configuration for a pool. </summary>
-        internal PoolEndpointConfiguration EndpointConfiguration { get; set; }
+        internal PoolEndpointConfiguration EndpointConfiguration
+        {
+            get
+            {
+                if (_hasFlattenedEndpointConfiguration || _flattenedEndpointConfiguration is not null && _flattenedEndpointConfiguration.InboundNatPools is not null && Optional.IsCollectionDefined(_flattenedEndpointConfiguration.InboundNatPools))
+                {
+                    return _flattenedEndpointConfiguration;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedEndpointConfiguration = value;
+                _hasFlattenedEndpointConfiguration = value is not null;
+            }
+        }
 
         /// <summary> The public IP Address configuration of the networking configuration of a Pool. </summary>
         public BatchPublicIPAddressConfiguration PublicIPAddressConfiguration { get; set; }

@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Billing
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private BillingSubscriptionProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="BillingSubscriptionData"/>. </summary>
         public BillingSubscriptionData()
@@ -42,7 +44,22 @@ namespace Azure.ResourceManager.Billing
 
         /// <summary> The properties of a(n) BillingSubscription. </summary>
         [WirePath("properties")]
-        internal BillingSubscriptionProperties Properties { get; set; }
+        internal BillingSubscriptionProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.BillingPolicies is not null && Optional.IsCollectionDefined(_flattenedProperties.BillingPolicies) || _flattenedProperties.SuspensionReasons is not null && Optional.IsCollectionDefined(_flattenedProperties.SuspensionReasons) || _flattenedProperties.SuspensionReasonDetails is not null && Optional.IsCollectionDefined(_flattenedProperties.SuspensionReasonDetails)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Dictionary of metadata associated with the resource. It may not be populated for all resource types. Maximum key/value length supported of 256 characters. Keys/value should not empty value nor null. Keys can not contain &lt; &gt; % &amp; \ ? /. </summary>
         [WirePath("tags")]
@@ -58,6 +75,10 @@ namespace Azure.ResourceManager.Billing
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BillingSubscriptionProperties();
@@ -76,6 +97,10 @@ namespace Azure.ResourceManager.Billing
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BillingSubscriptionProperties();
@@ -94,6 +119,10 @@ namespace Azure.ResourceManager.Billing
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BillingSubscriptionProperties();
@@ -112,6 +141,10 @@ namespace Azure.ResourceManager.Billing
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BillingSubscriptionProperties();
@@ -126,11 +159,8 @@ namespace Azure.ResourceManager.Billing
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new BillingSubscriptionProperties();
-                }
-                return Properties.BillingPolicies;
+                _flattenedProperties ??= new BillingSubscriptionProperties();
+                return _flattenedProperties.BillingPolicies;
             }
         }
 
@@ -164,6 +194,10 @@ namespace Azure.ResourceManager.Billing
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BillingSubscriptionProperties();
@@ -202,6 +236,10 @@ namespace Azure.ResourceManager.Billing
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BillingSubscriptionProperties();
@@ -240,6 +278,10 @@ namespace Azure.ResourceManager.Billing
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BillingSubscriptionProperties();
@@ -328,6 +370,10 @@ namespace Azure.ResourceManager.Billing
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BillingSubscriptionProperties();
@@ -356,6 +402,10 @@ namespace Azure.ResourceManager.Billing
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BillingSubscriptionProperties();
@@ -394,6 +444,10 @@ namespace Azure.ResourceManager.Billing
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BillingSubscriptionProperties();
@@ -422,6 +476,10 @@ namespace Azure.ResourceManager.Billing
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BillingSubscriptionProperties();
@@ -450,6 +508,10 @@ namespace Azure.ResourceManager.Billing
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BillingSubscriptionProperties();
@@ -488,6 +550,10 @@ namespace Azure.ResourceManager.Billing
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BillingSubscriptionProperties();
@@ -542,11 +608,8 @@ namespace Azure.ResourceManager.Billing
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new BillingSubscriptionProperties();
-                }
-                return Properties.SuspensionReasons;
+                _flattenedProperties ??= new BillingSubscriptionProperties();
+                return _flattenedProperties.SuspensionReasons;
             }
         }
 
@@ -556,11 +619,8 @@ namespace Azure.ResourceManager.Billing
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new BillingSubscriptionProperties();
-                }
-                return Properties.SuspensionReasonDetails;
+                _flattenedProperties ??= new BillingSubscriptionProperties();
+                return _flattenedProperties.SuspensionReasonDetails;
             }
         }
 
