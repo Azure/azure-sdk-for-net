@@ -1,6 +1,6 @@
 # Release History
 
-## 1.11.0 (Unreleased)
+## 1.11.0 (2026-12-10)
 
 ### Features Added
 
