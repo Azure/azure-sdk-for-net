@@ -3,6 +3,7 @@
 
 BeforeAll {
     $scriptPath = Join-Path $PSScriptRoot '..' 'Generate-ApiReviewArtifact.ps1'
+    $metadataScript = Join-Path $PSScriptRoot '..' 'Write-ApiReviewMetadata.ps1'
 }
 
 Describe 'Generate-ApiReviewArtifact' -Tag 'UnitTest' {
@@ -10,33 +11,61 @@ Describe 'Generate-ApiReviewArtifact' -Tag 'UnitTest' {
         $root = Join-Path $TestDrive ([guid]::NewGuid().ToString())
         $package = 'Azure.Example'
         $api = New-Item -ItemType Directory -Path (Join-Path $root 'sdk' 'example' $package 'api') -Force
-        $src = New-Item -ItemType Directory -Path (Join-Path $root 'sdk' 'example' $package 'src') -Force
-        $assets = Join-Path $src.FullName 'project.assets.json'
         $output = Join-Path $root 'review'
-        $packageVersion = '1.2.0-beta.1'
         $params = @{ RepositoryRoot = $root; PackageName = $package; OutputDirectory = $output; Kind = 'base' }
-        Set-Content -Path (Join-Path $src.FullName "$package.csproj") '<Project />'
         Set-Content -Path (Join-Path $api.FullName "$package.net9.0.cs") 'public class Nine {}'
         Set-Content -Path (Join-Path $api.FullName "$package.net10.0.cs") 'public class Ten {}'
         Set-Content -Path (Join-Path $api.FullName "$package.netstandard2.0.cs") 'public class Standard {}'
 
-        Mock dotnet {
-            $global:LASTEXITCODE = 0
-            if ($args[0] -eq 'msbuild') {
-                @{ Properties = @{ ProjectAssetsFile = $assets; Version = $packageVersion } } |
-                    ConvertTo-Json -Compress
-            }
+    }
+
+    It 'copies only the highest legacy listing as api.cs and preserves existing supplemental files' {
+        $listing = Join-Path $api.FullName "$package.net10.0.cs"
+        [IO.File]::WriteAllText((Join-Path $api.FullName 'metadata.md'), 'existing metadata')
+        & $scriptPath @params
+
+        (Get-ChildItem -LiteralPath $output -Name | Sort-Object) -join ',' |
+            Should -BeExactly 'api.cs,metadata.md'
+        (Get-FileHash (Join-Path $output 'api.cs')).Hash | Should -BeExactly (Get-FileHash $listing).Hash
+        Get-Content -LiteralPath (Join-Path $output 'metadata.md') -Raw | Should -BeExactly 'existing metadata'
+    }
+
+    It 'rejects an incomplete target and copies a complete target unchanged' {
+        $params.Kind = 'target'
+        { & $scriptPath @params } | Should -Throw '*Run Export-API.ps1*'
+        foreach ($name in 'api.cs', 'metadata.md', 'version.md', 'api.metadata.yml') {
+            [IO.File]::WriteAllText((Join-Path $api.FullName $name), $name)
         }
-        function Set-TestAssets([string]$version) {
+        & $scriptPath @params
+        foreach ($name in 'api.cs', 'metadata.md', 'version.md', 'api.metadata.yml') {
+            Get-Content -LiteralPath (Join-Path $output $name) -Raw | Should -BeExactly $name
+        }
+    }
+}
+
+Describe 'Write-ApiReviewMetadata' -Tag 'UnitTest' {
+    BeforeEach {
+        $root = Join-Path $TestDrive ([guid]::NewGuid().ToString())
+        $packagePath = Join-Path $root 'sdk' 'example' 'Azure.Example'
+        $output = (New-Item -ItemType Directory -Path (Join-Path $packagePath 'api') -Force).FullName
+        $assets = Join-Path $root 'project.assets.json'
+        Set-Content -LiteralPath (Join-Path $output 'api.cs') 'public class Example {}'
+        $params = @{
+            RepositoryRoot = $root; PackagePath = $packagePath; PackageName = 'Azure.Example'
+            PackageVersion = '1.2.0-beta.1'; TargetFramework = 'net10.0'; AssetsFile = $assets; OutputDirectory = $output
+        }
+        function Set-TestAssets([string]$version, [switch]$AddDirectDependency) {
+            $directDependencies = @{
+                'Azure.Core' = @{}
+                'Azure.Storage.Blobs' = @{}
+                'Build.Tool' = @{ suppressParent = 'All' }
+            }
+            if ($AddDirectDependency) {
+                $directDependencies['System.ClientModel'] = @{}
+            }
             @{
                 project = @{
-                    frameworks = @{
-                        'net10.0' = @{ dependencies = @{
-                            'Azure.Core' = @{}
-                            'Azure.Storage.Blobs' = @{}
-                            'Build.Tool' = @{ suppressParent = 'All' }
-                        } }
-                    }
+                    frameworks = @{ 'net10.0' = @{ dependencies = $directDependencies } }
                     restore = @{ frameworks = @{ 'net10.0' = @{ projectReferences = @{} } } }
                 }
                 targets = @{
@@ -53,13 +82,10 @@ Describe 'Generate-ApiReviewArtifact' -Tag 'UnitTest' {
         Set-TestAssets '1.65.0'
     }
 
-    It 'reconstructs a legacy beta bundle with its highest listing and direct dependencies' {
-        & $scriptPath @params
-
-        Get-Content -LiteralPath (Join-Path $output 'api.cs') -Raw |
-            Should -BeExactly "public class Ten {}`n"
+    It 'lists only direct dependency names and hashes only version.md for beta' {
+        & $metadataScript @params
         (Get-Content (Join-Path $output 'metadata.md') -Raw) |
-            Should -BeExactly "dependencies:`n- Azure.Core: `"1.65.0`"`n- Azure.Storage.Blobs: `"12.26.0`"`n"
+            Should -BeExactly "dependencies:`n- Azure.Core`n- Azure.Storage.Blobs`n"
         $versionFile = Join-Path $output 'version.md'
         Get-Content -LiteralPath $versionFile -Raw | Should -BeExactly "name: `"Azure.Example`"`nversion: `"beta`"`n"
         $metadata = Get-Content (Join-Path $output 'api.metadata.yml')
@@ -69,39 +95,29 @@ Describe 'Generate-ApiReviewArtifact' -Tag 'UnitTest' {
         Test-Path (Join-Path $output 'api.md') | Should -BeFalse
     }
 
-    It 'includes all three content files in the stable hash' {
-        $packageVersion = '1.2.0'
+    It 'includes all three content files but not dependency versions in the stable hash' {
+        $params.PackageVersion = '1.2.0'
         $metadata = Join-Path $output 'api.metadata.yml'
-        & $scriptPath @params
+        & $metadataScript @params
         $initial = (Get-Content $metadata)[0]
-        & $scriptPath @params
-        (Get-Content $metadata)[0] | Should -BeExactly $initial
 
         Set-TestAssets '1.66.0'
-        & $scriptPath @params
+        & $metadataScript @params
+        (Get-Content $metadata)[0] | Should -BeExactly $initial
+
+        Set-TestAssets '1.66.0' -AddDirectDependency
+        & $metadataScript @params
         $updated = (Get-Content $metadata)[0]
         $updated | Should -Not -BeExactly $initial
 
-        Set-Content -Path (Join-Path $api.FullName "$package.net10.0.cs") 'public class Changed {}'
-        & $scriptPath @params
+        Set-Content -LiteralPath (Join-Path $output 'api.cs') 'public class Changed {}'
+        & $metadataScript @params
         $changed = (Get-Content $metadata)[0]
         $changed | Should -Not -BeExactly $updated
 
-        $packageVersion = '1.2.1'
-        & $scriptPath @params
+        $params.PackageVersion = '1.2.1'
+        & $metadataScript @params
         (Get-Content $metadata)[0] | Should -Not -BeExactly $changed
     }
 
-    It 'rejects an incomplete target and copies a complete target without invoking dotnet' {
-        $params.Kind = 'target'
-        { & $scriptPath @params } | Should -Throw '*Run Export-API.ps1*'
-        foreach ($name in 'api.cs', 'metadata.md', 'version.md', 'api.metadata.yml') {
-            [IO.File]::WriteAllText((Join-Path $api.FullName $name), $name)
-        }
-        & $scriptPath @params
-        foreach ($name in 'api.cs', 'metadata.md', 'version.md', 'api.metadata.yml') {
-            Get-Content -LiteralPath (Join-Path $output $name) -Raw | Should -BeExactly $name
-        }
-        Should -Invoke dotnet -Exactly -Times 0
-    }
 }

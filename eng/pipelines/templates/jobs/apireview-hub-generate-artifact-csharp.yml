@@ -42,10 +42,6 @@ jobs:
       poolName: ${{ parameters.poolName }}
       imageOverride: ${{ parameters.imageOverride }}
       stepList:
-        - ${{ if eq(parameters.kind, 'base') }}:
-          - template: /eng/pipelines/templates/steps/install-dotnet.yml
-            parameters:
-              EnableNuGetCache: false
         - pwsh: |
             & (Join-Path $env:BIN_DIRECTORY 'Generate-ApiReviewArtifact.ps1') `
               -RepositoryRoot $env:SOURCE_DIRECTORY `
