@@ -110,7 +110,8 @@ foreach ($packageInfoFile in $packageInfoPaths) {
             throw "Package-info file does not contain a package Version."
         }
 
-        Set-PackageReleased $packageName $packageVersion $apiHash
+        $fullPackageName = Get-FullPackageName -PackageInfo $packageInfo -UseColonSeparator
+        Set-PackageReleased $fullPackageName $packageVersion $apiHash
     }
     catch {
         Write-Error "Mark released failed for ${packageInfoFile}: $($_.Exception.Message)" -ErrorAction Continue
