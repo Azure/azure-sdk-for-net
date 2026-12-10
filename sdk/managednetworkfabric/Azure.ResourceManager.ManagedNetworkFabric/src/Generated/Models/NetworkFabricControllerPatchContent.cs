@@ -7,12 +7,16 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.ManagedNetworkFabric;
 
 namespace Azure.ResourceManager.ManagedNetworkFabric.Models
 {
     /// <summary> The Network Fabric Controller Patch payload definition. </summary>
     public partial class NetworkFabricControllerPatchContent : NetworkRackPatch
     {
+        private NetworkFabricControllerPatchProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="NetworkFabricControllerPatchContent"/>. </summary>
         public NetworkFabricControllerPatchContent()
         {
@@ -30,7 +34,22 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         }
 
         /// <summary> Network Fabric Controller patch properties. </summary>
-        internal NetworkFabricControllerPatchProperties Properties { get; set; }
+        internal NetworkFabricControllerPatchProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.InfrastructureExpressRouteConnections is not null && Optional.IsCollectionDefined(_flattenedProperties.InfrastructureExpressRouteConnections) || _flattenedProperties.WorkloadExpressRouteConnections is not null && Optional.IsCollectionDefined(_flattenedProperties.WorkloadExpressRouteConnections)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The managed service identities assigned to this resource. </summary>
         public NetworkFabricManagedServiceIdentityPatch Identity { get; set; }
@@ -40,11 +59,8 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkFabricControllerPatchProperties();
-                }
-                return Properties.InfrastructureExpressRouteConnections;
+                _flattenedProperties ??= new NetworkFabricControllerPatchProperties();
+                return _flattenedProperties.InfrastructureExpressRouteConnections;
             }
         }
 
@@ -53,11 +69,8 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkFabricControllerPatchProperties();
-                }
-                return Properties.WorkloadExpressRouteConnections;
+                _flattenedProperties ??= new NetworkFabricControllerPatchProperties();
+                return _flattenedProperties.WorkloadExpressRouteConnections;
             }
         }
     }

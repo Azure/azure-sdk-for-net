@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.ManagedNetworkFabric;
 
 namespace Azure.ResourceManager.ManagedNetworkFabric.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private BmpExportPolicyPatchProperties _flattenedExportPolicyConfiguration;
+        private bool _hasFlattenedExportPolicyConfiguration;
 
         /// <summary> Initializes a new instance of <see cref="L3IsolationDomainPatchProperties"/>. </summary>
         public L3IsolationDomainPatchProperties()
@@ -71,7 +74,22 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         public RoutePrefixLimitPatchProperties V6RoutePrefixLimit { get; set; }
 
         /// <summary> BMP Export Policy configuration. </summary>
-        internal BmpExportPolicyPatchProperties ExportPolicyConfiguration { get; set; }
+        internal BmpExportPolicyPatchProperties ExportPolicyConfiguration
+        {
+            get
+            {
+                if (_hasFlattenedExportPolicyConfiguration || _flattenedExportPolicyConfiguration is not null && _flattenedExportPolicyConfiguration.ExportPolicies is not null && Optional.IsCollectionDefined(_flattenedExportPolicyConfiguration.ExportPolicies))
+                {
+                    return _flattenedExportPolicyConfiguration;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedExportPolicyConfiguration = value;
+                _hasFlattenedExportPolicyConfiguration = value is not null;
+            }
+        }
 
         /// <summary> Array of ARM Resource ID of the RoutePolicies. </summary>
         public L3ExportRoutePolicyPatch ConnectedSubnetExportRoutePolicy
@@ -112,11 +130,8 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         {
             get
             {
-                if (ExportPolicyConfiguration is null)
-                {
-                    ExportPolicyConfiguration = new BmpExportPolicyPatchProperties();
-                }
-                return ExportPolicyConfiguration.ExportPolicies;
+                _flattenedExportPolicyConfiguration ??= new BmpExportPolicyPatchProperties();
+                return _flattenedExportPolicyConfiguration.ExportPolicies;
             }
         }
     }

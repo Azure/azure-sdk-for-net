@@ -8,12 +8,16 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.ManagedNetworkFabric;
 
 namespace Azure.ResourceManager.ManagedNetworkFabric.Models
 {
     /// <summary> The Network Fabric resource definition. </summary>
     public partial class NetworkFabricPatchContent : NetworkRackPatch
     {
+        private NetworkFabricPatchProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="NetworkFabricPatchContent"/>. </summary>
         public NetworkFabricPatchContent()
         {
@@ -31,7 +35,22 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         }
 
         /// <summary> Network Fabric Patch properties. </summary>
-        internal NetworkFabricPatchProperties Properties { get; set; }
+        internal NetworkFabricPatchProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.ControlPlaneAcls is not null && Optional.IsCollectionDefined(_flattenedProperties.ControlPlaneAcls) || _flattenedProperties.TrustedIPPrefixes is not null && Optional.IsCollectionDefined(_flattenedProperties.TrustedIPPrefixes) || _flattenedProperties.FeatureFlags is not null && Optional.IsCollectionDefined(_flattenedProperties.FeatureFlags)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The managed service identities assigned to this resource. </summary>
         public NetworkFabricManagedServiceIdentityPatch Identity { get; set; }
@@ -45,6 +64,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkFabricPatchProperties();
@@ -62,6 +85,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkFabricPatchProperties();
@@ -79,6 +106,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkFabricPatchProperties();
@@ -96,6 +127,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkFabricPatchProperties();
@@ -113,6 +148,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkFabricPatchProperties();
@@ -130,6 +169,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkFabricPatchProperties();
@@ -147,6 +190,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkFabricPatchProperties();
@@ -164,6 +211,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkFabricPatchProperties();
@@ -181,6 +232,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkFabricPatchProperties();
@@ -198,6 +253,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkFabricPatchProperties();
@@ -211,11 +270,8 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkFabricPatchProperties();
-                }
-                return Properties.ControlPlaneAcls;
+                _flattenedProperties ??= new NetworkFabricPatchProperties();
+                return _flattenedProperties.ControlPlaneAcls;
             }
         }
 
@@ -224,11 +280,8 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkFabricPatchProperties();
-                }
-                return Properties.TrustedIPPrefixes;
+                _flattenedProperties ??= new NetworkFabricPatchProperties();
+                return _flattenedProperties.TrustedIPPrefixes;
             }
         }
 
@@ -241,6 +294,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkFabricPatchProperties();
@@ -254,11 +311,8 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NetworkFabricPatchProperties();
-                }
-                return Properties.FeatureFlags;
+                _flattenedProperties ??= new NetworkFabricPatchProperties();
+                return _flattenedProperties.FeatureFlags;
             }
         }
 
@@ -271,6 +325,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkFabricPatchProperties();
@@ -288,6 +346,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NetworkFabricPatchProperties();

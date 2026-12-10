@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.Marketplace;
 
 namespace Azure.ResourceManager.Marketplace.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.Marketplace.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private QueryUserOffersDetails _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="QueryUserOffersContent"/>. </summary>
         public QueryUserOffersContent()
@@ -31,18 +34,30 @@ namespace Azure.ResourceManager.Marketplace.Models
         }
 
         /// <summary> Query user's offers details. </summary>
-        internal QueryUserOffersDetails Properties { get; set; }
+        internal QueryUserOffersDetails Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.OfferIds is not null && Optional.IsCollectionDefined(_flattenedProperties.OfferIds) || _flattenedProperties.SubscriptionIds is not null && Optional.IsCollectionDefined(_flattenedProperties.SubscriptionIds)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> List of offer IDs. </summary>
         public IList<string> OfferIds
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new QueryUserOffersDetails();
-                }
-                return Properties.OfferIds;
+                _flattenedProperties ??= new QueryUserOffersDetails();
+                return _flattenedProperties.OfferIds;
             }
         }
 
@@ -51,11 +66,8 @@ namespace Azure.ResourceManager.Marketplace.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new QueryUserOffersDetails();
-                }
-                return Properties.SubscriptionIds;
+                _flattenedProperties ??= new QueryUserOffersDetails();
+                return _flattenedProperties.SubscriptionIds;
             }
         }
     }

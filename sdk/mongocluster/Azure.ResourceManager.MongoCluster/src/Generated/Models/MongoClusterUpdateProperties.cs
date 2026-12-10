@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.MongoCluster.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AuthConfigProperties _flattenedAuthConfig;
+        private bool _hasFlattenedAuthConfig;
 
         /// <summary> Initializes a new instance of <see cref="MongoClusterUpdateProperties"/>. </summary>
         public MongoClusterUpdateProperties()
@@ -89,7 +91,22 @@ namespace Azure.ResourceManager.MongoCluster.Models
         public IList<MongoClusterPreviewFeature> PreviewFeatures { get; }
 
         /// <summary> The authentication configuration for the cluster. </summary>
-        internal AuthConfigProperties AuthConfig { get; set; }
+        internal AuthConfigProperties AuthConfig
+        {
+            get
+            {
+                if (_hasFlattenedAuthConfig || _flattenedAuthConfig is not null && _flattenedAuthConfig.AllowedModes is not null && Optional.IsCollectionDefined(_flattenedAuthConfig.AllowedModes))
+                {
+                    return _flattenedAuthConfig;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedAuthConfig = value;
+                _hasFlattenedAuthConfig = value is not null;
+            }
+        }
 
         /// <summary> The encryption configuration for the cluster. Depends on identity being configured. </summary>
         internal EncryptionProperties Encryption { get; set; }
@@ -182,11 +199,8 @@ namespace Azure.ResourceManager.MongoCluster.Models
         {
             get
             {
-                if (AuthConfig is null)
-                {
-                    AuthConfig = new AuthConfigProperties();
-                }
-                return AuthConfig.AllowedModes;
+                _flattenedAuthConfig ??= new AuthConfigProperties();
+                return _flattenedAuthConfig.AllowedModes;
             }
         }
 

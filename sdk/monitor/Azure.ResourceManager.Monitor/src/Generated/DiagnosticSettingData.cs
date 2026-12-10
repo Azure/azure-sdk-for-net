@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Monitor
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private Models.DiagnosticSettings _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="DiagnosticSettingData"/>. </summary>
         public DiagnosticSettingData()
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.Monitor
         }
 
         /// <summary> Properties of a Diagnostic Settings Resource. </summary>
-        internal Models.DiagnosticSettings Properties { get; set; }
+        internal Models.DiagnosticSettings Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Metrics is not null && Optional.IsCollectionDefined(_flattenedProperties.Metrics) || _flattenedProperties.Logs is not null && Optional.IsCollectionDefined(_flattenedProperties.Logs)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The resource ID of the storage account to which you would like to send Diagnostic Logs. </summary>
         public ResourceIdentifier StorageAccountId
@@ -49,6 +66,10 @@ namespace Azure.ResourceManager.Monitor
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new Models.DiagnosticSettings();
@@ -66,6 +87,10 @@ namespace Azure.ResourceManager.Monitor
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new Models.DiagnosticSettings();
@@ -83,6 +108,10 @@ namespace Azure.ResourceManager.Monitor
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new Models.DiagnosticSettings();
@@ -100,6 +129,10 @@ namespace Azure.ResourceManager.Monitor
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new Models.DiagnosticSettings();
@@ -113,11 +146,8 @@ namespace Azure.ResourceManager.Monitor
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new Models.DiagnosticSettings();
-                }
-                return Properties.Metrics;
+                _flattenedProperties ??= new Models.DiagnosticSettings();
+                return _flattenedProperties.Metrics;
             }
         }
 
@@ -126,11 +156,8 @@ namespace Azure.ResourceManager.Monitor
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new Models.DiagnosticSettings();
-                }
-                return Properties.Logs;
+                _flattenedProperties ??= new Models.DiagnosticSettings();
+                return _flattenedProperties.Logs;
             }
         }
 
@@ -143,6 +170,10 @@ namespace Azure.ResourceManager.Monitor
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new Models.DiagnosticSettings();
@@ -160,6 +191,10 @@ namespace Azure.ResourceManager.Monitor
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new Models.DiagnosticSettings();
@@ -177,6 +212,10 @@ namespace Azure.ResourceManager.Monitor
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new Models.DiagnosticSettings();

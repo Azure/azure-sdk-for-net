@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Marketplace
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private RequestApprovalProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="MarketplaceRequestApprovalData"/>. </summary>
         public MarketplaceRequestApprovalData()
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.Marketplace
         }
 
         /// <summary> The privateStore approval request data structure. </summary>
-        internal RequestApprovalProperties Properties { get; set; }
+        internal RequestApprovalProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.PlansDetails is not null && Optional.IsCollectionDefined(_flattenedProperties.PlansDetails))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Gets or sets unique offer id. </summary>
         public string OfferId
@@ -49,6 +66,10 @@ namespace Azure.ResourceManager.Marketplace
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RequestApprovalProperties();
@@ -75,6 +96,10 @@ namespace Azure.ResourceManager.Marketplace
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RequestApprovalProperties();
@@ -88,11 +113,8 @@ namespace Azure.ResourceManager.Marketplace
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new RequestApprovalProperties();
-                }
-                return Properties.PlansDetails;
+                _flattenedProperties ??= new RequestApprovalProperties();
+                return _flattenedProperties.PlansDetails;
             }
         }
 
@@ -114,6 +136,10 @@ namespace Azure.ResourceManager.Marketplace
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RequestApprovalProperties();

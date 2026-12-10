@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.ManagedApplications
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private JitRequestProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="JitRequestDefinitionData"/>. </summary>
         public JitRequestDefinitionData()
@@ -34,7 +36,22 @@ namespace Azure.ResourceManager.ManagedApplications
         }
 
         /// <summary> The JIT request properties. </summary>
-        internal JitRequestProperties Properties { get; set; }
+        internal JitRequestProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.JitAuthorizationPolicies is not null && Optional.IsCollectionDefined(_flattenedProperties.JitAuthorizationPolicies))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The parent application id. </summary>
         public ResourceIdentifier ApplicationResourceId
@@ -45,6 +62,10 @@ namespace Azure.ResourceManager.ManagedApplications
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new JitRequestProperties();
@@ -67,11 +88,8 @@ namespace Azure.ResourceManager.ManagedApplications
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new JitRequestProperties();
-                }
-                return Properties.JitAuthorizationPolicies;
+                _flattenedProperties ??= new JitRequestProperties();
+                return _flattenedProperties.JitAuthorizationPolicies;
             }
         }
 
@@ -84,6 +102,10 @@ namespace Azure.ResourceManager.ManagedApplications
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new JitRequestProperties();

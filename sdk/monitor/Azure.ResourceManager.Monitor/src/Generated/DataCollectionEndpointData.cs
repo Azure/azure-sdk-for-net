@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.Monitor
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DataCollectionEndpointResourceProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="DataCollectionEndpointData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -50,7 +52,22 @@ namespace Azure.ResourceManager.Monitor
         }
 
         /// <summary> Gets or sets the Properties. </summary>
-        internal DataCollectionEndpointResourceProperties Properties { get; set; }
+        internal DataCollectionEndpointResourceProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.PrivateLinkScopedResources is not null && Optional.IsCollectionDefined(_flattenedProperties.PrivateLinkScopedResources))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The kind of the resource. </summary>
         public DataCollectionEndpointResourceKind? Kind { get; set; }
@@ -73,6 +90,10 @@ namespace Azure.ResourceManager.Monitor
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DataCollectionEndpointResourceProperties();
@@ -90,6 +111,10 @@ namespace Azure.ResourceManager.Monitor
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DataCollectionEndpointResourceProperties();
@@ -112,11 +137,8 @@ namespace Azure.ResourceManager.Monitor
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DataCollectionEndpointResourceProperties();
-                }
-                return Properties.PrivateLinkScopedResources;
+                _flattenedProperties ??= new DataCollectionEndpointResourceProperties();
+                return _flattenedProperties.PrivateLinkScopedResources;
             }
         }
 
@@ -174,6 +196,10 @@ namespace Azure.ResourceManager.Monitor
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DataCollectionEndpointResourceProperties();

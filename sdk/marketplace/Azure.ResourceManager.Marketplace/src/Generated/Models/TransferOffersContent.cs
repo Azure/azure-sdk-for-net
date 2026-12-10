@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.Marketplace;
 
 namespace Azure.ResourceManager.Marketplace.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.Marketplace.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private TransferOffersDetails _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="TransferOffersContent"/>. </summary>
         public TransferOffersContent()
@@ -31,18 +34,30 @@ namespace Azure.ResourceManager.Marketplace.Models
         }
 
         /// <summary> transfer offers properties details. </summary>
-        internal TransferOffersDetails Properties { get; set; }
+        internal TransferOffersDetails Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.TargetCollections is not null && Optional.IsCollectionDefined(_flattenedProperties.TargetCollections) || _flattenedProperties.OfferIdsList is not null && Optional.IsCollectionDefined(_flattenedProperties.OfferIdsList)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Target collections ids. </summary>
         public IList<string> TargetCollections
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new TransferOffersDetails();
-                }
-                return Properties.TargetCollections;
+                _flattenedProperties ??= new TransferOffersDetails();
+                return _flattenedProperties.TargetCollections;
             }
         }
 
@@ -55,6 +70,10 @@ namespace Azure.ResourceManager.Marketplace.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new TransferOffersDetails();
@@ -68,11 +87,8 @@ namespace Azure.ResourceManager.Marketplace.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new TransferOffersDetails();
-                }
-                return Properties.OfferIdsList;
+                _flattenedProperties ??= new TransferOffersDetails();
+                return _flattenedProperties.OfferIdsList;
             }
         }
     }

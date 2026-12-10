@@ -17,6 +17,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private L3UniqueRouteDistinguisherProperties _flattenedUniqueRdConfiguration;
+        private bool _hasFlattenedUniqueRdConfiguration;
+        private BmpExportPolicyProperties _flattenedExportPolicyConfiguration;
+        private bool _hasFlattenedExportPolicyConfiguration;
 
         /// <summary> Initializes a new instance of <see cref="L3IsolationDomainProperties"/>. </summary>
         /// <param name="networkFabricId"> ARM Resource ID of the Network Fabric. </param>
@@ -87,7 +91,22 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         internal StaticRouteRoutePolicy StaticRouteRoutePolicy { get; set; }
 
         /// <summary> Unique Route Distinguisher configuration. </summary>
-        internal L3UniqueRouteDistinguisherProperties UniqueRdConfiguration { get; set; }
+        internal L3UniqueRouteDistinguisherProperties UniqueRdConfiguration
+        {
+            get
+            {
+                if (_hasFlattenedUniqueRdConfiguration || _flattenedUniqueRdConfiguration is not null && _flattenedUniqueRdConfiguration.UniqueRds is not null && Optional.IsCollectionDefined(_flattenedUniqueRdConfiguration.UniqueRds))
+                {
+                    return _flattenedUniqueRdConfiguration;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedUniqueRdConfiguration = value;
+                _hasFlattenedUniqueRdConfiguration = value is not null;
+            }
+        }
 
         /// <summary> IPv4 VRF Limit configuration. </summary>
         public RoutePrefixLimitProperties V4RoutePrefixLimit { get; set; }
@@ -99,7 +118,22 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         internal LastOperationProperties LastOperation { get; }
 
         /// <summary> BMP Export Policy configuration. </summary>
-        internal BmpExportPolicyProperties ExportPolicyConfiguration { get; set; }
+        internal BmpExportPolicyProperties ExportPolicyConfiguration
+        {
+            get
+            {
+                if (_hasFlattenedExportPolicyConfiguration || _flattenedExportPolicyConfiguration is not null && _flattenedExportPolicyConfiguration.ExportPolicies is not null && Optional.IsCollectionDefined(_flattenedExportPolicyConfiguration.ExportPolicies))
+                {
+                    return _flattenedExportPolicyConfiguration;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedExportPolicyConfiguration = value;
+                _hasFlattenedExportPolicyConfiguration = value is not null;
+            }
+        }
 
         /// <summary> Configuration state of the resource. </summary>
         public NetworkFabricConfigurationState? ConfigurationState { get; }
@@ -132,11 +166,8 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         {
             get
             {
-                if (UniqueRdConfiguration is null)
-                {
-                    UniqueRdConfiguration = new L3UniqueRouteDistinguisherProperties();
-                }
-                return UniqueRdConfiguration.UniqueRds;
+                _flattenedUniqueRdConfiguration ??= new L3UniqueRouteDistinguisherProperties();
+                return _flattenedUniqueRdConfiguration.UniqueRds;
             }
         }
 
@@ -154,11 +185,8 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         {
             get
             {
-                if (ExportPolicyConfiguration is null)
-                {
-                    ExportPolicyConfiguration = new BmpExportPolicyProperties();
-                }
-                return ExportPolicyConfiguration.ExportPolicies;
+                _flattenedExportPolicyConfiguration ??= new BmpExportPolicyProperties();
+                return _flattenedExportPolicyConfiguration.ExportPolicies;
             }
         }
     }

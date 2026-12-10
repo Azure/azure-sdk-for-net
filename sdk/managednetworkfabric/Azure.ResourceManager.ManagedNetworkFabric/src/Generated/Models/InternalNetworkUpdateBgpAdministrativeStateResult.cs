@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private InternalNetworkUpdateBgpAdministrativeStateResponseProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="InternalNetworkUpdateBgpAdministrativeStateResult"/>. </summary>
         /// <param name="status"> Operation status. </param>
@@ -82,6 +84,21 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         public ResourceIdentifier ResourceId { get; }
 
         /// <summary> Internal Network BGP Administrative State response properties. </summary>
-        internal InternalNetworkUpdateBgpAdministrativeStateResponseProperties Properties { get; }
+        internal InternalNetworkUpdateBgpAdministrativeStateResponseProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.NeighborAddressAdministrativeStatus is not null && Optional.IsCollectionDefined(_flattenedProperties.NeighborAddressAdministrativeStatus))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
     }
 }

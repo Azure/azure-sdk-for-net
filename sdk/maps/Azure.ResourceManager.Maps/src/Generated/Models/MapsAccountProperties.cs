@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.Maps.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private MapsCorsRules _flattenedCors;
+        private bool _hasFlattenedCors;
 
         /// <summary> Initializes a new instance of <see cref="MapsAccountProperties"/>. </summary>
         public MapsAccountProperties()
@@ -63,7 +65,22 @@ namespace Azure.ResourceManager.Maps.Models
         public IList<MapsLinkedResource> LinkedResources { get; } = new ChangeTrackingList<MapsLinkedResource>();
 
         /// <summary> Specifies CORS rules for the Blob service. You can include up to five CorsRule elements in the request. If no CorsRule elements are included in the request body, all CORS rules will be deleted, and CORS will be disabled for the Blob service. </summary>
-        internal MapsCorsRules Cors { get; set; }
+        internal MapsCorsRules Cors
+        {
+            get
+            {
+                if (_hasFlattenedCors || _flattenedCors is not null && _flattenedCors.CorsRules is not null && Optional.IsCollectionDefined(_flattenedCors.CorsRules))
+                {
+                    return _flattenedCors;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedCors = value;
+                _hasFlattenedCors = value is not null;
+            }
+        }
 
         /// <summary> All encryption configuration for a resource. </summary>
         public MapsEncryption Encryption { get; set; }
@@ -82,11 +99,8 @@ namespace Azure.ResourceManager.Maps.Models
         {
             get
             {
-                if (Cors is null)
-                {
-                    Cors = new MapsCorsRules();
-                }
-                return Cors.CorsRules;
+                _flattenedCors ??= new MapsCorsRules();
+                return _flattenedCors.CorsRules;
             }
         }
     }

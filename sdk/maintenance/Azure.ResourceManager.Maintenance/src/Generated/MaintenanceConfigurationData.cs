@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Maintenance
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private MaintenanceConfigurationProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="MaintenanceConfigurationData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.Maintenance
         }
 
         /// <summary> Gets or sets properties of the resource. </summary>
-        internal MaintenanceConfigurationProperties Properties { get; set; }
+        internal MaintenanceConfigurationProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.ExtensionProperties is not null && Optional.IsCollectionDefined(_flattenedProperties.ExtensionProperties))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Gets or sets namespace of the resource. </summary>
         public string Namespace
@@ -52,6 +69,10 @@ namespace Azure.ResourceManager.Maintenance
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MaintenanceConfigurationProperties();
@@ -65,11 +86,8 @@ namespace Azure.ResourceManager.Maintenance
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MaintenanceConfigurationProperties();
-                }
-                return Properties.ExtensionProperties;
+                _flattenedProperties ??= new MaintenanceConfigurationProperties();
+                return _flattenedProperties.ExtensionProperties;
             }
         }
 
@@ -82,6 +100,10 @@ namespace Azure.ResourceManager.Maintenance
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MaintenanceConfigurationProperties();
@@ -99,6 +121,10 @@ namespace Azure.ResourceManager.Maintenance
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MaintenanceConfigurationProperties();
@@ -116,6 +142,10 @@ namespace Azure.ResourceManager.Maintenance
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MaintenanceConfigurationProperties();
@@ -133,6 +163,10 @@ namespace Azure.ResourceManager.Maintenance
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MaintenanceConfigurationProperties();
@@ -150,6 +184,10 @@ namespace Azure.ResourceManager.Maintenance
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MaintenanceConfigurationProperties();
@@ -167,6 +205,10 @@ namespace Azure.ResourceManager.Maintenance
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MaintenanceConfigurationProperties();
@@ -184,6 +226,10 @@ namespace Azure.ResourceManager.Maintenance
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MaintenanceConfigurationProperties();
@@ -201,6 +247,10 @@ namespace Azure.ResourceManager.Maintenance
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MaintenanceConfigurationProperties();

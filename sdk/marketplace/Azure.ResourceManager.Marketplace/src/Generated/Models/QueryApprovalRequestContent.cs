@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.Marketplace;
 
 namespace Azure.ResourceManager.Marketplace.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.Marketplace.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private RequestDetails _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="QueryApprovalRequestContent"/>. </summary>
         public QueryApprovalRequestContent()
@@ -31,7 +34,22 @@ namespace Azure.ResourceManager.Marketplace.Models
         }
 
         /// <summary> The details to get the request plans statuses. </summary>
-        internal RequestDetails Properties { get; set; }
+        internal RequestDetails Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.PlanIds is not null && Optional.IsCollectionDefined(_flattenedProperties.PlanIds))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The offer's publisher id. </summary>
         public string PublisherId
@@ -42,6 +60,10 @@ namespace Azure.ResourceManager.Marketplace.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RequestDetails();
@@ -55,11 +77,8 @@ namespace Azure.ResourceManager.Marketplace.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new RequestDetails();
-                }
-                return Properties.PlanIds;
+                _flattenedProperties ??= new RequestDetails();
+                return _flattenedProperties.PlanIds;
             }
         }
 
@@ -72,6 +91,10 @@ namespace Azure.ResourceManager.Marketplace.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RequestDetails();

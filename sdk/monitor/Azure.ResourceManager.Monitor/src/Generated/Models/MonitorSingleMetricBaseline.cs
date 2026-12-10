@@ -39,7 +39,7 @@ namespace Azure.ResourceManager.Monitor.Models
         }
 
         /// <summary> The metric baseline properties of the metric. </summary>
-        internal MetricBaselinesProperties Properties { get; }
+        internal MetricBaselinesProperties Properties { get; } = new MetricBaselinesProperties();
 
         /// <summary> The timespan for which the data was retrieved. Its value consists of two datetimes concatenated, separated by '/'.  This may be adjusted in the future and returned back from what was originally requested. </summary>
         public string Timespan

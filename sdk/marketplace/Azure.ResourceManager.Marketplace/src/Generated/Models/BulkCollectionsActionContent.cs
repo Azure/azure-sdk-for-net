@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.Marketplace;
 
 namespace Azure.ResourceManager.Marketplace.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.Marketplace.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private BulkCollectionsDetails _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="BulkCollectionsActionContent"/>. </summary>
         public BulkCollectionsActionContent()
@@ -31,18 +34,30 @@ namespace Azure.ResourceManager.Marketplace.Models
         }
 
         /// <summary> bulk collections properties details. </summary>
-        internal BulkCollectionsDetails Properties { get; set; }
+        internal BulkCollectionsDetails Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.CollectionIds is not null && Optional.IsCollectionDefined(_flattenedProperties.CollectionIds))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> collection ids list that the action is performed on. </summary>
         public IList<Guid> CollectionIds
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new BulkCollectionsDetails();
-                }
-                return Properties.CollectionIds;
+                _flattenedProperties ??= new BulkCollectionsDetails();
+                return _flattenedProperties.CollectionIds;
             }
         }
 
@@ -55,6 +70,10 @@ namespace Azure.ResourceManager.Marketplace.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BulkCollectionsDetails();

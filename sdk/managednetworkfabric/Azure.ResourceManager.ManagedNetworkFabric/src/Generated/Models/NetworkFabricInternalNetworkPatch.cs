@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.ManagedNetworkFabric;
 
 namespace Azure.ResourceManager.ManagedNetworkFabric.Models
 {
@@ -16,6 +17,8 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private InternalNetworkPatchProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="NetworkFabricInternalNetworkPatch"/>. </summary>
         public NetworkFabricInternalNetworkPatch()
@@ -32,7 +35,22 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         }
 
         /// <summary> InternalNetwork Patch properties. </summary>
-        internal InternalNetworkPatchProperties Properties { get; set; }
+        internal InternalNetworkPatchProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.ConnectedIPv4SubnetSettings is not null && Optional.IsCollectionDefined(_flattenedProperties.ConnectedIPv4SubnetSettings) || _flattenedProperties.ConnectedIPv6SubnetSettings is not null && Optional.IsCollectionDefined(_flattenedProperties.ConnectedIPv6SubnetSettings) || _flattenedProperties.NativeIPv4PrefixLimits is not null && Optional.IsCollectionDefined(_flattenedProperties.NativeIPv4PrefixLimits) || _flattenedProperties.NativeIPv6PrefixLimits is not null && Optional.IsCollectionDefined(_flattenedProperties.NativeIPv6PrefixLimits)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Switch configuration description. </summary>
         public string Annotation
@@ -43,6 +61,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new InternalNetworkPatchProperties();
@@ -60,6 +82,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new InternalNetworkPatchProperties();
@@ -73,11 +99,8 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new InternalNetworkPatchProperties();
-                }
-                return Properties.ConnectedIPv4SubnetSettings;
+                _flattenedProperties ??= new InternalNetworkPatchProperties();
+                return _flattenedProperties.ConnectedIPv4SubnetSettings;
             }
         }
 
@@ -86,11 +109,8 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new InternalNetworkPatchProperties();
-                }
-                return Properties.ConnectedIPv6SubnetSettings;
+                _flattenedProperties ??= new InternalNetworkPatchProperties();
+                return _flattenedProperties.ConnectedIPv6SubnetSettings;
             }
         }
 
@@ -103,6 +123,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new InternalNetworkPatchProperties();
@@ -120,6 +144,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new InternalNetworkPatchProperties();
@@ -137,6 +165,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new InternalNetworkPatchProperties();
@@ -154,6 +186,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new InternalNetworkPatchProperties();
@@ -171,6 +207,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new InternalNetworkPatchProperties();
@@ -188,6 +228,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new InternalNetworkPatchProperties();
@@ -205,6 +249,10 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new InternalNetworkPatchProperties();
@@ -218,11 +266,8 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new InternalNetworkPatchProperties();
-                }
-                return Properties.NativeIPv4PrefixLimits;
+                _flattenedProperties ??= new InternalNetworkPatchProperties();
+                return _flattenedProperties.NativeIPv4PrefixLimits;
             }
         }
 
@@ -231,11 +276,8 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new InternalNetworkPatchProperties();
-                }
-                return Properties.NativeIPv6PrefixLimits;
+                _flattenedProperties ??= new InternalNetworkPatchProperties();
+                return _flattenedProperties.NativeIPv6PrefixLimits;
             }
         }
     }

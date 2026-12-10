@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.Monitor.Workspaces.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AzureMonitorWorkspaceActions _flattenedActions;
+        private bool _hasFlattenedActions;
 
         /// <summary> Initializes a new instance of <see cref="MonitorWorkspaceProperties"/>. </summary>
         public MonitorWorkspaceProperties()
@@ -68,7 +70,22 @@ namespace Azure.ResourceManager.Monitor.Workspaces.Models
         public MonitorWorkspacePublicNetworkAccess? PublicNetworkAccess { get; set; }
 
         /// <summary> Action configuration for the Azure Monitor Workspace. </summary>
-        internal AzureMonitorWorkspaceActions Actions { get; set; }
+        internal AzureMonitorWorkspaceActions Actions
+        {
+            get
+            {
+                if (_hasFlattenedActions || _flattenedActions is not null && _flattenedActions.DefaultActionGroups is not null && Optional.IsCollectionDefined(_flattenedActions.DefaultActionGroups))
+                {
+                    return _flattenedActions;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedActions = value;
+                _hasFlattenedActions = value is not null;
+            }
+        }
 
         /// <summary> The query endpoint for the Azure Monitor Workspace. </summary>
         public Uri QueryEndpoint
@@ -84,11 +101,8 @@ namespace Azure.ResourceManager.Monitor.Workspaces.Models
         {
             get
             {
-                if (Actions is null)
-                {
-                    Actions = new AzureMonitorWorkspaceActions();
-                }
-                return Actions.DefaultActionGroups;
+                _flattenedActions ??= new AzureMonitorWorkspaceActions();
+                return _flattenedActions.DefaultActionGroups;
             }
         }
     }

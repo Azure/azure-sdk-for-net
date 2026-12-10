@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.Monitor.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ReferencesSpecEnrichmentData _flattenedEnrichmentData;
+        private bool _hasFlattenedEnrichmentData;
 
         /// <summary> Initializes a new instance of <see cref="DataCollectionReferencesInfo"/>. </summary>
         public DataCollectionReferencesInfo()
@@ -35,7 +37,22 @@ namespace Azure.ResourceManager.Monitor.Models
         }
 
         /// <summary> All the enrichment data sources referenced in data flows. </summary>
-        internal ReferencesSpecEnrichmentData EnrichmentData { get; set; }
+        internal ReferencesSpecEnrichmentData EnrichmentData
+        {
+            get
+            {
+                if (_hasFlattenedEnrichmentData || _flattenedEnrichmentData is not null && _flattenedEnrichmentData.StorageBlobs is not null && Optional.IsCollectionDefined(_flattenedEnrichmentData.StorageBlobs))
+                {
+                    return _flattenedEnrichmentData;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedEnrichmentData = value;
+                _hasFlattenedEnrichmentData = value is not null;
+            }
+        }
 
         /// <summary> Application Insights references to be used on OTel metrics/logs enrichment. </summary>
         public IList<MonitorApplicationInsightsReference> ApplicationInsights { get; }
@@ -45,11 +62,8 @@ namespace Azure.ResourceManager.Monitor.Models
         {
             get
             {
-                if (EnrichmentData is null)
-                {
-                    EnrichmentData = new ReferencesSpecEnrichmentData();
-                }
-                return EnrichmentData.StorageBlobs;
+                _flattenedEnrichmentData ??= new ReferencesSpecEnrichmentData();
+                return _flattenedEnrichmentData.StorageBlobs;
             }
         }
     }

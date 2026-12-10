@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Monitor.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AutoscaleSettingProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="AutoscaleSettingPatch"/>. </summary>
         public AutoscaleSettingPatch()
@@ -45,18 +47,30 @@ namespace Azure.ResourceManager.Monitor.Models
         public ManagedServiceIdentity Identity { get; set; }
 
         /// <summary> The autoscale setting properties of the update operation. </summary>
-        internal AutoscaleSettingProperties Properties { get; set; }
+        internal AutoscaleSettingProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Profiles is not null && Optional.IsCollectionDefined(_flattenedProperties.Profiles) || _flattenedProperties.Notifications is not null && Optional.IsCollectionDefined(_flattenedProperties.Notifications)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> the collection of automatic scaling profiles that specify different scaling parameters for different time periods. A maximum of 20 profiles can be specified. </summary>
         public IList<AutoscaleProfile> Profiles
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AutoscaleSettingProperties();
-                }
-                return Properties.Profiles;
+                _flattenedProperties ??= new AutoscaleSettingProperties();
+                return _flattenedProperties.Profiles;
             }
         }
 
@@ -69,6 +83,10 @@ namespace Azure.ResourceManager.Monitor.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AutoscaleSettingProperties();
@@ -86,6 +104,10 @@ namespace Azure.ResourceManager.Monitor.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AutoscaleSettingProperties();
@@ -103,6 +125,10 @@ namespace Azure.ResourceManager.Monitor.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AutoscaleSettingProperties();
@@ -120,6 +146,10 @@ namespace Azure.ResourceManager.Monitor.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AutoscaleSettingProperties();
@@ -137,6 +167,10 @@ namespace Azure.ResourceManager.Monitor.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AutoscaleSettingProperties();

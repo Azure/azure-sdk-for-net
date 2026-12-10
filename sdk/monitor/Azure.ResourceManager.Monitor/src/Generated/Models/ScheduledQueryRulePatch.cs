@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.Monitor.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ScheduledQueryRuleProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ScheduledQueryRulePatch"/>. </summary>
         public ScheduledQueryRulePatch()
@@ -44,7 +46,22 @@ namespace Azure.ResourceManager.Monitor.Models
         public IDictionary<string, string> Tags { get; }
 
         /// <summary> The scheduled query rule properties of the resource. </summary>
-        internal ScheduledQueryRuleProperties Properties { get; set; }
+        internal ScheduledQueryRuleProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Scopes is not null && Optional.IsCollectionDefined(_flattenedProperties.Scopes) || _flattenedProperties.TargetResourceTypes is not null && Optional.IsCollectionDefined(_flattenedProperties.TargetResourceTypes) || _flattenedProperties.CriteriaAllOf is not null && Optional.IsCollectionDefined(_flattenedProperties.CriteriaAllOf)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The api-version used when creating this alert rule. </summary>
         public string CreatedWithApiVersion
@@ -73,6 +90,10 @@ namespace Azure.ResourceManager.Monitor.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScheduledQueryRuleProperties();
@@ -90,6 +111,10 @@ namespace Azure.ResourceManager.Monitor.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScheduledQueryRuleProperties();
@@ -107,6 +132,10 @@ namespace Azure.ResourceManager.Monitor.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScheduledQueryRuleProperties();
@@ -124,6 +153,10 @@ namespace Azure.ResourceManager.Monitor.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScheduledQueryRuleProperties();
@@ -137,11 +170,8 @@ namespace Azure.ResourceManager.Monitor.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ScheduledQueryRuleProperties();
-                }
-                return Properties.Scopes;
+                _flattenedProperties ??= new ScheduledQueryRuleProperties();
+                return _flattenedProperties.Scopes;
             }
         }
 
@@ -154,6 +184,10 @@ namespace Azure.ResourceManager.Monitor.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScheduledQueryRuleProperties();
@@ -171,6 +205,10 @@ namespace Azure.ResourceManager.Monitor.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScheduledQueryRuleProperties();
@@ -188,6 +226,10 @@ namespace Azure.ResourceManager.Monitor.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScheduledQueryRuleProperties();
@@ -201,11 +243,8 @@ namespace Azure.ResourceManager.Monitor.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ScheduledQueryRuleProperties();
-                }
-                return Properties.TargetResourceTypes;
+                _flattenedProperties ??= new ScheduledQueryRuleProperties();
+                return _flattenedProperties.TargetResourceTypes;
             }
         }
 
@@ -218,6 +257,10 @@ namespace Azure.ResourceManager.Monitor.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScheduledQueryRuleProperties();
@@ -235,6 +278,10 @@ namespace Azure.ResourceManager.Monitor.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScheduledQueryRuleProperties();
@@ -261,6 +308,10 @@ namespace Azure.ResourceManager.Monitor.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScheduledQueryRuleProperties();
@@ -278,6 +329,10 @@ namespace Azure.ResourceManager.Monitor.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScheduledQueryRuleProperties();
@@ -295,6 +350,10 @@ namespace Azure.ResourceManager.Monitor.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScheduledQueryRuleProperties();
@@ -312,6 +371,10 @@ namespace Azure.ResourceManager.Monitor.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScheduledQueryRuleProperties();
@@ -325,11 +388,8 @@ namespace Azure.ResourceManager.Monitor.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ScheduledQueryRuleProperties();
-                }
-                return Properties.CriteriaAllOf;
+                _flattenedProperties ??= new ScheduledQueryRuleProperties();
+                return _flattenedProperties.CriteriaAllOf;
             }
         }
     }

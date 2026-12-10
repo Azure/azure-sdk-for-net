@@ -8,12 +8,18 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.ManagedNetworkFabric;
 
 namespace Azure.ResourceManager.ManagedNetworkFabric.Models
 {
     /// <summary> option A properties object. </summary>
     public partial class ExternalNetworkPatchOptionAProperties : Layer3IPPrefixProperties
     {
+        private NativeIPv4PrefixLimitPatchProperties _flattenedNativeIPv4PrefixLimit;
+        private bool _hasFlattenedNativeIPv4PrefixLimit;
+        private NativeIPv6PrefixLimitPatchProperties _flattenedNativeIPv6PrefixLimit;
+        private bool _hasFlattenedNativeIPv6PrefixLimit;
+
         /// <summary> Initializes a new instance of <see cref="ExternalNetworkPatchOptionAProperties"/>. </summary>
         public ExternalNetworkPatchOptionAProperties()
         {
@@ -84,10 +90,40 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         public NetworkFabricV6OverV4BgpSessionState? V6OverV4BgpSession { get; set; }
 
         /// <summary> Native IPv4 prefix limit configuration. </summary>
-        internal NativeIPv4PrefixLimitPatchProperties NativeIPv4PrefixLimit { get; set; }
+        internal NativeIPv4PrefixLimitPatchProperties NativeIPv4PrefixLimit
+        {
+            get
+            {
+                if (_hasFlattenedNativeIPv4PrefixLimit || _flattenedNativeIPv4PrefixLimit is not null && _flattenedNativeIPv4PrefixLimit.PrefixLimits is not null && Optional.IsCollectionDefined(_flattenedNativeIPv4PrefixLimit.PrefixLimits))
+                {
+                    return _flattenedNativeIPv4PrefixLimit;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedNativeIPv4PrefixLimit = value;
+                _hasFlattenedNativeIPv4PrefixLimit = value is not null;
+            }
+        }
 
         /// <summary> Native IPv6 prefix limit configuration. </summary>
-        internal NativeIPv6PrefixLimitPatchProperties NativeIPv6PrefixLimit { get; set; }
+        internal NativeIPv6PrefixLimitPatchProperties NativeIPv6PrefixLimit
+        {
+            get
+            {
+                if (_hasFlattenedNativeIPv6PrefixLimit || _flattenedNativeIPv6PrefixLimit is not null && _flattenedNativeIPv6PrefixLimit.PrefixLimits is not null && Optional.IsCollectionDefined(_flattenedNativeIPv6PrefixLimit.PrefixLimits))
+                {
+                    return _flattenedNativeIPv6PrefixLimit;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedNativeIPv6PrefixLimit = value;
+                _hasFlattenedNativeIPv6PrefixLimit = value is not null;
+            }
+        }
 
         /// <summary> BMP Configuration State. </summary>
         public BmpConfigurationState? BmpConfigurationState
@@ -111,11 +147,8 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         {
             get
             {
-                if (NativeIPv4PrefixLimit is null)
-                {
-                    NativeIPv4PrefixLimit = new NativeIPv4PrefixLimitPatchProperties();
-                }
-                return NativeIPv4PrefixLimit.PrefixLimits;
+                _flattenedNativeIPv4PrefixLimit ??= new NativeIPv4PrefixLimitPatchProperties();
+                return _flattenedNativeIPv4PrefixLimit.PrefixLimits;
             }
         }
 
@@ -124,11 +157,8 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         {
             get
             {
-                if (NativeIPv6PrefixLimit is null)
-                {
-                    NativeIPv6PrefixLimit = new NativeIPv6PrefixLimitPatchProperties();
-                }
-                return NativeIPv6PrefixLimit.PrefixLimits;
+                _flattenedNativeIPv6PrefixLimit ??= new NativeIPv6PrefixLimitPatchProperties();
+                return _flattenedNativeIPv6PrefixLimit.PrefixLimits;
             }
         }
     }

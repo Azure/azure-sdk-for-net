@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.ManagedNetworkFabric;
 
 namespace Azure.ResourceManager.ManagedNetworkFabric.Models
 {
@@ -16,6 +17,8 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private IPExtendedCommunityIdList _flattenedAdd;
+        private bool _hasFlattenedAdd;
 
         /// <summary> Initializes a new instance of <see cref="IPExtendedCommunityAddOperationProperties"/>. </summary>
         public IPExtendedCommunityAddOperationProperties()
@@ -32,18 +35,30 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         }
 
         /// <summary> List of IP extended community resource IDs to add. </summary>
-        internal IPExtendedCommunityIdList Add { get; set; }
+        internal IPExtendedCommunityIdList Add
+        {
+            get
+            {
+                if (_hasFlattenedAdd || _flattenedAdd is not null && _flattenedAdd.IPExtendedCommunityIds is not null && Optional.IsCollectionDefined(_flattenedAdd.IPExtendedCommunityIds))
+                {
+                    return _flattenedAdd;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedAdd = value;
+                _hasFlattenedAdd = value is not null;
+            }
+        }
 
         /// <summary> List of IP Extended Community resource IDs. </summary>
         public IList<ResourceIdentifier> AddIPExtendedCommunityIds
         {
             get
             {
-                if (Add is null)
-                {
-                    Add = new IPExtendedCommunityIdList();
-                }
-                return Add.IPExtendedCommunityIds;
+                _flattenedAdd ??= new IPExtendedCommunityIdList();
+                return _flattenedAdd.IPExtendedCommunityIds;
             }
         }
     }

@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Monitor
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ActionGroupProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ActionGroupData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -43,7 +45,22 @@ namespace Azure.ResourceManager.Monitor
         }
 
         /// <summary> The action groups properties of the resource. </summary>
-        internal ActionGroupProperties Properties { get; set; }
+        internal ActionGroupProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.EmailReceivers is not null && Optional.IsCollectionDefined(_flattenedProperties.EmailReceivers) || _flattenedProperties.SmsReceivers is not null && Optional.IsCollectionDefined(_flattenedProperties.SmsReceivers) || _flattenedProperties.WebhookReceivers is not null && Optional.IsCollectionDefined(_flattenedProperties.WebhookReceivers) || _flattenedProperties.ItsmReceivers is not null && Optional.IsCollectionDefined(_flattenedProperties.ItsmReceivers) || _flattenedProperties.AzureAppPushReceivers is not null && Optional.IsCollectionDefined(_flattenedProperties.AzureAppPushReceivers) || _flattenedProperties.AutomationRunbookReceivers is not null && Optional.IsCollectionDefined(_flattenedProperties.AutomationRunbookReceivers) || _flattenedProperties.VoiceReceivers is not null && Optional.IsCollectionDefined(_flattenedProperties.VoiceReceivers) || _flattenedProperties.LogicAppReceivers is not null && Optional.IsCollectionDefined(_flattenedProperties.LogicAppReceivers) || _flattenedProperties.AzureFunctionReceivers is not null && Optional.IsCollectionDefined(_flattenedProperties.AzureFunctionReceivers) || _flattenedProperties.ArmRoleReceivers is not null && Optional.IsCollectionDefined(_flattenedProperties.ArmRoleReceivers) || _flattenedProperties.EventHubReceivers is not null && Optional.IsCollectionDefined(_flattenedProperties.EventHubReceivers) || _flattenedProperties.IncidentReceivers is not null && Optional.IsCollectionDefined(_flattenedProperties.IncidentReceivers)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The managed service identities assigned to this resource. </summary>
         public ManagedServiceIdentity Identity { get; set; }
@@ -57,6 +74,10 @@ namespace Azure.ResourceManager.Monitor
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ActionGroupProperties();
@@ -76,6 +97,13 @@ namespace Azure.ResourceManager.Monitor
             {
                 if (value.HasValue)
                 {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
+                if (value.HasValue)
+                {
                     if (Properties is null)
                     {
                         Properties = new ActionGroupProperties();
@@ -90,11 +118,8 @@ namespace Azure.ResourceManager.Monitor
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ActionGroupProperties();
-                }
-                return Properties.EmailReceivers;
+                _flattenedProperties ??= new ActionGroupProperties();
+                return _flattenedProperties.EmailReceivers;
             }
         }
 
@@ -103,11 +128,8 @@ namespace Azure.ResourceManager.Monitor
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ActionGroupProperties();
-                }
-                return Properties.SmsReceivers;
+                _flattenedProperties ??= new ActionGroupProperties();
+                return _flattenedProperties.SmsReceivers;
             }
         }
 
@@ -116,11 +138,8 @@ namespace Azure.ResourceManager.Monitor
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ActionGroupProperties();
-                }
-                return Properties.WebhookReceivers;
+                _flattenedProperties ??= new ActionGroupProperties();
+                return _flattenedProperties.WebhookReceivers;
             }
         }
 
@@ -129,11 +148,8 @@ namespace Azure.ResourceManager.Monitor
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ActionGroupProperties();
-                }
-                return Properties.ItsmReceivers;
+                _flattenedProperties ??= new ActionGroupProperties();
+                return _flattenedProperties.ItsmReceivers;
             }
         }
 
@@ -142,11 +158,8 @@ namespace Azure.ResourceManager.Monitor
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ActionGroupProperties();
-                }
-                return Properties.AzureAppPushReceivers;
+                _flattenedProperties ??= new ActionGroupProperties();
+                return _flattenedProperties.AzureAppPushReceivers;
             }
         }
 
@@ -155,11 +168,8 @@ namespace Azure.ResourceManager.Monitor
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ActionGroupProperties();
-                }
-                return Properties.AutomationRunbookReceivers;
+                _flattenedProperties ??= new ActionGroupProperties();
+                return _flattenedProperties.AutomationRunbookReceivers;
             }
         }
 
@@ -168,11 +178,8 @@ namespace Azure.ResourceManager.Monitor
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ActionGroupProperties();
-                }
-                return Properties.VoiceReceivers;
+                _flattenedProperties ??= new ActionGroupProperties();
+                return _flattenedProperties.VoiceReceivers;
             }
         }
 
@@ -181,11 +188,8 @@ namespace Azure.ResourceManager.Monitor
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ActionGroupProperties();
-                }
-                return Properties.LogicAppReceivers;
+                _flattenedProperties ??= new ActionGroupProperties();
+                return _flattenedProperties.LogicAppReceivers;
             }
         }
 
@@ -194,11 +198,8 @@ namespace Azure.ResourceManager.Monitor
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ActionGroupProperties();
-                }
-                return Properties.AzureFunctionReceivers;
+                _flattenedProperties ??= new ActionGroupProperties();
+                return _flattenedProperties.AzureFunctionReceivers;
             }
         }
 
@@ -207,11 +208,8 @@ namespace Azure.ResourceManager.Monitor
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ActionGroupProperties();
-                }
-                return Properties.ArmRoleReceivers;
+                _flattenedProperties ??= new ActionGroupProperties();
+                return _flattenedProperties.ArmRoleReceivers;
             }
         }
 
@@ -220,11 +218,8 @@ namespace Azure.ResourceManager.Monitor
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ActionGroupProperties();
-                }
-                return Properties.EventHubReceivers;
+                _flattenedProperties ??= new ActionGroupProperties();
+                return _flattenedProperties.EventHubReceivers;
             }
         }
 
@@ -233,11 +228,8 @@ namespace Azure.ResourceManager.Monitor
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ActionGroupProperties();
-                }
-                return Properties.IncidentReceivers;
+                _flattenedProperties ??= new ActionGroupProperties();
+                return _flattenedProperties.IncidentReceivers;
             }
         }
     }

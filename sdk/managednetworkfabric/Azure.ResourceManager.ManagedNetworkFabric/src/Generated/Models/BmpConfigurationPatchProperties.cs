@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private BmpExportPolicyPatchProperties _flattenedExportPolicyConfiguration;
+        private bool _hasFlattenedExportPolicyConfiguration;
 
         /// <summary> Initializes a new instance of <see cref="BmpConfigurationPatchProperties"/>. </summary>
         public BmpConfigurationPatchProperties()
@@ -87,7 +89,22 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         public BmpExportPolicy? ExportPolicy { get; set; }
 
         /// <summary> Export Policy configuration properties for the BMP. </summary>
-        internal BmpExportPolicyPatchProperties ExportPolicyConfiguration { get; set; }
+        internal BmpExportPolicyPatchProperties ExportPolicyConfiguration
+        {
+            get
+            {
+                if (_hasFlattenedExportPolicyConfiguration || _flattenedExportPolicyConfiguration is not null && _flattenedExportPolicyConfiguration.ExportPolicies is not null && Optional.IsCollectionDefined(_flattenedExportPolicyConfiguration.ExportPolicies))
+                {
+                    return _flattenedExportPolicyConfiguration;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedExportPolicyConfiguration = value;
+                _hasFlattenedExportPolicyConfiguration = value is not null;
+            }
+        }
 
         /// <summary> Monitored Address Families for the BMP Configuration. </summary>
         public IList<BmpMonitoredAddressFamily> MonitoredAddressFamilies { get; }
@@ -97,11 +114,8 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         {
             get
             {
-                if (ExportPolicyConfiguration is null)
-                {
-                    ExportPolicyConfiguration = new BmpExportPolicyPatchProperties();
-                }
-                return ExportPolicyConfiguration.ExportPolicies;
+                _flattenedExportPolicyConfiguration ??= new BmpExportPolicyPatchProperties();
+                return _flattenedExportPolicyConfiguration.ExportPolicies;
             }
         }
     }

@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.Maps.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private MapsAccountProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="MapsAccountPatch"/>. </summary>
         public MapsAccountPatch()
@@ -54,7 +56,22 @@ namespace Azure.ResourceManager.Maps.Models
         public ManagedServiceIdentity Identity { get; set; }
 
         /// <summary> The map account properties. </summary>
-        internal MapsAccountProperties Properties { get; set; }
+        internal MapsAccountProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.LinkedResources is not null && Optional.IsCollectionDefined(_flattenedProperties.LinkedResources) || _flattenedProperties.Locations is not null && Optional.IsCollectionDefined(_flattenedProperties.Locations) || _flattenedProperties.PrivateEndpointConnections is not null && Optional.IsCollectionDefined(_flattenedProperties.PrivateEndpointConnections) || _flattenedProperties.CorsRules is not null && Optional.IsCollectionDefined(_flattenedProperties.CorsRules)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A unique identifier for the Maps Account. </summary>
         public Guid? UniqueId
@@ -74,6 +91,10 @@ namespace Azure.ResourceManager.Maps.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MapsAccountProperties();
@@ -96,11 +117,8 @@ namespace Azure.ResourceManager.Maps.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MapsAccountProperties();
-                }
-                return Properties.LinkedResources;
+                _flattenedProperties ??= new MapsAccountProperties();
+                return _flattenedProperties.LinkedResources;
             }
         }
 
@@ -113,6 +131,10 @@ namespace Azure.ResourceManager.Maps.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MapsAccountProperties();
@@ -126,11 +148,8 @@ namespace Azure.ResourceManager.Maps.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MapsAccountProperties();
-                }
-                return Properties.Locations;
+                _flattenedProperties ??= new MapsAccountProperties();
+                return _flattenedProperties.Locations;
             }
         }
 
@@ -139,11 +158,8 @@ namespace Azure.ResourceManager.Maps.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MapsAccountProperties();
-                }
-                return Properties.PrivateEndpointConnections;
+                _flattenedProperties ??= new MapsAccountProperties();
+                return _flattenedProperties.PrivateEndpointConnections;
             }
         }
 
@@ -156,6 +172,10 @@ namespace Azure.ResourceManager.Maps.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MapsAccountProperties();
@@ -169,11 +189,8 @@ namespace Azure.ResourceManager.Maps.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MapsAccountProperties();
-                }
-                return Properties.CorsRules;
+                _flattenedProperties ??= new MapsAccountProperties();
+                return _flattenedProperties.CorsRules;
             }
         }
     }

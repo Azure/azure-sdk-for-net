@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.ManagedApplications;
 using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.ManagedApplications.Models
@@ -15,6 +16,9 @@ namespace Azure.ResourceManager.ManagedApplications.Models
     /// <summary> Information about managed application. </summary>
     public partial class ApplicationPatch : GenericResourceInfo
     {
+        private ApplicationProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="ApplicationPatch"/>. </summary>
         public ApplicationPatch()
         {
@@ -43,7 +47,22 @@ namespace Azure.ResourceManager.ManagedApplications.Models
         }
 
         /// <summary> The managed application properties. </summary>
-        internal ApplicationProperties Properties { get; set; }
+        internal ApplicationProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Authorizations is not null && Optional.IsCollectionDefined(_flattenedProperties.Authorizations) || _flattenedProperties.Artifacts is not null && Optional.IsCollectionDefined(_flattenedProperties.Artifacts)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The plan information. </summary>
         public ManagedApplicationsPlanPatch Plan { get; set; }
@@ -63,6 +82,10 @@ namespace Azure.ResourceManager.ManagedApplications.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationProperties();
@@ -80,6 +103,10 @@ namespace Azure.ResourceManager.ManagedApplications.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationProperties();
@@ -97,6 +124,10 @@ namespace Azure.ResourceManager.ManagedApplications.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationProperties();
@@ -132,6 +163,10 @@ namespace Azure.ResourceManager.ManagedApplications.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationProperties();
@@ -154,11 +189,8 @@ namespace Azure.ResourceManager.ManagedApplications.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ApplicationProperties();
-                }
-                return Properties.Authorizations;
+                _flattenedProperties ??= new ApplicationProperties();
+                return _flattenedProperties.Authorizations;
             }
         }
 
@@ -194,11 +226,8 @@ namespace Azure.ResourceManager.ManagedApplications.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ApplicationProperties();
-                }
-                return Properties.Artifacts;
+                _flattenedProperties ??= new ApplicationProperties();
+                return _flattenedProperties.Artifacts;
             }
         }
 

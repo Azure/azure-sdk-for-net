@@ -7,12 +7,16 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.ManagedNetworkFabric;
 
 namespace Azure.ResourceManager.ManagedNetworkFabric.Models
 {
     /// <summary> The IP Community patch resource definition. </summary>
     public partial class NetworkFabricIPCommunityPatchContent : NetworkRackPatch
     {
+        private IPCommunityPatchableProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="NetworkFabricIPCommunityPatchContent"/>. </summary>
         public NetworkFabricIPCommunityPatchContent()
         {
@@ -28,18 +32,30 @@ namespace Azure.ResourceManager.ManagedNetworkFabric.Models
         }
 
         /// <summary> IP Community patchable properties. </summary>
-        internal IPCommunityPatchableProperties Properties { get; set; }
+        internal IPCommunityPatchableProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.IPCommunityRules is not null && Optional.IsCollectionDefined(_flattenedProperties.IPCommunityRules))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> List of IP Community Rules. </summary>
         public IList<IPCommunityRule> IPCommunityRules
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new IPCommunityPatchableProperties();
-                }
-                return Properties.IPCommunityRules;
+                _flattenedProperties ??= new IPCommunityPatchableProperties();
+                return _flattenedProperties.IPCommunityRules;
             }
         }
     }
