@@ -172,6 +172,10 @@ override the default. `FoundryTaskStore` can also wrap an existing Core
 `FoundryStateStore`, or lazily resolve a named store using optional credentials,
 endpoint, and retention settings.
 
+`FoundryTaskStore` is experimental (`AAAS004`) because it is built on Core's
+experimental `FoundryStateStore`. Constructing it yourself fails to compile until
+you suppress that diagnostic, for example with `#pragma warning disable AAAS004`.
+The default hosted registration does not require a suppression in your code.
 An explicitly supplied `TokenCredential` takes precedence. When none is supplied,
 hosted task storage uses `DefaultAzureCredential` limited by default to production
 credentials: environment, workload identity, and managed identity. Developer

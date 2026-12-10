@@ -35,8 +35,9 @@ public static void ConfigureServices(IServiceCollection services)
 }
 ```
 
-Native A2A provides an in-memory task store by default, so this sample does not
-register one. To keep Tasks across restarts, register your own `ITaskStore`; see
+This sample doesn't register an `ITaskStore`, so `AddA2A` uses its default:
+`FoundryTaskStore` when hosted in Foundry, and native A2A's in-memory store
+locally. To use a different store, register your own `ITaskStore`; see
 [task persistence](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/agentserver/Azure.AI.AgentServer.A2A/samples/Sample11_TaskPersistence.md).
 
 ## Configure native server options

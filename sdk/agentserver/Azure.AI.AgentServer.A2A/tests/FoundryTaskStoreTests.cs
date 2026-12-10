@@ -11,6 +11,8 @@ using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 using NUnit.Framework;
 
+#pragma warning disable AAAS004 // Tests exercise the experimental FoundryTaskStore and FoundryStateStore.
+
 namespace Azure.AI.AgentServer.A2A.Tests;
 
 [TestFixture]
@@ -327,7 +329,7 @@ public class FoundryTaskStoreTests
 
         public override Task<StateStoreItemKeyPage> ListKeysAsync(
             IReadOnlyDictionary<string, string>? tags = null, int? limit = null, string? after = null,
-            string? before = null, ListRequestOrder order = ListRequestOrder.Desc, CancellationToken cancellationToken = default)
+            string? before = null, ListRequestOrder? order = default, CancellationToken cancellationToken = default)
         {
             if (RejectTagQueries && tags is not null)
             { throw new InvalidOperationException("Tag queries are not supported."); }

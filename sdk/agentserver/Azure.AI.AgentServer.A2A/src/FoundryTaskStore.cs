@@ -1,6 +1,7 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+using System.Diagnostics.CodeAnalysis;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
@@ -18,7 +19,9 @@ namespace Azure.AI.AgentServer.A2A;
 /// Stores complete native task snapshots and uses native filtering and projection for task lists.
 /// Hosted operations require caller context and a backing store with user isolation enabled.
 /// Task persistence does not restart executors or make in-flight work resilient.
+/// This type is experimental (<c>AAAS004</c>) because its contract is Core's experimental state store.
 /// </remarks>
+[Experimental("AAAS004")]
 public class FoundryTaskStore : ITaskStore, IDisposable
 {
     private readonly SemaphoreSlim _initialization = new(1, 1);

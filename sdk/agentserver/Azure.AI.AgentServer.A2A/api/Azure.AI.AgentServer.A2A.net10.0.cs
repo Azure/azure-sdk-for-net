@@ -21,6 +21,7 @@ namespace Azure.AI.AgentServer.A2A
         public static Microsoft.Extensions.DependencyInjection.IServiceCollection AddFoundryA2A(this Microsoft.Extensions.DependencyInjection.IServiceCollection services, A2A.AgentCard agentCard, A2A.IA2ARequestHandler requestHandler) { throw null; }
         public static Microsoft.Extensions.DependencyInjection.IServiceCollection AddFoundryA2A<THandler>(this Microsoft.Extensions.DependencyInjection.IServiceCollection services, A2A.AgentCard agentCard, System.Action<A2A.A2AServerOptions>? configure = null) where THandler : class, A2A.IAgentHandler { throw null; }
     }
+    [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAAS004")]
     public partial class FoundryTaskStore : A2A.ITaskStore, System.IDisposable
     {
         protected FoundryTaskStore() { }

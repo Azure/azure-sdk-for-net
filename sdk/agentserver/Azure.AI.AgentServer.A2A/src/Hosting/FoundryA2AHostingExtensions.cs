@@ -61,8 +61,10 @@ public static class FoundryA2AHostingExtensions
 
         if (FoundryEnvironment.IsHosted)
         {
+#pragma warning disable AAAS004 // Register the SDK's hosted default, which uses Core's experimental state store.
             services.TryAddSingleton<ITaskStore>(_ => new FoundryTaskStore(
                 $"a2a/tasks/{FoundryEnvironment.AgentId ?? FoundryEnvironment.AgentName ?? agentCard.Name}"));
+#pragma warning restore AAAS004
         }
 
         services.AddA2AAgent<THandler>(agentCard, configure);

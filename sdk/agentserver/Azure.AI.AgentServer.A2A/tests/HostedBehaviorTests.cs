@@ -15,6 +15,8 @@ using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 using NUnit.Framework;
 
+#pragma warning disable AAAS004 // Tests exercise the experimental FoundryTaskStore and FoundryStateStore.
+
 namespace Azure.AI.AgentServer.A2A.Tests;
 
 [TestFixture]

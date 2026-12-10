@@ -18,6 +18,8 @@ using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Options;
 using NUnit.Framework;
 
+#pragma warning disable AAAS004 // Tests exercise the experimental FoundryTaskStore and FoundryStateStore.
+
 namespace Azure.AI.AgentServer.A2A.Tests;
 
 [TestFixture]

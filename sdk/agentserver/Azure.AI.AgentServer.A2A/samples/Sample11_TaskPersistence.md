@@ -11,6 +11,10 @@ from [tasks and artifacts](https://github.com/Azure/azure-sdk-for-net/blob/main/
 Import `A2A`, `Azure.AI.AgentServer.Core.Storage`, and
 `Microsoft.Extensions.DependencyInjection`.
 
+> **Note:** `FoundryTaskStore` is built on Core's state store, so it is experimental
+> (`AAAS004`) like `FoundryStateStore`. Using either type without suppressing the
+> diagnostic is a compile error, for example with `#pragma warning disable AAAS004`.
+
 ## Configure a local backing store
 
 Outside Foundry hosting, Core uses its local file-backed state store. Use a
@@ -91,4 +95,4 @@ uses the local backend and does not claim a live hosted-storage round trip.
   during the scan. A page size bounds snapshot reads for records with summaries,
   not the number of listing-summary pages scanned.
 - Long task IDs use bounded digest keys. The full original ID remains in the
-  snapshot, and existing keys remain readable.
+  snapshot.

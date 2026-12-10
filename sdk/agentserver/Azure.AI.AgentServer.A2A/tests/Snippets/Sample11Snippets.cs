@@ -8,6 +8,8 @@ using Microsoft.Extensions.DependencyInjection;
 using NUnit.Framework;
 using static Azure.AI.AgentServer.A2A.Tests.Snippets.ReadMeSnippets;
 
+#pragma warning disable AAAS004 // Samples use the experimental FoundryTaskStore and FoundryStateStore.
+
 namespace Azure.AI.AgentServer.A2A.Tests.Snippets;
 
 public class Sample11Snippets

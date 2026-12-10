@@ -18,6 +18,8 @@ using Microsoft.Extensions.Logging;
 using NUnit.Framework;
 using A2ARequestContext = global::A2A.RequestContext;
 
+#pragma warning disable AAAS004 // Tests exercise the experimental FoundryTaskStore and FoundryStateStore.
+
 namespace Azure.AI.AgentServer.A2A.Tests;
 
 [TestFixture]

@@ -14,9 +14,9 @@
   with an existing ASP.NET Core application.
 - Added JSON-RPC handling at `/a2a` and public Agent Card discovery at
   `/a2a/.well-known/agent-card.json`.
-- Added `FoundryTaskStore` for persisting native task snapshots through Core's
-  state store. Explicitly registered task stores and existing request handlers
-  retain their storage configuration.
+- Added experimental (`AAAS004`) `FoundryTaskStore` for persisting native task snapshots
+  through Core's state store. Explicitly registered task stores and existing request
+  handlers retain their storage configuration.
 - Added request-scoped Foundry context, server-version identification, and
   semantic tracing for A2A operations and hosted agent invocations.
 
