@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.HybridCompute
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private NetworkSecurityPerimeterConfigurationProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="NetworkSecurityPerimeterConfigurationData"/>. </summary>
         internal NetworkSecurityPerimeterConfigurationData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.HybridCompute
 
         /// <summary> Properties that define a Network Security Perimeter resource. </summary>
         [WirePath("properties")]
-        internal NetworkSecurityPerimeterConfigurationProperties Properties { get; }
+        internal NetworkSecurityPerimeterConfigurationProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.ProvisioningIssues is not null && Optional.IsCollectionDefined(_flattenedProperties.ProvisioningIssues))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Current state of this NetworkSecurityPerimeter: whether or not is has been provisioned within the resource group it is defined. Users cannot change this value but are able to read from it. Values will include Provisioning ,Succeeded, Canceled and Failed. </summary>
         [WirePath("properties.provisioningState")]
@@ -57,7 +74,8 @@ namespace Azure.ResourceManager.HybridCompute
         {
             get
             {
-                return Properties is null ? default : Properties.ProvisioningIssues;
+                _flattenedProperties ??= new NetworkSecurityPerimeterConfigurationProperties();
+                return _flattenedProperties.ProvisioningIssues;
             }
         }
 

@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.HybridCompute.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AccessRuleProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="HybridComputeAccessRule"/>. </summary>
         internal HybridComputeAccessRule()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.HybridCompute.Models
 
         /// <summary> Access rule properties. </summary>
         [WirePath("properties")]
-        internal AccessRuleProperties Properties { get; }
+        internal AccessRuleProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.AddressPrefixes is not null && Optional.IsCollectionDefined(_flattenedProperties.AddressPrefixes))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Direction of the access rule. </summary>
         [WirePath("properties.direction")]
@@ -57,7 +74,8 @@ namespace Azure.ResourceManager.HybridCompute.Models
         {
             get
             {
-                return Properties is null ? default : Properties.AddressPrefixes;
+                _flattenedProperties ??= new AccessRuleProperties();
+                return _flattenedProperties.AddressPrefixes;
             }
         }
     }

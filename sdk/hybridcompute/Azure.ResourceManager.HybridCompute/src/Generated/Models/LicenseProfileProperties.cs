@@ -17,6 +17,10 @@ namespace Azure.ResourceManager.HybridCompute.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private LicenseProfileArmEsuProperties _flattenedEsuProfile;
+        private bool _hasFlattenedEsuProfile;
+        private LicenseProfileArmProductProfileProperties _flattenedProductProfile;
+        private bool _hasFlattenedProductProfile;
 
         /// <summary> Initializes a new instance of <see cref="LicenseProfileProperties"/>. </summary>
         public LicenseProfileProperties()
@@ -44,11 +48,41 @@ namespace Azure.ResourceManager.HybridCompute.Models
 
         /// <summary> Hybrid Compute ESU Profile properties. </summary>
         [WirePath("esuProfile")]
-        internal LicenseProfileArmEsuProperties EsuProfile { get; set; }
+        internal LicenseProfileArmEsuProperties EsuProfile
+        {
+            get
+            {
+                if (_hasFlattenedEsuProfile || _flattenedEsuProfile is not null && _flattenedEsuProfile.EsuKeys is not null && Optional.IsCollectionDefined(_flattenedEsuProfile.EsuKeys))
+                {
+                    return _flattenedEsuProfile;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedEsuProfile = value;
+                _hasFlattenedEsuProfile = value is not null;
+            }
+        }
 
         /// <summary> Hybrid Compute Product Profile properties. </summary>
         [WirePath("productProfile")]
-        internal LicenseProfileArmProductProfileProperties ProductProfile { get; set; }
+        internal LicenseProfileArmProductProfileProperties ProductProfile
+        {
+            get
+            {
+                if (_hasFlattenedProductProfile || _flattenedProductProfile is not null && _flattenedProductProfile.ProductFeatures is not null && Optional.IsCollectionDefined(_flattenedProductProfile.ProductFeatures))
+                {
+                    return _flattenedProductProfile;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProductProfile = value;
+                _hasFlattenedProductProfile = value is not null;
+            }
+        }
 
         /// <summary> The provisioning state, which only appears in the response. </summary>
         [WirePath("provisioningState")]
@@ -88,11 +122,8 @@ namespace Azure.ResourceManager.HybridCompute.Models
         {
             get
             {
-                if (EsuProfile is null)
-                {
-                    EsuProfile = new LicenseProfileArmEsuProperties();
-                }
-                return EsuProfile.EsuKeys;
+                _flattenedEsuProfile ??= new LicenseProfileArmEsuProperties();
+                return _flattenedEsuProfile.EsuKeys;
             }
         }
 
@@ -136,6 +167,10 @@ namespace Azure.ResourceManager.HybridCompute.Models
             }
             set
             {
+                if (!_hasFlattenedEsuProfile && _flattenedEsuProfile is not null)
+                {
+                    _hasFlattenedEsuProfile = true;
+                }
                 if (EsuProfile is null)
                 {
                     EsuProfile = new LicenseProfileArmEsuProperties();
@@ -154,6 +189,10 @@ namespace Azure.ResourceManager.HybridCompute.Models
             }
             set
             {
+                if (!_hasFlattenedProductProfile && _flattenedProductProfile is not null)
+                {
+                    _hasFlattenedProductProfile = true;
+                }
                 if (ProductProfile is null)
                 {
                     ProductProfile = new LicenseProfileArmProductProfileProperties();
@@ -172,6 +211,10 @@ namespace Azure.ResourceManager.HybridCompute.Models
             }
             set
             {
+                if (!_hasFlattenedProductProfile && _flattenedProductProfile is not null)
+                {
+                    _hasFlattenedProductProfile = true;
+                }
                 if (ProductProfile is null)
                 {
                     ProductProfile = new LicenseProfileArmProductProfileProperties();
@@ -236,11 +279,8 @@ namespace Azure.ResourceManager.HybridCompute.Models
         {
             get
             {
-                if (ProductProfile is null)
-                {
-                    ProductProfile = new LicenseProfileArmProductProfileProperties();
-                }
-                return ProductProfile.ProductFeatures;
+                _flattenedProductProfile ??= new LicenseProfileArmProductProfileProperties();
+                return _flattenedProductProfile.ProductFeatures;
             }
         }
     }

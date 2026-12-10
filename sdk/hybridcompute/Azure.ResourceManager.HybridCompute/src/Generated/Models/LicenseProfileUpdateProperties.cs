@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.HybridCompute.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ProductProfileUpdateProperties _flattenedProductProfile;
+        private bool _hasFlattenedProductProfile;
 
         /// <summary> Initializes a new instance of <see cref="LicenseProfileUpdateProperties"/>. </summary>
         public LicenseProfileUpdateProperties()
@@ -45,7 +47,22 @@ namespace Azure.ResourceManager.HybridCompute.Models
 
         /// <summary> Hybrid Compute Product Profile Update properties. </summary>
         [WirePath("productProfile")]
-        internal ProductProfileUpdateProperties ProductProfile { get; set; }
+        internal ProductProfileUpdateProperties ProductProfile
+        {
+            get
+            {
+                if (_hasFlattenedProductProfile || _flattenedProductProfile is not null && _flattenedProductProfile.ProductFeatures is not null && Optional.IsCollectionDefined(_flattenedProductProfile.ProductFeatures))
+                {
+                    return _flattenedProductProfile;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProductProfile = value;
+                _hasFlattenedProductProfile = value is not null;
+            }
+        }
 
         /// <summary> Specifies if this machine is licensed as part of a Software Assurance agreement. </summary>
         [WirePath("softwareAssurance.softwareAssuranceCustomer")]
@@ -93,6 +110,10 @@ namespace Azure.ResourceManager.HybridCompute.Models
             }
             set
             {
+                if (!_hasFlattenedProductProfile && _flattenedProductProfile is not null)
+                {
+                    _hasFlattenedProductProfile = true;
+                }
                 if (ProductProfile is null)
                 {
                     ProductProfile = new ProductProfileUpdateProperties();
@@ -111,6 +132,10 @@ namespace Azure.ResourceManager.HybridCompute.Models
             }
             set
             {
+                if (!_hasFlattenedProductProfile && _flattenedProductProfile is not null)
+                {
+                    _hasFlattenedProductProfile = true;
+                }
                 if (ProductProfile is null)
                 {
                     ProductProfile = new ProductProfileUpdateProperties();
@@ -125,11 +150,8 @@ namespace Azure.ResourceManager.HybridCompute.Models
         {
             get
             {
-                if (ProductProfile is null)
-                {
-                    ProductProfile = new ProductProfileUpdateProperties();
-                }
-                return ProductProfile.ProductFeatures;
+                _flattenedProductProfile ??= new ProductProfileUpdateProperties();
+                return _flattenedProductProfile.ProductFeatures;
             }
         }
     }

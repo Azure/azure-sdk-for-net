@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.HybridContainerService;
 
 namespace Azure.ResourceManager.HybridContainerService.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.HybridContainerService.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private LinuxSshConfiguration _flattenedSsh;
+        private bool _hasFlattenedSsh;
 
         /// <summary> Initializes a new instance of <see cref="LinuxProfileProperties"/>. </summary>
         public LinuxProfileProperties()
@@ -31,18 +34,30 @@ namespace Azure.ResourceManager.HybridContainerService.Models
         }
 
         /// <summary> SSH configuration for VMs of the provisioned cluster. </summary>
-        internal LinuxSshConfiguration Ssh { get; set; }
+        internal LinuxSshConfiguration Ssh
+        {
+            get
+            {
+                if (_hasFlattenedSsh || _flattenedSsh is not null && _flattenedSsh.SshPublicKeys is not null && Optional.IsCollectionDefined(_flattenedSsh.SshPublicKeys))
+                {
+                    return _flattenedSsh;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedSsh = value;
+                _hasFlattenedSsh = value is not null;
+            }
+        }
 
         /// <summary> The list of SSH public keys used to authenticate with VMs. A maximum of 1 key may be specified. </summary>
         public IList<LinuxSshPublicKey> SshPublicKeys
         {
             get
             {
-                if (Ssh is null)
-                {
-                    Ssh = new LinuxSshConfiguration();
-                }
-                return Ssh.SshPublicKeys;
+                _flattenedSsh ??= new LinuxSshConfiguration();
+                return _flattenedSsh.SshPublicKeys;
             }
         }
     }

@@ -17,6 +17,10 @@ namespace Azure.ResourceManager.HybridContainerService.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private LinuxProfileProperties _flattenedLinuxProfile;
+        private bool _hasFlattenedLinuxProfile;
+        private ProvisionedClusterCloudProviderProfile _flattenedCloudProviderProfile;
+        private bool _hasFlattenedCloudProviderProfile;
 
         /// <summary> Initializes a new instance of <see cref="ProvisionedClusterProperties"/>. </summary>
         public ProvisionedClusterProperties()
@@ -58,7 +62,22 @@ namespace Azure.ResourceManager.HybridContainerService.Models
         }
 
         /// <summary> The profile for Linux VMs in the provisioned cluster. </summary>
-        internal LinuxProfileProperties LinuxProfile { get; set; }
+        internal LinuxProfileProperties LinuxProfile
+        {
+            get
+            {
+                if (_hasFlattenedLinuxProfile || _flattenedLinuxProfile is not null && _flattenedLinuxProfile.SshPublicKeys is not null && Optional.IsCollectionDefined(_flattenedLinuxProfile.SshPublicKeys))
+                {
+                    return _flattenedLinuxProfile;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedLinuxProfile = value;
+                _hasFlattenedLinuxProfile = value is not null;
+            }
+        }
 
         /// <summary> The profile for control plane of the provisioned cluster. </summary>
         public ProvisionedClusterControlPlaneProfile ControlPlane { get; set; }
@@ -82,7 +101,22 @@ namespace Azure.ResourceManager.HybridContainerService.Models
         public IList<HybridContainerServiceNamedAgentPoolProfile> AgentPoolProfiles { get; }
 
         /// <summary> The profile for the underlying cloud infrastructure provider for the provisioned cluster. </summary>
-        internal ProvisionedClusterCloudProviderProfile CloudProviderProfile { get; set; }
+        internal ProvisionedClusterCloudProviderProfile CloudProviderProfile
+        {
+            get
+            {
+                if (_hasFlattenedCloudProviderProfile || _flattenedCloudProviderProfile is not null && _flattenedCloudProviderProfile.InfraNetworkVnetSubnetIds is not null && Optional.IsCollectionDefined(_flattenedCloudProviderProfile.InfraNetworkVnetSubnetIds))
+                {
+                    return _flattenedCloudProviderProfile;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedCloudProviderProfile = value;
+                _hasFlattenedCloudProviderProfile = value is not null;
+            }
+        }
 
         /// <summary> The status of the latest long running operation for the provisioned cluster. </summary>
         public HybridContainerServiceResourceProvisioningState? ProvisioningState { get; }
@@ -101,11 +135,8 @@ namespace Azure.ResourceManager.HybridContainerService.Models
         {
             get
             {
-                if (LinuxProfile is null)
-                {
-                    LinuxProfile = new LinuxProfileProperties();
-                }
-                return LinuxProfile.SshPublicKeys;
+                _flattenedLinuxProfile ??= new LinuxProfileProperties();
+                return _flattenedLinuxProfile.SshPublicKeys;
             }
         }
 
@@ -131,11 +162,8 @@ namespace Azure.ResourceManager.HybridContainerService.Models
         {
             get
             {
-                if (CloudProviderProfile is null)
-                {
-                    CloudProviderProfile = new ProvisionedClusterCloudProviderProfile();
-                }
-                return CloudProviderProfile.InfraNetworkVnetSubnetIds;
+                _flattenedCloudProviderProfile ??= new ProvisionedClusterCloudProviderProfile();
+                return _flattenedCloudProviderProfile.InfraNetworkVnetSubnetIds;
             }
         }
 

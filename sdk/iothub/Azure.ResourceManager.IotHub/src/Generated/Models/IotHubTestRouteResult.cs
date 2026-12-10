@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.IotHub;
 
 namespace Azure.ResourceManager.IotHub.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.IotHub.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private IotHubTestRouteResultDetails _flattenedDetails;
+        private bool _hasFlattenedDetails;
 
         /// <summary> Initializes a new instance of <see cref="IotHubTestRouteResult"/>. </summary>
         internal IotHubTestRouteResult()
@@ -36,6 +39,21 @@ namespace Azure.ResourceManager.IotHub.Models
         public IotHubTestResultStatus? Result { get; }
 
         /// <summary> Detailed result of testing route. </summary>
-        internal IotHubTestRouteResultDetails Details { get; }
+        internal IotHubTestRouteResultDetails Details
+        {
+            get
+            {
+                if (_hasFlattenedDetails || _flattenedDetails is not null && _flattenedDetails.CompilationErrors is not null && Optional.IsCollectionDefined(_flattenedDetails.CompilationErrors))
+                {
+                    return _flattenedDetails;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedDetails = value;
+                _hasFlattenedDetails = value is not null;
+            }
+        }
     }
 }

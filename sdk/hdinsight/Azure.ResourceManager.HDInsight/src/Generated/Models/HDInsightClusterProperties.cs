@@ -17,6 +17,10 @@ namespace Azure.ResourceManager.HDInsight.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ComputeProfile _flattenedComputeProfile;
+        private bool _hasFlattenedComputeProfile;
+        private StorageProfile _flattenedStorageProfile;
+        private bool _hasFlattenedStorageProfile;
 
         /// <summary> Initializes a new instance of <see cref="HDInsightClusterProperties"/>. </summary>
         /// <param name="clusterDefinition"> The cluster definition. </param>
@@ -112,7 +116,22 @@ namespace Azure.ResourceManager.HDInsight.Models
         public HDInsightSecurityProfile SecurityProfile { get; set; }
 
         /// <summary> The compute profile. </summary>
-        internal ComputeProfile ComputeProfile { get; set; }
+        internal ComputeProfile ComputeProfile
+        {
+            get
+            {
+                if (_hasFlattenedComputeProfile || _flattenedComputeProfile is not null && _flattenedComputeProfile.Roles is not null && Optional.IsCollectionDefined(_flattenedComputeProfile.Roles))
+                {
+                    return _flattenedComputeProfile;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedComputeProfile = value;
+                _hasFlattenedComputeProfile = value is not null;
+            }
+        }
 
         /// <summary> The provisioning state, which only appears in the response. </summary>
         public HDInsightClusterProvisioningState? ProvisioningState { get; set; }
@@ -139,7 +158,22 @@ namespace Azure.ResourceManager.HDInsight.Models
         internal EncryptionInTransitProperties EncryptionInTransitProperties { get; set; }
 
         /// <summary> The storage profile. </summary>
-        internal StorageProfile StorageProfile { get; set; }
+        internal StorageProfile StorageProfile
+        {
+            get
+            {
+                if (_hasFlattenedStorageProfile || _flattenedStorageProfile is not null && _flattenedStorageProfile.Accounts is not null && Optional.IsCollectionDefined(_flattenedStorageProfile.Accounts))
+                {
+                    return _flattenedStorageProfile;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedStorageProfile = value;
+                _hasFlattenedStorageProfile = value is not null;
+            }
+        }
 
         /// <summary> The minimal supported tls version. </summary>
         public string MinSupportedTlsVersion { get; set; }
@@ -164,11 +198,8 @@ namespace Azure.ResourceManager.HDInsight.Models
         {
             get
             {
-                if (ComputeProfile is null)
-                {
-                    ComputeProfile = new ComputeProfile();
-                }
-                return ComputeProfile.Roles;
+                _flattenedComputeProfile ??= new ComputeProfile();
+                return _flattenedComputeProfile.Roles;
             }
         }
 
@@ -211,11 +242,8 @@ namespace Azure.ResourceManager.HDInsight.Models
         {
             get
             {
-                if (StorageProfile is null)
-                {
-                    StorageProfile = new StorageProfile();
-                }
-                return StorageProfile.Accounts;
+                _flattenedStorageProfile ??= new StorageProfile();
+                return _flattenedStorageProfile.Accounts;
             }
         }
     }

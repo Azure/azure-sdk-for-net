@@ -14,6 +14,9 @@ namespace Azure.ResourceManager.HybridCompute.Models
     /// <summary> Describes a Machine Extension Update. </summary>
     public partial class HybridComputeMachineExtensionPatch : HybridComputeResourceUpdate
     {
+        private MachineExtensionUpdateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="HybridComputeMachineExtensionPatch"/>. </summary>
         public HybridComputeMachineExtensionPatch()
         {
@@ -30,7 +33,22 @@ namespace Azure.ResourceManager.HybridCompute.Models
 
         /// <summary> Describes Machine Extension Update Properties. </summary>
         [WirePath("properties")]
-        internal MachineExtensionUpdateProperties Properties { get; set; }
+        internal MachineExtensionUpdateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Settings is not null && Optional.IsCollectionDefined(_flattenedProperties.Settings) || _flattenedProperties.ProtectedSettings is not null && Optional.IsCollectionDefined(_flattenedProperties.ProtectedSettings)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> How the extension handler should be forced to update even if the extension configuration has not changed. </summary>
         [WirePath("properties.forceUpdateTag")]
@@ -42,6 +60,10 @@ namespace Azure.ResourceManager.HybridCompute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MachineExtensionUpdateProperties();
@@ -60,6 +82,10 @@ namespace Azure.ResourceManager.HybridCompute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MachineExtensionUpdateProperties();
@@ -78,6 +104,10 @@ namespace Azure.ResourceManager.HybridCompute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MachineExtensionUpdateProperties();
@@ -96,6 +126,10 @@ namespace Azure.ResourceManager.HybridCompute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MachineExtensionUpdateProperties();
@@ -114,6 +148,10 @@ namespace Azure.ResourceManager.HybridCompute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MachineExtensionUpdateProperties();
@@ -132,6 +170,10 @@ namespace Azure.ResourceManager.HybridCompute.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MachineExtensionUpdateProperties();
@@ -146,11 +188,8 @@ namespace Azure.ResourceManager.HybridCompute.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MachineExtensionUpdateProperties();
-                }
-                return Properties.Settings;
+                _flattenedProperties ??= new MachineExtensionUpdateProperties();
+                return _flattenedProperties.Settings;
             }
         }
 
@@ -160,11 +199,8 @@ namespace Azure.ResourceManager.HybridCompute.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MachineExtensionUpdateProperties();
-                }
-                return Properties.ProtectedSettings;
+                _flattenedProperties ??= new MachineExtensionUpdateProperties();
+                return _flattenedProperties.ProtectedSettings;
             }
         }
     }

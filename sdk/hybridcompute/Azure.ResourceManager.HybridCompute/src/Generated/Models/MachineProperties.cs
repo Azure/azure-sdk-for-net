@@ -18,6 +18,10 @@ namespace Azure.ResourceManager.HybridCompute.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private StorageProfile _flattenedStorageProfile;
+        private bool _hasFlattenedStorageProfile;
+        private HybridComputeNetworkProfile _flattenedNetworkProfile;
+        private bool _hasFlattenedNetworkProfile;
 
         /// <summary> Initializes a new instance of <see cref="MachineProperties"/>. </summary>
         public MachineProperties()
@@ -128,7 +132,22 @@ namespace Azure.ResourceManager.HybridCompute.Models
 
         /// <summary> Information about the machine's storage. </summary>
         [WirePath("storageProfile")]
-        internal StorageProfile StorageProfile { get; }
+        internal StorageProfile StorageProfile
+        {
+            get
+            {
+                if (_hasFlattenedStorageProfile || _flattenedStorageProfile is not null && _flattenedStorageProfile.Disks is not null && Optional.IsCollectionDefined(_flattenedStorageProfile.Disks))
+                {
+                    return _flattenedStorageProfile;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedStorageProfile = value;
+                _hasFlattenedStorageProfile = value is not null;
+            }
+        }
 
         /// <summary> Information about the machine's firmware. </summary>
         [WirePath("firmwareProfile")]
@@ -260,7 +279,22 @@ namespace Azure.ResourceManager.HybridCompute.Models
 
         /// <summary> Information about the network the machine is on. </summary>
         [WirePath("networkProfile")]
-        internal HybridComputeNetworkProfile NetworkProfile { get; }
+        internal HybridComputeNetworkProfile NetworkProfile
+        {
+            get
+            {
+                if (_hasFlattenedNetworkProfile || _flattenedNetworkProfile is not null && _flattenedNetworkProfile.NetworkInterfaces is not null && Optional.IsCollectionDefined(_flattenedNetworkProfile.NetworkInterfaces))
+                {
+                    return _flattenedNetworkProfile;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedNetworkProfile = value;
+                _hasFlattenedNetworkProfile = value is not null;
+            }
+        }
 
         /// <summary> The disks on the machine. </summary>
         [WirePath("storageProfile.disks")]
@@ -268,7 +302,8 @@ namespace Azure.ResourceManager.HybridCompute.Models
         {
             get
             {
-                return StorageProfile is null ? default : StorageProfile.Disks;
+                _flattenedStorageProfile ??= new StorageProfile();
+                return _flattenedStorageProfile.Disks;
             }
         }
 
@@ -288,7 +323,8 @@ namespace Azure.ResourceManager.HybridCompute.Models
         {
             get
             {
-                return NetworkProfile is null ? default : NetworkProfile.NetworkInterfaces;
+                _flattenedNetworkProfile ??= new HybridComputeNetworkProfile();
+                return _flattenedNetworkProfile.NetworkInterfaces;
             }
         }
     }

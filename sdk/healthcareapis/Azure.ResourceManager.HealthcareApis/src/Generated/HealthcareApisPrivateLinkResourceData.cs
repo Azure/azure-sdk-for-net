@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.HealthcareApis
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private HealthcareApisPrivateLinkResourceProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="HealthcareApisPrivateLinkResourceData"/>. </summary>
         public HealthcareApisPrivateLinkResourceData()
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.HealthcareApis
         }
 
         /// <summary> The resource-specific properties for this resource. </summary>
-        internal HealthcareApisPrivateLinkResourceProperties Properties { get; set; }
+        internal HealthcareApisPrivateLinkResourceProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.RequiredMembers is not null && Optional.IsCollectionDefined(_flattenedProperties.RequiredMembers) || _flattenedProperties.RequiredZoneNames is not null && Optional.IsCollectionDefined(_flattenedProperties.RequiredZoneNames)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The private link resource group id. </summary>
         public string GroupId
@@ -54,11 +71,8 @@ namespace Azure.ResourceManager.HealthcareApis
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new HealthcareApisPrivateLinkResourceProperties();
-                }
-                return Properties.RequiredMembers;
+                _flattenedProperties ??= new HealthcareApisPrivateLinkResourceProperties();
+                return _flattenedProperties.RequiredMembers;
             }
         }
 
@@ -67,11 +81,8 @@ namespace Azure.ResourceManager.HealthcareApis
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new HealthcareApisPrivateLinkResourceProperties();
-                }
-                return Properties.RequiredZoneNames;
+                _flattenedProperties ??= new HealthcareApisPrivateLinkResourceProperties();
+                return _flattenedProperties.RequiredZoneNames;
             }
         }
     }

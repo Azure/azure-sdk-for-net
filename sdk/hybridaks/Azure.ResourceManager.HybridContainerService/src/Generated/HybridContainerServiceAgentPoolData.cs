@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.HybridContainerService
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AgentPoolProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="HybridContainerServiceAgentPoolData"/>. </summary>
         public HybridContainerServiceAgentPoolData()
@@ -40,7 +42,22 @@ namespace Azure.ResourceManager.HybridContainerService
         }
 
         /// <summary> The resource-specific properties for this resource. </summary>
-        internal AgentPoolProperties Properties { get; set; }
+        internal AgentPoolProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.NodeLabels is not null && Optional.IsCollectionDefined(_flattenedProperties.NodeLabels) || _flattenedProperties.NodeTaints is not null && Optional.IsCollectionDefined(_flattenedProperties.NodeTaints)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Extended location pointing to the underlying infrastructure. </summary>
         public HybridContainerServiceExtendedLocation ExtendedLocation { get; set; }
@@ -54,6 +71,10 @@ namespace Azure.ResourceManager.HybridContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AgentPoolProperties();
@@ -71,6 +92,10 @@ namespace Azure.ResourceManager.HybridContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AgentPoolProperties();
@@ -84,11 +109,8 @@ namespace Azure.ResourceManager.HybridContainerService
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AgentPoolProperties();
-                }
-                return Properties.NodeLabels;
+                _flattenedProperties ??= new AgentPoolProperties();
+                return _flattenedProperties.NodeLabels;
             }
         }
 
@@ -97,11 +119,8 @@ namespace Azure.ResourceManager.HybridContainerService
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AgentPoolProperties();
-                }
-                return Properties.NodeTaints;
+                _flattenedProperties ??= new AgentPoolProperties();
+                return _flattenedProperties.NodeTaints;
             }
         }
 
@@ -114,6 +133,10 @@ namespace Azure.ResourceManager.HybridContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AgentPoolProperties();
@@ -131,6 +154,10 @@ namespace Azure.ResourceManager.HybridContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AgentPoolProperties();
@@ -148,6 +175,10 @@ namespace Azure.ResourceManager.HybridContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AgentPoolProperties();
@@ -165,6 +196,10 @@ namespace Azure.ResourceManager.HybridContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AgentPoolProperties();
@@ -182,6 +217,10 @@ namespace Azure.ResourceManager.HybridContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AgentPoolProperties();
@@ -199,6 +238,10 @@ namespace Azure.ResourceManager.HybridContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AgentPoolProperties();
@@ -225,6 +268,10 @@ namespace Azure.ResourceManager.HybridContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AgentPoolProperties();
@@ -251,6 +298,10 @@ namespace Azure.ResourceManager.HybridContainerService
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AgentPoolProperties();
