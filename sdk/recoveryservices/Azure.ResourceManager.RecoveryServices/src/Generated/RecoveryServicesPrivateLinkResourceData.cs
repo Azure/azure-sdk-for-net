@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.RecoveryServices
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private RecoveryServicesPrivateLinkResourceProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="RecoveryServicesPrivateLinkResourceData"/>. </summary>
         internal RecoveryServicesPrivateLinkResourceData()
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.RecoveryServices
         }
 
         /// <summary> Resource properties. </summary>
-        internal RecoveryServicesPrivateLinkResourceProperties Properties { get; }
+        internal RecoveryServicesPrivateLinkResourceProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.RequiredMembers is not null && Optional.IsCollectionDefined(_flattenedProperties.RequiredMembers) || _flattenedProperties.RequiredZoneNames is not null && Optional.IsCollectionDefined(_flattenedProperties.RequiredZoneNames)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> e.g. f9ad6492-33d4-4690-9999-6bfd52a0d081 (Backup) or f9ad6492-33d4-4690-9999-6bfd52a0d082 (SiteRecovery). </summary>
         public string GroupId
@@ -54,7 +71,8 @@ namespace Azure.ResourceManager.RecoveryServices
         {
             get
             {
-                return Properties is null ? default : Properties.RequiredMembers;
+                _flattenedProperties ??= new RecoveryServicesPrivateLinkResourceProperties();
+                return _flattenedProperties.RequiredMembers;
             }
         }
 
@@ -63,7 +81,8 @@ namespace Azure.ResourceManager.RecoveryServices
         {
             get
             {
-                return Properties is null ? default : Properties.RequiredZoneNames;
+                _flattenedProperties ??= new RecoveryServicesPrivateLinkResourceProperties();
+                return _flattenedProperties.RequiredZoneNames;
             }
         }
     }

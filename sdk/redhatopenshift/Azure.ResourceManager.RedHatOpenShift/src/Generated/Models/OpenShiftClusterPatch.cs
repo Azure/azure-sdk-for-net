@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private OpenShiftClusterProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="OpenShiftClusterPatch"/>. </summary>
         public OpenShiftClusterPatch()
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
         public IDictionary<string, string> Tags { get; }
 
         /// <summary> The cluster properties. </summary>
-        internal OpenShiftClusterProperties Properties { get; set; }
+        internal OpenShiftClusterProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.WorkerProfiles is not null && Optional.IsCollectionDefined(_flattenedProperties.WorkerProfiles) || _flattenedProperties.WorkerProfilesStatus is not null && Optional.IsCollectionDefined(_flattenedProperties.WorkerProfilesStatus) || _flattenedProperties.IngressProfiles is not null && Optional.IsCollectionDefined(_flattenedProperties.IngressProfiles)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Identity stores information about the cluster MSI(s) in a workload identity cluster. </summary>
         public ManagedServiceIdentity Identity { get; set; }
@@ -55,6 +72,10 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new OpenShiftClusterProperties();
@@ -72,6 +93,10 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new OpenShiftClusterProperties();
@@ -89,6 +114,10 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new OpenShiftClusterProperties();
@@ -106,6 +135,10 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new OpenShiftClusterProperties();
@@ -123,6 +156,10 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new OpenShiftClusterProperties();
@@ -140,6 +177,10 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new OpenShiftClusterProperties();
@@ -153,11 +194,8 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new OpenShiftClusterProperties();
-                }
-                return Properties.WorkerProfiles;
+                _flattenedProperties ??= new OpenShiftClusterProperties();
+                return _flattenedProperties.WorkerProfiles;
             }
         }
 
@@ -166,11 +204,8 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new OpenShiftClusterProperties();
-                }
-                return Properties.WorkerProfilesStatus;
+                _flattenedProperties ??= new OpenShiftClusterProperties();
+                return _flattenedProperties.WorkerProfilesStatus;
             }
         }
 
@@ -183,6 +218,10 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new OpenShiftClusterProperties();
@@ -196,11 +235,8 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new OpenShiftClusterProperties();
-                }
-                return Properties.IngressProfiles;
+                _flattenedProperties ??= new OpenShiftClusterProperties();
+                return _flattenedProperties.IngressProfiles;
             }
         }
 

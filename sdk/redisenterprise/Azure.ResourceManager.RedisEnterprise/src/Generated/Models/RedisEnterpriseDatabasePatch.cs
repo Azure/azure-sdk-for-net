@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.RedisEnterprise.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DatabaseUpdateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="RedisEnterpriseDatabasePatch"/>. </summary>
         public RedisEnterpriseDatabasePatch()
@@ -33,7 +35,22 @@ namespace Azure.ResourceManager.RedisEnterprise.Models
 
         /// <summary> Properties of the database. </summary>
         [WirePath("properties")]
-        internal DatabaseUpdateProperties Properties { get; set; }
+        internal DatabaseUpdateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Modules is not null && Optional.IsCollectionDefined(_flattenedProperties.Modules))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Specifies whether redis clients can connect using TLS-encrypted or plaintext redis protocols. Default is TLS-encrypted. </summary>
         [WirePath("properties.clientProtocol")]
@@ -45,6 +62,10 @@ namespace Azure.ResourceManager.RedisEnterprise.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseUpdateProperties();
@@ -63,6 +84,10 @@ namespace Azure.ResourceManager.RedisEnterprise.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseUpdateProperties();
@@ -101,6 +126,10 @@ namespace Azure.ResourceManager.RedisEnterprise.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseUpdateProperties();
@@ -119,6 +148,10 @@ namespace Azure.ResourceManager.RedisEnterprise.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseUpdateProperties();
@@ -137,6 +170,10 @@ namespace Azure.ResourceManager.RedisEnterprise.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseUpdateProperties();
@@ -151,11 +188,8 @@ namespace Azure.ResourceManager.RedisEnterprise.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DatabaseUpdateProperties();
-                }
-                return Properties.Modules;
+                _flattenedProperties ??= new DatabaseUpdateProperties();
+                return _flattenedProperties.Modules;
             }
         }
 
@@ -169,6 +203,10 @@ namespace Azure.ResourceManager.RedisEnterprise.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseUpdateProperties();
@@ -197,6 +235,10 @@ namespace Azure.ResourceManager.RedisEnterprise.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseUpdateProperties();
@@ -215,6 +257,10 @@ namespace Azure.ResourceManager.RedisEnterprise.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseUpdateProperties();
@@ -233,6 +279,10 @@ namespace Azure.ResourceManager.RedisEnterprise.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseUpdateProperties();

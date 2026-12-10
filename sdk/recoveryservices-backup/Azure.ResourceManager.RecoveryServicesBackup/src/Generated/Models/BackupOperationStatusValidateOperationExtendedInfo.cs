@@ -7,12 +7,16 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.RecoveryServicesBackup;
 
 namespace Azure.ResourceManager.RecoveryServicesBackup.Models
 {
     /// <summary> Operation status extended info for ValidateOperation action. </summary>
     public partial class BackupOperationStatusValidateOperationExtendedInfo : BackupOperationStatusExtendedInfo
     {
+        private ValidateOperationResult _flattenedValidateOperationResponse;
+        private bool _hasFlattenedValidateOperationResponse;
+
         /// <summary> Initializes a new instance of <see cref="BackupOperationStatusValidateOperationExtendedInfo"/>. </summary>
         internal BackupOperationStatusValidateOperationExtendedInfo() : base("OperationStatusValidateOperationExtendedInfo")
         {
@@ -28,14 +32,30 @@ namespace Azure.ResourceManager.RecoveryServicesBackup.Models
         }
 
         /// <summary> Gets the validation operation response. </summary>
-        internal ValidateOperationResult ValidateOperationResponse { get; }
+        internal ValidateOperationResult ValidateOperationResponse
+        {
+            get
+            {
+                if (_hasFlattenedValidateOperationResponse || _flattenedValidateOperationResponse is not null && _flattenedValidateOperationResponse.ValidationResults is not null && Optional.IsCollectionDefined(_flattenedValidateOperationResponse.ValidationResults))
+                {
+                    return _flattenedValidateOperationResponse;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedValidateOperationResponse = value;
+                _hasFlattenedValidateOperationResponse = value is not null;
+            }
+        }
 
         /// <summary> Gets the validation result. </summary>
         public IList<BackupErrorDetail> ValidateOperationResponseValidationResults
         {
             get
             {
-                return ValidateOperationResponse is null ? default : ValidateOperationResponse.ValidationResults;
+                _flattenedValidateOperationResponse ??= new ValidateOperationResult();
+                return _flattenedValidateOperationResponse.ValidationResults;
             }
         }
     }

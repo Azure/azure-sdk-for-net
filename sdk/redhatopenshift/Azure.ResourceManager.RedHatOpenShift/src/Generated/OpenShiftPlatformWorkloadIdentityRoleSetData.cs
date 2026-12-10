@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.RedHatOpenShift
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private PlatformWorkloadIdentityRoleSetProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="OpenShiftPlatformWorkloadIdentityRoleSetData"/>. </summary>
         internal OpenShiftPlatformWorkloadIdentityRoleSetData()
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.RedHatOpenShift
         }
 
         /// <summary> The properties for the PlatformWorkloadIdentityRoleSet resource. </summary>
-        internal PlatformWorkloadIdentityRoleSetProperties Properties { get; }
+        internal PlatformWorkloadIdentityRoleSetProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.PlatformWorkloadIdentityRoles is not null && Optional.IsCollectionDefined(_flattenedProperties.PlatformWorkloadIdentityRoles))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> OpenShiftVersion represents the version associated with this set of roles. </summary>
         public string OpenShiftVersion
@@ -54,7 +71,8 @@ namespace Azure.ResourceManager.RedHatOpenShift
         {
             get
             {
-                return Properties is null ? default : Properties.PlatformWorkloadIdentityRoles;
+                _flattenedProperties ??= new PlatformWorkloadIdentityRoleSetProperties();
+                return _flattenedProperties.PlatformWorkloadIdentityRoles;
             }
         }
     }
