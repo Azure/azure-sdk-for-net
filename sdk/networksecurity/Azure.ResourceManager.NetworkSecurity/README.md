@@ -34,13 +34,12 @@ Key concepts of the Microsoft Azure SDK for .NET can be found [here](https://azu
 
 ### Updating a fabric with a Content Safety connection
 
-A fabric read returns the Content Safety endpoint but never its API key. Before passing read-back
-`AgentFabricData` to `CreateOrUpdate` for an unrelated change, set
-`data.Properties.ContentInspectionProfile` to `null` to omit the profile, or to a new
-`ContentInspectionProfile()` to send an empty profile. The service contract defines both forms
-as preserving the existing connection. Sending the read-back endpoint-only profile is not a
-valid connection update: every nonempty profile requires both `Endpoint` and `ApiKey`, even
-when the endpoint is unchanged. To rotate the key or replace the endpoint, supply both values.
+A fabric read returns the Content Safety endpoint but never its API key. When passing read-back
+`AgentFabricData` to `CreateOrUpdate` for an unrelated change, keeping the unchanged `Endpoint`
+with `ApiKey` omitted preserves the saved connection. Omitting `ContentInspectionProfile` by
+setting it to `null`, or sending an empty `new ContentInspectionProfile()`, also preserves the
+connection. Changing `Endpoint` without `ApiKey`, or supplying an empty `ApiKey`, is rejected.
+To rotate the key or change the endpoint, supply both `Endpoint` and a nonempty `ApiKey`.
 
 ## Documentation
 
