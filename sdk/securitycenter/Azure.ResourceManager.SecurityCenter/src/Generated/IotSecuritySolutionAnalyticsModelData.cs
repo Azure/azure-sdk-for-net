@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.SecurityCenter
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private IoTSecuritySolutionAnalyticsModelProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="IotSecuritySolutionAnalyticsModelData"/>. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -33,7 +35,22 @@ namespace Azure.ResourceManager.SecurityCenter
         }
 
         /// <summary> Security Solution  Aggregated Alert data. </summary>
-        internal IoTSecuritySolutionAnalyticsModelProperties Properties { get; set; }
+        internal IoTSecuritySolutionAnalyticsModelProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.DevicesMetrics is not null && Optional.IsCollectionDefined(_flattenedProperties.DevicesMetrics) || _flattenedProperties.TopAlertedDevices is not null && Optional.IsCollectionDefined(_flattenedProperties.TopAlertedDevices) || _flattenedProperties.MostPrevalentDeviceAlerts is not null && Optional.IsCollectionDefined(_flattenedProperties.MostPrevalentDeviceAlerts) || _flattenedProperties.MostPrevalentDeviceRecommendations is not null && Optional.IsCollectionDefined(_flattenedProperties.MostPrevalentDeviceRecommendations)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Security analytics of your IoT Security solution. </summary>
         public IotSeverityMetrics Metrics
@@ -58,11 +75,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new IoTSecuritySolutionAnalyticsModelProperties();
-                }
-                return Properties.DevicesMetrics;
+                _flattenedProperties ??= new IoTSecuritySolutionAnalyticsModelProperties();
+                return _flattenedProperties.DevicesMetrics;
             }
         }
 
@@ -71,11 +85,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new IoTSecuritySolutionAnalyticsModelProperties();
-                }
-                return Properties.TopAlertedDevices;
+                _flattenedProperties ??= new IoTSecuritySolutionAnalyticsModelProperties();
+                return _flattenedProperties.TopAlertedDevices;
             }
         }
 
@@ -84,11 +95,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new IoTSecuritySolutionAnalyticsModelProperties();
-                }
-                return Properties.MostPrevalentDeviceAlerts;
+                _flattenedProperties ??= new IoTSecuritySolutionAnalyticsModelProperties();
+                return _flattenedProperties.MostPrevalentDeviceAlerts;
             }
         }
 
@@ -97,11 +105,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new IoTSecuritySolutionAnalyticsModelProperties();
-                }
-                return Properties.MostPrevalentDeviceRecommendations;
+                _flattenedProperties ??= new IoTSecuritySolutionAnalyticsModelProperties();
+                return _flattenedProperties.MostPrevalentDeviceRecommendations;
             }
         }
     }

@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.SecurityCenter.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private SuppressionAlertsScope _flattenedSuppressionAlertsScope;
+        private bool _hasFlattenedSuppressionAlertsScope;
 
         /// <summary> Initializes a new instance of <see cref="AlertsSuppressionRuleProperties"/>. </summary>
         /// <param name="alertType"> Type of the alert to automatically suppress. For all alert types, use '*'. </param>
@@ -72,18 +74,30 @@ namespace Azure.ResourceManager.SecurityCenter.Models
         public string Comment { get; set; }
 
         /// <summary> The suppression conditions. </summary>
-        internal SuppressionAlertsScope SuppressionAlertsScope { get; set; }
+        internal SuppressionAlertsScope SuppressionAlertsScope
+        {
+            get
+            {
+                if (_hasFlattenedSuppressionAlertsScope || _flattenedSuppressionAlertsScope is not null && _flattenedSuppressionAlertsScope.SuppressionAlertsScopeAllOf is not null && Optional.IsCollectionDefined(_flattenedSuppressionAlertsScope.SuppressionAlertsScopeAllOf))
+                {
+                    return _flattenedSuppressionAlertsScope;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedSuppressionAlertsScope = value;
+                _hasFlattenedSuppressionAlertsScope = value is not null;
+            }
+        }
 
         /// <summary> All the conditions inside need to be true in order to suppress the alert. </summary>
         public IList<SuppressionAlertsScopeElement> SuppressionAlertsScopeAllOf
         {
             get
             {
-                if (SuppressionAlertsScope is null)
-                {
-                    SuppressionAlertsScope = new SuppressionAlertsScope();
-                }
-                return SuppressionAlertsScope.SuppressionAlertsScopeAllOf;
+                _flattenedSuppressionAlertsScope ??= new SuppressionAlertsScope();
+                return _flattenedSuppressionAlertsScope.SuppressionAlertsScopeAllOf;
             }
         }
     }

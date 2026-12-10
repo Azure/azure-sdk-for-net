@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.SecurityCenter
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AutomationProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SecurityAutomationData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -46,7 +48,22 @@ namespace Azure.ResourceManager.SecurityCenter
         }
 
         /// <summary> Security automation data. </summary>
-        internal AutomationProperties Properties { get; set; }
+        internal AutomationProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Scopes is not null && Optional.IsCollectionDefined(_flattenedProperties.Scopes) || _flattenedProperties.Sources is not null && Optional.IsCollectionDefined(_flattenedProperties.Sources) || _flattenedProperties.Actions is not null && Optional.IsCollectionDefined(_flattenedProperties.Actions)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Kind of the resource. </summary>
         public string Kind { get; set; }
@@ -63,6 +80,10 @@ namespace Azure.ResourceManager.SecurityCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AutomationProperties();
@@ -80,6 +101,10 @@ namespace Azure.ResourceManager.SecurityCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new AutomationProperties();
@@ -93,11 +118,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AutomationProperties();
-                }
-                return Properties.Scopes;
+                _flattenedProperties ??= new AutomationProperties();
+                return _flattenedProperties.Scopes;
             }
         }
 
@@ -106,11 +128,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AutomationProperties();
-                }
-                return Properties.Sources;
+                _flattenedProperties ??= new AutomationProperties();
+                return _flattenedProperties.Sources;
             }
         }
 
@@ -119,11 +138,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new AutomationProperties();
-                }
-                return Properties.Actions;
+                _flattenedProperties ??= new AutomationProperties();
+                return _flattenedProperties.Actions;
             }
         }
     }

@@ -17,6 +17,9 @@ namespace Azure.ResourceManager.SecurityInsights.Models
     /// <summary> Threat intelligence indicator entity. </summary>
     public partial class SecurityInsightsThreatIntelligenceIndicatorData : SecurityInsightsThreatIntelligenceIndicatorBaseData
     {
+        private ThreatIntelligenceIndicatorProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="SecurityInsightsThreatIntelligenceIndicatorData"/>. </summary>
         public SecurityInsightsThreatIntelligenceIndicatorData() : base(ThreatIntelligenceResourceInnerKind.Indicator)
         {
@@ -38,7 +41,22 @@ namespace Azure.ResourceManager.SecurityInsights.Models
 
         /// <summary> Threat Intelligence Entity properties. </summary>
         [WirePath("properties")]
-        internal ThreatIntelligenceIndicatorProperties Properties { get; set; }
+        internal ThreatIntelligenceIndicatorProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.AdditionalData is not null && Optional.IsCollectionDefined(_flattenedProperties.AdditionalData) || _flattenedProperties.ThreatIntelligenceTags is not null && Optional.IsCollectionDefined(_flattenedProperties.ThreatIntelligenceTags) || _flattenedProperties.IndicatorTypes is not null && Optional.IsCollectionDefined(_flattenedProperties.IndicatorTypes) || _flattenedProperties.KillChainPhases is not null && Optional.IsCollectionDefined(_flattenedProperties.KillChainPhases) || _flattenedProperties.ParsedPattern is not null && Optional.IsCollectionDefined(_flattenedProperties.ParsedPattern) || _flattenedProperties.ExternalReferences is not null && Optional.IsCollectionDefined(_flattenedProperties.ExternalReferences) || _flattenedProperties.GranularMarkings is not null && Optional.IsCollectionDefined(_flattenedProperties.GranularMarkings) || _flattenedProperties.Labels is not null && Optional.IsCollectionDefined(_flattenedProperties.Labels) || _flattenedProperties.ObjectMarkingRefs is not null && Optional.IsCollectionDefined(_flattenedProperties.ObjectMarkingRefs) || _flattenedProperties.ThreatTypes is not null && Optional.IsCollectionDefined(_flattenedProperties.ThreatTypes) || _flattenedProperties.Extensions is not null && Optional.IsCollectionDefined(_flattenedProperties.Extensions)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A bag of custom fields that should be part of the entity and will be presented to the user. </summary>
         [WirePath("properties.additionalData")]
@@ -46,11 +64,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ThreatIntelligenceIndicatorProperties();
-                }
-                return Properties.AdditionalData;
+                _flattenedProperties ??= new ThreatIntelligenceIndicatorProperties();
+                return _flattenedProperties.AdditionalData;
             }
         }
 
@@ -70,11 +85,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ThreatIntelligenceIndicatorProperties();
-                }
-                return Properties.ThreatIntelligenceTags;
+                _flattenedProperties ??= new ThreatIntelligenceIndicatorProperties();
+                return _flattenedProperties.ThreatIntelligenceTags;
             }
         }
 
@@ -88,6 +100,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ThreatIntelligenceIndicatorProperties();
@@ -106,6 +122,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ThreatIntelligenceIndicatorProperties();
@@ -124,6 +144,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ThreatIntelligenceIndicatorProperties();
@@ -142,6 +166,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ThreatIntelligenceIndicatorProperties();
@@ -156,11 +184,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ThreatIntelligenceIndicatorProperties();
-                }
-                return Properties.IndicatorTypes;
+                _flattenedProperties ??= new ThreatIntelligenceIndicatorProperties();
+                return _flattenedProperties.IndicatorTypes;
             }
         }
 
@@ -174,6 +199,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ThreatIntelligenceIndicatorProperties();
@@ -192,6 +221,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ThreatIntelligenceIndicatorProperties();
@@ -210,6 +243,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ThreatIntelligenceIndicatorProperties();
@@ -224,11 +261,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ThreatIntelligenceIndicatorProperties();
-                }
-                return Properties.KillChainPhases;
+                _flattenedProperties ??= new ThreatIntelligenceIndicatorProperties();
+                return _flattenedProperties.KillChainPhases;
             }
         }
 
@@ -238,11 +272,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ThreatIntelligenceIndicatorProperties();
-                }
-                return Properties.ParsedPattern;
+                _flattenedProperties ??= new ThreatIntelligenceIndicatorProperties();
+                return _flattenedProperties.ParsedPattern;
             }
         }
 
@@ -256,6 +287,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ThreatIntelligenceIndicatorProperties();
@@ -274,6 +309,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ThreatIntelligenceIndicatorProperties();
@@ -292,6 +331,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ThreatIntelligenceIndicatorProperties();
@@ -310,6 +353,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ThreatIntelligenceIndicatorProperties();
@@ -324,11 +371,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ThreatIntelligenceIndicatorProperties();
-                }
-                return Properties.ExternalReferences;
+                _flattenedProperties ??= new ThreatIntelligenceIndicatorProperties();
+                return _flattenedProperties.ExternalReferences;
             }
         }
 
@@ -338,11 +382,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ThreatIntelligenceIndicatorProperties();
-                }
-                return Properties.GranularMarkings;
+                _flattenedProperties ??= new ThreatIntelligenceIndicatorProperties();
+                return _flattenedProperties.GranularMarkings;
             }
         }
 
@@ -352,11 +393,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ThreatIntelligenceIndicatorProperties();
-                }
-                return Properties.Labels;
+                _flattenedProperties ??= new ThreatIntelligenceIndicatorProperties();
+                return _flattenedProperties.Labels;
             }
         }
 
@@ -370,6 +408,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ThreatIntelligenceIndicatorProperties();
@@ -388,6 +430,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ThreatIntelligenceIndicatorProperties();
@@ -402,11 +448,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ThreatIntelligenceIndicatorProperties();
-                }
-                return Properties.ObjectMarkingRefs;
+                _flattenedProperties ??= new ThreatIntelligenceIndicatorProperties();
+                return _flattenedProperties.ObjectMarkingRefs;
             }
         }
 
@@ -420,6 +463,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ThreatIntelligenceIndicatorProperties();
@@ -434,11 +481,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ThreatIntelligenceIndicatorProperties();
-                }
-                return Properties.ThreatTypes;
+                _flattenedProperties ??= new ThreatIntelligenceIndicatorProperties();
+                return _flattenedProperties.ThreatTypes;
             }
         }
 
@@ -452,6 +496,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ThreatIntelligenceIndicatorProperties();
@@ -470,6 +518,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ThreatIntelligenceIndicatorProperties();
@@ -488,6 +540,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ThreatIntelligenceIndicatorProperties();
@@ -506,6 +562,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ThreatIntelligenceIndicatorProperties();
@@ -520,11 +580,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ThreatIntelligenceIndicatorProperties();
-                }
-                return Properties.Extensions;
+                _flattenedProperties ??= new ThreatIntelligenceIndicatorProperties();
+                return _flattenedProperties.Extensions;
             }
         }
     }

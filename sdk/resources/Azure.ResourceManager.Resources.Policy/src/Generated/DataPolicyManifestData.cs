@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Resources.Policy
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DataPolicyManifestProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="DataPolicyManifestData"/>. </summary>
         internal DataPolicyManifestData()
@@ -38,14 +40,30 @@ namespace Azure.ResourceManager.Resources.Policy
         }
 
         /// <summary> The resource-specific properties for this resource. </summary>
-        internal DataPolicyManifestProperties Properties { get; }
+        internal DataPolicyManifestProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Namespaces is not null && Optional.IsCollectionDefined(_flattenedProperties.Namespaces) || _flattenedProperties.ResourceTypeAliases is not null && Optional.IsCollectionDefined(_flattenedProperties.ResourceTypeAliases) || _flattenedProperties.Effects is not null && Optional.IsCollectionDefined(_flattenedProperties.Effects) || _flattenedProperties.FieldValues is not null && Optional.IsCollectionDefined(_flattenedProperties.FieldValues) || _flattenedProperties.Standard is not null && Optional.IsCollectionDefined(_flattenedProperties.Standard) || _flattenedProperties.Custom is not null && Optional.IsCollectionDefined(_flattenedProperties.Custom)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The list of namespaces for the data policy manifest. </summary>
         public IList<string> Namespaces
         {
             get
             {
-                return Properties is null ? default : Properties.Namespaces;
+                _flattenedProperties ??= new DataPolicyManifestProperties();
+                return _flattenedProperties.Namespaces;
             }
         }
 
@@ -72,7 +90,8 @@ namespace Azure.ResourceManager.Resources.Policy
         {
             get
             {
-                return Properties is null ? default : Properties.ResourceTypeAliases;
+                _flattenedProperties ??= new DataPolicyManifestProperties();
+                return _flattenedProperties.ResourceTypeAliases;
             }
         }
 
@@ -81,7 +100,8 @@ namespace Azure.ResourceManager.Resources.Policy
         {
             get
             {
-                return Properties is null ? default : Properties.Effects;
+                _flattenedProperties ??= new DataPolicyManifestProperties();
+                return _flattenedProperties.Effects;
             }
         }
 
@@ -90,7 +110,8 @@ namespace Azure.ResourceManager.Resources.Policy
         {
             get
             {
-                return Properties is null ? default : Properties.FieldValues;
+                _flattenedProperties ??= new DataPolicyManifestProperties();
+                return _flattenedProperties.FieldValues;
             }
         }
 
@@ -99,7 +120,8 @@ namespace Azure.ResourceManager.Resources.Policy
         {
             get
             {
-                return Properties is null ? default : Properties.Standard;
+                _flattenedProperties ??= new DataPolicyManifestProperties();
+                return _flattenedProperties.Standard;
             }
         }
 
@@ -108,7 +130,8 @@ namespace Azure.ResourceManager.Resources.Policy
         {
             get
             {
-                return Properties is null ? default : Properties.Custom;
+                _flattenedProperties ??= new DataPolicyManifestProperties();
+                return _flattenedProperties.Custom;
             }
         }
     }

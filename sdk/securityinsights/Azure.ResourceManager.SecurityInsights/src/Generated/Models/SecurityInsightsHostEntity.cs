@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.SecurityInsights.Models
     /// <summary> Represents a host entity. </summary>
     public partial class SecurityInsightsHostEntity : SecurityInsightsEntity
     {
+        private HostEntityProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="SecurityInsightsHostEntity"/>. </summary>
         public SecurityInsightsHostEntity() : base(SecurityInsightsEntityKind.Host)
         {
@@ -36,7 +39,22 @@ namespace Azure.ResourceManager.SecurityInsights.Models
 
         /// <summary> Host entity properties. </summary>
         [WirePath("properties")]
-        internal HostEntityProperties Properties { get; set; }
+        internal HostEntityProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.AdditionalData is not null && Optional.IsCollectionDefined(_flattenedProperties.AdditionalData))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A bag of custom fields that should be part of the entity and will be presented to the user. </summary>
         [WirePath("properties.additionalData")]
@@ -44,11 +62,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new HostEntityProperties();
-                }
-                return Properties.AdditionalData;
+                _flattenedProperties ??= new HostEntityProperties();
+                return _flattenedProperties.AdditionalData;
             }
         }
 
@@ -142,6 +157,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new HostEntityProperties();

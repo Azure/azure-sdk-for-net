@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.SecurityInsights
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private BookmarkProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SecurityInsightsBookmarkData"/>. </summary>
         public SecurityInsightsBookmarkData()
@@ -42,7 +44,22 @@ namespace Azure.ResourceManager.SecurityInsights
 
         /// <summary> Bookmark properties. </summary>
         [WirePath("properties")]
-        internal BookmarkProperties Properties { get; set; }
+        internal BookmarkProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Labels is not null && Optional.IsCollectionDefined(_flattenedProperties.Labels) || _flattenedProperties.EntityMappings is not null && Optional.IsCollectionDefined(_flattenedProperties.EntityMappings) || _flattenedProperties.Tactics is not null && Optional.IsCollectionDefined(_flattenedProperties.Tactics) || _flattenedProperties.Techniques is not null && Optional.IsCollectionDefined(_flattenedProperties.Techniques)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Etag of the azure resource. </summary>
         [WirePath("etag")]
@@ -58,6 +75,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BookmarkProperties();
@@ -76,6 +97,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BookmarkProperties();
@@ -94,6 +119,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BookmarkProperties();
@@ -108,11 +137,8 @@ namespace Azure.ResourceManager.SecurityInsights
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new BookmarkProperties();
-                }
-                return Properties.Labels;
+                _flattenedProperties ??= new BookmarkProperties();
+                return _flattenedProperties.Labels;
             }
         }
 
@@ -126,6 +152,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BookmarkProperties();
@@ -144,6 +174,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BookmarkProperties();
@@ -162,6 +196,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BookmarkProperties();
@@ -180,6 +218,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BookmarkProperties();
@@ -198,6 +240,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BookmarkProperties();
@@ -216,6 +262,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BookmarkProperties();
@@ -234,6 +284,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BookmarkProperties();
@@ -252,6 +306,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BookmarkProperties();
@@ -270,6 +328,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BookmarkProperties();
@@ -284,11 +346,8 @@ namespace Azure.ResourceManager.SecurityInsights
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new BookmarkProperties();
-                }
-                return Properties.EntityMappings;
+                _flattenedProperties ??= new BookmarkProperties();
+                return _flattenedProperties.EntityMappings;
             }
         }
 
@@ -298,11 +357,8 @@ namespace Azure.ResourceManager.SecurityInsights
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new BookmarkProperties();
-                }
-                return Properties.Tactics;
+                _flattenedProperties ??= new BookmarkProperties();
+                return _flattenedProperties.Tactics;
             }
         }
 
@@ -312,11 +368,8 @@ namespace Azure.ResourceManager.SecurityInsights
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new BookmarkProperties();
-                }
-                return Properties.Techniques;
+                _flattenedProperties ??= new BookmarkProperties();
+                return _flattenedProperties.Techniques;
             }
         }
     }

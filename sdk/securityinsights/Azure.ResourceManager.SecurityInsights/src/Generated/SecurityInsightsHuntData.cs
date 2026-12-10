@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.SecurityInsights
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private HuntProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SecurityInsightsHuntData"/>. </summary>
         public SecurityInsightsHuntData()
@@ -42,7 +44,22 @@ namespace Azure.ResourceManager.SecurityInsights
 
         /// <summary> Hunt properties. </summary>
         [WirePath("properties")]
-        internal HuntProperties Properties { get; set; }
+        internal HuntProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.AttackTactics is not null && Optional.IsCollectionDefined(_flattenedProperties.AttackTactics) || _flattenedProperties.AttackTechniques is not null && Optional.IsCollectionDefined(_flattenedProperties.AttackTechniques) || _flattenedProperties.Labels is not null && Optional.IsCollectionDefined(_flattenedProperties.Labels)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Etag of the azure resource. </summary>
         [WirePath("etag")]
@@ -58,6 +75,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new HuntProperties();
@@ -76,6 +97,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new HuntProperties();
@@ -94,6 +119,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new HuntProperties();
@@ -112,6 +141,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new HuntProperties();
@@ -126,11 +159,8 @@ namespace Azure.ResourceManager.SecurityInsights
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new HuntProperties();
-                }
-                return Properties.AttackTactics;
+                _flattenedProperties ??= new HuntProperties();
+                return _flattenedProperties.AttackTactics;
             }
         }
 
@@ -140,11 +170,8 @@ namespace Azure.ResourceManager.SecurityInsights
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new HuntProperties();
-                }
-                return Properties.AttackTechniques;
+                _flattenedProperties ??= new HuntProperties();
+                return _flattenedProperties.AttackTechniques;
             }
         }
 
@@ -154,11 +181,8 @@ namespace Azure.ResourceManager.SecurityInsights
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new HuntProperties();
-                }
-                return Properties.Labels;
+                _flattenedProperties ??= new HuntProperties();
+                return _flattenedProperties.Labels;
             }
         }
 
@@ -172,6 +196,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new HuntProperties();

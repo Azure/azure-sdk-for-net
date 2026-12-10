@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.SecurityInsights.Models
     /// <summary> Represents an IoT device entity. </summary>
     public partial class SecurityInsightsIotDeviceEntity : SecurityInsightsEntity
     {
+        private IoTDeviceEntityProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="SecurityInsightsIotDeviceEntity"/>. </summary>
         public SecurityInsightsIotDeviceEntity() : base(SecurityInsightsEntityKind.IotDevice)
         {
@@ -36,7 +39,22 @@ namespace Azure.ResourceManager.SecurityInsights.Models
 
         /// <summary> IoTDevice entity properties. </summary>
         [WirePath("properties")]
-        internal IoTDeviceEntityProperties Properties { get; set; }
+        internal IoTDeviceEntityProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.AdditionalData is not null && Optional.IsCollectionDefined(_flattenedProperties.AdditionalData) || _flattenedProperties.ThreatIntelligence is not null && Optional.IsCollectionDefined(_flattenedProperties.ThreatIntelligence) || _flattenedProperties.Protocols is not null && Optional.IsCollectionDefined(_flattenedProperties.Protocols) || _flattenedProperties.Owners is not null && Optional.IsCollectionDefined(_flattenedProperties.Owners) || _flattenedProperties.NicEntityIds is not null && Optional.IsCollectionDefined(_flattenedProperties.NicEntityIds)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A bag of custom fields that should be part of the entity and will be presented to the user. </summary>
         [WirePath("properties.additionalData")]
@@ -44,11 +62,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new IoTDeviceEntityProperties();
-                }
-                return Properties.AdditionalData;
+                _flattenedProperties ??= new IoTDeviceEntityProperties();
+                return _flattenedProperties.AdditionalData;
             }
         }
 
@@ -218,11 +233,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new IoTDeviceEntityProperties();
-                }
-                return Properties.ThreatIntelligence;
+                _flattenedProperties ??= new IoTDeviceEntityProperties();
+                return _flattenedProperties.ThreatIntelligence;
             }
         }
 
@@ -232,11 +244,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new IoTDeviceEntityProperties();
-                }
-                return Properties.Protocols;
+                _flattenedProperties ??= new IoTDeviceEntityProperties();
+                return _flattenedProperties.Protocols;
             }
         }
 
@@ -246,11 +255,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new IoTDeviceEntityProperties();
-                }
-                return Properties.Owners;
+                _flattenedProperties ??= new IoTDeviceEntityProperties();
+                return _flattenedProperties.Owners;
             }
         }
 
@@ -260,11 +266,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new IoTDeviceEntityProperties();
-                }
-                return Properties.NicEntityIds;
+                _flattenedProperties ??= new IoTDeviceEntityProperties();
+                return _flattenedProperties.NicEntityIds;
             }
         }
 
@@ -318,6 +321,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new IoTDeviceEntityProperties();

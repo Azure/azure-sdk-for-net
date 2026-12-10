@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.ResourceHealth
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private EventProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ResourceHealthEventData"/>. </summary>
         internal ResourceHealthEventData()
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.ResourceHealth
         }
 
         /// <summary> Properties of event. </summary>
-        internal EventProperties Properties { get; }
+        internal EventProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Links is not null && Optional.IsCollectionDefined(_flattenedProperties.Links) || _flattenedProperties.Impact is not null && Optional.IsCollectionDefined(_flattenedProperties.Impact) || _flattenedProperties.Faqs is not null && Optional.IsCollectionDefined(_flattenedProperties.Faqs) || _flattenedProperties.EventTags is not null && Optional.IsCollectionDefined(_flattenedProperties.EventTags)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Type of event. </summary>
         public ResourceHealthEventTypeValue? EventType
@@ -283,7 +300,8 @@ namespace Azure.ResourceManager.ResourceHealth
         {
             get
             {
-                return Properties is null ? default : Properties.EventTags;
+                _flattenedProperties ??= new EventProperties();
+                return _flattenedProperties.EventTags;
             }
         }
 

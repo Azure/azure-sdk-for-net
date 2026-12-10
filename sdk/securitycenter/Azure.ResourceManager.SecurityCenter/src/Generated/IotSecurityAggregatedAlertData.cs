@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.SecurityCenter
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private IoTSecurityAggregatedAlertProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="IotSecurityAggregatedAlertData"/>. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -35,7 +37,22 @@ namespace Azure.ResourceManager.SecurityCenter
         }
 
         /// <summary> IoT Security solution aggregated alert details. </summary>
-        internal IoTSecurityAggregatedAlertProperties Properties { get; set; }
+        internal IoTSecurityAggregatedAlertProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.TopDevicesList is not null && Optional.IsCollectionDefined(_flattenedProperties.TopDevicesList))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Resource tags. </summary>
         public IDictionary<string, string> Tags { get; }
@@ -144,11 +161,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new IoTSecurityAggregatedAlertProperties();
-                }
-                return Properties.TopDevicesList;
+                _flattenedProperties ??= new IoTSecurityAggregatedAlertProperties();
+                return _flattenedProperties.TopDevicesList;
             }
         }
     }

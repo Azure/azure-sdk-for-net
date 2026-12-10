@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.SecurityInsights
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private WatchlistItemProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SecurityInsightsWatchlistItemData"/>. </summary>
         public SecurityInsightsWatchlistItemData()
@@ -42,7 +44,22 @@ namespace Azure.ResourceManager.SecurityInsights
 
         /// <summary> Watchlist Item properties. </summary>
         [WirePath("properties")]
-        internal WatchlistItemProperties Properties { get; set; }
+        internal WatchlistItemProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.ItemsKeyValueDictionary is not null && Optional.IsCollectionDefined(_flattenedProperties.ItemsKeyValueDictionary) || _flattenedProperties.EntityMappingDictionary is not null && Optional.IsCollectionDefined(_flattenedProperties.EntityMappingDictionary)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Etag of the azure resource. </summary>
         [WirePath("etag")]
@@ -58,6 +75,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WatchlistItemProperties();
@@ -76,6 +97,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WatchlistItemProperties();
@@ -94,6 +119,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WatchlistItemProperties();
@@ -112,6 +141,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WatchlistItemProperties();
@@ -130,6 +163,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WatchlistItemProperties();
@@ -148,6 +185,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WatchlistItemProperties();
@@ -166,6 +207,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WatchlistItemProperties();
@@ -184,6 +229,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WatchlistItemProperties();
@@ -198,11 +247,8 @@ namespace Azure.ResourceManager.SecurityInsights
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new WatchlistItemProperties();
-                }
-                return Properties.ItemsKeyValueDictionary;
+                _flattenedProperties ??= new WatchlistItemProperties();
+                return _flattenedProperties.ItemsKeyValueDictionary;
             }
         }
 
@@ -212,11 +258,8 @@ namespace Azure.ResourceManager.SecurityInsights
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new WatchlistItemProperties();
-                }
-                return Properties.EntityMappingDictionary;
+                _flattenedProperties ??= new WatchlistItemProperties();
+                return _flattenedProperties.EntityMappingDictionary;
             }
         }
     }

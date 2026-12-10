@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.SecurityCenter
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DeviceSecurityGroupProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="DeviceSecurityGroupData"/>. </summary>
         public DeviceSecurityGroupData()
@@ -38,18 +40,30 @@ namespace Azure.ResourceManager.SecurityCenter
         }
 
         /// <summary> Device Security group data. </summary>
-        internal DeviceSecurityGroupProperties Properties { get; set; }
+        internal DeviceSecurityGroupProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.ThresholdRules is not null && Optional.IsCollectionDefined(_flattenedProperties.ThresholdRules) || _flattenedProperties.TimeWindowRules is not null && Optional.IsCollectionDefined(_flattenedProperties.TimeWindowRules) || _flattenedProperties.AllowlistRules is not null && Optional.IsCollectionDefined(_flattenedProperties.AllowlistRules) || _flattenedProperties.DenylistRules is not null && Optional.IsCollectionDefined(_flattenedProperties.DenylistRules)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The list of custom alert threshold rules. </summary>
         public IList<ThresholdCustomAlertRule> ThresholdRules
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DeviceSecurityGroupProperties();
-                }
-                return Properties.ThresholdRules;
+                _flattenedProperties ??= new DeviceSecurityGroupProperties();
+                return _flattenedProperties.ThresholdRules;
             }
         }
 
@@ -58,11 +72,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DeviceSecurityGroupProperties();
-                }
-                return Properties.TimeWindowRules;
+                _flattenedProperties ??= new DeviceSecurityGroupProperties();
+                return _flattenedProperties.TimeWindowRules;
             }
         }
 
@@ -71,11 +82,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DeviceSecurityGroupProperties();
-                }
-                return Properties.AllowlistRules;
+                _flattenedProperties ??= new DeviceSecurityGroupProperties();
+                return _flattenedProperties.AllowlistRules;
             }
         }
 
@@ -84,11 +92,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DeviceSecurityGroupProperties();
-                }
-                return Properties.DenylistRules;
+                _flattenedProperties ??= new DeviceSecurityGroupProperties();
+                return _flattenedProperties.DenylistRules;
             }
         }
     }

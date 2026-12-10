@@ -17,6 +17,9 @@ namespace Azure.ResourceManager.SecurityInsights.Models
     /// <summary> Settings with single toggle. </summary>
     public partial class EntityAnalytics : SecurityInsightsSettingData
     {
+        private EntityAnalyticsProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="EntityAnalytics"/>. </summary>
         public EntityAnalytics() : base(SettingKind.EntityAnalytics)
         {
@@ -38,7 +41,22 @@ namespace Azure.ResourceManager.SecurityInsights.Models
 
         /// <summary> EntityAnalytics properties. </summary>
         [WirePath("properties")]
-        internal EntityAnalyticsProperties Properties { get; set; }
+        internal EntityAnalyticsProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.EntityProviders is not null && Optional.IsCollectionDefined(_flattenedProperties.EntityProviders))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The relevant entity providers that are synced. </summary>
         [WirePath("properties.entityProviders")]
@@ -46,11 +64,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new EntityAnalyticsProperties();
-                }
-                return Properties.EntityProviders;
+                _flattenedProperties ??= new EntityAnalyticsProperties();
+                return _flattenedProperties.EntityProviders;
             }
         }
     }

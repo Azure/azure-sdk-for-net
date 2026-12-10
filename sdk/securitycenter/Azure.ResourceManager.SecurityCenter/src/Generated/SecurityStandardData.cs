@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.SecurityCenter
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private SecurityStandardProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SecurityStandardData"/>. </summary>
         public SecurityStandardData()
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.SecurityCenter
         }
 
         /// <summary> Properties of a security standard. </summary>
-        internal SecurityStandardProperties Properties { get; set; }
+        internal SecurityStandardProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Assessments is not null && Optional.IsCollectionDefined(_flattenedProperties.Assessments) || _flattenedProperties.CloudProviders is not null && Optional.IsCollectionDefined(_flattenedProperties.CloudProviders)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Display name of the standard, equivalent to the standardId. </summary>
         public string DisplayName
@@ -49,6 +66,10 @@ namespace Azure.ResourceManager.SecurityCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityStandardProperties();
@@ -75,6 +96,10 @@ namespace Azure.ResourceManager.SecurityCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityStandardProperties();
@@ -88,11 +113,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SecurityStandardProperties();
-                }
-                return Properties.Assessments;
+                _flattenedProperties ??= new SecurityStandardProperties();
+                return _flattenedProperties.Assessments;
             }
         }
 
@@ -101,11 +123,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SecurityStandardProperties();
-                }
-                return Properties.CloudProviders;
+                _flattenedProperties ??= new SecurityStandardProperties();
+                return _flattenedProperties.CloudProviders;
             }
         }
 
@@ -118,6 +137,10 @@ namespace Azure.ResourceManager.SecurityCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityStandardProperties();
@@ -135,6 +158,10 @@ namespace Azure.ResourceManager.SecurityCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityStandardProperties();

@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.SecurityCenter
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private IoTSecuritySolutionProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="IotSecuritySolutionData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.SecurityCenter
         }
 
         /// <summary> Security Solution data. </summary>
-        internal IoTSecuritySolutionProperties Properties { get; set; }
+        internal IoTSecuritySolutionProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Export is not null && Optional.IsCollectionDefined(_flattenedProperties.Export) || _flattenedProperties.DisabledDataSources is not null && Optional.IsCollectionDefined(_flattenedProperties.DisabledDataSources) || _flattenedProperties.IotHubs is not null && Optional.IsCollectionDefined(_flattenedProperties.IotHubs) || _flattenedProperties.AutoDiscoveredResources is not null && Optional.IsCollectionDefined(_flattenedProperties.AutoDiscoveredResources) || _flattenedProperties.RecommendationsConfiguration is not null && Optional.IsCollectionDefined(_flattenedProperties.RecommendationsConfiguration) || _flattenedProperties.AdditionalWorkspaces is not null && Optional.IsCollectionDefined(_flattenedProperties.AdditionalWorkspaces)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Workspace resource ID. </summary>
         public string Workspace
@@ -52,6 +69,10 @@ namespace Azure.ResourceManager.SecurityCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new IoTSecuritySolutionProperties();
@@ -69,6 +90,10 @@ namespace Azure.ResourceManager.SecurityCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new IoTSecuritySolutionProperties();
@@ -86,6 +111,10 @@ namespace Azure.ResourceManager.SecurityCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new IoTSecuritySolutionProperties();
@@ -99,11 +128,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new IoTSecuritySolutionProperties();
-                }
-                return Properties.Export;
+                _flattenedProperties ??= new IoTSecuritySolutionProperties();
+                return _flattenedProperties.Export;
             }
         }
 
@@ -112,11 +138,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new IoTSecuritySolutionProperties();
-                }
-                return Properties.DisabledDataSources;
+                _flattenedProperties ??= new IoTSecuritySolutionProperties();
+                return _flattenedProperties.DisabledDataSources;
             }
         }
 
@@ -125,11 +148,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new IoTSecuritySolutionProperties();
-                }
-                return Properties.IotHubs;
+                _flattenedProperties ??= new IoTSecuritySolutionProperties();
+                return _flattenedProperties.IotHubs;
             }
         }
 
@@ -142,6 +162,10 @@ namespace Azure.ResourceManager.SecurityCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new IoTSecuritySolutionProperties();
@@ -155,11 +179,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new IoTSecuritySolutionProperties();
-                }
-                return Properties.AutoDiscoveredResources;
+                _flattenedProperties ??= new IoTSecuritySolutionProperties();
+                return _flattenedProperties.AutoDiscoveredResources;
             }
         }
 
@@ -168,11 +189,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new IoTSecuritySolutionProperties();
-                }
-                return Properties.RecommendationsConfiguration;
+                _flattenedProperties ??= new IoTSecuritySolutionProperties();
+                return _flattenedProperties.RecommendationsConfiguration;
             }
         }
 
@@ -185,6 +203,10 @@ namespace Azure.ResourceManager.SecurityCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new IoTSecuritySolutionProperties();
@@ -198,11 +220,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new IoTSecuritySolutionProperties();
-                }
-                return Properties.AdditionalWorkspaces;
+                _flattenedProperties ??= new IoTSecuritySolutionProperties();
+                return _flattenedProperties.AdditionalWorkspaces;
             }
         }
     }

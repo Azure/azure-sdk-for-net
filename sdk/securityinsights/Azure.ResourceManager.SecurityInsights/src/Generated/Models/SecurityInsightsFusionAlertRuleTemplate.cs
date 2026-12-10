@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.SecurityInsights.Models
     /// <summary> Represents Fusion alert rule template. </summary>
     public partial class SecurityInsightsFusionAlertRuleTemplate : SecurityInsightsAlertRuleTemplateData
     {
+        private FusionAlertRuleTemplateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="SecurityInsightsFusionAlertRuleTemplate"/>. </summary>
         public SecurityInsightsFusionAlertRuleTemplate() : base(AlertRuleKind.Fusion)
         {
@@ -36,7 +39,22 @@ namespace Azure.ResourceManager.SecurityInsights.Models
 
         /// <summary> Fusion alert rule template properties. </summary>
         [WirePath("properties")]
-        internal FusionAlertRuleTemplateProperties Properties { get; set; }
+        internal FusionAlertRuleTemplateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.RequiredDataConnectors is not null && Optional.IsCollectionDefined(_flattenedProperties.RequiredDataConnectors) || _flattenedProperties.Tactics is not null && Optional.IsCollectionDefined(_flattenedProperties.Tactics) || _flattenedProperties.Techniques is not null && Optional.IsCollectionDefined(_flattenedProperties.Techniques) || _flattenedProperties.SubTechniques is not null && Optional.IsCollectionDefined(_flattenedProperties.SubTechniques) || _flattenedProperties.SourceSettings is not null && Optional.IsCollectionDefined(_flattenedProperties.SourceSettings)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The number of alert rules that were created by this template. </summary>
         [WirePath("properties.alertRulesCreatedByTemplateCount")]
@@ -48,6 +66,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FusionAlertRuleTemplateProperties();
@@ -86,6 +108,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FusionAlertRuleTemplateProperties();
@@ -104,6 +130,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FusionAlertRuleTemplateProperties();
@@ -118,11 +148,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new FusionAlertRuleTemplateProperties();
-                }
-                return Properties.RequiredDataConnectors;
+                _flattenedProperties ??= new FusionAlertRuleTemplateProperties();
+                return _flattenedProperties.RequiredDataConnectors;
             }
         }
 
@@ -136,6 +163,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FusionAlertRuleTemplateProperties();
@@ -154,6 +185,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FusionAlertRuleTemplateProperties();
@@ -168,11 +203,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new FusionAlertRuleTemplateProperties();
-                }
-                return Properties.Tactics;
+                _flattenedProperties ??= new FusionAlertRuleTemplateProperties();
+                return _flattenedProperties.Tactics;
             }
         }
 
@@ -182,11 +214,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new FusionAlertRuleTemplateProperties();
-                }
-                return Properties.Techniques;
+                _flattenedProperties ??= new FusionAlertRuleTemplateProperties();
+                return _flattenedProperties.Techniques;
             }
         }
 
@@ -196,11 +225,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new FusionAlertRuleTemplateProperties();
-                }
-                return Properties.SubTechniques;
+                _flattenedProperties ??= new FusionAlertRuleTemplateProperties();
+                return _flattenedProperties.SubTechniques;
             }
         }
 
@@ -210,11 +236,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new FusionAlertRuleTemplateProperties();
-                }
-                return Properties.SourceSettings;
+                _flattenedProperties ??= new FusionAlertRuleTemplateProperties();
+                return _flattenedProperties.SourceSettings;
             }
         }
     }

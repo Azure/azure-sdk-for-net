@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.SecurityInsights
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private SecurityInsightsContentTemplateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SecurityInsightsTemplateData"/>. </summary>
         public SecurityInsightsTemplateData()
@@ -42,7 +44,22 @@ namespace Azure.ResourceManager.SecurityInsights
 
         /// <summary> template properties. </summary>
         [WirePath("properties")]
-        internal SecurityInsightsContentTemplateProperties Properties { get; set; }
+        internal SecurityInsightsContentTemplateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Providers is not null && Optional.IsCollectionDefined(_flattenedProperties.Providers) || _flattenedProperties.ThreatAnalysisTactics is not null && Optional.IsCollectionDefined(_flattenedProperties.ThreatAnalysisTactics) || _flattenedProperties.ThreatAnalysisTechniques is not null && Optional.IsCollectionDefined(_flattenedProperties.ThreatAnalysisTechniques) || _flattenedProperties.PreviewImages is not null && Optional.IsCollectionDefined(_flattenedProperties.PreviewImages) || _flattenedProperties.PreviewImagesDark is not null && Optional.IsCollectionDefined(_flattenedProperties.PreviewImagesDark) || _flattenedProperties.DependantTemplates is not null && Optional.IsCollectionDefined(_flattenedProperties.DependantTemplates)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Etag of the azure resource. </summary>
         [WirePath("etag")]
@@ -58,6 +75,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityInsightsContentTemplateProperties();
@@ -76,6 +97,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityInsightsContentTemplateProperties();
@@ -94,6 +119,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityInsightsContentTemplateProperties();
@@ -112,6 +141,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityInsightsContentTemplateProperties();
@@ -130,6 +163,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityInsightsContentTemplateProperties();
@@ -148,6 +185,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityInsightsContentTemplateProperties();
@@ -166,6 +207,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityInsightsContentTemplateProperties();
@@ -184,6 +229,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityInsightsContentTemplateProperties();
@@ -202,6 +251,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityInsightsContentTemplateProperties();
@@ -220,6 +273,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityInsightsContentTemplateProperties();
@@ -238,6 +295,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityInsightsContentTemplateProperties();
@@ -252,11 +313,8 @@ namespace Azure.ResourceManager.SecurityInsights
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SecurityInsightsContentTemplateProperties();
-                }
-                return Properties.Providers;
+                _flattenedProperties ??= new SecurityInsightsContentTemplateProperties();
+                return _flattenedProperties.Providers;
             }
         }
 
@@ -270,6 +328,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityInsightsContentTemplateProperties();
@@ -288,6 +350,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityInsightsContentTemplateProperties();
@@ -306,6 +372,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityInsightsContentTemplateProperties();
@@ -324,6 +394,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityInsightsContentTemplateProperties();
@@ -342,6 +416,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityInsightsContentTemplateProperties();
@@ -356,11 +434,8 @@ namespace Azure.ResourceManager.SecurityInsights
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SecurityInsightsContentTemplateProperties();
-                }
-                return Properties.ThreatAnalysisTactics;
+                _flattenedProperties ??= new SecurityInsightsContentTemplateProperties();
+                return _flattenedProperties.ThreatAnalysisTactics;
             }
         }
 
@@ -370,11 +445,8 @@ namespace Azure.ResourceManager.SecurityInsights
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SecurityInsightsContentTemplateProperties();
-                }
-                return Properties.ThreatAnalysisTechniques;
+                _flattenedProperties ??= new SecurityInsightsContentTemplateProperties();
+                return _flattenedProperties.ThreatAnalysisTechniques;
             }
         }
 
@@ -384,11 +456,8 @@ namespace Azure.ResourceManager.SecurityInsights
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SecurityInsightsContentTemplateProperties();
-                }
-                return Properties.PreviewImages;
+                _flattenedProperties ??= new SecurityInsightsContentTemplateProperties();
+                return _flattenedProperties.PreviewImages;
             }
         }
 
@@ -398,11 +467,8 @@ namespace Azure.ResourceManager.SecurityInsights
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SecurityInsightsContentTemplateProperties();
-                }
-                return Properties.PreviewImagesDark;
+                _flattenedProperties ??= new SecurityInsightsContentTemplateProperties();
+                return _flattenedProperties.PreviewImagesDark;
             }
         }
 
@@ -416,6 +482,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityInsightsContentTemplateProperties();
@@ -434,6 +504,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityInsightsContentTemplateProperties();
@@ -452,6 +526,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityInsightsContentTemplateProperties();
@@ -480,6 +558,10 @@ namespace Azure.ResourceManager.SecurityInsights
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityInsightsContentTemplateProperties();
@@ -494,11 +576,8 @@ namespace Azure.ResourceManager.SecurityInsights
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SecurityInsightsContentTemplateProperties();
-                }
-                return Properties.DependantTemplates;
+                _flattenedProperties ??= new SecurityInsightsContentTemplateProperties();
+                return _flattenedProperties.DependantTemplates;
             }
         }
     }

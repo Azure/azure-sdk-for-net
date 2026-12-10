@@ -17,6 +17,9 @@ namespace Azure.ResourceManager.SecurityInsights.Models
     /// <summary> Represents a mail message entity. </summary>
     public partial class SecurityInsightsMailMessageEntity : SecurityInsightsEntity
     {
+        private MailMessageEntityProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="SecurityInsightsMailMessageEntity"/>. </summary>
         public SecurityInsightsMailMessageEntity() : base(SecurityInsightsEntityKind.MailMessage)
         {
@@ -37,7 +40,22 @@ namespace Azure.ResourceManager.SecurityInsights.Models
 
         /// <summary> Mail message entity properties. </summary>
         [WirePath("properties")]
-        internal MailMessageEntityProperties Properties { get; set; }
+        internal MailMessageEntityProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.AdditionalData is not null && Optional.IsCollectionDefined(_flattenedProperties.AdditionalData) || _flattenedProperties.FileEntityIds is not null && Optional.IsCollectionDefined(_flattenedProperties.FileEntityIds) || _flattenedProperties.Uris is not null && Optional.IsCollectionDefined(_flattenedProperties.Uris) || _flattenedProperties.Threats is not null && Optional.IsCollectionDefined(_flattenedProperties.Threats) || _flattenedProperties.ThreatDetectionMethods is not null && Optional.IsCollectionDefined(_flattenedProperties.ThreatDetectionMethods)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A bag of custom fields that should be part of the entity and will be presented to the user. </summary>
         [WirePath("properties.additionalData")]
@@ -45,11 +63,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MailMessageEntityProperties();
-                }
-                return Properties.AdditionalData;
+                _flattenedProperties ??= new MailMessageEntityProperties();
+                return _flattenedProperties.AdditionalData;
             }
         }
 
@@ -69,11 +84,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MailMessageEntityProperties();
-                }
-                return Properties.FileEntityIds;
+                _flattenedProperties ??= new MailMessageEntityProperties();
+                return _flattenedProperties.FileEntityIds;
             }
         }
 
@@ -93,11 +105,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MailMessageEntityProperties();
-                }
-                return Properties.Uris;
+                _flattenedProperties ??= new MailMessageEntityProperties();
+                return _flattenedProperties.Uris;
             }
         }
 
@@ -107,11 +116,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MailMessageEntityProperties();
-                }
-                return Properties.Threats;
+                _flattenedProperties ??= new MailMessageEntityProperties();
+                return _flattenedProperties.Threats;
             }
         }
 
@@ -241,11 +247,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MailMessageEntityProperties();
-                }
-                return Properties.ThreatDetectionMethods;
+                _flattenedProperties ??= new MailMessageEntityProperties();
+                return _flattenedProperties.ThreatDetectionMethods;
             }
         }
 
@@ -259,6 +262,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MailMessageEntityProperties();
@@ -277,6 +284,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MailMessageEntityProperties();
@@ -295,6 +306,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MailMessageEntityProperties();
@@ -313,6 +328,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MailMessageEntityProperties();
@@ -331,6 +350,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MailMessageEntityProperties();
@@ -349,6 +372,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MailMessageEntityProperties();
@@ -367,6 +394,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MailMessageEntityProperties();
@@ -385,6 +416,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MailMessageEntityProperties();

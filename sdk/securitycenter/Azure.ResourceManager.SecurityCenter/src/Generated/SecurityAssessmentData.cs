@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.SecurityCenter
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private SecurityAssessmentPropertiesResult _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SecurityAssessmentData"/>. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -33,7 +35,22 @@ namespace Azure.ResourceManager.SecurityCenter
         }
 
         /// <summary> Describes properties of an assessment. </summary>
-        internal SecurityAssessmentPropertiesResult Properties { get; }
+        internal SecurityAssessmentPropertiesResult Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.AdditionalData is not null && Optional.IsCollectionDefined(_flattenedProperties.AdditionalData))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> External model of risk result. </summary>
         public SecurityAssessmentPropertiesBaseRisk Risk
@@ -58,7 +75,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                return Properties is null ? default : Properties.AdditionalData;
+                _flattenedProperties ??= new SecurityAssessmentPropertiesResult();
+                return _flattenedProperties.AdditionalData;
             }
         }
 

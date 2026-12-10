@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Resources.Policy
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private PolicyExemptionProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="PolicyExemptionData"/>. </summary>
         public PolicyExemptionData()
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.Resources.Policy
         }
 
         /// <summary> Properties for the policy exemption. </summary>
-        internal PolicyExemptionProperties Properties { get; set; }
+        internal PolicyExemptionProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.PolicyDefinitionReferenceIds is not null && Optional.IsCollectionDefined(_flattenedProperties.PolicyDefinitionReferenceIds) || _flattenedProperties.ResourceSelectors is not null && Optional.IsCollectionDefined(_flattenedProperties.ResourceSelectors)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The ID of the policy assignment that is being exempted. </summary>
         public string PolicyAssignmentId
@@ -49,6 +66,10 @@ namespace Azure.ResourceManager.Resources.Policy
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PolicyExemptionProperties();
@@ -62,11 +83,8 @@ namespace Azure.ResourceManager.Resources.Policy
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PolicyExemptionProperties();
-                }
-                return Properties.PolicyDefinitionReferenceIds;
+                _flattenedProperties ??= new PolicyExemptionProperties();
+                return _flattenedProperties.PolicyDefinitionReferenceIds;
             }
         }
 
@@ -79,6 +97,13 @@ namespace Azure.ResourceManager.Resources.Policy
             }
             set
             {
+                if (value.HasValue)
+                {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
                 if (value.HasValue)
                 {
                     if (Properties is null)
@@ -99,6 +124,10 @@ namespace Azure.ResourceManager.Resources.Policy
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PolicyExemptionProperties();
@@ -116,6 +145,10 @@ namespace Azure.ResourceManager.Resources.Policy
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PolicyExemptionProperties();
@@ -133,6 +166,10 @@ namespace Azure.ResourceManager.Resources.Policy
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PolicyExemptionProperties();
@@ -150,6 +187,10 @@ namespace Azure.ResourceManager.Resources.Policy
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PolicyExemptionProperties();
@@ -163,11 +204,8 @@ namespace Azure.ResourceManager.Resources.Policy
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PolicyExemptionProperties();
-                }
-                return Properties.ResourceSelectors;
+                _flattenedProperties ??= new PolicyExemptionProperties();
+                return _flattenedProperties.ResourceSelectors;
             }
         }
 
@@ -180,6 +218,10 @@ namespace Azure.ResourceManager.Resources.Policy
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PolicyExemptionProperties();

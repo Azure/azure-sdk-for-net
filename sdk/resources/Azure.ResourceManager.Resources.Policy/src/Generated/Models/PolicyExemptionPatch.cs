@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.Resources.Policy;
 
 namespace Azure.ResourceManager.Resources.Policy.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.Resources.Policy.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private PolicyExemptionUpdateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="PolicyExemptionPatch"/>. </summary>
         public PolicyExemptionPatch()
@@ -31,18 +34,30 @@ namespace Azure.ResourceManager.Resources.Policy.Models
         }
 
         /// <summary> The policy exemption properties for Patch request. </summary>
-        internal PolicyExemptionUpdateProperties Properties { get; set; }
+        internal PolicyExemptionUpdateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.ResourceSelectors is not null && Optional.IsCollectionDefined(_flattenedProperties.ResourceSelectors))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The resource selector list to filter policies by resource properties. </summary>
         public IList<PolicyResourceSelector> ResourceSelectors
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PolicyExemptionUpdateProperties();
-                }
-                return Properties.ResourceSelectors;
+                _flattenedProperties ??= new PolicyExemptionUpdateProperties();
+                return _flattenedProperties.ResourceSelectors;
             }
         }
 
@@ -55,6 +70,10 @@ namespace Azure.ResourceManager.Resources.Policy.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PolicyExemptionUpdateProperties();

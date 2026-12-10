@@ -17,6 +17,9 @@ namespace Azure.ResourceManager.SecurityInsights.Models
     /// <summary> Represents an ip entity. </summary>
     public partial class SecurityInsightsIPEntity : SecurityInsightsEntity
     {
+        private IPEntityProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="SecurityInsightsIPEntity"/>. </summary>
         public SecurityInsightsIPEntity() : base(SecurityInsightsEntityKind.IP)
         {
@@ -37,7 +40,22 @@ namespace Azure.ResourceManager.SecurityInsights.Models
 
         /// <summary> Ip entity properties. </summary>
         [WirePath("properties")]
-        internal IPEntityProperties Properties { get; set; }
+        internal IPEntityProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.AdditionalData is not null && Optional.IsCollectionDefined(_flattenedProperties.AdditionalData) || _flattenedProperties.ThreatIntelligence is not null && Optional.IsCollectionDefined(_flattenedProperties.ThreatIntelligence)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A bag of custom fields that should be part of the entity and will be presented to the user. </summary>
         [WirePath("properties.additionalData")]
@@ -45,11 +63,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new IPEntityProperties();
-                }
-                return Properties.AdditionalData;
+                _flattenedProperties ??= new IPEntityProperties();
+                return _flattenedProperties.AdditionalData;
             }
         }
 
@@ -89,11 +104,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new IPEntityProperties();
-                }
-                return Properties.ThreatIntelligence;
+                _flattenedProperties ??= new IPEntityProperties();
+                return _flattenedProperties.ThreatIntelligence;
             }
         }
     }

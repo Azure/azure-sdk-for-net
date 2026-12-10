@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.Resources.Deployments.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private WhatIfOperationProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="WhatIfOperationResult"/>. </summary>
         internal WhatIfOperationResult()
@@ -42,7 +44,22 @@ namespace Azure.ResourceManager.Resources.Deployments.Models
 
         /// <summary> What-If operation properties. </summary>
         [WirePath("properties")]
-        internal WhatIfOperationProperties Properties { get; }
+        internal WhatIfOperationProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Changes is not null && Optional.IsCollectionDefined(_flattenedProperties.Changes) || _flattenedProperties.PotentialChanges is not null && Optional.IsCollectionDefined(_flattenedProperties.PotentialChanges) || _flattenedProperties.Diagnostics is not null && Optional.IsCollectionDefined(_flattenedProperties.Diagnostics)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> List of resource changes predicted by What-If operation. </summary>
         [WirePath("properties.changes")]
@@ -50,7 +67,8 @@ namespace Azure.ResourceManager.Resources.Deployments.Models
         {
             get
             {
-                return Properties is null ? default : Properties.Changes;
+                _flattenedProperties ??= new WhatIfOperationProperties();
+                return _flattenedProperties.Changes;
             }
         }
 
@@ -60,7 +78,8 @@ namespace Azure.ResourceManager.Resources.Deployments.Models
         {
             get
             {
-                return Properties is null ? default : Properties.PotentialChanges;
+                _flattenedProperties ??= new WhatIfOperationProperties();
+                return _flattenedProperties.PotentialChanges;
             }
         }
 
@@ -70,7 +89,8 @@ namespace Azure.ResourceManager.Resources.Deployments.Models
         {
             get
             {
-                return Properties is null ? default : Properties.Diagnostics;
+                _flattenedProperties ??= new WhatIfOperationProperties();
+                return _flattenedProperties.Diagnostics;
             }
         }
     }

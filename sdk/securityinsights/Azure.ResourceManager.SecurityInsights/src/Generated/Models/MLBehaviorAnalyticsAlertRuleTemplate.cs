@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.SecurityInsights.Models
     /// <summary> Represents MLBehaviorAnalytics alert rule template. </summary>
     public partial class MLBehaviorAnalyticsAlertRuleTemplate : SecurityInsightsAlertRuleTemplateData
     {
+        private MlBehaviorAnalyticsAlertRuleTemplateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="MLBehaviorAnalyticsAlertRuleTemplate"/>. </summary>
         public MLBehaviorAnalyticsAlertRuleTemplate() : base(AlertRuleKind.MLBehaviorAnalytics)
         {
@@ -36,7 +39,22 @@ namespace Azure.ResourceManager.SecurityInsights.Models
 
         /// <summary> MLBehaviorAnalytics alert rule template properties. </summary>
         [WirePath("properties")]
-        internal MlBehaviorAnalyticsAlertRuleTemplateProperties Properties { get; set; }
+        internal MlBehaviorAnalyticsAlertRuleTemplateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.RequiredDataConnectors is not null && Optional.IsCollectionDefined(_flattenedProperties.RequiredDataConnectors) || _flattenedProperties.Tactics is not null && Optional.IsCollectionDefined(_flattenedProperties.Tactics) || _flattenedProperties.Techniques is not null && Optional.IsCollectionDefined(_flattenedProperties.Techniques)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The number of alert rules that were created by this template. </summary>
         [WirePath("properties.alertRulesCreatedByTemplateCount")]
@@ -48,6 +66,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MlBehaviorAnalyticsAlertRuleTemplateProperties();
@@ -86,6 +108,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MlBehaviorAnalyticsAlertRuleTemplateProperties();
@@ -104,6 +130,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MlBehaviorAnalyticsAlertRuleTemplateProperties();
@@ -118,11 +148,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MlBehaviorAnalyticsAlertRuleTemplateProperties();
-                }
-                return Properties.RequiredDataConnectors;
+                _flattenedProperties ??= new MlBehaviorAnalyticsAlertRuleTemplateProperties();
+                return _flattenedProperties.RequiredDataConnectors;
             }
         }
 
@@ -136,6 +163,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MlBehaviorAnalyticsAlertRuleTemplateProperties();
@@ -150,11 +181,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MlBehaviorAnalyticsAlertRuleTemplateProperties();
-                }
-                return Properties.Tactics;
+                _flattenedProperties ??= new MlBehaviorAnalyticsAlertRuleTemplateProperties();
+                return _flattenedProperties.Tactics;
             }
         }
 
@@ -164,11 +192,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MlBehaviorAnalyticsAlertRuleTemplateProperties();
-                }
-                return Properties.Techniques;
+                _flattenedProperties ??= new MlBehaviorAnalyticsAlertRuleTemplateProperties();
+                return _flattenedProperties.Techniques;
             }
         }
 
@@ -182,6 +207,13 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (value.HasValue)
+                {
+                    if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                    {
+                        _hasFlattenedProperties = true;
+                    }
+                }
                 if (value.HasValue)
                 {
                     if (Properties is null)

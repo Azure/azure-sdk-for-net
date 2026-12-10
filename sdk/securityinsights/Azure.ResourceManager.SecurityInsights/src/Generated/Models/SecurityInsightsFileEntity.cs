@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.SecurityInsights.Models
     /// <summary> Represents a file entity. </summary>
     public partial class SecurityInsightsFileEntity : SecurityInsightsEntity
     {
+        private FileEntityProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="SecurityInsightsFileEntity"/>. </summary>
         public SecurityInsightsFileEntity() : base(SecurityInsightsEntityKind.File)
         {
@@ -36,7 +39,22 @@ namespace Azure.ResourceManager.SecurityInsights.Models
 
         /// <summary> File entity properties. </summary>
         [WirePath("properties")]
-        internal FileEntityProperties Properties { get; set; }
+        internal FileEntityProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.AdditionalData is not null && Optional.IsCollectionDefined(_flattenedProperties.AdditionalData) || _flattenedProperties.FileHashEntityIds is not null && Optional.IsCollectionDefined(_flattenedProperties.FileHashEntityIds)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A bag of custom fields that should be part of the entity and will be presented to the user. </summary>
         [WirePath("properties.additionalData")]
@@ -44,11 +62,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new FileEntityProperties();
-                }
-                return Properties.AdditionalData;
+                _flattenedProperties ??= new FileEntityProperties();
+                return _flattenedProperties.AdditionalData;
             }
         }
 
@@ -78,11 +93,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new FileEntityProperties();
-                }
-                return Properties.FileHashEntityIds;
+                _flattenedProperties ??= new FileEntityProperties();
+                return _flattenedProperties.FileHashEntityIds;
             }
         }
 

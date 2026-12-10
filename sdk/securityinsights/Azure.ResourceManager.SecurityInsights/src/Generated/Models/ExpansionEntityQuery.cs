@@ -17,6 +17,9 @@ namespace Azure.ResourceManager.SecurityInsights.Models
     /// <summary> Represents Expansion entity query. </summary>
     public partial class ExpansionEntityQuery : SecurityInsightsEntityQueryData
     {
+        private ExpansionEntityQueriesProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="ExpansionEntityQuery"/>. </summary>
         public ExpansionEntityQuery() : base(EntityQueryKind.Expansion)
         {
@@ -38,7 +41,22 @@ namespace Azure.ResourceManager.SecurityInsights.Models
 
         /// <summary> Expansion entity query properties. </summary>
         [WirePath("properties")]
-        internal ExpansionEntityQueriesProperties Properties { get; set; }
+        internal ExpansionEntityQueriesProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.DataSources is not null && Optional.IsCollectionDefined(_flattenedProperties.DataSources) || _flattenedProperties.InputFields is not null && Optional.IsCollectionDefined(_flattenedProperties.InputFields) || _flattenedProperties.OutputEntityTypes is not null && Optional.IsCollectionDefined(_flattenedProperties.OutputEntityTypes)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> List of the data sources that are required to run the query. </summary>
         [WirePath("properties.dataSources")]
@@ -46,11 +64,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ExpansionEntityQueriesProperties();
-                }
-                return Properties.DataSources;
+                _flattenedProperties ??= new ExpansionEntityQueriesProperties();
+                return _flattenedProperties.DataSources;
             }
         }
 
@@ -64,6 +79,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExpansionEntityQueriesProperties();
@@ -82,6 +101,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExpansionEntityQueriesProperties();
@@ -96,11 +119,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ExpansionEntityQueriesProperties();
-                }
-                return Properties.InputFields;
+                _flattenedProperties ??= new ExpansionEntityQueriesProperties();
+                return _flattenedProperties.InputFields;
             }
         }
 
@@ -110,11 +130,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ExpansionEntityQueriesProperties();
-                }
-                return Properties.OutputEntityTypes;
+                _flattenedProperties ??= new ExpansionEntityQueriesProperties();
+                return _flattenedProperties.OutputEntityTypes;
             }
         }
 
@@ -128,6 +145,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExpansionEntityQueriesProperties();

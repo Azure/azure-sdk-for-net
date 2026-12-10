@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DeploymentStackProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="DeploymentStackData"/>. </summary>
         public DeploymentStackData()
@@ -44,7 +46,22 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks
         }
 
         /// <summary> Deployment stack properties. </summary>
-        internal DeploymentStackProperties Properties { get; set; }
+        internal DeploymentStackProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Parameters is not null && Optional.IsCollectionDefined(_flattenedProperties.Parameters) || _flattenedProperties.ExtensionConfigs is not null && Optional.IsCollectionDefined(_flattenedProperties.ExtensionConfigs) || _flattenedProperties.ExternalInputs is not null && Optional.IsCollectionDefined(_flattenedProperties.ExternalInputs) || _flattenedProperties.ExternalInputDefinitions is not null && Optional.IsCollectionDefined(_flattenedProperties.ExternalInputDefinitions) || _flattenedProperties.DetachedResources is not null && Optional.IsCollectionDefined(_flattenedProperties.DetachedResources) || _flattenedProperties.DeletedResources is not null && Optional.IsCollectionDefined(_flattenedProperties.DeletedResources) || _flattenedProperties.FailedResources is not null && Optional.IsCollectionDefined(_flattenedProperties.FailedResources) || _flattenedProperties.Resources is not null && Optional.IsCollectionDefined(_flattenedProperties.Resources) || _flattenedProperties.DeploymentExtensions is not null && Optional.IsCollectionDefined(_flattenedProperties.DeploymentExtensions)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The geo-location where the resource lives. Required for subscription and management group scoped stacks. The location is inherited from the resource group for resource group scoped stacks. </summary>
         public AzureLocation? Location { get; set; }
@@ -70,6 +87,10 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DeploymentStackProperties();
@@ -87,6 +108,10 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DeploymentStackProperties();
@@ -100,11 +125,8 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DeploymentStackProperties();
-                }
-                return Properties.Parameters;
+                _flattenedProperties ??= new DeploymentStackProperties();
+                return _flattenedProperties.Parameters;
             }
         }
 
@@ -117,6 +139,10 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DeploymentStackProperties();
@@ -130,11 +156,8 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DeploymentStackProperties();
-                }
-                return Properties.ExtensionConfigs;
+                _flattenedProperties ??= new DeploymentStackProperties();
+                return _flattenedProperties.ExtensionConfigs;
             }
         }
 
@@ -143,11 +166,8 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DeploymentStackProperties();
-                }
-                return Properties.ExternalInputs;
+                _flattenedProperties ??= new DeploymentStackProperties();
+                return _flattenedProperties.ExternalInputs;
             }
         }
 
@@ -156,11 +176,8 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DeploymentStackProperties();
-                }
-                return Properties.ExternalInputDefinitions;
+                _flattenedProperties ??= new DeploymentStackProperties();
+                return _flattenedProperties.ExternalInputDefinitions;
             }
         }
 
@@ -173,6 +190,10 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DeploymentStackProperties();
@@ -190,6 +211,10 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DeploymentStackProperties();
@@ -207,6 +232,10 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DeploymentStackProperties();
@@ -224,6 +253,10 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DeploymentStackProperties();
@@ -259,6 +292,10 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DeploymentStackProperties();
@@ -276,6 +313,10 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DeploymentStackProperties();
@@ -289,11 +330,8 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DeploymentStackProperties();
-                }
-                return Properties.DetachedResources;
+                _flattenedProperties ??= new DeploymentStackProperties();
+                return _flattenedProperties.DetachedResources;
             }
         }
 
@@ -302,11 +340,8 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DeploymentStackProperties();
-                }
-                return Properties.DeletedResources;
+                _flattenedProperties ??= new DeploymentStackProperties();
+                return _flattenedProperties.DeletedResources;
             }
         }
 
@@ -315,11 +350,8 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DeploymentStackProperties();
-                }
-                return Properties.FailedResources;
+                _flattenedProperties ??= new DeploymentStackProperties();
+                return _flattenedProperties.FailedResources;
             }
         }
 
@@ -328,11 +360,8 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DeploymentStackProperties();
-                }
-                return Properties.Resources;
+                _flattenedProperties ??= new DeploymentStackProperties();
+                return _flattenedProperties.Resources;
             }
         }
 
@@ -341,11 +370,8 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DeploymentStackProperties();
-                }
-                return Properties.DeploymentExtensions;
+                _flattenedProperties ??= new DeploymentStackProperties();
+                return _flattenedProperties.DeploymentExtensions;
             }
         }
 
@@ -385,6 +411,10 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DeploymentStackProperties();

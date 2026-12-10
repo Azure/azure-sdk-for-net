@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.SecurityInsights.Models
     /// <summary> Represents a security alert entity. </summary>
     public partial class SecurityInsightsAlert : SecurityInsightsEntity
     {
+        private SecurityAlertProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="SecurityInsightsAlert"/>. </summary>
         public SecurityInsightsAlert() : base(SecurityInsightsEntityKind.SecurityAlert)
         {
@@ -36,7 +39,22 @@ namespace Azure.ResourceManager.SecurityInsights.Models
 
         /// <summary> SecurityAlert entity properties. </summary>
         [WirePath("properties")]
-        internal SecurityAlertProperties Properties { get; set; }
+        internal SecurityAlertProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.AdditionalData is not null && Optional.IsCollectionDefined(_flattenedProperties.AdditionalData) || _flattenedProperties.ConfidenceReasons is not null && Optional.IsCollectionDefined(_flattenedProperties.ConfidenceReasons) || _flattenedProperties.RemediationSteps is not null && Optional.IsCollectionDefined(_flattenedProperties.RemediationSteps) || _flattenedProperties.Tactics is not null && Optional.IsCollectionDefined(_flattenedProperties.Tactics) || _flattenedProperties.ResourceIdentifiers is not null && Optional.IsCollectionDefined(_flattenedProperties.ResourceIdentifiers)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A bag of custom fields that should be part of the entity and will be presented to the user. </summary>
         [WirePath("properties.additionalData")]
@@ -44,11 +62,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SecurityAlertProperties();
-                }
-                return Properties.AdditionalData;
+                _flattenedProperties ??= new SecurityAlertProperties();
+                return _flattenedProperties.AdditionalData;
             }
         }
 
@@ -108,11 +123,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SecurityAlertProperties();
-                }
-                return Properties.ConfidenceReasons;
+                _flattenedProperties ??= new SecurityAlertProperties();
+                return _flattenedProperties.ConfidenceReasons;
             }
         }
 
@@ -222,11 +234,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SecurityAlertProperties();
-                }
-                return Properties.RemediationSteps;
+                _flattenedProperties ??= new SecurityAlertProperties();
+                return _flattenedProperties.RemediationSteps;
             }
         }
 
@@ -240,6 +249,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityAlertProperties();
@@ -284,11 +297,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SecurityAlertProperties();
-                }
-                return Properties.Tactics;
+                _flattenedProperties ??= new SecurityAlertProperties();
+                return _flattenedProperties.Tactics;
             }
         }
 
@@ -328,11 +338,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SecurityAlertProperties();
-                }
-                return Properties.ResourceIdentifiers;
+                _flattenedProperties ??= new SecurityAlertProperties();
+                return _flattenedProperties.ResourceIdentifiers;
             }
         }
     }

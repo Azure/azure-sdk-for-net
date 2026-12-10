@@ -17,6 +17,9 @@ namespace Azure.ResourceManager.SecurityInsights.Models
     /// <summary> Represents Rest Api Poller data connector. </summary>
     public partial class RestApiPollerDataConnector : SecurityInsightsDataConnectorData
     {
+        private RestApiPollerDataConnectorProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="RestApiPollerDataConnector"/>. </summary>
         public RestApiPollerDataConnector() : base(DataConnectorKind.RestApiPoller)
         {
@@ -38,7 +41,22 @@ namespace Azure.ResourceManager.SecurityInsights.Models
 
         /// <summary> Rest Api Poller data connector properties. </summary>
         [WirePath("properties")]
-        internal RestApiPollerDataConnectorProperties Properties { get; set; }
+        internal RestApiPollerDataConnectorProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.AddOnAttributes is not null && Optional.IsCollectionDefined(_flattenedProperties.AddOnAttributes))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The connector definition name (the dataConnectorDefinition resource id). </summary>
         [WirePath("properties.connectorDefinitionName")]
@@ -50,6 +68,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RestApiPollerDataConnectorProperties();
@@ -68,6 +90,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RestApiPollerDataConnectorProperties();
@@ -86,6 +112,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RestApiPollerDataConnectorProperties();
@@ -104,6 +134,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RestApiPollerDataConnectorProperties();
@@ -122,6 +156,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RestApiPollerDataConnectorProperties();
@@ -140,6 +178,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RestApiPollerDataConnectorProperties();
@@ -158,6 +200,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RestApiPollerDataConnectorProperties();
@@ -176,6 +222,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new RestApiPollerDataConnectorProperties();
@@ -190,11 +240,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new RestApiPollerDataConnectorProperties();
-                }
-                return Properties.AddOnAttributes;
+                _flattenedProperties ??= new RestApiPollerDataConnectorProperties();
+                return _flattenedProperties.AddOnAttributes;
             }
         }
     }

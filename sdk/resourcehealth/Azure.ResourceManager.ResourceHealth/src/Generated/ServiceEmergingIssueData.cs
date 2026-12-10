@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.ResourceHealth
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private EmergingIssue _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ServiceEmergingIssueData"/>. </summary>
         internal ServiceEmergingIssueData()
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.ResourceHealth
         }
 
         /// <summary> The emerging issue entity properties. </summary>
-        internal EmergingIssue Properties { get; }
+        internal EmergingIssue Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.StatusBanners is not null && Optional.IsCollectionDefined(_flattenedProperties.StatusBanners) || _flattenedProperties.StatusActiveEvents is not null && Optional.IsCollectionDefined(_flattenedProperties.StatusActiveEvents)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Timestamp for when last time refreshed for ongoing emerging issue. </summary>
         public DateTimeOffset? RefreshedOn

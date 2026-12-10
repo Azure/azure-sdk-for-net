@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.SecurityInsights.Models
     /// <summary> Represents scheduled alert rule template. </summary>
     public partial class ScheduledAlertRuleTemplate : SecurityInsightsAlertRuleTemplateData
     {
+        private ScheduledAlertRuleTemplateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="ScheduledAlertRuleTemplate"/>. </summary>
         public ScheduledAlertRuleTemplate() : base(AlertRuleKind.Scheduled)
         {
@@ -36,7 +39,22 @@ namespace Azure.ResourceManager.SecurityInsights.Models
 
         /// <summary> Scheduled alert rule template properties. </summary>
         [WirePath("properties")]
-        internal ScheduledAlertRuleTemplateProperties Properties { get; set; }
+        internal ScheduledAlertRuleTemplateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.RequiredDataConnectors is not null && Optional.IsCollectionDefined(_flattenedProperties.RequiredDataConnectors) || _flattenedProperties.Tactics is not null && Optional.IsCollectionDefined(_flattenedProperties.Tactics) || _flattenedProperties.Techniques is not null && Optional.IsCollectionDefined(_flattenedProperties.Techniques) || _flattenedProperties.SubTechniques is not null && Optional.IsCollectionDefined(_flattenedProperties.SubTechniques) || _flattenedProperties.CustomDetails is not null && Optional.IsCollectionDefined(_flattenedProperties.CustomDetails) || _flattenedProperties.EntityMappings is not null && Optional.IsCollectionDefined(_flattenedProperties.EntityMappings) || _flattenedProperties.SentinelEntitiesMappings is not null && Optional.IsCollectionDefined(_flattenedProperties.SentinelEntitiesMappings)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The number of alert rules that were created by this template. </summary>
         [WirePath("properties.alertRulesCreatedByTemplateCount")]
@@ -48,6 +66,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScheduledAlertRuleTemplateProperties();
@@ -86,6 +108,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScheduledAlertRuleTemplateProperties();
@@ -104,6 +130,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScheduledAlertRuleTemplateProperties();
@@ -118,11 +148,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ScheduledAlertRuleTemplateProperties();
-                }
-                return Properties.RequiredDataConnectors;
+                _flattenedProperties ??= new ScheduledAlertRuleTemplateProperties();
+                return _flattenedProperties.RequiredDataConnectors;
             }
         }
 
@@ -136,6 +163,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScheduledAlertRuleTemplateProperties();
@@ -154,6 +185,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScheduledAlertRuleTemplateProperties();
@@ -172,6 +207,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScheduledAlertRuleTemplateProperties();
@@ -190,6 +229,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScheduledAlertRuleTemplateProperties();
@@ -208,6 +251,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScheduledAlertRuleTemplateProperties();
@@ -226,6 +273,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScheduledAlertRuleTemplateProperties();
@@ -244,6 +295,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScheduledAlertRuleTemplateProperties();
@@ -258,11 +313,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ScheduledAlertRuleTemplateProperties();
-                }
-                return Properties.Tactics;
+                _flattenedProperties ??= new ScheduledAlertRuleTemplateProperties();
+                return _flattenedProperties.Tactics;
             }
         }
 
@@ -272,11 +324,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ScheduledAlertRuleTemplateProperties();
-                }
-                return Properties.Techniques;
+                _flattenedProperties ??= new ScheduledAlertRuleTemplateProperties();
+                return _flattenedProperties.Techniques;
             }
         }
 
@@ -286,11 +335,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ScheduledAlertRuleTemplateProperties();
-                }
-                return Properties.SubTechniques;
+                _flattenedProperties ??= new ScheduledAlertRuleTemplateProperties();
+                return _flattenedProperties.SubTechniques;
             }
         }
 
@@ -304,6 +350,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScheduledAlertRuleTemplateProperties();
@@ -318,11 +368,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ScheduledAlertRuleTemplateProperties();
-                }
-                return Properties.CustomDetails;
+                _flattenedProperties ??= new ScheduledAlertRuleTemplateProperties();
+                return _flattenedProperties.CustomDetails;
             }
         }
 
@@ -332,11 +379,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ScheduledAlertRuleTemplateProperties();
-                }
-                return Properties.EntityMappings;
+                _flattenedProperties ??= new ScheduledAlertRuleTemplateProperties();
+                return _flattenedProperties.EntityMappings;
             }
         }
 
@@ -350,6 +394,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScheduledAlertRuleTemplateProperties();
@@ -364,11 +412,8 @@ namespace Azure.ResourceManager.SecurityInsights.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ScheduledAlertRuleTemplateProperties();
-                }
-                return Properties.SentinelEntitiesMappings;
+                _flattenedProperties ??= new ScheduledAlertRuleTemplateProperties();
+                return _flattenedProperties.SentinelEntitiesMappings;
             }
         }
 
@@ -382,6 +427,10 @@ namespace Azure.ResourceManager.SecurityInsights.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScheduledAlertRuleTemplateProperties();

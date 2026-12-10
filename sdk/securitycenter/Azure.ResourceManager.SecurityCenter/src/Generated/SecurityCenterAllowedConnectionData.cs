@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.SecurityCenter
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AllowedConnectionsResourceProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SecurityCenterAllowedConnectionData"/>. </summary>
         internal SecurityCenterAllowedConnectionData()
@@ -40,7 +42,22 @@ namespace Azure.ResourceManager.SecurityCenter
         }
 
         /// <summary> Describes the allowed traffic between Azure resources. </summary>
-        internal AllowedConnectionsResourceProperties Properties { get; }
+        internal AllowedConnectionsResourceProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.ConnectableResources is not null && Optional.IsCollectionDefined(_flattenedProperties.ConnectableResources))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Location where the resource is stored. </summary>
         public AzureLocation Location { get; }
@@ -59,7 +76,8 @@ namespace Azure.ResourceManager.SecurityCenter
         {
             get
             {
-                return Properties is null ? default : Properties.ConnectableResources;
+                _flattenedProperties ??= new AllowedConnectionsResourceProperties();
+                return _flattenedProperties.ConnectableResources;
             }
         }
     }
