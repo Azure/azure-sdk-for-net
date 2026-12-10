@@ -5,6 +5,7 @@
 
 #nullable disable
 
+using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 
@@ -14,7 +15,7 @@ namespace Azure.Provisioning.ServiceFabricManagedClusters
     public partial class ProxyAgentHostEndpointSettings : ProvisionableConstruct
     {
         private BicepValue<string> _mode;
-        private BicepValue<string> _inVMAccessControlProfileReferenceId;
+        private BicepValue<ResourceIdentifier> _inVmAccessControlProfileReferenceId;
 
         /// <summary> Creates a new ProxyAgentHostEndpointSettings. </summary>
         public ProxyAgentHostEndpointSettings()
@@ -36,18 +37,18 @@ namespace Azure.Provisioning.ServiceFabricManagedClusters
             }
         }
 
-        /// <summary> Gets or sets the InVMAccessControlProfileReferenceId. </summary>
-        public BicepValue<string> InVMAccessControlProfileReferenceId
+        /// <summary> Gets or sets the InVmAccessControlProfileReferenceId. </summary>
+        public BicepValue<ResourceIdentifier> InVmAccessControlProfileReferenceId
         {
             get
             {
                 Initialize();
-                return _inVMAccessControlProfileReferenceId;
+                return _inVmAccessControlProfileReferenceId;
             }
             set
             {
                 Initialize();
-                _inVMAccessControlProfileReferenceId.Assign(value);
+                _inVmAccessControlProfileReferenceId.Assign(value);
             }
         }
 
@@ -56,7 +57,7 @@ namespace Azure.Provisioning.ServiceFabricManagedClusters
         {
             base.DefineProvisionableProperties();
             _mode = DefineProperty<string>(nameof(Mode), new string[] { "mode" });
-            _inVMAccessControlProfileReferenceId = DefineProperty<string>(nameof(InVMAccessControlProfileReferenceId), new string[] { "inVMAccessControlProfileReferenceId" });
+            _inVmAccessControlProfileReferenceId = DefineProperty<ResourceIdentifier>(nameof(InVmAccessControlProfileReferenceId), new string[] { "inVMAccessControlProfileReferenceId" });
             DefineAdditionalProperties();
         }
 

@@ -413,15 +413,15 @@ namespace Azure.Provisioning.ServiceFabricManagedClusters
     public partial class ProxyAgentHostEndpointSettings : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public ProxyAgentHostEndpointSettings() { }
-        public Azure.Provisioning.BicepValue<string> InVMAccessControlProfileReferenceId { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> InVmAccessControlProfileReferenceId { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> Mode { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
     public partial class ProxyAgentSettings : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public ProxyAgentSettings() { }
-        public Azure.Provisioning.BicepValue<bool> Enabled { get { throw null; } set { } }
         public Azure.Provisioning.ServiceFabricManagedClusters.ProxyAgentHostEndpointSettings Imds { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<bool> IsEnabled { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<int> KeyIncarnationId { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<bool> ShouldAddProxyAgentExtension { get { throw null; } set { } }
         public Azure.Provisioning.ServiceFabricManagedClusters.ProxyAgentHostEndpointSettings WireServer { get { throw null; } set { } }

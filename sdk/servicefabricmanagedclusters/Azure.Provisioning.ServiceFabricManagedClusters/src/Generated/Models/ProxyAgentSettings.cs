@@ -13,7 +13,7 @@ namespace Azure.Provisioning.ServiceFabricManagedClusters
     /// <summary> Specifies ProxyAgent settings for the virtual machine or virtual machine scale set. </summary>
     public partial class ProxyAgentSettings : ProvisionableConstruct
     {
-        private BicepValue<bool> _enabled;
+        private BicepValue<bool> _isEnabled;
         private BicepValue<int> _keyIncarnationId;
         private ProxyAgentHostEndpointSettings _wireServer;
         private ProxyAgentHostEndpointSettings _imds;
@@ -24,18 +24,18 @@ namespace Azure.Provisioning.ServiceFabricManagedClusters
         {
         }
 
-        /// <summary> Gets or sets the Enabled. </summary>
-        public BicepValue<bool> Enabled
+        /// <summary> Gets or sets the IsEnabled. </summary>
+        public BicepValue<bool> IsEnabled
         {
             get
             {
                 Initialize();
-                return _enabled;
+                return _isEnabled;
             }
             set
             {
                 Initialize();
-                _enabled.Assign(value);
+                _isEnabled.Assign(value);
             }
         }
 
@@ -103,7 +103,7 @@ namespace Azure.Provisioning.ServiceFabricManagedClusters
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
-            _enabled = DefineProperty<bool>(nameof(Enabled), new string[] { "enabled" });
+            _isEnabled = DefineProperty<bool>(nameof(IsEnabled), new string[] { "enabled" });
             _keyIncarnationId = DefineProperty<int>(nameof(KeyIncarnationId), new string[] { "keyIncarnationId" });
             _wireServer = DefineModelProperty<ProxyAgentHostEndpointSettings>(nameof(WireServer), new string[] { "wireServer" });
             _imds = DefineModelProperty<ProxyAgentHostEndpointSettings>(nameof(Imds), new string[] { "imds" });
