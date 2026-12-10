@@ -132,7 +132,7 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
             {
                 return null;
             }
-            WorkloadCapabilityUpdateProperties properties = default;
+            CapabilityUpdateProperties properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -142,7 +142,7 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
                     {
                         continue;
                     }
-                    properties = WorkloadCapabilityUpdateProperties.DeserializeWorkloadCapabilityUpdateProperties(prop.Value, options);
+                    properties = CapabilityUpdateProperties.DeserializeCapabilityUpdateProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

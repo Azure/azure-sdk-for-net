@@ -372,7 +372,7 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
         /// <summary> Mutable properties of a capability. </summary>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <returns> A new <see cref="Models.WorkloadCapabilityPatch"/> instance for mocking. </returns>
-        public static WorkloadCapabilityPatch WorkloadCapabilityPatch(WorkloadCapabilityUpdateProperties properties = default)
+        public static WorkloadCapabilityPatch WorkloadCapabilityPatch(CapabilityUpdateProperties properties = default)
         {
             return new WorkloadCapabilityPatch(properties, default);
         }
@@ -380,12 +380,12 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
         /// <summary> The updatable properties of the Capability. </summary>
         /// <param name="versionPolicy"> The version selection policy for the capability. </param>
         /// <param name="settings"> Capability-specific configuration entries. AKS core capabilities require this collection to be empty or omitted. </param>
-        /// <returns> A new <see cref="Models.WorkloadCapabilityUpdateProperties"/> instance for mocking. </returns>
-        public static WorkloadCapabilityUpdateProperties WorkloadCapabilityUpdateProperties(WorkloadCapabilityVersionPolicy? versionPolicy = default, IEnumerable<WorkloadCapabilitySetting> settings = default)
+        /// <returns> A new <see cref="Models.CapabilityUpdateProperties"/> instance for mocking. </returns>
+        public static CapabilityUpdateProperties CapabilityUpdateProperties(WorkloadCapabilityVersionPolicy? versionPolicy = default, IEnumerable<WorkloadCapabilitySetting> settings = default)
         {
             settings ??= new ChangeTrackingList<WorkloadCapabilitySetting>();
 
-            return new WorkloadCapabilityUpdateProperties(versionPolicy, (settings ?? new ChangeTrackingList<WorkloadCapabilitySetting>()).ToList(), default);
+            return new CapabilityUpdateProperties(versionPolicy, (settings ?? new ChangeTrackingList<WorkloadCapabilitySetting>()).ToList(), default);
         }
     }
 }

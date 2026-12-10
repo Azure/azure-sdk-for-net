@@ -15,6 +15,7 @@ namespace Azure.ResourceManager.Compute.WorkloadManager
     /// Context class which will be filled in by the System.ClientModel.SourceGeneration.
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
+    [ModelReaderWriterBuildable(typeof(CapabilityUpdateProperties))]
     [ModelReaderWriterBuildable(typeof(ExecutionIdentity))]
     [ModelReaderWriterBuildable(typeof(ExecutionIdentityUpdate))]
     [ModelReaderWriterBuildable(typeof(ManagedRuntimeBindingProperties))]
@@ -46,7 +47,6 @@ namespace Azure.ResourceManager.Compute.WorkloadManager
     [ModelReaderWriterBuildable(typeof(WorkloadCapabilityProperties))]
     [ModelReaderWriterBuildable(typeof(WorkloadCapabilityResource))]
     [ModelReaderWriterBuildable(typeof(WorkloadCapabilitySetting))]
-    [ModelReaderWriterBuildable(typeof(WorkloadCapabilityUpdateProperties))]
     [ModelReaderWriterBuildable(typeof(WorkloadSpaceAggregateOperationStatus))]
     [ModelReaderWriterBuildable(typeof(WorkloadSpaceCapabilityDependencyStatus))]
     [ModelReaderWriterBuildable(typeof(WorkloadSpaceData))]

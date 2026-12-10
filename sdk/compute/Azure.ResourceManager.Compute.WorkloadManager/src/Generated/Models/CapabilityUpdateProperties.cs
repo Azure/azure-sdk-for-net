@@ -12,22 +12,22 @@ using Azure.ResourceManager.Compute.WorkloadManager;
 namespace Azure.ResourceManager.Compute.WorkloadManager.Models
 {
     /// <summary> The updatable properties of the Capability. </summary>
-    public partial class WorkloadCapabilityUpdateProperties
+    public partial class CapabilityUpdateProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="WorkloadCapabilityUpdateProperties"/>. </summary>
-        public WorkloadCapabilityUpdateProperties()
+        /// <summary> Initializes a new instance of <see cref="CapabilityUpdateProperties"/>. </summary>
+        public CapabilityUpdateProperties()
         {
             Settings = new ChangeTrackingList<WorkloadCapabilitySetting>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="WorkloadCapabilityUpdateProperties"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="CapabilityUpdateProperties"/>. </summary>
         /// <param name="versionPolicy"> The version selection policy for the capability. </param>
         /// <param name="settings"> Capability-specific configuration entries. AKS core capabilities require this collection to be empty or omitted. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal WorkloadCapabilityUpdateProperties(WorkloadCapabilityVersionPolicy? versionPolicy, IList<WorkloadCapabilitySetting> settings, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CapabilityUpdateProperties(WorkloadCapabilityVersionPolicy? versionPolicy, IList<WorkloadCapabilitySetting> settings, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             VersionPolicy = versionPolicy;
             Settings = settings;
