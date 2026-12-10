@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 
 using Azure.Generator.Management.Primitives;
+using Azure.Generator.Management.Providers;
 using Azure.Generator.Management.Utilities;
 using Microsoft.TypeSpec.Generator.ClientModel;
 using Microsoft.TypeSpec.Generator.Expressions;
@@ -34,26 +35,24 @@ namespace Azure.Generator.Management.Visitors
                 return attributes ?? [];
             }
             var wirePathType = WirePathAttributeType;
-            return [.. attributes.Where(a => !IsWirePathAttribute(a, wirePathType))];
+            return [.. attributes.Where(a => !IsWirePathAttribute(a, wirePathType) && !IsExcludeFromSafeFlattenAttribute(a))];
         }
 
-        internal static bool IsWirePathAttribute(AttributeStatement attribute, CSharpType wirePathType)
+        internal static bool IsExcludeFromSafeFlattenAttribute(AttributeStatement attribute)
         {
-            // Resolving AttributeStatement.Type walks through Data!.AttributeClass!.GetCSharpType(); for
-            // source-parsed attributes that fail to bind (e.g., the attribute type is not visible to the
-            // customization compilation), that chain can throw. Fall through to a best-effort name compare
-            // using whatever we can safely read.
-            CSharpType? type = null;
-            try
-            {
-                type = attribute.Type;
-            }
-            catch
+            if (!TryGetAttributeType(attribute, out var type))
             {
                 return false;
             }
 
-            if (type is null)
+            return type.Namespace == CodeGenExcludeFromSafeFlattenAttributeDefinition.AttributeNamespace
+                && (type.Name == CodeGenExcludeFromSafeFlattenAttributeDefinition.AttributeName
+                    || type.Name == CodeGenExcludeFromSafeFlattenAttributeDefinition.AttributeShortName);
+        }
+
+        internal static bool IsWirePathAttribute(AttributeStatement attribute, CSharpType wirePathType)
+        {
+            if (!TryGetAttributeType(attribute, out var type))
             {
                 return false;
             }
@@ -66,6 +65,23 @@ namespace Azure.Generator.Management.Visitors
             // instance, so fall back to a name comparison.
             var name = type.Name;
             return name == wirePathType.Name || name == "WirePath";
+        }
+
+        private static bool TryGetAttributeType(AttributeStatement attribute, [NotNullWhen(true)] out CSharpType? type)
+        {
+            // Resolving AttributeStatement.Type walks through Data!.AttributeClass!.GetCSharpType(); for
+            // source-parsed attributes that fail to bind (e.g., the attribute type is not visible to the
+            // customization compilation), that chain can throw.
+            try
+            {
+                type = attribute.Type;
+                return type is not null;
+            }
+            catch
+            {
+                type = null;
+                return false;
+            }
         }
 
         protected override TypeProvider? VisitType(TypeProvider type)
@@ -113,7 +129,9 @@ namespace Azure.Generator.Management.Visitors
         internal static bool IsObsoleteProperty(PropertyProvider property)
         {
             return property.Attributes.Any(a =>
-                a.Type is { IsFrameworkType: true } && a.Type.FrameworkType == typeof(System.ObsoleteAttribute));
+                TryGetAttributeType(a, out var type)
+                && type.IsFrameworkType
+                && type.FrameworkType == typeof(System.ObsoleteAttribute));
         }
 
         private static bool IsPublicModelProperty(PropertyProvider property)
@@ -122,10 +140,14 @@ namespace Azure.Generator.Management.Visitors
                 && IsEffectiveModelProperty(property);
         }
 
+        internal static bool IsExcludedFromSafeFlatten(PropertyProvider property)
+            => property.WireInfo is null && property.Attributes.Any(IsExcludeFromSafeFlattenAttribute);
+
         private static bool IsEffectiveModelProperty(PropertyProvider property)
             => !IsObsoleteProperty(property)
                 && !IsJsonPatchProperty(property)
-                && !property.Modifiers.HasFlag(MethodSignatureModifiers.Static);
+                && !property.Modifiers.HasFlag(MethodSignatureModifiers.Static)
+                && !IsExcludedFromSafeFlatten(property);
 
 #pragma warning disable SCME0001 // JsonPatch is experimental.
         private static bool IsJsonPatchProperty(PropertyProvider property)
@@ -579,6 +601,11 @@ namespace Azure.Generator.Management.Visitors
                 // safe flatten single property
                 else
                 {
+                    if (IsExcludedFromSafeFlatten(internalProperty))
+                    {
+                        continue;
+                    }
+
                     // A wrapper property that was public in the GA contract must remain public. Safe flattening
                     // would internalize it and replace it with its child, changing the shipped API shape.
                     if (ShouldPreserveLastContractProperty(model, internalProperty))
