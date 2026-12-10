@@ -266,6 +266,88 @@ namespace Azure.Generator.Tests.Visitors
             Assert.AreEqual(Helpers.GetExpectedFromFile(), file.Content);
         }
 
+        // Regression test ensuring that a required conditional header using the Azure.Core.eTag scalar
+        // is written using the ETag header format (request.Headers.Add(name, ETag)) instead of
+        // TypeFormatters.ConvertToString(ifMatch), which strips the quotes from strong ETags.
+        [TestCase("If-Match")]
+        [TestCase("If-None-Match")]
+        public void TestValidateCreateRequestMethod_RequiredIfMatchETagScalarParameter(string conditionName)
+        {
+            var visitor = new TestMatchConditionsHeaderVisitor();
+            var eTagType = InputFactory.Primitive.String("eTag", "Azure.Core.eTag");
+            var parameters = new List<InputParameter>
+            {
+                CreateTestParameter(conditionName.ToVariableName(), conditionName, InputRequestLocation.Header, isRequired: true, type: eTagType)
+            };
+            var methodParameters = new List<InputMethodParameter>
+            {
+                CreateTestMethodParameter(conditionName.ToVariableName(), conditionName, InputRequestLocation.Header, isRequired: true, type: eTagType)
+            };
+            var responseModel = InputFactory.Model("foo");
+            var operation = InputFactory.Operation(
+                "foo",
+                parameters: parameters,
+                responses: [InputFactory.OperationResponse(bodytype: responseModel)]);
+            var serviceMethod = InputFactory.LongRunningServiceMethod(
+                "foo",
+                operation,
+                parameters: methodParameters,
+                response: InputFactory.ServiceMethodResponse(responseModel, ["result"]));
+            var inputClient = InputFactory.Client("TestClient", methods: [serviceMethod]);
+            MockHelpers.LoadMockGenerator(clients: () => [inputClient]);
+
+            var clientProvider = AzureClientGenerator.Instance.TypeFactory.CreateClient(inputClient);
+            Assert.IsNotNull(clientProvider);
+
+            var restClient = clientProvider!.RestClient;
+            var method = restClient.Methods.First();
+            _ = visitor.VisitCreateRequest(serviceMethod, restClient, method);
+
+            var writer = new TypeProviderWriter(restClient);
+            var file = writer.Write();
+
+            Assert.AreEqual(Helpers.GetExpectedFromFile(conditionName), file.Content);
+        }
+
+        [Test]
+        public void TestValidateCreateRequestMethod_RequiredCustomETagScalarParameter()
+        {
+            var visitor = new TestMatchConditionsHeaderVisitor();
+            var eTagType = InputFactory.Primitive.String("eTag", "Azure.Core.eTag");
+            var parameters = new List<InputParameter>
+            {
+                CreateTestParameter("ifMatch", "x-ms-blob-if-match", InputRequestLocation.Header, isRequired: true, type: eTagType)
+            };
+            var methodParameters = new List<InputMethodParameter>
+            {
+                CreateTestMethodParameter("ifMatch", "x-ms-blob-if-match", InputRequestLocation.Header, isRequired: true, type: eTagType)
+            };
+            var responseModel = InputFactory.Model("foo");
+            var operation = InputFactory.Operation(
+                "foo",
+                parameters: parameters,
+                responses: [InputFactory.OperationResponse(bodytype: responseModel)]);
+            var serviceMethod = InputFactory.LongRunningServiceMethod(
+                "foo",
+                operation,
+                parameters: methodParameters,
+                response: InputFactory.ServiceMethodResponse(responseModel, ["result"]));
+            var inputClient = InputFactory.Client("TestClient", methods: [serviceMethod]);
+            MockHelpers.LoadMockGenerator(clients: () => [inputClient]);
+
+            var clientProvider = AzureClientGenerator.Instance.TypeFactory.CreateClient(inputClient);
+            Assert.IsNotNull(clientProvider);
+
+            var restClient = clientProvider!.RestClient;
+            var method = restClient.Methods.First();
+            _ = visitor.VisitCreateRequest(serviceMethod, restClient, method);
+
+            var writer = new TypeProviderWriter(restClient);
+            var file = writer.Write();
+
+            Assert.AreEqual(Helpers.GetExpectedFromFile(), file.Content);
+        }
+
         [Test]
         public void TestValidateCreateRequestMethod_RequestConditionParameter()
         {

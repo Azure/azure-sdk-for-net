@@ -16,6 +16,7 @@ using Microsoft.TypeSpec.Generator.Snippets;
 using Microsoft.TypeSpec.Generator.Statements;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using static Microsoft.TypeSpec.Generator.Snippets.Snippet;
 
@@ -103,7 +104,7 @@ namespace Azure.Generator.Visitors
         {
             if (method.Kind == ScmMethodKind.CreateRequest)
             {
-                UpdateCustomETagHeaders(method);
+                UpdateETagHeaders(method);
             }
 
             if (!TryGetMethodRequestConditionInfo(method, out var headerFlags, out var matchConditionParams))
@@ -125,7 +126,11 @@ namespace Azure.Generator.Visitors
             }
         }
 
-        private static void UpdateCustomETagHeaders(ScmMethodProvider method)
+        /// <summary>
+        /// Updates the statements setting <see cref="ETag"/> header parameters so that they are written using
+        /// the ETag header format (e.g. <c>"version"</c>, <c>W/"version"</c>, <c>*</c>) instead of the default string conversion.
+        /// </summary>
+        private static void UpdateETagHeaders(ScmMethodProvider method)
         {
             var bodyStatements = method.BodyStatements;
             if (bodyStatements == null)
@@ -133,14 +138,16 @@ namespace Azure.Generator.Visitors
                 return;
             }
 
-            var customETagParameters = method.Signature.Parameters
+            // Optional conditional headers are handled separately when they are grouped into the
+            // MatchConditions/RequestConditions types, so only required conditional headers are updated here.
+            var eTagParameters = method.Signature.Parameters
                 .Where(parameter =>
                     parameter.Location == ParameterLocation.Header &&
-                    parameter.Type.Equals(ETagType) &&
-                    !_conditionalHeaders.Contains(parameter.WireInfo.SerializedName))
+                    parameter.Type.Equals(typeof(ETag)) &&
+                    (!parameter.Type.IsNullable || !_conditionalHeaders.Contains(parameter.WireInfo.SerializedName)))
                 .ToDictionary(parameter => parameter.WireInfo.SerializedName, StringComparer.OrdinalIgnoreCase);
 
-            if (customETagParameters.Count == 0)
+            if (eTagParameters.Count == 0)
             {
                 return;
             }
@@ -149,7 +156,7 @@ namespace Azure.Generator.Visitors
             var updatedStatements = new List<MethodBodyStatement>(originalStatements.Count);
             foreach (var statement in originalStatements)
             {
-                updatedStatements.Add(TryUpdateCustomETagHeader(statement, customETagParameters, out var updatedStatement)
+                updatedStatements.Add(TryUpdateETagHeader(statement, eTagParameters, out var updatedStatement)
                     ? updatedStatement
                     : statement);
             }
@@ -157,34 +164,56 @@ namespace Azure.Generator.Visitors
             method.Update(bodyStatements: updatedStatements);
         }
 
-        private static bool TryUpdateCustomETagHeader(
+        private static bool TryUpdateETagHeader(
             MethodBodyStatement statement,
-            IReadOnlyDictionary<string, ParameterProvider> customETagParameters,
+            IReadOnlyDictionary<string, ParameterProvider> eTagParameters,
             out MethodBodyStatement updatedStatement)
         {
             updatedStatement = statement;
-            if (statement is not IfStatement { Body: not null } ifStatement)
+            switch (statement)
             {
-                return false;
-            }
-
-            foreach (var bodyStatement in ifStatement.Body)
-            {
-                if (bodyStatement is ExpressionStatement
-                    {
-                        Expression: InvokeMethodExpression
-                        {
-                            InstanceReference: MemberExpression { Inner: VariableExpression variableExpression }
-                        } invokeExpression
-                    } &&
-                    variableExpression.Type.Equals(variableExpression.ToApi<HttpRequestApi>().Type) &&
-                    ExtractLiteralHeaderName(invokeExpression) is string headerName &&
-                    customETagParameters.TryGetValue(headerName, out var parameter))
-                {
-                    ifStatement.Update(body: variableExpression.As<Request>().AddHeaderValue(headerName, parameter.Property("Value")));
-                    updatedStatement = ifStatement;
+                // Required headers are set without a null check.
+                case ExpressionStatement when TryCreateAddETagHeaderStatement(statement, eTagParameters, out var addHeaderStatement):
+                    updatedStatement = addHeaderStatement;
                     return true;
-                }
+                // Optional headers are set within a null check.
+                case IfStatement { Body: not null } ifStatement:
+                    foreach (var bodyStatement in ifStatement.Body)
+                    {
+                        if (TryCreateAddETagHeaderStatement(bodyStatement, eTagParameters, out var addOptionalHeaderStatement))
+                        {
+                            ifStatement.Update(body: addOptionalHeaderStatement);
+                            updatedStatement = ifStatement;
+                            return true;
+                        }
+                    }
+                    return false;
+                default:
+                    return false;
+            }
+        }
+
+        private static bool TryCreateAddETagHeaderStatement(
+            MethodBodyStatement statement,
+            IReadOnlyDictionary<string, ParameterProvider> eTagParameters,
+            [NotNullWhen(true)] out MethodBodyStatement? addHeaderStatement)
+        {
+            addHeaderStatement = null;
+            if (statement is ExpressionStatement
+                {
+                    Expression: InvokeMethodExpression
+                    {
+                        InstanceReference: MemberExpression { Inner: VariableExpression variableExpression }
+                    } invokeExpression
+                } &&
+                variableExpression.Type.Equals(variableExpression.ToApi<HttpRequestApi>().Type) &&
+                ExtractLiteralHeaderName(invokeExpression) is string headerName &&
+                eTagParameters.TryGetValue(headerName, out var parameter))
+            {
+                // RequestHeaders.Add(string, ETag) formats the value using the ETag header format ("H").
+                ValueExpression eTagValue = parameter.Type.IsNullable ? parameter.Property("Value") : parameter;
+                addHeaderStatement = variableExpression.As<Request>().AddHeaderValue(headerName, eTagValue);
+                return true;
             }
 
             return false;
