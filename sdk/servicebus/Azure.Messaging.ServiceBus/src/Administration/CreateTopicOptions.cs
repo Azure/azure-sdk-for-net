@@ -214,7 +214,7 @@ namespace Azure.Messaging.ServiceBus.Administration
         /// <summary>Determines whether the specified object is equal to the current object.</summary>
         public override bool Equals(object obj)
         {
-            var other = obj as TopicProperties;
+            var other = obj as CreateTopicOptions;
             return Equals(other);
         }
 
