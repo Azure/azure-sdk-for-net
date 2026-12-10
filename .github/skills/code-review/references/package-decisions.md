@@ -40,11 +40,12 @@ that apply to every library belong in [repository-rules.md](repository-rules.md)
 
 - <a name="decisions-computeschedule-compute-vm-types" href="#decisions-computeschedule-compute-vm-types">§</a> **VM models reuse `Azure.ResourceManager.Compute` types instead of copying them.** The
   copies of Compute's VM models added in
-  [#58666](https://github.com/Azure/azure-sdk-for-net/pull/58666) were accepted for the 1.2.0 betas
-  on the plan to map them to Compute's types, so customers can use both packages without renamed or
-  prefixed types. A copy here is a public type duplicating a model that
-  `Azure.ResourceManager.Compute.Models` already ships. Flag a change that makes the package's
-  `<Version>` stable while copies that no stable release has shipped remain, or that adds, renames,
-  or regenerates a copy while the version is stable 🟡. The fix is a C#-scoped `@@alternateType`
-  in `client.tsp` that maps the model to its Compute equivalent, plus a package reference to
-  `Azure.ResourceManager.Compute`. Remove this entry when no copies remain.
+  [#58666](https://github.com/Azure/azure-sdk-for-net/pull/58666) were
+  [accepted for the 1.2.0 betas](https://github.com/Azure/azure-sdk-for-net/pull/58666#pullrequestreview-4223108475)
+  so the beta could ship, with the plan to depend on `Azure.ResourceManager.Compute` instead before
+  GA, so customers can use both packages without renamed or prefixed types. A copy here is a public
+  type duplicating a model that `Azure.ResourceManager.Compute.Models` already ships. Flag a change
+  that makes the package's `<Version>` stable while copies that no stable release has shipped
+  remain, or that adds, renames, or regenerates a copy while the version is stable 🟡. The fix is a
+  C#-scoped `@@alternateType` in `client.tsp` that maps the model to its Compute equivalent, plus a
+  package reference to `Azure.ResourceManager.Compute`. Remove this entry when no copies remain.
