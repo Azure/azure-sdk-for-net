@@ -146,6 +146,8 @@ OpenTelemetry is configured automatically via the `Microsoft.OpenTelemetry` dist
 
 The default telemetry setup stamps every collected span and log record with the string attribute `microsoft.foundry = "True"`, including telemetry from protocol packages and underlying frameworks. Conflicting values from frameworks, log attributes, or baggage are overridden; `gen_ai.provider.name` is left unchanged. Logs receive the marker even when no activity is active.
 
+For request telemetry, the host resolves session correlation from a valid `x-agent-session-id` header before falling back to incoming `azure.ai.agentserver.session_id` baggage, and propagates it onto request spans, logs, and durable tasks without changing handler-visible session IDs or response headers.
+
 Azure Monitor uses 100% fixed-percentage trace sampling by default. Set `OTEL_TRACES_SAMPLER` to `microsoft.rate_limited` or `microsoft.fixed_percentage` and provide its value through `OTEL_TRACES_SAMPLER_ARG` to override this default.
 
 Azure SDK and outbound `HttpClient` dependency spans are disabled by default to reduce infrastructure noise. To opt in, use `AgentHostBuilder.ConfigureTracing(...)` and add the `Azure.*` activity source with `AddSource("Azure.*")`, outbound HTTP instrumentation with `AddHttpClientInstrumentation()`, or both.

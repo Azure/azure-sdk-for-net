@@ -67,10 +67,22 @@ internal sealed class FoundryEnrichmentProcessor : BaseProcessor<Activity>
         // as span attributes so every span (root + framework child) carries
         // them without extra plumbing. The two are independent — no fallback
         // between them.
-        var sessionId = activity.GetBaggageItem("azure.ai.agentserver.session_id");
-        if (!string.IsNullOrWhiteSpace(sessionId))
+        var sessionOverride = PlatformSessionTelemetry.Override;
+        if (sessionOverride is not null)
         {
-            activity.SetTag("microsoft.session.id", sessionId);
+            activity.SetTag(PlatformSessionTelemetry.TagName, sessionOverride);
+            if (string.IsNullOrEmpty(activity.GetBaggageItem(PlatformSessionTelemetry.BaggageKey)))
+            {
+                activity.SetBaggage(PlatformSessionTelemetry.BaggageKey, sessionOverride);
+            }
+        }
+        else
+        {
+            var sessionId = activity.GetBaggageItem(PlatformSessionTelemetry.BaggageKey);
+            if (!string.IsNullOrWhiteSpace(sessionId))
+            {
+                activity.SetTag(PlatformSessionTelemetry.TagName, sessionId);
+            }
         }
 
         var conversationId = activity.GetBaggageItem("azure.ai.agentserver.conversation_id");

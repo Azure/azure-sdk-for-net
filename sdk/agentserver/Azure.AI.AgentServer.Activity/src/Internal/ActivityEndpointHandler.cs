@@ -73,7 +73,7 @@ internal sealed class ActivityEndpointHandler
 
         // Resolve the correlation ids and stamp the required session-id response header before the
         // adapter starts writing the response.
-        var (sessionId, conversationId, responseId) = await StampSessionAndBaggageAsync(context).ConfigureAwait(false);
+        var (_, telemetrySessionId, conversationId, responseId) = await StampSessionAndBaggageAsync(context).ConfigureAwait(false);
 
         // Start the per-turn invoke_agent span — the row the Foundry trace UI lists for the turn.
         // Core's FoundryEnrichmentProcessor stamps the agent identity and project id; this span
@@ -83,7 +83,7 @@ internal sealed class ActivityEndpointHandler
         // not picked up. Kept open across ProcessAsync so the model/tool child spans parent to this
         // turn. In Foundry-hosted (Agent365-only) mode there is no ASP.NET request activity, so this
         // is the trace root.
-        using var span = _tracing.StartInvokeAgentSpan(sessionId, conversationId, responseId);
+        using var span = _tracing.StartInvokeAgentSpan(telemetrySessionId, conversationId, responseId);
 
         // The Foundry gateway is a trusted, network-isolated proxy; inbound requests are not Bot
         // Framework channel JWTs. Set the synthesized outbound claims on the request principal so
@@ -119,9 +119,9 @@ internal sealed class ActivityEndpointHandler
     /// current request span. Safe to call for custom request handlers that bypass the SDK adapter.
     /// </summary>
     /// <param name="context">The current request context.</param>
-    /// <returns>The resolved session id, conversation id (<c>null</c> when absent), and response id
-    /// (the inbound activity id; <c>null</c> when absent).</returns>
-    public async Task<(string SessionId, string? ConversationId, string? ResponseId)> StampSessionAndBaggageAsync(HttpContext context)
+    /// <returns>The resolved operational session id, telemetry session id, conversation id
+    /// (<c>null</c> when absent), and response id (the inbound activity id; <c>null</c> when absent).</returns>
+    public async Task<(string SessionId, string TelemetrySessionId, string? ConversationId, string? ResponseId)> StampSessionAndBaggageAsync(HttpContext context)
     {
         ArgumentNullException.ThrowIfNull(context);
 
@@ -130,6 +130,10 @@ internal sealed class ActivityEndpointHandler
         // malformed value cannot be reflected into the response header (header-injection defense).
         var sessionId = ActivityIdSanitizer.Sanitize(ActivitySessionIdResolver.Resolve(context.Request));
         context.Response.Headers[PlatformHeaders.SessionId] = sessionId;
+
+        // Resolve the telemetry session ID before writing baggage so incoming baggage takes
+        // precedence over query/env/UUID operational fallbacks.
+        var telemetrySessionId = ActivityTelemetrySession.Resolve(context.Request.Headers, sessionId);
 
         // Best-effort: resolve the conversation id and the activity id from the inbound activity so
         // traces can correlate a turn to its conversation (surfaced by the Core enrichment processor
@@ -141,9 +145,9 @@ internal sealed class ActivityEndpointHandler
 
         // Promote correlation baggage onto the current request span so the core enrichment
         // processor stamps the session id (and conversation id, if any) onto every span and log.
-        _tracing.PropagateActivityBaggage(sessionId, conversationId);
+        _tracing.PropagateActivityBaggage(telemetrySessionId, conversationId);
 
-        return (sessionId, conversationId, responseId);
+        return (sessionId, telemetrySessionId, conversationId, responseId);
     }
 
     /// <summary>

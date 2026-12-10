@@ -12,6 +12,7 @@ using System.Text.Json.Nodes;
 using System.Text.Json.Serialization.Metadata;
 using System.Threading;
 using System.Threading.Tasks;
+using Azure.AI.AgentServer.Core.Internal;
 using Azure.AI.AgentServer.Core.Streaming;
 using Azure.AI.AgentServer.Core.Tasks.Providers;
 using Azure.AI.AgentServer.Core.Tasks.Serialization;
@@ -626,6 +627,8 @@ internal sealed partial class TaskEngine : IDisposable
         TaskRegistration registration, string name, string taskId, string inputId, bool persistInputId, TInput input,
         CancellationToken cancellationToken)
     {
+        string? ambientSessionId = PlatformSessionTelemetry.Ambient;
+
         // Serialize + size-check input BEFORE network (FR-011); promotion keeps payload small.
         JsonNode? inputNode = SerializeInput(input, registration);
         var payload = new JsonObject();
@@ -652,6 +655,10 @@ internal sealed partial class TaskEngine : IDisposable
         {
             payload[TaskWireKeys.PayloadProtocolScope] =
                 ResolveCurrentProtocol();
+        }
+        if (ambientSessionId is not null)
+        {
+            payload[TaskWireKeys.PayloadTelemetrySessionId] = ambientSessionId;
         }
 
         EntryMode entryMode = EntryMode.Fresh;
@@ -704,6 +711,12 @@ internal sealed partial class TaskEngine : IDisposable
             await ReleaseStartLeaseAsync(taskId).ConfigureAwait(false);
             throw;
         }
+
+        using IDisposable sessionScope = PlatformSessionTelemetry.EnterScope(
+            PlatformSessionTelemetry.Select(
+                PlatformSessionTelemetry.ReadSlot(record.Payload),
+                ambientSessionId,
+                entryMode));
 
         TaskRunState<TOutput> runState =
             CreateRunState<TOutput>(taskId, inputId, isQueued: false);
@@ -778,6 +791,8 @@ internal sealed partial class TaskEngine : IDisposable
         TaskRegistration registration, string name, string taskId, string inputId, bool persistInputId, TInput input,
         RunOptions? options, bool requireExisting, CancellationToken cancellationToken)
     {
+        string? ambientSessionId = PlatformSessionTelemetry.Ambient;
+
         // Serialize + size-check input BEFORE network (FR-011).
         JsonNode? inputNode = SerializeInput(input, registration);
         (JsonNode? inputSlot, JsonObject? attachments) = AttachmentPromoter.Promote(
@@ -817,6 +832,10 @@ internal sealed partial class TaskEngine : IDisposable
             if (persistInputId)
             {
                 payload[TaskWireKeys.PayloadLastInputId] = inputId;
+            }
+            if (ambientSessionId is not null)
+            {
+                payload[TaskWireKeys.PayloadTelemetrySessionId] = ambientSessionId;
             }
             try
             {
@@ -938,6 +957,12 @@ internal sealed partial class TaskEngine : IDisposable
             }
         }
 
+        using IDisposable sessionScope = PlatformSessionTelemetry.EnterScope(
+            PlatformSessionTelemetry.Select(
+                PlatformSessionTelemetry.ReadSlot(record.Payload),
+                ambientSessionId,
+                entryMode));
+
         TaskRunState<TOutput> runState =
             CreateRunState<TOutput>(taskId, inputId, isQueued: false);
         runState.RecoveryCount = (int)(record.Lease?.Generation ?? 0);
@@ -989,7 +1014,7 @@ internal sealed partial class TaskEngine : IDisposable
         {
             if (entryMode == EntryMode.Resumed)
             {
-                await DriveTurnAsync(taskId, inputSlot, inputId, persistInputId, attachments, nowIso, cancellationToken)
+                await DriveTurnAsync(taskId, inputSlot, inputId, persistInputId, attachments, nowIso, ambientSessionId, cancellationToken)
                     .ConfigureAwait(false);
             }
             else if (entryMode == EntryMode.Recovered)
@@ -1058,7 +1083,7 @@ internal sealed partial class TaskEngine : IDisposable
     // turn's retry counter, and re-acquires the lease (→ in_progress) in one write.
     private Task<TaskRecord> DriveTurnAsync(
         string taskId, JsonNode? inputSlot, string inputId, bool persistInputId, JsonObject? attachments, string nowIso,
-        CancellationToken cancellationToken)
+        string? ambientSessionId, CancellationToken cancellationToken)
     {
         var payload = new JsonObject
         {
@@ -1076,15 +1101,28 @@ internal sealed partial class TaskEngine : IDisposable
 
         return _serializer.UpdateAsync(
             taskId,
-            _ => new TaskPatchRequest
+            current =>
             {
-                Status = TaskWireKeys.StatusInProgress,
-                LeaseOwner = _owner,
-                LeaseInstanceId = _lease.InstanceId,
-                LeaseDurationSeconds = TaskEngineConstants.LeaseDurationSeconds,
-                Payload = payload,
-                PayloadSupplied = true,
-                Attachments = attachments,
+                var turnPayload = (JsonObject)payload.DeepClone();
+                if (ambientSessionId is not null
+                    && !string.Equals(
+                        ambientSessionId,
+                        PlatformSessionTelemetry.ReadSlot(current.Payload),
+                        StringComparison.Ordinal))
+                {
+                    turnPayload[TaskWireKeys.PayloadTelemetrySessionId] = ambientSessionId;
+                }
+
+                return new TaskPatchRequest
+                {
+                    Status = TaskWireKeys.StatusInProgress,
+                    LeaseOwner = _owner,
+                    LeaseInstanceId = _lease.InstanceId,
+                    LeaseDurationSeconds = TaskEngineConstants.LeaseDurationSeconds,
+                    Payload = turnPayload,
+                    PayloadSupplied = true,
+                    Attachments = attachments,
+                };
             },
             WriteIntent.LeaseHeartbeat,
             cancellationToken);
@@ -2746,6 +2784,13 @@ internal sealed partial class TaskEngine : IDisposable
 
     private async Task RecoverCoreAsync<TInput, TOutput>(TaskRegistration registration, TaskRecord record)
     {
+        string? ambientSessionId = PlatformSessionTelemetry.Ambient;
+        using IDisposable sessionScope = PlatformSessionTelemetry.EnterScope(
+            PlatformSessionTelemetry.Select(
+                PlatformSessionTelemetry.ReadSlot(record.Payload),
+                ambientSessionId,
+                EntryMode.Recovered));
+
         string taskId = record.Id;
         if (_activeRuns.TryGetValue(taskId, out IActiveRun? existing))
         {
