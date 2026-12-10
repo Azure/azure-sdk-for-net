@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.Avs
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AvsPrivateCloudClusterVirtualMachineData, AvsPrivateCloudClusterVirtualMachineResource>(new AvsPrivateCloudClusterVirtualMachineDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<AvsPrivateCloudClusterVirtualMachineData, AvsPrivateCloudClusterVirtualMachineResource>(new VirtualMachines.GetAllAsyncCollectionResultOfT(
                 _virtualMachinesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -212,7 +212,7 @@ namespace Azure.ResourceManager.Avs
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AvsPrivateCloudClusterVirtualMachineData, AvsPrivateCloudClusterVirtualMachineResource>(new AvsPrivateCloudClusterVirtualMachineDataCollectionResultOfT(
+            return new PageableWrapper<AvsPrivateCloudClusterVirtualMachineData, AvsPrivateCloudClusterVirtualMachineResource>(new VirtualMachines.GetAllCollectionResultOfT(
                 _virtualMachinesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

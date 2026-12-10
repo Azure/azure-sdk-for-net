@@ -290,7 +290,7 @@ namespace Azure.ResourceManager.DesktopVirtualization
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ScalingPlanPooledScheduleData, ScalingPlanPooledScheduleResource>(new ScalingPlanPooledScheduleDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ScalingPlanPooledScheduleData, ScalingPlanPooledScheduleResource>(new ScalingPlanPooledSchedules.GetAllAsyncCollectionResultOfT(
                 _scalingPlanPooledSchedulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -330,7 +330,7 @@ namespace Azure.ResourceManager.DesktopVirtualization
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ScalingPlanPooledScheduleData, ScalingPlanPooledScheduleResource>(new ScalingPlanPooledScheduleDataCollectionResultOfT(
+            return new PageableWrapper<ScalingPlanPooledScheduleData, ScalingPlanPooledScheduleResource>(new ScalingPlanPooledSchedules.GetAllCollectionResultOfT(
                 _scalingPlanPooledSchedulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

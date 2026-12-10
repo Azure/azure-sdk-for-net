@@ -152,7 +152,7 @@ namespace Azure.AI.Projects.Evaluation
             scope.Start();
             try
             {
-                return new EvaluationTaxonomiesGetAllCollectionResult(this, inputName, inputType, options);
+                return new GetAllCollectionResult(this, inputName, inputType, options);
             }
             catch (Exception e)
             {
@@ -180,7 +180,7 @@ namespace Azure.AI.Projects.Evaluation
             scope.Start();
             try
             {
-                return new EvaluationTaxonomiesGetAllAsyncCollectionResult(this, inputName, inputType, options);
+                return new GetAllAsyncCollectionResult(this, inputName, inputType, options);
             }
             catch (Exception e)
             {
@@ -196,7 +196,7 @@ namespace Azure.AI.Projects.Evaluation
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual CollectionResult<EvaluationTaxonomy> GetAll(string inputName = default, string inputType = default, CancellationToken cancellationToken = default)
         {
-            return new EvaluationTaxonomiesGetAllCollectionResultOfT(this, inputName, inputType, cancellationToken.ToRequestOptions());
+            return new GetAllCollectionResultOfT(this, inputName, inputType, cancellationToken.ToRequestOptions());
         }
 
         /// <summary> Returns the evaluation taxonomies available in the project, optionally filtered by input name or input type. </summary>
@@ -206,7 +206,7 @@ namespace Azure.AI.Projects.Evaluation
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual AsyncCollectionResult<EvaluationTaxonomy> GetAllAsync(string inputName = default, string inputType = default, CancellationToken cancellationToken = default)
         {
-            return new EvaluationTaxonomiesGetAllAsyncCollectionResultOfT(this, inputName, inputType, cancellationToken.ToRequestOptions());
+            return new GetAllAsyncCollectionResultOfT(this, inputName, inputType, cancellationToken.ToRequestOptions());
         }
 
         /// <summary>

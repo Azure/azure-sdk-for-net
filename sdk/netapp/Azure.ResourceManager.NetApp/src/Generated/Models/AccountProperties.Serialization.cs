@@ -13,7 +13,6 @@ using Azure.ResourceManager.NetApp;
 
 namespace Azure.ResourceManager.NetApp.Models
 {
-    /// <summary> NetApp account properties. </summary>
     internal partial class AccountProperties : IJsonModel<AccountProperties>
     {
         /// <param name="data"> The data to parse. </param>
@@ -88,6 +87,11 @@ namespace Azure.ResourceManager.NetApp.Models
                     writer.WriteObjectValue(item, options);
                 }
                 writer.WriteEndArray();
+            }
+            if (Optional.IsDefined(EntraIdConfig))
+            {
+                writer.WritePropertyName("entraIdConfig"u8);
+                WriteEntraIdConfig(writer, options);
             }
             if (Optional.IsDefined(Encryption))
             {
@@ -172,6 +176,7 @@ namespace Azure.ResourceManager.NetApp.Models
             }
             string provisioningState = default;
             IList<NetAppAccountActiveDirectory> activeDirectories = default;
+            object entraIdConfig = default;
             NetAppAccountEncryption encryption = default;
             bool disableShowmountIsDefined = false;
             bool? disableShowmount = default;
@@ -199,6 +204,11 @@ namespace Azure.ResourceManager.NetApp.Models
                         array.Add(NetAppAccountActiveDirectory.DeserializeNetAppAccountActiveDirectory(item, options));
                     }
                     activeDirectories = array;
+                    continue;
+                }
+                if (prop.NameEquals("entraIdConfig"u8))
+                {
+                    ReadEntraIdConfig(prop, ref entraIdConfig, options);
                     continue;
                 }
                 if (prop.NameEquals("encryption"u8))
@@ -258,6 +268,7 @@ namespace Azure.ResourceManager.NetApp.Models
             return new AccountProperties(
                 provisioningState,
                 activeDirectories ?? new ChangeTrackingList<NetAppAccountActiveDirectory>(),
+                entraIdConfig,
                 encryption,
                 disableShowmount,
                 nfsV4IdDomain,

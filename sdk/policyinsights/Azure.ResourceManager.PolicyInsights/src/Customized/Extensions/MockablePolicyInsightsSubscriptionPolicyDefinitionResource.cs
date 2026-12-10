@@ -71,7 +71,7 @@ namespace Azure.ResourceManager.PolicyInsights.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PolicyEventsGetQueryResultsForPolicyDefinitionPolicyEventsAsyncCollectionResultOfT(
+            return new PolicyEvents.GetQueryResultsForPolicyDefinitionPolicyEventsAsyncCollectionResultOfT(
                 PolicyEventsRestClient,
                 Id.SubscriptionId,
                 policyEventType.ToString(),
@@ -115,7 +115,7 @@ namespace Azure.ResourceManager.PolicyInsights.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PolicyEventsGetQueryResultsForPolicyDefinitionPolicyEventsCollectionResultOfT(
+            return new PolicyEvents.GetQueryResultsForPolicyDefinitionPolicyEventsCollectionResultOfT(
                 PolicyEventsRestClient,
                 Id.SubscriptionId,
                 policyEventType.ToString(),
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.PolicyInsights.Mocking
         public virtual AsyncPageable<PolicyState> GetPolicyStateQueryResultsAsync(PolicyStateType policyStateType, PolicyQuerySettings policyQuerySettings = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext { CancellationToken = cancellationToken };
-            return new PolicyStatesGetQueryResultsForPolicyDefinitionPolicyStatesAsyncCollectionResultOfT(
+            return new PolicyStates.GetQueryResultsForPolicyDefinitionPolicyStatesAsyncCollectionResultOfT(
                 PolicyStatesRestClient,
                 Id.SubscriptionId,
                 policyStateType.ToString(),
@@ -155,7 +155,7 @@ namespace Azure.ResourceManager.PolicyInsights.Mocking
         public virtual Pageable<PolicyState> GetPolicyStateQueryResults(PolicyStateType policyStateType, PolicyQuerySettings policyQuerySettings = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext { CancellationToken = cancellationToken };
-            return new PolicyStatesGetQueryResultsForPolicyDefinitionPolicyStatesCollectionResultOfT(
+            return new PolicyStates.GetQueryResultsForPolicyDefinitionPolicyStatesCollectionResultOfT(
                 PolicyStatesRestClient,
                 Id.SubscriptionId,
                 policyStateType.ToString(),
@@ -194,7 +194,7 @@ namespace Azure.ResourceManager.PolicyInsights.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PolicyStatesSummarizeForPolicyDefinitionPolicyStatesAsyncCollectionResultOfT(
+            return new PolicyStates.SummarizeForPolicyDefinitionPolicyStatesAsyncCollectionResultOfT(
                 PolicyStatesRestClient,
                 Id.SubscriptionId,
                 policyStateSummaryType.ToString(),
@@ -234,7 +234,7 @@ namespace Azure.ResourceManager.PolicyInsights.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PolicyStatesSummarizeForPolicyDefinitionPolicyStatesCollectionResultOfT(
+            return new PolicyStates.SummarizeForPolicyDefinitionPolicyStatesCollectionResultOfT(
                 PolicyStatesRestClient,
                 Id.SubscriptionId,
                 policyStateSummaryType.ToString(),
