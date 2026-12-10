@@ -5,6 +5,7 @@
     <RootNamespace>Azure.AI.AgentServer.Core</RootNamespace>
     <Version>1.0.1</Version>
     <ApiCompatVersion>1.0.0</ApiCompatVersion>
+    <!-- Core is classified as a client library, so ApiCompat would default to a netstandard2.0 baseline, but Core only ships the runnable TFMs. -->
     <ApiCompatBaselineTargetFramework>net8.0</ApiCompatBaselineTargetFramework>
     <Description>Shared foundation for Azure AI Agent Server packages — provides port binding, health probes, OpenTelemetry, graceful shutdown, and the composable AgentHostBuilder.</Description>
     <PackageTags>Microsoft Azure AI Agent Server Core ASP.NET Core OpenTelemetry</PackageTags>
