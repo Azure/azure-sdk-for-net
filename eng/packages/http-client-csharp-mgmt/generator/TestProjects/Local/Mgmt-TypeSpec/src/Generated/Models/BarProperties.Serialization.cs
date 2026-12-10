@@ -8,8 +8,10 @@
 using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
+using System.Text;
 using System.Text.Json;
 using Azure.Generator.MgmtTypeSpec.Tests;
+using Azure.ResourceManager.Models;
 
 namespace Azure.Generator.MgmtTypeSpec.Tests.Models
 {
@@ -99,6 +101,11 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
                 writer.WritePropertyName("doubleValue"u8);
                 writer.WriteNumberValue(DoubleValue.Value);
             }
+            if (Optional.IsDefined(TrackedResource))
+            {
+                writer.WritePropertyName("trackedResource"u8);
+                ((IJsonModel<TrackedResourceData>)TrackedResource).Write(writer, options);
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -146,6 +153,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
             bool? boolValue = default;
             float? floatValue = default;
             double? doubleValue = default;
+            TrackedResourceData trackedResource = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -190,6 +198,15 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
                     doubleValue = prop.Value.GetDouble();
                     continue;
                 }
+                if (prop.NameEquals("trackedResource"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    trackedResource = ModelReaderWriter.Read<TrackedResourceData>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), ModelSerializationExtensions.WireOptions, AzureGeneratorMgmtTypeSpecTestsContext.Default);
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
@@ -201,6 +218,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
                 boolValue,
                 floatValue,
                 doubleValue,
+                trackedResource,
                 additionalBinaryDataProperties);
         }
     }

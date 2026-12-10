@@ -347,7 +347,7 @@ namespace Azure.AI.Projects.Evaluation
             scope.Start();
             try
             {
-                return new EvaluationRulesGetAllCollectionResult(this, actionType, agentName, enabled, options);
+                return new GetAllCollectionResult(this, actionType, agentName, enabled, options);
             }
             catch (Exception e)
             {
@@ -376,7 +376,7 @@ namespace Azure.AI.Projects.Evaluation
             scope.Start();
             try
             {
-                return new EvaluationRulesGetAllAsyncCollectionResult(this, actionType, agentName, enabled, options);
+                return new GetAllAsyncCollectionResult(this, actionType, agentName, enabled, options);
             }
             catch (Exception e)
             {
@@ -393,7 +393,7 @@ namespace Azure.AI.Projects.Evaluation
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual CollectionResult<EvaluationRule> GetAll(EvaluationRuleActionType? actionType = default, string agentName = default, bool? enabled = default, CancellationToken cancellationToken = default)
         {
-            return new EvaluationRulesGetAllCollectionResultOfT(this, actionType?.ToString(), agentName, enabled, cancellationToken.ToRequestOptions());
+            return new GetAllCollectionResultOfT(this, actionType?.ToString(), agentName, enabled, cancellationToken.ToRequestOptions());
         }
 
         /// <summary> Returns the evaluation rules configured for the project, optionally filtered by action type, agent name, or enabled state. </summary>
@@ -404,7 +404,7 @@ namespace Azure.AI.Projects.Evaluation
         /// <exception cref="ClientResultException"> Service returned a non-success status code. </exception>
         public virtual AsyncCollectionResult<EvaluationRule> GetAllAsync(EvaluationRuleActionType? actionType = default, string agentName = default, bool? enabled = default, CancellationToken cancellationToken = default)
         {
-            return new EvaluationRulesGetAllAsyncCollectionResultOfT(this, actionType?.ToString(), agentName, enabled, cancellationToken.ToRequestOptions());
+            return new GetAllAsyncCollectionResultOfT(this, actionType?.ToString(), agentName, enabled, cancellationToken.ToRequestOptions());
         }
     }
 }

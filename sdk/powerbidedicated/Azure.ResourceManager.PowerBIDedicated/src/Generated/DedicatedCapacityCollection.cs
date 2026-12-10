@@ -300,7 +300,7 @@ namespace Azure.ResourceManager.PowerBIDedicated
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DedicatedCapacityData, DedicatedCapacityResource>(new DedicatedCapacityDataAsyncCollectionResultOfT(_capacitiesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "DedicatedCapacityCollection.GetAll"), data => new DedicatedCapacityResource(Client, data));
+            return new AsyncPageableWrapper<DedicatedCapacityData, DedicatedCapacityResource>(new Capacities.GetByResourceGroupAsyncCollectionResultOfT(_capacitiesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "DedicatedCapacityCollection.GetAll"), data => new DedicatedCapacityResource(Client, data));
         }
 
         /// <summary>
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.PowerBIDedicated
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DedicatedCapacityData, DedicatedCapacityResource>(new DedicatedCapacityDataCollectionResultOfT(_capacitiesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "DedicatedCapacityCollection.GetAll"), data => new DedicatedCapacityResource(Client, data));
+            return new PageableWrapper<DedicatedCapacityData, DedicatedCapacityResource>(new Capacities.GetByResourceGroupCollectionResultOfT(_capacitiesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "DedicatedCapacityCollection.GetAll"), data => new DedicatedCapacityResource(Client, data));
         }
 
         /// <summary>

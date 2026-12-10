@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.SecurityInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SecurityInsightsBookmarkData, SecurityInsightsBookmarkResource>(new SecurityInsightsBookmarkDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SecurityInsightsBookmarkData, SecurityInsightsBookmarkResource>(new Bookmarks.GetAllAsyncCollectionResultOfT(
                 _bookmarksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.SecurityInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SecurityInsightsBookmarkData, SecurityInsightsBookmarkResource>(new SecurityInsightsBookmarkDataCollectionResultOfT(
+            return new PageableWrapper<SecurityInsightsBookmarkData, SecurityInsightsBookmarkResource>(new Bookmarks.GetAllCollectionResultOfT(
                 _bookmarksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

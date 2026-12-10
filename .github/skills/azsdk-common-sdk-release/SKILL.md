@@ -22,6 +22,7 @@ DO NOT USE FOR: SDK development, code generation, pipeline debugging, release pl
 
 - Requires the `azure-sdk-mcp` server; there is no CLI fallback for the release workflow.
 - Collect `packageName` and `language`, then run the readiness check before attempting to trigger release.
+- Before queueing, ask whether a release plan exists when its ID is missing, or ask the user to confirm an ID already in context. Do not infer the ID. A readiness-only check does not need this confirmation.
 - If release is triggered, show the pipeline link and remind the user that the release stage still requires approval.
 
 ## MCP Tools
@@ -33,9 +34,10 @@ DO NOT USE FOR: SDK development, code generation, pipeline debugging, release pl
 ## Steps
 
 1. **Collect Info** — Get `packageName` and `language` from the user. Optionally get `branch` (defaults to main).
-2. **Determine Intent** — If the user explicitly asks to "check readiness" or "check if ready", run `azure-sdk-mcp:azsdk_release_sdk` with `checkReady: true`. Otherwise, proceed to trigger the release directly.
-3. **Trigger Release** — Run `azure-sdk-mcp:azsdk_release_sdk` with `checkReady: false` (the default). Show pipeline link and inform user they must approve the release stage.
-4. **Review Results** — If the release fails due to readiness issues, display failing checks and guide user to resolve.
+2. **Determine Intent** — If the user explicitly asks to "check readiness" or "check if ready", run `azure-sdk-mcp:azsdk_release_sdk` with `checkReady: true`. Otherwise, continue with release-plan confirmation.
+3. **Confirm Release Plan** — If no ID is in context, ask the user to check whether a release plan exists for this package and provide its ID if it does. If an ID is already in context, show it and ask the user to confirm it is correct. Wait for the answer before queueing. If the user confirms no plan exists, continue without an ID.
+4. **Trigger Release** — Run `azure-sdk-mcp:azsdk_release_sdk` with `checkReady: false` and the confirmed `releasePlanId` when available; omit `releasePlanId` when the user confirms no plan exists. Show pipeline link and inform user they must approve the release stage.
+5. **Review Results** — If the release fails due to readiness issues, display failing checks and guide user to resolve.
 
 ## Examples
 

@@ -312,7 +312,6 @@ namespace Azure.Storage.Files.DataLake
             Diagnostics.LoggedHeaderNames.Add("If-Unmodified-Since");
             Diagnostics.LoggedHeaderNames.Add("If-Match");
             Diagnostics.LoggedHeaderNames.Add("If-None-Match");
-            Diagnostics.LoggedHeaderNames.Add("x-ms-rename-source");
             Diagnostics.LoggedHeaderNames.Add("x-ms-source-lease-id");
             Diagnostics.LoggedHeaderNames.Add("x-ms-permissions");
             Diagnostics.LoggedHeaderNames.Add("x-ms-umask");

@@ -179,7 +179,7 @@ namespace Azure.ResourceManager.NetworkSecurity
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NeuroShieldMitigationData, NeuroShieldMitigationResource>(new NeuroShieldMitigationDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<NeuroShieldMitigationData, NeuroShieldMitigationResource>(new NeuroShieldMitigations.GetAllAsyncCollectionResultOfT(
                 _neuroShieldMitigationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -218,7 +218,7 @@ namespace Azure.ResourceManager.NetworkSecurity
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NeuroShieldMitigationData, NeuroShieldMitigationResource>(new NeuroShieldMitigationDataCollectionResultOfT(
+            return new PageableWrapper<NeuroShieldMitigationData, NeuroShieldMitigationResource>(new NeuroShieldMitigations.GetAllCollectionResultOfT(
                 _neuroShieldMitigationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

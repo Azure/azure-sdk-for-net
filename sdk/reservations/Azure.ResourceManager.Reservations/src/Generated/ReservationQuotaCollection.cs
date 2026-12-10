@@ -308,7 +308,7 @@ namespace Azure.ResourceManager.Reservations
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ReservationQuotaData, ReservationQuotaResource>(new ReservationQuotaDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ReservationQuotaData, ReservationQuotaResource>(new Quota.GetAllAsyncCollectionResultOfT(
                 _quotaRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 _providerId,
@@ -342,7 +342,7 @@ namespace Azure.ResourceManager.Reservations
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ReservationQuotaData, ReservationQuotaResource>(new ReservationQuotaDataCollectionResultOfT(
+            return new PageableWrapper<ReservationQuotaData, ReservationQuotaResource>(new Quota.GetAllCollectionResultOfT(
                 _quotaRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 _providerId,

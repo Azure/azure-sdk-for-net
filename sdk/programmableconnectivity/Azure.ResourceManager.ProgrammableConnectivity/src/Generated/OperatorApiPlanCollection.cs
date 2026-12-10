@@ -181,7 +181,7 @@ namespace Azure.ResourceManager.ProgrammableConnectivity
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<OperatorApiPlanData, OperatorApiPlanResource>(new OperatorApiPlanDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<OperatorApiPlanData, OperatorApiPlanResource>(new OperatorApiPlans.GetBySubscriptionAsyncCollectionResultOfT(
                 _operatorApiPlansRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
@@ -219,7 +219,7 @@ namespace Azure.ResourceManager.ProgrammableConnectivity
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<OperatorApiPlanData, OperatorApiPlanResource>(new OperatorApiPlanDataCollectionResultOfT(
+            return new PageableWrapper<OperatorApiPlanData, OperatorApiPlanResource>(new OperatorApiPlans.GetBySubscriptionCollectionResultOfT(
                 _operatorApiPlansRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,

@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.ContainerService
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ContainerServiceAlertConfigurationData, ContainerServiceAlertConfigurationResource>(new ContainerServiceAlertConfigurationDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ContainerServiceAlertConfigurationData, ContainerServiceAlertConfigurationResource>(new AlertConfigurations.GetByManagedClusterAsyncCollectionResultOfT(
                 _alertConfigurationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.ContainerService
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ContainerServiceAlertConfigurationData, ContainerServiceAlertConfigurationResource>(new ContainerServiceAlertConfigurationDataCollectionResultOfT(
+            return new PageableWrapper<ContainerServiceAlertConfigurationData, ContainerServiceAlertConfigurationResource>(new AlertConfigurations.GetByManagedClusterCollectionResultOfT(
                 _alertConfigurationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

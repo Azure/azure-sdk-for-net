@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.Storage
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AdvancedPlatformMetricsRuleData, AdvancedPlatformMetricsRuleResource>(new AdvancedPlatformMetricsRuleDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<AdvancedPlatformMetricsRuleData, AdvancedPlatformMetricsRuleResource>(new AdvancedPlatformMetrics.GetAllAsyncCollectionResultOfT(
                 _advancedPlatformMetricsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -310,7 +310,7 @@ namespace Azure.ResourceManager.Storage
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AdvancedPlatformMetricsRuleData, AdvancedPlatformMetricsRuleResource>(new AdvancedPlatformMetricsRuleDataCollectionResultOfT(
+            return new PageableWrapper<AdvancedPlatformMetricsRuleData, AdvancedPlatformMetricsRuleResource>(new AdvancedPlatformMetrics.GetAllCollectionResultOfT(
                 _advancedPlatformMetricsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

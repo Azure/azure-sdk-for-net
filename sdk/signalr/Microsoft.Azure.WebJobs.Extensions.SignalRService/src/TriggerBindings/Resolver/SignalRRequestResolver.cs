@@ -5,6 +5,7 @@ using System;
 using System.Buffers;
 using System.Linq;
 using System.Net.Http;
+using System.Net.Http.Headers;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
@@ -86,14 +87,33 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
             {
                 context.Query = SignalRTriggerUtils.GetQueryDictionary(values.FirstOrDefault());
             }
-            if (request.Headers.TryGetValues(Constants.AsrsUserClaims, out values))
+            if (request.Headers.TryGetValues(Constants.AsrsUserClaims, out var claimValues))
             {
-                context.Claims = SignalRTriggerUtils.GetClaimDictionary(values.FirstOrDefault());
+                if (request.Headers.TryGetValues(Constants.AsrsHeaderEncoding, out var encodingValues))
+                {
+                    var encodings = encodingValues.ToArray();
+                    var claims = claimValues.ToArray();
+                    if (encodings.Length != 1 || !HasSupportedClaimsEncoding(encodings[0]) ||
+                        claims.Length != 1 ||
+                        !SignalRTriggerUtils.TryGetEncodedClaimDictionary(claims[0], out var decodedClaims))
+                    {
+                        return false;
+                    }
+                    context.Claims = decodedClaims;
+                }
+                else
+                {
+                    context.Claims = SignalRTriggerUtils.GetClaimDictionary(claimValues.FirstOrDefault());
+                }
             }
             context.Headers = SignalRTriggerUtils.GetHeaderDictionary(request.Headers);
 
             return true;
         }
+
+        private static bool HasSupportedClaimsEncoding(string encoding) =>
+            NameValueWithParametersHeaderValue.TryParse(encoding, out var header) &&
+            header.Parameters.Prepend(header).Any(parameter => parameter.Name == "claims" && parameter.Value == "v01");
 
         public async Task<(T Message, IHubProtocol Protocol)> GetMessageAsync<T>(HttpRequestMessage request) where T : ServerlessMessage, new()
         {

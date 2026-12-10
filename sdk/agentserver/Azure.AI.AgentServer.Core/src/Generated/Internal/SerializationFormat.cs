@@ -5,7 +5,7 @@
 
 #nullable disable
 
-namespace Azure.AI.AgentServer.Core.Storage
+namespace Azure.AI.AgentServer.Core
 {
     internal enum SerializationFormat
     {

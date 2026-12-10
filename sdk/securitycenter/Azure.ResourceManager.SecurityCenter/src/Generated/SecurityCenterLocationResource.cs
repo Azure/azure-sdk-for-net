@@ -324,7 +324,7 @@ namespace Azure.ResourceManager.SecurityCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new ExternalSecuritySolutionAsyncCollectionResultOfT(_externalSecuritySolutionsRestClient, Guid.Parse(Id.SubscriptionId), Id.Name, context, "SecurityCenterLocationResource.GetExternalSecuritySolutionsByHomeRegion");
+            return new ExternalSecuritySolutions.GetExternalSecuritySolutionsByHomeRegionAsyncCollectionResultOfT(_externalSecuritySolutionsRestClient, Guid.Parse(Id.SubscriptionId), Id.Name, context, "SecurityCenterLocationResource.GetExternalSecuritySolutionsByHomeRegion");
         }
 
         /// <summary>
@@ -356,7 +356,7 @@ namespace Azure.ResourceManager.SecurityCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new ExternalSecuritySolutionCollectionResultOfT(_externalSecuritySolutionsRestClient, Guid.Parse(Id.SubscriptionId), Id.Name, context, "SecurityCenterLocationResource.GetExternalSecuritySolutionsByHomeRegion");
+            return new ExternalSecuritySolutions.GetExternalSecuritySolutionsByHomeRegionCollectionResultOfT(_externalSecuritySolutionsRestClient, Guid.Parse(Id.SubscriptionId), Id.Name, context, "SecurityCenterLocationResource.GetExternalSecuritySolutionsByHomeRegion");
         }
 
         /// <summary>

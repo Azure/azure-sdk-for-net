@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<WorkloadGroupData, WorkloadGroupResource>(new WorkloadGroupDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<WorkloadGroupData, WorkloadGroupResource>(new WorkloadGroups.GetByDatabaseAsyncCollectionResultOfT(
                 _workloadGroupsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<WorkloadGroupData, WorkloadGroupResource>(new WorkloadGroupDataCollectionResultOfT(
+            return new PageableWrapper<WorkloadGroupData, WorkloadGroupResource>(new WorkloadGroups.GetByDatabaseCollectionResultOfT(
                 _workloadGroupsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SqlServerVirtualNetworkRuleData, SqlServerVirtualNetworkRuleResource>(new SqlServerVirtualNetworkRuleDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SqlServerVirtualNetworkRuleData, SqlServerVirtualNetworkRuleResource>(new VirtualNetworkRules.GetByServerAsyncCollectionResultOfT(
                 _virtualNetworkRulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SqlServerVirtualNetworkRuleData, SqlServerVirtualNetworkRuleResource>(new SqlServerVirtualNetworkRuleDataCollectionResultOfT(
+            return new PageableWrapper<SqlServerVirtualNetworkRuleData, SqlServerVirtualNetworkRuleResource>(new VirtualNetworkRules.GetByServerCollectionResultOfT(
                 _virtualNetworkRulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

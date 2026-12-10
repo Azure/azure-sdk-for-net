@@ -28,8 +28,9 @@ the matching section and check against it. Fetch a page's Markdown source, not i
 `https://azure.github.io/azure-sdk/<lang>_<page>.html` is
 `https://raw.githubusercontent.com/Azure/azure-sdk/main/docs/<lang>/<page>.md`. Find a section by
 its heading `{#id}` or requirement `id="…"`, and cite it as the page link plus `#<id>`.
-When the guidelines and this file disagree, the published guidelines win unless this file names the
-requirement it supersedes. Report any other discrepancy so this file can be corrected.
+When the guidelines and a rule in this file or `naming-rules.md` disagree, the published guidelines
+win unless that rule names the requirement it supersedes. Report any other discrepancy so the rule
+can be corrected.
 
 <a name="guidelines-precedence" href="#guidelines-precedence">§</a> Precedence within the guidelines themselves: **more specific beats more general**. Where the
 .NET SDK guidelines explicitly address a point, they win over both the general Azure SDK
@@ -262,6 +263,13 @@ entries that no longer match a real diff accumulate silently and nothing will fl
      tests it reruns
   3. **Schema** — every new setting appears in the package's `ConfigurationSchema.json` with its
      bound name, type, and allowed values
+- <a name="client-configuration-removal" href="#client-configuration-removal">§</a> **A broken configuration path gets fixed, not hidden** 🔴. Making the `*ClientSettings` type, its
+  settings constructor, or its host extensions non-public or suppressed, or keeping
+  `ConfigurationSchema.json` out of the package, removes the configuration and DI equivalent of the
+  code constructors that [client-configuration-parity](#client-configuration-parity) requires.
+  Replace a suppressed generated settings constructor with a public hand-written one, with the
+  configuration tests that rule asks for. `*ClientBuilderExtensions` don't substitute for it
+  ([client-settings](#client-settings))
 
 ## Naming — Review-Only
 
@@ -800,3 +808,12 @@ or in-repo path. Entries that map to no service directory are owned by `sdk/core
   and reusing a deleted rule's name sends those links to the wrong rule 🟡. A rule is a bullet,
   bold-led paragraph, or table row that states its own requirement; sub-bullets and numbered
   steps that only explain it share its anchor.
+- <a name="skill-examine-all-input" href="#skill-examine-all-input">§</a> **Review automation examines all of its input.**
+  A change to the code-review skill, the re-review workflow, or their helpers that leaves part of
+  its input unexamined — a size, line, or lookup cap, a timeout, a path or type filter, a parse
+  that keeps only the first match, or a `catch` that moves on — means that part is never reviewed.
+  Make the work fit instead, such as a linear parse in place of a length cap 🟡. A limit that
+  cannot be avoided names each item it skipped where the result is read, such as the dependency
+  report's "Not looked up" list or a comment on the pull request; a skip with no such record makes
+  a partial review look complete 🔴. A rule that reads the input and finds nothing to report is
+  not a skip.

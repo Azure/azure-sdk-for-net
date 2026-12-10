@@ -178,7 +178,7 @@ namespace Azure.ResourceManager.SecurityCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<RegulatoryComplianceAssessmentData, RegulatoryComplianceAssessmentResource>(new RegulatoryComplianceAssessmentDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<RegulatoryComplianceAssessmentData, RegulatoryComplianceAssessmentResource>(new RegulatoryComplianceAssessments.GetAllAsyncCollectionResultOfT(
                 _regulatoryComplianceAssessmentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.Parent.Name,
@@ -214,7 +214,7 @@ namespace Azure.ResourceManager.SecurityCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<RegulatoryComplianceAssessmentData, RegulatoryComplianceAssessmentResource>(new RegulatoryComplianceAssessmentDataCollectionResultOfT(
+            return new PageableWrapper<RegulatoryComplianceAssessmentData, RegulatoryComplianceAssessmentResource>(new RegulatoryComplianceAssessments.GetAllCollectionResultOfT(
                 _regulatoryComplianceAssessmentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.Parent.Name,
