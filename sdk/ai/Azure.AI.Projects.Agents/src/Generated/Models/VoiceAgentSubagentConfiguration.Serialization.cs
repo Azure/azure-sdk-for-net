@@ -23,7 +23,6 @@ namespace Azure.AI.Projects.Agents
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         protected virtual VoiceAgentSubagentConfiguration PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentSubagentConfiguration>)this).GetFormatFromOptions(options) : options.Format;
@@ -38,10 +37,8 @@ namespace Azure.AI.Projects.Agents
                     throw new FormatException($"The model {nameof(VoiceAgentSubagentConfiguration)} does not support reading '{options.Format}' format.");
             }
         }
-#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="options"> The client options for reading and writing models. </param>
-#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentSubagentConfiguration>)this).GetFormatFromOptions(options) : options.Format;
@@ -53,38 +50,28 @@ namespace Azure.AI.Projects.Agents
                     throw new FormatException($"The model {nameof(VoiceAgentSubagentConfiguration)} does not support writing '{options.Format}' format.");
             }
         }
-#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="options"> The client options for reading and writing models. </param>
-#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         BinaryData IPersistableModel<VoiceAgentSubagentConfiguration>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
-#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         VoiceAgentSubagentConfiguration IPersistableModel<VoiceAgentSubagentConfiguration>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
-#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="options"> The client options for reading and writing models. </param>
-#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         string IPersistableModel<VoiceAgentSubagentConfiguration>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
-#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         void IJsonModel<VoiceAgentSubagentConfiguration>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
-#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentSubagentConfiguration>)this).GetFormatFromOptions(options) : options.Format;
@@ -110,17 +97,13 @@ namespace Azure.AI.Projects.Agents
                 }
             }
         }
-#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         VoiceAgentSubagentConfiguration IJsonModel<VoiceAgentSubagentConfiguration>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
-#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         protected virtual VoiceAgentSubagentConfiguration JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<VoiceAgentSubagentConfiguration>)this).GetFormatFromOptions(options) : options.Format;
@@ -131,11 +114,9 @@ namespace Azure.AI.Projects.Agents
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
             return DeserializeVoiceAgentSubagentConfiguration(document.RootElement, options);
         }
-#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         internal static VoiceAgentSubagentConfiguration DeserializeVoiceAgentSubagentConfiguration(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Object)
@@ -163,6 +144,5 @@ namespace Azure.AI.Projects.Agents
             }
             return UnknownVoiceAgentSubagentConfiguration.DeserializeUnknownVoiceAgentSubagentConfiguration(element, options);
         }
-#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
     }
 }
