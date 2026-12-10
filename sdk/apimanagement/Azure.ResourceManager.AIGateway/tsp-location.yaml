@@ -1,5 +1,5 @@
 directory: specification/apimanagement/resource-manager/Microsoft.ApiManagement/AIGateway
-commit: cc31037d957cd9f347528e744625de7461b97a77
+commit: 5244fabfe6328e2a69db7e7fe007cf4bbe1b4de9
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 

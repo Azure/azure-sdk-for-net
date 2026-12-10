@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.AIGateway
             return message;
         }
 
-        internal HttpMessage CreateUpdateRequest(Guid subscriptionId, string resourceGroupName, string aiGatewayName, string ifMatch, RequestContent content, RequestContext context)
+        internal HttpMessage CreateUpdateRequest(Guid subscriptionId, string resourceGroupName, string aiGatewayName, ETag ifMatch, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -102,14 +102,14 @@ namespace Azure.ResourceManager.AIGateway
             request.Uri = uri;
             request.Method = RequestMethod.Patch;
             _userAgent.Apply(message);
-            request.Headers.SetValue("If-Match", ifMatch);
+            request.Headers.SetValue("If-Match", TypeFormatters.ConvertToString(ifMatch));
             request.Headers.SetValue("Content-Type", "application/json");
             request.Headers.SetValue("Accept", "application/json");
             request.Content = content;
             return message;
         }
 
-        internal HttpMessage CreateDeleteRequest(Guid subscriptionId, string resourceGroupName, string aiGatewayName, string ifMatch, RequestContext context)
+        internal HttpMessage CreateDeleteRequest(Guid subscriptionId, string resourceGroupName, string aiGatewayName, ETag ifMatch, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.AIGateway
             request.Uri = uri;
             request.Method = RequestMethod.Delete;
             _userAgent.Apply(message);
-            request.Headers.SetValue("If-Match", ifMatch);
+            request.Headers.SetValue("If-Match", TypeFormatters.ConvertToString(ifMatch));
             return message;
         }
 

@@ -8,6 +8,7 @@ trigger:
     - release/*
   paths:
     include:
+    - sdk/apimanagement/Azure.ResourceManager.AIGateway
     - sdk/apimanagement/Azure.ResourceManager.ApiManagement
     - sdk/apimanagement/Azure.Provisioning.ApiManagement
 extends:

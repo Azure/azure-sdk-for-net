@@ -124,7 +124,7 @@ namespace Azure.ResourceManager.AIGateway.Tests
 
             ArmOperation<AIGatewayResource> updateOp = await fetched.Value.UpdateAsync(
                 WaitUntil.Completed,
-                fetched.Value.Data.ETag.Value.ToString(),
+                fetched.Value.Data.ETag.Value,
                 patch);
             Assert.That(updateOp.Value.Data.ETag, Is.EqualTo(new ETag("\"etag-2\"")));
             Assert.That(updateOp.Value.Data.Sku.Name, Is.EqualTo("Premium"));
@@ -136,7 +136,7 @@ namespace Azure.ResourceManager.AIGateway.Tests
 
             ArmOperation deleteOp = await updateOp.Value.DeleteAsync(
                 WaitUntil.Completed,
-                updateOp.Value.Data.ETag.Value.ToString());
+                updateOp.Value.Data.ETag.Value);
             Assert.That(deleteOp.HasCompleted, Is.True);
 
             MockRequest deleteRequest = transport.Requests[3];
