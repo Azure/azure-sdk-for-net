@@ -19,7 +19,7 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
     public class WebPubSubChatServiceClientOperationsTests : ClientTestBase
     {
         private const string Endpoint = "https://contoso.webpubsub.azure.com";
-        private const string ApiVersion = "2026-08-01-preview";
+        private const string ApiVersion = "2026-11-01";
         private const string RoomJson = """{"id":"room1","title":"General","defaultConversation":"c.room1.default","etag":"room-etag"}""";
         private const string UserJson = """{"kind":"Human","id":"alice","nickname":"Alice","roleName":"user.normal","etag":"user-etag"}""";
         private const string TopicJson = """{"id":"topic1","title":"Planning","createdAt":"2026-08-01T12:00:00Z","createdBy":"alice","state":"Normal","conversationId":"c.room1.topic1","etag":"topic-etag"}""";

@@ -1,6 +1,6 @@
 # Topics and discovery
 
-These operations require service API version `2026-08-01-preview`, the client
+These operations require service API version `2026-11-01`, the client
 default. See [authentication and API-version selection](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/README.md#authenticate-the-client).
 
 ## Discover rooms

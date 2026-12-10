@@ -239,6 +239,7 @@ namespace Azure.Messaging.WebPubSub.Chat
     public partial class WebPubSubChatServiceClient
     {
         protected WebPubSubChatServiceClient() { }
+        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("SCME0002")]
         public WebPubSubChatServiceClient(Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClientSettings settings) { }
         public WebPubSubChatServiceClient(string connectionString, string hub) { }
         public WebPubSubChatServiceClient(string connectionString, string hub, Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClientOptions options) { }
@@ -351,6 +352,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         public virtual System.Threading.Tasks.Task<Azure.Response> UpdateTopicAsync(string roomId, string topicId, Azure.Core.RequestContent content, Azure.MatchConditions matchConditions = null, Azure.RequestContext context = null) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.Response<Azure.Messaging.WebPubSub.Chat.ChatTopic>> UpdateTopicAsync(string roomId, string topicId, Azure.Messaging.WebPubSub.Chat.UpdateTopicOptions options, Azure.MatchConditions matchConditions = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
     }
+    [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("SCME0002")]
     public static partial class WebPubSubChatServiceClientHostExtensions
     {
         public static System.ClientModel.Primitives.IClientBuilder AddKeyedWebPubSubChatServiceClient(this Microsoft.Extensions.Hosting.IHostApplicationBuilder host, string key, string sectionName) { throw null; }
@@ -360,14 +362,14 @@ namespace Azure.Messaging.WebPubSub.Chat
     }
     public partial class WebPubSubChatServiceClientOptions : Azure.Core.ClientOptions
     {
-        public WebPubSubChatServiceClientOptions(Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClientOptions.ServiceVersion version = Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClientOptions.ServiceVersion.V2026_08_01_Preview) { }
+        public WebPubSubChatServiceClientOptions(Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClientOptions.ServiceVersion version = Azure.Messaging.WebPubSub.Chat.WebPubSubChatServiceClientOptions.ServiceVersion.V2026_11_01) { }
         public System.Uri ReverseProxyEndpoint { get { throw null; } set { } }
         public enum ServiceVersion
         {
-            V2026_02_01_Preview = 1,
-            V2026_08_01_Preview = 2,
+            V2026_11_01 = 1,
         }
     }
+    [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("SCME0002")]
     public partial class WebPubSubChatServiceClientSettings : System.ClientModel.Primitives.ClientSettings
     {
         public WebPubSubChatServiceClientSettings() { }
