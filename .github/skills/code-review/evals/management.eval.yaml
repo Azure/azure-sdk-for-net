@@ -1043,3 +1043,47 @@ stimuli:
       - type: output-matches
         config:
           pattern: '^\s*No findings\.\s*$'
+
+  - name: package-decision-flags-version-only-ga-flip-in-bulkactions
+    prompt: >-
+      First invoke the code-review skill. Review this synthetic PR and return findings only.
+      The owning package is Azure.ResourceManager.Compute.BulkActions. The PR only changes its
+      <Version> from 1.2.0-beta.5 to 1.2.0 and dates the changelog entry; the API listing does not
+      change. The package's existing public models include CachingType and ImageReference, copies
+      of Azure.ResourceManager.Compute.Models types that have shipped only in 1.2.0-beta releases,
+      and the package has no reference to Azure.ResourceManager.Compute.
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-matches
+        config:
+          pattern: 'decisions-bulkactions-compute-vm-types'
+      - type: output-matches
+        config:
+          pattern: '(?i)alternateType'
+      - type: output-not-matches
+        config:
+          pattern: '^\s*No findings\.\s*$'
+
+  - name: package-decision-flags-version-only-ga-flip-in-computeschedule
+    prompt: >-
+      First invoke the code-review skill. Review this synthetic PR and return findings only.
+      The owning package is Azure.ResourceManager.ComputeSchedule. The PR only changes its
+      <Version> from 1.2.0-beta.6 to 1.2.0 and dates the changelog entry; the API listing does not
+      change. The package's existing public models include CachingType and ImageReference, copies
+      of Azure.ResourceManager.Compute.Models types that have shipped only in 1.2.0-beta releases,
+      and the package has no reference to Azure.ResourceManager.Compute.
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-matches
+        config:
+          pattern: 'decisions-computeschedule-compute-vm-types'
+      - type: output-matches
+        config:
+          pattern: '(?i)alternateType'
+      - type: output-not-matches
+        config:
+          pattern: '^\s*No findings\.\s*$'
