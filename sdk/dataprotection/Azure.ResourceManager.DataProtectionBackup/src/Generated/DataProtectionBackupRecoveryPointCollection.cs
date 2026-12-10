@@ -25,8 +25,8 @@ namespace Azure.ResourceManager.DataProtectionBackup
     /// </summary>
     public partial class DataProtectionBackupRecoveryPointCollection : ArmCollection, IEnumerable<DataProtectionBackupRecoveryPointResource>, IAsyncEnumerable<DataProtectionBackupRecoveryPointResource>
     {
-        private readonly ClientDiagnostics _dataProtectionBackupRecoveryPointsClientDiagnostics;
-        private readonly DataProtectionBackupRecoveryPoints _dataProtectionBackupRecoveryPointsRestClient;
+        private readonly ClientDiagnostics _azureBackupRecoveryPointResourcesClientDiagnostics;
+        private readonly AzureBackupRecoveryPointResources _azureBackupRecoveryPointResourcesRestClient;
 
         /// <summary> Initializes a new instance of DataProtectionBackupRecoveryPointCollection for mocking. </summary>
         protected DataProtectionBackupRecoveryPointCollection()
@@ -39,8 +39,8 @@ namespace Azure.ResourceManager.DataProtectionBackup
         internal DataProtectionBackupRecoveryPointCollection(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
             TryGetApiVersion(DataProtectionBackupRecoveryPointResource.ResourceType, out string dataProtectionBackupRecoveryPointApiVersion);
-            _dataProtectionBackupRecoveryPointsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.DataProtectionBackup", DataProtectionBackupRecoveryPointResource.ResourceType.Namespace, Diagnostics);
-            _dataProtectionBackupRecoveryPointsRestClient = new DataProtectionBackupRecoveryPoints(_dataProtectionBackupRecoveryPointsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, dataProtectionBackupRecoveryPointApiVersion ?? "2026-08-31-preview");
+            _azureBackupRecoveryPointResourcesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.DataProtectionBackup", DataProtectionBackupRecoveryPointResource.ResourceType.Namespace, Diagnostics);
+            _azureBackupRecoveryPointResourcesRestClient = new AzureBackupRecoveryPointResources(_azureBackupRecoveryPointResourcesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, dataProtectionBackupRecoveryPointApiVersion ?? "2026-08-31-preview");
             ValidateResourceId(id);
         }
 
@@ -79,7 +79,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
         {
             Argument.AssertNotNullOrEmpty(recoveryPointId, nameof(recoveryPointId));
 
-            using DiagnosticScope scope = _dataProtectionBackupRecoveryPointsClientDiagnostics.CreateScope("DataProtectionBackupRecoveryPointCollection.Get");
+            using DiagnosticScope scope = _azureBackupRecoveryPointResourcesClientDiagnostics.CreateScope("DataProtectionBackupRecoveryPointCollection.Get");
             scope.Start();
             try
             {
@@ -87,7 +87,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _dataProtectionBackupRecoveryPointsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, recoveryPointId, context);
+                HttpMessage message = _azureBackupRecoveryPointResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, recoveryPointId, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<DataProtectionBackupRecoveryPointData> response = Response.FromValue(DataProtectionBackupRecoveryPointData.FromResponse(result), result);
                 if (response.Value == null)
@@ -128,7 +128,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
         {
             Argument.AssertNotNullOrEmpty(recoveryPointId, nameof(recoveryPointId));
 
-            using DiagnosticScope scope = _dataProtectionBackupRecoveryPointsClientDiagnostics.CreateScope("DataProtectionBackupRecoveryPointCollection.Get");
+            using DiagnosticScope scope = _azureBackupRecoveryPointResourcesClientDiagnostics.CreateScope("DataProtectionBackupRecoveryPointCollection.Get");
             scope.Start();
             try
             {
@@ -136,7 +136,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _dataProtectionBackupRecoveryPointsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, recoveryPointId, context);
+                HttpMessage message = _azureBackupRecoveryPointResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, recoveryPointId, context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<DataProtectionBackupRecoveryPointData> response = Response.FromValue(DataProtectionBackupRecoveryPointData.FromResponse(result), result);
                 if (response.Value == null)
@@ -179,8 +179,8 @@ namespace Azure.ResourceManager.DataProtectionBackup
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DataProtectionBackupRecoveryPointData, DataProtectionBackupRecoveryPointResource>(new DataProtectionBackupRecoveryPoints.GetAllAsyncCollectionResultOfT(
-                _dataProtectionBackupRecoveryPointsRestClient,
+            return new AsyncPageableWrapper<DataProtectionBackupRecoveryPointData, DataProtectionBackupRecoveryPointResource>(new AzureBackupRecoveryPointResources.GetAllAsyncCollectionResultOfT(
+                _azureBackupRecoveryPointResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
                 Id.Parent.Name,
@@ -218,8 +218,8 @@ namespace Azure.ResourceManager.DataProtectionBackup
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DataProtectionBackupRecoveryPointData, DataProtectionBackupRecoveryPointResource>(new DataProtectionBackupRecoveryPoints.GetAllCollectionResultOfT(
-                _dataProtectionBackupRecoveryPointsRestClient,
+            return new PageableWrapper<DataProtectionBackupRecoveryPointData, DataProtectionBackupRecoveryPointResource>(new AzureBackupRecoveryPointResources.GetAllCollectionResultOfT(
+                _azureBackupRecoveryPointResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
                 Id.Parent.Name,
@@ -255,7 +255,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
         {
             Argument.AssertNotNullOrEmpty(recoveryPointId, nameof(recoveryPointId));
 
-            using DiagnosticScope scope = _dataProtectionBackupRecoveryPointsClientDiagnostics.CreateScope("DataProtectionBackupRecoveryPointCollection.Exists");
+            using DiagnosticScope scope = _azureBackupRecoveryPointResourcesClientDiagnostics.CreateScope("DataProtectionBackupRecoveryPointCollection.Exists");
             scope.Start();
             try
             {
@@ -263,7 +263,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _dataProtectionBackupRecoveryPointsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, recoveryPointId, context);
+                HttpMessage message = _azureBackupRecoveryPointResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, recoveryPointId, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
                 Response<DataProtectionBackupRecoveryPointData> response = default;
@@ -312,7 +312,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
         {
             Argument.AssertNotNullOrEmpty(recoveryPointId, nameof(recoveryPointId));
 
-            using DiagnosticScope scope = _dataProtectionBackupRecoveryPointsClientDiagnostics.CreateScope("DataProtectionBackupRecoveryPointCollection.Exists");
+            using DiagnosticScope scope = _azureBackupRecoveryPointResourcesClientDiagnostics.CreateScope("DataProtectionBackupRecoveryPointCollection.Exists");
             scope.Start();
             try
             {
@@ -320,7 +320,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _dataProtectionBackupRecoveryPointsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, recoveryPointId, context);
+                HttpMessage message = _azureBackupRecoveryPointResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, recoveryPointId, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
                 Response<DataProtectionBackupRecoveryPointData> response = default;
@@ -369,7 +369,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
         {
             Argument.AssertNotNullOrEmpty(recoveryPointId, nameof(recoveryPointId));
 
-            using DiagnosticScope scope = _dataProtectionBackupRecoveryPointsClientDiagnostics.CreateScope("DataProtectionBackupRecoveryPointCollection.GetIfExists");
+            using DiagnosticScope scope = _azureBackupRecoveryPointResourcesClientDiagnostics.CreateScope("DataProtectionBackupRecoveryPointCollection.GetIfExists");
             scope.Start();
             try
             {
@@ -377,7 +377,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _dataProtectionBackupRecoveryPointsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, recoveryPointId, context);
+                HttpMessage message = _azureBackupRecoveryPointResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, recoveryPointId, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
                 Response<DataProtectionBackupRecoveryPointData> response = default;
@@ -430,7 +430,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
         {
             Argument.AssertNotNullOrEmpty(recoveryPointId, nameof(recoveryPointId));
 
-            using DiagnosticScope scope = _dataProtectionBackupRecoveryPointsClientDiagnostics.CreateScope("DataProtectionBackupRecoveryPointCollection.GetIfExists");
+            using DiagnosticScope scope = _azureBackupRecoveryPointResourcesClientDiagnostics.CreateScope("DataProtectionBackupRecoveryPointCollection.GetIfExists");
             scope.Start();
             try
             {
@@ -438,7 +438,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _dataProtectionBackupRecoveryPointsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, recoveryPointId, context);
+                HttpMessage message = _azureBackupRecoveryPointResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, recoveryPointId, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
                 Response<DataProtectionBackupRecoveryPointData> response = default;

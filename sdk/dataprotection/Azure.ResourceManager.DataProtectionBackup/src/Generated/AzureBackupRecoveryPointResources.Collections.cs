@@ -17,11 +17,11 @@ using Azure.ResourceManager.DataProtectionBackup.Models;
 
 namespace Azure.ResourceManager.DataProtectionBackup
 {
-    internal partial class DataProtectionBackupRecoveryPoints
+    internal partial class AzureBackupRecoveryPointResources
     {
         internal partial class GetAllCollectionResultOfT : Pageable<DataProtectionBackupRecoveryPointData>
         {
-            private readonly DataProtectionBackupRecoveryPoints _client;
+            private readonly AzureBackupRecoveryPointResources _client;
             private readonly Guid _subscriptionId;
             private readonly string _resourceGroupName;
             private readonly string _vaultName;
@@ -32,7 +32,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetAllCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The DataProtectionBackupRecoveryPoints client used to send requests. </param>
+            /// <param name="client"> The AzureBackupRecoveryPointResources client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
             /// <param name="vaultName"> The name of the backup vault. </param>
@@ -41,7 +41,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
             /// <param name="skipToken"> skipToken Filter. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllCollectionResultOfT(DataProtectionBackupRecoveryPoints client, Guid subscriptionId, string resourceGroupName, string vaultName, string backupInstanceName, string filter, string skipToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllCollectionResultOfT(AzureBackupRecoveryPointResources client, Guid subscriptionId, string resourceGroupName, string vaultName, string backupInstanceName, string filter, string skipToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -101,7 +101,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
 
         internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<DataProtectionBackupRecoveryPointData>
         {
-            private readonly DataProtectionBackupRecoveryPoints _client;
+            private readonly AzureBackupRecoveryPointResources _client;
             private readonly Guid _subscriptionId;
             private readonly string _resourceGroupName;
             private readonly string _vaultName;
@@ -112,7 +112,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetAllAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The DataProtectionBackupRecoveryPoints client used to send requests. </param>
+            /// <param name="client"> The AzureBackupRecoveryPointResources client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
             /// <param name="vaultName"> The name of the backup vault. </param>
@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.DataProtectionBackup
             /// <param name="skipToken"> skipToken Filter. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAllAsyncCollectionResultOfT(DataProtectionBackupRecoveryPoints client, Guid subscriptionId, string resourceGroupName, string vaultName, string backupInstanceName, string filter, string skipToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllAsyncCollectionResultOfT(AzureBackupRecoveryPointResources client, Guid subscriptionId, string resourceGroupName, string vaultName, string backupInstanceName, string filter, string skipToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;

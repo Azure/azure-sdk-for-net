@@ -1,12 +1,12 @@
 # Release History
 
-## 1.2.0-beta.1 (Unreleased)
+## 1.2.0-beta.1 (2026-12-08)
 
 ### Features Added
 
-### Breaking Changes
-
-### Bugs Fixed
+- Upgraded `Components` API version to `2025-01-23-preview`.
+- Added `ComponentAzureMonitorWorkspaceIngestionMode` extensible enum (`NotOptedIn`, `Enabled`, `Disabled`).
+- Added `AzureMonitorWorkspaceResourceId`, `AzureMonitorWorkspaceIngestionMode`, `DataCollectionRuleResourceId`, `OtlpMetricsEndpoint`, `OtlpLogsEndpoint`, and `OtlpTracesEndpoint` properties to `ApplicationInsightsComponentData` and corresponding parameters to `ArmApplicationInsightsModelFactory.ApplicationInsightsComponentData`.
 
 ### Other Changes
 

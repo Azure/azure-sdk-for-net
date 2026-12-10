@@ -1,8 +1,10 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+using Microsoft.TypeSpec.Generator.Input.Extensions;
 using Microsoft.TypeSpec.Generator.Primitives;
 using Microsoft.TypeSpec.Generator.Providers;
+using System.Linq;
 
 namespace Azure.Generator.Management.Utilities
 {
@@ -64,7 +66,9 @@ namespace Azure.Generator.Management.Utilities
                 return SynthesizedParameterNameHelper.Normalize(typeName);
             }
 
-            return parameter.Name;
+            return parameter.Name.Length > 0 && (!char.IsLower(parameter.Name[0]) || !parameter.Name.All(char.IsLetterOrDigit))
+                ? parameter.Name.ToVariableName()
+                : parameter.Name;
         }
     }
 }
