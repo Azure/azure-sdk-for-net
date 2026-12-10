@@ -32,6 +32,7 @@
 - Preserved per-request feature headers on inherited Agents clients and initialized settings-based connection caching consistently.
 - Realtime WebSocket authentication now honors provider-created token options and explicitly rejects unsupported authentication flows.
 - Fixed synchronous Realtime event streaming and connection failures when explicitly setting the `realtime` WebSocket subprotocol.
+- Native GPT Live usage events accept whole seconds sent with a decimal point, without rounding fractional values.
 - Preserved the Agent Insights collection-filter overloads during regeneration so calls that omit optional filters remain unambiguous.
 
 ### Sample Updates

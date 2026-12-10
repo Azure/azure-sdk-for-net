@@ -6,10 +6,12 @@ using System.Buffers;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
 using System.IO;
 using System.Net.WebSockets;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure.AI.Projects.Agents;
@@ -342,13 +344,58 @@ public class ProjectsLiveSessionClient : IDisposable, IAsyncDisposable
 
     private LiveServerEvent ReadEvent(BinaryData data)
     {
-        LiveServerEvent serverEvent = ModelReaderWriter.Read<LiveServerEvent>(data, ModelReaderWriterOptions.Json, AzureAIProjectsAgentsContext.Default);
+        LiveServerEvent serverEvent;
+        try
+        {
+            serverEvent = DeserializeEvent(data);
+        }
+        catch (FormatException)
+        {
+            BinaryData normalized = NormalizeWholeUsageSeconds(data);
+            if (normalized == null)
+            {
+                throw;
+            }
+            serverEvent = DeserializeEvent(normalized);
+        }
+
         if (serverEvent is LiveServerEventLiveSessionClosed closed)
         {
             SessionClosed = closed;
             _closeRequested = true;
         }
         return serverEvent;
+    }
+
+    private static LiveServerEvent DeserializeEvent(BinaryData data)
+        => ModelReaderWriter.Read<LiveServerEvent>(data, ModelReaderWriterOptions.Json, AzureAIProjectsAgentsContext.Default);
+
+    private static BinaryData NormalizeWholeUsageSeconds(BinaryData data)
+    {
+        if (JsonNode.Parse(data.ToMemory().Span) is not JsonObject envelope ||
+            envelope["type"] is not JsonValue type ||
+            !type.TryGetValue(out string eventType) ||
+            eventType is not ("session.usage.updated" or "session.closed") ||
+            envelope["usage"] is not JsonObject usage ||
+            usage["seconds"] is not JsonValue value ||
+            !value.TryGetValue(out JsonElement seconds) ||
+            seconds.ValueKind != JsonValueKind.Number)
+        {
+            return null;
+        }
+
+        // Older Live deployments emit whole seconds as decimal tokens. Check the wire digits to avoid rounding billing data.
+        string number = seconds.GetRawText();
+        int decimalPoint = number.IndexOf('.');
+        if (decimalPoint < 0 ||
+            number.TrimEnd('0').Length != decimalPoint + 1 ||
+            !long.TryParse(number.Substring(0, decimalPoint), NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out long wholeSeconds))
+        {
+            return null;
+        }
+
+        usage["seconds"] = wholeSeconds;
+        return BinaryData.FromString(envelope.ToJsonString());
     }
 
     private async Task<BinaryData> ReceiveMessageAsync(CancellationToken cancellationToken)

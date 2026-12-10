@@ -33,7 +33,6 @@ public class ProjectsLiveConversationTests : ProjectsClientTestBase
     }
 
     [RecordedTest]
-    [Ignore("After the wire format was changed, this test needs to be re recorded.")]
     public async Task StoredConversationLifecycle()
     {
         AIProjectClient project = CreateRecordedProject();
@@ -76,7 +75,6 @@ public class ProjectsLiveConversationTests : ProjectsClientTestBase
     }
 
     [RecordedTest]
-    [Ignore("After the wire format was changed, this test needs to be re recorded.")]
     public async Task StoredConversationAudio()
     {
         AIProjectClient project = CreateRecordedProject();

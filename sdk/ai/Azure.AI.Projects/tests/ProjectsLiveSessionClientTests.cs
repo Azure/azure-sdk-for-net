@@ -830,6 +830,50 @@ public class ProjectsLiveSessionClientTests
         Assert.That(session.SessionClosed, Is.Not.Null);
     }
 
+    [TestCase("9.0", 9L)]
+    [TestCase("9223372036854775807.000", long.MaxValue)]
+    public async Task UsageEventsAcceptExactWholeDecimalSeconds(string seconds, long expected)
+    {
+        using ControlledLiveWebSocket socket = new();
+        using ProjectsLiveSessionClient session = LiveTestHelpers.CreateSession(socket);
+        using CancellationTokenSource timeout = LiveTestHelpers.CreateTimeout();
+        socket.QueueText($$"""
+            {"usage":{"seconds":{{seconds}},"active_seconds":{{expected - 1}},"paused_seconds":1},
+             "type":"session.usage.updated","event_id":"usage-event"}
+            """);
+        socket.QueueText(LiveTestHelpers.SessionClosedJson.Replace("\"seconds\":0", $"\"seconds\":{seconds}"));
+
+        await using IAsyncEnumerator<LiveServerEvent> events = session.ReceiveEventsAsync(timeout.Token).GetAsyncEnumerator();
+        Assert.That(await events.MoveNextAsync(), Is.True);
+        Assert.That(events.Current, Is.TypeOf<LiveServerEventLiveSessionUsageUpdated>());
+        LiveSessionUsage usage = ((LiveServerEventLiveSessionUsageUpdated)events.Current).Usage;
+        Assert.Multiple(() =>
+        {
+            Assert.That(usage.Seconds, Is.EqualTo(expected));
+            Assert.That(usage.ActiveSeconds, Is.EqualTo(expected - 1));
+            Assert.That(usage.PausedSeconds, Is.EqualTo(1));
+        });
+
+        Assert.That(await events.MoveNextAsync(), Is.True);
+        Assert.That(session.SessionClosed, Is.SameAs(events.Current));
+        Assert.That(session.SessionClosed.Usage.Seconds, Is.EqualTo(expected));
+        Assert.That(await events.MoveNextAsync(), Is.False);
+    }
+
+    [TestCase("14.4")]
+    [TestCase("9.000000000000000000000000000000000001")]
+    [TestCase("9223372036854775808.0")]
+    public async Task UsageEventsRejectSecondsThatCannotBeRepresentedExactly(string seconds)
+    {
+        using ControlledLiveWebSocket socket = new();
+        using ProjectsLiveSessionClient session = LiveTestHelpers.CreateSession(socket);
+        using CancellationTokenSource timeout = LiveTestHelpers.CreateTimeout();
+        socket.QueueText($$$"""{"type":"session.usage.updated","usage":{"seconds":{{{seconds}}}}}""");
+
+        await using IAsyncEnumerator<LiveServerEvent> events = session.ReceiveEventsAsync(timeout.Token).GetAsyncEnumerator();
+        Assert.ThrowsAsync<FormatException>(async () => await events.MoveNextAsync());
+    }
+
     [Test]
     public async Task CloseWaitsForNativeTerminalSessionClosedBeforeClosingWebSocketOutput()
     {
