@@ -4,7 +4,6 @@
 using System;
 using System.IO;
 using System.Linq;
-using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure.AI.FormRecognizer.Models;
@@ -33,12 +32,13 @@ namespace Azure.AI.FormRecognizer.Tests
         /// Creates a fake <see cref="FormRecognizerClient" />.
         /// </summary>
         /// <returns>The fake <see cref="FormRecognizerClient" />.</returns>
-        private FormRecognizerClient CreateClient(FormRecognizerClientOptions options = null)
+        private FormRecognizerClient CreateClient(FormRecognizerClientOptions options = default)
         {
             var fakeEndpoint = new Uri("http://notreal.azure.com");
             var fakeCredential = new AzureKeyCredential("fakeKey");
 
-            return new FormRecognizerClient(fakeEndpoint, fakeCredential, options ?? new FormRecognizerClientOptions() { Retry = { Delay = TimeSpan.Zero, Mode = RetryMode.Fixed } });
+            options ??= new FormRecognizerClientOptions() { Retry = { Delay = TimeSpan.Zero, Mode = RetryMode.Fixed } };
+            return new FormRecognizerClient(fakeEndpoint, fakeCredential, options);
         }
 
         /// <summary>
@@ -46,7 +46,7 @@ namespace Azure.AI.FormRecognizer.Tests
         /// Test Framework functionalities.
         /// </summary>
         /// <returns>The instrumented <see cref="FormRecognizerClient" />.</returns>
-        private FormRecognizerClient CreateInstrumentedClient() => InstrumentClient(CreateClient());
+        private FormRecognizerClient CreateInstrumentedClient(FormRecognizerClientOptions options = default) => InstrumentClient(CreateClient(options));
 
         #region Client
         /// <summary>
@@ -102,29 +102,32 @@ namespace Azure.AI.FormRecognizer.Tests
             Assert.Throws<ArgumentNullException>(() => new FormRecognizerClient(endpoint, keyCredential, null));
         }
 
-        [TestCase(false)]
-        [TestCase(true)]
-        public void FormRecognizerClientPropagatesEndpointFailures(bool gatewayResponse)
+        [TestCase(0)]
+        [TestCase(502)]
+        public void FormRecognizerClientThrowsOnRequestFailure(int status)
         {
-            var transport = new MockTransport(_ => gatewayResponse
-                ? new MockResponse(502)
-                : throw new RequestFailedException("Endpoint unavailable.", new HttpRequestException("Injected connection failure.")));
-            var client = InstrumentClient(CreateClient(new FormRecognizerClientOptions
+            var transport = new MockTransport(_ => status == 0
+                ? throw new RequestFailedException(0, "Connection failed.")
+                : new MockResponse(status))
+            {
+                ExpectSyncPipeline = !IsAsync
+            };
+            var client = CreateInstrumentedClient(new FormRecognizerClientOptions
             {
                 Transport = transport,
                 Retry = { Delay = TimeSpan.Zero, Mode = RetryMode.Fixed }
-            }));
-
+            });
             var uri = FormRecognizerTestEnvironment.CreateUri(TestFile.Form1);
-            if (gatewayResponse)
+
+            if (status == 0)
             {
-                var exception = Assert.ThrowsAsync<RequestFailedException>(async () => await client.StartRecognizeContentFromUriAsync(uri));
-                Assert.That(exception.Status, Is.EqualTo(502));
+                var exception = Assert.ThrowsAsync<AggregateException>(() => client.StartRecognizeContentFromUriAsync(uri));
+                Assert.That(exception.InnerExceptions, Has.Count.EqualTo(4));
+                Assert.That(exception.InnerExceptions.All(ex => ex is RequestFailedException { Status: 0 }), Is.True);
             }
             else
             {
-                var exception = Assert.ThrowsAsync<AggregateException>(async () => await client.StartRecognizeContentFromUriAsync(uri));
-                Assert.That(exception.InnerExceptions, Has.All.TypeOf<RequestFailedException>());
+                Assert.That(Assert.ThrowsAsync<RequestFailedException>(() => client.StartRecognizeContentFromUriAsync(uri)).Status, Is.EqualTo(status));
             }
             Assert.That(transport.Requests, Has.Count.EqualTo(4));
         }

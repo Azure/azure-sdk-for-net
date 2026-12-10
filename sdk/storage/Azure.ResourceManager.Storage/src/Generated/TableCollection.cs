@@ -285,7 +285,7 @@ namespace Azure.ResourceManager.Storage
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<TableData, TableResource>(new TableDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<TableData, TableResource>(new Table.GetAllAsyncCollectionResultOfT(
                 _tableRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -319,7 +319,7 @@ namespace Azure.ResourceManager.Storage
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<TableData, TableResource>(new TableDataCollectionResultOfT(
+            return new PageableWrapper<TableData, TableResource>(new Table.GetAllCollectionResultOfT(
                 _tableRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

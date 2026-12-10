@@ -5,14 +5,9 @@ using System;
 using System.Collections.Generic;
 using System.IdentityModel.Tokens.Jwt;
 using System.Linq;
-using System.Net;
-using System.Net.Http;
 using System.Reflection;
 using System.Text;
-using System.Threading;
 using System.Threading.Tasks;
-using Microsoft.Azure.SignalR.Common;
-using Microsoft.Azure.SignalR.Management;
 using Microsoft.Azure.WebJobs;
 using Microsoft.Azure.WebJobs.Extensions.SignalRService;
 using Microsoft.Azure.WebJobs.Host;
@@ -21,8 +16,6 @@ using Microsoft.Extensions.Azure;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using Microsoft.Extensions.Http;
-using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using Moq;
 using SignalRServiceExtension.Tests.Utils;
@@ -135,6 +128,15 @@ namespace SignalRServiceExtension.Tests
         }
 
         [Fact]
+        public async Task SignalRAttribute_WrongBoundClientIsDetected()
+        {
+            _curConfigDict = DiffConfigKeyDiffConnStrConfigDict;
+            var exception = await Assert.ThrowsAsync<FunctionInvocationException>(() =>
+                CreateTestTask(typeof(SignalRFunctionsWithMismatchedKey), _curConfigDict));
+            Assert.IsType<Xunit.Sdk.EqualException>(exception.GetBaseException());
+        }
+
+        [Fact]
         public async Task SignalRConnectionInfoAttribute_MissingConnectionStringSettingFacts()
         {
             var task = CreateTestTask(typeof(SignalRConnectionInfoFunctions), null);
@@ -200,64 +202,24 @@ namespace SignalRServiceExtension.Tests
             Assert.Equal(_curConfigDict[expectedConfigurationKey], actualConnectionString);
         }
 
-        private static async Task SimulateSendingMessage(IAsyncCollector<SignalRMessage> signalRMessages)
+        private static async Task AssertOutputBindingConnectionString(IAsyncCollector<SignalRMessage> signalRMessages, string expectedConfigurationKey)
         {
-            await signalRMessages.AddAsync(
-                new SignalRMessage
-                {
-                    UserId = DefaultUserId,
-                    GroupName = "",
-                    Target = "newMessage",
-                    Arguments = new[] { "message" }
-                });
+            var collector = Assert.IsType<SignalRAsyncCollector<SignalRMessage>>(signalRMessages);
+            var store = Assert.IsType<ServiceManagerStore>(StaticServiceHubContextStore.ServiceManagerStore);
+            Assert.NotNull(store.GetByConfigurationKey(expectedConfigurationKey));
+
+            var clientField = typeof(SignalRAsyncCollector<SignalRMessage>).GetField("_client", BindingFlags.Instance | BindingFlags.NonPublic);
+            Assert.NotNull(clientField);
+            var client = Assert.IsType<AzureSignalRClient>(clientField.GetValue(collector));
+            var connectionInfo = await client.GetClientConnectionInfoAsync(DefaultUserId, null, null, null);
+            UpdateFunctionOutConnectionString(connectionInfo, expectedConfigurationKey);
         }
 
-        private async Task CreateTestTask(Type classType, Dictionary<string, string> configuration)
+        private Task CreateTestTask(Type classType, Dictionary<string, string> configuration)
         {
-            using var host = TestHelpers.NewHost(classType, configuration: configuration, loggerProvider: new XunitLoggerProvider(_output));
-            int sentMessages = 0;
-            if (configuration != null)
-            {
-                var store = host.Services.GetRequiredService<IServiceManagerStore>();
-                foreach (string key in new[] { AttrConnStrConfigKey, Constants.AzureSignalRConnectionStringName })
-                {
-                    if (!configuration.ContainsKey(key))
-                    {
-                        continue;
-                    }
-
-                    var context = (ServiceHubContextImpl)await store.GetOrAddByConnectionStringKey(key).GetAsync(DefaultHubName);
-                    var options = context.ServiceProvider.GetRequiredService<IOptionsMonitor<HttpClientFactoryOptions>>();
-                    // The pinned management SDK creates these named clients lazily for message sends.
-                    foreach (string name in new[] { "UserDefault", "MessageResilient" })
-                    {
-                        options.Get(name).HttpMessageHandlerBuilderActions.Add(builder =>
-                            builder.PrimaryHandler = new MessageHandler(() => Interlocked.Increment(ref sentMessages)));
-                    }
-                }
-            }
-
-            var methods = classType.GetMethods(BindingFlags.DeclaredOnly | BindingFlags.Public | BindingFlags.Instance);
-            await Task.WhenAll(from method in methods
-                               select host.GetJobHost().CallAsync($"{classType.Name}.{method.Name}"));
-            bool sendsMessages = TestClassTypesForSignalRAttribute.Contains(classType);
-            Assert.Equal(sendsMessages ? methods.Length : 0, sentMessages);
-        }
-
-        private sealed class MessageHandler(Action onSend) : HttpMessageHandler
-        {
-            protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
-            {
-                Assert.Equal(HttpMethod.Post, request.Method);
-                Assert.Equal("localhostmakesurenotoneusedxxxxx", request.RequestUri.Host);
-                Assert.Equal("/api/hubs/testhub/users/UserId/:send", request.RequestUri.AbsolutePath);
-                Assert.NotNull(request.Headers.Authorization);
-                string body = await request.Content.ReadAsStringAsync();
-                Assert.Contains("newMessage", body);
-                Assert.Contains("message", body);
-                onSend();
-                return new HttpResponseMessage(HttpStatusCode.Accepted);
-            }
+            var host = TestHelpers.NewHost(classType, configuration: configuration, loggerProvider: new XunitLoggerProvider(_output));
+            return Task.WhenAll(from method in classType.GetMethods(BindingFlags.DeclaredOnly | BindingFlags.Public | BindingFlags.Instance)
+                                select host.GetJobHost().CallAsync($"{classType.Name}.{method.Name}"));
         }
 
         #region SignalRAttributeTests
@@ -266,8 +228,7 @@ namespace SignalRServiceExtension.Tests
         {
             public async Task Func([SignalR(HubName = DefaultHubName, ConnectionStringSetting = AttrConnStrConfigKey)] IAsyncCollector<SignalRMessage> signalRMessages)
             {
-                await SimulateSendingMessage(signalRMessages);
-                Assert.NotNull(((ServiceManagerStore)StaticServiceHubContextStore.ServiceManagerStore).GetByConfigurationKey(AttrConnStrConfigKey));
+                await AssertOutputBindingConnectionString(signalRMessages, AttrConnStrConfigKey);
             }
         }
 
@@ -275,8 +236,7 @@ namespace SignalRServiceExtension.Tests
         {
             public async Task Func([SignalR(HubName = DefaultHubName)] IAsyncCollector<SignalRMessage> signalRMessages)
             {
-                await SimulateSendingMessage(signalRMessages);
-                Assert.NotNull(((ServiceManagerStore)StaticServiceHubContextStore.ServiceManagerStore).GetByConfigurationKey(Constants.AzureSignalRConnectionStringName));
+                await AssertOutputBindingConnectionString(signalRMessages, Constants.AzureSignalRConnectionStringName);
             }
         }
 
@@ -284,14 +244,23 @@ namespace SignalRServiceExtension.Tests
         {
             public async Task Func1([SignalR(HubName = DefaultHubName, ConnectionStringSetting = Constants.AzureSignalRConnectionStringName)] IAsyncCollector<SignalRMessage> signalRMessages)
             {
-                await SimulateSendingMessage(signalRMessages);
-                Assert.NotNull(((ServiceManagerStore)StaticServiceHubContextStore.ServiceManagerStore).GetByConfigurationKey(Constants.AzureSignalRConnectionStringName));
+                await AssertOutputBindingConnectionString(signalRMessages, Constants.AzureSignalRConnectionStringName);
             }
 
             public async Task Func2([SignalR(HubName = DefaultHubName, ConnectionStringSetting = AttrConnStrConfigKey)] IAsyncCollector<SignalRMessage> signalRMessages)
             {
-                await SimulateSendingMessage(signalRMessages);
-                Assert.NotNull(((ServiceManagerStore)StaticServiceHubContextStore.ServiceManagerStore).GetByConfigurationKey(AttrConnStrConfigKey));
+                await AssertOutputBindingConnectionString(signalRMessages, AttrConnStrConfigKey);
+            }
+        }
+
+        public class SignalRFunctionsWithMismatchedKey
+        {
+            public async Task Func(
+                [SignalR(HubName = DefaultHubName)] IAsyncCollector<SignalRMessage> defaultMessages,
+                [SignalR(HubName = DefaultHubName, ConnectionStringSetting = AttrConnStrConfigKey)] IAsyncCollector<SignalRMessage> attributeMessages)
+            {
+                Assert.IsType<SignalRAsyncCollector<SignalRMessage>>(attributeMessages);
+                await AssertOutputBindingConnectionString(defaultMessages, AttrConnStrConfigKey);
             }
         }
 

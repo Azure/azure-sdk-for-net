@@ -418,7 +418,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new RecipientUserContractAsyncCollectionResultOfT(
+            return new WorkspaceNotificationRecipientUser.GetWorkspaceNotificationRecipientUsersByNotificationAsyncCollectionResultOfT(
                 _workspaceNotificationRecipientUserRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -458,7 +458,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new RecipientUserContractCollectionResultOfT(
+            return new WorkspaceNotificationRecipientUser.GetWorkspaceNotificationRecipientUsersByNotificationCollectionResultOfT(
                 _workspaceNotificationRecipientUserRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -796,7 +796,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new RecipientEmailContractAsyncCollectionResultOfT(
+            return new WorkspaceNotificationRecipientEmail.GetWorkspaceNotificationRecipientEmailsByNotificationAsyncCollectionResultOfT(
                 _workspaceNotificationRecipientEmailRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -836,7 +836,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new RecipientEmailContractCollectionResultOfT(
+            return new WorkspaceNotificationRecipientEmail.GetWorkspaceNotificationRecipientEmailsByNotificationCollectionResultOfT(
                 _workspaceNotificationRecipientEmailRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

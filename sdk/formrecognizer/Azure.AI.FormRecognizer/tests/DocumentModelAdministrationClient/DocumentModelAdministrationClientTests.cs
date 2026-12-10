@@ -3,7 +3,6 @@
 
 using System;
 using System.Linq;
-using System.Net.Http;
 using System.Threading.Tasks;
 using Azure.Core;
 using Azure.Core.TestFramework;
@@ -81,28 +80,31 @@ namespace Azure.AI.FormRecognizer.DocumentAnalysis.Tests
             Assert.Throws<ArgumentNullException>(() => new DocumentModelAdministrationClient(endpoint, default(AzureKeyCredential), new DocumentAnalysisClientOptions()));
         }
 
-        [TestCase(false)]
-        [TestCase(true)]
-        public void ClientPropagatesEndpointFailures(bool gatewayResponse)
+        [TestCase(0)]
+        [TestCase(502)]
+        public void ClientThrowsOnRequestFailure(int status)
         {
-            var transport = new MockTransport(_ => gatewayResponse
-                ? new MockResponse(502)
-                : throw new RequestFailedException("Endpoint unavailable.", new HttpRequestException("Injected connection failure.")));
-            var client = CreateInstrumentedClient(new DocumentAnalysisClientOptions
+            var transport = new MockTransport(_ => status == 0
+                ? throw new RequestFailedException(0, "Connection failed.")
+                : new MockResponse(status))
+            {
+                ExpectSyncPipeline = !IsAsync
+            };
+            var client = InstrumentClient(CreateInstrumentedClient(new DocumentAnalysisClientOptions
             {
                 Transport = transport,
                 Retry = { Delay = TimeSpan.Zero, Mode = RetryMode.Fixed }
-            });
+            }));
 
-            if (gatewayResponse)
+            if (status == 0)
             {
-                var exception = Assert.ThrowsAsync<RequestFailedException>(async () => await client.GetResourceDetailsAsync());
-                Assert.That(exception.Status, Is.EqualTo(502));
+                var exception = Assert.ThrowsAsync<AggregateException>(() => client.GetResourceDetailsAsync());
+                Assert.That(exception.InnerExceptions, Has.Count.EqualTo(4));
+                Assert.That(exception.InnerExceptions.All(ex => ex is RequestFailedException { Status: 0 }), Is.True);
             }
             else
             {
-                var exception = Assert.ThrowsAsync<AggregateException>(async () => await client.GetResourceDetailsAsync());
-                Assert.That(exception.InnerExceptions, Has.All.TypeOf<RequestFailedException>());
+                Assert.That(Assert.ThrowsAsync<RequestFailedException>(() => client.GetResourceDetailsAsync()).Status, Is.EqualTo(status));
             }
             Assert.That(transport.Requests, Has.Count.EqualTo(4));
         }

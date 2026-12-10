@@ -298,7 +298,7 @@ namespace Azure.ResourceManager.IotHub
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EventHubConsumerGroupInfoData, EventHubConsumerGroupInfoResource>(new EventHubConsumerGroupInfoDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<EventHubConsumerGroupInfoData, EventHubConsumerGroupInfoResource>(new IotHubResource.GetEventHubConsumerGroupsAsyncCollectionResultOfT(
                 _iotHubResourceRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -333,7 +333,7 @@ namespace Azure.ResourceManager.IotHub
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EventHubConsumerGroupInfoData, EventHubConsumerGroupInfoResource>(new EventHubConsumerGroupInfoDataCollectionResultOfT(
+            return new PageableWrapper<EventHubConsumerGroupInfoData, EventHubConsumerGroupInfoResource>(new IotHubResource.GetEventHubConsumerGroupsCollectionResultOfT(
                 _iotHubResourceRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

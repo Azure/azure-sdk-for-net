@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.CostManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<BudgetData, BudgetResource>(new BudgetDataAsyncCollectionResultOfT(_budgetsRestClient, Id.ToString(), filter, context, "BudgetCollection.GetAll"), data => new BudgetResource(Client, data));
+            return new AsyncPageableWrapper<BudgetData, BudgetResource>(new Budgets.GetAllAsyncCollectionResultOfT(_budgetsRestClient, Id.ToString(), filter, context, "BudgetCollection.GetAll"), data => new BudgetResource(Client, data));
         }
 
         /// <summary>
@@ -305,7 +305,7 @@ namespace Azure.ResourceManager.CostManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<BudgetData, BudgetResource>(new BudgetDataCollectionResultOfT(_budgetsRestClient, Id.ToString(), filter, context, "BudgetCollection.GetAll"), data => new BudgetResource(Client, data));
+            return new PageableWrapper<BudgetData, BudgetResource>(new Budgets.GetAllCollectionResultOfT(_budgetsRestClient, Id.ToString(), filter, context, "BudgetCollection.GetAll"), data => new BudgetResource(Client, data));
         }
 
         /// <summary>

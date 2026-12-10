@@ -166,8 +166,11 @@ foreach ($tspFile in $tspFiles) {
 Write-Host "Found $($mgmtSdkFolders.Count) mgmt SDK folders"
 
 # Apply services filter: each value must match an SDK folder name exactly
-# (case-insensitive). Throws if any value matches no folder.
+# (case-insensitive). Supports both PowerShell arrays and comma-separated values
+# (e.g., when invoked via `pwsh -File ./RegenSdkLocal.ps1 -Services "A,B"`).
+# Throws if any value matches no folder.
 if ($Services -and $Services.Count -gt 0) {
+    $Services = @($Services | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne '' })
     $unmatched = @($Services | Where-Object {
         $name = $_
         -not ($mgmtSdkFolders | Where-Object { $_.Library -ieq $name })

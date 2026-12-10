@@ -75,7 +75,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="VoiceAgentSoundscapeSound"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VoiceAgentSoundscapeSound?(string value) => value == null ? null : new VoiceAgentSoundscapeSound(value);
+        public static implicit operator VoiceAgentSoundscapeSound?(string value) => value == null ? (VoiceAgentSoundscapeSound?)null : new VoiceAgentSoundscapeSound(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

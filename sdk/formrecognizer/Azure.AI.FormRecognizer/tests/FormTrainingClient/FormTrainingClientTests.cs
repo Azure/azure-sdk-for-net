@@ -4,7 +4,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Net.Http;
 using System.Threading.Tasks;
 using Azure.AI.FormRecognizer.Training;
 using Azure.Core;
@@ -97,28 +96,31 @@ namespace Azure.AI.FormRecognizer.Tests
             Assert.Throws<ArgumentNullException>(() => new FormRecognizerClient(endpoint, keyCredential, null));
         }
 
-        [TestCase(false)]
-        [TestCase(true)]
-        public void FormTrainingClientPropagatesEndpointFailures(bool gatewayResponse)
+        [TestCase(0)]
+        [TestCase(502)]
+        public void FormTrainingClientThrowsOnRequestFailure(int status)
         {
-            var transport = new MockTransport(_ => gatewayResponse
-                ? new MockResponse(502)
-                : throw new RequestFailedException("Endpoint unavailable.", new HttpRequestException("Injected connection failure.")));
-            var client = CreateClient(new FormRecognizerClientOptions
+            var transport = new MockTransport(_ => status == 0
+                ? throw new RequestFailedException(0, "Connection failed.")
+                : new MockResponse(status))
+            {
+                ExpectSyncPipeline = !IsAsync
+            };
+            var client = InstrumentClient(CreateClient(new FormRecognizerClientOptions
             {
                 Transport = transport,
                 Retry = { Delay = TimeSpan.Zero, Mode = RetryMode.Fixed }
-            });
+            }));
 
-            if (gatewayResponse)
+            if (status == 0)
             {
-                var exception = Assert.ThrowsAsync<RequestFailedException>(async () => await client.GetAccountPropertiesAsync());
-                Assert.That(exception.Status, Is.EqualTo(502));
+                var exception = Assert.ThrowsAsync<AggregateException>(() => client.GetAccountPropertiesAsync());
+                Assert.That(exception.InnerExceptions, Has.Count.EqualTo(4));
+                Assert.That(exception.InnerExceptions.All(ex => ex is RequestFailedException { Status: 0 }), Is.True);
             }
             else
             {
-                var exception = Assert.ThrowsAsync<AggregateException>(async () => await client.GetAccountPropertiesAsync());
-                Assert.That(exception.InnerExceptions, Has.All.TypeOf<RequestFailedException>());
+                Assert.That(Assert.ThrowsAsync<RequestFailedException>(() => client.GetAccountPropertiesAsync()).Status, Is.EqualTo(status));
             }
             Assert.That(transport.Requests, Has.Count.EqualTo(4));
         }

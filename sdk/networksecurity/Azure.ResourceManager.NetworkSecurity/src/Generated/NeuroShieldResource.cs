@@ -435,7 +435,7 @@ namespace Azure.ResourceManager.NetworkSecurity
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NeuroShieldFindingData, NeuroShieldFindingResource>(new NeuroShieldFindingDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<NeuroShieldFindingData, NeuroShieldFindingResource>(new NeuroShieldFindings.GetNeuroShieldFindingsAsyncCollectionResultOfT(
                 _neuroShieldFindingsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -477,7 +477,7 @@ namespace Azure.ResourceManager.NetworkSecurity
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NeuroShieldFindingData, NeuroShieldFindingResource>(new NeuroShieldFindingData0CollectionResultOfT(
+            return new PageableWrapper<NeuroShieldFindingData, NeuroShieldFindingResource>(new NeuroShieldFindings.GetNeuroShieldFindingsCollectionResultOfT(
                 _neuroShieldFindingsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -519,7 +519,7 @@ namespace Azure.ResourceManager.NetworkSecurity
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NeuroShieldMitigationData, NeuroShieldMitigationResource>(new NeuroShieldMitigationDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<NeuroShieldMitigationData, NeuroShieldMitigationResource>(new NeuroShieldMitigations.GetNeuroShieldMitigationsAsyncCollectionResultOfT(
                 _neuroShieldMitigationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -561,7 +561,7 @@ namespace Azure.ResourceManager.NetworkSecurity
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NeuroShieldMitigationData, NeuroShieldMitigationResource>(new NeuroShieldMitigationData0CollectionResultOfT(
+            return new PageableWrapper<NeuroShieldMitigationData, NeuroShieldMitigationResource>(new NeuroShieldMitigations.GetNeuroShieldMitigationsCollectionResultOfT(
                 _neuroShieldMitigationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

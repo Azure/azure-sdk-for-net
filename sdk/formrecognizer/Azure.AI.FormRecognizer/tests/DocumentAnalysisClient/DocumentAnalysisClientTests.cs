@@ -4,7 +4,6 @@
 using System;
 using System.IO;
 using System.Linq;
-using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure.Core;
@@ -32,12 +31,13 @@ namespace Azure.AI.FormRecognizer.DocumentAnalysis.Tests
         /// Creates a fake <see cref="DocumentAnalysisClient" />.
         /// </summary>
         /// <returns>The fake <see cref="DocumentAnalysisClient" />.</returns>
-        private DocumentAnalysisClient CreateClient(DocumentAnalysisClientOptions options = null)
+        private DocumentAnalysisClient CreateClient(DocumentAnalysisClientOptions options = default)
         {
             var fakeEndpoint = new Uri("http://notreal.azure.com");
             var fakeCredential = new AzureKeyCredential("fakeKey");
 
-            return new DocumentAnalysisClient(fakeEndpoint, fakeCredential, options ?? new DocumentAnalysisClientOptions() { Retry = { Delay = TimeSpan.Zero, Mode = RetryMode.Fixed } });
+            options ??= new DocumentAnalysisClientOptions() { Retry = { Delay = TimeSpan.Zero, Mode = RetryMode.Fixed } };
+            return new DocumentAnalysisClient(fakeEndpoint, fakeCredential, options);
         }
 
         /// <summary>
@@ -45,7 +45,7 @@ namespace Azure.AI.FormRecognizer.DocumentAnalysis.Tests
         /// Test Framework functionalities.
         /// </summary>
         /// <returns>The instrumented <see cref="DocumentAnalysisClient" />.</returns>
-        private DocumentAnalysisClient CreateInstrumentedClient() => InstrumentClient(CreateClient());
+        private DocumentAnalysisClient CreateInstrumentedClient(DocumentAnalysisClientOptions options = default) => InstrumentClient(CreateClient(options));
 
         #region Client
 
@@ -88,31 +88,37 @@ namespace Azure.AI.FormRecognizer.DocumentAnalysis.Tests
             Assert.Throws<ArgumentNullException>(() => new DocumentAnalysisClient(endpoint, default(AzureKeyCredential), new DocumentAnalysisClientOptions()));
         }
 
-        [TestCase(false)]
-        [TestCase(true)]
-        public void DocumentAnalysisClientPropagatesEndpointFailures(bool gatewayResponse)
+        [TestCase(0)]
+        [TestCase(502)]
+        public void DocumentAnalysisClientThrowsOnRequestFailure(int status)
         {
-            var transport = new MockTransport(_ => gatewayResponse
-                ? new MockResponse(502)
-                : throw new RequestFailedException("Endpoint unavailable.", new HttpRequestException("Injected connection failure.")));
-            var client = InstrumentClient(CreateClient(new DocumentAnalysisClientOptions
+            var transport = new MockTransport(_ => status == 0
+                ? throw new RequestFailedException(0, "Connection failed.")
+                : new MockResponse(status))
+            {
+                ExpectSyncPipeline = !IsAsync
+            };
+            var client = CreateInstrumentedClient(new DocumentAnalysisClientOptions
             {
                 Transport = transport,
                 Retry = { Delay = TimeSpan.Zero, Mode = RetryMode.Fixed }
-            }));
+            });
 
-            using var stream = new MemoryStream(Array.Empty<byte>());
-            if (gatewayResponse)
+            async Task AnalyzeDocumentAsync()
             {
-                var exception = Assert.ThrowsAsync<RequestFailedException>(async () =>
-                    await client.AnalyzeDocumentAsync(WaitUntil.Started, "modelId", stream));
-                Assert.That(exception.Status, Is.EqualTo(502));
+                using var stream = new MemoryStream(Array.Empty<byte>());
+                await client.AnalyzeDocumentAsync(WaitUntil.Started, "modelId", stream);
+            }
+
+            if (status == 0)
+            {
+                var exception = Assert.ThrowsAsync<AggregateException>(AnalyzeDocumentAsync);
+                Assert.That(exception.InnerExceptions, Has.Count.EqualTo(4));
+                Assert.That(exception.InnerExceptions.All(ex => ex is RequestFailedException { Status: 0 }), Is.True);
             }
             else
             {
-                var exception = Assert.ThrowsAsync<AggregateException>(async () =>
-                    await client.AnalyzeDocumentAsync(WaitUntil.Started, "modelId", stream));
-                Assert.That(exception.InnerExceptions, Has.All.TypeOf<RequestFailedException>());
+                Assert.That(Assert.ThrowsAsync<RequestFailedException>(AnalyzeDocumentAsync).Status, Is.EqualTo(status));
             }
             Assert.That(transport.Requests, Has.Count.EqualTo(4));
         }

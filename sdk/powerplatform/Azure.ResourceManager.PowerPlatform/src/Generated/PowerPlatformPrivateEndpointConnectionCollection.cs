@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.PowerPlatform
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PowerPlatformPrivateEndpointConnectionData, PowerPlatformPrivateEndpointConnectionResource>(new PowerPlatformPrivateEndpointConnectionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<PowerPlatformPrivateEndpointConnectionData, PowerPlatformPrivateEndpointConnectionResource>(new PrivateEndpointConnections.GetByEnterprisePolicyAsyncCollectionResultOfT(
                 _privateEndpointConnectionsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.PowerPlatform
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PowerPlatformPrivateEndpointConnectionData, PowerPlatformPrivateEndpointConnectionResource>(new PowerPlatformPrivateEndpointConnectionDataCollectionResultOfT(
+            return new PageableWrapper<PowerPlatformPrivateEndpointConnectionData, PowerPlatformPrivateEndpointConnectionResource>(new PrivateEndpointConnections.GetByEnterprisePolicyCollectionResultOfT(
                 _privateEndpointConnectionsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

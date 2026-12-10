@@ -983,7 +983,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new CassandraClusterBackupResourceInfoAsyncCollectionResultOfT(
+            return new CassandraClusters.GetBackupsAsyncCollectionResultOfT(
                 _cassandraClustersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1021,7 +1021,7 @@ namespace Azure.ResourceManager.CosmosDB
             {
                 CancellationToken = cancellationToken
             };
-            return new CassandraClusterBackupResourceInfoCollectionResultOfT(
+            return new CassandraClusters.GetBackupsCollectionResultOfT(
                 _cassandraClustersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1053,19 +1053,19 @@ namespace Azure.ResourceManager.CosmosDB
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="CassandraClusterCommand"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<CassandraClusterCommand> GetCommandAsync(CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<CassandraClusterCommand> ListCommandAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new CassandraClusterCommandAsyncCollectionResultOfT(
+            return new CassandraClusters.ListCommandAsyncCollectionResultOfT(
                 _cassandraClustersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
                 Id.Name,
                 context,
-                "CassandraClusterResource.GetCommand");
+                "CassandraClusterResource.ListCommand");
         }
 
         /// <summary>
@@ -1091,19 +1091,19 @@ namespace Azure.ResourceManager.CosmosDB
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="CassandraClusterCommand"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<CassandraClusterCommand> GetCommand(CancellationToken cancellationToken = default)
+        public virtual Pageable<CassandraClusterCommand> ListCommand(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new CassandraClusterCommandCollectionResultOfT(
+            return new CassandraClusters.ListCommandCollectionResultOfT(
                 _cassandraClustersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
                 Id.Name,
                 context,
-                "CassandraClusterResource.GetCommand");
+                "CassandraClusterResource.ListCommand");
         }
 
         /// <summary>
