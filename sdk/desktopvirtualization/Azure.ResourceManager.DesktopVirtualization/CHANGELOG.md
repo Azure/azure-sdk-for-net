@@ -1,6 +1,6 @@
 # Release History
 
-## 1.4.0-beta.2 (Unreleased)
+## 1.4.0-beta.2 (2026-12-10)
 
 ### Features Added
 
@@ -9,15 +9,10 @@
 - Added `DesktopVirtualizationDiffDiskPlacement.NvmeDisk` for NVMe ephemeral OS disk placement.
 - Added continuation-token support to `GetRegistrationTokens` and `GetSingleSessionHostRegistrationTokens`, including their asynchronous counterparts.
 
-### Breaking Changes
+### Other Changes
 
 - Replaced the preview `DesktopVirtualizationDiffDiskPlacement.ResourceDisk` value with `TempDisk`, matching the service's updated wire value.
 - Changed the preview `vmPath` parameter on `SessionHostCollection.GetAll` and `GetAllAsync` from `string` to `ResourceIdentifier`.
-
-### Bugs Fixed
-
-### Other Changes
-
 - Explicitly assigning `null` to `HostPoolPatch.Identity`, scaling schedule `CreateDelete`, or the capacity properties of `DesktopVirtualizationCreateDeleteProperties` now serializes JSON null instead of omitting the property. Unassigned properties remain omitted.
 
 ## 1.4.0-beta.1 (2026-04-09)
