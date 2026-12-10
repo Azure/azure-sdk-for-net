@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.IotOperations.Models
 
         /// <summary> Converts a string to a <see cref="DataflowGraphDestinationSchemaSerializationFormat"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator DataflowGraphDestinationSchemaSerializationFormat?(string value) => value == null ? null : new DataflowGraphDestinationSchemaSerializationFormat(value);
+        public static implicit operator DataflowGraphDestinationSchemaSerializationFormat?(string value) => value == null ? (DataflowGraphDestinationSchemaSerializationFormat?)null : new DataflowGraphDestinationSchemaSerializationFormat(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

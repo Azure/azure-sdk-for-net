@@ -46,8 +46,11 @@ namespace Azure.ResourceManager.IotOperations.Models
         /// <param name="group"> group of issuer. </param>
         /// <param name="kind"> kind of issuer (Issuer or ClusterIssuer). </param>
         /// <param name="name"> name of issuer. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="group"/> is null. </exception>
         public CertManagerIssuerRef(string @group, CertManagerIssuerKind kind, string name) : this(kind, name)
         {
+            Argument.AssertNotNull(@group, nameof(@group));
+
             Group = @group;
         }
 

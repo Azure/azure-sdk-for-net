@@ -123,13 +123,13 @@ namespace Azure.ResourceManager.IotOperations.Models
             {
                 return null;
             }
-            InstanceSkuName name = default;
+            IotOperationsInstanceSkuName name = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("name"u8))
                 {
-                    name = new InstanceSkuName(prop.Value.GetString());
+                    name = new IotOperationsInstanceSkuName(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

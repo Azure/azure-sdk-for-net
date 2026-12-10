@@ -64,11 +64,11 @@ namespace Azure.ResourceManager.IotOperations
         internal InstanceSku Sku { get; set; }
 
         /// <summary> The name of the SKU. Determines the billing meter applied to this instance. </summary>
-        public InstanceSkuName? SkuName
+        public IotOperationsInstanceSkuName? SkuName
         {
             get
             {
-                return Sku is null ? (InstanceSkuName?)default : Sku.Name;
+                return Sku is null ? (IotOperationsInstanceSkuName?)default : Sku.Name;
             }
             set
             {

@@ -12,7 +12,7 @@ using Azure.ResourceManager.IotOperations;
 namespace Azure.ResourceManager.IotOperations.Models
 {
     /// <summary> The set of supported SKU names for an AIO Instance. </summary>
-    public readonly partial struct InstanceSkuName : IEquatable<InstanceSkuName>
+    public readonly partial struct IotOperationsInstanceSkuName : IEquatable<IotOperationsInstanceSkuName>
     {
         private readonly string _value;
         /// <summary> Essentials SKU. Reduced feature set targeted at constrained edge and entry-level workloads. </summary>
@@ -20,10 +20,10 @@ namespace Azure.ResourceManager.IotOperations.Models
         /// <summary> Standard SKU. Full feature set. Default when sku is not specified. </summary>
         private const string StandardValue = "Standard";
 
-        /// <summary> Initializes a new instance of <see cref="InstanceSkuName"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="IotOperationsInstanceSkuName"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public InstanceSkuName(string value)
+        public IotOperationsInstanceSkuName(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -31,35 +31,35 @@ namespace Azure.ResourceManager.IotOperations.Models
         }
 
         /// <summary> Essentials SKU. Reduced feature set targeted at constrained edge and entry-level workloads. </summary>
-        public static InstanceSkuName Essentials { get; } = new InstanceSkuName(EssentialsValue);
+        public static IotOperationsInstanceSkuName Essentials { get; } = new IotOperationsInstanceSkuName(EssentialsValue);
 
         /// <summary> Standard SKU. Full feature set. Default when sku is not specified. </summary>
-        public static InstanceSkuName Standard { get; } = new InstanceSkuName(StandardValue);
+        public static IotOperationsInstanceSkuName Standard { get; } = new IotOperationsInstanceSkuName(StandardValue);
 
-        /// <summary> Determines if two <see cref="InstanceSkuName"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="IotOperationsInstanceSkuName"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(InstanceSkuName left, InstanceSkuName right) => left.Equals(right);
+        public static bool operator ==(IotOperationsInstanceSkuName left, IotOperationsInstanceSkuName right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="InstanceSkuName"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="IotOperationsInstanceSkuName"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(InstanceSkuName left, InstanceSkuName right) => !left.Equals(right);
+        public static bool operator !=(IotOperationsInstanceSkuName left, IotOperationsInstanceSkuName right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="InstanceSkuName"/>. </summary>
+        /// <summary> Converts a string to a <see cref="IotOperationsInstanceSkuName"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator InstanceSkuName(string value) => new InstanceSkuName(value);
+        public static implicit operator IotOperationsInstanceSkuName(string value) => new IotOperationsInstanceSkuName(value);
 
-        /// <summary> Converts a string to a <see cref="InstanceSkuName"/>. </summary>
+        /// <summary> Converts a string to a <see cref="IotOperationsInstanceSkuName"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator InstanceSkuName?(string value) => value == null ? null : new InstanceSkuName(value);
+        public static implicit operator IotOperationsInstanceSkuName?(string value) => value == null ? (IotOperationsInstanceSkuName?)null : new IotOperationsInstanceSkuName(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is InstanceSkuName other && Equals(other);
+        public override bool Equals(object obj) => obj is IotOperationsInstanceSkuName other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(InstanceSkuName other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(IotOperationsInstanceSkuName other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

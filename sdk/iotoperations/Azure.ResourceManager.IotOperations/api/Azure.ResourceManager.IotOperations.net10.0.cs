@@ -637,7 +637,7 @@ namespace Azure.ResourceManager.IotOperations
         public Azure.ResourceManager.IotOperations.Models.IotOperationsExtendedLocation ExtendedLocation { get { throw null; } set { } }
         public Azure.ResourceManager.Models.ManagedServiceIdentity Identity { get { throw null; } set { } }
         public Azure.ResourceManager.IotOperations.Models.IotOperationsInstanceProperties Properties { get { throw null; } set { } }
-        public Azure.ResourceManager.IotOperations.Models.InstanceSkuName? SkuName { get { throw null; } set { } }
+        public Azure.ResourceManager.IotOperations.Models.IotOperationsInstanceSkuName? SkuName { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.Models.ResourceData JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.Models.ResourceData PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -1309,8 +1309,8 @@ namespace Azure.ResourceManager.IotOperations.Models
         public static Azure.ResourceManager.IotOperations.Models.DataflowGraphDestinationAddOrReplaceHeaderAction DataflowGraphDestinationAddOrReplaceHeaderAction(string key = null, string value = null) { throw null; }
         public static Azure.ResourceManager.IotOperations.Models.DataflowGraphDestinationHeaderAction DataflowGraphDestinationHeaderAction(string actionType = null) { throw null; }
         public static Azure.ResourceManager.IotOperations.Models.DataflowGraphDestinationNode DataflowGraphDestinationNode(string name = null, Azure.ResourceManager.IotOperations.Models.DataflowGraphDestinationNodeSettings destinationSettings = null) { throw null; }
-        public static Azure.ResourceManager.IotOperations.Models.DataflowGraphDestinationNodeSettings DataflowGraphDestinationNodeSettings(string endpointRef = null, string dataDestination = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.IotOperations.Models.DataflowGraphDestinationHeaderAction> headers = null) { throw null; }
-        public static Azure.ResourceManager.IotOperations.Models.DataflowGraphDestinationNodeSettings DataflowGraphDestinationNodeSettings(string endpointRef, string dataDestination, System.Collections.Generic.IEnumerable<Azure.ResourceManager.IotOperations.Models.DataflowGraphDestinationHeaderAction> headers, Azure.ResourceManager.IotOperations.Models.DataflowGraphDestinationSchemaSettings outputSchemaSettings) { throw null; }
+        public static Azure.ResourceManager.IotOperations.Models.DataflowGraphDestinationNodeSettings DataflowGraphDestinationNodeSettings(string endpointRef, string dataDestination, System.Collections.Generic.IEnumerable<Azure.ResourceManager.IotOperations.Models.DataflowGraphDestinationHeaderAction> headers) { throw null; }
+        public static Azure.ResourceManager.IotOperations.Models.DataflowGraphDestinationNodeSettings DataflowGraphDestinationNodeSettings(string endpointRef = null, string dataDestination = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.IotOperations.Models.DataflowGraphDestinationHeaderAction> headers = null, Azure.ResourceManager.IotOperations.Models.DataflowGraphDestinationSchemaSettings outputSchemaSettings = null) { throw null; }
         public static Azure.ResourceManager.IotOperations.Models.DataflowGraphDestinationRemoveHeaderAction DataflowGraphDestinationRemoveHeaderAction(string key = null) { throw null; }
         public static Azure.ResourceManager.IotOperations.Models.DataflowGraphDestinationSchemaSettings DataflowGraphDestinationSchemaSettings(Azure.ResourceManager.IotOperations.Models.DataflowGraphDestinationSchemaSerializationFormat serializationFormat = default(Azure.ResourceManager.IotOperations.Models.DataflowGraphDestinationSchemaSerializationFormat), string schemaRef = null) { throw null; }
         public static Azure.ResourceManager.IotOperations.Models.DataflowGraphGraphNode DataflowGraphGraphNode(string name = null, Azure.ResourceManager.IotOperations.Models.DataflowGraphNodeGraphSettings graphSettings = null) { throw null; }
@@ -1364,8 +1364,8 @@ namespace Azure.ResourceManager.IotOperations.Models
         public static Azure.ResourceManager.IotOperations.Models.IotOperationsDataflowProperties IotOperationsDataflowProperties(Azure.ResourceManager.IotOperations.Models.IotOperationsOperationalMode? mode = default(Azure.ResourceManager.IotOperations.Models.IotOperationsOperationalMode?), Azure.ResourceManager.IotOperations.Models.IotOperationsOperationalMode? requestDiskPersistence = default(Azure.ResourceManager.IotOperations.Models.IotOperationsOperationalMode?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.IotOperations.Models.DataflowOperationProperties> operations = null, Azure.ResourceManager.IotOperations.Models.IotOperationsProvisioningState? provisioningState = default(Azure.ResourceManager.IotOperations.Models.IotOperationsProvisioningState?), Azure.ResourceManager.IotOperations.Models.IotOperationsResourceHealthStatus statusHealthState = null, Azure.ResourceManager.IotOperations.Models.ResourceHealthState? healthState = default(Azure.ResourceManager.IotOperations.Models.ResourceHealthState?)) { throw null; }
         public static Azure.ResourceManager.IotOperations.Models.IotOperationsDataflowProperties IotOperationsDataflowProperties(Azure.ResourceManager.IotOperations.Models.IotOperationsOperationalMode? mode, Azure.ResourceManager.IotOperations.Models.IotOperationsOperationalMode? requestDiskPersistence, System.Collections.Generic.IEnumerable<Azure.ResourceManager.IotOperations.Models.DataflowOperationProperties> operations, Azure.ResourceManager.IotOperations.Models.IotOperationsProvisioningState? provisioningState, Azure.ResourceManager.IotOperations.Models.ResourceHealthState? healthState) { throw null; }
         public static Azure.ResourceManager.IotOperations.Models.IotOperationsExtendedLocation IotOperationsExtendedLocation(string name = null, Azure.ResourceManager.IotOperations.Models.IotOperationsExtendedLocationType type = default(Azure.ResourceManager.IotOperations.Models.IotOperationsExtendedLocationType)) { throw null; }
-        public static Azure.ResourceManager.IotOperations.IotOperationsInstanceData IotOperationsInstanceData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, System.Collections.Generic.IDictionary<string, string> tags = null, Azure.Core.AzureLocation location = default(Azure.Core.AzureLocation), Azure.ResourceManager.IotOperations.Models.IotOperationsInstanceProperties properties = null, Azure.ResourceManager.IotOperations.Models.IotOperationsExtendedLocation extendedLocation = null, Azure.ResourceManager.Models.ManagedServiceIdentity identity = null) { throw null; }
-        public static Azure.ResourceManager.IotOperations.IotOperationsInstanceData IotOperationsInstanceData(Azure.Core.ResourceIdentifier id, string name, Azure.Core.ResourceType resourceType, Azure.ResourceManager.Models.SystemData systemData, System.Collections.Generic.IDictionary<string, string> tags, Azure.Core.AzureLocation location, Azure.ResourceManager.IotOperations.Models.IotOperationsInstanceProperties properties, Azure.ResourceManager.IotOperations.Models.IotOperationsExtendedLocation extendedLocation, Azure.ResourceManager.Models.ManagedServiceIdentity identity, Azure.ResourceManager.IotOperations.Models.InstanceSkuName? skuName) { throw null; }
+        public static Azure.ResourceManager.IotOperations.IotOperationsInstanceData IotOperationsInstanceData(Azure.Core.ResourceIdentifier id, string name, Azure.Core.ResourceType resourceType, Azure.ResourceManager.Models.SystemData systemData, System.Collections.Generic.IDictionary<string, string> tags, Azure.Core.AzureLocation location, Azure.ResourceManager.IotOperations.Models.IotOperationsInstanceProperties properties, Azure.ResourceManager.IotOperations.Models.IotOperationsExtendedLocation extendedLocation, Azure.ResourceManager.Models.ManagedServiceIdentity identity) { throw null; }
+        public static Azure.ResourceManager.IotOperations.IotOperationsInstanceData IotOperationsInstanceData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, System.Collections.Generic.IDictionary<string, string> tags = null, Azure.Core.AzureLocation location = default(Azure.Core.AzureLocation), Azure.ResourceManager.IotOperations.Models.IotOperationsInstanceProperties properties = null, Azure.ResourceManager.IotOperations.Models.IotOperationsExtendedLocation extendedLocation = null, Azure.ResourceManager.Models.ManagedServiceIdentity identity = null, Azure.ResourceManager.IotOperations.Models.IotOperationsInstanceSkuName? skuName = default(Azure.ResourceManager.IotOperations.Models.IotOperationsInstanceSkuName?)) { throw null; }
         public static Azure.ResourceManager.IotOperations.Models.IotOperationsInstanceFeature IotOperationsInstanceFeature(Azure.ResourceManager.IotOperations.Models.IotOperationsInstanceFeatureMode? mode = default(Azure.ResourceManager.IotOperations.Models.IotOperationsInstanceFeatureMode?), System.Collections.Generic.IDictionary<string, Azure.ResourceManager.IotOperations.Models.IotOperationsOperationalMode> settings = null) { throw null; }
         public static Azure.ResourceManager.IotOperations.Models.IotOperationsInstancePatch IotOperationsInstancePatch(System.Collections.Generic.IDictionary<string, string> tags = null, Azure.ResourceManager.Models.ManagedServiceIdentity identity = null) { throw null; }
         public static Azure.ResourceManager.IotOperations.Models.IotOperationsInstanceProperties IotOperationsInstanceProperties(string description, Azure.ResourceManager.IotOperations.Models.IotOperationsProvisioningState? provisioningState, string version, Azure.Core.ResourceIdentifier schemaRegistryRefResourceId) { throw null; }
@@ -3188,23 +3188,6 @@ namespace Azure.ResourceManager.IotOperations.Models
         public static bool operator !=(Azure.ResourceManager.IotOperations.Models.HighPriorityMessagesBackpressureHandling left, Azure.ResourceManager.IotOperations.Models.HighPriorityMessagesBackpressureHandling right) { throw null; }
         public override string ToString() { throw null; }
     }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct InstanceSkuName : System.IEquatable<Azure.ResourceManager.IotOperations.Models.InstanceSkuName>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public InstanceSkuName(string value) { throw null; }
-        public static Azure.ResourceManager.IotOperations.Models.InstanceSkuName Essentials { get { throw null; } }
-        public static Azure.ResourceManager.IotOperations.Models.InstanceSkuName Standard { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.IotOperations.Models.InstanceSkuName other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.IotOperations.Models.InstanceSkuName left, Azure.ResourceManager.IotOperations.Models.InstanceSkuName right) { throw null; }
-        public static implicit operator Azure.ResourceManager.IotOperations.Models.InstanceSkuName (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.IotOperations.Models.InstanceSkuName? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.IotOperations.Models.InstanceSkuName left, Azure.ResourceManager.IotOperations.Models.InstanceSkuName right) { throw null; }
-        public override string ToString() { throw null; }
-    }
     public partial class IotOperationsAkriConnectorProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.IotOperations.Models.IotOperationsAkriConnectorProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.IotOperations.Models.IotOperationsAkriConnectorProperties>
     {
         public IotOperationsAkriConnectorProperties() { }
@@ -3514,6 +3497,23 @@ namespace Azure.ResourceManager.IotOperations.Models
         Azure.ResourceManager.IotOperations.Models.IotOperationsInstanceProperties System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.IotOperations.Models.IotOperationsInstanceProperties>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.IotOperations.Models.IotOperationsInstanceProperties>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.IotOperations.Models.IotOperationsInstanceProperties>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct IotOperationsInstanceSkuName : System.IEquatable<Azure.ResourceManager.IotOperations.Models.IotOperationsInstanceSkuName>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public IotOperationsInstanceSkuName(string value) { throw null; }
+        public static Azure.ResourceManager.IotOperations.Models.IotOperationsInstanceSkuName Essentials { get { throw null; } }
+        public static Azure.ResourceManager.IotOperations.Models.IotOperationsInstanceSkuName Standard { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.IotOperations.Models.IotOperationsInstanceSkuName other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.IotOperations.Models.IotOperationsInstanceSkuName left, Azure.ResourceManager.IotOperations.Models.IotOperationsInstanceSkuName right) { throw null; }
+        public static implicit operator Azure.ResourceManager.IotOperations.Models.IotOperationsInstanceSkuName (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.IotOperations.Models.IotOperationsInstanceSkuName? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.IotOperations.Models.IotOperationsInstanceSkuName left, Azure.ResourceManager.IotOperations.Models.IotOperationsInstanceSkuName right) { throw null; }
+        public override string ToString() { throw null; }
     }
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
     public readonly partial struct IotOperationsOperationalMode : System.IEquatable<Azure.ResourceManager.IotOperations.Models.IotOperationsOperationalMode>

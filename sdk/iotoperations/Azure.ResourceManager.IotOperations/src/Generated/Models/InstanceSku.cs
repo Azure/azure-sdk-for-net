@@ -18,7 +18,7 @@ namespace Azure.ResourceManager.IotOperations.Models
 
         /// <summary> Initializes a new instance of <see cref="InstanceSku"/>. </summary>
         /// <param name="name"> The name of the SKU. Determines the billing meter applied to this instance. </param>
-        public InstanceSku(InstanceSkuName name)
+        public InstanceSku(IotOperationsInstanceSkuName name)
         {
             Name = name;
         }
@@ -26,13 +26,13 @@ namespace Azure.ResourceManager.IotOperations.Models
         /// <summary> Initializes a new instance of <see cref="InstanceSku"/>. </summary>
         /// <param name="name"> The name of the SKU. Determines the billing meter applied to this instance. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal InstanceSku(InstanceSkuName name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal InstanceSku(IotOperationsInstanceSkuName name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The name of the SKU. Determines the billing meter applied to this instance. </summary>
-        public InstanceSkuName Name { get; set; }
+        public IotOperationsInstanceSkuName Name { get; set; }
     }
 }
