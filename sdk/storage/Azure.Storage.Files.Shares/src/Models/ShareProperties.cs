@@ -182,8 +182,9 @@ namespace Azure.Storage.Files.Shares.Models
         /// <summary>
         /// Optional. Supported in version 2026-02-06 and above.
         /// The time at which change feed was last enabled on the share.
+        /// If change feed has been enabled multiple times, this reflects the most recent time it was enabled.
         /// </summary>
-        public DateTimeOffset? ChangeFeedLastEnabledOn { get; internal set; }
+        public DateTimeOffset? ChangeFeedEnabledOn { get; internal set; }
 
         ///// <summary>
         ///// Optional, default value is true.  Ony applicable to SMB shares.

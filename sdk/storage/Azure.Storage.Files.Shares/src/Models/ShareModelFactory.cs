@@ -58,7 +58,7 @@ namespace Azure.Storage.Files.Shares.Models
             int? changeFeedRetentionInDays = default,
             string changeFeedBlobContainerName = default,
             DateTimeOffset? createdOn = default,
-            DateTimeOffset? changeFeedLastEnabledOn = default)
+            DateTimeOffset? changeFeedEnabledOn = default)
             => new ShareProperties()
             {
                 AccessTier = accessTier,
@@ -91,7 +91,7 @@ namespace Azure.Storage.Files.Shares.Models
                 ChangeFeedRetentionInDays = changeFeedRetentionInDays,
                 ChangeFeedBlobContainerName = changeFeedBlobContainerName,
                 CreatedOn = createdOn,
-                ChangeFeedLastEnabledOn = changeFeedLastEnabledOn
+                ChangeFeedEnabledOn = changeFeedEnabledOn
             };
 
         /// <summary>

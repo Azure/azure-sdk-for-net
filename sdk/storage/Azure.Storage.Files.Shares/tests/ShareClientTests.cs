@@ -2230,7 +2230,7 @@ namespace Azure.Storage.Files.Shares.Tests
 
             // Assert
             Assert.IsTrue(response.Value.EnableChangeFeed);
-            Assert.IsNotNull(response.Value.ChangeFeedLastEnabledOn);
+            Assert.IsNotNull(response.Value.ChangeFeedEnabledOn);
         }
 
         [RecordedTest]
