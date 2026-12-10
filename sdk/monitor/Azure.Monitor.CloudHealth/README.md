@@ -73,7 +73,7 @@ using Azure.Monitor.CloudHealth;
 
 Create a `CloudHealthDataPlaneClient` with your data-plane endpoint and a credential. The following example uses [DefaultAzureCredential](https://learn.microsoft.com/dotnet/azure/sdk/authentication/credential-chains?tabs=dac), which supports developer credentials locally and managed identities in Azure:
 
-```C# Snippet:CloudHealth_CreateClient
+```csharp
 var endpoint = new Uri("https://contoso-1f33ba.eastus.data.cloudhealth.azure.com");
 var client = new CloudHealthDataPlaneClient(endpoint, new DefaultAzureCredential());
 ```
@@ -92,7 +92,7 @@ The examples use the `client` created in [Authenticate the client](#authenticate
 
 Replace the example entity and signal names with values from your health model. Time ranges use `DateTimeOffset`, and the history examples query the last 24 hours:
 
-```C# Snippet:CloudHealth_ExampleParameters
+```csharp
 string entityName = "frontend-web-app";
 string signalName = "request-latency-p95";
 DateTimeOffset endsOn = DateTimeOffset.UtcNow;
@@ -105,7 +105,7 @@ Collection queries return `AsyncPageable<T>`. Iterating with `await foreach` aut
 
 Retrieve annotations recorded for an entity, newest first, with `GetDataAnnotationsAsync`. This corresponds to [Data Annotations - List](https://learn.microsoft.com/rest/api/health-models/data-plane/data-annotations/list). Descriptions and additional details are optional.
 
-```C# Snippet:CloudHealth_GetDataAnnotations
+```csharp
 await foreach (CloudHealthAnnotation annotation in client.GetDataAnnotationsAsync(
     entityName, startsOn: startsOn, endsOn: endsOn, maxPageSize: 100))
 {
@@ -118,7 +118,7 @@ await foreach (CloudHealthAnnotation annotation in client.GetDataAnnotationsAsyn
 
 Use `GetEntityAsync` for [Entity - Get](https://learn.microsoft.com/rest/api/health-models/data-plane/entity/get) to retrieve the entity's health state, impact, and contributing inputs. `CloudHealthState` represents the service's health states. Omit `timestamp` for the latest snapshot, or supply it to retrieve the entity at a point in time.
 
-```C# Snippet:CloudHealth_GetEntity
+```csharp
 var snapshotResponse = await client.GetEntityAsync(entityName);
 EntityDiagnosticSnapshot snapshot = snapshotResponse.Value;
 
@@ -132,7 +132,7 @@ Console.WriteLine($"Dependency inputs: {snapshot.DependencyInputs.Count}");
 
 Use `GetEntityDiagnosisAsync` for [Entity - List Diagnosis](https://learn.microsoft.com/rest/api/health-models/data-plane/entity/list-diagnosis) to inspect the evidence explaining an entity's health. One bounded diagnosis can span multiple pages. `maxDepth: 1` bounds the entire diagnosis to the root and its immediate dependencies, not each page. An optional `timestamp` selects an earlier point in time.
 
-```C# Snippet:CloudHealth_GetEntityDiagnosis
+```csharp
 await foreach (EntityDiagnosisFragment fragment in client.GetEntityDiagnosisAsync(
     entityName, maxDepth: 1))
 {
@@ -148,7 +148,7 @@ Azure resource IDs in diagnosis results are exposed as `Azure.Core.ResourceIdent
 
 Use `GetHealthAnalysisAsync` for [Entity Health Analysis - Get Health Analysis](https://learn.microsoft.com/rest/api/health-models/data-plane/entity-health-analysis/get-health-analysis) to calculate health-state durations and evaluate the entity's configured health objective. Lookbacks must be unique, positive fixed ISO 8601 durations whose windows start within the last 30 days. This example requests one-hour and one-day windows ending at `endsOn`.
 
-```C# Snippet:CloudHealth_GetHealthAnalysis
+```csharp
 var analysisResponse = await client.GetHealthAnalysisAsync(
     entityName,
     lookbacks: new[] { "PT1H", "P1D" },
@@ -179,7 +179,7 @@ The optional `timestamp` selects the entity configuration used for the health ob
 
 Retrieve the health-state periods active during the requested window with `GetHealthStateHistoryAsync`. This corresponds to [Entity Health State History - List](https://learn.microsoft.com/rest/api/health-models/data-plane/entity-health-state-history/list). `startsOn` and `endsOn` in the request are UTC window bounds.
 
-```C# Snippet:CloudHealth_GetHealthStateHistory
+```csharp
 await foreach (EntityHealthStatePeriod period in client.GetHealthStateHistoryAsync(
     entityName, startsOn: startsOn, endsOn: endsOn, maxPageSize: 100))
 {
@@ -193,7 +193,7 @@ A returned period's `StartsOn` can be absent when its true start is outside the 
 
 Retrieve recorded changes in an entity's health state, newest first, with `GetHealthStateTransitionsAsync`. This corresponds to [Entity Transition History - List](https://learn.microsoft.com/rest/api/health-models/data-plane/entity-transition-history/list).
 
-```C# Snippet:CloudHealth_GetHealthStateTransitions
+```csharp
 await foreach (HealthStateTransition transition in client.GetHealthStateTransitionsAsync(
     entityName, startsOn: startsOn, endsOn: endsOn, maxPageSize: 100))
 {
@@ -209,7 +209,7 @@ Unlike health-state periods, each transition has an occurrence time, a previous 
 
 Use `IngestHealthReportAsync` for [Health Report Ingestion - Ingest Health Report](https://learn.microsoft.com/rest/api/health-models/data-plane/health-report-ingestion/ingest-health-report) to submit a `HealthReport` for an existing entity's signal. An unknown signal name creates an external signal instance, not an entity.
 
-```C# Snippet:CloudHealth_IngestHealthReport
+```csharp
 var report = new HealthReport(signalName, CloudHealthState.Healthy)
 {
     DisplayName = "Request latency (95th percentile)",
@@ -230,7 +230,7 @@ Use a dedicated test entity and external signal when trying ingestion: a later r
 
 Use `GetStatusAsync` for [Model - Status](https://learn.microsoft.com/rest/api/health-models/data-plane/model/status) to check whether the health model exists and identify its root entity. No entity name is required; use the returned `RootEntityName` directly rather than deriving it from the endpoint or resource name. `HealthModelStatus` describes model existence and current health, not resource provisioning status.
 
-```C# Snippet:CloudHealth_GetStatus
+```csharp
 var statusResponse = await client.GetStatusAsync();
 HealthModelStatus status = statusResponse.Value;
 
@@ -246,7 +246,7 @@ if (status.HasHealthModel)
 
 Retrieve recorded values and health states for an entity's signal, newest first, with `GetSignalHistoryAsync`. This corresponds to [Signal History - List](https://learn.microsoft.com/rest/api/health-models/data-plane/signal-history/list). This example reads the results one page at a time.
 
-```C# Snippet:CloudHealth_GetSignalHistory
+```csharp
 await foreach (Page<SignalHistoryDataPoint> page in client.GetSignalHistoryAsync(
     entityName, signalName, startsOn: startsOn, endsOn: endsOn, maxPageSize: 100).AsPages())
 {
@@ -267,7 +267,7 @@ Read one page of signal history, then resume at the next page without repeating 
 
 Set `maxPageSize` on `GetSignalHistoryAsync` to limit each service page, not the total number of items.
 
-```C# Snippet:CloudHealth_ResumeSignalHistory
+```csharp
 AsyncPageable<SignalHistoryDataPoint> history = client.GetSignalHistoryAsync(
     entityName, signalName, startsOn: startsOn, endsOn: endsOn, maxPageSize: 100);
 
@@ -302,7 +302,7 @@ Service failures raise `Azure.RequestFailedException`. Inspect its `Status`, `Er
 
 Enabling logging may help uncover useful information about failures. Use `AzureEventSourceListener` to log HTTP requests and responses to the console:
 
-```C# Snippet:CloudHealth_Logging
+```csharp
 using var listener = Azure.Core.Diagnostics.AzureEventSourceListener.CreateConsoleLogger();
 ```
 
@@ -310,7 +310,7 @@ For more detailed instructions on how to enable logs, see [Azure SDK for .NET lo
 
 ## Next steps
 
-- Explore the [runnable samples](tests/Samples/ReadmeSamples.cs) for health queries, paging, and reporting health observations.
+- Explore the [health models documentation](https://learn.microsoft.com/azure/azure-monitor/health-models/overview) for concepts and configuration.
 - Find the library's [source code](src) and [NuGet package](https://www.nuget.org/packages/Azure.Monitor.CloudHealth).
 
 ## Contributing
