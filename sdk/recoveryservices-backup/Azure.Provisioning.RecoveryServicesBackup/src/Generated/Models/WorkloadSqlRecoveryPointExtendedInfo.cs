@@ -16,6 +16,8 @@ namespace Azure.Provisioning.RecoveryServicesBackup
     {
         private BicepValue<DateTimeOffset> _dataDirectoryInfoCapturedOn;
         private BicepList<SqlDataDirectory> _dataDirectoryPaths;
+        private BicepList<BackupDatabaseInRecoveryPoint> _includedDatabases;
+        private SnapshotRecoveryPointInfo _snapshotRecoveryPointInfo;
 
         /// <summary> Creates a new WorkloadSqlRecoveryPointExtendedInfo. </summary>
         public WorkloadSqlRecoveryPointExtendedInfo()
@@ -42,12 +44,34 @@ namespace Azure.Provisioning.RecoveryServicesBackup
             }
         }
 
+        /// <summary> Gets the IncludedDatabases. </summary>
+        public BicepList<BackupDatabaseInRecoveryPoint> IncludedDatabases
+        {
+            get
+            {
+                Initialize();
+                return _includedDatabases;
+            }
+        }
+
+        /// <summary> Gets the SnapshotRecoveryPointInfo. </summary>
+        public SnapshotRecoveryPointInfo SnapshotRecoveryPointInfo
+        {
+            get
+            {
+                Initialize();
+                return _snapshotRecoveryPointInfo;
+            }
+        }
+
         /// <summary> Define all the provisionable properties for WorkloadSqlRecoveryPointExtendedInfo. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
             _dataDirectoryInfoCapturedOn = DefineProperty<DateTimeOffset>(nameof(DataDirectoryInfoCapturedOn), new string[] { "dataDirectoryTimeInUTC" }, format: "O");
             _dataDirectoryPaths = DefineListProperty<SqlDataDirectory>(nameof(DataDirectoryPaths), new string[] { "dataDirectoryPaths" });
+            _includedDatabases = DefineListProperty<BackupDatabaseInRecoveryPoint>(nameof(IncludedDatabases), new string[] { "includedDatabases" });
+            _snapshotRecoveryPointInfo = DefineModelProperty<SnapshotRecoveryPointInfo>(nameof(SnapshotRecoveryPointInfo), new string[] { "snapshotRecoveryPointInfo" });
             DefineAdditionalProperties();
         }
 
