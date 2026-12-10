@@ -11,20 +11,20 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.Hci.Vm.Models
 {
     /// <summary> The operation gracefully shuts down a virtual machine by requesting the operating system to shut down. The virtual machine can be restarted with the same provisioned resources. To force an immediate shut down, see the skipShutdown flag. </summary>
-    public partial class HciVmPowerOffContent
+    public partial class HciVmPowerOffConfig
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="HciVmPowerOffContent"/>. </summary>
-        public HciVmPowerOffContent()
+        /// <summary> Initializes a new instance of <see cref="HciVmPowerOffConfig"/>. </summary>
+        public HciVmPowerOffConfig()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="HciVmPowerOffContent"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="HciVmPowerOffConfig"/>. </summary>
         /// <param name="shouldSkipShutdown"> Indicates whether to perform an immediate shut down. When set to true, the VM is forcefully shut down. If not specified, the default value is false, and the operation attempts a graceful shut down of the VM. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal HciVmPowerOffContent(bool? shouldSkipShutdown, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal HciVmPowerOffConfig(bool? shouldSkipShutdown, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ShouldSkipShutdown = shouldSkipShutdown;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;

@@ -99,10 +99,10 @@ namespace Azure.ResourceManager.Hci.Vm.Models
                 }
                 writer.WriteEndArray();
             }
-            if (Optional.IsDefined(DynamicMemoryConfig))
+            if (Optional.IsDefined(DynamicMemoryConfiguration))
             {
                 writer.WritePropertyName("dynamicMemoryConfig"u8);
-                writer.WriteObjectValue(DynamicMemoryConfig, options);
+                writer.WriteObjectValue(DynamicMemoryConfiguration, options);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -150,7 +150,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
             int? processors = default;
             long? memoryInMB = default;
             IList<HciVmInstanceHardwareProfileGpuConfiguration> virtualMachineGPUs = default;
-            HciVmInstanceHardwareProfileDynamicMemoryConfiguration dynamicMemoryConfig = default;
+            HciVmInstanceHardwareProfileDynamicMemoryConfiguration dynamicMemoryConfiguration = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -201,7 +201,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
                     {
                         continue;
                     }
-                    dynamicMemoryConfig = HciVmInstanceHardwareProfileDynamicMemoryConfiguration.DeserializeHciVmInstanceHardwareProfileDynamicMemoryConfiguration(prop.Value, options);
+                    dynamicMemoryConfiguration = HciVmInstanceHardwareProfileDynamicMemoryConfiguration.DeserializeHciVmInstanceHardwareProfileDynamicMemoryConfiguration(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -214,7 +214,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
                 processors,
                 memoryInMB,
                 virtualMachineGPUs ?? new ChangeTrackingList<HciVmInstanceHardwareProfileGpuConfiguration>(),
-                dynamicMemoryConfig,
+                dynamicMemoryConfiguration,
                 additionalBinaryDataProperties);
         }
     }

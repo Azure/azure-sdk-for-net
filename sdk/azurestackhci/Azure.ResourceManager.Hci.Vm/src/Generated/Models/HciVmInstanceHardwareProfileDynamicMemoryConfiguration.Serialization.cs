@@ -89,10 +89,10 @@ namespace Azure.ResourceManager.Hci.Vm.Models
                 writer.WritePropertyName("targetMemoryBuffer"u8);
                 writer.WriteNumberValue(TargetMemoryBuffer.Value);
             }
-            if (Optional.IsDefined(Enabled))
+            if (Optional.IsDefined(IsEnabled))
             {
                 writer.WritePropertyName("enabled"u8);
-                writer.WriteBooleanValue(Enabled.Value);
+                writer.WriteBooleanValue(IsEnabled.Value);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
             long? maximumMemoryInMB = default;
             long? minimumMemoryInMB = default;
             int? targetMemoryBuffer = default;
-            bool? enabled = default;
+            bool? isEnabled = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -176,7 +176,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
                     {
                         continue;
                     }
-                    enabled = prop.Value.GetBoolean();
+                    isEnabled = prop.Value.GetBoolean();
                     continue;
                 }
                 if (options.Format != "W")
@@ -184,7 +184,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new HciVmInstanceHardwareProfileDynamicMemoryConfiguration(maximumMemoryInMB, minimumMemoryInMB, targetMemoryBuffer, enabled, additionalBinaryDataProperties);
+            return new HciVmInstanceHardwareProfileDynamicMemoryConfiguration(maximumMemoryInMB, minimumMemoryInMB, targetMemoryBuffer, isEnabled, additionalBinaryDataProperties);
         }
     }
 }

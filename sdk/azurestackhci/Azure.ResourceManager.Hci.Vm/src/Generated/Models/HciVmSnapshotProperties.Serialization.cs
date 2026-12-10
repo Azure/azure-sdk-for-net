@@ -84,10 +84,10 @@ namespace Azure.ResourceManager.Hci.Vm.Models
                 writer.WritePropertyName("timeCreated"u8);
                 writer.WriteStringValue(CreatedOn.Value, "O");
             }
-            if (options.Format != "W" && Optional.IsDefined(DiskSizeBytes))
+            if (options.Format != "W" && Optional.IsDefined(DiskSizeInBytes))
             {
                 writer.WritePropertyName("diskSizeBytes"u8);
-                writer.WriteNumberValue(DiskSizeBytes.Value);
+                writer.WriteNumberValue(DiskSizeInBytes.Value);
             }
             if (options.Format != "W" && Optional.IsDefined(UniqueId))
             {
@@ -146,9 +146,9 @@ namespace Azure.ResourceManager.Hci.Vm.Models
             {
                 return null;
             }
-            HciVmCreationContent creationData = default;
+            HciVmDiskCreationSource creationData = default;
             DateTimeOffset? createdOn = default;
-            long? diskSizeBytes = default;
+            long? diskSizeInBytes = default;
             string uniqueId = default;
             HciVmProvisioningState? provisioningState = default;
             HciVmSnapshotStatus status = default;
@@ -161,7 +161,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
                     {
                         continue;
                     }
-                    creationData = HciVmCreationContent.DeserializeHciVmCreationContent(prop.Value, options);
+                    creationData = HciVmDiskCreationSource.DeserializeHciVmDiskCreationSource(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("timeCreated"u8))
@@ -179,7 +179,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
                     {
                         continue;
                     }
-                    diskSizeBytes = prop.Value.GetInt64();
+                    diskSizeInBytes = prop.Value.GetInt64();
                     continue;
                 }
                 if (prop.NameEquals("uniqueId"u8))
@@ -213,7 +213,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
             return new HciVmSnapshotProperties(
                 creationData,
                 createdOn,
-                diskSizeBytes,
+                diskSizeInBytes,
                 uniqueId,
                 provisioningState,
                 status,

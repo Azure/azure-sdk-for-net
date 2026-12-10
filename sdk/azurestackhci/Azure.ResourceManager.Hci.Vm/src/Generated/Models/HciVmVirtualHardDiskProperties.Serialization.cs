@@ -193,7 +193,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
                 return null;
             }
             int? blockSizeInBytes = default;
-            HciVmCreationContent creationData = default;
+            HciVmDiskCreationSource creationData = default;
             long? diskSizeInGB = default;
             bool? isDynamic = default;
             int? logicalSectorInBytes = default;
@@ -225,7 +225,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
                     {
                         continue;
                     }
-                    creationData = HciVmCreationContent.DeserializeHciVmCreationContent(prop.Value, options);
+                    creationData = HciVmDiskCreationSource.DeserializeHciVmDiskCreationSource(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("diskSizeGB"u8))

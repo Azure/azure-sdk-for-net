@@ -14,62 +14,57 @@ using Azure.ResourceManager.Hci.Vm;
 
 namespace Azure.ResourceManager.Hci.Vm.Models
 {
-    /// <summary> The operation gracefully shuts down a virtual machine by requesting the operating system to shut down. The virtual machine can be restarted with the same provisioned resources. To force an immediate shut down, see the skipShutdown flag. </summary>
-    public partial class HciVmPowerOffContent : IJsonModel<HciVmPowerOffContent>
+    /// <summary> Data used when creating a disk or snapshot. </summary>
+    public partial class HciVmDiskCreationSource : IJsonModel<HciVmDiskCreationSource>
     {
+        /// <summary> Initializes a new instance of <see cref="HciVmDiskCreationSource"/> for deserialization. </summary>
+        internal HciVmDiskCreationSource()
+        {
+        }
+
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual HciVmPowerOffContent PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual HciVmDiskCreationSource PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<HciVmPowerOffContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<HciVmDiskCreationSource>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeHciVmPowerOffContent(document.RootElement, options);
+                        return DeserializeHciVmDiskCreationSource(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(HciVmPowerOffContent)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(HciVmDiskCreationSource)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<HciVmPowerOffContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<HciVmDiskCreationSource>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerHciVmContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(HciVmPowerOffContent)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(HciVmDiskCreationSource)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<HciVmPowerOffContent>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<HciVmDiskCreationSource>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        HciVmPowerOffContent IPersistableModel<HciVmPowerOffContent>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        HciVmDiskCreationSource IPersistableModel<HciVmDiskCreationSource>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<HciVmPowerOffContent>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
-
-        /// <param name="hciVmPowerOffContent"> The <see cref="HciVmPowerOffContent"/> to serialize into <see cref="RequestContent"/>. </param>
-        internal static RequestContent ToRequestContent(HciVmPowerOffContent hciVmPowerOffContent)
-        {
-            if (hciVmPowerOffContent == null)
-            {
-                return null;
-            }
-            return RequestContent.Create(hciVmPowerOffContent, ModelSerializationExtensions.WireOptions);
-        }
+        string IPersistableModel<HciVmDiskCreationSource>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<HciVmPowerOffContent>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<HciVmDiskCreationSource>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -80,15 +75,22 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<HciVmPowerOffContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<HciVmDiskCreationSource>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(HciVmPowerOffContent)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(HciVmDiskCreationSource)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(ShouldSkipShutdown))
+            writer.WritePropertyName("createOption"u8);
+            writer.WriteStringValue(CreateOption.ToString());
+            if (Optional.IsDefined(SourceResourceId))
             {
-                writer.WritePropertyName("skipShutdown"u8);
-                writer.WriteBooleanValue(ShouldSkipShutdown.Value);
+                writer.WritePropertyName("sourceResourceId"u8);
+                writer.WriteStringValue(SourceResourceId);
+            }
+            if (options.Format != "W" && Optional.IsDefined(SourceUniqueId))
+            {
+                writer.WritePropertyName("sourceUniqueId"u8);
+                writer.WriteStringValue(SourceUniqueId);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -109,40 +111,52 @@ namespace Azure.ResourceManager.Hci.Vm.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        HciVmPowerOffContent IJsonModel<HciVmPowerOffContent>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        HciVmDiskCreationSource IJsonModel<HciVmDiskCreationSource>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual HciVmPowerOffContent JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual HciVmDiskCreationSource JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<HciVmPowerOffContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<HciVmDiskCreationSource>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(HciVmPowerOffContent)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(HciVmDiskCreationSource)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeHciVmPowerOffContent(document.RootElement, options);
+            return DeserializeHciVmDiskCreationSource(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static HciVmPowerOffContent DeserializeHciVmPowerOffContent(JsonElement element, ModelReaderWriterOptions options)
+        internal static HciVmDiskCreationSource DeserializeHciVmDiskCreationSource(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
-            bool? shouldSkipShutdown = default;
+            HciVmDiskCreateOption createOption = default;
+            ResourceIdentifier sourceResourceId = default;
+            string sourceUniqueId = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
-                if (prop.NameEquals("skipShutdown"u8))
+                if (prop.NameEquals("createOption"u8))
+                {
+                    createOption = new HciVmDiskCreateOption(prop.Value.GetString());
+                    continue;
+                }
+                if (prop.NameEquals("sourceResourceId"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
                     {
                         continue;
                     }
-                    shouldSkipShutdown = prop.Value.GetBoolean();
+                    sourceResourceId = new ResourceIdentifier(prop.Value.GetString());
+                    continue;
+                }
+                if (prop.NameEquals("sourceUniqueId"u8))
+                {
+                    sourceUniqueId = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")
@@ -150,7 +164,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new HciVmPowerOffContent(shouldSkipShutdown, additionalBinaryDataProperties);
+            return new HciVmDiskCreationSource(createOption, sourceResourceId, sourceUniqueId, additionalBinaryDataProperties);
         }
     }
 }

@@ -141,7 +141,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
             {
                 return null;
             }
-            HciVmInboundNatRuleProtocol protocol = default;
+            HciVmInboundRuleProtocol protocol = default;
             int frontendPort = default;
             int backendPort = default;
             HciVmIPConfigurationArmReference backendIPConfiguration = default;
@@ -153,7 +153,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
             {
                 if (prop.NameEquals("protocol"u8))
                 {
-                    protocol = new HciVmInboundNatRuleProtocol(prop.Value.GetString());
+                    protocol = new HciVmInboundRuleProtocol(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("frontendPort"u8))

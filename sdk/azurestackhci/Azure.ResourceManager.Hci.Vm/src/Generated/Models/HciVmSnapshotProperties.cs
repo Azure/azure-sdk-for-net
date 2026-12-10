@@ -24,16 +24,16 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         /// <summary> Initializes a new instance of <see cref="HciVmSnapshotProperties"/>. </summary>
         /// <param name="creationData"> Data used when creating a snapshot. </param>
         /// <param name="createdOn"> The time when the snapshot was created. </param>
-        /// <param name="diskSizeBytes"> The size of the disk in bytes. </param>
+        /// <param name="diskSizeInBytes"> The size of the disk in bytes. </param>
         /// <param name="uniqueId"> Unique identifier for the snapshot. </param>
         /// <param name="provisioningState"> Provisioning state of the snapshot. </param>
         /// <param name="status"> The observed state of snapshots. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal HciVmSnapshotProperties(HciVmCreationContent creationData, DateTimeOffset? createdOn, long? diskSizeBytes, string uniqueId, HciVmProvisioningState? provisioningState, HciVmSnapshotStatus status, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal HciVmSnapshotProperties(HciVmDiskCreationSource creationData, DateTimeOffset? createdOn, long? diskSizeInBytes, string uniqueId, HciVmProvisioningState? provisioningState, HciVmSnapshotStatus status, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             CreationData = creationData;
             CreatedOn = createdOn;
-            DiskSizeBytes = diskSizeBytes;
+            DiskSizeInBytes = diskSizeInBytes;
             UniqueId = uniqueId;
             ProvisioningState = provisioningState;
             Status = status;
@@ -41,13 +41,13 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         }
 
         /// <summary> Data used when creating a snapshot. </summary>
-        public HciVmCreationContent CreationData { get; set; }
+        public HciVmDiskCreationSource CreationData { get; set; }
 
         /// <summary> The time when the snapshot was created. </summary>
         public DateTimeOffset? CreatedOn { get; }
 
         /// <summary> The size of the disk in bytes. </summary>
-        public long? DiskSizeBytes { get; }
+        public long? DiskSizeInBytes { get; }
 
         /// <summary> Unique identifier for the snapshot. </summary>
         public string UniqueId { get; }

@@ -696,17 +696,17 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         /// <summary> Properties under the snapshot resource. </summary>
         /// <param name="creationData"> Data used when creating a snapshot. </param>
         /// <param name="createdOn"> The time when the snapshot was created. </param>
-        /// <param name="diskSizeBytes"> The size of the disk in bytes. </param>
+        /// <param name="diskSizeInBytes"> The size of the disk in bytes. </param>
         /// <param name="uniqueId"> Unique identifier for the snapshot. </param>
         /// <param name="provisioningState"> Provisioning state of the snapshot. </param>
         /// <param name="status"> The observed state of snapshots. </param>
         /// <returns> A new <see cref="Models.HciVmSnapshotProperties"/> instance for mocking. </returns>
-        public static HciVmSnapshotProperties HciVmSnapshotProperties(HciVmCreationContent creationData = default, DateTimeOffset? createdOn = default, long? diskSizeBytes = default, string uniqueId = default, HciVmProvisioningState? provisioningState = default, HciVmSnapshotStatus status = default)
+        public static HciVmSnapshotProperties HciVmSnapshotProperties(HciVmDiskCreationSource creationData = default, DateTimeOffset? createdOn = default, long? diskSizeInBytes = default, string uniqueId = default, HciVmProvisioningState? provisioningState = default, HciVmSnapshotStatus status = default)
         {
             return new HciVmSnapshotProperties(
                 creationData,
                 createdOn,
-                diskSizeBytes,
+                diskSizeInBytes,
                 uniqueId,
                 provisioningState,
                 status,
@@ -717,10 +717,10 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         /// <param name="createOption"> This enumerates the possible sources of a disk's creation. </param>
         /// <param name="sourceResourceId"> ARM ID of the source resource used for disk creation. Required when createOption is Copy. </param>
         /// <param name="sourceUniqueId"> Unique ID of the source resource used for disk creation. Read-only and not required for disk creation. </param>
-        /// <returns> A new <see cref="Models.HciVmCreationContent"/> instance for mocking. </returns>
-        public static HciVmCreationContent HciVmCreationContent(HciVmDiskCreateOption createOption = default, ResourceIdentifier sourceResourceId = default, string sourceUniqueId = default)
+        /// <returns> A new <see cref="Models.HciVmDiskCreationSource"/> instance for mocking. </returns>
+        public static HciVmDiskCreationSource HciVmDiskCreationSource(HciVmDiskCreateOption createOption = default, ResourceIdentifier sourceResourceId = default, string sourceUniqueId = default)
         {
-            return new HciVmCreationContent(createOption, sourceResourceId, sourceUniqueId, default);
+            return new HciVmDiskCreationSource(createOption, sourceResourceId, sourceUniqueId, default);
         }
 
         /// <summary> The observed state of snapshots. </summary>
@@ -868,7 +868,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         /// <param name="status"> The observed state of virtual hard disks. </param>
         /// <param name="maxShares"> The maximum number of VMs that can attach to the disk at the same time. Value greater than one indicates a disk that can be mounted on multiple VMs at the same time. </param>
         /// <returns> A new <see cref="Models.HciVmVirtualHardDiskProperties"/> instance for mocking. </returns>
-        public static HciVmVirtualHardDiskProperties HciVmVirtualHardDiskProperties(int? blockSizeInBytes = default, HciVmCreationContent creationData = default, long? diskSizeInGB = default, bool? isDynamic = default, int? logicalSectorInBytes = default, int? physicalSectorInBytes = default, Uri downloadUri = default, HciVmHyperVGeneration? hyperVGeneration = default, HciVmDiskFileFormat? diskFileFormat = default, bool? isCreatingFromLocal = default, string localVhdPath = default, HciVmProvisioningState? provisioningState = default, ResourceIdentifier containerId = default, HciVmVirtualHardDiskStatus status = default, long? maxShares = default)
+        public static HciVmVirtualHardDiskProperties HciVmVirtualHardDiskProperties(int? blockSizeInBytes = default, HciVmDiskCreationSource creationData = default, long? diskSizeInGB = default, bool? isDynamic = default, int? logicalSectorInBytes = default, int? physicalSectorInBytes = default, Uri downloadUri = default, HciVmHyperVGeneration? hyperVGeneration = default, HciVmDiskFileFormat? diskFileFormat = default, bool? isCreatingFromLocal = default, string localVhdPath = default, HciVmProvisioningState? provisioningState = default, ResourceIdentifier containerId = default, HciVmVirtualHardDiskStatus status = default, long? maxShares = default)
         {
             return new HciVmVirtualHardDiskProperties(
                 blockSizeInBytes,
@@ -1046,10 +1046,10 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         /// <param name="vmSize"> Enum of VM Sizes. </param>
         /// <param name="processors"> number of processors for the virtual machine instance. </param>
         /// <param name="memoryInMB"> RAM in MB for the virtual machine instance. </param>
-        /// <param name="dynamicMemoryConfig"> Dynamic memory config. </param>
+        /// <param name="dynamicMemoryConfiguration"> Dynamic memory config. </param>
         /// <param name="virtualMachineGPUs"> virtualMachineGPUs - list of gpus to be attached to the virtual machine instance. </param>
         /// <returns> A new <see cref="Models.HciVmInstanceHardwareProfile"/> instance for mocking. </returns>
-        public static HciVmInstanceHardwareProfile HciVmInstanceHardwareProfile(HciVmSize? vmSize = default, int? processors = default, long? memoryInMB = default, HciVmInstanceHardwareProfileDynamicMemoryConfiguration dynamicMemoryConfig = default, IEnumerable<HciVmInstanceHardwareProfileGpuConfiguration> virtualMachineGPUs = default)
+        public static HciVmInstanceHardwareProfile HciVmInstanceHardwareProfile(HciVmSize? vmSize = default, int? processors = default, long? memoryInMB = default, HciVmInstanceHardwareProfileDynamicMemoryConfiguration dynamicMemoryConfiguration = default, IEnumerable<HciVmInstanceHardwareProfileGpuConfiguration> virtualMachineGPUs = default)
         {
             virtualMachineGPUs ??= new ChangeTrackingList<HciVmInstanceHardwareProfileGpuConfiguration>();
 
@@ -1057,7 +1057,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
                 vmSize,
                 processors,
                 memoryInMB,
-                dynamicMemoryConfig,
+                dynamicMemoryConfiguration,
                 (virtualMachineGPUs ?? new ChangeTrackingList<HciVmInstanceHardwareProfileGpuConfiguration>()).ToList(),
                 default);
         }
@@ -1066,11 +1066,11 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         /// <param name="maximumMemoryInMB"> Maximum memory in MB. </param>
         /// <param name="minimumMemoryInMB"> Minimum memory in MB. </param>
         /// <param name="targetMemoryBuffer"> Defines the amount of extra memory that should be reserved for a virtual machine instance at runtime, as a percentage of the total memory that the virtual machine instance is thought to need. This only applies to virtual systems with dynamic memory enabled. This property can be in the range of 5 to 2000. </param>
-        /// <param name="enabled"> Specifies whether dynamic memory is enabled for the virtual machine instance. When omitted, dynamic memory remains enabled; setting this to false converts the virtual machine instance to static memory. </param>
+        /// <param name="isEnabled"> Specifies whether dynamic memory is enabled for the virtual machine instance. When omitted, dynamic memory remains enabled; setting this to false converts the virtual machine instance to static memory. </param>
         /// <returns> A new <see cref="Models.HciVmInstanceHardwareProfileDynamicMemoryConfiguration"/> instance for mocking. </returns>
-        public static HciVmInstanceHardwareProfileDynamicMemoryConfiguration HciVmInstanceHardwareProfileDynamicMemoryConfiguration(long? maximumMemoryInMB = default, long? minimumMemoryInMB = default, int? targetMemoryBuffer = default, bool? enabled = default)
+        public static HciVmInstanceHardwareProfileDynamicMemoryConfiguration HciVmInstanceHardwareProfileDynamicMemoryConfiguration(long? maximumMemoryInMB = default, long? minimumMemoryInMB = default, int? targetMemoryBuffer = default, bool? isEnabled = default)
         {
-            return new HciVmInstanceHardwareProfileDynamicMemoryConfiguration(maximumMemoryInMB, minimumMemoryInMB, targetMemoryBuffer, enabled, default);
+            return new HciVmInstanceHardwareProfileDynamicMemoryConfiguration(maximumMemoryInMB, minimumMemoryInMB, targetMemoryBuffer, isEnabled, default);
         }
 
         /// <summary> GPU properties - describes the GPU configuration. </summary>
@@ -1310,9 +1310,9 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         /// <param name="processors"> number of processors for the virtual machine instance. </param>
         /// <param name="memoryInMB"> RAM in MB for the virtual machine instance. </param>
         /// <param name="virtualMachineGPUs"> virtualMachineGPUs - updated list of GPUs on the virtual machine instance. </param>
-        /// <param name="dynamicMemoryConfig"> Dynamic memory config for day-2 updates and static-to-dynamic conversion of the virtual machine instance. </param>
+        /// <param name="dynamicMemoryConfiguration"> Dynamic memory config for day-2 updates and static-to-dynamic conversion of the virtual machine instance. </param>
         /// <returns> A new <see cref="Models.HciVmInstanceHardwareProfilePatch"/> instance for mocking. </returns>
-        public static HciVmInstanceHardwareProfilePatch HciVmInstanceHardwareProfilePatch(HciVmSize? vmSize = default, int? processors = default, long? memoryInMB = default, IEnumerable<HciVmInstanceHardwareProfileGpuConfiguration> virtualMachineGPUs = default, HciVmInstanceHardwareProfileDynamicMemoryConfiguration dynamicMemoryConfig = default)
+        public static HciVmInstanceHardwareProfilePatch HciVmInstanceHardwareProfilePatch(HciVmSize? vmSize = default, int? processors = default, long? memoryInMB = default, IEnumerable<HciVmInstanceHardwareProfileGpuConfiguration> virtualMachineGPUs = default, HciVmInstanceHardwareProfileDynamicMemoryConfiguration dynamicMemoryConfiguration = default)
         {
             virtualMachineGPUs ??= new ChangeTrackingList<HciVmInstanceHardwareProfileGpuConfiguration>();
 
@@ -1321,7 +1321,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
                 processors,
                 memoryInMB,
                 (virtualMachineGPUs ?? new ChangeTrackingList<HciVmInstanceHardwareProfileGpuConfiguration>()).ToList(),
-                dynamicMemoryConfig,
+                dynamicMemoryConfiguration,
                 default);
         }
 
@@ -1355,10 +1355,10 @@ namespace Azure.ResourceManager.Hci.Vm.Models
 
         /// <summary> The operation gracefully shuts down a virtual machine by requesting the operating system to shut down. The virtual machine can be restarted with the same provisioned resources. To force an immediate shut down, see the skipShutdown flag. </summary>
         /// <param name="shouldSkipShutdown"> Indicates whether to perform an immediate shut down. When set to true, the VM is forcefully shut down. If not specified, the default value is false, and the operation attempts a graceful shut down of the VM. </param>
-        /// <returns> A new <see cref="Models.HciVmPowerOffContent"/> instance for mocking. </returns>
-        public static HciVmPowerOffContent HciVmPowerOffContent(bool? shouldSkipShutdown = default)
+        /// <returns> A new <see cref="Models.HciVmPowerOffConfig"/> instance for mocking. </returns>
+        public static HciVmPowerOffConfig HciVmPowerOffConfig(bool? shouldSkipShutdown = default)
         {
-            return new HciVmPowerOffContent(shouldSkipShutdown, default);
+            return new HciVmPowerOffConfig(shouldSkipShutdown, default);
         }
 
         /// <summary> Defines the HybridIdentityMetadata. </summary>
@@ -1793,7 +1793,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         /// <param name="provisioningState"> Provisioning state of the inbound rule. </param>
         /// <param name="status"> The observed state of Inbound Rule. </param>
         /// <returns> A new <see cref="Models.HciVmInboundRuleProperties"/> instance for mocking. </returns>
-        public static HciVmInboundRuleProperties HciVmInboundRuleProperties(HciVmInboundNatRuleProtocol protocol = default, int frontendPort = default, int backendPort = default, ResourceIdentifier backendIPResourceId = default, ResourceIdentifier publicIPAddressResourceId = default, HciVmProvisioningState? provisioningState = default, HciVmInboundRuleStatus status = default)
+        public static HciVmInboundRuleProperties HciVmInboundRuleProperties(HciVmInboundRuleProtocol protocol = default, int frontendPort = default, int backendPort = default, ResourceIdentifier backendIPResourceId = default, ResourceIdentifier publicIPAddressResourceId = default, HciVmProvisioningState? provisioningState = default, HciVmInboundRuleStatus status = default)
         {
             return new HciVmInboundRuleProperties(
                 protocol,

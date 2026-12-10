@@ -640,12 +640,12 @@ namespace Azure.ResourceManager.Hci.Vm
         /// </list>
         /// </summary>
         /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
-        /// <param name="content"> The content of the action request. </param>
+        /// <param name="body"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<ArmOperation<OperationStatusResult>> PowerOffAsync(WaitUntil waitUntil, HciVmPowerOffContent content, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="body"/> is null. </exception>
+        public virtual async Task<ArmOperation<OperationStatusResult>> PowerOffAsync(WaitUntil waitUntil, HciVmPowerOffConfig body, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNull(content, nameof(content));
+            Argument.AssertNotNull(body, nameof(body));
 
             using DiagnosticScope scope = _virtualMachineInstancesClientDiagnostics.CreateScope("HciVmInstanceResource.PowerOff");
             scope.Start();
@@ -655,7 +655,7 @@ namespace Azure.ResourceManager.Hci.Vm
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _virtualMachineInstancesRestClient.CreatePowerOffRequest(Id.Parent.ToString(), HciVmPowerOffContent.ToRequestContent(content), context);
+                HttpMessage message = _virtualMachineInstancesRestClient.CreatePowerOffRequest(Id.Parent.ToString(), HciVmPowerOffConfig.ToRequestContent(body), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 VmArmOperation<OperationStatusResult> operation = new VmArmOperation<OperationStatusResult>(
                     new OperationStatusResultOperationSource(),
@@ -699,12 +699,12 @@ namespace Azure.ResourceManager.Hci.Vm
         /// </list>
         /// </summary>
         /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
-        /// <param name="content"> The content of the action request. </param>
+        /// <param name="body"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual ArmOperation<OperationStatusResult> PowerOff(WaitUntil waitUntil, HciVmPowerOffContent content, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="body"/> is null. </exception>
+        public virtual ArmOperation<OperationStatusResult> PowerOff(WaitUntil waitUntil, HciVmPowerOffConfig body, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNull(content, nameof(content));
+            Argument.AssertNotNull(body, nameof(body));
 
             using DiagnosticScope scope = _virtualMachineInstancesClientDiagnostics.CreateScope("HciVmInstanceResource.PowerOff");
             scope.Start();
@@ -714,7 +714,7 @@ namespace Azure.ResourceManager.Hci.Vm
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _virtualMachineInstancesRestClient.CreatePowerOffRequest(Id.Parent.ToString(), HciVmPowerOffContent.ToRequestContent(content), context);
+                HttpMessage message = _virtualMachineInstancesRestClient.CreatePowerOffRequest(Id.Parent.ToString(), HciVmPowerOffConfig.ToRequestContent(body), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 VmArmOperation<OperationStatusResult> operation = new VmArmOperation<OperationStatusResult>(
                     new OperationStatusResultOperationSource(),

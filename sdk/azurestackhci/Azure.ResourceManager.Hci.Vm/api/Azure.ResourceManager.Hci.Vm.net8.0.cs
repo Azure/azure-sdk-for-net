@@ -325,8 +325,8 @@ namespace Azure.ResourceManager.Hci.Vm
         public virtual Azure.ResourceManager.Hci.Vm.HciVmHybridIdentityMetadataResource GetHciVmHybridIdentityMetadata() { throw null; }
         public virtual Azure.ResourceManager.ArmOperation Pause(Azure.WaitUntil waitUntil, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation> PauseAsync(Azure.WaitUntil waitUntil, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.ResourceManager.ArmOperation<Azure.ResourceManager.Models.OperationStatusResult> PowerOff(Azure.WaitUntil waitUntil, Azure.ResourceManager.Hci.Vm.Models.HciVmPowerOffContent content, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation<Azure.ResourceManager.Models.OperationStatusResult>> PowerOffAsync(Azure.WaitUntil waitUntil, Azure.ResourceManager.Hci.Vm.Models.HciVmPowerOffContent content, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.ResourceManager.ArmOperation<Azure.ResourceManager.Models.OperationStatusResult> PowerOff(Azure.WaitUntil waitUntil, Azure.ResourceManager.Hci.Vm.Models.HciVmPowerOffConfig body, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation<Azure.ResourceManager.Models.OperationStatusResult>> PowerOffAsync(Azure.WaitUntil waitUntil, Azure.ResourceManager.Hci.Vm.Models.HciVmPowerOffConfig body, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.ResourceManager.ArmOperation Restart(Azure.WaitUntil waitUntil, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation> RestartAsync(Azure.WaitUntil waitUntil, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.ResourceManager.ArmOperation Save(Azure.WaitUntil waitUntil, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
@@ -1193,7 +1193,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         public static Azure.ResourceManager.Hci.Vm.Models.HciVmBackendAddressPool HciVmBackendAddressPool(string name = null, Azure.ResourceManager.Hci.Vm.Models.HciVmBackendAddressPoolProperties properties = null) { throw null; }
         public static Azure.ResourceManager.Hci.Vm.Models.HciVmBackendAddressPoolProperties HciVmBackendAddressPoolProperties(System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.Vm.Models.HciVmLoadBalancerBackendAddress> loadBalancerBackendAddresses = null, Azure.Core.ResourceIdentifier virtualNetworkResourceId = null, Azure.Core.ResourceIdentifier logicalNetworkId = null) { throw null; }
         public static Azure.ResourceManager.Hci.Vm.Models.HciVmConfigAgentInstanceView HciVmConfigAgentInstanceView(string vmConfigAgentVersion = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.Vm.Models.HciVmInstanceViewStatus> statuses = null) { throw null; }
-        public static Azure.ResourceManager.Hci.Vm.Models.HciVmCreationContent HciVmCreationContent(Azure.ResourceManager.Hci.Vm.Models.HciVmDiskCreateOption createOption = default(Azure.ResourceManager.Hci.Vm.Models.HciVmDiskCreateOption), Azure.Core.ResourceIdentifier sourceResourceId = null, string sourceUniqueId = null) { throw null; }
+        public static Azure.ResourceManager.Hci.Vm.Models.HciVmDiskCreationSource HciVmDiskCreationSource(Azure.ResourceManager.Hci.Vm.Models.HciVmDiskCreateOption createOption = default(Azure.ResourceManager.Hci.Vm.Models.HciVmDiskCreateOption), Azure.Core.ResourceIdentifier sourceResourceId = null, string sourceUniqueId = null) { throw null; }
         public static Azure.ResourceManager.Hci.Vm.Models.HciVmExtendedLocation HciVmExtendedLocation(string name = null, Azure.ResourceManager.Hci.Vm.Models.HciVmExtendedLocationType? type = default(Azure.ResourceManager.Hci.Vm.Models.HciVmExtendedLocationType?)) { throw null; }
         public static Azure.ResourceManager.Hci.Vm.Models.HciVmFabricIntegrationStatus HciVmFabricIntegrationStatus(Azure.ResourceManager.Hci.Vm.Models.HciVmFabricIntegrationStateType? state = default(Azure.ResourceManager.Hci.Vm.Models.HciVmFabricIntegrationStateType?), Azure.ResourceManager.Hci.Vm.Models.HciVmFabricConnectionHealthStateType? health = default(Azure.ResourceManager.Hci.Vm.Models.HciVmFabricConnectionHealthStateType?), System.DateTimeOffset? lastCheckedOn = default(System.DateTimeOffset?), Azure.ResourceManager.Hci.Vm.Models.HciVmFabricResourceType? resourceType = default(Azure.ResourceManager.Hci.Vm.Models.HciVmFabricResourceType?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.Vm.Models.HciVmFabricIssue> issues = null) { throw null; }
         public static Azure.ResourceManager.Hci.Vm.Models.HciVmFabricIssue HciVmFabricIssue(string code = null, string severity = null, string message = null, string target = null, System.DateTimeOffset? timestamp = default(System.DateTimeOffset?)) { throw null; }
@@ -1213,14 +1213,14 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         public static Azure.ResourceManager.Hci.Vm.HciVmHybridIdentityMetadataData HciVmHybridIdentityMetadataData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.Hci.Vm.Models.HciVmHybridIdentityMetadataProperties properties = null) { throw null; }
         public static Azure.ResourceManager.Hci.Vm.Models.HciVmHybridIdentityMetadataProperties HciVmHybridIdentityMetadataProperties(string resourceUid = null, string publicKey = null, Azure.ResourceManager.Models.ManagedServiceIdentity identity = null, Azure.ResourceManager.Hci.Vm.Models.HciVmProvisioningState? provisioningState = default(Azure.ResourceManager.Hci.Vm.Models.HciVmProvisioningState?)) { throw null; }
         public static Azure.ResourceManager.Hci.Vm.HciVmInboundRuleData HciVmInboundRuleData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.Hci.Vm.Models.HciVmInboundRuleProperties properties = null, Azure.ResourceManager.Hci.Vm.Models.HciVmExtendedLocation extendedLocation = null) { throw null; }
-        public static Azure.ResourceManager.Hci.Vm.Models.HciVmInboundRuleProperties HciVmInboundRuleProperties(Azure.ResourceManager.Hci.Vm.Models.HciVmInboundNatRuleProtocol protocol = default(Azure.ResourceManager.Hci.Vm.Models.HciVmInboundNatRuleProtocol), int frontendPort = 0, int backendPort = 0, Azure.Core.ResourceIdentifier backendIPResourceId = null, Azure.Core.ResourceIdentifier publicIPAddressResourceId = null, Azure.ResourceManager.Hci.Vm.Models.HciVmProvisioningState? provisioningState = default(Azure.ResourceManager.Hci.Vm.Models.HciVmProvisioningState?), Azure.ResourceManager.Hci.Vm.Models.HciVmInboundRuleStatus status = null) { throw null; }
+        public static Azure.ResourceManager.Hci.Vm.Models.HciVmInboundRuleProperties HciVmInboundRuleProperties(Azure.ResourceManager.Hci.Vm.Models.HciVmInboundRuleProtocol protocol = default(Azure.ResourceManager.Hci.Vm.Models.HciVmInboundRuleProtocol), int frontendPort = 0, int backendPort = 0, Azure.Core.ResourceIdentifier backendIPResourceId = null, Azure.Core.ResourceIdentifier publicIPAddressResourceId = null, Azure.ResourceManager.Hci.Vm.Models.HciVmProvisioningState? provisioningState = default(Azure.ResourceManager.Hci.Vm.Models.HciVmProvisioningState?), Azure.ResourceManager.Hci.Vm.Models.HciVmInboundRuleStatus status = null) { throw null; }
         public static Azure.ResourceManager.Hci.Vm.Models.HciVmInboundRuleProvisioningStatus HciVmInboundRuleProvisioningStatus(string operationId = null, Azure.ResourceManager.Hci.Vm.Models.HciVmOperationStatus? status = default(Azure.ResourceManager.Hci.Vm.Models.HciVmOperationStatus?)) { throw null; }
         public static Azure.ResourceManager.Hci.Vm.Models.HciVmInboundRuleStatus HciVmInboundRuleStatus(string errorCode = null, string errorMessage = null, Azure.ResourceManager.Hci.Vm.Models.HciVmInboundRuleProvisioningStatus provisioningStatus = null) { throw null; }
         public static Azure.ResourceManager.Hci.Vm.HciVmInstanceData HciVmInstanceData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.Hci.Vm.Models.HciVmInstanceProperties properties = null, Azure.ResourceManager.Hci.Vm.Models.HciVmExtendedLocation extendedLocation = null, Azure.ResourceManager.Models.ManagedServiceIdentity identity = null) { throw null; }
-        public static Azure.ResourceManager.Hci.Vm.Models.HciVmInstanceHardwareProfile HciVmInstanceHardwareProfile(Azure.ResourceManager.Hci.Vm.Models.HciVmSize? vmSize = default(Azure.ResourceManager.Hci.Vm.Models.HciVmSize?), int? processors = default(int?), long? memoryInMB = default(long?), Azure.ResourceManager.Hci.Vm.Models.HciVmInstanceHardwareProfileDynamicMemoryConfiguration dynamicMemoryConfig = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.Vm.Models.HciVmInstanceHardwareProfileGpuConfiguration> virtualMachineGPUs = null) { throw null; }
-        public static Azure.ResourceManager.Hci.Vm.Models.HciVmInstanceHardwareProfileDynamicMemoryConfiguration HciVmInstanceHardwareProfileDynamicMemoryConfiguration(long? maximumMemoryInMB = default(long?), long? minimumMemoryInMB = default(long?), int? targetMemoryBuffer = default(int?), bool? enabled = default(bool?)) { throw null; }
+        public static Azure.ResourceManager.Hci.Vm.Models.HciVmInstanceHardwareProfile HciVmInstanceHardwareProfile(Azure.ResourceManager.Hci.Vm.Models.HciVmSize? vmSize = default(Azure.ResourceManager.Hci.Vm.Models.HciVmSize?), int? processors = default(int?), long? memoryInMB = default(long?), Azure.ResourceManager.Hci.Vm.Models.HciVmInstanceHardwareProfileDynamicMemoryConfiguration dynamicMemoryConfiguration = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.Vm.Models.HciVmInstanceHardwareProfileGpuConfiguration> virtualMachineGPUs = null) { throw null; }
+        public static Azure.ResourceManager.Hci.Vm.Models.HciVmInstanceHardwareProfileDynamicMemoryConfiguration HciVmInstanceHardwareProfileDynamicMemoryConfiguration(long? maximumMemoryInMB = default(long?), long? minimumMemoryInMB = default(long?), int? targetMemoryBuffer = default(int?), bool? isEnabled = default(bool?)) { throw null; }
         public static Azure.ResourceManager.Hci.Vm.Models.HciVmInstanceHardwareProfileGpuConfiguration HciVmInstanceHardwareProfileGpuConfiguration(Azure.ResourceManager.Hci.Vm.Models.GpuAssignmentType assignmentType = default(Azure.ResourceManager.Hci.Vm.Models.GpuAssignmentType), long? partitionSizeInMB = default(long?), string gpuName = null) { throw null; }
-        public static Azure.ResourceManager.Hci.Vm.Models.HciVmInstanceHardwareProfilePatch HciVmInstanceHardwareProfilePatch(Azure.ResourceManager.Hci.Vm.Models.HciVmSize? vmSize = default(Azure.ResourceManager.Hci.Vm.Models.HciVmSize?), int? processors = default(int?), long? memoryInMB = default(long?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.Vm.Models.HciVmInstanceHardwareProfileGpuConfiguration> virtualMachineGPUs = null, Azure.ResourceManager.Hci.Vm.Models.HciVmInstanceHardwareProfileDynamicMemoryConfiguration dynamicMemoryConfig = null) { throw null; }
+        public static Azure.ResourceManager.Hci.Vm.Models.HciVmInstanceHardwareProfilePatch HciVmInstanceHardwareProfilePatch(Azure.ResourceManager.Hci.Vm.Models.HciVmSize? vmSize = default(Azure.ResourceManager.Hci.Vm.Models.HciVmSize?), int? processors = default(int?), long? memoryInMB = default(long?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.Vm.Models.HciVmInstanceHardwareProfileGpuConfiguration> virtualMachineGPUs = null, Azure.ResourceManager.Hci.Vm.Models.HciVmInstanceHardwareProfileDynamicMemoryConfiguration dynamicMemoryConfiguration = null) { throw null; }
         public static Azure.ResourceManager.Hci.Vm.Models.HciVmInstanceOperationStepResult HciVmInstanceOperationStepResult(string name = null, Azure.ResourceManager.Hci.Vm.Models.HciVmOperationStatus status = default(Azure.ResourceManager.Hci.Vm.Models.HciVmOperationStatus), string message = null, System.DateTimeOffset? completedOn = default(System.DateTimeOffset?)) { throw null; }
         public static Azure.ResourceManager.Hci.Vm.Models.HciVmInstanceOSProfile HciVmInstanceOSProfile(string adminPassword = null, string adminUsername = null, string computerName = null, Azure.ResourceManager.Hci.Vm.Models.HciVmInstanceOSProfileLinuxConfiguration linuxConfiguration = null, Azure.ResourceManager.Hci.Vm.Models.HciVmInstanceOSProfileWindowsConfiguration windowsConfiguration = null) { throw null; }
         public static Azure.ResourceManager.Hci.Vm.Models.HciVmInstanceOSProfileLinuxConfiguration HciVmInstanceOSProfileLinuxConfiguration(bool? disablePasswordAuthentication = default(bool?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.Vm.Models.HciVmOSProfileSshPublicKey> sshPublicKeys = null, bool? shouldProvisionVmAgent = default(bool?), bool? shouldProvisionVmConfigAgent = default(bool?)) { throw null; }
@@ -1285,7 +1285,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         public static Azure.ResourceManager.Hci.Vm.Models.HciVmOSProfileLinuxConfiguration HciVmOSProfileLinuxConfiguration(bool? shouldProvisionVmAgent = default(bool?), bool? shouldProvisionVmConfigAgent = default(bool?)) { throw null; }
         public static Azure.ResourceManager.Hci.Vm.Models.HciVmOSProfileSshPublicKey HciVmOSProfileSshPublicKey(string path = null, string keyData = null) { throw null; }
         public static Azure.ResourceManager.Hci.Vm.Models.HciVmOSProfileWindowsConfiguration HciVmOSProfileWindowsConfiguration(bool? shouldProvisionVmAgent = default(bool?), bool? shouldProvisionVmConfigAgent = default(bool?)) { throw null; }
-        public static Azure.ResourceManager.Hci.Vm.Models.HciVmPowerOffContent HciVmPowerOffContent(bool? shouldSkipShutdown = default(bool?)) { throw null; }
+        public static Azure.ResourceManager.Hci.Vm.Models.HciVmPowerOffConfig HciVmPowerOffConfig(bool? shouldSkipShutdown = default(bool?)) { throw null; }
         public static Azure.ResourceManager.Hci.Vm.Models.HciVmPublicIPAddressArmReference HciVmPublicIPAddressArmReference(Azure.Core.ResourceIdentifier resourceId = null) { throw null; }
         public static Azure.ResourceManager.Hci.Vm.HciVmPublicIPAddressData HciVmPublicIPAddressData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, System.Collections.Generic.IDictionary<string, string> tags = null, Azure.Core.AzureLocation location = default(Azure.Core.AzureLocation), Azure.ResourceManager.Hci.Vm.Models.HciVmPublicIPAddressProperties properties = null, Azure.ResourceManager.Hci.Vm.Models.HciVmExtendedLocation extendedLocation = null) { throw null; }
         public static Azure.ResourceManager.Hci.Vm.Models.HciVmPublicIPAddressPatch HciVmPublicIPAddressPatch(System.Collections.Generic.IDictionary<string, string> tags = null) { throw null; }
@@ -1294,7 +1294,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         public static Azure.ResourceManager.Hci.Vm.Models.HciVmSecurityRuleProperties HciVmSecurityRuleProperties(string description = null, Azure.ResourceManager.Hci.Vm.Models.HciVmSecurityRuleProtocol protocol = default(Azure.ResourceManager.Hci.Vm.Models.HciVmSecurityRuleProtocol), System.Collections.Generic.IEnumerable<string> sourceAddressPrefixes = null, System.Collections.Generic.IEnumerable<string> destinationAddressPrefixes = null, System.Collections.Generic.IEnumerable<string> sourcePortRanges = null, System.Collections.Generic.IEnumerable<string> destinationPortRanges = null, Azure.ResourceManager.Hci.Vm.Models.HciVmSecurityRuleAccess access = default(Azure.ResourceManager.Hci.Vm.Models.HciVmSecurityRuleAccess), int priority = 0, Azure.ResourceManager.Hci.Vm.Models.HciVmSecurityRuleDirection direction = default(Azure.ResourceManager.Hci.Vm.Models.HciVmSecurityRuleDirection), Azure.ResourceManager.Hci.Vm.Models.HciVmProvisioningState? provisioningState = default(Azure.ResourceManager.Hci.Vm.Models.HciVmProvisioningState?)) { throw null; }
         public static Azure.ResourceManager.Hci.Vm.HciVmSnapshotData HciVmSnapshotData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, System.Collections.Generic.IDictionary<string, string> tags = null, Azure.Core.AzureLocation location = default(Azure.Core.AzureLocation), Azure.ResourceManager.Hci.Vm.Models.HciVmSnapshotProperties properties = null, Azure.ResourceManager.Hci.Vm.Models.HciVmExtendedLocation extendedLocation = null) { throw null; }
         public static Azure.ResourceManager.Hci.Vm.Models.HciVmSnapshotPatch HciVmSnapshotPatch(System.Collections.Generic.IDictionary<string, string> tags = null) { throw null; }
-        public static Azure.ResourceManager.Hci.Vm.Models.HciVmSnapshotProperties HciVmSnapshotProperties(Azure.ResourceManager.Hci.Vm.Models.HciVmCreationContent creationData = null, System.DateTimeOffset? createdOn = default(System.DateTimeOffset?), long? diskSizeBytes = default(long?), string uniqueId = null, Azure.ResourceManager.Hci.Vm.Models.HciVmProvisioningState? provisioningState = default(Azure.ResourceManager.Hci.Vm.Models.HciVmProvisioningState?), Azure.ResourceManager.Hci.Vm.Models.HciVmSnapshotStatus status = null) { throw null; }
+        public static Azure.ResourceManager.Hci.Vm.Models.HciVmSnapshotProperties HciVmSnapshotProperties(Azure.ResourceManager.Hci.Vm.Models.HciVmDiskCreationSource creationData = null, System.DateTimeOffset? createdOn = default(System.DateTimeOffset?), long? diskSizeInBytes = default(long?), string uniqueId = null, Azure.ResourceManager.Hci.Vm.Models.HciVmProvisioningState? provisioningState = default(Azure.ResourceManager.Hci.Vm.Models.HciVmProvisioningState?), Azure.ResourceManager.Hci.Vm.Models.HciVmSnapshotStatus status = null) { throw null; }
         public static Azure.ResourceManager.Hci.Vm.Models.HciVmSnapshotProvisioningStatus HciVmSnapshotProvisioningStatus(string operationId = null, Azure.ResourceManager.Hci.Vm.Models.HciVmOperationStatus? status = default(Azure.ResourceManager.Hci.Vm.Models.HciVmOperationStatus?)) { throw null; }
         public static Azure.ResourceManager.Hci.Vm.Models.HciVmSnapshotStatus HciVmSnapshotStatus(string errorCode = null, string errorMessage = null, Azure.ResourceManager.Hci.Vm.Models.HciVmSnapshotProvisioningStatus provisioningStatus = null) { throw null; }
         public static Azure.ResourceManager.Hci.Vm.HciVmStorageContainerData HciVmStorageContainerData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, System.Collections.Generic.IDictionary<string, string> tags = null, Azure.Core.AzureLocation location = default(Azure.Core.AzureLocation), Azure.ResourceManager.Hci.Vm.Models.HciVmStorageContainerProperties properties = null, Azure.ResourceManager.Hci.Vm.Models.HciVmExtendedLocation extendedLocation = null) { throw null; }
@@ -1307,7 +1307,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         public static Azure.ResourceManager.Hci.Vm.HciVmVirtualHardDiskData HciVmVirtualHardDiskData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, System.Collections.Generic.IDictionary<string, string> tags = null, Azure.Core.AzureLocation location = default(Azure.Core.AzureLocation), Azure.ResourceManager.Hci.Vm.Models.HciVmVirtualHardDiskProperties properties = null, Azure.ResourceManager.Hci.Vm.Models.HciVmExtendedLocation extendedLocation = null) { throw null; }
         public static Azure.ResourceManager.Hci.Vm.Models.HciVmVirtualHardDiskDownloadStatus HciVmVirtualHardDiskDownloadStatus(long? downloadedSizeInMB = default(long?), Azure.ResourceManager.Hci.Vm.Models.HciVmOperationStatus? status = default(Azure.ResourceManager.Hci.Vm.Models.HciVmOperationStatus?), long? progressPercentage = default(long?)) { throw null; }
         public static Azure.ResourceManager.Hci.Vm.Models.HciVmVirtualHardDiskPatch HciVmVirtualHardDiskPatch(System.Collections.Generic.IDictionary<string, string> tags = null, long? diskSizeGB = default(long?)) { throw null; }
-        public static Azure.ResourceManager.Hci.Vm.Models.HciVmVirtualHardDiskProperties HciVmVirtualHardDiskProperties(int? blockSizeInBytes = default(int?), Azure.ResourceManager.Hci.Vm.Models.HciVmCreationContent creationData = null, long? diskSizeInGB = default(long?), bool? isDynamic = default(bool?), int? logicalSectorInBytes = default(int?), int? physicalSectorInBytes = default(int?), System.Uri downloadUri = null, Azure.ResourceManager.Hci.Vm.Models.HciVmHyperVGeneration? hyperVGeneration = default(Azure.ResourceManager.Hci.Vm.Models.HciVmHyperVGeneration?), Azure.ResourceManager.Hci.Vm.Models.HciVmDiskFileFormat? diskFileFormat = default(Azure.ResourceManager.Hci.Vm.Models.HciVmDiskFileFormat?), bool? isCreatingFromLocal = default(bool?), string localVhdPath = null, Azure.ResourceManager.Hci.Vm.Models.HciVmProvisioningState? provisioningState = default(Azure.ResourceManager.Hci.Vm.Models.HciVmProvisioningState?), Azure.Core.ResourceIdentifier containerId = null, Azure.ResourceManager.Hci.Vm.Models.HciVmVirtualHardDiskStatus status = null, long? maxShares = default(long?)) { throw null; }
+        public static Azure.ResourceManager.Hci.Vm.Models.HciVmVirtualHardDiskProperties HciVmVirtualHardDiskProperties(int? blockSizeInBytes = default(int?), Azure.ResourceManager.Hci.Vm.Models.HciVmDiskCreationSource creationData = null, long? diskSizeInGB = default(long?), bool? isDynamic = default(bool?), int? logicalSectorInBytes = default(int?), int? physicalSectorInBytes = default(int?), System.Uri downloadUri = null, Azure.ResourceManager.Hci.Vm.Models.HciVmHyperVGeneration? hyperVGeneration = default(Azure.ResourceManager.Hci.Vm.Models.HciVmHyperVGeneration?), Azure.ResourceManager.Hci.Vm.Models.HciVmDiskFileFormat? diskFileFormat = default(Azure.ResourceManager.Hci.Vm.Models.HciVmDiskFileFormat?), bool? isCreatingFromLocal = default(bool?), string localVhdPath = null, Azure.ResourceManager.Hci.Vm.Models.HciVmProvisioningState? provisioningState = default(Azure.ResourceManager.Hci.Vm.Models.HciVmProvisioningState?), Azure.Core.ResourceIdentifier containerId = null, Azure.ResourceManager.Hci.Vm.Models.HciVmVirtualHardDiskStatus status = null, long? maxShares = default(long?)) { throw null; }
         public static Azure.ResourceManager.Hci.Vm.Models.HciVmVirtualHardDiskProvisioningStatus HciVmVirtualHardDiskProvisioningStatus(string operationId = null, Azure.ResourceManager.Hci.Vm.Models.HciVmOperationStatus? status = default(Azure.ResourceManager.Hci.Vm.Models.HciVmOperationStatus?)) { throw null; }
         public static Azure.ResourceManager.Hci.Vm.Models.HciVmVirtualHardDiskStatus HciVmVirtualHardDiskStatus(string errorCode = null, string errorMessage = null, Azure.ResourceManager.Hci.Vm.Models.HciVmVirtualHardDiskProvisioningStatus provisioningStatus = null, Azure.ResourceManager.Hci.Vm.Models.HciVmVirtualHardDiskDownloadStatus downloadStatus = null, Azure.ResourceManager.Hci.Vm.Models.HciVmVirtualHardDiskUploadStatus uploadStatus = null, System.Collections.Generic.IEnumerable<string> managedBy = null, string uniqueId = null) { throw null; }
         public static Azure.ResourceManager.Hci.Vm.Models.HciVmVirtualHardDiskUploadContent HciVmVirtualHardDiskUploadContent(System.Uri managedDiskUploadUri = null) { throw null; }
@@ -1573,22 +1573,6 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Vm.Models.HciVmConfigAgentInstanceView>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Vm.Models.HciVmConfigAgentInstanceView>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
-    public partial class HciVmCreationContent : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Vm.Models.HciVmCreationContent>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Vm.Models.HciVmCreationContent>
-    {
-        public HciVmCreationContent(Azure.ResourceManager.Hci.Vm.Models.HciVmDiskCreateOption createOption) { }
-        public Azure.ResourceManager.Hci.Vm.Models.HciVmDiskCreateOption CreateOption { get { throw null; } set { } }
-        public Azure.Core.ResourceIdentifier SourceResourceId { get { throw null; } set { } }
-        public string SourceUniqueId { get { throw null; } }
-        protected virtual Azure.ResourceManager.Hci.Vm.Models.HciVmCreationContent JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Hci.Vm.Models.HciVmCreationContent PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Hci.Vm.Models.HciVmCreationContent System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Vm.Models.HciVmCreationContent>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Vm.Models.HciVmCreationContent>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Hci.Vm.Models.HciVmCreationContent System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Vm.Models.HciVmCreationContent>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Vm.Models.HciVmCreationContent>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Vm.Models.HciVmCreationContent>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
     public readonly partial struct HciVmDiskCreateOption : System.IEquatable<Azure.ResourceManager.Hci.Vm.Models.HciVmDiskCreateOption>
     {
@@ -1605,6 +1589,22 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         public static implicit operator Azure.ResourceManager.Hci.Vm.Models.HciVmDiskCreateOption? (string value) { throw null; }
         public static bool operator !=(Azure.ResourceManager.Hci.Vm.Models.HciVmDiskCreateOption left, Azure.ResourceManager.Hci.Vm.Models.HciVmDiskCreateOption right) { throw null; }
         public override string ToString() { throw null; }
+    }
+    public partial class HciVmDiskCreationSource : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Vm.Models.HciVmDiskCreationSource>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Vm.Models.HciVmDiskCreationSource>
+    {
+        public HciVmDiskCreationSource(Azure.ResourceManager.Hci.Vm.Models.HciVmDiskCreateOption createOption) { }
+        public Azure.ResourceManager.Hci.Vm.Models.HciVmDiskCreateOption CreateOption { get { throw null; } set { } }
+        public Azure.Core.ResourceIdentifier SourceResourceId { get { throw null; } set { } }
+        public string SourceUniqueId { get { throw null; } }
+        protected virtual Azure.ResourceManager.Hci.Vm.Models.HciVmDiskCreationSource JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.Hci.Vm.Models.HciVmDiskCreationSource PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.Hci.Vm.Models.HciVmDiskCreationSource System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Vm.Models.HciVmDiskCreationSource>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Vm.Models.HciVmDiskCreationSource>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.Hci.Vm.Models.HciVmDiskCreationSource System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Vm.Models.HciVmDiskCreationSource>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Vm.Models.HciVmDiskCreationSource>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Vm.Models.HciVmDiskCreationSource>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
     public readonly partial struct HciVmDiskFileFormat : System.IEquatable<Azure.ResourceManager.Hci.Vm.Models.HciVmDiskFileFormat>
@@ -1963,30 +1963,13 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         public static bool operator !=(Azure.ResourceManager.Hci.Vm.Models.HciVmHyperVGeneration left, Azure.ResourceManager.Hci.Vm.Models.HciVmHyperVGeneration right) { throw null; }
         public override string ToString() { throw null; }
     }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct HciVmInboundNatRuleProtocol : System.IEquatable<Azure.ResourceManager.Hci.Vm.Models.HciVmInboundNatRuleProtocol>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public HciVmInboundNatRuleProtocol(string value) { throw null; }
-        public static Azure.ResourceManager.Hci.Vm.Models.HciVmInboundNatRuleProtocol Tcp { get { throw null; } }
-        public static Azure.ResourceManager.Hci.Vm.Models.HciVmInboundNatRuleProtocol Udp { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Hci.Vm.Models.HciVmInboundNatRuleProtocol other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Hci.Vm.Models.HciVmInboundNatRuleProtocol left, Azure.ResourceManager.Hci.Vm.Models.HciVmInboundNatRuleProtocol right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Hci.Vm.Models.HciVmInboundNatRuleProtocol (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Hci.Vm.Models.HciVmInboundNatRuleProtocol? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Hci.Vm.Models.HciVmInboundNatRuleProtocol left, Azure.ResourceManager.Hci.Vm.Models.HciVmInboundNatRuleProtocol right) { throw null; }
-        public override string ToString() { throw null; }
-    }
     public partial class HciVmInboundRuleProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Vm.Models.HciVmInboundRuleProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Vm.Models.HciVmInboundRuleProperties>
     {
-        public HciVmInboundRuleProperties(Azure.ResourceManager.Hci.Vm.Models.HciVmInboundNatRuleProtocol protocol, int frontendPort, int backendPort) { }
+        public HciVmInboundRuleProperties(Azure.ResourceManager.Hci.Vm.Models.HciVmInboundRuleProtocol protocol, int frontendPort, int backendPort) { }
         public Azure.Core.ResourceIdentifier BackendIPResourceId { get { throw null; } set { } }
         public int BackendPort { get { throw null; } set { } }
         public int FrontendPort { get { throw null; } set { } }
-        public Azure.ResourceManager.Hci.Vm.Models.HciVmInboundNatRuleProtocol Protocol { get { throw null; } set { } }
+        public Azure.ResourceManager.Hci.Vm.Models.HciVmInboundRuleProtocol Protocol { get { throw null; } set { } }
         public Azure.ResourceManager.Hci.Vm.Models.HciVmProvisioningState? ProvisioningState { get { throw null; } }
         public Azure.Core.ResourceIdentifier PublicIPAddressResourceId { get { throw null; } set { } }
         public Azure.ResourceManager.Hci.Vm.Models.HciVmInboundRuleStatus Status { get { throw null; } }
@@ -1999,6 +1982,23 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         Azure.ResourceManager.Hci.Vm.Models.HciVmInboundRuleProperties System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Vm.Models.HciVmInboundRuleProperties>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Vm.Models.HciVmInboundRuleProperties>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Vm.Models.HciVmInboundRuleProperties>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct HciVmInboundRuleProtocol : System.IEquatable<Azure.ResourceManager.Hci.Vm.Models.HciVmInboundRuleProtocol>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public HciVmInboundRuleProtocol(string value) { throw null; }
+        public static Azure.ResourceManager.Hci.Vm.Models.HciVmInboundRuleProtocol Tcp { get { throw null; } }
+        public static Azure.ResourceManager.Hci.Vm.Models.HciVmInboundRuleProtocol Udp { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.Hci.Vm.Models.HciVmInboundRuleProtocol other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.Hci.Vm.Models.HciVmInboundRuleProtocol left, Azure.ResourceManager.Hci.Vm.Models.HciVmInboundRuleProtocol right) { throw null; }
+        public static implicit operator Azure.ResourceManager.Hci.Vm.Models.HciVmInboundRuleProtocol (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.Hci.Vm.Models.HciVmInboundRuleProtocol? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.Hci.Vm.Models.HciVmInboundRuleProtocol left, Azure.ResourceManager.Hci.Vm.Models.HciVmInboundRuleProtocol right) { throw null; }
+        public override string ToString() { throw null; }
     }
     public partial class HciVmInboundRuleProvisioningStatus : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Vm.Models.HciVmInboundRuleProvisioningStatus>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Vm.Models.HciVmInboundRuleProvisioningStatus>
     {
@@ -2034,7 +2034,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
     public partial class HciVmInstanceHardwareProfile : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Vm.Models.HciVmInstanceHardwareProfile>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Vm.Models.HciVmInstanceHardwareProfile>
     {
         public HciVmInstanceHardwareProfile() { }
-        public Azure.ResourceManager.Hci.Vm.Models.HciVmInstanceHardwareProfileDynamicMemoryConfiguration DynamicMemoryConfig { get { throw null; } set { } }
+        public Azure.ResourceManager.Hci.Vm.Models.HciVmInstanceHardwareProfileDynamicMemoryConfiguration DynamicMemoryConfiguration { get { throw null; } set { } }
         public long? MemoryInMB { get { throw null; } set { } }
         public int? Processors { get { throw null; } set { } }
         public System.Collections.Generic.IList<Azure.ResourceManager.Hci.Vm.Models.HciVmInstanceHardwareProfileGpuConfiguration> VirtualMachineGPUs { get { throw null; } }
@@ -2052,7 +2052,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
     public partial class HciVmInstanceHardwareProfileDynamicMemoryConfiguration : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Vm.Models.HciVmInstanceHardwareProfileDynamicMemoryConfiguration>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Vm.Models.HciVmInstanceHardwareProfileDynamicMemoryConfiguration>
     {
         public HciVmInstanceHardwareProfileDynamicMemoryConfiguration() { }
-        public bool? Enabled { get { throw null; } set { } }
+        public bool? IsEnabled { get { throw null; } set { } }
         public long? MaximumMemoryInMB { get { throw null; } set { } }
         public long? MinimumMemoryInMB { get { throw null; } set { } }
         public int? TargetMemoryBuffer { get { throw null; } set { } }
@@ -2085,7 +2085,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
     public partial class HciVmInstanceHardwareProfilePatch : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Vm.Models.HciVmInstanceHardwareProfilePatch>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Vm.Models.HciVmInstanceHardwareProfilePatch>
     {
         public HciVmInstanceHardwareProfilePatch() { }
-        public Azure.ResourceManager.Hci.Vm.Models.HciVmInstanceHardwareProfileDynamicMemoryConfiguration DynamicMemoryConfig { get { throw null; } set { } }
+        public Azure.ResourceManager.Hci.Vm.Models.HciVmInstanceHardwareProfileDynamicMemoryConfiguration DynamicMemoryConfiguration { get { throw null; } set { } }
         public long? MemoryInMB { get { throw null; } set { } }
         public int? Processors { get { throw null; } set { } }
         public System.Collections.Generic.IList<Azure.ResourceManager.Hci.Vm.Models.HciVmInstanceHardwareProfileGpuConfiguration> VirtualMachineGPUs { get { throw null; } }
@@ -3222,19 +3222,19 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         public static bool operator !=(Azure.ResourceManager.Hci.Vm.Models.HciVmOSType left, Azure.ResourceManager.Hci.Vm.Models.HciVmOSType right) { throw null; }
         public override string ToString() { throw null; }
     }
-    public partial class HciVmPowerOffContent : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Vm.Models.HciVmPowerOffContent>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Vm.Models.HciVmPowerOffContent>
+    public partial class HciVmPowerOffConfig : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Vm.Models.HciVmPowerOffConfig>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Vm.Models.HciVmPowerOffConfig>
     {
-        public HciVmPowerOffContent() { }
+        public HciVmPowerOffConfig() { }
         public bool? ShouldSkipShutdown { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Hci.Vm.Models.HciVmPowerOffContent JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual Azure.ResourceManager.Hci.Vm.Models.HciVmPowerOffConfig JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Hci.Vm.Models.HciVmPowerOffContent PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual Azure.ResourceManager.Hci.Vm.Models.HciVmPowerOffConfig PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Hci.Vm.Models.HciVmPowerOffContent System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Vm.Models.HciVmPowerOffContent>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Vm.Models.HciVmPowerOffContent>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Hci.Vm.Models.HciVmPowerOffContent System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Vm.Models.HciVmPowerOffContent>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Vm.Models.HciVmPowerOffContent>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Vm.Models.HciVmPowerOffContent>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.Hci.Vm.Models.HciVmPowerOffConfig System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Vm.Models.HciVmPowerOffConfig>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Vm.Models.HciVmPowerOffConfig>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.Hci.Vm.Models.HciVmPowerOffConfig System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Vm.Models.HciVmPowerOffConfig>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Vm.Models.HciVmPowerOffConfig>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Vm.Models.HciVmPowerOffConfig>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
     public readonly partial struct HciVmPowerState : System.IEquatable<Azure.ResourceManager.Hci.Vm.Models.HciVmPowerState>
@@ -3510,8 +3510,8 @@ namespace Azure.ResourceManager.Hci.Vm.Models
     {
         public HciVmSnapshotProperties() { }
         public System.DateTimeOffset? CreatedOn { get { throw null; } }
-        public Azure.ResourceManager.Hci.Vm.Models.HciVmCreationContent CreationData { get { throw null; } set { } }
-        public long? DiskSizeBytes { get { throw null; } }
+        public Azure.ResourceManager.Hci.Vm.Models.HciVmDiskCreationSource CreationData { get { throw null; } set { } }
+        public long? DiskSizeInBytes { get { throw null; } }
         public Azure.ResourceManager.Hci.Vm.Models.HciVmProvisioningState? ProvisioningState { get { throw null; } }
         public Azure.ResourceManager.Hci.Vm.Models.HciVmSnapshotStatus Status { get { throw null; } }
         public string UniqueId { get { throw null; } }
@@ -3701,7 +3701,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         public HciVmVirtualHardDiskProperties() { }
         public int? BlockSizeInBytes { get { throw null; } set { } }
         public Azure.Core.ResourceIdentifier ContainerId { get { throw null; } set { } }
-        public Azure.ResourceManager.Hci.Vm.Models.HciVmCreationContent CreationData { get { throw null; } set { } }
+        public Azure.ResourceManager.Hci.Vm.Models.HciVmDiskCreationSource CreationData { get { throw null; } set { } }
         public Azure.ResourceManager.Hci.Vm.Models.HciVmDiskFileFormat? DiskFileFormat { get { throw null; } set { } }
         public long? DiskSizeInGB { get { throw null; } set { } }
         public System.Uri DownloadUri { get { throw null; } set { } }

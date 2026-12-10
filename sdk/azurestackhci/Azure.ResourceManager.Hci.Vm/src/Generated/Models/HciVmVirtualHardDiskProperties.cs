@@ -39,7 +39,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         /// <param name="status"> The observed state of virtual hard disks. </param>
         /// <param name="maxShares"> The maximum number of VMs that can attach to the disk at the same time. Value greater than one indicates a disk that can be mounted on multiple VMs at the same time. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal HciVmVirtualHardDiskProperties(int? blockSizeInBytes, HciVmCreationContent creationData, long? diskSizeInGB, bool? isDynamic, int? logicalSectorInBytes, int? physicalSectorInBytes, Uri downloadUri, HciVmHyperVGeneration? hyperVGeneration, HciVmDiskFileFormat? diskFileFormat, bool? isCreatingFromLocal, string localVhdPath, HciVmProvisioningState? provisioningState, ResourceIdentifier containerId, HciVmVirtualHardDiskStatus status, long? maxShares, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal HciVmVirtualHardDiskProperties(int? blockSizeInBytes, HciVmDiskCreationSource creationData, long? diskSizeInGB, bool? isDynamic, int? logicalSectorInBytes, int? physicalSectorInBytes, Uri downloadUri, HciVmHyperVGeneration? hyperVGeneration, HciVmDiskFileFormat? diskFileFormat, bool? isCreatingFromLocal, string localVhdPath, HciVmProvisioningState? provisioningState, ResourceIdentifier containerId, HciVmVirtualHardDiskStatus status, long? maxShares, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             BlockSizeInBytes = blockSizeInBytes;
             CreationData = creationData;
@@ -63,7 +63,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         public int? BlockSizeInBytes { get; set; }
 
         /// <summary> Data used when creating a virtual hard disk. </summary>
-        public HciVmCreationContent CreationData { get; set; }
+        public HciVmDiskCreationSource CreationData { get; set; }
 
         /// <summary> Size of the disk in GB. </summary>
         public long? DiskSizeInGB { get; set; }

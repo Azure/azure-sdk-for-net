@@ -21,7 +21,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         /// <param name="protocol"> Protocol for the NAT rule. </param>
         /// <param name="frontendPort"> Frontend Port for the inbound rule. </param>
         /// <param name="backendPort"> backend Port for the inbound rule. </param>
-        public HciVmInboundRuleProperties(HciVmInboundNatRuleProtocol protocol, int frontendPort, int backendPort)
+        public HciVmInboundRuleProperties(HciVmInboundRuleProtocol protocol, int frontendPort, int backendPort)
         {
 
             Protocol = protocol;
@@ -38,7 +38,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         /// <param name="provisioningState"> Provisioning state of the inbound rule. </param>
         /// <param name="status"> The observed state of Inbound Rule. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal HciVmInboundRuleProperties(HciVmInboundNatRuleProtocol protocol, int frontendPort, int backendPort, HciVmIPConfigurationArmReference backendIPConfiguration, HciVmPublicIPAddressArmReference publicIPAddress, HciVmProvisioningState? provisioningState, HciVmInboundRuleStatus status, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal HciVmInboundRuleProperties(HciVmInboundRuleProtocol protocol, int frontendPort, int backendPort, HciVmIPConfigurationArmReference backendIPConfiguration, HciVmPublicIPAddressArmReference publicIPAddress, HciVmProvisioningState? provisioningState, HciVmInboundRuleStatus status, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Protocol = protocol;
             FrontendPort = frontendPort;
@@ -51,7 +51,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         }
 
         /// <summary> Protocol for the NAT rule. </summary>
-        public HciVmInboundNatRuleProtocol Protocol { get; set; }
+        public HciVmInboundRuleProtocol Protocol { get; set; }
 
         /// <summary> Frontend Port for the inbound rule. </summary>
         public int FrontendPort { get; set; }
