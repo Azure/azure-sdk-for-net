@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<RestorableDroppedManagedDatabaseData, RestorableDroppedManagedDatabaseResource>(new RestorableDroppedManagedDatabaseDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<RestorableDroppedManagedDatabaseData, RestorableDroppedManagedDatabaseResource>(new RestorableDroppedManagedDatabases.GetByInstanceAsyncCollectionResultOfT(
                 _restorableDroppedManagedDatabasesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<RestorableDroppedManagedDatabaseData, RestorableDroppedManagedDatabaseResource>(new RestorableDroppedManagedDatabaseDataCollectionResultOfT(
+            return new PageableWrapper<RestorableDroppedManagedDatabaseData, RestorableDroppedManagedDatabaseResource>(new RestorableDroppedManagedDatabases.GetByInstanceCollectionResultOfT(
                 _restorableDroppedManagedDatabasesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

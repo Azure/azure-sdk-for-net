@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.NetApp
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetAppBucketData, NetAppBucketResource>(new NetAppBucketDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<NetAppBucketData, NetAppBucketResource>(new Buckets.GetAllAsyncCollectionResultOfT(
                 _bucketsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -329,7 +329,7 @@ namespace Azure.ResourceManager.NetApp
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetAppBucketData, NetAppBucketResource>(new NetAppBucketDataCollectionResultOfT(
+            return new PageableWrapper<NetAppBucketData, NetAppBucketResource>(new Buckets.GetAllCollectionResultOfT(
                 _bucketsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

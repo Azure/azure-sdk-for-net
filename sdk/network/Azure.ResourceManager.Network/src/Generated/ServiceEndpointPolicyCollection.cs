@@ -295,7 +295,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ServiceEndpointPolicyData, ServiceEndpointPolicyResource>(new ServiceEndpointPolicyDataAsyncCollectionResultOfT(_serviceEndpointPoliciesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ServiceEndpointPolicyCollection.GetAll"), data => new ServiceEndpointPolicyResource(Client, data));
+            return new AsyncPageableWrapper<ServiceEndpointPolicyData, ServiceEndpointPolicyResource>(new ServiceEndpointPolicies.GetByResourceGroupAsyncCollectionResultOfT(_serviceEndpointPoliciesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ServiceEndpointPolicyCollection.GetAll"), data => new ServiceEndpointPolicyResource(Client, data));
         }
 
         /// <summary>
@@ -323,7 +323,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ServiceEndpointPolicyData, ServiceEndpointPolicyResource>(new ServiceEndpointPolicyDataCollectionResultOfT(_serviceEndpointPoliciesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ServiceEndpointPolicyCollection.GetAll"), data => new ServiceEndpointPolicyResource(Client, data));
+            return new PageableWrapper<ServiceEndpointPolicyData, ServiceEndpointPolicyResource>(new ServiceEndpointPolicies.GetByResourceGroupCollectionResultOfT(_serviceEndpointPoliciesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ServiceEndpointPolicyCollection.GetAll"), data => new ServiceEndpointPolicyResource(Client, data));
         }
 
         /// <summary>

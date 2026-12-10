@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HubIPConfigurationData, HubIPConfigurationResource>(new HubIPConfigurationDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<HubIPConfigurationData, HubIPConfigurationResource>(new VirtualHubIPConfiguration.GetAllAsyncCollectionResultOfT(
                 _virtualHubIPConfigurationRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HubIPConfigurationData, HubIPConfigurationResource>(new HubIPConfigurationDataCollectionResultOfT(
+            return new PageableWrapper<HubIPConfigurationData, HubIPConfigurationResource>(new VirtualHubIPConfiguration.GetAllCollectionResultOfT(
                 _virtualHubIPConfigurationRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

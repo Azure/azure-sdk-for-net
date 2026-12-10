@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Relationships
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DependencyOfRelationshipData, ServiceGroupDependencyOfRelationshipResource>(new DependencyOfRelationshipDataAsync0CollectionResultOfT(_serviceGroupDependencyOfRelationshipRestClient, Id.Name, context, "ServiceGroupDependencyOfRelationshipCollection.GetAll"), data => new ServiceGroupDependencyOfRelationshipResource(Client, data));
+            return new AsyncPageableWrapper<DependencyOfRelationshipData, ServiceGroupDependencyOfRelationshipResource>(new ServiceGroupDependencyOfRelationship.GetAllAsyncCollectionResultOfT(_serviceGroupDependencyOfRelationshipRestClient, Id.Name, context, "ServiceGroupDependencyOfRelationshipCollection.GetAll"), data => new ServiceGroupDependencyOfRelationshipResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.Relationships
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DependencyOfRelationshipData, ServiceGroupDependencyOfRelationshipResource>(new DependencyOfRelationshipData0CollectionResultOfT(_serviceGroupDependencyOfRelationshipRestClient, Id.Name, context, "ServiceGroupDependencyOfRelationshipCollection.GetAll"), data => new ServiceGroupDependencyOfRelationshipResource(Client, data));
+            return new PageableWrapper<DependencyOfRelationshipData, ServiceGroupDependencyOfRelationshipResource>(new ServiceGroupDependencyOfRelationship.GetAllCollectionResultOfT(_serviceGroupDependencyOfRelationshipRestClient, Id.Name, context, "ServiceGroupDependencyOfRelationshipCollection.GetAll"), data => new ServiceGroupDependencyOfRelationshipResource(Client, data));
         }
 
         /// <summary>

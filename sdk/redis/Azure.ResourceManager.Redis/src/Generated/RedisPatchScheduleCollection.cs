@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.Redis
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<RedisPatchScheduleData, RedisPatchScheduleResource>(new RedisPatchScheduleDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<RedisPatchScheduleData, RedisPatchScheduleResource>(new RedisPatchSchedules.GetByRedisResourceAsyncCollectionResultOfT(
                 _redisPatchSchedulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -310,7 +310,7 @@ namespace Azure.ResourceManager.Redis
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<RedisPatchScheduleData, RedisPatchScheduleResource>(new RedisPatchScheduleDataCollectionResultOfT(
+            return new PageableWrapper<RedisPatchScheduleData, RedisPatchScheduleResource>(new RedisPatchSchedules.GetByRedisResourceCollectionResultOfT(
                 _redisPatchSchedulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
