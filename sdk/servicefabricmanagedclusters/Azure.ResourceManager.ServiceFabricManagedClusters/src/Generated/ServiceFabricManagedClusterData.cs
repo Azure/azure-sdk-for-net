@@ -20,6 +20,8 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ManagedClusterProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ServiceFabricManagedClusterData"/>. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
         }
 
         /// <summary> The managed cluster resource properties. </summary>
-        internal ManagedClusterProperties Properties { get; set; }
+        internal ManagedClusterProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.ClusterCertificateThumbprints is not null && Optional.IsCollectionDefined(_flattenedProperties.ClusterCertificateThumbprints) || _flattenedProperties.LoadBalancingRules is not null && Optional.IsCollectionDefined(_flattenedProperties.LoadBalancingRules) || _flattenedProperties.NetworkSecurityRules is not null && Optional.IsCollectionDefined(_flattenedProperties.NetworkSecurityRules) || _flattenedProperties.Clients is not null && Optional.IsCollectionDefined(_flattenedProperties.Clients) || _flattenedProperties.FabricSettings is not null && Optional.IsCollectionDefined(_flattenedProperties.FabricSettings) || _flattenedProperties.AddOnFeatures is not null && Optional.IsCollectionDefined(_flattenedProperties.AddOnFeatures) || _flattenedProperties.IPTags is not null && Optional.IsCollectionDefined(_flattenedProperties.IPTags) || _flattenedProperties.AuxiliarySubnets is not null && Optional.IsCollectionDefined(_flattenedProperties.AuxiliarySubnets) || _flattenedProperties.ServiceEndpoints is not null && Optional.IsCollectionDefined(_flattenedProperties.ServiceEndpoints)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields.",. </summary>
         public ETag? ETag { get; }
@@ -58,6 +75,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterProperties();
@@ -107,11 +128,8 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ManagedClusterProperties();
-                }
-                return Properties.ClusterCertificateThumbprints;
+                _flattenedProperties ??= new ManagedClusterProperties();
+                return _flattenedProperties.ClusterCertificateThumbprints;
             }
         }
 
@@ -124,6 +142,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterProperties();
@@ -141,6 +163,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterProperties();
@@ -158,6 +184,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterProperties();
@@ -175,6 +205,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterProperties();
@@ -188,11 +222,8 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ManagedClusterProperties();
-                }
-                return Properties.LoadBalancingRules;
+                _flattenedProperties ??= new ManagedClusterProperties();
+                return _flattenedProperties.LoadBalancingRules;
             }
         }
 
@@ -205,6 +236,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterProperties();
@@ -218,11 +253,8 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ManagedClusterProperties();
-                }
-                return Properties.NetworkSecurityRules;
+                _flattenedProperties ??= new ManagedClusterProperties();
+                return _flattenedProperties.NetworkSecurityRules;
             }
         }
 
@@ -231,11 +263,8 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ManagedClusterProperties();
-                }
-                return Properties.Clients;
+                _flattenedProperties ??= new ManagedClusterProperties();
+                return _flattenedProperties.Clients;
             }
         }
 
@@ -248,6 +277,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterProperties();
@@ -261,11 +294,8 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ManagedClusterProperties();
-                }
-                return Properties.FabricSettings;
+                _flattenedProperties ??= new ManagedClusterProperties();
+                return _flattenedProperties.FabricSettings;
             }
         }
 
@@ -287,6 +317,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterProperties();
@@ -304,6 +338,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterProperties();
@@ -321,6 +359,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterProperties();
@@ -334,11 +376,8 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ManagedClusterProperties();
-                }
-                return Properties.AddOnFeatures;
+                _flattenedProperties ??= new ManagedClusterProperties();
+                return _flattenedProperties.AddOnFeatures;
             }
         }
 
@@ -351,6 +390,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterProperties();
@@ -368,6 +411,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterProperties();
@@ -385,6 +432,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterProperties();
@@ -402,6 +453,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterProperties();
@@ -415,11 +470,8 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ManagedClusterProperties();
-                }
-                return Properties.IPTags;
+                _flattenedProperties ??= new ManagedClusterProperties();
+                return _flattenedProperties.IPTags;
             }
         }
 
@@ -441,6 +493,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterProperties();
@@ -454,11 +510,8 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ManagedClusterProperties();
-                }
-                return Properties.AuxiliarySubnets;
+                _flattenedProperties ??= new ManagedClusterProperties();
+                return _flattenedProperties.AuxiliarySubnets;
             }
         }
 
@@ -467,11 +520,8 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ManagedClusterProperties();
-                }
-                return Properties.ServiceEndpoints;
+                _flattenedProperties ??= new ManagedClusterProperties();
+                return _flattenedProperties.ServiceEndpoints;
             }
         }
 
@@ -484,6 +534,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterProperties();
@@ -501,6 +555,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterProperties();
@@ -518,6 +576,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterProperties();
@@ -535,6 +597,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterProperties();
@@ -552,6 +618,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterProperties();
@@ -569,6 +639,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterProperties();
@@ -586,6 +660,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterProperties();
@@ -603,6 +681,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterProperties();
@@ -620,6 +702,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterProperties();
@@ -637,6 +723,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterProperties();
@@ -654,6 +744,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterProperties();
@@ -671,6 +765,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterProperties();
@@ -688,6 +786,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterProperties();
@@ -705,6 +807,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedClusterProperties();

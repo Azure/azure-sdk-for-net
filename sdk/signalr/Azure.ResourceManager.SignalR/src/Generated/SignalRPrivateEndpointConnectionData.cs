@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.SignalR
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private PrivateEndpointConnectionProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SignalRPrivateEndpointConnectionData"/>. </summary>
         public SignalRPrivateEndpointConnectionData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.SignalR
 
         /// <summary> Private endpoint connection properties. </summary>
         [WirePath("properties")]
-        internal PrivateEndpointConnectionProperties Properties { get; set; }
+        internal PrivateEndpointConnectionProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.GroupIds is not null && Optional.IsCollectionDefined(_flattenedProperties.GroupIds))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Provisioning state of the resource. </summary>
         [WirePath("properties.provisioningState")]
@@ -57,11 +74,8 @@ namespace Azure.ResourceManager.SignalR
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PrivateEndpointConnectionProperties();
-                }
-                return Properties.GroupIds;
+                _flattenedProperties ??= new PrivateEndpointConnectionProperties();
+                return _flattenedProperties.GroupIds;
             }
         }
 
@@ -75,6 +89,10 @@ namespace Azure.ResourceManager.SignalR
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PrivateEndpointConnectionProperties();
@@ -93,6 +111,10 @@ namespace Azure.ResourceManager.SignalR
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PrivateEndpointConnectionProperties();

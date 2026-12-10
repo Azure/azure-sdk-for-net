@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.SignalR
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private SharedPrivateLinkResourceProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SignalRSharedPrivateLinkResourceData"/>. </summary>
         public SignalRSharedPrivateLinkResourceData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.SignalR
 
         /// <summary> Describes the properties of an existing Shared Private Link Resource. </summary>
         [WirePath("properties")]
-        internal SharedPrivateLinkResourceProperties Properties { get; set; }
+        internal SharedPrivateLinkResourceProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Fqdns is not null && Optional.IsCollectionDefined(_flattenedProperties.Fqdns))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The group id from the provider of resource the shared private link resource is for. </summary>
         [WirePath("properties.groupId")]
@@ -51,6 +68,10 @@ namespace Azure.ResourceManager.SignalR
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SharedPrivateLinkResourceProperties();
@@ -69,6 +90,10 @@ namespace Azure.ResourceManager.SignalR
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SharedPrivateLinkResourceProperties();
@@ -97,6 +122,10 @@ namespace Azure.ResourceManager.SignalR
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SharedPrivateLinkResourceProperties();
@@ -111,11 +140,8 @@ namespace Azure.ResourceManager.SignalR
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SharedPrivateLinkResourceProperties();
-                }
-                return Properties.Fqdns;
+                _flattenedProperties ??= new SharedPrivateLinkResourceProperties();
+                return _flattenedProperties.Fqdns;
             }
         }
 

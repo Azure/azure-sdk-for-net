@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ServiceFabricManagedNodeTypeProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ServiceFabricManagedNodeTypeData"/>. </summary>
         public ServiceFabricManagedNodeTypeData()
@@ -43,7 +45,22 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
         }
 
         /// <summary> The node type properties. </summary>
-        internal ServiceFabricManagedNodeTypeProperties Properties { get; set; }
+        internal ServiceFabricManagedNodeTypeProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.PlacementProperties is not null && Optional.IsCollectionDefined(_flattenedProperties.PlacementProperties) || _flattenedProperties.Capacities is not null && Optional.IsCollectionDefined(_flattenedProperties.Capacities) || _flattenedProperties.VmSecrets is not null && Optional.IsCollectionDefined(_flattenedProperties.VmSecrets) || _flattenedProperties.VmExtensions is not null && Optional.IsCollectionDefined(_flattenedProperties.VmExtensions) || _flattenedProperties.FrontendConfigurations is not null && Optional.IsCollectionDefined(_flattenedProperties.FrontendConfigurations) || _flattenedProperties.NetworkSecurityRules is not null && Optional.IsCollectionDefined(_flattenedProperties.NetworkSecurityRules) || _flattenedProperties.AdditionalDataDisks is not null && Optional.IsCollectionDefined(_flattenedProperties.AdditionalDataDisks) || _flattenedProperties.Zones is not null && Optional.IsCollectionDefined(_flattenedProperties.Zones) || _flattenedProperties.VmSetupActions is not null && Optional.IsCollectionDefined(_flattenedProperties.VmSetupActions) || _flattenedProperties.NatConfigurations is not null && Optional.IsCollectionDefined(_flattenedProperties.NatConfigurations) || _flattenedProperties.AdditionalNetworkInterfaceConfigurations is not null && Optional.IsCollectionDefined(_flattenedProperties.AdditionalNetworkInterfaceConfigurations) || _flattenedProperties.VmApplications is not null && Optional.IsCollectionDefined(_flattenedProperties.VmApplications) || _flattenedProperties.VmManagedIdentityUserAssignedIdentities is not null && Optional.IsCollectionDefined(_flattenedProperties.VmManagedIdentityUserAssignedIdentities)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Resource tags. </summary>
         public IDictionary<string, string> Tags { get; }
@@ -60,6 +77,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceFabricManagedNodeTypeProperties();
@@ -77,6 +98,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceFabricManagedNodeTypeProperties();
@@ -94,6 +119,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceFabricManagedNodeTypeProperties();
@@ -107,11 +136,8 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ServiceFabricManagedNodeTypeProperties();
-                }
-                return Properties.PlacementProperties;
+                _flattenedProperties ??= new ServiceFabricManagedNodeTypeProperties();
+                return _flattenedProperties.PlacementProperties;
             }
         }
 
@@ -120,11 +146,8 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ServiceFabricManagedNodeTypeProperties();
-                }
-                return Properties.Capacities;
+                _flattenedProperties ??= new ServiceFabricManagedNodeTypeProperties();
+                return _flattenedProperties.Capacities;
             }
         }
 
@@ -137,6 +160,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceFabricManagedNodeTypeProperties();
@@ -154,6 +181,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceFabricManagedNodeTypeProperties();
@@ -171,6 +202,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceFabricManagedNodeTypeProperties();
@@ -188,6 +223,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceFabricManagedNodeTypeProperties();
@@ -205,6 +244,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceFabricManagedNodeTypeProperties();
@@ -222,6 +265,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceFabricManagedNodeTypeProperties();
@@ -239,6 +286,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceFabricManagedNodeTypeProperties();
@@ -252,11 +303,8 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ServiceFabricManagedNodeTypeProperties();
-                }
-                return Properties.VmSecrets;
+                _flattenedProperties ??= new ServiceFabricManagedNodeTypeProperties();
+                return _flattenedProperties.VmSecrets;
             }
         }
 
@@ -265,11 +313,8 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ServiceFabricManagedNodeTypeProperties();
-                }
-                return Properties.VmExtensions;
+                _flattenedProperties ??= new ServiceFabricManagedNodeTypeProperties();
+                return _flattenedProperties.VmExtensions;
             }
         }
 
@@ -282,6 +327,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceFabricManagedNodeTypeProperties();
@@ -299,6 +348,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceFabricManagedNodeTypeProperties();
@@ -312,11 +365,8 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ServiceFabricManagedNodeTypeProperties();
-                }
-                return Properties.FrontendConfigurations;
+                _flattenedProperties ??= new ServiceFabricManagedNodeTypeProperties();
+                return _flattenedProperties.FrontendConfigurations;
             }
         }
 
@@ -325,11 +375,8 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ServiceFabricManagedNodeTypeProperties();
-                }
-                return Properties.NetworkSecurityRules;
+                _flattenedProperties ??= new ServiceFabricManagedNodeTypeProperties();
+                return _flattenedProperties.NetworkSecurityRules;
             }
         }
 
@@ -338,11 +385,8 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ServiceFabricManagedNodeTypeProperties();
-                }
-                return Properties.AdditionalDataDisks;
+                _flattenedProperties ??= new ServiceFabricManagedNodeTypeProperties();
+                return _flattenedProperties.AdditionalDataDisks;
             }
         }
 
@@ -355,6 +399,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceFabricManagedNodeTypeProperties();
@@ -381,6 +429,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceFabricManagedNodeTypeProperties();
@@ -398,6 +450,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceFabricManagedNodeTypeProperties();
@@ -415,6 +471,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceFabricManagedNodeTypeProperties();
@@ -432,6 +492,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceFabricManagedNodeTypeProperties();
@@ -445,11 +509,8 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ServiceFabricManagedNodeTypeProperties();
-                }
-                return Properties.Zones;
+                _flattenedProperties ??= new ServiceFabricManagedNodeTypeProperties();
+                return _flattenedProperties.Zones;
             }
         }
 
@@ -462,6 +523,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceFabricManagedNodeTypeProperties();
@@ -479,6 +544,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceFabricManagedNodeTypeProperties();
@@ -496,6 +565,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceFabricManagedNodeTypeProperties();
@@ -513,6 +586,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceFabricManagedNodeTypeProperties();
@@ -530,6 +607,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceFabricManagedNodeTypeProperties();
@@ -547,6 +628,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceFabricManagedNodeTypeProperties();
@@ -564,6 +649,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceFabricManagedNodeTypeProperties();
@@ -577,11 +666,8 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ServiceFabricManagedNodeTypeProperties();
-                }
-                return Properties.VmSetupActions;
+                _flattenedProperties ??= new ServiceFabricManagedNodeTypeProperties();
+                return _flattenedProperties.VmSetupActions;
             }
         }
 
@@ -594,6 +680,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceFabricManagedNodeTypeProperties();
@@ -611,6 +701,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceFabricManagedNodeTypeProperties();
@@ -628,6 +722,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceFabricManagedNodeTypeProperties();
@@ -645,6 +743,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceFabricManagedNodeTypeProperties();
@@ -662,6 +764,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceFabricManagedNodeTypeProperties();
@@ -679,6 +785,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceFabricManagedNodeTypeProperties();
@@ -696,6 +806,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceFabricManagedNodeTypeProperties();
@@ -709,11 +823,8 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ServiceFabricManagedNodeTypeProperties();
-                }
-                return Properties.NatConfigurations;
+                _flattenedProperties ??= new ServiceFabricManagedNodeTypeProperties();
+                return _flattenedProperties.NatConfigurations;
             }
         }
 
@@ -726,6 +837,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceFabricManagedNodeTypeProperties();
@@ -743,6 +858,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceFabricManagedNodeTypeProperties();
@@ -760,6 +879,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceFabricManagedNodeTypeProperties();
@@ -773,11 +896,8 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ServiceFabricManagedNodeTypeProperties();
-                }
-                return Properties.AdditionalNetworkInterfaceConfigurations;
+                _flattenedProperties ??= new ServiceFabricManagedNodeTypeProperties();
+                return _flattenedProperties.AdditionalNetworkInterfaceConfigurations;
             }
         }
 
@@ -790,6 +910,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceFabricManagedNodeTypeProperties();
@@ -803,11 +927,8 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ServiceFabricManagedNodeTypeProperties();
-                }
-                return Properties.VmApplications;
+                _flattenedProperties ??= new ServiceFabricManagedNodeTypeProperties();
+                return _flattenedProperties.VmApplications;
             }
         }
 
@@ -820,6 +941,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceFabricManagedNodeTypeProperties();
@@ -837,6 +962,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceFabricManagedNodeTypeProperties();
@@ -854,6 +983,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceFabricManagedNodeTypeProperties();
@@ -871,6 +1004,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ServiceFabricManagedNodeTypeProperties();

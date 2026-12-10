@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.SelfHelp;
 
 namespace Azure.ResourceManager.SelfHelp.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.SelfHelp.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private SolutionResourceProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SelfHelpSolutionPatch"/>. </summary>
         public SelfHelpSolutionPatch()
@@ -31,18 +34,30 @@ namespace Azure.ResourceManager.SelfHelp.Models
         }
 
         /// <summary> Solution result. </summary>
-        internal SolutionResourceProperties Properties { get; set; }
+        internal SolutionResourceProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.TriggerCriteria is not null && Optional.IsCollectionDefined(_flattenedProperties.TriggerCriteria) || _flattenedProperties.Parameters is not null && Optional.IsCollectionDefined(_flattenedProperties.Parameters) || _flattenedProperties.Sections is not null && Optional.IsCollectionDefined(_flattenedProperties.Sections)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Solution request trigger criteria. </summary>
         public IList<SolutionTriggerCriterion> TriggerCriteria
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SolutionResourceProperties();
-                }
-                return Properties.TriggerCriteria;
+                _flattenedProperties ??= new SolutionResourceProperties();
+                return _flattenedProperties.TriggerCriteria;
             }
         }
 
@@ -51,11 +66,8 @@ namespace Azure.ResourceManager.SelfHelp.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SolutionResourceProperties();
-                }
-                return Properties.Parameters;
+                _flattenedProperties ??= new SolutionResourceProperties();
+                return _flattenedProperties.Parameters;
             }
         }
 
@@ -109,11 +121,8 @@ namespace Azure.ResourceManager.SelfHelp.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SolutionResourceProperties();
-                }
-                return Properties.Sections;
+                _flattenedProperties ??= new SolutionResourceProperties();
+                return _flattenedProperties.Sections;
             }
         }
     }

@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.ServiceNetworking
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private SecurityPolicyProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ApplicationGatewayForContainersSecurityPolicyData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.ServiceNetworking
         }
 
         /// <summary> The resource-specific properties for this resource. </summary>
-        internal SecurityPolicyProperties Properties { get; set; }
+        internal SecurityPolicyProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Rules is not null && Optional.IsCollectionDefined(_flattenedProperties.Rules))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Type of the Traffic Controller Security Policy. </summary>
         public ApplicationGatewayForContainersSecurityPolicyType? PolicyType
@@ -70,6 +87,10 @@ namespace Azure.ResourceManager.ServiceNetworking
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SecurityPolicyProperties();
@@ -83,11 +104,8 @@ namespace Azure.ResourceManager.ServiceNetworking
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SecurityPolicyProperties();
-                }
-                return Properties.Rules;
+                _flattenedProperties ??= new SecurityPolicyProperties();
+                return _flattenedProperties.Rules;
             }
         }
     }

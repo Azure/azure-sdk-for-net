@@ -9,6 +9,7 @@ using System;
 using System.Collections.Generic;
 using Azure.Core;
 using Azure.ResourceManager.Models;
+using Azure.ResourceManager.SelfHelp;
 
 namespace Azure.ResourceManager.SelfHelp.Models
 {
@@ -17,6 +18,8 @@ namespace Azure.ResourceManager.SelfHelp.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private SelfhelpSolutions _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SelfHelpSolutionMetadata"/>. </summary>
         public SelfHelpSolutionMetadata()
@@ -37,18 +40,30 @@ namespace Azure.ResourceManager.SelfHelp.Models
         }
 
         /// <summary> Solution metadata Resource properties. </summary>
-        internal SelfhelpSolutions Properties { get; set; }
+        internal SelfhelpSolutions Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Solutions is not null && Optional.IsCollectionDefined(_flattenedProperties.Solutions))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> List of metadata. </summary>
         public IList<SolutionMetadataProperties> Solutions
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SelfhelpSolutions();
-                }
-                return Properties.Solutions;
+                _flattenedProperties ??= new SelfhelpSolutions();
+                return _flattenedProperties.Solutions;
             }
         }
     }

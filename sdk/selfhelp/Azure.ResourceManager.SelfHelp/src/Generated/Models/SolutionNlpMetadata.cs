@@ -9,6 +9,7 @@ using System;
 using System.Collections.Generic;
 using Azure.Core;
 using Azure.ResourceManager.Models;
+using Azure.ResourceManager.SelfHelp;
 
 namespace Azure.ResourceManager.SelfHelp.Models
 {
@@ -17,6 +18,8 @@ namespace Azure.ResourceManager.SelfHelp.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private NlpSolutions _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SolutionNlpMetadata"/>. </summary>
         public SolutionNlpMetadata()
@@ -37,7 +40,22 @@ namespace Azure.ResourceManager.SelfHelp.Models
         }
 
         /// <summary> Solution metadata Resource properties. </summary>
-        internal NlpSolutions Properties { get; set; }
+        internal NlpSolutions Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Solutions is not null && Optional.IsCollectionDefined(_flattenedProperties.Solutions) || _flattenedProperties.RelatedServices is not null && Optional.IsCollectionDefined(_flattenedProperties.RelatedServices)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Title of the problem classification. </summary>
         public string ProblemTitle
@@ -48,6 +66,10 @@ namespace Azure.ResourceManager.SelfHelp.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NlpSolutions();
@@ -65,6 +87,10 @@ namespace Azure.ResourceManager.SelfHelp.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NlpSolutions();
@@ -82,6 +108,10 @@ namespace Azure.ResourceManager.SelfHelp.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NlpSolutions();
@@ -99,6 +129,10 @@ namespace Azure.ResourceManager.SelfHelp.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new NlpSolutions();
@@ -112,11 +146,8 @@ namespace Azure.ResourceManager.SelfHelp.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NlpSolutions();
-                }
-                return Properties.Solutions;
+                _flattenedProperties ??= new NlpSolutions();
+                return _flattenedProperties.Solutions;
             }
         }
 
@@ -125,11 +156,8 @@ namespace Azure.ResourceManager.SelfHelp.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new NlpSolutions();
-                }
-                return Properties.RelatedServices;
+                _flattenedProperties ??= new NlpSolutions();
+                return _flattenedProperties.RelatedServices;
             }
         }
     }

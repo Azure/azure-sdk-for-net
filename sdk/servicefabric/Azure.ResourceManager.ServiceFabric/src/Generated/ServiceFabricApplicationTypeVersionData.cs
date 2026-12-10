@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.ServiceFabric
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ApplicationTypeVersionResourceProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ServiceFabricApplicationTypeVersionData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -44,7 +46,22 @@ namespace Azure.ResourceManager.ServiceFabric
         }
 
         /// <summary> The properties of the application type version resource. </summary>
-        internal ApplicationTypeVersionResourceProperties Properties { get; set; }
+        internal ApplicationTypeVersionResourceProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.DefaultParameterList is not null && Optional.IsCollectionDefined(_flattenedProperties.DefaultParameterList))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Azure resource etag. </summary>
         public ETag? ETag { get; }
@@ -67,6 +84,10 @@ namespace Azure.ResourceManager.ServiceFabric
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationTypeVersionResourceProperties();
@@ -80,11 +101,8 @@ namespace Azure.ResourceManager.ServiceFabric
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ApplicationTypeVersionResourceProperties();
-                }
-                return Properties.DefaultParameterList;
+                _flattenedProperties ??= new ApplicationTypeVersionResourceProperties();
+                return _flattenedProperties.DefaultParameterList;
             }
         }
     }

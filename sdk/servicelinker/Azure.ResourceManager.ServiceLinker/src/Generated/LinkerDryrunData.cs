@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.ServiceLinker
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DryrunProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="LinkerDryrunData"/>. </summary>
         public LinkerDryrunData()
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.ServiceLinker
         }
 
         /// <summary> The properties of the dryrun job. </summary>
-        internal DryrunProperties Properties { get; set; }
+        internal DryrunProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.PrerequisiteResults is not null && Optional.IsCollectionDefined(_flattenedProperties.PrerequisiteResults) || _flattenedProperties.OperationPreviews is not null && Optional.IsCollectionDefined(_flattenedProperties.OperationPreviews)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The parameters of the dryrun. </summary>
         public DryrunContent Parameters
@@ -49,6 +66,10 @@ namespace Azure.ResourceManager.ServiceLinker
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DryrunProperties();
@@ -62,11 +83,8 @@ namespace Azure.ResourceManager.ServiceLinker
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DryrunProperties();
-                }
-                return Properties.PrerequisiteResults;
+                _flattenedProperties ??= new DryrunProperties();
+                return _flattenedProperties.PrerequisiteResults;
             }
         }
 
@@ -75,11 +93,8 @@ namespace Azure.ResourceManager.ServiceLinker
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DryrunProperties();
-                }
-                return Properties.OperationPreviews;
+                _flattenedProperties ??= new DryrunProperties();
+                return _flattenedProperties.OperationPreviews;
             }
         }
 

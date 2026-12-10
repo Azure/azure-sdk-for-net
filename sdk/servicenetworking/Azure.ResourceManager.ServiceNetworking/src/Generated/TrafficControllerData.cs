@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.ServiceNetworking
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private TrafficControllerProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="TrafficControllerData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -42,18 +44,30 @@ namespace Azure.ResourceManager.ServiceNetworking
         }
 
         /// <summary> The resource-specific properties for this resource. </summary>
-        internal TrafficControllerProperties Properties { get; set; }
+        internal TrafficControllerProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.ConfigurationEndpoints is not null && Optional.IsCollectionDefined(_flattenedProperties.ConfigurationEndpoints) || _flattenedProperties.Frontends is not null && Optional.IsCollectionDefined(_flattenedProperties.Frontends) || _flattenedProperties.Associations is not null && Optional.IsCollectionDefined(_flattenedProperties.Associations) || _flattenedProperties.SecurityPolicies is not null && Optional.IsCollectionDefined(_flattenedProperties.SecurityPolicies) || _flattenedProperties.PrivateEndpointConnections is not null && Optional.IsCollectionDefined(_flattenedProperties.PrivateEndpointConnections)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Configuration Endpoints. </summary>
         public IReadOnlyList<string> ConfigurationEndpoints
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new TrafficControllerProperties();
-                }
-                return Properties.ConfigurationEndpoints;
+                _flattenedProperties ??= new TrafficControllerProperties();
+                return _flattenedProperties.ConfigurationEndpoints;
             }
         }
 
@@ -62,11 +76,8 @@ namespace Azure.ResourceManager.ServiceNetworking
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new TrafficControllerProperties();
-                }
-                return Properties.Frontends;
+                _flattenedProperties ??= new TrafficControllerProperties();
+                return _flattenedProperties.Frontends;
             }
         }
 
@@ -75,11 +86,8 @@ namespace Azure.ResourceManager.ServiceNetworking
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new TrafficControllerProperties();
-                }
-                return Properties.Associations;
+                _flattenedProperties ??= new TrafficControllerProperties();
+                return _flattenedProperties.Associations;
             }
         }
 
@@ -88,11 +96,8 @@ namespace Azure.ResourceManager.ServiceNetworking
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new TrafficControllerProperties();
-                }
-                return Properties.SecurityPolicies;
+                _flattenedProperties ??= new TrafficControllerProperties();
+                return _flattenedProperties.SecurityPolicies;
             }
         }
 
@@ -101,11 +106,8 @@ namespace Azure.ResourceManager.ServiceNetworking
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new TrafficControllerProperties();
-                }
-                return Properties.PrivateEndpointConnections;
+                _flattenedProperties ??= new TrafficControllerProperties();
+                return _flattenedProperties.PrivateEndpointConnections;
             }
         }
 
@@ -118,6 +120,10 @@ namespace Azure.ResourceManager.ServiceNetworking
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new TrafficControllerProperties();

@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ApplicationResourceProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ServiceFabricManagedApplicationData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -43,7 +45,22 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
         }
 
         /// <summary> The application resource properties. </summary>
-        internal ApplicationResourceProperties Properties { get; set; }
+        internal ApplicationResourceProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.ManagedIdentities is not null && Optional.IsCollectionDefined(_flattenedProperties.ManagedIdentities) || _flattenedProperties.Parameters is not null && Optional.IsCollectionDefined(_flattenedProperties.Parameters)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Describes the managed identities for an Azure resource. </summary>
         public ManagedServiceIdentity Identity { get; set; }
@@ -53,11 +70,8 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ApplicationResourceProperties();
-                }
-                return Properties.ManagedIdentities;
+                _flattenedProperties ??= new ApplicationResourceProperties();
+                return _flattenedProperties.ManagedIdentities;
             }
         }
 
@@ -82,6 +96,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationResourceProperties();
@@ -95,11 +113,8 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ApplicationResourceProperties();
-                }
-                return Properties.Parameters;
+                _flattenedProperties ??= new ApplicationResourceProperties();
+                return _flattenedProperties.Parameters;
             }
         }
 
@@ -112,6 +127,10 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ApplicationResourceProperties();
