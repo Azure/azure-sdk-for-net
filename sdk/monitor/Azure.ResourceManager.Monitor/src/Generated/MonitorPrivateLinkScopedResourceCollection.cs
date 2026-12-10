@@ -295,7 +295,7 @@ namespace Azure.ResourceManager.Monitor
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<MonitorPrivateLinkScopedResourceData, MonitorPrivateLinkScopedResource>(new MonitorPrivateLinkScopedResourceDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<MonitorPrivateLinkScopedResourceData, MonitorPrivateLinkScopedResource>(new PrivateLinkScopedResources.GetByPrivateLinkScopeAsyncCollectionResultOfT(
                 _privateLinkScopedResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -331,7 +331,7 @@ namespace Azure.ResourceManager.Monitor
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<MonitorPrivateLinkScopedResourceData, MonitorPrivateLinkScopedResource>(new MonitorPrivateLinkScopedResourceDataCollectionResultOfT(
+            return new PageableWrapper<MonitorPrivateLinkScopedResourceData, MonitorPrivateLinkScopedResource>(new PrivateLinkScopedResources.GetByPrivateLinkScopeCollectionResultOfT(
                 _privateLinkScopedResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

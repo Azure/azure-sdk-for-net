@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DataWarehouseUserActivityData, DataWarehouseUserActivityResource>(new DataWarehouseUserActivityDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DataWarehouseUserActivityData, DataWarehouseUserActivityResource>(new DataWarehouseUserActivities.GetByDatabaseAsyncCollectionResultOfT(
                 _dataWarehouseUserActivitiesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -205,7 +205,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DataWarehouseUserActivityData, DataWarehouseUserActivityResource>(new DataWarehouseUserActivityDataCollectionResultOfT(
+            return new PageableWrapper<DataWarehouseUserActivityData, DataWarehouseUserActivityResource>(new DataWarehouseUserActivities.GetByDatabaseCollectionResultOfT(
                 _dataWarehouseUserActivitiesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

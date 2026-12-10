@@ -74,7 +74,7 @@ namespace Azure.ResourceManager.NetworkSecurity.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NeuroShieldData, NeuroShieldResource>(new NeuroShieldDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<NeuroShieldData, NeuroShieldResource>(new NeuroShields.GetBySubscriptionAsyncCollectionResultOfT(
                 NeuroShieldsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 maxCount,
@@ -110,7 +110,7 @@ namespace Azure.ResourceManager.NetworkSecurity.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NeuroShieldData, NeuroShieldResource>(new NeuroShieldData0CollectionResultOfT(
+            return new PageableWrapper<NeuroShieldData, NeuroShieldResource>(new NeuroShields.GetBySubscriptionCollectionResultOfT(
                 NeuroShieldsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 maxCount,

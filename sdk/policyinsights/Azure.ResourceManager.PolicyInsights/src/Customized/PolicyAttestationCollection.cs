@@ -38,7 +38,7 @@ namespace Azure.ResourceManager.PolicyInsights
         public virtual AsyncPageable<PolicyAttestationResource> GetAllAsync(PolicyQuerySettings policyQuerySettings = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext { CancellationToken = cancellationToken };
-            return new AsyncPageableWrapper<PolicyAttestationData, PolicyAttestationResource>(new AttestationsGetForResourceAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<PolicyAttestationData, PolicyAttestationResource>(new Attestations.GetForResourceAsyncCollectionResultOfT(
                 _attestationsRestClient, Id.ToString(),
                 policyQuerySettings?.Top, policyQuerySettings?.Filter,
                 context, "PolicyAttestationCollection.GetAll"), data => new PolicyAttestationResource(Client, data));
@@ -67,7 +67,7 @@ namespace Azure.ResourceManager.PolicyInsights
         public virtual Pageable<PolicyAttestationResource> GetAll(PolicyQuerySettings policyQuerySettings = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext { CancellationToken = cancellationToken };
-            return new PageableWrapper<PolicyAttestationData, PolicyAttestationResource>(new AttestationsGetForResourceCollectionResultOfT(
+            return new PageableWrapper<PolicyAttestationData, PolicyAttestationResource>(new Attestations.GetForResourceCollectionResultOfT(
                 _attestationsRestClient, Id.ToString(),
                 policyQuerySettings?.Top, policyQuerySettings?.Filter,
                 context, "PolicyAttestationCollection.GetAll"), data => new PolicyAttestationResource(Client, data));

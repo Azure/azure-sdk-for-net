@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.AlertProcessingRules
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AlertProcessingRuleData, AlertProcessingRuleResource>(new AlertProcessingRuleDataAsyncCollectionResultOfT(_alertProcessingRulesOperationGroupRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "AlertProcessingRuleCollection.GetAll"), data => new AlertProcessingRuleResource(Client, data));
+            return new AsyncPageableWrapper<AlertProcessingRuleData, AlertProcessingRuleResource>(new AlertProcessingRulesOperationGroup.GetByResourceGroupAsyncCollectionResultOfT(_alertProcessingRulesOperationGroupRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "AlertProcessingRuleCollection.GetAll"), data => new AlertProcessingRuleResource(Client, data));
         }
 
         /// <summary>
@@ -315,7 +315,7 @@ namespace Azure.ResourceManager.AlertProcessingRules
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AlertProcessingRuleData, AlertProcessingRuleResource>(new AlertProcessingRuleDataCollectionResultOfT(_alertProcessingRulesOperationGroupRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "AlertProcessingRuleCollection.GetAll"), data => new AlertProcessingRuleResource(Client, data));
+            return new PageableWrapper<AlertProcessingRuleData, AlertProcessingRuleResource>(new AlertProcessingRulesOperationGroup.GetByResourceGroupCollectionResultOfT(_alertProcessingRulesOperationGroupRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "AlertProcessingRuleCollection.GetAll"), data => new AlertProcessingRuleResource(Client, data));
         }
 
         /// <summary>

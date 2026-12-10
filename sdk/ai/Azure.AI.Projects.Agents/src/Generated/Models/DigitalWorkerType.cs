@@ -43,7 +43,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="DigitalWorkerType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator DigitalWorkerType?(string value) => value == null ? null : new DigitalWorkerType(value);
+        public static implicit operator DigitalWorkerType?(string value) => value == null ? (DigitalWorkerType?)null : new DigitalWorkerType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

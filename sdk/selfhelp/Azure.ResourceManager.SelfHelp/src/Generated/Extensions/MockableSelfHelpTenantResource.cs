@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.SelfHelp.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new SolutionNlpMetadataAsync0CollectionResultOfT(DiscoverySolutionNLPOperationGroupRestClient, DiscoveryNlpContent.ToRequestContent(content), context, "MockableSelfHelpTenantResource.DiscoverSolutionsNlp");
+            return new DiscoverySolutionNLPOperationGroup.DiscoverSolutionsNlpAsyncCollectionResultOfT(DiscoverySolutionNLPOperationGroupRestClient, DiscoveryNlpContent.ToRequestContent(content), context, "MockableSelfHelpTenantResource.DiscoverSolutionsNlp");
         }
 
         /// <summary>
@@ -166,7 +166,7 @@ namespace Azure.ResourceManager.SelfHelp.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new SolutionNlpMetadata0CollectionResultOfT(DiscoverySolutionNLPOperationGroupRestClient, DiscoveryNlpContent.ToRequestContent(content), context, "MockableSelfHelpTenantResource.DiscoverSolutionsNlp");
+            return new DiscoverySolutionNLPOperationGroup.DiscoverSolutionsNlpCollectionResultOfT(DiscoverySolutionNLPOperationGroupRestClient, DiscoveryNlpContent.ToRequestContent(content), context, "MockableSelfHelpTenantResource.DiscoverSolutionsNlp");
         }
 
         /// <summary>
@@ -196,7 +196,7 @@ namespace Azure.ResourceManager.SelfHelp.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new DiscoverySolutionDiscoverSolutionsAsyncCollectionResultOfT(DiscoverySolutionRestClient, filter, skiptoken, context, "MockableSelfHelpTenantResource.DiscoverSolutions");
+            return new DiscoverySolution.DiscoverSolutionsAsyncCollectionResultOfT(DiscoverySolutionRestClient, filter, skiptoken, context, "MockableSelfHelpTenantResource.DiscoverSolutions");
         }
 
         /// <summary>
@@ -226,7 +226,7 @@ namespace Azure.ResourceManager.SelfHelp.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new DiscoverySolutionDiscoverSolutionsCollectionResultOfT(DiscoverySolutionRestClient, filter, skiptoken, context, "MockableSelfHelpTenantResource.DiscoverSolutions");
+            return new DiscoverySolution.DiscoverSolutionsCollectionResultOfT(DiscoverySolutionRestClient, filter, skiptoken, context, "MockableSelfHelpTenantResource.DiscoverSolutions");
         }
     }
 }

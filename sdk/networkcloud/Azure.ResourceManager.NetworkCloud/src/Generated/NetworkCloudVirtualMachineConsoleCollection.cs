@@ -297,7 +297,7 @@ namespace Azure.ResourceManager.NetworkCloud
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkCloudVirtualMachineConsoleData, NetworkCloudVirtualMachineConsoleResource>(new NetworkCloudVirtualMachineConsoleDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<NetworkCloudVirtualMachineConsoleData, NetworkCloudVirtualMachineConsoleResource>(new Consoles.GetByVirtualMachineAsyncCollectionResultOfT(
                 _consolesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -335,7 +335,7 @@ namespace Azure.ResourceManager.NetworkCloud
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkCloudVirtualMachineConsoleData, NetworkCloudVirtualMachineConsoleResource>(new NetworkCloudVirtualMachineConsoleDataCollectionResultOfT(
+            return new PageableWrapper<NetworkCloudVirtualMachineConsoleData, NetworkCloudVirtualMachineConsoleResource>(new Consoles.GetByVirtualMachineCollectionResultOfT(
                 _consolesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
