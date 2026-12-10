@@ -1,6 +1,6 @@
 # Release History
 
-## 1.2.0-beta.9 (Unreleased)
+## 1.2.0-beta.9 (2026-12-10)
 
 ### Features Added
 
@@ -19,8 +19,6 @@
 - Changed `OnUploadFilters.ExcludeBlobsLargerThan` from `BinaryData` to `long?`.
 - Replaced `DefenderCspmAwsOfferingCiem.CiemDiscoveryCloudRoleArn` with `LogCollectionOidcCloudRoleArn` and `CloudTrailAuditLogIngestion`.
 - Updated preview model-factory signatures for the new pricing, storage-scanning, and AWS/GCP configuration fields. Existing custom compatibility overloads are retained.
-
-### Bugs Fixed
 
 ### Other Changes
 
