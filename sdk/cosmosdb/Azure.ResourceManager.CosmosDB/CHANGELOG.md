@@ -1,18 +1,17 @@
 # Release History
 
-## 1.6.0-beta.2 (2026-12-08)
+## 1.6.0 (2026-12-10)
 
 ### Features Added
 
 - Upgraded the default API version to `2026-07-15`.
 - Added `BackupRetentionLockExpiresOn` to account backup policies.
 - Added `IsPerPartitionAutomaticFailoverEnabled` to account data, create/update content, and patches.
+- Added `CosmosDBThroughputBucket` and `ThroughputBuckets` to throughput settings.
 
-### Breaking Changes
+### Other Changes
 
-- Removed preview-only APIs that are not available in API version `2026-07-15`, including Cassandra views and asynchronous commands/backups, chaos faults, copy and data transfer jobs, Cosmos DB graph resources, Garnet clusters, network security perimeter configurations, soft-deleted resources, throughput pools, fleet analytics, and partition merge/throughput redistribution operations.
-- Removed preview-only account capacity-mode, materialized-view, soft-delete, key-usage, and SQL container data-masking settings, and the `Continuous35Days` backup tier.
-- Replaced the preview `AccountKeyMetadata`-based model factory parameters with the flattened key-generation timestamp parameters.
+- Removed APIs introduced only in preview releases that are not available in the stable `2026-07-15` API version.
 
 ## 1.6.0-beta.1 (2026-09-22)
 
