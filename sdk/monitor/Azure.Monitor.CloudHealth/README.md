@@ -1,6 +1,6 @@
-# Azure Monitor Health Models client library for .NET
+# Azure Monitor health models data-plane client library for .NET
 
-The Azure Monitor Health Models data-plane client library lets .NET applications query health model status, inspect entity health and diagnoses, retrieve historical health data, and submit external health reports.
+The Azure Monitor health models data-plane client library lets .NET applications query health model status, inspect entity health and diagnoses, retrieve historical health data, and submit external health reports.
 
 ## Documentation
 
@@ -12,8 +12,6 @@ The Azure Monitor Health Models data-plane client library lets .NET applications
 | [Health models product documentation](https://learn.microsoft.com/azure/azure-monitor/health-models/overview) | Learn about health models, concepts, and configuration. |
 
 ## Available functions
-
-All nine operations are available directly on `CloudHealthDataPlaneClient`; no subclients are required.
 
 | Function | Description |
 | --- | --- |
@@ -29,22 +27,28 @@ All nine operations are available directly on `CloudHealthDataPlaneClient`; no s
 
 ## Getting started
 
+### Currently supported environments
+
+This library supports [.NET Standard 2.0](https://learn.microsoft.com/dotnet/standard/net-standard) and runtimes that implement it.
+
+See the [Azure SDK support policy](https://azure.github.io/azure-sdk/policies_support.html) for more details.
+
 ### Install the package
 
-The first preview of this package is not yet available on NuGet. To try the unreleased library, follow the repository's [build-from-source instructions](https://github.com/Azure/azure-sdk-for-net/blob/main/CONTRIBUTING.md) and add a project reference to `sdk/monitor/Azure.Monitor.CloudHealth/src/Azure.Monitor.CloudHealth.csproj` in your local checkout.
-
-Once a preview is published, install the client library and Azure Identity with [NuGet](https://www.nuget.org/):
+Install the client library for .NET and Azure Identity with [NuGet](https://www.nuget.org/) once a preview is published:
 
 ```dotnetcli
 dotnet add package Azure.Monitor.CloudHealth --prerelease
 dotnet add package Azure.Identity
 ```
 
+The first preview of this package is not yet available on NuGet. To try the unreleased library, follow the repository's [build-from-source instructions](https://github.com/Azure/azure-sdk-for-net/blob/main/CONTRIBUTING.md) and add a project reference to `sdk/monitor/Azure.Monitor.CloudHealth/src/Azure.Monitor.CloudHealth.csproj` in your local checkout.
+
 ### Prerequisites
 
-- An [Azure subscription](https://azure.microsoft.com/free/dotnet/) and a provisioned Azure Monitor Health Models resource.
-- The HTTPS data-plane endpoint assigned to your health model.
-- A [TokenCredential](https://learn.microsoft.com/dotnet/api/azure.core.tokencredential?view=azure-dotnet) implementation, such as `DefaultAzureCredential` from [Azure.Identity](https://www.nuget.org/packages/Azure.Identity), with Microsoft Entra authorization to access the health model's data plane.
+- An [Azure subscription](https://azure.microsoft.com/free/dotnet/) and an Azure Monitor health models resource provisioned in the Azure portal.
+- A Microsoft Entra credential, such as `DefaultAzureCredential` from the [Azure.Identity](https://www.nuget.org/packages/Azure.Identity) package.
+- The data-plane URL for your health model and Microsoft Entra authorization to access its data plane. Retrieve the URL as described in [Get the data-plane endpoint](#get-the-data-plane-endpoint).
 
 ### Get the data-plane endpoint
 
@@ -62,6 +66,7 @@ Import the namespaces used by the examples:
 
 ```csharp
 using System;
+using Azure;
 using Azure.Identity;
 using Azure.Monitor.CloudHealth;
 ```
@@ -73,31 +78,32 @@ var endpoint = new Uri("https://contoso-1f33ba.eastus.data.cloudhealth.azure.com
 var client = new CloudHealthDataPlaneClient(endpoint, new DefaultAzureCredential());
 ```
 
+For local development, sign in with the [Azure CLI](https://learn.microsoft.com/cli/azure/authenticate-azure-cli-interactively) using `az login`. `DefaultAzureCredential` can use that signed-in identity. Ensure the identity has the required data-plane permissions; subscription management permissions alone might not grant access. In Azure, prefer a managed identity with the appropriate permissions.
+
 ## Key concepts
 
-- **Data plane and control plane:** A health model and its entities are configured through the control plane before they can be queried. Submitting a health report does not create an entity.
-- **Health state:** `CloudHealthState` represents the service's health states. `HealthModelStatus` describes model existence and current health, not resource provisioning status.
-- **Diagnostic resource IDs:** Azure resource IDs in diagnosis results are exposed as `Azure.Core.ResourceIdentifier` values.
-- **Historical queries:** Time ranges use `DateTimeOffset`. Health analysis takes ISO 8601 lookback strings and returns typed durations. `ObjectiveResolvedOn` identifies when the entity configuration supplying the health objective was resolved; it is not the end of the analysis window.
+The Azure Monitor health models data plane provides health-model status, entity health and diagnosis queries, historical health data, and health-report ingestion. A health model and its entities are configured through the control plane before they can be queried; submitting a health report does not create an entity.
 
 ## Examples
 
-The examples follow the operation-group order in the [data-plane REST API reference](https://learn.microsoft.com/rest/api/health-models/data-plane/operation-groups) and use the `client` created in [Authenticate the client](#authenticate-the-client). They use asynchronous methods; synchronous counterparts are also available without the `Async` suffix. For synchronous collection queries, use `foreach` instead of `await foreach`.
+The examples below follow the operation-group and operation order in the [data-plane REST API reference](https://learn.microsoft.com/rest/api/health-models/data-plane/operation-groups). They cover every data-plane operation, all available directly on `CloudHealthDataPlaneClient` without subclients.
 
-Replace the example entity and signal names with values from your health model. The history examples query the last hour:
+The examples use the `client` created in [Authenticate the client](#authenticate-the-client). Reuse an authenticated client in your application. They use asynchronous methods; synchronous counterparts are also available without the `Async` suffix. For synchronous collection queries, use `foreach` instead of `await foreach`.
+
+Replace the example entity and signal names with values from your health model. Time ranges use `DateTimeOffset`, and the history examples query the last 24 hours:
 
 ```C# Snippet:CloudHealth_ExampleParameters
 string entityName = "frontend-web-app";
 string signalName = "request-latency-p95";
 DateTimeOffset endsOn = DateTimeOffset.UtcNow;
-DateTimeOffset startsOn = endsOn.AddHours(-1);
+DateTimeOffset startsOn = endsOn.AddDays(-1);
 ```
 
-Collection queries return `AsyncPageable<T>`. Iterating with `await foreach` automatically retrieves subsequent pages. The optional `maxPageSize` parameter requests a maximum number of items per page; it does not limit the total number of results.
+Collection queries return `AsyncPageable<T>`. Iterating with `await foreach` automatically retrieves subsequent pages, while `AsPages()` yields `Page<T>` objects. The optional `maxPageSize` parameter limits each service page, not the total number of results. See [Resume a paged query](#resume-a-paged-query) to continue from a saved continuation token.
 
 ### List data annotations
 
-Retrieve annotations recorded for an entity, newest first, with `GetDataAnnotationsAsync`. This corresponds to [Data Annotations - List](https://learn.microsoft.com/rest/api/health-models/data-plane/data-annotations/list).
+Retrieve annotations recorded for an entity, newest first, with `GetDataAnnotationsAsync`. This corresponds to [Data Annotations - List](https://learn.microsoft.com/rest/api/health-models/data-plane/data-annotations/list). Descriptions and additional details are optional.
 
 ```C# Snippet:CloudHealth_GetDataAnnotations
 await foreach (CloudHealthAnnotation annotation in client.GetDataAnnotationsAsync(
@@ -110,7 +116,7 @@ await foreach (CloudHealthAnnotation annotation in client.GetDataAnnotationsAsyn
 
 ### Get an entity diagnostic snapshot
 
-Use `GetEntityAsync` for [Entity - Get](https://learn.microsoft.com/rest/api/health-models/data-plane/entity/get) to retrieve the entity's health state, impact, and contributing inputs. Omit `timestamp` for the latest snapshot, or supply it to retrieve the entity at a point in time.
+Use `GetEntityAsync` for [Entity - Get](https://learn.microsoft.com/rest/api/health-models/data-plane/entity/get) to retrieve the entity's health state, impact, and contributing inputs. `CloudHealthState` represents the service's health states. Omit `timestamp` for the latest snapshot, or supply it to retrieve the entity at a point in time.
 
 ```C# Snippet:CloudHealth_GetEntity
 var snapshotResponse = await client.GetEntityAsync(entityName);
@@ -124,17 +130,19 @@ Console.WriteLine($"Dependency inputs: {snapshot.DependencyInputs.Count}");
 
 ### Diagnose an entity and its dependencies
 
-Use `GetEntityDiagnosisAsync` for [Entity - List Diagnosis](https://learn.microsoft.com/rest/api/health-models/data-plane/entity/list-diagnosis) to inspect the evidence explaining an entity's health. One bounded diagnosis can span multiple pages. `maxDepth` bounds dependency traversal across the entire diagnosis, not each page, and accepts values from 0 through 10.
+Use `GetEntityDiagnosisAsync` for [Entity - List Diagnosis](https://learn.microsoft.com/rest/api/health-models/data-plane/entity/list-diagnosis) to inspect the evidence explaining an entity's health. One bounded diagnosis can span multiple pages. `maxDepth: 1` bounds the entire diagnosis to the root and its immediate dependencies, not each page. An optional `timestamp` selects an earlier point in time.
 
 ```C# Snippet:CloudHealth_GetEntityDiagnosis
 await foreach (EntityDiagnosisFragment fragment in client.GetEntityDiagnosisAsync(
-    entityName, maxDepth: 3))
+    entityName, maxDepth: 1))
 {
     Console.WriteLine($"{fragment.EntityName}: {fragment.Evidence.HealthState}");
     Console.WriteLine($"Diagnosis outcome: {fragment.Evidence.Outcome}");
     Console.WriteLine($"Azure resource: {fragment.AzureResourceId}");
 }
 ```
+
+Azure resource IDs in diagnosis results are exposed as `Azure.Core.ResourceIdentifier` values.
 
 ### Analyze health over lookback windows
 
@@ -163,13 +171,13 @@ foreach (EntityHealthAnalysisResult window in analysisResponse.Value.Value)
 }
 ```
 
-In this preview, the input is a collection of strings such as `"PT1H"` and `"P1D"`, not `TimeSpan` values. The response's `Value` contains an `EntityHealthAnalysisQueryResult`, whose `Value` collection contains the individual windows.
+In this preview, the input is a collection of strings such as `"PT1H"` and `"P1D"`, not `TimeSpan` values. The response's `Value` contains an `EntityHealthAnalysisQueryResult`, whose `Value` collection contains one result per requested lookback, in the same order; it is not paged.
 
-`IsMet` is absent when the objective evaluation is not conclusive. Check `EvaluationStatus` rather than treating an absent result as success or failure.
+The optional `timestamp` selects the entity configuration used for the health objective, not the history window. `ObjectiveResolvedOn` identifies when that configuration was resolved; it is not the end of the analysis window. `IsMet` is absent when the objective evaluation is not conclusive. Check `EvaluationStatus` rather than treating an absent result as success or failure.
 
 ### List health state periods
 
-Retrieve the health-state periods active during the requested window with `GetHealthStateHistoryAsync`. This corresponds to [Entity Health State History - List](https://learn.microsoft.com/rest/api/health-models/data-plane/entity-health-state-history/list). An ongoing period can have no `EndsOn` value.
+Retrieve the health-state periods active during the requested window with `GetHealthStateHistoryAsync`. This corresponds to [Entity Health State History - List](https://learn.microsoft.com/rest/api/health-models/data-plane/entity-health-state-history/list). `startsOn` and `endsOn` in the request are UTC window bounds.
 
 ```C# Snippet:CloudHealth_GetHealthStateHistory
 await foreach (EntityHealthStatePeriod period in client.GetHealthStateHistoryAsync(
@@ -178,6 +186,8 @@ await foreach (EntityHealthStatePeriod period in client.GetHealthStateHistoryAsy
     Console.WriteLine($"{period.StartsOn:O} - {period.EndsOn:O}: {period.HealthState}");
 }
 ```
+
+A returned period's `StartsOn` can be absent when its true start is outside the observable history, and `EndsOn` is absent when that state is still active.
 
 ### List health state transitions
 
@@ -192,6 +202,8 @@ await foreach (HealthStateTransition transition in client.GetHealthStateTransiti
     Console.WriteLine($"Reason: {transition.Reason}");
 }
 ```
+
+Unlike health-state periods, each transition has an occurrence time, a previous state, and a new state. Its optional `Reason` is descriptive historical text, not the typed current-state reason on a diagnostic snapshot.
 
 ### Submit a health report
 
@@ -212,29 +224,66 @@ Console.WriteLine($"Report accepted: {ingestionResponse.Value.IsAccepted}");
 
 The submitted `CloudHealthState` is authoritative; the service does not recalculate it from `Value`. `IsAccepted` means the report is durably queued for asynchronous processing, not that health evaluation has finished. Query the signal history or entity snapshot later to observe the result.
 
+Use a dedicated test entity and external signal when trying ingestion: a later report for the same signal replaces its current observation.
+
 ### Check health model status
 
-Use `GetStatusAsync` for [Model - Status](https://learn.microsoft.com/rest/api/health-models/data-plane/model/status) to check whether the health model exists and identify its root entity. Use the returned `RootEntityName` directly rather than deriving it from the endpoint or resource name.
+Use `GetStatusAsync` for [Model - Status](https://learn.microsoft.com/rest/api/health-models/data-plane/model/status) to check whether the health model exists and identify its root entity. No entity name is required; use the returned `RootEntityName` directly rather than deriving it from the endpoint or resource name. `HealthModelStatus` describes model existence and current health, not resource provisioning status.
 
 ```C# Snippet:CloudHealth_GetStatus
 var statusResponse = await client.GetStatusAsync();
 HealthModelStatus status = statusResponse.Value;
 
 Console.WriteLine($"Health model exists: {status.HasHealthModel}");
-Console.WriteLine($"Root entity: {status.RootEntityName}");
-Console.WriteLine($"Health state: {status.HealthModelState}");
+if (status.HasHealthModel)
+{
+    Console.WriteLine($"Root entity: {status.RootEntityName}");
+    Console.WriteLine($"Health state: {status.HealthModelState}");
+}
 ```
 
 ### List signal history
 
-Retrieve recorded values and health states for an entity's signal, newest first, with `GetSignalHistoryAsync`. This corresponds to [Signal History - List](https://learn.microsoft.com/rest/api/health-models/data-plane/signal-history/list).
+Retrieve recorded values and health states for an entity's signal, newest first, with `GetSignalHistoryAsync`. This corresponds to [Signal History - List](https://learn.microsoft.com/rest/api/health-models/data-plane/signal-history/list). This example reads the results one page at a time.
 
 ```C# Snippet:CloudHealth_GetSignalHistory
-await foreach (SignalHistoryDataPoint point in client.GetSignalHistoryAsync(
-    entityName, signalName, startsOn: startsOn, endsOn: endsOn, maxPageSize: 100))
+await foreach (Page<SignalHistoryDataPoint> page in client.GetSignalHistoryAsync(
+    entityName, signalName, startsOn: startsOn, endsOn: endsOn, maxPageSize: 100).AsPages())
 {
-    Console.WriteLine($"{point.OccurredOn:O}: {point.HealthState}, value: {point.Value}");
-    Console.WriteLine($"Context: {point.AdditionalContext}");
+    Console.WriteLine($"Data points in this page: {page.Values.Count}");
+    foreach (SignalHistoryDataPoint point in page.Values)
+    {
+        Console.WriteLine($"{point.OccurredOn:O}: {point.HealthState}, value: {point.Value}");
+        Console.WriteLine($"Context: {point.AdditionalContext}");
+    }
+}
+```
+
+An empty history does not mean an accepted report was rejected; processing might still be in progress.
+
+### Resume a paged query
+
+Read one page of signal history, then resume at the next page without repeating the first. Keep the original endpoint, entity and signal names, and time window when resuming later. `Page<T>.ContinuationToken` is opaque: pass it unchanged to `AsPages(continuationToken)`. An absent token means there are no more pages; calling `AsPages()` without a token would start over.
+
+Set `maxPageSize` on `GetSignalHistoryAsync` to limit each service page, not the total number of items.
+
+```C# Snippet:CloudHealth_ResumeSignalHistory
+AsyncPageable<SignalHistoryDataPoint> history = client.GetSignalHistoryAsync(
+    entityName, signalName, startsOn: startsOn, endsOn: endsOn, maxPageSize: 100);
+
+await using var pages = history.AsPages().GetAsyncEnumerator();
+if (await pages.MoveNextAsync())
+{
+    Page<SignalHistoryDataPoint> firstPage = pages.Current;
+    Console.WriteLine($"Data points in first page: {firstPage.Values.Count}");
+    string continuationToken = firstPage.ContinuationToken;
+    if (!string.IsNullOrEmpty(continuationToken))
+    {
+        await foreach (Page<SignalHistoryDataPoint> page in history.AsPages(continuationToken))
+        {
+            Console.WriteLine($"Data points in next page: {page.Values.Count}");
+        }
+    }
 }
 ```
 
@@ -249,16 +298,21 @@ Service failures raise `Azure.RequestFailedException`. Inspect its `Status`, `Er
 | Health report ingestion returns HTTP 413 | Reduce the JSON request body to at most 32 KiB. |
 | The service returns HTTP 429 or 503 | The service can return a `Retry-After` header. Avoid tight retry loops and account for throttling or temporary unavailability. |
 
-For request diagnostics, see [Azure SDK for .NET logging](https://learn.microsoft.com/dotnet/azure/sdk/logging).
+### Logging
+
+Enabling logging may help uncover useful information about failures. Use `AzureEventSourceListener` to log HTTP requests and responses to the console:
+
+```C# Snippet:CloudHealth_Logging
+using var listener = Azure.Core.Diagnostics.AzureEventSourceListener.CreateConsoleLogger();
+```
+
+For more detailed instructions on how to enable logs, see [Azure SDK for .NET logging](https://learn.microsoft.com/dotnet/azure/sdk/logging).
 
 ## Next steps
 
-Explore the [health models documentation](https://learn.microsoft.com/azure/azure-monitor/health-models/overview) and the [data-plane REST API reference](https://learn.microsoft.com/rest/api/health-models/data-plane/operation-groups).
+- Explore the [runnable samples](tests/Samples/ReadmeSamples.cs) for health queries, paging, and reporting health observations.
+- Find the library's [source code](src) and [NuGet package](https://www.nuget.org/packages/Azure.Monitor.CloudHealth).
 
 ## Contributing
 
-This project welcomes contributions and suggestions. Most contributions require you to agree to a Contributor License Agreement (CLA) declaring that you have the right to, and actually do, grant us the rights to use your contribution. For details, visit <https://cla.microsoft.com>.
-
-When you submit a pull request, a CLA-bot will automatically determine whether you need to provide a CLA and decorate the PR appropriately (for example, label, comment). Follow the instructions provided by the bot. You'll only need to do this action once across all repositories using our CLA.
-
-This project has adopted the [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/). For more information, see the [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/) or contact [opencode@microsoft.com](mailto:opencode@microsoft.com) with any other questions or comments.
+If you'd like to contribute to this library, please read the [contributing guide](https://github.com/Azure/azure-sdk-for-net/blob/main/CONTRIBUTING.md) to learn more about how to build and test the code.

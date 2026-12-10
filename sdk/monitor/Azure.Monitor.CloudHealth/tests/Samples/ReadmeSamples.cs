@@ -159,7 +159,7 @@ namespace Azure.Monitor.CloudHealth.Tests.Samples
             string entityName = "frontend-web-app";
             string signalName = "request-latency-p95";
             DateTimeOffset endsOn = DateTimeOffset.UtcNow;
-            DateTimeOffset startsOn = endsOn.AddHours(-1);
+            DateTimeOffset startsOn = endsOn.AddDays(-1);
             #endregion
 
             #region Snippet:CloudHealth_GetDataAnnotations
@@ -183,7 +183,7 @@ namespace Azure.Monitor.CloudHealth.Tests.Samples
 
             #region Snippet:CloudHealth_GetEntityDiagnosis
             await foreach (EntityDiagnosisFragment fragment in client.GetEntityDiagnosisAsync(
-                entityName, maxDepth: 3))
+                entityName, maxDepth: 1))
             {
                 Console.WriteLine($"{fragment.EntityName}: {fragment.Evidence.HealthState}");
                 Console.WriteLine($"Diagnosis outcome: {fragment.Evidence.Outcome}");
@@ -250,16 +250,23 @@ namespace Azure.Monitor.CloudHealth.Tests.Samples
             HealthModelStatus status = statusResponse.Value;
 
             Console.WriteLine($"Health model exists: {status.HasHealthModel}");
-            Console.WriteLine($"Root entity: {status.RootEntityName}");
-            Console.WriteLine($"Health state: {status.HealthModelState}");
+            if (status.HasHealthModel)
+            {
+                Console.WriteLine($"Root entity: {status.RootEntityName}");
+                Console.WriteLine($"Health state: {status.HealthModelState}");
+            }
             #endregion
 
             #region Snippet:CloudHealth_GetSignalHistory
-            await foreach (SignalHistoryDataPoint point in client.GetSignalHistoryAsync(
-                entityName, signalName, startsOn: startsOn, endsOn: endsOn, maxPageSize: 100))
+            await foreach (Page<SignalHistoryDataPoint> page in client.GetSignalHistoryAsync(
+                entityName, signalName, startsOn: startsOn, endsOn: endsOn, maxPageSize: 100).AsPages())
             {
-                Console.WriteLine($"{point.OccurredOn:O}: {point.HealthState}, value: {point.Value}");
-                Console.WriteLine($"Context: {point.AdditionalContext}");
+                Console.WriteLine($"Data points in this page: {page.Values.Count}");
+                foreach (SignalHistoryDataPoint point in page.Values)
+                {
+                    Console.WriteLine($"{point.OccurredOn:O}: {point.HealthState}, value: {point.Value}");
+                    Console.WriteLine($"Context: {point.AdditionalContext}");
+                }
             }
             #endregion
 
@@ -290,6 +297,77 @@ namespace Azure.Monitor.CloudHealth.Tests.Samples
             Assert.That(Uri.UnescapeDataString(transport.Requests[4].Uri.ToUri().Query),
                 Does.Contain("lookbacks=PT1H,P1D"));
             Assert.That(transport.Requests[7].Method, Is.EqualTo(RequestMethod.Post));
+
+            #region Snippet:CloudHealth_Logging
+            using var listener = Azure.Core.Diagnostics.AzureEventSourceListener.CreateConsoleLogger();
+            #endregion
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public async Task ResumeSignalHistory(bool hasContinuationToken)
+        {
+            var endpoint = new Uri("https://contoso-1f33ba.eastus.data.cloudhealth.azure.com");
+            string nextLink = hasContinuationToken
+                ? "\"https://contoso-1f33ba.eastus.data.cloudhealth.azure.com/api/entities/frontend-web-app/signals/request-latency-p95/history?api-version=2026-10-01-preview&nextMarker=page2\""
+                : "null";
+            var transport = new MockTransport(
+                CreateResponse($$"""
+                    {
+                      "value": [
+                        {
+                          "occurredAt": "2026-06-05T12:00:00Z",
+                          "value": 180.5,
+                          "healthState": "Healthy"
+                        }
+                      ],
+                      "nextLink": {{nextLink}}
+                    }
+                    """),
+                CreateResponse("""
+                    {
+                      "value": [
+                        {
+                          "occurredAt": "2026-06-05T11:30:00Z",
+                          "value": 250,
+                          "healthState": "Healthy"
+                        }
+                      ]
+                    }
+                    """));
+            var client = new CloudHealthDataPlaneClient(endpoint, new MockCredential(),
+                new CloudHealthDataPlaneClientOptions { Transport = transport });
+
+            string entityName = "frontend-web-app";
+            string signalName = "request-latency-p95";
+            DateTimeOffset endsOn = DateTimeOffset.UtcNow;
+            DateTimeOffset startsOn = endsOn.AddDays(-1);
+
+            #region Snippet:CloudHealth_ResumeSignalHistory
+            AsyncPageable<SignalHistoryDataPoint> history = client.GetSignalHistoryAsync(
+                entityName, signalName, startsOn: startsOn, endsOn: endsOn, maxPageSize: 100);
+
+            await using var pages = history.AsPages().GetAsyncEnumerator();
+            if (await pages.MoveNextAsync())
+            {
+                Page<SignalHistoryDataPoint> firstPage = pages.Current;
+                Console.WriteLine($"Data points in first page: {firstPage.Values.Count}");
+                string continuationToken = firstPage.ContinuationToken;
+                if (!string.IsNullOrEmpty(continuationToken))
+                {
+                    await foreach (Page<SignalHistoryDataPoint> page in history.AsPages(continuationToken))
+                    {
+                        Console.WriteLine($"Data points in next page: {page.Values.Count}");
+                    }
+                }
+            }
+            #endregion
+
+            Assert.That(transport.Requests, Has.Count.EqualTo(hasContinuationToken ? 2 : 1));
+            if (hasContinuationToken)
+            {
+                Assert.That(transport.Requests[1].Uri.ToUri().Query, Does.Contain("nextMarker=page2"));
+            }
         }
 
         private static MockResponse CreateResponse(string json) =>
