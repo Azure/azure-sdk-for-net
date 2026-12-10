@@ -16,6 +16,9 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
     /// <summary> Compute role. </summary>
     public partial class EdgeIotRole : DataBoxEdgeRoleData
     {
+        private IoTRoleProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="EdgeIotRole"/>. </summary>
         public EdgeIotRole() : base(DataBoxEdgeRoleType.IoT)
         {
@@ -35,7 +38,22 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
         }
 
         /// <summary> Properties specific to IoT role. </summary>
-        internal IoTRoleProperties Properties { get; set; }
+        internal IoTRoleProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.ShareMappings is not null && Optional.IsCollectionDefined(_flattenedProperties.ShareMappings))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Host OS supported by the IoT role. </summary>
         public DataBoxEdgeOSPlatformType? HostPlatform
@@ -46,6 +64,10 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new IoTRoleProperties();
@@ -63,6 +85,10 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new IoTRoleProperties();
@@ -80,6 +106,10 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new IoTRoleProperties();
@@ -93,11 +123,8 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new IoTRoleProperties();
-                }
-                return Properties.ShareMappings;
+                _flattenedProperties ??= new IoTRoleProperties();
+                return _flattenedProperties.ShareMappings;
             }
         }
 
@@ -110,6 +137,10 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new IoTRoleProperties();
@@ -136,6 +167,10 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new IoTRoleProperties();
@@ -153,6 +188,10 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new IoTRoleProperties();

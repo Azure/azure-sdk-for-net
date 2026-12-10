@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ScalingPlanPersonalSchedulePatchProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ScalingPlanPersonalSchedulePatch"/>. </summary>
         public ScalingPlanPersonalSchedulePatch()
@@ -33,7 +35,22 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
 
         /// <summary> Detailed properties for ScalingPlanPersonalSchedule. </summary>
         [WirePath("properties")]
-        internal ScalingPlanPersonalSchedulePatchProperties Properties { get; set; }
+        internal ScalingPlanPersonalSchedulePatchProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.DaysOfWeek is not null && Optional.IsCollectionDefined(_flattenedProperties.DaysOfWeek))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Set of days of the week on which this schedule is active. </summary>
         [WirePath("properties.daysOfWeek")]
@@ -41,11 +58,8 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ScalingPlanPersonalSchedulePatchProperties();
-                }
-                return Properties.DaysOfWeek;
+                _flattenedProperties ??= new ScalingPlanPersonalSchedulePatchProperties();
+                return _flattenedProperties.DaysOfWeek;
             }
         }
 
@@ -59,6 +73,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPersonalSchedulePatchProperties();
@@ -77,6 +95,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPersonalSchedulePatchProperties();
@@ -95,6 +117,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPersonalSchedulePatchProperties();
@@ -113,6 +139,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPersonalSchedulePatchProperties();
@@ -131,6 +161,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPersonalSchedulePatchProperties();
@@ -149,6 +183,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPersonalSchedulePatchProperties();
@@ -167,6 +205,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPersonalSchedulePatchProperties();
@@ -185,6 +227,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPersonalSchedulePatchProperties();
@@ -203,6 +249,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPersonalSchedulePatchProperties();
@@ -221,6 +271,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPersonalSchedulePatchProperties();
@@ -239,6 +293,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPersonalSchedulePatchProperties();
@@ -257,6 +315,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPersonalSchedulePatchProperties();
@@ -275,6 +337,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPersonalSchedulePatchProperties();
@@ -293,6 +359,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPersonalSchedulePatchProperties();
@@ -311,6 +381,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPersonalSchedulePatchProperties();
@@ -329,6 +403,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPersonalSchedulePatchProperties();
@@ -347,6 +425,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPersonalSchedulePatchProperties();
@@ -365,6 +447,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPersonalSchedulePatchProperties();
@@ -383,6 +469,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPersonalSchedulePatchProperties();
@@ -401,6 +491,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPersonalSchedulePatchProperties();
@@ -419,6 +513,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPersonalSchedulePatchProperties();
@@ -437,6 +535,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPersonalSchedulePatchProperties();
@@ -455,6 +557,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPersonalSchedulePatchProperties();
@@ -473,6 +579,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPersonalSchedulePatchProperties();
@@ -491,6 +601,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPersonalSchedulePatchProperties();

@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.DeviceRegistry;
 
 namespace Azure.ResourceManager.DeviceRegistry.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private Messaging _flattenedMessaging;
+        private bool _hasFlattenedMessaging;
 
         /// <summary> Initializes a new instance of <see cref="NamespaceUpdateProperties"/>. </summary>
         public NamespaceUpdateProperties()
@@ -31,18 +34,30 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         }
 
         /// <summary> Assigned and unassigned messaging endpoints. </summary>
-        internal Messaging Messaging { get; set; }
+        internal Messaging Messaging
+        {
+            get
+            {
+                if (_hasFlattenedMessaging || _flattenedMessaging is not null && _flattenedMessaging.Endpoints is not null && Optional.IsCollectionDefined(_flattenedMessaging.Endpoints))
+                {
+                    return _flattenedMessaging;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedMessaging = value;
+                _hasFlattenedMessaging = value is not null;
+            }
+        }
 
         /// <summary> Dictionary of messaging endpoints. </summary>
         public IDictionary<string, MessagingEndpoint> MessagingEndpoints
         {
             get
             {
-                if (Messaging is null)
-                {
-                    Messaging = new Messaging();
-                }
-                return Messaging.Endpoints;
+                _flattenedMessaging ??= new Messaging();
+                return _flattenedMessaging.Endpoints;
             }
         }
     }

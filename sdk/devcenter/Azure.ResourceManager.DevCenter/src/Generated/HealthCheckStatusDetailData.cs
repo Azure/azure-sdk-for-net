@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.DevCenter
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private HealthCheckStatusDetailsProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="HealthCheckStatusDetailData"/>. </summary>
         public HealthCheckStatusDetailData()
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.DevCenter
         }
 
         /// <summary> Health check status details properties. </summary>
-        internal HealthCheckStatusDetailsProperties Properties { get; set; }
+        internal HealthCheckStatusDetailsProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.HealthChecks is not null && Optional.IsCollectionDefined(_flattenedProperties.HealthChecks))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Start time of last execution of the health checks. </summary>
         public DateTimeOffset? StartOn
@@ -63,11 +80,8 @@ namespace Azure.ResourceManager.DevCenter
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new HealthCheckStatusDetailsProperties();
-                }
-                return Properties.HealthChecks;
+                _flattenedProperties ??= new HealthCheckStatusDetailsProperties();
+                return _flattenedProperties.HealthChecks;
             }
         }
     }

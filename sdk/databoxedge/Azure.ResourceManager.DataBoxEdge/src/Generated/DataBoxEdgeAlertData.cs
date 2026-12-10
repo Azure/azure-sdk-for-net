@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.DataBoxEdge
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AlertProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="DataBoxEdgeAlertData"/>. </summary>
         public DataBoxEdgeAlertData()
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.DataBoxEdge
         }
 
         /// <summary> Properties of alert. </summary>
-        internal AlertProperties Properties { get; }
+        internal AlertProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.DetailedInformation is not null && Optional.IsCollectionDefined(_flattenedProperties.DetailedInformation))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Alert title. </summary>
         public string Title
@@ -99,7 +116,8 @@ namespace Azure.ResourceManager.DataBoxEdge
         {
             get
             {
-                return Properties is null ? default : Properties.DetailedInformation;
+                _flattenedProperties ??= new AlertProperties();
+                return _flattenedProperties.DetailedInformation;
             }
         }
     }

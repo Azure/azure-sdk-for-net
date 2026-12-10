@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.DesktopVirtualization
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private SessionHostProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="SessionHostData"/>. </summary>
         public SessionHostData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.DesktopVirtualization
 
         /// <summary> Detailed properties for SessionHost. </summary>
         [WirePath("properties")]
-        internal SessionHostProperties Properties { get; set; }
+        internal SessionHostProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.SessionHostHealthCheckResults is not null && Optional.IsCollectionDefined(_flattenedProperties.SessionHostHealthCheckResults))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Number of active sessions on SessionHost. </summary>
         [WirePath("properties.activeSessions")]
@@ -91,6 +108,10 @@ namespace Azure.ResourceManager.DesktopVirtualization
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SessionHostProperties();
@@ -129,6 +150,10 @@ namespace Azure.ResourceManager.DesktopVirtualization
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SessionHostProperties();
@@ -147,6 +172,10 @@ namespace Azure.ResourceManager.DesktopVirtualization
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SessionHostProperties();
@@ -201,11 +230,8 @@ namespace Azure.ResourceManager.DesktopVirtualization
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SessionHostProperties();
-                }
-                return Properties.SessionHostHealthCheckResults;
+                _flattenedProperties ??= new SessionHostProperties();
+                return _flattenedProperties.SessionHostHealthCheckResults;
             }
         }
     }

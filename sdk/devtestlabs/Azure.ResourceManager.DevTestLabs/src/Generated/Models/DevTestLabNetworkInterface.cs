@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.DevTestLabs;
 
 namespace Azure.ResourceManager.DevTestLabs.Models
 {
@@ -16,6 +17,8 @@ namespace Azure.ResourceManager.DevTestLabs.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private SharedPublicIPAddressConfiguration _flattenedSharedPublicIPAddressConfiguration;
+        private bool _hasFlattenedSharedPublicIPAddressConfiguration;
 
         /// <summary> Initializes a new instance of <see cref="DevTestLabNetworkInterface"/>. </summary>
         public DevTestLabNetworkInterface()
@@ -72,18 +75,30 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         public string SshAuthority { get; set; }
 
         /// <summary> The configuration for sharing a public IP address across multiple virtual machines. </summary>
-        internal SharedPublicIPAddressConfiguration SharedPublicIPAddressConfiguration { get; set; }
+        internal SharedPublicIPAddressConfiguration SharedPublicIPAddressConfiguration
+        {
+            get
+            {
+                if (_hasFlattenedSharedPublicIPAddressConfiguration || _flattenedSharedPublicIPAddressConfiguration is not null && _flattenedSharedPublicIPAddressConfiguration.InboundNatRules is not null && Optional.IsCollectionDefined(_flattenedSharedPublicIPAddressConfiguration.InboundNatRules))
+                {
+                    return _flattenedSharedPublicIPAddressConfiguration;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedSharedPublicIPAddressConfiguration = value;
+                _hasFlattenedSharedPublicIPAddressConfiguration = value is not null;
+            }
+        }
 
         /// <summary> The incoming NAT rules. </summary>
         public IList<DevTestLabInboundNatRule> SharedPublicIPAddressInboundNatRules
         {
             get
             {
-                if (SharedPublicIPAddressConfiguration is null)
-                {
-                    SharedPublicIPAddressConfiguration = new SharedPublicIPAddressConfiguration();
-                }
-                return SharedPublicIPAddressConfiguration.InboundNatRules;
+                _flattenedSharedPublicIPAddressConfiguration ??= new SharedPublicIPAddressConfiguration();
+                return _flattenedSharedPublicIPAddressConfiguration.InboundNatRules;
             }
         }
     }

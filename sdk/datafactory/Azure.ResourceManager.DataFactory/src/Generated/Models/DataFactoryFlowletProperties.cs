@@ -7,12 +7,16 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.DataFactory;
 
 namespace Azure.ResourceManager.DataFactory.Models
 {
     /// <summary> Data flow flowlet. </summary>
     public partial class DataFactoryFlowletProperties : DataFactoryDataFlowProperties
     {
+        private FlowletTypeProperties _flattenedTypeProperties;
+        private bool _hasFlattenedTypeProperties;
+
         /// <summary> Initializes a new instance of <see cref="DataFactoryFlowletProperties"/>. </summary>
         public DataFactoryFlowletProperties() : base("Flowlet")
         {
@@ -31,18 +35,30 @@ namespace Azure.ResourceManager.DataFactory.Models
         }
 
         /// <summary> Flowlet type properties. </summary>
-        internal FlowletTypeProperties TypeProperties { get; set; }
+        internal FlowletTypeProperties TypeProperties
+        {
+            get
+            {
+                if (_hasFlattenedTypeProperties || _flattenedTypeProperties is not null && (_flattenedTypeProperties.Sources is not null && Optional.IsCollectionDefined(_flattenedTypeProperties.Sources) || _flattenedTypeProperties.Sinks is not null && Optional.IsCollectionDefined(_flattenedTypeProperties.Sinks) || _flattenedTypeProperties.Transformations is not null && Optional.IsCollectionDefined(_flattenedTypeProperties.Transformations) || _flattenedTypeProperties.ScriptLines is not null && Optional.IsCollectionDefined(_flattenedTypeProperties.ScriptLines)))
+                {
+                    return _flattenedTypeProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedTypeProperties = value;
+                _hasFlattenedTypeProperties = value is not null;
+            }
+        }
 
         /// <summary> List of sources in Flowlet. </summary>
         public IList<DataFlowSource> Sources
         {
             get
             {
-                if (TypeProperties is null)
-                {
-                    TypeProperties = new FlowletTypeProperties();
-                }
-                return TypeProperties.Sources;
+                _flattenedTypeProperties ??= new FlowletTypeProperties();
+                return _flattenedTypeProperties.Sources;
             }
         }
 
@@ -51,11 +67,8 @@ namespace Azure.ResourceManager.DataFactory.Models
         {
             get
             {
-                if (TypeProperties is null)
-                {
-                    TypeProperties = new FlowletTypeProperties();
-                }
-                return TypeProperties.Sinks;
+                _flattenedTypeProperties ??= new FlowletTypeProperties();
+                return _flattenedTypeProperties.Sinks;
             }
         }
 
@@ -64,11 +77,8 @@ namespace Azure.ResourceManager.DataFactory.Models
         {
             get
             {
-                if (TypeProperties is null)
-                {
-                    TypeProperties = new FlowletTypeProperties();
-                }
-                return TypeProperties.Transformations;
+                _flattenedTypeProperties ??= new FlowletTypeProperties();
+                return _flattenedTypeProperties.Transformations;
             }
         }
 
@@ -81,6 +91,10 @@ namespace Azure.ResourceManager.DataFactory.Models
             }
             set
             {
+                if (!_hasFlattenedTypeProperties && _flattenedTypeProperties is not null)
+                {
+                    _hasFlattenedTypeProperties = true;
+                }
                 if (TypeProperties is null)
                 {
                     TypeProperties = new FlowletTypeProperties();
@@ -94,11 +108,8 @@ namespace Azure.ResourceManager.DataFactory.Models
         {
             get
             {
-                if (TypeProperties is null)
-                {
-                    TypeProperties = new FlowletTypeProperties();
-                }
-                return TypeProperties.ScriptLines;
+                _flattenedTypeProperties ??= new FlowletTypeProperties();
+                return _flattenedTypeProperties.ScriptLines;
             }
         }
     }

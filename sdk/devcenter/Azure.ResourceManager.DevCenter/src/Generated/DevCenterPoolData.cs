@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.DevCenter
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private PoolProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="DevCenterPoolData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.DevCenter
         }
 
         /// <summary> Pool properties. </summary>
-        internal PoolProperties Properties { get; set; }
+        internal PoolProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.ManagedVirtualNetworkRegions is not null && Optional.IsCollectionDefined(_flattenedProperties.ManagedVirtualNetworkRegions) || _flattenedProperties.HealthStatusDetails is not null && Optional.IsCollectionDefined(_flattenedProperties.HealthStatusDetails)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Indicates if the pool is created from an existing Dev Box Definition or if one is provided directly. </summary>
         public DevCenterPoolDevBoxDefinitionType? DevBoxDefinitionType
@@ -52,6 +69,10 @@ namespace Azure.ResourceManager.DevCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PoolProperties();
@@ -69,6 +90,10 @@ namespace Azure.ResourceManager.DevCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PoolProperties();
@@ -86,6 +111,10 @@ namespace Azure.ResourceManager.DevCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PoolProperties();
@@ -103,6 +132,10 @@ namespace Azure.ResourceManager.DevCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PoolProperties();
@@ -120,6 +153,10 @@ namespace Azure.ResourceManager.DevCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PoolProperties();
@@ -137,6 +174,10 @@ namespace Azure.ResourceManager.DevCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PoolProperties();
@@ -154,6 +195,10 @@ namespace Azure.ResourceManager.DevCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PoolProperties();
@@ -171,6 +216,10 @@ namespace Azure.ResourceManager.DevCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PoolProperties();
@@ -188,6 +237,10 @@ namespace Azure.ResourceManager.DevCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PoolProperties();
@@ -205,6 +258,10 @@ namespace Azure.ResourceManager.DevCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PoolProperties();
@@ -222,6 +279,10 @@ namespace Azure.ResourceManager.DevCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PoolProperties();
@@ -235,11 +296,8 @@ namespace Azure.ResourceManager.DevCenter
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PoolProperties();
-                }
-                return Properties.ManagedVirtualNetworkRegions;
+                _flattenedProperties ??= new PoolProperties();
+                return _flattenedProperties.ManagedVirtualNetworkRegions;
             }
         }
 
@@ -252,6 +310,10 @@ namespace Azure.ResourceManager.DevCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PoolProperties();
@@ -269,6 +331,10 @@ namespace Azure.ResourceManager.DevCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new PoolProperties();
@@ -291,11 +357,8 @@ namespace Azure.ResourceManager.DevCenter
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PoolProperties();
-                }
-                return Properties.HealthStatusDetails;
+                _flattenedProperties ??= new PoolProperties();
+                return _flattenedProperties.HealthStatusDetails;
             }
         }
 

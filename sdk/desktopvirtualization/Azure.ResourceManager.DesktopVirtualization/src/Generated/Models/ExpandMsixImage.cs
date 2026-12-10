@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ExpandMsixImageProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ExpandMsixImage"/>. </summary>
         public ExpandMsixImage()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
 
         /// <summary> Detailed properties for ExpandMsixImage. </summary>
         [WirePath("properties")]
-        internal ExpandMsixImageProperties Properties { get; set; }
+        internal ExpandMsixImageProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.PackageDependencies is not null && Optional.IsCollectionDefined(_flattenedProperties.PackageDependencies) || _flattenedProperties.PackageApplications is not null && Optional.IsCollectionDefined(_flattenedProperties.PackageApplications)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Alias of MSIX Package. </summary>
         [WirePath("properties.packageAlias")]
@@ -51,6 +68,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExpandMsixImageProperties();
@@ -69,6 +90,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExpandMsixImageProperties();
@@ -87,6 +112,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExpandMsixImageProperties();
@@ -105,6 +134,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExpandMsixImageProperties();
@@ -123,6 +156,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExpandMsixImageProperties();
@@ -141,6 +178,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExpandMsixImageProperties();
@@ -159,6 +200,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExpandMsixImageProperties();
@@ -177,6 +222,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExpandMsixImageProperties();
@@ -195,6 +244,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExpandMsixImageProperties();
@@ -213,6 +266,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExpandMsixImageProperties();
@@ -231,6 +288,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExpandMsixImageProperties();
@@ -245,11 +306,8 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ExpandMsixImageProperties();
-                }
-                return Properties.PackageApplications;
+                _flattenedProperties ??= new ExpandMsixImageProperties();
+                return _flattenedProperties.PackageApplications;
             }
         }
 
@@ -263,6 +321,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExpandMsixImageProperties();
@@ -281,6 +343,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ExpandMsixImageProperties();

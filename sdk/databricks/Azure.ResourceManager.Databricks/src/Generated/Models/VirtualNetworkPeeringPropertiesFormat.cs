@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.Databricks;
 
 namespace Azure.ResourceManager.Databricks.Models
 {
@@ -16,6 +17,10 @@ namespace Azure.ResourceManager.Databricks.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private AddressSpace _flattenedDatabricksAddressSpace;
+        private bool _hasFlattenedDatabricksAddressSpace;
+        private AddressSpace _flattenedRemoteAddressSpace;
+        private bool _hasFlattenedRemoteAddressSpace;
 
         /// <summary> Initializes a new instance of <see cref="VirtualNetworkPeeringPropertiesFormat"/>. </summary>
         public VirtualNetworkPeeringPropertiesFormat()
@@ -66,13 +71,43 @@ namespace Azure.ResourceManager.Databricks.Models
         internal VirtualNetworkPeeringPropertiesFormatDatabricksVirtualNetwork DatabricksVirtualNetwork { get; set; }
 
         /// <summary> The reference to the databricks virtual network address space. </summary>
-        internal AddressSpace DatabricksAddressSpace { get; set; }
+        internal AddressSpace DatabricksAddressSpace
+        {
+            get
+            {
+                if (_hasFlattenedDatabricksAddressSpace || _flattenedDatabricksAddressSpace is not null && _flattenedDatabricksAddressSpace.AddressPrefixes is not null && Optional.IsCollectionDefined(_flattenedDatabricksAddressSpace.AddressPrefixes))
+                {
+                    return _flattenedDatabricksAddressSpace;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedDatabricksAddressSpace = value;
+                _hasFlattenedDatabricksAddressSpace = value is not null;
+            }
+        }
 
         /// <summary> The remote virtual network should be in the same region. See here to learn more (https://docs.microsoft.com/en-us/azure/databricks/administration-guide/cloud-configurations/azure/vnet-peering). </summary>
         internal VirtualNetworkPeeringPropertiesFormatRemoteVirtualNetwork RemoteVirtualNetwork { get; set; }
 
         /// <summary> The reference to the remote virtual network address space. </summary>
-        internal AddressSpace RemoteAddressSpace { get; set; }
+        internal AddressSpace RemoteAddressSpace
+        {
+            get
+            {
+                if (_hasFlattenedRemoteAddressSpace || _flattenedRemoteAddressSpace is not null && _flattenedRemoteAddressSpace.AddressPrefixes is not null && Optional.IsCollectionDefined(_flattenedRemoteAddressSpace.AddressPrefixes))
+                {
+                    return _flattenedRemoteAddressSpace;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedRemoteAddressSpace = value;
+                _hasFlattenedRemoteAddressSpace = value is not null;
+            }
+        }
 
         /// <summary> The status of the virtual network peering. </summary>
         public DatabricksVirtualNetworkPeeringState? PeeringState { get; }
@@ -102,11 +137,8 @@ namespace Azure.ResourceManager.Databricks.Models
         {
             get
             {
-                if (DatabricksAddressSpace is null)
-                {
-                    DatabricksAddressSpace = new AddressSpace();
-                }
-                return DatabricksAddressSpace.AddressPrefixes;
+                _flattenedDatabricksAddressSpace ??= new AddressSpace();
+                return _flattenedDatabricksAddressSpace.AddressPrefixes;
             }
         }
 
@@ -132,11 +164,8 @@ namespace Azure.ResourceManager.Databricks.Models
         {
             get
             {
-                if (RemoteAddressSpace is null)
-                {
-                    RemoteAddressSpace = new AddressSpace();
-                }
-                return RemoteAddressSpace.AddressPrefixes;
+                _flattenedRemoteAddressSpace ??= new AddressSpace();
+                return _flattenedRemoteAddressSpace.AddressPrefixes;
             }
         }
     }

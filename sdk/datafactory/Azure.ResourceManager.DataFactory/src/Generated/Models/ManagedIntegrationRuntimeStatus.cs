@@ -32,7 +32,7 @@ namespace Azure.ResourceManager.DataFactory.Models
         }
 
         /// <summary> Managed integration runtime status type properties. </summary>
-        internal ManagedIntegrationRuntimeStatusTypeProperties TypeProperties { get; }
+        internal ManagedIntegrationRuntimeStatusTypeProperties TypeProperties { get; } = new ManagedIntegrationRuntimeStatusTypeProperties();
 
         /// <summary> The time at which the integration runtime was created, in ISO8601 format. </summary>
         public DateTimeOffset? CreatedOn

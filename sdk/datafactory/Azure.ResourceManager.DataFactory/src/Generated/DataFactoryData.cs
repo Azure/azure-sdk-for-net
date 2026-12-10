@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.DataFactory
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private FactoryProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="DataFactoryData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -47,7 +49,22 @@ namespace Azure.ResourceManager.DataFactory
         }
 
         /// <summary> Properties of the factory. </summary>
-        internal FactoryProperties Properties { get; set; }
+        internal FactoryProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.GlobalParameters is not null && Optional.IsCollectionDefined(_flattenedProperties.GlobalParameters))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Managed service identity of the factory. </summary>
         public ManagedServiceIdentity Identity { get; set; }
@@ -91,6 +108,10 @@ namespace Azure.ResourceManager.DataFactory
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FactoryProperties();
@@ -104,11 +125,8 @@ namespace Azure.ResourceManager.DataFactory
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new FactoryProperties();
-                }
-                return Properties.GlobalParameters;
+                _flattenedProperties ??= new FactoryProperties();
+                return _flattenedProperties.GlobalParameters;
             }
         }
 
@@ -121,6 +139,10 @@ namespace Azure.ResourceManager.DataFactory
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FactoryProperties();
@@ -138,6 +160,10 @@ namespace Azure.ResourceManager.DataFactory
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FactoryProperties();
@@ -155,6 +181,10 @@ namespace Azure.ResourceManager.DataFactory
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new FactoryProperties();

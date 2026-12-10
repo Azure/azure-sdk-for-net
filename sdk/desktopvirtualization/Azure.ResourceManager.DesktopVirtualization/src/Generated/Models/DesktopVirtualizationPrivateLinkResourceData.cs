@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DesktopVirtualizationPrivateLinkResourceProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="DesktopVirtualizationPrivateLinkResourceData"/>. </summary>
         public DesktopVirtualizationPrivateLinkResourceData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
 
         /// <summary> Resource properties. </summary>
         [WirePath("properties")]
-        internal DesktopVirtualizationPrivateLinkResourceProperties Properties { get; set; }
+        internal DesktopVirtualizationPrivateLinkResourceProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.RequiredMembers is not null && Optional.IsCollectionDefined(_flattenedProperties.RequiredMembers) || _flattenedProperties.RequiredZoneNames is not null && Optional.IsCollectionDefined(_flattenedProperties.RequiredZoneNames)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The private link resource group id. </summary>
         [WirePath("properties.groupId")]
@@ -57,11 +74,8 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DesktopVirtualizationPrivateLinkResourceProperties();
-                }
-                return Properties.RequiredMembers;
+                _flattenedProperties ??= new DesktopVirtualizationPrivateLinkResourceProperties();
+                return _flattenedProperties.RequiredMembers;
             }
         }
 
@@ -71,11 +85,8 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DesktopVirtualizationPrivateLinkResourceProperties();
-                }
-                return Properties.RequiredZoneNames;
+                _flattenedProperties ??= new DesktopVirtualizationPrivateLinkResourceProperties();
+                return _flattenedProperties.RequiredZoneNames;
             }
         }
     }

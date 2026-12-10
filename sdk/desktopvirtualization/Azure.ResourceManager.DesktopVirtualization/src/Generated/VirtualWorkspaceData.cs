@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.DesktopVirtualization
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private WorkspaceProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="VirtualWorkspaceData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -55,7 +57,22 @@ namespace Azure.ResourceManager.DesktopVirtualization
 
         /// <summary> Detailed properties for Workspace. </summary>
         [WirePath("properties")]
-        internal WorkspaceProperties Properties { get; set; }
+        internal WorkspaceProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.ApplicationGroupReferences is not null && Optional.IsCollectionDefined(_flattenedProperties.ApplicationGroupReferences) || _flattenedProperties.PrivateEndpointConnections is not null && Optional.IsCollectionDefined(_flattenedProperties.PrivateEndpointConnections)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The managed service identities assigned to this resource. </summary>
         [WirePath("identity")]
@@ -101,6 +118,10 @@ namespace Azure.ResourceManager.DesktopVirtualization
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkspaceProperties();
@@ -119,6 +140,10 @@ namespace Azure.ResourceManager.DesktopVirtualization
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkspaceProperties();
@@ -147,6 +172,10 @@ namespace Azure.ResourceManager.DesktopVirtualization
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkspaceProperties();
@@ -161,11 +190,8 @@ namespace Azure.ResourceManager.DesktopVirtualization
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new WorkspaceProperties();
-                }
-                return Properties.PrivateEndpointConnections;
+                _flattenedProperties ??= new WorkspaceProperties();
+                return _flattenedProperties.PrivateEndpointConnections;
             }
         }
 
@@ -179,6 +205,10 @@ namespace Azure.ResourceManager.DesktopVirtualization
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkspaceProperties();
@@ -197,6 +227,10 @@ namespace Azure.ResourceManager.DesktopVirtualization
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WorkspaceProperties();

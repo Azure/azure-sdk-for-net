@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.DataBoxEdge;
 
 namespace Azure.ResourceManager.DataBoxEdge.Models
 {
@@ -16,6 +17,8 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private SubscriptionProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="EdgeProfileSubscription"/>. </summary>
         internal EdgeProfileSubscription()
@@ -56,8 +59,23 @@ namespace Azure.ResourceManager.DataBoxEdge.Models
         /// <summary> Gets the SubscriptionId. </summary>
         public string SubscriptionId { get; }
 
-        /// <summary> Gets the Properties. </summary>
-        internal SubscriptionProperties Properties { get; }
+        /// <summary> Gets or sets the Properties. </summary>
+        internal SubscriptionProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.RegisteredFeatures is not null && Optional.IsCollectionDefined(_flattenedProperties.RegisteredFeatures))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Gets the TenantId. </summary>
         public Guid? TenantId

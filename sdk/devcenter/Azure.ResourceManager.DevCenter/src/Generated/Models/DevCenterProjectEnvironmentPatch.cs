@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.DevCenter.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ProjectEnvironmentTypeUpdateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="DevCenterProjectEnvironmentPatch"/>. </summary>
         public DevCenterProjectEnvironmentPatch()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.DevCenter.Models
         }
 
         /// <summary> Properties to configure an environment type. </summary>
-        internal ProjectEnvironmentTypeUpdateProperties Properties { get; set; }
+        internal ProjectEnvironmentTypeUpdateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.UserRoleAssignments is not null && Optional.IsCollectionDefined(_flattenedProperties.UserRoleAssignments) || _flattenedProperties.Roles is not null && Optional.IsCollectionDefined(_flattenedProperties.Roles)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Resource tags. </summary>
         public IDictionary<string, string> Tags { get; }
@@ -56,6 +73,10 @@ namespace Azure.ResourceManager.DevCenter.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ProjectEnvironmentTypeUpdateProperties();
@@ -73,6 +94,10 @@ namespace Azure.ResourceManager.DevCenter.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ProjectEnvironmentTypeUpdateProperties();
@@ -90,6 +115,10 @@ namespace Azure.ResourceManager.DevCenter.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ProjectEnvironmentTypeUpdateProperties();
@@ -103,11 +132,8 @@ namespace Azure.ResourceManager.DevCenter.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ProjectEnvironmentTypeUpdateProperties();
-                }
-                return Properties.UserRoleAssignments;
+                _flattenedProperties ??= new ProjectEnvironmentTypeUpdateProperties();
+                return _flattenedProperties.UserRoleAssignments;
             }
         }
 
@@ -116,11 +142,8 @@ namespace Azure.ResourceManager.DevCenter.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ProjectEnvironmentTypeUpdateProperties();
-                }
-                return Properties.Roles;
+                _flattenedProperties ??= new ProjectEnvironmentTypeUpdateProperties();
+                return _flattenedProperties.Roles;
             }
         }
     }

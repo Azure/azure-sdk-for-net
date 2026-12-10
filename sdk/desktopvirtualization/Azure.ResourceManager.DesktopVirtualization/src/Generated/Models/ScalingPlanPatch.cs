@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ScalingPlanPatchProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ScalingPlanPatch"/>. </summary>
         public ScalingPlanPatch()
@@ -36,7 +38,22 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
 
         /// <summary> Detailed properties for scaling plan. </summary>
         [WirePath("properties")]
-        internal ScalingPlanPatchProperties Properties { get; set; }
+        internal ScalingPlanPatchProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.Schedules is not null && Optional.IsCollectionDefined(_flattenedProperties.Schedules) || _flattenedProperties.HostPoolReferences is not null && Optional.IsCollectionDefined(_flattenedProperties.HostPoolReferences)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Description of scaling plan. </summary>
         [WirePath("properties.description")]
@@ -48,6 +65,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPatchProperties();
@@ -66,6 +87,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPatchProperties();
@@ -84,6 +109,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPatchProperties();
@@ -102,6 +131,10 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScalingPlanPatchProperties();
@@ -116,11 +149,8 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ScalingPlanPatchProperties();
-                }
-                return Properties.Schedules;
+                _flattenedProperties ??= new ScalingPlanPatchProperties();
+                return _flattenedProperties.Schedules;
             }
         }
 
@@ -130,11 +160,8 @@ namespace Azure.ResourceManager.DesktopVirtualization.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ScalingPlanPatchProperties();
-                }
-                return Properties.HostPoolReferences;
+                _flattenedProperties ??= new ScalingPlanPatchProperties();
+                return _flattenedProperties.HostPoolReferences;
             }
         }
     }

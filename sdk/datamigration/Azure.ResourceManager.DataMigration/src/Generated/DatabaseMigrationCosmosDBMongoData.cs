@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.DataMigration
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private DatabaseMigrationPropertiesCosmosDBMongo _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="DatabaseMigrationCosmosDBMongoData"/>. </summary>
         public DatabaseMigrationCosmosDBMongoData()
@@ -38,7 +40,22 @@ namespace Azure.ResourceManager.DataMigration
         }
 
         /// <summary> Database Migration Resource properties for CosmosDb for Mongo. </summary>
-        internal DatabaseMigrationPropertiesCosmosDBMongo Properties { get; set; }
+        internal DatabaseMigrationPropertiesCosmosDBMongo Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.CollectionList is not null && Optional.IsCollectionDefined(_flattenedProperties.CollectionList))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Resource Id of the target resource. </summary>
         public string Scope
@@ -49,6 +66,10 @@ namespace Azure.ResourceManager.DataMigration
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseMigrationPropertiesCosmosDBMongo();
@@ -102,6 +123,10 @@ namespace Azure.ResourceManager.DataMigration
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseMigrationPropertiesCosmosDBMongo();
@@ -119,6 +144,10 @@ namespace Azure.ResourceManager.DataMigration
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseMigrationPropertiesCosmosDBMongo();
@@ -145,6 +174,10 @@ namespace Azure.ResourceManager.DataMigration
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseMigrationPropertiesCosmosDBMongo();
@@ -162,6 +195,10 @@ namespace Azure.ResourceManager.DataMigration
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseMigrationPropertiesCosmosDBMongo();
@@ -179,6 +216,10 @@ namespace Azure.ResourceManager.DataMigration
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new DatabaseMigrationPropertiesCosmosDBMongo();
@@ -192,11 +233,8 @@ namespace Azure.ResourceManager.DataMigration
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new DatabaseMigrationPropertiesCosmosDBMongo();
-                }
-                return Properties.CollectionList;
+                _flattenedProperties ??= new DatabaseMigrationPropertiesCosmosDBMongo();
+                return _flattenedProperties.CollectionList;
             }
         }
     }

@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.DevCenter
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ScheduleProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="DevCenterScheduleData"/>. </summary>
         public DevCenterScheduleData()
@@ -38,18 +40,30 @@ namespace Azure.ResourceManager.DevCenter
         }
 
         /// <summary> Properties of a Schedule resource. </summary>
-        internal ScheduleProperties Properties { get; set; }
+        internal ScheduleProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Tags is not null && Optional.IsCollectionDefined(_flattenedProperties.Tags))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Resource tags. </summary>
         public IDictionary<string, string> Tags
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ScheduleProperties();
-                }
-                return Properties.Tags;
+                _flattenedProperties ??= new ScheduleProperties();
+                return _flattenedProperties.Tags;
             }
         }
 
@@ -62,6 +76,10 @@ namespace Azure.ResourceManager.DevCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScheduleProperties();
@@ -79,6 +97,10 @@ namespace Azure.ResourceManager.DevCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScheduleProperties();
@@ -96,6 +118,10 @@ namespace Azure.ResourceManager.DevCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScheduleProperties();
@@ -113,6 +139,10 @@ namespace Azure.ResourceManager.DevCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScheduleProperties();
@@ -130,6 +160,10 @@ namespace Azure.ResourceManager.DevCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScheduleProperties();
@@ -147,6 +181,10 @@ namespace Azure.ResourceManager.DevCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ScheduleProperties();

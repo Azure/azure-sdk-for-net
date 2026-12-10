@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.DevTestLabs;
 
 namespace Azure.ResourceManager.DevTestLabs.Models
 {
@@ -16,6 +17,8 @@ namespace Azure.ResourceManager.DevTestLabs.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private SubnetSharedPublicIPAddressConfiguration _flattenedSharedPublicIPAddressConfiguration;
+        private bool _hasFlattenedSharedPublicIPAddressConfiguration;
 
         /// <summary> Initializes a new instance of <see cref="DevTestLabSubnetOverride"/>. </summary>
         public DevTestLabSubnetOverride()
@@ -54,7 +57,22 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         public DevTestLabUsagePermissionType? UsePublicIPAddressPermission { get; set; }
 
         /// <summary> Properties that virtual machines on this subnet will share. </summary>
-        internal SubnetSharedPublicIPAddressConfiguration SharedPublicIPAddressConfiguration { get; set; }
+        internal SubnetSharedPublicIPAddressConfiguration SharedPublicIPAddressConfiguration
+        {
+            get
+            {
+                if (_hasFlattenedSharedPublicIPAddressConfiguration || _flattenedSharedPublicIPAddressConfiguration is not null && _flattenedSharedPublicIPAddressConfiguration.AllowedPorts is not null && Optional.IsCollectionDefined(_flattenedSharedPublicIPAddressConfiguration.AllowedPorts))
+                {
+                    return _flattenedSharedPublicIPAddressConfiguration;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedSharedPublicIPAddressConfiguration = value;
+                _hasFlattenedSharedPublicIPAddressConfiguration = value is not null;
+            }
+        }
 
         /// <summary> The virtual network pool associated with this subnet. </summary>
         public string VirtualNetworkPoolName { get; set; }
@@ -64,11 +82,8 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         {
             get
             {
-                if (SharedPublicIPAddressConfiguration is null)
-                {
-                    SharedPublicIPAddressConfiguration = new SubnetSharedPublicIPAddressConfiguration();
-                }
-                return SharedPublicIPAddressConfiguration.AllowedPorts;
+                _flattenedSharedPublicIPAddressConfiguration ??= new SubnetSharedPublicIPAddressConfiguration();
+                return _flattenedSharedPublicIPAddressConfiguration.AllowedPorts;
             }
         }
     }

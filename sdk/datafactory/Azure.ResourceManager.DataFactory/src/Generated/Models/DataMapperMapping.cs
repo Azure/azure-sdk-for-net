@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json;
+using Azure.ResourceManager.DataFactory;
 
 namespace Azure.ResourceManager.DataFactory.Models
 {
@@ -16,6 +17,8 @@ namespace Azure.ResourceManager.DataFactory.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private MapperAttributeMappings _flattenedAttributeMappingInfo;
+        private bool _hasFlattenedAttributeMappingInfo;
 
         /// <summary> Initializes a new instance of <see cref="DataMapperMapping"/>. </summary>
         public DataMapperMapping()
@@ -49,7 +52,22 @@ namespace Azure.ResourceManager.DataFactory.Models
         public MapperConnectionReference SourceConnectionReference { get; set; }
 
         /// <summary> This holds the user provided attribute mapping information. </summary>
-        internal MapperAttributeMappings AttributeMappingInfo { get; set; }
+        internal MapperAttributeMappings AttributeMappingInfo
+        {
+            get
+            {
+                if (_hasFlattenedAttributeMappingInfo || _flattenedAttributeMappingInfo is not null && _flattenedAttributeMappingInfo.AttributeMappings is not null && Optional.IsCollectionDefined(_flattenedAttributeMappingInfo.AttributeMappings))
+                {
+                    return _flattenedAttributeMappingInfo;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedAttributeMappingInfo = value;
+                _hasFlattenedAttributeMappingInfo = value is not null;
+            }
+        }
 
         /// <summary>
         /// This holds the source denormalization information used while joining multiple sources.
@@ -84,11 +102,8 @@ namespace Azure.ResourceManager.DataFactory.Models
         {
             get
             {
-                if (AttributeMappingInfo is null)
-                {
-                    AttributeMappingInfo = new MapperAttributeMappings();
-                }
-                return AttributeMappingInfo.AttributeMappings;
+                _flattenedAttributeMappingInfo ??= new MapperAttributeMappings();
+                return _flattenedAttributeMappingInfo.AttributeMappings;
             }
         }
     }

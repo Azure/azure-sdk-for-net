@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.DevCenter.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ProjectCatalogSettings _flattenedCatalogSettings;
+        private bool _hasFlattenedCatalogSettings;
 
         /// <summary> Initializes a new instance of <see cref="ProjectUpdateProperties"/>. </summary>
         public ProjectUpdateProperties()
@@ -66,7 +68,22 @@ namespace Azure.ResourceManager.DevCenter.Models
         public string DisplayName { get; set; }
 
         /// <summary> Settings to be used when associating a project with a catalog. </summary>
-        internal ProjectCatalogSettings CatalogSettings { get; set; }
+        internal ProjectCatalogSettings CatalogSettings
+        {
+            get
+            {
+                if (_hasFlattenedCatalogSettings || _flattenedCatalogSettings is not null && _flattenedCatalogSettings.CatalogItemSyncTypes is not null && Optional.IsCollectionDefined(_flattenedCatalogSettings.CatalogItemSyncTypes))
+                {
+                    return _flattenedCatalogSettings;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedCatalogSettings = value;
+                _hasFlattenedCatalogSettings = value is not null;
+            }
+        }
 
         /// <summary> Settings to be used for customizations. </summary>
         public DevCenterProjectCustomizationSettings CustomizationSettings { get; set; }
@@ -91,11 +108,8 @@ namespace Azure.ResourceManager.DevCenter.Models
         {
             get
             {
-                if (CatalogSettings is null)
-                {
-                    CatalogSettings = new ProjectCatalogSettings();
-                }
-                return CatalogSettings.CatalogItemSyncTypes;
+                _flattenedCatalogSettings ??= new ProjectCatalogSettings();
+                return _flattenedCatalogSettings.CatalogItemSyncTypes;
             }
         }
 

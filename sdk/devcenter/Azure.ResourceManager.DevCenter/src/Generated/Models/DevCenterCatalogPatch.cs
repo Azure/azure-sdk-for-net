@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.DevCenter;
 
 namespace Azure.ResourceManager.DevCenter.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.DevCenter.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private CatalogUpdateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="DevCenterCatalogPatch"/>. </summary>
         public DevCenterCatalogPatch()
@@ -31,7 +34,22 @@ namespace Azure.ResourceManager.DevCenter.Models
         }
 
         /// <summary> Catalog properties for update. </summary>
-        internal CatalogUpdateProperties Properties { get; set; }
+        internal CatalogUpdateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Tags is not null && Optional.IsCollectionDefined(_flattenedProperties.Tags))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Properties for a GitHub catalog type. </summary>
         public DevCenterGitCatalog GitHub
@@ -42,6 +60,10 @@ namespace Azure.ResourceManager.DevCenter.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CatalogUpdateProperties();
@@ -59,6 +81,10 @@ namespace Azure.ResourceManager.DevCenter.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CatalogUpdateProperties();
@@ -76,6 +102,10 @@ namespace Azure.ResourceManager.DevCenter.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CatalogUpdateProperties();
@@ -93,6 +123,10 @@ namespace Azure.ResourceManager.DevCenter.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CatalogUpdateProperties();
@@ -106,11 +140,8 @@ namespace Azure.ResourceManager.DevCenter.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CatalogUpdateProperties();
-                }
-                return Properties.Tags;
+                _flattenedProperties ??= new CatalogUpdateProperties();
+                return _flattenedProperties.Tags;
             }
         }
     }

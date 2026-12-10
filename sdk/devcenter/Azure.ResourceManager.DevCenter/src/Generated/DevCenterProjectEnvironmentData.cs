@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.DevCenter
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ProjectEnvironmentTypeProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="DevCenterProjectEnvironmentData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -43,7 +45,22 @@ namespace Azure.ResourceManager.DevCenter
         }
 
         /// <summary> Properties of an environment type. </summary>
-        internal ProjectEnvironmentTypeProperties Properties { get; set; }
+        internal ProjectEnvironmentTypeProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.UserRoleAssignments is not null && Optional.IsCollectionDefined(_flattenedProperties.UserRoleAssignments) || _flattenedProperties.Roles is not null && Optional.IsCollectionDefined(_flattenedProperties.Roles)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Managed identity properties. </summary>
         public ManagedServiceIdentity Identity { get; set; }
@@ -57,6 +74,10 @@ namespace Azure.ResourceManager.DevCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ProjectEnvironmentTypeProperties();
@@ -74,6 +95,10 @@ namespace Azure.ResourceManager.DevCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ProjectEnvironmentTypeProperties();
@@ -91,6 +116,10 @@ namespace Azure.ResourceManager.DevCenter
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ProjectEnvironmentTypeProperties();
@@ -104,11 +133,8 @@ namespace Azure.ResourceManager.DevCenter
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ProjectEnvironmentTypeProperties();
-                }
-                return Properties.UserRoleAssignments;
+                _flattenedProperties ??= new ProjectEnvironmentTypeProperties();
+                return _flattenedProperties.UserRoleAssignments;
             }
         }
 
@@ -117,11 +143,8 @@ namespace Azure.ResourceManager.DevCenter
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ProjectEnvironmentTypeProperties();
-                }
-                return Properties.Roles;
+                _flattenedProperties ??= new ProjectEnvironmentTypeProperties();
+                return _flattenedProperties.Roles;
             }
         }
 
