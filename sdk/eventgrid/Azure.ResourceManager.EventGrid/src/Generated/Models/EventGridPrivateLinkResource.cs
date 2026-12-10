@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.EventGrid.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private EventGridPrivateLinkResourceProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="EventGridPrivateLinkResource"/>. </summary>
         internal EventGridPrivateLinkResource()
@@ -40,7 +42,22 @@ namespace Azure.ResourceManager.EventGrid.Models
 
         /// <summary> Properties of the private link resource. </summary>
         [WirePath("properties")]
-        internal EventGridPrivateLinkResourceProperties Properties { get; }
+        internal EventGridPrivateLinkResourceProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.RequiredMembers is not null && Optional.IsCollectionDefined(_flattenedProperties.RequiredMembers) || _flattenedProperties.RequiredZoneNames is not null && Optional.IsCollectionDefined(_flattenedProperties.RequiredZoneNames)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </summary>
         [WirePath("id")]
@@ -80,7 +97,8 @@ namespace Azure.ResourceManager.EventGrid.Models
         {
             get
             {
-                return Properties is null ? default : Properties.RequiredMembers;
+                _flattenedProperties ??= new EventGridPrivateLinkResourceProperties();
+                return _flattenedProperties.RequiredMembers;
             }
         }
 
@@ -90,7 +108,8 @@ namespace Azure.ResourceManager.EventGrid.Models
         {
             get
             {
-                return Properties is null ? default : Properties.RequiredZoneNames;
+                _flattenedProperties ??= new EventGridPrivateLinkResourceProperties();
+                return _flattenedProperties.RequiredZoneNames;
             }
         }
     }

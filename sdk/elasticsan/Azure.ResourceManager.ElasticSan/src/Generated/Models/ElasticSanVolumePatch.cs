@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.ElasticSan;
 
 namespace Azure.ResourceManager.ElasticSan.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.ElasticSan.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private VolumeUpdateProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ElasticSanVolumePatch"/>. </summary>
         public ElasticSanVolumePatch()
@@ -31,7 +34,22 @@ namespace Azure.ResourceManager.ElasticSan.Models
         }
 
         /// <summary> Properties of Volume. </summary>
-        internal VolumeUpdateProperties Properties { get; set; }
+        internal VolumeUpdateProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.ManagedBy is not null && Optional.IsCollectionDefined(_flattenedProperties.ManagedBy))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Volume size. </summary>
         public long? SizeGiB
@@ -42,6 +60,10 @@ namespace Azure.ResourceManager.ElasticSan.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VolumeUpdateProperties();
@@ -55,11 +77,8 @@ namespace Azure.ResourceManager.ElasticSan.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VolumeUpdateProperties();
-                }
-                return Properties.ManagedBy;
+                _flattenedProperties ??= new VolumeUpdateProperties();
+                return _flattenedProperties.ManagedBy;
             }
         }
     }

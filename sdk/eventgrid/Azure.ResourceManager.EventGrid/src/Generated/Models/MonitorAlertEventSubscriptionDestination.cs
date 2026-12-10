@@ -15,6 +15,9 @@ namespace Azure.ResourceManager.EventGrid.Models
     /// <summary> Information about the Monitor Alert destination for an event subscription. </summary>
     public partial class MonitorAlertEventSubscriptionDestination : EventSubscriptionDestination
     {
+        private MonitorAlertEventSubscriptionDestinationProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="MonitorAlertEventSubscriptionDestination"/>. </summary>
         public MonitorAlertEventSubscriptionDestination() : base(EndpointType.MonitorAlert)
         {
@@ -31,7 +34,22 @@ namespace Azure.ResourceManager.EventGrid.Models
 
         /// <summary> Monitor Alert properties of the event subscription destination. </summary>
         [WirePath("properties")]
-        internal MonitorAlertEventSubscriptionDestinationProperties Properties { get; set; }
+        internal MonitorAlertEventSubscriptionDestinationProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.ActionGroups is not null && Optional.IsCollectionDefined(_flattenedProperties.ActionGroups))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary>
         /// The severity that will be attached to every Alert fired through this event subscription.
@@ -46,6 +64,10 @@ namespace Azure.ResourceManager.EventGrid.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MonitorAlertEventSubscriptionDestinationProperties();
@@ -64,6 +86,10 @@ namespace Azure.ResourceManager.EventGrid.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new MonitorAlertEventSubscriptionDestinationProperties();
@@ -81,11 +107,8 @@ namespace Azure.ResourceManager.EventGrid.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new MonitorAlertEventSubscriptionDestinationProperties();
-                }
-                return Properties.ActionGroups;
+                _flattenedProperties ??= new MonitorAlertEventSubscriptionDestinationProperties();
+                return _flattenedProperties.ActionGroups;
             }
         }
     }

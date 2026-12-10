@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private CustomLocationProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="CustomLocationPatch"/>. </summary>
         public CustomLocationPatch()
@@ -42,7 +44,22 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
         public ManagedServiceIdentity Identity { get; set; }
 
         /// <summary> The Custom Locations patchable properties. </summary>
-        internal CustomLocationProperties Properties { get; set; }
+        internal CustomLocationProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.ClusterExtensionIds is not null && Optional.IsCollectionDefined(_flattenedProperties.ClusterExtensionIds))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Resource tags. </summary>
         public IDictionary<string, string> Tags { get; }
@@ -56,6 +73,10 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CustomLocationProperties();
@@ -69,11 +90,8 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new CustomLocationProperties();
-                }
-                return Properties.ClusterExtensionIds;
+                _flattenedProperties ??= new CustomLocationProperties();
+                return _flattenedProperties.ClusterExtensionIds;
             }
         }
 
@@ -86,6 +104,10 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CustomLocationProperties();
@@ -103,6 +125,10 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CustomLocationProperties();
@@ -120,6 +146,10 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CustomLocationProperties();
@@ -137,6 +167,10 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CustomLocationProperties();
@@ -154,6 +188,10 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new CustomLocationProperties();

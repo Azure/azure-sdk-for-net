@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.Grafana
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ManagedPrivateEndpointModelProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ManagedPrivateEndpointModelData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.Grafana
         }
 
         /// <summary> Resource properties. </summary>
-        internal ManagedPrivateEndpointModelProperties Properties { get; set; }
+        internal ManagedPrivateEndpointModelProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.GroupIds is not null && Optional.IsCollectionDefined(_flattenedProperties.GroupIds))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Provisioning state of the resource. </summary>
         public GrafanaProvisioningState? ProvisioningState
@@ -61,6 +78,10 @@ namespace Azure.ResourceManager.Grafana
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedPrivateEndpointModelProperties();
@@ -78,6 +99,10 @@ namespace Azure.ResourceManager.Grafana
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedPrivateEndpointModelProperties();
@@ -91,11 +116,8 @@ namespace Azure.ResourceManager.Grafana
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ManagedPrivateEndpointModelProperties();
-                }
-                return Properties.GroupIds;
+                _flattenedProperties ??= new ManagedPrivateEndpointModelProperties();
+                return _flattenedProperties.GroupIds;
             }
         }
 
@@ -108,6 +130,10 @@ namespace Azure.ResourceManager.Grafana
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedPrivateEndpointModelProperties();
@@ -134,6 +160,10 @@ namespace Azure.ResourceManager.Grafana
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ManagedPrivateEndpointModelProperties();

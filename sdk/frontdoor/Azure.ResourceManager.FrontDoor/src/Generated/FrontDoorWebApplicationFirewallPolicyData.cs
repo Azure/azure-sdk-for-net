@@ -19,6 +19,8 @@ namespace Azure.ResourceManager.FrontDoor
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private WebApplicationFirewallPolicyProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="FrontDoorWebApplicationFirewallPolicyData"/>. </summary>
         /// <param name="properties"> Properties of the web application firewall policy. </param>
@@ -35,7 +37,22 @@ namespace Azure.ResourceManager.FrontDoor
 
         /// <summary> Properties of the web application firewall policy. </summary>
         [WirePath("properties")]
-        internal WebApplicationFirewallPolicyProperties Properties { get; set; }
+        internal WebApplicationFirewallPolicyProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.FrontendEndpointLinks is not null && Optional.IsCollectionDefined(_flattenedProperties.FrontendEndpointLinks) || _flattenedProperties.RoutingRuleLinks is not null && Optional.IsCollectionDefined(_flattenedProperties.RoutingRuleLinks) || _flattenedProperties.SecurityPolicyLinks is not null && Optional.IsCollectionDefined(_flattenedProperties.SecurityPolicyLinks) || _flattenedProperties.Rules is not null && Optional.IsCollectionDefined(_flattenedProperties.Rules) || _flattenedProperties.ManagedRuleSets is not null && Optional.IsCollectionDefined(_flattenedProperties.ManagedRuleSets) || _flattenedProperties.Exceptions is not null && Optional.IsCollectionDefined(_flattenedProperties.Exceptions)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Gets a unique read-only string that changes whenever the resource is updated. </summary>
         [WirePath("etag")]
@@ -55,6 +72,10 @@ namespace Azure.ResourceManager.FrontDoor
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new WebApplicationFirewallPolicyProperties();
@@ -69,11 +90,8 @@ namespace Azure.ResourceManager.FrontDoor
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new WebApplicationFirewallPolicyProperties();
-                }
-                return Properties.FrontendEndpointLinks;
+                _flattenedProperties ??= new WebApplicationFirewallPolicyProperties();
+                return _flattenedProperties.FrontendEndpointLinks;
             }
         }
 
@@ -83,11 +101,8 @@ namespace Azure.ResourceManager.FrontDoor
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new WebApplicationFirewallPolicyProperties();
-                }
-                return Properties.RoutingRuleLinks;
+                _flattenedProperties ??= new WebApplicationFirewallPolicyProperties();
+                return _flattenedProperties.RoutingRuleLinks;
             }
         }
 
@@ -97,11 +112,8 @@ namespace Azure.ResourceManager.FrontDoor
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new WebApplicationFirewallPolicyProperties();
-                }
-                return Properties.SecurityPolicyLinks;
+                _flattenedProperties ??= new WebApplicationFirewallPolicyProperties();
+                return _flattenedProperties.SecurityPolicyLinks;
             }
         }
 
@@ -131,11 +143,8 @@ namespace Azure.ResourceManager.FrontDoor
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new WebApplicationFirewallPolicyProperties();
-                }
-                return Properties.Rules;
+                _flattenedProperties ??= new WebApplicationFirewallPolicyProperties();
+                return _flattenedProperties.Rules;
             }
         }
 
@@ -145,11 +154,8 @@ namespace Azure.ResourceManager.FrontDoor
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new WebApplicationFirewallPolicyProperties();
-                }
-                return Properties.ManagedRuleSets;
+                _flattenedProperties ??= new WebApplicationFirewallPolicyProperties();
+                return _flattenedProperties.ManagedRuleSets;
             }
         }
 
@@ -159,11 +165,8 @@ namespace Azure.ResourceManager.FrontDoor
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new WebApplicationFirewallPolicyProperties();
-                }
-                return Properties.Exceptions;
+                _flattenedProperties ??= new WebApplicationFirewallPolicyProperties();
+                return _flattenedProperties.Exceptions;
             }
         }
 

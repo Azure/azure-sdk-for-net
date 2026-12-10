@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.EventGrid.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private SubscriptionUpdateParametersProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="NamespaceTopicEventSubscriptionPatch"/>. </summary>
         public NamespaceTopicEventSubscriptionPatch()
@@ -33,7 +35,22 @@ namespace Azure.ResourceManager.EventGrid.Models
 
         /// <summary> Properties of the Event Subscription update parameters. </summary>
         [WirePath("properties")]
-        internal SubscriptionUpdateParametersProperties Properties { get; set; }
+        internal SubscriptionUpdateParametersProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Tags is not null && Optional.IsCollectionDefined(_flattenedProperties.Tags))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Information about the delivery configuration of the event subscription. </summary>
         [WirePath("properties.deliveryConfiguration")]
@@ -45,6 +62,10 @@ namespace Azure.ResourceManager.EventGrid.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SubscriptionUpdateParametersProperties();
@@ -63,6 +84,10 @@ namespace Azure.ResourceManager.EventGrid.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SubscriptionUpdateParametersProperties();
@@ -81,6 +106,10 @@ namespace Azure.ResourceManager.EventGrid.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SubscriptionUpdateParametersProperties();
@@ -99,6 +128,10 @@ namespace Azure.ResourceManager.EventGrid.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new SubscriptionUpdateParametersProperties();
@@ -113,11 +146,8 @@ namespace Azure.ResourceManager.EventGrid.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new SubscriptionUpdateParametersProperties();
-                }
-                return Properties.Tags;
+                _flattenedProperties ??= new SubscriptionUpdateParametersProperties();
+                return _flattenedProperties.Tags;
             }
         }
     }

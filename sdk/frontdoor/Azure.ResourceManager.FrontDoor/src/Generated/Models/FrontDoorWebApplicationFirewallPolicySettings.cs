@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.FrontDoor.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private PolicySettingsLogScrubbing _flattenedLogScrubbing;
+        private bool _hasFlattenedLogScrubbing;
 
         /// <summary> Initializes a new instance of <see cref="FrontDoorWebApplicationFirewallPolicySettings"/>. </summary>
         public FrontDoorWebApplicationFirewallPolicySettings()
@@ -81,7 +83,22 @@ namespace Azure.ResourceManager.FrontDoor.Models
 
         /// <summary> Defines rules that scrub sensitive fields in the Web Application Firewall logs. </summary>
         [WirePath("logScrubbing")]
-        internal PolicySettingsLogScrubbing LogScrubbing { get; set; }
+        internal PolicySettingsLogScrubbing LogScrubbing
+        {
+            get
+            {
+                if (_hasFlattenedLogScrubbing || _flattenedLogScrubbing is not null && _flattenedLogScrubbing.ScrubbingRules is not null && Optional.IsCollectionDefined(_flattenedLogScrubbing.ScrubbingRules))
+                {
+                    return _flattenedLogScrubbing;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedLogScrubbing = value;
+                _hasFlattenedLogScrubbing = value is not null;
+            }
+        }
 
         /// <summary> State of the log scrubbing config. Default value is Enabled. </summary>
         [WirePath("logScrubbing.state")]
@@ -93,6 +110,10 @@ namespace Azure.ResourceManager.FrontDoor.Models
             }
             set
             {
+                if (!_hasFlattenedLogScrubbing && _flattenedLogScrubbing is not null)
+                {
+                    _hasFlattenedLogScrubbing = true;
+                }
                 if (LogScrubbing is null)
                 {
                     LogScrubbing = new PolicySettingsLogScrubbing();
@@ -107,11 +128,8 @@ namespace Azure.ResourceManager.FrontDoor.Models
         {
             get
             {
-                if (LogScrubbing is null)
-                {
-                    LogScrubbing = new PolicySettingsLogScrubbing();
-                }
-                return LogScrubbing.ScrubbingRules;
+                _flattenedLogScrubbing ??= new PolicySettingsLogScrubbing();
+                return _flattenedLogScrubbing.ScrubbingRules;
             }
         }
     }

@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.EventGrid.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private UpdateTopicsConfigurationInfo _flattenedTopicsConfiguration;
+        private bool _hasFlattenedTopicsConfiguration;
 
         /// <summary> Initializes a new instance of <see cref="NamespaceUpdateParameterProperties"/>. </summary>
         public NamespaceUpdateParameterProperties()
@@ -47,7 +49,22 @@ namespace Azure.ResourceManager.EventGrid.Models
 
         /// <summary> Topics configuration properties that can be updated. </summary>
         [WirePath("topicsConfiguration")]
-        internal UpdateTopicsConfigurationInfo TopicsConfiguration { get; set; }
+        internal UpdateTopicsConfigurationInfo TopicsConfiguration
+        {
+            get
+            {
+                if (_hasFlattenedTopicsConfiguration || _flattenedTopicsConfiguration is not null && _flattenedTopicsConfiguration.TopicsCustomDomains is not null && Optional.IsCollectionDefined(_flattenedTopicsConfiguration.TopicsCustomDomains))
+                {
+                    return _flattenedTopicsConfiguration;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedTopicsConfiguration = value;
+                _hasFlattenedTopicsConfiguration = value is not null;
+            }
+        }
 
         /// <summary>
         /// This determines if traffic is allowed over public network. By default it is enabled.
@@ -66,11 +83,8 @@ namespace Azure.ResourceManager.EventGrid.Models
         {
             get
             {
-                if (TopicsConfiguration is null)
-                {
-                    TopicsConfiguration = new UpdateTopicsConfigurationInfo();
-                }
-                return TopicsConfiguration.TopicsCustomDomains;
+                _flattenedTopicsConfiguration ??= new UpdateTopicsConfigurationInfo();
+                return _flattenedTopicsConfiguration.TopicsCustomDomains;
             }
         }
     }

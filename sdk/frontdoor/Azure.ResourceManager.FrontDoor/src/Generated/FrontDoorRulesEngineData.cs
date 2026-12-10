@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.FrontDoor
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private RulesEngineProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="FrontDoorRulesEngineData"/>. </summary>
         public FrontDoorRulesEngineData()
@@ -34,7 +36,22 @@ namespace Azure.ResourceManager.FrontDoor
 
         /// <summary> Properties of the Rules Engine Configuration. </summary>
         [WirePath("properties")]
-        internal RulesEngineProperties Properties { get; set; }
+        internal RulesEngineProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Rules is not null && Optional.IsCollectionDefined(_flattenedProperties.Rules))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> A list of rules that define a particular Rules Engine Configuration. </summary>
         [WirePath("properties.rules")]
@@ -42,11 +59,8 @@ namespace Azure.ResourceManager.FrontDoor
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new RulesEngineProperties();
-                }
-                return Properties.Rules;
+                _flattenedProperties ??= new RulesEngineProperties();
+                return _flattenedProperties.Rules;
             }
         }
 

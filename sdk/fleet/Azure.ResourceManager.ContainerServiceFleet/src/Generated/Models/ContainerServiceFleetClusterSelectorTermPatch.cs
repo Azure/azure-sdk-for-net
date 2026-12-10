@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.ContainerServiceFleet;
 
 namespace Azure.ResourceManager.ContainerServiceFleet.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.ContainerServiceFleet.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private PropertySelectorPatch _flattenedPropertySelector;
+        private bool _hasFlattenedPropertySelector;
 
         /// <summary> Initializes a new instance of <see cref="ContainerServiceFleetClusterSelectorTermPatch"/>. </summary>
         public ContainerServiceFleetClusterSelectorTermPatch()
@@ -36,18 +39,30 @@ namespace Azure.ResourceManager.ContainerServiceFleet.Models
         public ContainerServiceFleetLabelSelectorPatch LabelSelector { get; set; }
 
         /// <summary> The property selector that can be patched. </summary>
-        internal PropertySelectorPatch PropertySelector { get; set; }
+        internal PropertySelectorPatch PropertySelector
+        {
+            get
+            {
+                if (_hasFlattenedPropertySelector || _flattenedPropertySelector is not null && _flattenedPropertySelector.MatchExpressions is not null && Optional.IsCollectionDefined(_flattenedPropertySelector.MatchExpressions))
+                {
+                    return _flattenedPropertySelector;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedPropertySelector = value;
+                _hasFlattenedPropertySelector = value is not null;
+            }
+        }
 
         /// <summary> The property selector requirements that can be patched. </summary>
         public IList<ContainerServiceFleetPropertySelectorRequirementPatch> PropertySelectorMatchExpressions
         {
             get
             {
-                if (PropertySelector is null)
-                {
-                    PropertySelector = new PropertySelectorPatch();
-                }
-                return PropertySelector.MatchExpressions;
+                _flattenedPropertySelector ??= new PropertySelectorPatch();
+                return _flattenedPropertySelector.MatchExpressions;
             }
         }
     }

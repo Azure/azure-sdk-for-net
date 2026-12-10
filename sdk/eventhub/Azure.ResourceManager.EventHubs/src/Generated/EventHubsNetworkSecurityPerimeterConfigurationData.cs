@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.EventHubs
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private NetworkSecurityPerimeterConfigurationProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="EventHubsNetworkSecurityPerimeterConfigurationData"/>. </summary>
         internal EventHubsNetworkSecurityPerimeterConfigurationData()
@@ -41,7 +43,22 @@ namespace Azure.ResourceManager.EventHubs
 
         /// <summary> Properties of the Network Security Perimeter Configuration. </summary>
         [WirePath("properties")]
-        internal NetworkSecurityPerimeterConfigurationProperties Properties { get; }
+        internal NetworkSecurityPerimeterConfigurationProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.ProvisioningIssues is not null && Optional.IsCollectionDefined(_flattenedProperties.ProvisioningIssues) || _flattenedProperties.ApplicableFeatures is not null && Optional.IsCollectionDefined(_flattenedProperties.ApplicableFeatures)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The geo-location where the resource lives. </summary>
         [WirePath("location")]
@@ -63,7 +80,8 @@ namespace Azure.ResourceManager.EventHubs
         {
             get
             {
-                return Properties is null ? default : Properties.ProvisioningIssues;
+                _flattenedProperties ??= new NetworkSecurityPerimeterConfigurationProperties();
+                return _flattenedProperties.ProvisioningIssues;
             }
         }
 
@@ -113,7 +131,8 @@ namespace Azure.ResourceManager.EventHubs
         {
             get
             {
-                return Properties is null ? default : Properties.ApplicableFeatures;
+                _flattenedProperties ??= new NetworkSecurityPerimeterConfigurationProperties();
+                return _flattenedProperties.ApplicableFeatures;
             }
         }
 

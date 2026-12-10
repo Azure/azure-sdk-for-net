@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.EventGrid
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ClientProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="EventGridNamespaceClientData"/>. </summary>
         public EventGridNamespaceClientData()
@@ -39,7 +41,22 @@ namespace Azure.ResourceManager.EventGrid
 
         /// <summary> The properties of client. </summary>
         [WirePath("properties")]
-        internal ClientProperties Properties { get; set; }
+        internal ClientProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Attributes is not null && Optional.IsCollectionDefined(_flattenedProperties.Attributes))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Description for the Client resource. </summary>
         [WirePath("properties.description")]
@@ -51,6 +68,10 @@ namespace Azure.ResourceManager.EventGrid
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClientProperties();
@@ -69,6 +90,10 @@ namespace Azure.ResourceManager.EventGrid
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClientProperties();
@@ -87,6 +112,10 @@ namespace Azure.ResourceManager.EventGrid
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClientProperties();
@@ -105,6 +134,10 @@ namespace Azure.ResourceManager.EventGrid
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new ClientProperties();
@@ -123,11 +156,8 @@ namespace Azure.ResourceManager.EventGrid
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new ClientProperties();
-                }
-                return Properties.Attributes;
+                _flattenedProperties ??= new ClientProperties();
+                return _flattenedProperties.Attributes;
             }
         }
 

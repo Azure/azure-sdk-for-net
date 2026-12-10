@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.EventGrid.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private TopicUpdateParameterProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="EventGridTopicPatch"/>. </summary>
         public EventGridTopicPatch()
@@ -49,7 +51,22 @@ namespace Azure.ResourceManager.EventGrid.Models
 
         /// <summary> Properties of the Topic resource. </summary>
         [WirePath("properties")]
-        internal TopicUpdateParameterProperties Properties { get; set; }
+        internal TopicUpdateParameterProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.InboundIPRules is not null && Optional.IsCollectionDefined(_flattenedProperties.InboundIPRules))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The Sku pricing tier for the topic. </summary>
         [WirePath("sku")]
@@ -68,6 +85,10 @@ namespace Azure.ResourceManager.EventGrid.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new TopicUpdateParameterProperties();
@@ -82,11 +103,8 @@ namespace Azure.ResourceManager.EventGrid.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new TopicUpdateParameterProperties();
-                }
-                return Properties.InboundIPRules;
+                _flattenedProperties ??= new TopicUpdateParameterProperties();
+                return _flattenedProperties.InboundIPRules;
             }
         }
 
@@ -100,6 +118,10 @@ namespace Azure.ResourceManager.EventGrid.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new TopicUpdateParameterProperties();
@@ -118,6 +140,10 @@ namespace Azure.ResourceManager.EventGrid.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new TopicUpdateParameterProperties();
@@ -136,6 +162,10 @@ namespace Azure.ResourceManager.EventGrid.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new TopicUpdateParameterProperties();
@@ -154,6 +184,10 @@ namespace Azure.ResourceManager.EventGrid.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new TopicUpdateParameterProperties();

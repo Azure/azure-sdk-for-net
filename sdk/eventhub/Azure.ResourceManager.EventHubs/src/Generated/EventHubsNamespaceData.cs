@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.EventHubs
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private EHNamespaceProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="EventHubsNamespaceData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
@@ -46,7 +48,22 @@ namespace Azure.ResourceManager.EventHubs
 
         /// <summary> The resource-specific properties for this resource. </summary>
         [WirePath("properties")]
-        internal EHNamespaceProperties Properties { get; set; }
+        internal EHNamespaceProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.PrivateEndpointConnections is not null && Optional.IsCollectionDefined(_flattenedProperties.PrivateEndpointConnections))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> Properties of sku resource. </summary>
         [WirePath("sku")]
@@ -66,6 +83,10 @@ namespace Azure.ResourceManager.EventHubs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EHNamespaceProperties();
@@ -134,6 +155,10 @@ namespace Azure.ResourceManager.EventHubs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EHNamespaceProperties();
@@ -162,6 +187,10 @@ namespace Azure.ResourceManager.EventHubs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EHNamespaceProperties();
@@ -180,6 +209,10 @@ namespace Azure.ResourceManager.EventHubs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EHNamespaceProperties();
@@ -198,6 +231,10 @@ namespace Azure.ResourceManager.EventHubs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EHNamespaceProperties();
@@ -216,6 +253,10 @@ namespace Azure.ResourceManager.EventHubs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EHNamespaceProperties();
@@ -234,6 +275,10 @@ namespace Azure.ResourceManager.EventHubs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EHNamespaceProperties();
@@ -252,6 +297,10 @@ namespace Azure.ResourceManager.EventHubs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EHNamespaceProperties();
@@ -266,11 +315,8 @@ namespace Azure.ResourceManager.EventHubs
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new EHNamespaceProperties();
-                }
-                return Properties.PrivateEndpointConnections;
+                _flattenedProperties ??= new EHNamespaceProperties();
+                return _flattenedProperties.PrivateEndpointConnections;
             }
         }
 
@@ -284,6 +330,10 @@ namespace Azure.ResourceManager.EventHubs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EHNamespaceProperties();
@@ -302,6 +352,10 @@ namespace Azure.ResourceManager.EventHubs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EHNamespaceProperties();
@@ -320,6 +374,10 @@ namespace Azure.ResourceManager.EventHubs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EHNamespaceProperties();
@@ -338,6 +396,10 @@ namespace Azure.ResourceManager.EventHubs
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new EHNamespaceProperties();

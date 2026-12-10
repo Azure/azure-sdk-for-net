@@ -15,6 +15,9 @@ namespace Azure.ResourceManager.FrontDoor.Models
     /// <summary> A backend pool is a collection of backends that can be routed to. </summary>
     public partial class FrontDoorBackendPool : FrontDoorResourceData
     {
+        private BackendPoolProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
+
         /// <summary> Initializes a new instance of <see cref="FrontDoorBackendPool"/>. </summary>
         public FrontDoorBackendPool()
         {
@@ -33,7 +36,22 @@ namespace Azure.ResourceManager.FrontDoor.Models
 
         /// <summary> Properties of the Front Door Backend Pool. </summary>
         [WirePath("properties")]
-        internal BackendPoolProperties Properties { get; set; }
+        internal BackendPoolProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && _flattenedProperties.Backends is not null && Optional.IsCollectionDefined(_flattenedProperties.Backends))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> The set of backends for this pool. </summary>
         [WirePath("properties.backends")]
@@ -41,11 +59,8 @@ namespace Azure.ResourceManager.FrontDoor.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new BackendPoolProperties();
-                }
-                return Properties.Backends;
+                _flattenedProperties ??= new BackendPoolProperties();
+                return _flattenedProperties.Backends;
             }
         }
 
@@ -59,6 +74,10 @@ namespace Azure.ResourceManager.FrontDoor.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BackendPoolProperties();
@@ -77,6 +96,10 @@ namespace Azure.ResourceManager.FrontDoor.Models
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new BackendPoolProperties();

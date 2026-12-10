@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.ElasticSan;
 
 namespace Azure.ResourceManager.ElasticSan.Models
 {
@@ -15,6 +16,8 @@ namespace Azure.ResourceManager.ElasticSan.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ElasticSanNetworkRuleSet _flattenedNetworkAcls;
+        private bool _hasFlattenedNetworkAcls;
 
         /// <summary> Initializes a new instance of <see cref="VolumeGroupUpdateProperties"/>. </summary>
         public VolumeGroupUpdateProperties()
@@ -54,7 +57,22 @@ namespace Azure.ResourceManager.ElasticSan.Models
         public ElasticSanEncryptionProperties EncryptionProperties { get; set; }
 
         /// <summary> A collection of rules governing the accessibility from specific network locations. </summary>
-        internal ElasticSanNetworkRuleSet NetworkAcls { get; set; }
+        internal ElasticSanNetworkRuleSet NetworkAcls
+        {
+            get
+            {
+                if (_hasFlattenedNetworkAcls || _flattenedNetworkAcls is not null && _flattenedNetworkAcls.VirtualNetworkRules is not null && Optional.IsCollectionDefined(_flattenedNetworkAcls.VirtualNetworkRules))
+                {
+                    return _flattenedNetworkAcls;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedNetworkAcls = value;
+                _hasFlattenedNetworkAcls = value is not null;
+            }
+        }
 
         /// <summary> A boolean indicating whether or not Data Integrity Check is enabled. </summary>
         public bool? EnforceDataIntegrityCheckForIscsi { get; set; }
@@ -73,11 +91,8 @@ namespace Azure.ResourceManager.ElasticSan.Models
         {
             get
             {
-                if (NetworkAcls is null)
-                {
-                    NetworkAcls = new ElasticSanNetworkRuleSet();
-                }
-                return NetworkAcls.VirtualNetworkRules;
+                _flattenedNetworkAcls ??= new ElasticSanNetworkRuleSet();
+                return _flattenedNetworkAcls.VirtualNetworkRules;
             }
         }
     }

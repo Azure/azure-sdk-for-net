@@ -17,6 +17,8 @@ namespace Azure.ResourceManager.Enclave.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private ManagedOnBehalfOfConfiguration _flattenedManagedOnBehalfOfConfiguration;
+        private bool _hasFlattenedManagedOnBehalfOfConfiguration;
 
         /// <summary> Initializes a new instance of <see cref="VirtualEnclaveProperties"/>. </summary>
         /// <param name="enclaveVirtualNetwork"> Virtual Network. </param>
@@ -97,7 +99,22 @@ namespace Azure.ResourceManager.Enclave.Models
         public string ManagedResourceGroupName { get; }
 
         /// <summary> Managed On Behalf Of Configuration. </summary>
-        internal ManagedOnBehalfOfConfiguration ManagedOnBehalfOfConfiguration { get; }
+        internal ManagedOnBehalfOfConfiguration ManagedOnBehalfOfConfiguration
+        {
+            get
+            {
+                if (_hasFlattenedManagedOnBehalfOfConfiguration || _flattenedManagedOnBehalfOfConfiguration is not null && _flattenedManagedOnBehalfOfConfiguration.MoboBrokerResources is not null && Optional.IsCollectionDefined(_flattenedManagedOnBehalfOfConfiguration.MoboBrokerResources))
+                {
+                    return _flattenedManagedOnBehalfOfConfiguration;
+                }
+                return null;
+            }
+            private set
+            {
+                _flattenedManagedOnBehalfOfConfiguration = value;
+                _hasFlattenedManagedOnBehalfOfConfiguration = value is not null;
+            }
+        }
 
         /// <summary> Deploy Bastion service (True or False). </summary>
         public bool? IsBastionEnabled { get; set; }
@@ -137,7 +154,8 @@ namespace Azure.ResourceManager.Enclave.Models
         {
             get
             {
-                return ManagedOnBehalfOfConfiguration is null ? default : ManagedOnBehalfOfConfiguration.MoboBrokerResources;
+                _flattenedManagedOnBehalfOfConfiguration ??= new ManagedOnBehalfOfConfiguration();
+                return _flattenedManagedOnBehalfOfConfiguration.MoboBrokerResources;
             }
         }
     }

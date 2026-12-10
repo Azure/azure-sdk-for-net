@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.EventGrid.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private KeyEncryption _flattenedEncryption;
+        private bool _hasFlattenedEncryption;
 
         /// <summary> Initializes a new instance of <see cref="TopicProperties"/>. </summary>
         public TopicProperties()
@@ -121,7 +123,22 @@ namespace Azure.ResourceManager.EventGrid.Models
 
         /// <summary> Key encryption configuration properties of the topic resource. This is an optional property. When not specified, no key encryption is used. </summary>
         [WirePath("encryption")]
-        internal KeyEncryption Encryption { get; set; }
+        internal KeyEncryption Encryption
+        {
+            get
+            {
+                if (_hasFlattenedEncryption || _flattenedEncryption is not null && _flattenedEncryption.CustomerManagedKeyEncryption is not null && Optional.IsCollectionDefined(_flattenedEncryption.CustomerManagedKeyEncryption))
+                {
+                    return _flattenedEncryption;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedEncryption = value;
+                _hasFlattenedEncryption = value is not null;
+            }
+        }
 
         /// <summary> Represents the platform capabilities of the resource, including Azure Confidential Compute related properties. </summary>
         [WirePath("platformCapabilities")]
@@ -133,11 +150,8 @@ namespace Azure.ResourceManager.EventGrid.Models
         {
             get
             {
-                if (Encryption is null)
-                {
-                    Encryption = new KeyEncryption();
-                }
-                return Encryption.CustomerManagedKeyEncryption;
+                _flattenedEncryption ??= new KeyEncryption();
+                return _flattenedEncryption.CustomerManagedKeyEncryption;
             }
         }
 

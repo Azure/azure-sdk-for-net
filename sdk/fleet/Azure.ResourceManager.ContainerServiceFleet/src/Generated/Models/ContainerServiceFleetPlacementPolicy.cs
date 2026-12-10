@@ -16,6 +16,8 @@ namespace Azure.ResourceManager.ContainerServiceFleet.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private Affinity _flattenedAffinity;
+        private bool _hasFlattenedAffinity;
 
         /// <summary> Initializes a new instance of <see cref="ContainerServiceFleetPlacementPolicy"/>. </summary>
         public ContainerServiceFleetPlacementPolicy()
@@ -46,7 +48,22 @@ namespace Azure.ResourceManager.ContainerServiceFleet.Models
         public IList<string> ClusterNames { get; }
 
         /// <summary> Affinity contains cluster affinity scheduling rules. Defines which member clusters to place the selected resources. Only valid if the placement type is "PickAll" or "PickN". </summary>
-        internal Affinity Affinity { get; set; }
+        internal Affinity Affinity
+        {
+            get
+            {
+                if (_hasFlattenedAffinity || _flattenedAffinity is not null && _flattenedAffinity.RequiredDuringSchedulingIgnoredDuringExecutionClusterSelectorTerms is not null && Optional.IsCollectionDefined(_flattenedAffinity.RequiredDuringSchedulingIgnoredDuringExecutionClusterSelectorTerms))
+                {
+                    return _flattenedAffinity;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedAffinity = value;
+                _hasFlattenedAffinity = value is not null;
+            }
+        }
 
         /// <summary> If specified, the ClusterResourcePlacement's Tolerations. Tolerations cannot be updated or deleted. This field is beta-level and is for the taints and tolerations feature. </summary>
         public IList<ContainerServiceFleetToleration> Tolerations { get; }
@@ -56,11 +73,8 @@ namespace Azure.ResourceManager.ContainerServiceFleet.Models
         {
             get
             {
-                if (Affinity is null)
-                {
-                    Affinity = new Affinity();
-                }
-                return Affinity.RequiredDuringSchedulingIgnoredDuringExecutionClusterSelectorTerms;
+                _flattenedAffinity ??= new Affinity();
+                return _flattenedAffinity.RequiredDuringSchedulingIgnoredDuringExecutionClusterSelectorTerms;
             }
         }
     }

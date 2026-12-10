@@ -18,6 +18,8 @@ namespace Azure.ResourceManager.ElasticSan
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private VolumeGroupProperties _flattenedProperties;
+        private bool _hasFlattenedProperties;
 
         /// <summary> Initializes a new instance of <see cref="ElasticSanVolumeGroupData"/>. </summary>
         public ElasticSanVolumeGroupData()
@@ -43,7 +45,22 @@ namespace Azure.ResourceManager.ElasticSan
         public ManagedServiceIdentity Identity { get; set; }
 
         /// <summary> Properties of VolumeGroup. </summary>
-        internal VolumeGroupProperties Properties { get; set; }
+        internal VolumeGroupProperties Properties
+        {
+            get
+            {
+                if (_hasFlattenedProperties || _flattenedProperties is not null && (_flattenedProperties.PrivateEndpointConnections is not null && Optional.IsCollectionDefined(_flattenedProperties.PrivateEndpointConnections) || _flattenedProperties.VirtualNetworkRules is not null && Optional.IsCollectionDefined(_flattenedProperties.VirtualNetworkRules)))
+                {
+                    return _flattenedProperties;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedProperties = value;
+                _hasFlattenedProperties = value is not null;
+            }
+        }
 
         /// <summary> State of the operation on the resource. </summary>
         public ElasticSanProvisioningState? ProvisioningState
@@ -63,6 +80,10 @@ namespace Azure.ResourceManager.ElasticSan
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VolumeGroupProperties();
@@ -80,6 +101,10 @@ namespace Azure.ResourceManager.ElasticSan
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VolumeGroupProperties();
@@ -97,6 +122,10 @@ namespace Azure.ResourceManager.ElasticSan
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VolumeGroupProperties();
@@ -110,11 +139,8 @@ namespace Azure.ResourceManager.ElasticSan
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VolumeGroupProperties();
-                }
-                return Properties.PrivateEndpointConnections;
+                _flattenedProperties ??= new VolumeGroupProperties();
+                return _flattenedProperties.PrivateEndpointConnections;
             }
         }
 
@@ -127,6 +153,10 @@ namespace Azure.ResourceManager.ElasticSan
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VolumeGroupProperties();
@@ -144,6 +174,10 @@ namespace Azure.ResourceManager.ElasticSan
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VolumeGroupProperties();
@@ -161,6 +195,10 @@ namespace Azure.ResourceManager.ElasticSan
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VolumeGroupProperties();
@@ -178,6 +216,10 @@ namespace Azure.ResourceManager.ElasticSan
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VolumeGroupProperties();
@@ -195,6 +237,10 @@ namespace Azure.ResourceManager.ElasticSan
             }
             set
             {
+                if (!_hasFlattenedProperties && _flattenedProperties is not null)
+                {
+                    _hasFlattenedProperties = true;
+                }
                 if (Properties is null)
                 {
                     Properties = new VolumeGroupProperties();
@@ -208,11 +254,8 @@ namespace Azure.ResourceManager.ElasticSan
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new VolumeGroupProperties();
-                }
-                return Properties.VirtualNetworkRules;
+                _flattenedProperties ??= new VolumeGroupProperties();
+                return _flattenedProperties.VirtualNetworkRules;
             }
         }
     }

@@ -17,6 +17,10 @@ namespace Azure.ResourceManager.FrontDoor.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        private CustomRuleList _flattenedRulesList;
+        private bool _hasFlattenedRulesList;
+        private ManagedRuleSetList _flattenedManagedRules;
+        private bool _hasFlattenedManagedRules;
 
         /// <summary> Initializes a new instance of <see cref="WebApplicationFirewallPolicyProperties"/>. </summary>
         public WebApplicationFirewallPolicyProperties()
@@ -55,11 +59,41 @@ namespace Azure.ResourceManager.FrontDoor.Models
 
         /// <summary> Describes custom rules inside the policy. </summary>
         [WirePath("customRules")]
-        internal CustomRuleList RulesList { get; set; }
+        internal CustomRuleList RulesList
+        {
+            get
+            {
+                if (_hasFlattenedRulesList || _flattenedRulesList is not null && _flattenedRulesList.Rules is not null && Optional.IsCollectionDefined(_flattenedRulesList.Rules))
+                {
+                    return _flattenedRulesList;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedRulesList = value;
+                _hasFlattenedRulesList = value is not null;
+            }
+        }
 
         /// <summary> Describes managed rules inside the policy. </summary>
         [WirePath("managedRules")]
-        internal ManagedRuleSetList ManagedRules { get; set; }
+        internal ManagedRuleSetList ManagedRules
+        {
+            get
+            {
+                if (_hasFlattenedManagedRules || _flattenedManagedRules is not null && (_flattenedManagedRules.ManagedRuleSets is not null && Optional.IsCollectionDefined(_flattenedManagedRules.ManagedRuleSets) || _flattenedManagedRules.Exceptions is not null && Optional.IsCollectionDefined(_flattenedManagedRules.Exceptions)))
+                {
+                    return _flattenedManagedRules;
+                }
+                return null;
+            }
+            set
+            {
+                _flattenedManagedRules = value;
+                _hasFlattenedManagedRules = value is not null;
+            }
+        }
 
         /// <summary> Describes Frontend Endpoints associated with this Web Application Firewall policy. </summary>
         [WirePath("frontendEndpointLinks")]
@@ -87,11 +121,8 @@ namespace Azure.ResourceManager.FrontDoor.Models
         {
             get
             {
-                if (RulesList is null)
-                {
-                    RulesList = new CustomRuleList();
-                }
-                return RulesList.Rules;
+                _flattenedRulesList ??= new CustomRuleList();
+                return _flattenedRulesList.Rules;
             }
         }
 
@@ -101,11 +132,8 @@ namespace Azure.ResourceManager.FrontDoor.Models
         {
             get
             {
-                if (ManagedRules is null)
-                {
-                    ManagedRules = new ManagedRuleSetList();
-                }
-                return ManagedRules.ManagedRuleSets;
+                _flattenedManagedRules ??= new ManagedRuleSetList();
+                return _flattenedManagedRules.ManagedRuleSets;
             }
         }
 
@@ -115,11 +143,8 @@ namespace Azure.ResourceManager.FrontDoor.Models
         {
             get
             {
-                if (ManagedRules is null)
-                {
-                    ManagedRules = new ManagedRuleSetList();
-                }
-                return ManagedRules.Exceptions;
+                _flattenedManagedRules ??= new ManagedRuleSetList();
+                return _flattenedManagedRules.Exceptions;
             }
         }
     }
