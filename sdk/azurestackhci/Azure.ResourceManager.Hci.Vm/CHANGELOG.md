@@ -1,13 +1,13 @@
 # Release History
 
-## 1.0.0-beta.3 (2026-12-08)
+## 1.0.0-beta.3 (2026-12-10)
 
 ### Features Added
 
 - Upgraded API version to `2026-07-01-preview`.
 - Added snapshot management support via `HciVmSnapshotResource`, `HciVmSnapshotCollection`, `HciVmSnapshotData`, `HciVmSnapshotProperties` (including `CreatedOn` and `DiskSizeInBytes`), `HciVmSnapshotPatch`, `HciVmSnapshotStatus`, `HciVmSnapshotProvisioningStatus`, `HciVmDiskCreationSource`, and `HciVmDiskCreateOption`.
 - Added NAT gateway inbound rule management via `HciVmInboundRuleResource`, `HciVmInboundRuleCollection`, `HciVmInboundRuleData`, `HciVmInboundRuleProperties`, `HciVmInboundRuleProtocol`, `HciVmInboundRuleStatus`, and `HciVmInboundRuleProvisioningStatus`.
-- Added `PowerOff` / `PowerOffAsync` operations to `HciVmInstanceResource` accepting `HciVmPowerOffConfig` (`ShouldSkipShutdown`).
+- Added `PowerOff` / `PowerOffAsync` operations to `HciVmInstanceResource` accepting `HciVmPowerOffContent` (`ShouldSkipShutdown`).
 - Added `OperationDetails` (`HciVmInstanceOperationStepResult`) to `HciVmInstanceStatus`, `CreationData` (`HciVmDiskCreationSource`) to `HciVmVirtualHardDiskProperties`, `IsEnabled` to `HciVmInstanceHardwareProfileDynamicMemoryConfiguration`, and `DynamicMemoryConfiguration` to `HciVmInstanceHardwareProfilePatch`.
 
 ### Other Changes

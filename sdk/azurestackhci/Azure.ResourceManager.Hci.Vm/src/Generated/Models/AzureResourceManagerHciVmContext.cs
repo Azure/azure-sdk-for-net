@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Hci.Vm
     [ModelReaderWriterBuildable(typeof(HciVmOSProfileSshConfiguration))]
     [ModelReaderWriterBuildable(typeof(HciVmOSProfileSshPublicKey))]
     [ModelReaderWriterBuildable(typeof(HciVmOSProfileWindowsConfiguration))]
-    [ModelReaderWriterBuildable(typeof(HciVmPowerOffConfig))]
+    [ModelReaderWriterBuildable(typeof(HciVmPowerOffContent))]
     [ModelReaderWriterBuildable(typeof(HciVmPublicIPAddressArmReference))]
     [ModelReaderWriterBuildable(typeof(HciVmPublicIPAddressData))]
     [ModelReaderWriterBuildable(typeof(HciVmPublicIPAddressPatch))]

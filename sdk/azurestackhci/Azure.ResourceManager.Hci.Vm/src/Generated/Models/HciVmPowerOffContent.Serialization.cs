@@ -15,61 +15,61 @@ using Azure.ResourceManager.Hci.Vm;
 namespace Azure.ResourceManager.Hci.Vm.Models
 {
     /// <summary> The operation gracefully shuts down a virtual machine by requesting the operating system to shut down. The virtual machine can be restarted with the same provisioned resources. To force an immediate shut down, see the skipShutdown flag. </summary>
-    public partial class HciVmPowerOffConfig : IJsonModel<HciVmPowerOffConfig>
+    public partial class HciVmPowerOffContent : IJsonModel<HciVmPowerOffContent>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual HciVmPowerOffConfig PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual HciVmPowerOffContent PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<HciVmPowerOffConfig>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<HciVmPowerOffContent>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeHciVmPowerOffConfig(document.RootElement, options);
+                        return DeserializeHciVmPowerOffContent(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(HciVmPowerOffConfig)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(HciVmPowerOffContent)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<HciVmPowerOffConfig>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<HciVmPowerOffContent>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerHciVmContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(HciVmPowerOffConfig)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(HciVmPowerOffContent)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<HciVmPowerOffConfig>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<HciVmPowerOffContent>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        HciVmPowerOffConfig IPersistableModel<HciVmPowerOffConfig>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        HciVmPowerOffContent IPersistableModel<HciVmPowerOffContent>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<HciVmPowerOffConfig>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<HciVmPowerOffContent>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="hciVmPowerOffConfig"> The <see cref="HciVmPowerOffConfig"/> to serialize into <see cref="RequestContent"/>. </param>
-        internal static RequestContent ToRequestContent(HciVmPowerOffConfig hciVmPowerOffConfig)
+        /// <param name="hciVmPowerOffContent"> The <see cref="HciVmPowerOffContent"/> to serialize into <see cref="RequestContent"/>. </param>
+        internal static RequestContent ToRequestContent(HciVmPowerOffContent hciVmPowerOffContent)
         {
-            if (hciVmPowerOffConfig == null)
+            if (hciVmPowerOffContent == null)
             {
                 return null;
             }
-            return RequestContent.Create(hciVmPowerOffConfig, ModelSerializationExtensions.WireOptions);
+            return RequestContent.Create(hciVmPowerOffContent, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<HciVmPowerOffConfig>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<HciVmPowerOffContent>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -80,10 +80,10 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<HciVmPowerOffConfig>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<HciVmPowerOffContent>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(HciVmPowerOffConfig)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(HciVmPowerOffContent)} does not support writing '{format}' format.");
             }
             if (Optional.IsDefined(ShouldSkipShutdown))
             {
@@ -109,24 +109,24 @@ namespace Azure.ResourceManager.Hci.Vm.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        HciVmPowerOffConfig IJsonModel<HciVmPowerOffConfig>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        HciVmPowerOffContent IJsonModel<HciVmPowerOffContent>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual HciVmPowerOffConfig JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual HciVmPowerOffContent JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<HciVmPowerOffConfig>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<HciVmPowerOffContent>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(HciVmPowerOffConfig)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(HciVmPowerOffContent)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeHciVmPowerOffConfig(document.RootElement, options);
+            return DeserializeHciVmPowerOffContent(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static HciVmPowerOffConfig DeserializeHciVmPowerOffConfig(JsonElement element, ModelReaderWriterOptions options)
+        internal static HciVmPowerOffContent DeserializeHciVmPowerOffContent(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -150,7 +150,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new HciVmPowerOffConfig(shouldSkipShutdown, additionalBinaryDataProperties);
+            return new HciVmPowerOffContent(shouldSkipShutdown, additionalBinaryDataProperties);
         }
     }
 }

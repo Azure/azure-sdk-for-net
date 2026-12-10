@@ -1355,10 +1355,10 @@ namespace Azure.ResourceManager.Hci.Vm.Models
 
         /// <summary> The operation gracefully shuts down a virtual machine by requesting the operating system to shut down. The virtual machine can be restarted with the same provisioned resources. To force an immediate shut down, see the skipShutdown flag. </summary>
         /// <param name="shouldSkipShutdown"> Indicates whether to perform an immediate shut down. When set to true, the VM is forcefully shut down. If not specified, the default value is false, and the operation attempts a graceful shut down of the VM. </param>
-        /// <returns> A new <see cref="Models.HciVmPowerOffConfig"/> instance for mocking. </returns>
-        public static HciVmPowerOffConfig HciVmPowerOffConfig(bool? shouldSkipShutdown = default)
+        /// <returns> A new <see cref="Models.HciVmPowerOffContent"/> instance for mocking. </returns>
+        public static HciVmPowerOffContent HciVmPowerOffContent(bool? shouldSkipShutdown = default)
         {
-            return new HciVmPowerOffConfig(shouldSkipShutdown, default);
+            return new HciVmPowerOffContent(shouldSkipShutdown, default);
         }
 
         /// <summary> Defines the HybridIdentityMetadata. </summary>
