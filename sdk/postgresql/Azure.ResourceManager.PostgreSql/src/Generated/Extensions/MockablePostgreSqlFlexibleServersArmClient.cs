@@ -90,20 +90,20 @@ namespace Azure.ResourceManager.PostgreSql.FlexibleServers.Mocking
             return new VirtualEndpointResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="MaintenanceEventResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="PostgreSqlFlexibleServerMaintenanceEventResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MaintenanceEventResource"/> object. </returns>
-        public virtual MaintenanceEventResource GetMaintenanceEventResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="PostgreSqlFlexibleServerMaintenanceEventResource"/> object. </returns>
+        public virtual PostgreSqlFlexibleServerMaintenanceEventResource GetPostgreSqlFlexibleServerMaintenanceEventResource(ResourceIdentifier id)
         {
-            return new MaintenanceEventResource(Client, id);
+            return new PostgreSqlFlexibleServerMaintenanceEventResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="MajorVersionUpgradePrecheckResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="PostgreSqlFlexibleServerMajorVersionUpgradePrecheckResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MajorVersionUpgradePrecheckResource"/> object. </returns>
-        public virtual MajorVersionUpgradePrecheckResource GetMajorVersionUpgradePrecheckResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="PostgreSqlFlexibleServerMajorVersionUpgradePrecheckResource"/> object. </returns>
+        public virtual PostgreSqlFlexibleServerMajorVersionUpgradePrecheckResource GetPostgreSqlFlexibleServerMajorVersionUpgradePrecheckResource(ResourceIdentifier id)
         {
-            return new MajorVersionUpgradePrecheckResource(Client, id);
+            return new PostgreSqlFlexibleServerMajorVersionUpgradePrecheckResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="PostgreSqlFlexibleServerMicrosoftEntraAdministratorResource"/> along with the instance operations that can be performed on it but with no data. </summary>

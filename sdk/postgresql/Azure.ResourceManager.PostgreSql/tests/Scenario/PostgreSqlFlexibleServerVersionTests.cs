@@ -3,6 +3,7 @@
 
 using System;
 using System.ClientModel.Primitives;
+using System.Reflection;
 using System.Text.Json;
 using Azure.Core;
 using Azure.ResourceManager.PostgreSql.FlexibleServers;
@@ -57,18 +58,18 @@ namespace Azure.ResourceManager.PostgreSql.Tests
         public void UpgradeVersionsRoundTripAsStrings(string value)
         {
             var version = new PostgreSqlFlexibleServerVersion(value);
-            var content = new StartMajorVersionUpgradePrecheckContent(version);
+            var content = new PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckContent(version);
             var wireOptions = new ModelReaderWriterOptions("W");
             BinaryData contentData = ModelReaderWriter.Write(content, wireOptions);
             using JsonDocument contentJson = JsonDocument.Parse(contentData);
             Assert.That(contentJson.RootElement.GetProperty("targetVersion").GetString(), Is.EqualTo(value));
-            Assert.That(ModelReaderWriter.Read<StartMajorVersionUpgradePrecheckContent>(contentData, wireOptions).TargetVersion, Is.EqualTo(version));
+            Assert.That(ModelReaderWriter.Read<PostgreSqlFlexibleServerStartMajorVersionUpgradePrecheckContent>(contentData, wireOptions).TargetVersion, Is.EqualTo(version));
 
-            var precheck = ArmPostgreSqlFlexibleServersModelFactory.MajorVersionUpgradePrecheckProperties(targetVersion: version);
+            var precheck = ArmPostgreSqlFlexibleServersModelFactory.PostgreSqlFlexibleServerMajorVersionUpgradePrecheckProperties(targetVersion: version);
             BinaryData precheckData = ModelReaderWriter.Write(precheck);
             using JsonDocument precheckJson = JsonDocument.Parse(precheckData);
             Assert.That(precheckJson.RootElement.GetProperty("targetVersion").GetString(), Is.EqualTo(value));
-            Assert.That(ModelReaderWriter.Read<MajorVersionUpgradePrecheckProperties>(precheckData).TargetVersion, Is.EqualTo(version));
+            Assert.That(ModelReaderWriter.Read<PostgreSqlFlexibleServerMajorVersionUpgradePrecheckProperties>(precheckData).TargetVersion, Is.EqualTo(version));
 
             var sequence = ArmPostgreSqlFlexibleServersModelFactory.PostgreSqlMajorVersionUpgradeSequence(
                 sourceVersion: PostgreSqlFlexibleServerVersion.Ver15, targetVersion: version);
@@ -85,7 +86,7 @@ namespace Azure.ResourceManager.PostgreSql.Tests
         [TestCase("{\"sourceVersion\":null,\"targetVersion\":null}")]
         public void UpgradeResponseVersionsCanBeOmittedOrNull(string json)
         {
-            var precheck = ModelReaderWriter.Read<MajorVersionUpgradePrecheckProperties>(BinaryData.FromString(json));
+            var precheck = ModelReaderWriter.Read<PostgreSqlFlexibleServerMajorVersionUpgradePrecheckProperties>(BinaryData.FromString(json));
             Assert.That(precheck.TargetVersion, Is.Null);
             var sequence = ModelReaderWriter.Read<PostgreSqlMajorVersionUpgradeSequence>(BinaryData.FromString(json));
             Assert.That(sequence.SourceVersion, Is.Null);
@@ -188,6 +189,69 @@ namespace Azure.ResourceManager.PostgreSql.Tests
             Assert.That(restoredServer.Backup.ImmutableBackup, Is.EqualTo(immutableBackup));
             Assert.That(restoredPatch.FipsMode, Is.EqualTo(fipsMode));
             Assert.That(restoredPatch.Backup.ImmutableBackup, Is.EqualTo(immutableBackup));
+        }
+
+        [Test]
+        public void TuningOptionDataModelFactoryDoesNotRecurse()
+        {
+            var tuningOption = ArmPostgreSqlFlexibleServersModelFactory.PostgreSqlFlexibleServerTuningOptionData(name: "index");
+            Assert.That(tuningOption, Is.Not.Null);
+            Assert.That(tuningOption.Name, Is.EqualTo("index"));
+
+            var gaTuningOption = ArmPostgreSqlFlexibleServersModelFactory.PostgreSqlFlexibleServerTuningOptionData(null, "index", default, null);
+            Assert.That(gaTuningOption, Is.Not.Null);
+            Assert.That(gaTuningOption.Name, Is.EqualTo("index"));
+        }
+
+        [Test]
+        public void DatabaseDataModelFactoryDoesNotRecurse()
+        {
+            var database = ArmPostgreSqlFlexibleServersModelFactory.PostgreSqlFlexibleServerDatabaseData(name: "db1", charset: "UTF8");
+            Assert.That(database, Is.Not.Null);
+            Assert.That(database.Name, Is.EqualTo("db1"));
+            Assert.That(database.Charset, Is.EqualTo("UTF8"));
+        }
+
+        [Test]
+        public void MigrationDataModelFactoryArgumentsCanBeOmitted()
+        {
+            var migration = ArmPostgreSqlFlexibleServersModelFactory.PostgreSqlMigrationData(name: "m1");
+            Assert.That(migration, Is.Not.Null);
+            Assert.That(migration.Name, Is.EqualTo("m1"));
+            Assert.That(migration.Tags, Is.Empty);
+        }
+
+        [Test]
+        public void AllPublicModelFactoryMethodsSucceedWithDefaultArguments()
+        {
+            MethodInfo[] methods = typeof(ArmPostgreSqlFlexibleServersModelFactory).GetMethods(BindingFlags.Public | BindingFlags.Static | BindingFlags.DeclaredOnly);
+            Assert.That(methods.Length, Is.GreaterThan(100));
+
+            foreach (MethodInfo method in methods)
+            {
+                ParameterInfo[] parameters = method.GetParameters();
+                object[] args = new object[parameters.Length];
+                for (int i = 0; i < parameters.Length; i++)
+                {
+                    Type parameterType = parameters[i].ParameterType;
+                    args[i] = parameterType.IsValueType ? Activator.CreateInstance(parameterType) : null;
+                }
+
+                object result = method.Invoke(null, args);
+                Assert.That(result, Is.Not.Null, $"Model factory method {method} returned null.");
+            }
+        }
+
+        [Test]
+        public void MaintenanceEventEstimatedDowntimeAndAutoGrowMaxSizeRoundTrip()
+        {
+            var maintenanceProps = ModelReaderWriter.Read<PostgreSqlFlexibleServerMaintenanceEventProperties>(
+                BinaryData.FromString("{\"maintenanceType\":\"PlannedMaintenance\",\"status\":\"Planned\",\"startTime\":\"2026-12-10T00:00:00Z\",\"endTime\":\"2026-12-10T01:00:00Z\",\"estimatedDowntime\":\"PT60S\",\"deferrable\":true,\"originalStartTime\":\"2026-12-10T00:00:00Z\"}"));
+            Assert.That(maintenanceProps.EstimatedDowntime, Is.EqualTo(TimeSpan.FromSeconds(60)));
+
+            var storage = new PostgreSqlFlexibleServerStorage { AutoGrowMaxSizeInMB = 65536 };
+            using JsonDocument storageJson = JsonDocument.Parse(ModelReaderWriter.Write(storage));
+            Assert.That(storageJson.RootElement.GetProperty("autoGrowMaxThresholdMb").GetInt32(), Is.EqualTo(65536));
         }
     }
 }
