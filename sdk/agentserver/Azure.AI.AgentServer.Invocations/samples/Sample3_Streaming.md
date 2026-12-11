@@ -5,7 +5,7 @@ This sample builds a code generation agent that streams results back to the call
 ## Prerequisites
 
 ```dotnetcli
-dotnet add package Azure.AI.AgentServer.Invocations --prerelease
+dotnet add package Azure.AI.AgentServer.Invocations
 ```
 
 ## Implement the handler

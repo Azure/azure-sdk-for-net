@@ -436,7 +436,7 @@ namespace Azure.ResourceManager.Cdn
             {
                 CancellationToken = cancellationToken
             };
-            return new CdnUsageAsync0CollectionResultOfT(
+            return new Endpoints.GetResourceUsagesAsyncCollectionResultOfT(
                 _endpointsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -475,7 +475,7 @@ namespace Azure.ResourceManager.Cdn
             {
                 CancellationToken = cancellationToken
             };
-            return new CdnUsage0CollectionResultOfT(
+            return new Endpoints.GetResourceUsagesCollectionResultOfT(
                 _endpointsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

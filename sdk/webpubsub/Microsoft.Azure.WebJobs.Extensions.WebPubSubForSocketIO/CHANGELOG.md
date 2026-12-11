@@ -1,6 +1,20 @@
 # Release History
 
-## 1.0.1 (2026-11-23)
+## 1.2.0-beta.1 (Unreleased)
+
+### Features Added
+
+### Breaking Changes
+
+### Bugs Fixed
+
+### Other Changes
+
+## 1.1.0 (2026-12-03)
+
+### Breaking Changes
+
+- `AddSocketToRoom` now rejects room names, namespaces, and socket IDs containing `U+FFFD` or unpaired UTF-16 surrogates to prevent ambiguous group membership. This also rejects intentionally supplied `U+FFFD` characters. Sending to and removing members from existing rooms are unchanged.
 
 ### Bugs Fixed
 

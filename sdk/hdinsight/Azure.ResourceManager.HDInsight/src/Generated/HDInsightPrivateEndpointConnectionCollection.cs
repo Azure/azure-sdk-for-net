@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.HDInsight
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HDInsightPrivateEndpointConnectionData, HDInsightPrivateEndpointConnectionResource>(new HDInsightPrivateEndpointConnectionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<HDInsightPrivateEndpointConnectionData, HDInsightPrivateEndpointConnectionResource>(new PrivateEndpointConnections.GetByClusterAsyncCollectionResultOfT(
                 _privateEndpointConnectionsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.HDInsight
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HDInsightPrivateEndpointConnectionData, HDInsightPrivateEndpointConnectionResource>(new HDInsightPrivateEndpointConnectionDataCollectionResultOfT(
+            return new PageableWrapper<HDInsightPrivateEndpointConnectionData, HDInsightPrivateEndpointConnectionResource>(new PrivateEndpointConnections.GetByClusterCollectionResultOfT(
                 _privateEndpointConnectionsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

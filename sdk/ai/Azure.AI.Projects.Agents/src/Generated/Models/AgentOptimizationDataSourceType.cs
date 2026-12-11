@@ -48,7 +48,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="AgentOptimizationDataSourceType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AgentOptimizationDataSourceType?(string value) => value == null ? null : new AgentOptimizationDataSourceType(value);
+        public static implicit operator AgentOptimizationDataSourceType?(string value) => value == null ? (AgentOptimizationDataSourceType?)null : new AgentOptimizationDataSourceType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

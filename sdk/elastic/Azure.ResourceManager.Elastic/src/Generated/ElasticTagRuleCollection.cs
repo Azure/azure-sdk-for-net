@@ -285,7 +285,7 @@ namespace Azure.ResourceManager.Elastic
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ElasticTagRuleData, ElasticTagRuleResource>(new ElasticTagRuleDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ElasticTagRuleData, ElasticTagRuleResource>(new TagRules.GetAllAsyncCollectionResultOfT(
                 _tagRulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -319,7 +319,7 @@ namespace Azure.ResourceManager.Elastic
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ElasticTagRuleData, ElasticTagRuleResource>(new ElasticTagRuleDataCollectionResultOfT(
+            return new PageableWrapper<ElasticTagRuleData, ElasticTagRuleResource>(new TagRules.GetAllCollectionResultOfT(
                 _tagRulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

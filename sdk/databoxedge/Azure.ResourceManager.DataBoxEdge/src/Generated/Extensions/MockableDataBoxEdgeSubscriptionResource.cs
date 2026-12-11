@@ -70,7 +70,7 @@ namespace Azure.ResourceManager.DataBoxEdge.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DataBoxEdgeDeviceData, DataBoxEdgeDeviceResource>(new DataBoxEdgeDeviceDataAsync0CollectionResultOfT(DevicesRestClient, Id.SubscriptionId, expand, context, "MockableDataBoxEdgeSubscriptionResource.GetDataBoxEdgeDevices"), data => new DataBoxEdgeDeviceResource(Client, data));
+            return new AsyncPageableWrapper<DataBoxEdgeDeviceData, DataBoxEdgeDeviceResource>(new Devices.GetBySubscriptionAsyncCollectionResultOfT(DevicesRestClient, Id.SubscriptionId, expand, context, "MockableDataBoxEdgeSubscriptionResource.GetDataBoxEdgeDevices"), data => new DataBoxEdgeDeviceResource(Client, data));
         }
 
         /// <summary>
@@ -99,7 +99,7 @@ namespace Azure.ResourceManager.DataBoxEdge.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DataBoxEdgeDeviceData, DataBoxEdgeDeviceResource>(new DataBoxEdgeDeviceData0CollectionResultOfT(DevicesRestClient, Id.SubscriptionId, expand, context, "MockableDataBoxEdgeSubscriptionResource.GetDataBoxEdgeDevices"), data => new DataBoxEdgeDeviceResource(Client, data));
+            return new PageableWrapper<DataBoxEdgeDeviceData, DataBoxEdgeDeviceResource>(new Devices.GetBySubscriptionCollectionResultOfT(DevicesRestClient, Id.SubscriptionId, expand, context, "MockableDataBoxEdgeSubscriptionResource.GetDataBoxEdgeDevices"), data => new DataBoxEdgeDeviceResource(Client, data));
         }
 
         /// <summary>
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.DataBoxEdge.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AvailableDataBoxEdgeSkuAsyncCollectionResultOfT(AvailableSkusRestClient, Id.SubscriptionId, context, "MockableDataBoxEdgeSubscriptionResource.GetAvailableSkus");
+            return new AvailableSkus.GetAvailableSkusAsyncCollectionResultOfT(AvailableSkusRestClient, Id.SubscriptionId, context, "MockableDataBoxEdgeSubscriptionResource.GetAvailableSkus");
         }
 
         /// <summary>
@@ -155,7 +155,7 @@ namespace Azure.ResourceManager.DataBoxEdge.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AvailableDataBoxEdgeSkuCollectionResultOfT(AvailableSkusRestClient, Id.SubscriptionId, context, "MockableDataBoxEdgeSubscriptionResource.GetAvailableSkus");
+            return new AvailableSkus.GetAvailableSkusCollectionResultOfT(AvailableSkusRestClient, Id.SubscriptionId, context, "MockableDataBoxEdgeSubscriptionResource.GetAvailableSkus");
         }
     }
 }

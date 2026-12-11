@@ -295,7 +295,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<RouteFilterData, RouteFilterResource>(new RouteFilterDataAsyncCollectionResultOfT(_routeFiltersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "RouteFilterCollection.GetAll"), data => new RouteFilterResource(Client, data));
+            return new AsyncPageableWrapper<RouteFilterData, RouteFilterResource>(new RouteFilters.GetByResourceGroupAsyncCollectionResultOfT(_routeFiltersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "RouteFilterCollection.GetAll"), data => new RouteFilterResource(Client, data));
         }
 
         /// <summary>
@@ -323,7 +323,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<RouteFilterData, RouteFilterResource>(new RouteFilterDataCollectionResultOfT(_routeFiltersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "RouteFilterCollection.GetAll"), data => new RouteFilterResource(Client, data));
+            return new PageableWrapper<RouteFilterData, RouteFilterResource>(new RouteFilters.GetByResourceGroupCollectionResultOfT(_routeFiltersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "RouteFilterCollection.GetAll"), data => new RouteFilterResource(Client, data));
         }
 
         /// <summary>

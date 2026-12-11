@@ -292,7 +292,7 @@ namespace Azure.ResourceManager.Dns
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DnsZoneData, DnsZoneResource>(new DnsZoneDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DnsZoneData, DnsZoneResource>(new Zones.GetByResourceGroupAsyncCollectionResultOfT(
                 _zonesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Dns
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DnsZoneData, DnsZoneResource>(new DnsZoneDataCollectionResultOfT(
+            return new PageableWrapper<DnsZoneData, DnsZoneResource>(new Zones.GetByResourceGroupCollectionResultOfT(
                 _zonesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

@@ -294,7 +294,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ElasticPoolData, ElasticPoolResource>(new ElasticPoolDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ElasticPoolData, ElasticPoolResource>(new ElasticPools.GetByServerAsyncCollectionResultOfT(
                 _elasticPoolsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -330,7 +330,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ElasticPoolData, ElasticPoolResource>(new ElasticPoolDataCollectionResultOfT(
+            return new PageableWrapper<ElasticPoolData, ElasticPoolResource>(new ElasticPools.GetByServerCollectionResultOfT(
                 _elasticPoolsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

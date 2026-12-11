@@ -78,7 +78,7 @@ namespace Azure.ResourceManager.PolicyInsights.Mocking
         {
             Argument.AssertNotNull(scope, nameof(scope));
             RequestContext context = new RequestContext { CancellationToken = cancellationToken };
-            return new PolicyEventsGetQueryResultsForResourceAsyncCollectionResultOfT(
+            return new PolicyEvents.GetQueryResultsForResourceAsyncCollectionResultOfT(
                 PolicyEventsRestClient, policyEventType.ToString(), scope.ToString(),
                 policyQuerySettings?.Top, policyQuerySettings?.OrderBy, policyQuerySettings?.Select,
                 policyQuerySettings?.From, policyQuerySettings?.To, policyQuerySettings?.Filter,
@@ -91,7 +91,7 @@ namespace Azure.ResourceManager.PolicyInsights.Mocking
         {
             Argument.AssertNotNull(scope, nameof(scope));
             RequestContext context = new RequestContext { CancellationToken = cancellationToken };
-            return new PolicyEventsGetQueryResultsForResourceCollectionResultOfT(
+            return new PolicyEvents.GetQueryResultsForResourceCollectionResultOfT(
                 PolicyEventsRestClient, policyEventType.ToString(), scope.ToString(),
                 policyQuerySettings?.Top, policyQuerySettings?.OrderBy, policyQuerySettings?.Select,
                 policyQuerySettings?.From, policyQuerySettings?.To, policyQuerySettings?.Filter,
@@ -104,7 +104,7 @@ namespace Azure.ResourceManager.PolicyInsights.Mocking
         {
             Argument.AssertNotNull(scope, nameof(scope));
             RequestContext context = new RequestContext { CancellationToken = cancellationToken };
-            return new PolicyStatesGetQueryResultsForResourceAsyncCollectionResultOfT(
+            return new PolicyStates.GetQueryResultsForResourceAsyncCollectionResultOfT(
                 PolicyStatesRestClient, policyStateType.ToString(), scope.ToString(),
                 policyQuerySettings?.Top, policyQuerySettings?.OrderBy, policyQuerySettings?.Select,
                 policyQuerySettings?.From, policyQuerySettings?.To, policyQuerySettings?.Filter,
@@ -117,7 +117,7 @@ namespace Azure.ResourceManager.PolicyInsights.Mocking
         {
             Argument.AssertNotNull(scope, nameof(scope));
             RequestContext context = new RequestContext { CancellationToken = cancellationToken };
-            return new PolicyStatesGetQueryResultsForResourceCollectionResultOfT(
+            return new PolicyStates.GetQueryResultsForResourceCollectionResultOfT(
                 PolicyStatesRestClient, policyStateType.ToString(), scope.ToString(),
                 policyQuerySettings?.Top, policyQuerySettings?.OrderBy, policyQuerySettings?.Select,
                 policyQuerySettings?.From, policyQuerySettings?.To, policyQuerySettings?.Filter,
@@ -156,7 +156,7 @@ namespace Azure.ResourceManager.PolicyInsights.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PolicyStatesSummarizeForResourceAsyncCollectionResultOfT(
+            return new PolicyStates.SummarizeForResourceAsyncCollectionResultOfT(
                 PolicyStatesRestClient,
                 policyStateSummaryType.ToString(),
                 scope.ToString(),
@@ -199,7 +199,7 @@ namespace Azure.ResourceManager.PolicyInsights.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PolicyStatesSummarizeForResourceCollectionResultOfT(
+            return new PolicyStates.SummarizeForResourceCollectionResultOfT(
                 PolicyStatesRestClient,
                 policyStateSummaryType.ToString(),
                 scope.ToString(),
@@ -218,7 +218,7 @@ namespace Azure.ResourceManager.PolicyInsights.Mocking
         {
             Argument.AssertNotNull(scope, nameof(scope));
             RequestContext context = new RequestContext { CancellationToken = cancellationToken };
-            return new PolicyTrackedResourcesGetQueryResultsForResourceAsyncCollectionResultOfT(
+            return new PolicyTrackedResources.GetQueryResultsForResourceAsyncCollectionResultOfT(
                 PolicyTrackedResourcesRestClient, scope.ToString(), policyTrackedResourceType.ToString(),
                 policyQuerySettings?.Top, policyQuerySettings?.Filter,
                 context, "MockablePolicyInsightsArmClient.GetPolicyTrackedResourceQueryResults");
@@ -229,7 +229,7 @@ namespace Azure.ResourceManager.PolicyInsights.Mocking
         {
             Argument.AssertNotNull(scope, nameof(scope));
             RequestContext context = new RequestContext { CancellationToken = cancellationToken };
-            return new PolicyTrackedResourcesGetQueryResultsForResourceCollectionResultOfT(
+            return new PolicyTrackedResources.GetQueryResultsForResourceCollectionResultOfT(
                 PolicyTrackedResourcesRestClient, scope.ToString(), policyTrackedResourceType.ToString(),
                 policyQuerySettings?.Top, policyQuerySettings?.Filter,
                 context, "MockablePolicyInsightsArmClient.GetPolicyTrackedResourceQueryResults");
@@ -261,7 +261,7 @@ namespace Azure.ResourceManager.PolicyInsights.Mocking
         {
             Argument.AssertNotNull(scope, nameof(scope));
             RequestContext context = new RequestContext { CancellationToken = cancellationToken };
-            return new ComponentPolicyStatesGetQueryResultsForResourceComponentPolicyStatesAsyncCollectionResultOfT(
+            return new ComponentPolicyStates.GetQueryResultsForResourceComponentPolicyStatesAsyncCollectionResultOfT(
                 ComponentPolicyStatesRestClient, scope.ToString(), componentPolicyStatesResource.ToString(),
                 queryOptions?.Top, queryOptions?.OrderBy, queryOptions?.Select,
                 queryOptions?.From, queryOptions?.To, queryOptions?.Filter,
@@ -295,7 +295,7 @@ namespace Azure.ResourceManager.PolicyInsights.Mocking
         {
             Argument.AssertNotNull(scope, nameof(scope));
             RequestContext context = new RequestContext { CancellationToken = cancellationToken };
-            return new ComponentPolicyStatesGetQueryResultsForResourceComponentPolicyStatesCollectionResultOfT(
+            return new ComponentPolicyStates.GetQueryResultsForResourceComponentPolicyStatesCollectionResultOfT(
                 ComponentPolicyStatesRestClient, scope.ToString(), componentPolicyStatesResource.ToString(),
                 queryOptions?.Top, queryOptions?.OrderBy, queryOptions?.Select,
                 queryOptions?.From, queryOptions?.To, queryOptions?.Filter,
@@ -329,7 +329,7 @@ namespace Azure.ResourceManager.PolicyInsights.Mocking
         {
             Argument.AssertNotNull(scope, nameof(scope));
             RequestContext context = new RequestContext { CancellationToken = cancellationToken };
-            return new ComponentPolicyStatesGetQueryResultsForPolicyDefinitionComponentPolicyStatesAsyncCollectionResultOfT(
+            return new ComponentPolicyStates.GetQueryResultsForPolicyDefinitionComponentPolicyStatesAsyncCollectionResultOfT(
                 ComponentPolicyStatesRestClient, scope.SubscriptionId, scope.Name, componentPolicyStatesResource.ToString(),
                 queryOptions?.Top, queryOptions?.OrderBy, queryOptions?.Select,
                 queryOptions?.From, queryOptions?.To, queryOptions?.Filter, queryOptions?.Apply,
@@ -362,7 +362,7 @@ namespace Azure.ResourceManager.PolicyInsights.Mocking
         {
             Argument.AssertNotNull(scope, nameof(scope));
             RequestContext context = new RequestContext { CancellationToken = cancellationToken };
-            return new ComponentPolicyStatesGetQueryResultsForPolicyDefinitionComponentPolicyStatesCollectionResultOfT(
+            return new ComponentPolicyStates.GetQueryResultsForPolicyDefinitionComponentPolicyStatesCollectionResultOfT(
                 ComponentPolicyStatesRestClient, scope.SubscriptionId, scope.Name, componentPolicyStatesResource.ToString(),
                 queryOptions?.Top, queryOptions?.OrderBy, queryOptions?.Select,
                 queryOptions?.From, queryOptions?.To, queryOptions?.Filter, queryOptions?.Apply,
@@ -395,7 +395,7 @@ namespace Azure.ResourceManager.PolicyInsights.Mocking
         {
             Argument.AssertNotNull(scope, nameof(scope));
             RequestContext context = new RequestContext { CancellationToken = cancellationToken };
-            return new ComponentPolicyStatesGetQueryResultsForSubscriptionLevelPolicyAssignmentComponentPolicyStatesAsyncCollectionResultOfT(
+            return new ComponentPolicyStates.GetQueryResultsForSubscriptionLevelPolicyAssignmentComponentPolicyStatesAsyncCollectionResultOfT(
                 ComponentPolicyStatesRestClient, scope.SubscriptionId, scope.Name, componentPolicyStatesResource.ToString(),
                 queryOptions?.Top, queryOptions?.OrderBy, queryOptions?.Select,
                 queryOptions?.From, queryOptions?.To, queryOptions?.Filter, queryOptions?.Apply,
@@ -428,7 +428,7 @@ namespace Azure.ResourceManager.PolicyInsights.Mocking
         {
             Argument.AssertNotNull(scope, nameof(scope));
             RequestContext context = new RequestContext { CancellationToken = cancellationToken };
-            return new ComponentPolicyStatesGetQueryResultsForSubscriptionLevelPolicyAssignmentComponentPolicyStatesCollectionResultOfT(
+            return new ComponentPolicyStates.GetQueryResultsForSubscriptionLevelPolicyAssignmentComponentPolicyStatesCollectionResultOfT(
                 ComponentPolicyStatesRestClient, scope.SubscriptionId, scope.Name, componentPolicyStatesResource.ToString(),
                 queryOptions?.Top, queryOptions?.OrderBy, queryOptions?.Select,
                 queryOptions?.From, queryOptions?.To, queryOptions?.Filter, queryOptions?.Apply,
@@ -461,7 +461,7 @@ namespace Azure.ResourceManager.PolicyInsights.Mocking
         {
             Argument.AssertNotNull(scope, nameof(scope));
             RequestContext context = new RequestContext { CancellationToken = cancellationToken };
-            return new ComponentPolicyStatesGetQueryResultsForResourceGroupLevelPolicyAssignmentComponentPolicyStatesAsyncCollectionResultOfT(
+            return new ComponentPolicyStates.GetQueryResultsForResourceGroupLevelPolicyAssignmentComponentPolicyStatesAsyncCollectionResultOfT(
                 ComponentPolicyStatesRestClient, scope.SubscriptionId, scope.ResourceGroupName, scope.Name, componentPolicyStatesResource.ToString(),
                 queryOptions?.Top, queryOptions?.OrderBy, queryOptions?.Select,
                 queryOptions?.From, queryOptions?.To, queryOptions?.Filter, queryOptions?.Apply,
@@ -494,7 +494,7 @@ namespace Azure.ResourceManager.PolicyInsights.Mocking
         {
             Argument.AssertNotNull(scope, nameof(scope));
             RequestContext context = new RequestContext { CancellationToken = cancellationToken };
-            return new ComponentPolicyStatesGetQueryResultsForResourceGroupLevelPolicyAssignmentComponentPolicyStatesCollectionResultOfT(
+            return new ComponentPolicyStates.GetQueryResultsForResourceGroupLevelPolicyAssignmentComponentPolicyStatesCollectionResultOfT(
                 ComponentPolicyStatesRestClient, scope.SubscriptionId, scope.ResourceGroupName, scope.Name, componentPolicyStatesResource.ToString(),
                 queryOptions?.Top, queryOptions?.OrderBy, queryOptions?.Select,
                 queryOptions?.From, queryOptions?.To, queryOptions?.Filter, queryOptions?.Apply,

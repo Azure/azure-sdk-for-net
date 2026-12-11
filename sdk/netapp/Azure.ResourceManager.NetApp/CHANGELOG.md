@@ -1,6 +1,6 @@
 # Release History
 
-## 1.20.0-beta.3 (Unreleased)
+## 1.21.0-beta.2 (Unreleased)
 
 ### Features Added
 
@@ -10,7 +10,19 @@
 
 ### Other Changes
 
-## 1.20.0-beta.2 (2026-11-24)
+## 1.21.0-beta.1 (2026-11-30)
+
+### Features Added
+
+- Upgraded the default service API version from `2026-09-01` to `2026-09-15-preview`.
+- Added `NetAppApplicationType.Custom` for custom volume groups containing 2 to 12 data volumes, retaining the service wire value `"CUSTOM"`.
+- Added `WorkloadApplicationType` properties of type `NetAppVolumeWorkloadApplicationType` to `NetAppVolumeData` and `NetAppVolumeGroupVolume` for identifying volume workloads.
+
+### Bugs Fixed
+
+- Fixed `LargeVolumeType` and `Language` request serialization and response deserialization on volume and volume-group models.
+
+## 1.20.0 (2026-11-24)
 
 ### Features Added
 
@@ -172,6 +184,7 @@ EnableWriteBackState, LdapServerType, LdapState, OnCertificateConflictAction, Sn
 - Added enums `ActualRansomwareProtectionState`, `DesiredRansomwareProtectionState`, `RansomwareReportSeverity`, `RansomwareReportState`, `RansomwareSuspectResolution`, and `NetAppVolumeQuotaType`.
 
 ### Bugs Fixed
+
 - Fixed debug-time quota resource validation to accept both account-scoped and location-scoped quota resource IDs.
 
 ## 1.15.0-beta.1 (2025-12-01)

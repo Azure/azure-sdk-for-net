@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<WebSiteAnalysisDefinitionData, SiteDiagnosticAnalysisResource>(new WebSiteAnalysisDefinitionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<WebSiteAnalysisDefinitionData, SiteDiagnosticAnalysisResource>(new AnalysisDefinitions.GetSiteAnalysesAsyncCollectionResultOfT(
                 _analysisDefinitionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -212,7 +212,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<WebSiteAnalysisDefinitionData, SiteDiagnosticAnalysisResource>(new WebSiteAnalysisDefinitionDataCollectionResultOfT(
+            return new PageableWrapper<WebSiteAnalysisDefinitionData, SiteDiagnosticAnalysisResource>(new AnalysisDefinitions.GetSiteAnalysesCollectionResultOfT(
                 _analysisDefinitionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

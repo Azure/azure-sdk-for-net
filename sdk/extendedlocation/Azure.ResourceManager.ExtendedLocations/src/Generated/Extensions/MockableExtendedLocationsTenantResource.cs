@@ -69,7 +69,7 @@ namespace Azure.ResourceManager.ExtendedLocations.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new CustomLocationOperationInfoAsyncCollectionResultOfT(CustomLocationsRestClient, context, "MockableExtendedLocationsTenantResource.GetOperations");
+            return new CustomLocations.GetOperationsAsyncCollectionResultOfT(CustomLocationsRestClient, context, "MockableExtendedLocationsTenantResource.GetOperations");
         }
 
         /// <summary>
@@ -97,7 +97,7 @@ namespace Azure.ResourceManager.ExtendedLocations.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new CustomLocationOperationInfoCollectionResultOfT(CustomLocationsRestClient, context, "MockableExtendedLocationsTenantResource.GetOperations");
+            return new CustomLocations.GetOperationsCollectionResultOfT(CustomLocationsRestClient, context, "MockableExtendedLocationsTenantResource.GetOperations");
         }
     }
 }

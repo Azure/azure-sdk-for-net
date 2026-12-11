@@ -18,6 +18,18 @@
   contract (`AAAS002`). Existing code that uses these types fails to compile until the
   corresponding diagnostic is suppressed (for example, `#pragma warning disable AAAS004`
   or `<NoWarn>$(NoWarn);AAAS004</NoWarn>`).
+- `ListRequestOrder` is now an extensible string-backed struct instead of an `enum`, so
+  callers can pass sort orders added by the service later. `FoundryStateStore.ListKeysAsync`
+  now takes `ListRequestOrder? order`, and `null` (the default) still sorts descending.
+  Its built-in values are named `Ascending` and `Descending`. Code using the previous
+  `Asc`/`Desc` member names, `switch` case labels, constants, or `Enum` APIs must be updated.
+  The local fallback supports only the built-in sort orders and throws
+  `NotSupportedException` for custom values.
+- The generated serialization context moved from
+  `Azure.AI.AgentServer.Core.Storage.AzureAIAgentServerCoreStorageContext` to
+  `Azure.AI.AgentServer.Core.AzureAIAgentServerCoreContext`. Code that passes
+  `AzureAIAgentServerCoreStorageContext.Default` to `ModelReaderWriter` must use
+  `AzureAIAgentServerCoreContext.Default`.
 
 ### Bugs Fixed
 

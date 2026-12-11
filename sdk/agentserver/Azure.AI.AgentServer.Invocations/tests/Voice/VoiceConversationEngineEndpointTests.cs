@@ -16,6 +16,8 @@ using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 using NUnit.Framework;
 
+#pragma warning disable AAAS001 // The typed Voice relay is experimental.
+
 #pragma warning disable AAAS005 // Test experimental invocation attribution.
 
 namespace Azure.AI.AgentServer.Invocations.Tests.Voice;
@@ -82,7 +84,7 @@ public class VoiceConversationEngineEndpointTests
         Assert.Multiple(() =>
         {
             Assert.That(handler.Start!.ProtocolVersion, Is.EqualTo("1.0"));
-            Assert.That(handler.Start.Reconnect, Is.False);
+            Assert.That(handler.Start.IsReconnect, Is.False);
             Assert.That(handler.Session!.InvocationContext.SessionId, Is.Not.Empty);
         });
         await AssertResponseAsync(socket, "in_question");
@@ -200,7 +202,7 @@ public class VoiceConversationEngineEndpointTests
             using var socket = await ConnectAsync(app, path);
             await StartSessionAsync(socket, reconnect);
             var handler = observer.Handlers.Last();
-            Assert.That(handler.Start!.Reconnect, Is.EqualTo(reconnect));
+            Assert.That(handler.Start!.IsReconnect, Is.EqualTo(reconnect));
             await CloseAsync(socket);
             await handler.Terminating.Task.WaitAsync(TestTimeout);
         }

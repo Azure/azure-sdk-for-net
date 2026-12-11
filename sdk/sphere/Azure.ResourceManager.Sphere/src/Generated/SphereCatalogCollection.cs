@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Sphere
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SphereCatalogData, SphereCatalogResource>(new SphereCatalogDataAsyncCollectionResultOfT(_catalogsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "SphereCatalogCollection.GetAll"), data => new SphereCatalogResource(Client, data));
+            return new AsyncPageableWrapper<SphereCatalogData, SphereCatalogResource>(new Catalogs.GetByResourceGroupAsyncCollectionResultOfT(_catalogsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "SphereCatalogCollection.GetAll"), data => new SphereCatalogResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.Sphere
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SphereCatalogData, SphereCatalogResource>(new SphereCatalogDataCollectionResultOfT(_catalogsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "SphereCatalogCollection.GetAll"), data => new SphereCatalogResource(Client, data));
+            return new PageableWrapper<SphereCatalogData, SphereCatalogResource>(new Catalogs.GetByResourceGroupCollectionResultOfT(_catalogsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "SphereCatalogCollection.GetAll"), data => new SphereCatalogResource(Client, data));
         }
 
         /// <summary>
