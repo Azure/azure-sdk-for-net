@@ -188,29 +188,29 @@ namespace Azure.ResourceManager.Sql
             }
         }
 
-        /// <summary> Gets a collection of ManagedBackupShortTermRetentionPolicies in the <see cref="RestorableDroppedManagedDatabaseFromDroppedManagedInstanceResource"/>. </summary>
-        /// <returns> An object representing collection of ManagedBackupShortTermRetentionPolicies and their operations over a ManagedBackupShortTermRetentionPolicyResource. </returns>
-        public virtual ManagedBackupShortTermRetentionPolicyCollection GetManagedBackupShortTermRetentionPolicies()
+        /// <summary> Gets a collection of ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicies in the <see cref="RestorableDroppedManagedDatabaseFromDroppedManagedInstanceResource"/>. </summary>
+        /// <returns> An object representing collection of ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicies and their operations over a ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicyResource. </returns>
+        public virtual ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicyCollection GetManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicies()
         {
-            return this.GetCachedClient(client => new ManagedBackupShortTermRetentionPolicyCollection(client, Id));
+            return GetCachedClient(client => new ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicyCollection(client, Id));
         }
 
         /// <summary> Gets the short-term retention policy for a database under a dropped managed instance. </summary>
         /// <param name="policyName"> The policy name. Only default is supported. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         [ForwardsClientCalls]
-        public virtual async Task<Response<ManagedBackupShortTermRetentionPolicyResource>> GetManagedBackupShortTermRetentionPolicyAsync(ManagedShortTermRetentionPolicyName policyName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicyResource>> GetManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicyAsync(ManagedShortTermRetentionPolicyName policyName, CancellationToken cancellationToken = default)
         {
-            return await GetManagedBackupShortTermRetentionPolicies().GetAsync(policyName, cancellationToken).ConfigureAwait(false);
+            return await GetManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicies().GetAsync(policyName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Gets the short-term retention policy for a database under a dropped managed instance. </summary>
         /// <param name="policyName"> The policy name. Only default is supported. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         [ForwardsClientCalls]
-        public virtual Response<ManagedBackupShortTermRetentionPolicyResource> GetManagedBackupShortTermRetentionPolicy(ManagedShortTermRetentionPolicyName policyName, CancellationToken cancellationToken = default)
+        public virtual Response<ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicyResource> GetManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicy(ManagedShortTermRetentionPolicyName policyName, CancellationToken cancellationToken = default)
         {
-            return GetManagedBackupShortTermRetentionPolicies().Get(policyName, cancellationToken);
+            return GetManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicies().Get(policyName, cancellationToken);
         }
     }
 }

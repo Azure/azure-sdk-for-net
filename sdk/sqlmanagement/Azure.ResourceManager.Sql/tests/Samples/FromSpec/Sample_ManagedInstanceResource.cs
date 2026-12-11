@@ -486,7 +486,7 @@ namespace Azure.ResourceManager.Sql.Samples
             ManagedInstanceResource managedInstance = client.GetManagedInstanceResource(managedInstanceResourceId);
 
             // invoke the operation and iterate over the result
-            await foreach (TopQueries item in managedInstance.GetTopQueriesAsync(interval: QueryTimeGrainType.PT1H, observationMetric: SqlMetricType.Duration))
+            await foreach (Models.TopQueries item in managedInstance.GetTopQueriesAsync(interval: QueryTimeGrainType.PT1H, observationMetric: SqlMetricType.Duration))
             {
                 Console.WriteLine($"Succeeded: {item}");
             }
@@ -515,7 +515,7 @@ namespace Azure.ResourceManager.Sql.Samples
             ManagedInstanceResource managedInstance = client.GetManagedInstanceResource(managedInstanceResourceId);
 
             // invoke the operation and iterate over the result
-            await foreach (TopQueries item in managedInstance.GetTopQueriesAsync(databases: "db1,db2", startTime: "2020-03-10T12:00:00Z", endTime: "2020-03-12T12:00:00Z", interval: QueryTimeGrainType.P1D, observationMetric: SqlMetricType.Cpu))
+            await foreach (Models.TopQueries item in managedInstance.GetTopQueriesAsync(databases: "db1,db2", startTime: "2020-03-10T12:00:00Z", endTime: "2020-03-12T12:00:00Z", interval: QueryTimeGrainType.P1D, observationMetric: SqlMetricType.Cpu))
             {
                 Console.WriteLine($"Succeeded: {item}");
             }
@@ -544,7 +544,7 @@ namespace Azure.ResourceManager.Sql.Samples
             ManagedInstanceResource managedInstance = client.GetManagedInstanceResource(managedInstanceResourceId);
 
             // invoke the operation and iterate over the result
-            await foreach (TopQueries item in managedInstance.GetTopQueriesAsync())
+            await foreach (Models.TopQueries item in managedInstance.GetTopQueriesAsync())
             {
                 Console.WriteLine($"Succeeded: {item}");
             }

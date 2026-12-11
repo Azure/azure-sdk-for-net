@@ -72,7 +72,7 @@ namespace Azure.ResourceManager.Sql
         /// <param name="nextLink"> The next link to use for the next page of results. </param>
         private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
         {
-            HttpMessage message = nextLink != null ? _client.CreateNextGetByDatabaseRequest(nextLink, _subscriptionId, _resourceGroupName, _serverName, _databaseName, _context) : _client.CreateGetByDatabaseRequest(_subscriptionId, _resourceGroupName, _serverName, _databaseName, _context);
+            HttpMessage message = nextLink != null ? _client.CreateNextGetTopQueriesRequest(nextLink, _subscriptionId, _resourceGroupName, _serverName, _databaseName, _context) : _client.CreateGetTopQueriesRequest(_subscriptionId, _resourceGroupName, _serverName, _databaseName, _context);
             using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
             scope.Start();
             try

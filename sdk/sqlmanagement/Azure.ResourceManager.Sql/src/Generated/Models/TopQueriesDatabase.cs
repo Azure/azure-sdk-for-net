@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Core;
 using Azure.ResourceManager.Sql;
 
 namespace Azure.ResourceManager.Sql.Models
@@ -34,7 +35,7 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="observationEndsOn"> The end time for the metric. </param>
         /// <param name="queries"> List of top resource consuming queries with appropriate metric data. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal TopQueriesDatabase(string @type, int? numberOfTopQueries, AggregationFunctionType? aggregationFunction, ExecutionType? executionType, SqlMetricType? observedMetric, QueryTimeGrainType? intervalType, DateTimeOffset? observationStartsOn, DateTimeOffset? observationEndsOn, IReadOnlyList<QueryMetrics> queries, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal TopQueriesDatabase(ResourceType? @type, int? numberOfTopQueries, AggregationFunctionType? aggregationFunction, ExecutionType? executionType, SqlMetricType? observedMetric, QueryTimeGrainType? intervalType, DateTimeOffset? observationStartsOn, DateTimeOffset? observationEndsOn, IReadOnlyList<QueryMetrics> queries, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Type = @type;
             NumberOfTopQueries = numberOfTopQueries;
@@ -50,7 +51,7 @@ namespace Azure.ResourceManager.Sql.Models
 
         /// <summary> The Azure resource type reported for the top queries results. </summary>
         [WirePath("type")]
-        public string Type { get; }
+        public ResourceType? Type { get; }
 
         /// <summary> Requested number of top queries. </summary>
         [WirePath("numberOfTopQueries")]

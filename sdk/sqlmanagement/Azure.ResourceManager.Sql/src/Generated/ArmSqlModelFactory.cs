@@ -638,7 +638,7 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="name"> The name of the query text result. Always "current". </param>
         /// <param name="queryText"> The SQL text of the query. Omitted when query text is not included. </param>
         /// <returns> A new <see cref="Models.QueryTextDatabase"/> instance for mocking. </returns>
-        public static QueryTextDatabase QueryTextDatabase(string @type = default, string name = default, string queryText = default)
+        public static QueryTextDatabase QueryTextDatabase(ResourceType? @type = default, string name = default, string queryText = default)
         {
             return new QueryTextDatabase(@type, name, queryText, default);
         }
@@ -3130,7 +3130,7 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> Resource location inherited from the parent server. </param>
         /// <returns> A new <see cref="Sql.ReaderEndpointData"/> instance for mocking. </returns>
-        public static ReaderEndpointData ReaderEndpointData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ReaderEndpointProvisioningState? provisioningState = default, ReaderEndpointPrimaryInfo readerEndpointPrimaryInfo = default, IEnumerable<ResourceIdentifier> databases = default, IDictionary<string, string> tags = default, string location = default)
+        public static ReaderEndpointData ReaderEndpointData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ReaderEndpointProvisioningState? provisioningState = default, ReaderEndpointPrimaryInfo readerEndpointPrimaryInfo = default, IEnumerable<ResourceIdentifier> databases = default, IDictionary<string, string> tags = default, AzureLocation? location = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -3940,12 +3940,12 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="edition"> The edition of the managed instance. </param>
         /// <param name="vCores"> The number of virtual cores provisioned for the managed instance. </param>
         /// <param name="dnsZone"> The DNS zone of the managed instance. </param>
-        /// <param name="zoneRedundant"> Whether the managed instance used zone redundancy. </param>
+        /// <param name="isZoneRedundant"> Whether the managed instance used zone redundancy. </param>
         /// <param name="backupStorageAccountType"> The backup storage redundancy used by the managed instance. </param>
         /// <param name="versionEdition"> The SQL engine version edition of the managed instance. </param>
         /// <param name="state"> The customer-visible state of the dropped managed instance. </param>
         /// <returns> A new <see cref="Models.RestorableDroppedManagedInstanceProperties"/> instance for mocking. </returns>
-        public static RestorableDroppedManagedInstanceProperties RestorableDroppedManagedInstanceProperties(string managedInstanceName = default, DateTimeOffset? createdOn = default, DateTimeOffset? deletedOn = default, string serviceLevelObjective = default, int? reservedStorageSizeGb = default, string resourceGroupName = default, string edition = default, int? vCores = default, string dnsZone = default, bool? zoneRedundant = default, string backupStorageAccountType = default, string versionEdition = default, string state = default)
+        public static RestorableDroppedManagedInstanceProperties RestorableDroppedManagedInstanceProperties(string managedInstanceName = default, DateTimeOffset? createdOn = default, DateTimeOffset? deletedOn = default, string serviceLevelObjective = default, int? reservedStorageSizeGb = default, string resourceGroupName = default, string edition = default, int? vCores = default, string dnsZone = default, bool? isZoneRedundant = default, string backupStorageAccountType = default, string versionEdition = default, string state = default)
         {
             return new RestorableDroppedManagedInstanceProperties(
                 managedInstanceName,
@@ -3957,7 +3957,7 @@ namespace Azure.ResourceManager.Sql.Models
                 edition,
                 vCores,
                 dnsZone,
-                zoneRedundant,
+                isZoneRedundant,
                 backupStorageAccountType,
                 versionEdition,
                 state,
@@ -5590,7 +5590,7 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="observationEndsOn"> The end time for the metric. </param>
         /// <param name="queries"> List of top resource consuming queries with appropriate metric data. </param>
         /// <returns> A new <see cref="Models.TopQueriesDatabase"/> instance for mocking. </returns>
-        public static TopQueriesDatabase TopQueriesDatabase(string @type = default, int? numberOfTopQueries = default, AggregationFunctionType? aggregationFunction = default, ExecutionType? executionType = default, SqlMetricType? observedMetric = default, QueryTimeGrainType? intervalType = default, DateTimeOffset? observationStartsOn = default, DateTimeOffset? observationEndsOn = default, IEnumerable<QueryMetrics> queries = default)
+        public static TopQueriesDatabase TopQueriesDatabase(ResourceType? @type = default, int? numberOfTopQueries = default, AggregationFunctionType? aggregationFunction = default, ExecutionType? executionType = default, SqlMetricType? observedMetric = default, QueryTimeGrainType? intervalType = default, DateTimeOffset? observationStartsOn = default, DateTimeOffset? observationEndsOn = default, IEnumerable<QueryMetrics> queries = default)
         {
             queries ??= new ChangeTrackingList<QueryMetrics>();
 

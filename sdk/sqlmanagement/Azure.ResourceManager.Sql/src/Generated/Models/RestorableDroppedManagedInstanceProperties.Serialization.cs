@@ -119,10 +119,10 @@ namespace Azure.ResourceManager.Sql.Models
                 writer.WritePropertyName("dnsZone"u8);
                 writer.WriteStringValue(DnsZone);
             }
-            if (options.Format != "W" && Optional.IsDefined(ZoneRedundant))
+            if (options.Format != "W" && Optional.IsDefined(IsZoneRedundant))
             {
                 writer.WritePropertyName("zoneRedundant"u8);
-                writer.WriteBooleanValue(ZoneRedundant.Value);
+                writer.WriteBooleanValue(IsZoneRedundant.Value);
             }
             if (options.Format != "W" && Optional.IsDefined(BackupStorageAccountType))
             {
@@ -190,7 +190,7 @@ namespace Azure.ResourceManager.Sql.Models
             string edition = default;
             int? vCores = default;
             string dnsZone = default;
-            bool? zoneRedundant = default;
+            bool? isZoneRedundant = default;
             string backupStorageAccountType = default;
             string versionEdition = default;
             string state = default;
@@ -264,7 +264,7 @@ namespace Azure.ResourceManager.Sql.Models
                     {
                         continue;
                     }
-                    zoneRedundant = prop.Value.GetBoolean();
+                    isZoneRedundant = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("backupStorageAccountType"u8))
@@ -297,7 +297,7 @@ namespace Azure.ResourceManager.Sql.Models
                 edition,
                 vCores,
                 dnsZone,
-                zoneRedundant,
+                isZoneRedundant,
                 backupStorageAccountType,
                 versionEdition,
                 state,

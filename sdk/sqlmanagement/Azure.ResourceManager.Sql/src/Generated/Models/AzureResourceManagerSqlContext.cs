@@ -181,6 +181,7 @@ namespace Azure.ResourceManager.Sql
     [ModelReaderWriterBuildable(typeof(ManagedDatabaseColumnResource))]
     [ModelReaderWriterBuildable(typeof(ManagedDatabaseData))]
     [ModelReaderWriterBuildable(typeof(ManagedDatabaseExtendedAccessibilityInfo))]
+    [ModelReaderWriterBuildable(typeof(ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicyResource))]
     [ModelReaderWriterBuildable(typeof(ManagedDatabaseListResult))]
     [ModelReaderWriterBuildable(typeof(ManagedDatabaseMoveDefinition))]
     [ModelReaderWriterBuildable(typeof(ManagedDatabasePatch))]

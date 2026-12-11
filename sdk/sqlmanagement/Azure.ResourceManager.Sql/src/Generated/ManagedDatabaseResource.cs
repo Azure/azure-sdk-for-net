@@ -1573,7 +1573,7 @@ namespace Azure.ResourceManager.Sql
         /// <returns> An object representing collection of ManagedBackupShortTermRetentionPolicies and their operations over a ManagedBackupShortTermRetentionPolicyResource. </returns>
         public virtual ManagedBackupShortTermRetentionPolicyCollection GetManagedBackupShortTermRetentionPolicies()
         {
-            return this.GetCachedClient(client => new ManagedBackupShortTermRetentionPolicyCollection(client, Id));
+            return GetCachedClient(client => new ManagedBackupShortTermRetentionPolicyCollection(client, Id));
         }
 
         /// <summary> Gets a managed database's short term retention policy. </summary>

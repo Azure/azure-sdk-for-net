@@ -9,6 +9,7 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
+using Azure.Core;
 using Azure.ResourceManager.Sql;
 
 namespace Azure.ResourceManager.Sql.Models
@@ -77,7 +78,7 @@ namespace Azure.ResourceManager.Sql.Models
             if (options.Format != "W" && Optional.IsDefined(Type))
             {
                 writer.WritePropertyName("type"u8);
-                writer.WriteStringValue(Type);
+                writer.WriteStringValue(Type.Value);
             }
             if (options.Format != "W" && Optional.IsDefined(NumberOfTopQueries))
             {
@@ -166,7 +167,7 @@ namespace Azure.ResourceManager.Sql.Models
             {
                 return null;
             }
-            string @type = default;
+            ResourceType? @type = default;
             int? numberOfTopQueries = default;
             AggregationFunctionType? aggregationFunction = default;
             ExecutionType? executionType = default;
@@ -180,7 +181,11 @@ namespace Azure.ResourceManager.Sql.Models
             {
                 if (prop.NameEquals("type"u8))
                 {
-                    @type = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    @type = new ResourceType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("numberOfTopQueries"u8))

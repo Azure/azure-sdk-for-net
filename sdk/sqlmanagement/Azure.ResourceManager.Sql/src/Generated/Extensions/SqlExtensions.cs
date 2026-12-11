@@ -1211,21 +1211,21 @@ namespace Azure.ResourceManager.Sql
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="ManagedBackupShortTermRetentionPolicyResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicyResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableSqlArmClient.GetManagedBackupShortTermRetentionPolicyResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableSqlArmClient.GetManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicyResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="ManagedBackupShortTermRetentionPolicyResource"/> object. </returns>
-        public static ManagedBackupShortTermRetentionPolicyResource GetManagedBackupShortTermRetentionPolicyResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicyResource"/> object. </returns>
+        public static ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicyResource GetManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicyResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableSqlArmClient(client).GetManagedBackupShortTermRetentionPolicyResource(id);
+            return GetMockableSqlArmClient(client).GetManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicyResource(id);
         }
 
         /// <summary>

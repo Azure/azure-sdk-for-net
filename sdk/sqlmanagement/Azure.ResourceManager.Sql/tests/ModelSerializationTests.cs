@@ -4,6 +4,8 @@
 using System;
 using System.ClientModel.Primitives;
 using System.Text.Json;
+using Azure.Core;
+using Azure.ResourceManager.Sql.Models;
 using NUnit.Framework;
 
 namespace Azure.ResourceManager.Sql.Tests
@@ -59,6 +61,60 @@ namespace Azure.ResourceManager.Sql.Tests
 
             Assert.AreEqual("12345", data.MostRecentErrorCode);
             Assert.AreEqual("Replication failed", data.MostRecentErrorMessage);
+        }
+
+        [Test]
+        public void ReaderEndpointDeserializesAzureLocationFromLocationWireName()
+        {
+            var json = BinaryData.FromString("{\"location\":\"eastus\"}");
+            var data = ModelReaderWriter.Read<ReaderEndpointData>(json, new ModelReaderWriterOptions("W"));
+
+            Assert.AreEqual(AzureLocation.EastUS, data.Location);
+
+            var empty = ModelReaderWriter.Read<ReaderEndpointData>(BinaryData.FromString("{}"), new ModelReaderWriterOptions("W"));
+            Assert.IsNull(empty.Location);
+        }
+
+        [Test]
+        public void RestorableDroppedManagedInstancePropertiesReadsIsZoneRedundantFromWireName()
+        {
+            var json = BinaryData.FromString("{\"zoneRedundant\":true}");
+            var properties = ModelReaderWriter.Read<RestorableDroppedManagedInstanceProperties>(json, new ModelReaderWriterOptions("W"));
+
+            Assert.AreEqual(true, properties.IsZoneRedundant);
+        }
+
+        [Test]
+        public void QueryModelsDeserializeResourceTypeFromTypeWireName()
+        {
+            var queryTextJson = BinaryData.FromString("{\"type\":\"Microsoft.Sql/servers/databases/topQueries/queryText\",\"name\":\"current\",\"queryText\":\"SELECT 1\"}");
+            var queryText = ModelReaderWriter.Read<QueryTextDatabase>(queryTextJson, new ModelReaderWriterOptions("W"));
+            Assert.AreEqual(new ResourceType("Microsoft.Sql/servers/databases/topQueries/queryText"), queryText.Type);
+
+            var topQueriesJson = BinaryData.FromString("{\"type\":\"Microsoft.Sql/servers/databases/topQueries\",\"numberOfTopQueries\":5}");
+            var topQueries = ModelReaderWriter.Read<TopQueriesDatabase>(topQueriesJson, new ModelReaderWriterOptions("W"));
+            Assert.AreEqual(new ResourceType("Microsoft.Sql/servers/databases/topQueries"), topQueries.Type);
+        }
+
+        [Test]
+        public void BackupShortTermRetentionPolicyResourceIdentifiersRemainDistinct()
+        {
+            ResourceIdentifier liveId = ManagedBackupShortTermRetentionPolicyResource.CreateResourceIdentifier(
+                "00000000-0000-0000-0000-000000000000",
+                "rg",
+                "mi",
+                "db",
+                ManagedShortTermRetentionPolicyName.Default);
+            ResourceIdentifier droppedId = ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicyResource.CreateResourceIdentifier(
+                "00000000-0000-0000-0000-000000000000",
+                AzureLocation.EastUS,
+                "mi,131403269876900000",
+                "db,131403269876900000",
+                ManagedShortTermRetentionPolicyName.Default);
+
+            Assert.AreEqual(ManagedBackupShortTermRetentionPolicyResource.ResourceType, liveId.ResourceType);
+            Assert.AreEqual(ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicyResource.ResourceType, droppedId.ResourceType);
+            Assert.AreNotEqual(liveId.ResourceType, droppedId.ResourceType);
         }
     }
 }

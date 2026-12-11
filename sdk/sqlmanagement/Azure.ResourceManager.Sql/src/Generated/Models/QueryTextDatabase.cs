@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Core;
 using Azure.ResourceManager.Sql;
 
 namespace Azure.ResourceManager.Sql.Models
@@ -27,7 +28,7 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="name"> The name of the query text result. Always "current". </param>
         /// <param name="queryText"> The SQL text of the query. Omitted when query text is not included. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal QueryTextDatabase(string @type, string name, string queryText, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal QueryTextDatabase(ResourceType? @type, string name, string queryText, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Type = @type;
             Name = name;
@@ -37,7 +38,7 @@ namespace Azure.ResourceManager.Sql.Models
 
         /// <summary> The type of the query text result: Microsoft.Sql/servers/databases/topQueries/queryText. </summary>
         [WirePath("type")]
-        public string Type { get; }
+        public ResourceType? Type { get; }
 
         /// <summary> The name of the query text result. Always "current". </summary>
         [WirePath("name")]

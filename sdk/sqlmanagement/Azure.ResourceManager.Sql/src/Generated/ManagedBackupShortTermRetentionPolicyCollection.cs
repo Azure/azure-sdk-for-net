@@ -21,13 +21,13 @@ namespace Azure.ResourceManager.Sql
 {
     /// <summary>
     /// A class representing a collection of <see cref="ManagedBackupShortTermRetentionPolicyResource"/> and their operations.
-    /// Each <see cref="ManagedBackupShortTermRetentionPolicyResource"/> in the collection will belong to the same instance of <see cref="RestorableDroppedManagedDatabaseFromDroppedManagedInstanceResource"/>.
-    /// To get a <see cref="ManagedBackupShortTermRetentionPolicyCollection"/> instance call the GetManagedBackupShortTermRetentionPolicies method from an instance of <see cref="RestorableDroppedManagedDatabaseFromDroppedManagedInstanceResource"/>.
+    /// Each <see cref="ManagedBackupShortTermRetentionPolicyResource"/> in the collection will belong to the same instance of <see cref="ManagedDatabaseResource"/>.
+    /// To get a <see cref="ManagedBackupShortTermRetentionPolicyCollection"/> instance call the GetManagedBackupShortTermRetentionPolicies method from an instance of <see cref="ManagedDatabaseResource"/>.
     /// </summary>
     public partial class ManagedBackupShortTermRetentionPolicyCollection : ArmCollection, IEnumerable<ManagedBackupShortTermRetentionPolicyResource>, IAsyncEnumerable<ManagedBackupShortTermRetentionPolicyResource>
     {
-        private readonly ClientDiagnostics _managedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesClientDiagnostics;
-        private readonly ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicies _managedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesRestClient;
+        private readonly ClientDiagnostics _managedBackupShortTermRetentionPoliciesClientDiagnostics;
+        private readonly ManagedBackupShortTermRetentionPolicies _managedBackupShortTermRetentionPoliciesRestClient;
 
         /// <summary> Initializes a new instance of ManagedBackupShortTermRetentionPolicyCollection for mocking. </summary>
         protected ManagedBackupShortTermRetentionPolicyCollection()
@@ -39,32 +39,32 @@ namespace Azure.ResourceManager.Sql
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
         internal ManagedBackupShortTermRetentionPolicyCollection(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            this.TryGetApiVersion(ManagedBackupShortTermRetentionPolicyResource.ResourceType, out string managedBackupShortTermRetentionPolicyApiVersion);
-            _managedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Sql", ManagedBackupShortTermRetentionPolicyResource.ResourceType.Namespace, Diagnostics);
-            _managedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesRestClient = new ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicies(_managedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, managedBackupShortTermRetentionPolicyApiVersion ?? "2026-11-01-preview");
-            ManagedBackupShortTermRetentionPolicyCollection.ValidateResourceId(id);
+            TryGetApiVersion(ManagedBackupShortTermRetentionPolicyResource.ResourceType, out string managedBackupShortTermRetentionPolicyApiVersion);
+            _managedBackupShortTermRetentionPoliciesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Sql", ManagedBackupShortTermRetentionPolicyResource.ResourceType.Namespace, Diagnostics);
+            _managedBackupShortTermRetentionPoliciesRestClient = new ManagedBackupShortTermRetentionPolicies(_managedBackupShortTermRetentionPoliciesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, managedBackupShortTermRetentionPolicyApiVersion ?? "2026-11-01-preview");
+            ValidateResourceId(id);
         }
 
         /// <param name="id"></param>
         [Conditional("DEBUG")]
         internal static void ValidateResourceId(ResourceIdentifier id)
         {
-            if (id.ResourceType != RestorableDroppedManagedDatabaseFromDroppedManagedInstanceResource.ResourceType)
+            if (id.ResourceType != ManagedDatabaseResource.ResourceType)
             {
-                throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, RestorableDroppedManagedDatabaseFromDroppedManagedInstanceResource.ResourceType), nameof(id));
+                throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, ManagedDatabaseResource.ResourceType), nameof(id));
             }
         }
 
         /// <summary>
-        /// Gets the short-term retention policy for a database under a dropped managed instance.
+        /// Updates a managed database's short term retention policy.
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.Sql/locations/{locationName}/restorableDroppedManagedInstances/{restorableDroppedManagedInstanceId}/restorableDroppedManagedDatabases/{restorableDroppedDatabaseId}/backupShortTermRetentionPolicies/{policyName}. </description>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/managedInstances/{managedInstanceName}/databases/{databaseName}/backupShortTermRetentionPolicies/{policyName}. </description>
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicies_Get. </description>
+        /// <description> ManagedBackupShortTermRetentionPolicies_CreateOrUpdate. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
@@ -72,11 +72,16 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="policyName"> The policy name. Only default is supported. </param>
+        /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
+        /// <param name="policyName"> The policy name. </param>
+        /// <param name="data"> The short term retention policy info. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<Response<ManagedBackupShortTermRetentionPolicyResource>> GetAsync(ManagedShortTermRetentionPolicyName policyName, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="data"/> is null. </exception>
+        public virtual async Task<ArmOperation<ManagedBackupShortTermRetentionPolicyResource>> CreateOrUpdateAsync(WaitUntil waitUntil, ManagedShortTermRetentionPolicyName policyName, ManagedBackupShortTermRetentionPolicyData data, CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _managedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesClientDiagnostics.CreateScope("ManagedBackupShortTermRetentionPolicyCollection.Get");
+            Argument.AssertNotNull(data, nameof(data));
+
+            using DiagnosticScope scope = _managedBackupShortTermRetentionPoliciesClientDiagnostics.CreateScope("ManagedBackupShortTermRetentionPolicyCollection.CreateOrUpdate");
             scope.Start();
             try
             {
@@ -84,7 +89,114 @@ namespace Azure.ResourceManager.Sql
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _managedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, policyName.ToString(), context);
+                HttpMessage message = _managedBackupShortTermRetentionPoliciesRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, policyName.ToString(), ManagedBackupShortTermRetentionPolicyData.ToRequestContent(data), context);
+                Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
+                SqlArmOperation<ManagedBackupShortTermRetentionPolicyResource> operation = new SqlArmOperation<ManagedBackupShortTermRetentionPolicyResource>(
+                    new ManagedBackupShortTermRetentionPolicyResourceOperationSource(Client),
+                    _managedBackupShortTermRetentionPoliciesClientDiagnostics,
+                    Pipeline,
+                    message.Request,
+                    response,
+                    OperationFinalStateVia.Location);
+                if (waitUntil == WaitUntil.Completed)
+                {
+                    await operation.WaitForCompletionAsync(cancellationToken).ConfigureAwait(false);
+                }
+                return operation;
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Updates a managed database's short term retention policy.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/managedInstances/{managedInstanceName}/databases/{databaseName}/backupShortTermRetentionPolicies/{policyName}. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> ManagedBackupShortTermRetentionPolicies_CreateOrUpdate. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-11-01-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
+        /// <param name="policyName"> The policy name. </param>
+        /// <param name="data"> The short term retention policy info. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="data"/> is null. </exception>
+        public virtual ArmOperation<ManagedBackupShortTermRetentionPolicyResource> CreateOrUpdate(WaitUntil waitUntil, ManagedShortTermRetentionPolicyName policyName, ManagedBackupShortTermRetentionPolicyData data, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(data, nameof(data));
+
+            using DiagnosticScope scope = _managedBackupShortTermRetentionPoliciesClientDiagnostics.CreateScope("ManagedBackupShortTermRetentionPolicyCollection.CreateOrUpdate");
+            scope.Start();
+            try
+            {
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = _managedBackupShortTermRetentionPoliciesRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, policyName.ToString(), ManagedBackupShortTermRetentionPolicyData.ToRequestContent(data), context);
+                Response response = Pipeline.ProcessMessage(message, context);
+                SqlArmOperation<ManagedBackupShortTermRetentionPolicyResource> operation = new SqlArmOperation<ManagedBackupShortTermRetentionPolicyResource>(
+                    new ManagedBackupShortTermRetentionPolicyResourceOperationSource(Client),
+                    _managedBackupShortTermRetentionPoliciesClientDiagnostics,
+                    Pipeline,
+                    message.Request,
+                    response,
+                    OperationFinalStateVia.Location);
+                if (waitUntil == WaitUntil.Completed)
+                {
+                    operation.WaitForCompletion(cancellationToken);
+                }
+                return operation;
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Gets a managed database's short term retention policy.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/managedInstances/{managedInstanceName}/databases/{databaseName}/backupShortTermRetentionPolicies/{policyName}. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> ManagedBackupShortTermRetentionPolicies_Get. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-11-01-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="policyName"> The policy name. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        public virtual async Task<Response<ManagedBackupShortTermRetentionPolicyResource>> GetAsync(ManagedShortTermRetentionPolicyName policyName, CancellationToken cancellationToken = default)
+        {
+            using DiagnosticScope scope = _managedBackupShortTermRetentionPoliciesClientDiagnostics.CreateScope("ManagedBackupShortTermRetentionPolicyCollection.Get");
+            scope.Start();
+            try
+            {
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = _managedBackupShortTermRetentionPoliciesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, policyName.ToString(), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<ManagedBackupShortTermRetentionPolicyData> response = Response.FromValue(ManagedBackupShortTermRetentionPolicyData.FromResponse(result), result);
                 if (response.Value == null)
@@ -101,15 +213,15 @@ namespace Azure.ResourceManager.Sql
         }
 
         /// <summary>
-        /// Gets the short-term retention policy for a database under a dropped managed instance.
+        /// Gets a managed database's short term retention policy.
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.Sql/locations/{locationName}/restorableDroppedManagedInstances/{restorableDroppedManagedInstanceId}/restorableDroppedManagedDatabases/{restorableDroppedDatabaseId}/backupShortTermRetentionPolicies/{policyName}. </description>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/managedInstances/{managedInstanceName}/databases/{databaseName}/backupShortTermRetentionPolicies/{policyName}. </description>
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicies_Get. </description>
+        /// <description> ManagedBackupShortTermRetentionPolicies_Get. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
@@ -117,11 +229,11 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="policyName"> The policy name. Only default is supported. </param>
+        /// <param name="policyName"> The policy name. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual Response<ManagedBackupShortTermRetentionPolicyResource> Get(ManagedShortTermRetentionPolicyName policyName, CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _managedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesClientDiagnostics.CreateScope("ManagedBackupShortTermRetentionPolicyCollection.Get");
+            using DiagnosticScope scope = _managedBackupShortTermRetentionPoliciesClientDiagnostics.CreateScope("ManagedBackupShortTermRetentionPolicyCollection.Get");
             scope.Start();
             try
             {
@@ -129,7 +241,7 @@ namespace Azure.ResourceManager.Sql
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _managedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, policyName.ToString(), context);
+                HttpMessage message = _managedBackupShortTermRetentionPoliciesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, policyName.ToString(), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<ManagedBackupShortTermRetentionPolicyData> response = Response.FromValue(ManagedBackupShortTermRetentionPolicyData.FromResponse(result), result);
                 if (response.Value == null)
@@ -146,15 +258,15 @@ namespace Azure.ResourceManager.Sql
         }
 
         /// <summary>
-        /// Lists short-term retention policies for a database under a dropped managed instance.
+        /// Gets a managed database's short term retention policy list.
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.Sql/locations/{locationName}/restorableDroppedManagedInstances/{restorableDroppedManagedInstanceId}/restorableDroppedManagedDatabases/{restorableDroppedDatabaseId}/backupShortTermRetentionPolicies. </description>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/managedInstances/{managedInstanceName}/databases/{databaseName}/backupShortTermRetentionPolicies. </description>
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicies_ListByRestorableDroppedManagedDatabase. </description>
+        /// <description> ManagedBackupShortTermRetentionPolicies_ListByDatabase. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
@@ -170,10 +282,10 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ManagedBackupShortTermRetentionPolicyData, ManagedBackupShortTermRetentionPolicyResource>(new ManagedBackupShortTermRetentionPolicyDataAsync1CollectionResultOfT(
-                _managedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesRestClient,
+            return new AsyncPageableWrapper<ManagedBackupShortTermRetentionPolicyData, ManagedBackupShortTermRetentionPolicyResource>(new ManagedBackupShortTermRetentionPolicyDataAsyncCollectionResultOfT(
+                _managedBackupShortTermRetentionPoliciesRestClient,
                 Guid.Parse(Id.SubscriptionId),
-                Id.Parent.Parent.Name,
+                Id.ResourceGroupName,
                 Id.Parent.Name,
                 Id.Name,
                 context,
@@ -181,15 +293,15 @@ namespace Azure.ResourceManager.Sql
         }
 
         /// <summary>
-        /// Lists short-term retention policies for a database under a dropped managed instance.
+        /// Gets a managed database's short term retention policy list.
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.Sql/locations/{locationName}/restorableDroppedManagedInstances/{restorableDroppedManagedInstanceId}/restorableDroppedManagedDatabases/{restorableDroppedDatabaseId}/backupShortTermRetentionPolicies. </description>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/managedInstances/{managedInstanceName}/databases/{databaseName}/backupShortTermRetentionPolicies. </description>
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicies_ListByRestorableDroppedManagedDatabase. </description>
+        /// <description> ManagedBackupShortTermRetentionPolicies_ListByDatabase. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
@@ -205,10 +317,10 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ManagedBackupShortTermRetentionPolicyData, ManagedBackupShortTermRetentionPolicyResource>(new ManagedBackupShortTermRetentionPolicyData1CollectionResultOfT(
-                _managedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesRestClient,
+            return new PageableWrapper<ManagedBackupShortTermRetentionPolicyData, ManagedBackupShortTermRetentionPolicyResource>(new ManagedBackupShortTermRetentionPolicyDataCollectionResultOfT(
+                _managedBackupShortTermRetentionPoliciesRestClient,
                 Guid.Parse(Id.SubscriptionId),
-                Id.Parent.Parent.Name,
+                Id.ResourceGroupName,
                 Id.Parent.Name,
                 Id.Name,
                 context,
@@ -220,11 +332,11 @@ namespace Azure.ResourceManager.Sql
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.Sql/locations/{locationName}/restorableDroppedManagedInstances/{restorableDroppedManagedInstanceId}/restorableDroppedManagedDatabases/{restorableDroppedDatabaseId}/backupShortTermRetentionPolicies/{policyName}. </description>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/managedInstances/{managedInstanceName}/databases/{databaseName}/backupShortTermRetentionPolicies/{policyName}. </description>
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicies_Get. </description>
+        /// <description> ManagedBackupShortTermRetentionPolicies_Get. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
@@ -232,11 +344,11 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="policyName"> The policy name. Only default is supported. </param>
+        /// <param name="policyName"> The policy name. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual async Task<Response<bool>> ExistsAsync(ManagedShortTermRetentionPolicyName policyName, CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _managedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesClientDiagnostics.CreateScope("ManagedBackupShortTermRetentionPolicyCollection.Exists");
+            using DiagnosticScope scope = _managedBackupShortTermRetentionPoliciesClientDiagnostics.CreateScope("ManagedBackupShortTermRetentionPolicyCollection.Exists");
             scope.Start();
             try
             {
@@ -244,7 +356,7 @@ namespace Azure.ResourceManager.Sql
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _managedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, policyName.ToString(), context);
+                HttpMessage message = _managedBackupShortTermRetentionPoliciesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, policyName.ToString(), context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
                 Response<ManagedBackupShortTermRetentionPolicyData> response = default;
@@ -273,11 +385,11 @@ namespace Azure.ResourceManager.Sql
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.Sql/locations/{locationName}/restorableDroppedManagedInstances/{restorableDroppedManagedInstanceId}/restorableDroppedManagedDatabases/{restorableDroppedDatabaseId}/backupShortTermRetentionPolicies/{policyName}. </description>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/managedInstances/{managedInstanceName}/databases/{databaseName}/backupShortTermRetentionPolicies/{policyName}. </description>
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicies_Get. </description>
+        /// <description> ManagedBackupShortTermRetentionPolicies_Get. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
@@ -285,11 +397,11 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="policyName"> The policy name. Only default is supported. </param>
+        /// <param name="policyName"> The policy name. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual Response<bool> Exists(ManagedShortTermRetentionPolicyName policyName, CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _managedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesClientDiagnostics.CreateScope("ManagedBackupShortTermRetentionPolicyCollection.Exists");
+            using DiagnosticScope scope = _managedBackupShortTermRetentionPoliciesClientDiagnostics.CreateScope("ManagedBackupShortTermRetentionPolicyCollection.Exists");
             scope.Start();
             try
             {
@@ -297,7 +409,7 @@ namespace Azure.ResourceManager.Sql
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _managedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, policyName.ToString(), context);
+                HttpMessage message = _managedBackupShortTermRetentionPoliciesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, policyName.ToString(), context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
                 Response<ManagedBackupShortTermRetentionPolicyData> response = default;
@@ -326,11 +438,11 @@ namespace Azure.ResourceManager.Sql
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.Sql/locations/{locationName}/restorableDroppedManagedInstances/{restorableDroppedManagedInstanceId}/restorableDroppedManagedDatabases/{restorableDroppedDatabaseId}/backupShortTermRetentionPolicies/{policyName}. </description>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/managedInstances/{managedInstanceName}/databases/{databaseName}/backupShortTermRetentionPolicies/{policyName}. </description>
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicies_Get. </description>
+        /// <description> ManagedBackupShortTermRetentionPolicies_Get. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
@@ -338,11 +450,11 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="policyName"> The policy name. Only default is supported. </param>
+        /// <param name="policyName"> The policy name. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual async Task<NullableResponse<ManagedBackupShortTermRetentionPolicyResource>> GetIfExistsAsync(ManagedShortTermRetentionPolicyName policyName, CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _managedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesClientDiagnostics.CreateScope("ManagedBackupShortTermRetentionPolicyCollection.GetIfExists");
+            using DiagnosticScope scope = _managedBackupShortTermRetentionPoliciesClientDiagnostics.CreateScope("ManagedBackupShortTermRetentionPolicyCollection.GetIfExists");
             scope.Start();
             try
             {
@@ -350,7 +462,7 @@ namespace Azure.ResourceManager.Sql
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _managedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, policyName.ToString(), context);
+                HttpMessage message = _managedBackupShortTermRetentionPoliciesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, policyName.ToString(), context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
                 Response<ManagedBackupShortTermRetentionPolicyData> response = default;
@@ -383,11 +495,11 @@ namespace Azure.ResourceManager.Sql
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.Sql/locations/{locationName}/restorableDroppedManagedInstances/{restorableDroppedManagedInstanceId}/restorableDroppedManagedDatabases/{restorableDroppedDatabaseId}/backupShortTermRetentionPolicies/{policyName}. </description>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/managedInstances/{managedInstanceName}/databases/{databaseName}/backupShortTermRetentionPolicies/{policyName}. </description>
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicies_Get. </description>
+        /// <description> ManagedBackupShortTermRetentionPolicies_Get. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
@@ -395,11 +507,11 @@ namespace Azure.ResourceManager.Sql
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="policyName"> The policy name. Only default is supported. </param>
+        /// <param name="policyName"> The policy name. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual NullableResponse<ManagedBackupShortTermRetentionPolicyResource> GetIfExists(ManagedShortTermRetentionPolicyName policyName, CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _managedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesClientDiagnostics.CreateScope("ManagedBackupShortTermRetentionPolicyCollection.GetIfExists");
+            using DiagnosticScope scope = _managedBackupShortTermRetentionPoliciesClientDiagnostics.CreateScope("ManagedBackupShortTermRetentionPolicyCollection.GetIfExists");
             scope.Start();
             try
             {
@@ -407,7 +519,7 @@ namespace Azure.ResourceManager.Sql
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _managedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, policyName.ToString(), context);
+                HttpMessage message = _managedBackupShortTermRetentionPoliciesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, policyName.ToString(), context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
                 Response<ManagedBackupShortTermRetentionPolicyData> response = default;
@@ -437,18 +549,18 @@ namespace Azure.ResourceManager.Sql
 
         IEnumerator<ManagedBackupShortTermRetentionPolicyResource> IEnumerable<ManagedBackupShortTermRetentionPolicyResource>.GetEnumerator()
         {
-            return this.GetAll().GetEnumerator();
+            return GetAll().GetEnumerator();
         }
 
         IEnumerator IEnumerable.GetEnumerator()
         {
-            return this.GetAll().GetEnumerator();
+            return GetAll().GetEnumerator();
         }
 
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         IAsyncEnumerator<ManagedBackupShortTermRetentionPolicyResource> IAsyncEnumerable<ManagedBackupShortTermRetentionPolicyResource>.GetAsyncEnumerator(CancellationToken cancellationToken)
         {
-            return this.GetAllAsync(cancellationToken: cancellationToken).GetAsyncEnumerator(cancellationToken);
+            return GetAllAsync(cancellationToken: cancellationToken).GetAsyncEnumerator(cancellationToken);
         }
     }
 }

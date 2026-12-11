@@ -32,12 +32,12 @@ namespace Azure.ResourceManager.Sql.Models
         /// <param name="edition"> The edition of the managed instance. </param>
         /// <param name="vCores"> The number of virtual cores provisioned for the managed instance. </param>
         /// <param name="dnsZone"> The DNS zone of the managed instance. </param>
-        /// <param name="zoneRedundant"> Whether the managed instance used zone redundancy. </param>
+        /// <param name="isZoneRedundant"> Whether the managed instance used zone redundancy. </param>
         /// <param name="backupStorageAccountType"> The backup storage redundancy used by the managed instance. </param>
         /// <param name="versionEdition"> The SQL engine version edition of the managed instance. </param>
         /// <param name="state"> The customer-visible state of the dropped managed instance. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal RestorableDroppedManagedInstanceProperties(string managedInstanceName, DateTimeOffset? createdOn, DateTimeOffset? deletedOn, string serviceLevelObjective, int? reservedStorageSizeGb, string resourceGroupName, string edition, int? vCores, string dnsZone, bool? zoneRedundant, string backupStorageAccountType, string versionEdition, string state, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal RestorableDroppedManagedInstanceProperties(string managedInstanceName, DateTimeOffset? createdOn, DateTimeOffset? deletedOn, string serviceLevelObjective, int? reservedStorageSizeGb, string resourceGroupName, string edition, int? vCores, string dnsZone, bool? isZoneRedundant, string backupStorageAccountType, string versionEdition, string state, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ManagedInstanceName = managedInstanceName;
             CreatedOn = createdOn;
@@ -48,7 +48,7 @@ namespace Azure.ResourceManager.Sql.Models
             Edition = edition;
             VCores = vCores;
             DnsZone = dnsZone;
-            ZoneRedundant = zoneRedundant;
+            IsZoneRedundant = isZoneRedundant;
             BackupStorageAccountType = backupStorageAccountType;
             VersionEdition = versionEdition;
             State = state;
@@ -93,7 +93,7 @@ namespace Azure.ResourceManager.Sql.Models
 
         /// <summary> Whether the managed instance used zone redundancy. </summary>
         [WirePath("zoneRedundant")]
-        public bool? ZoneRedundant { get; }
+        public bool? IsZoneRedundant { get; }
 
         /// <summary> The backup storage redundancy used by the managed instance. </summary>
         [WirePath("backupStorageAccountType")]

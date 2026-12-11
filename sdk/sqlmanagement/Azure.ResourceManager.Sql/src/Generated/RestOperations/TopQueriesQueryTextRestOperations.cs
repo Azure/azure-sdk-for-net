@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.Sql
         /// <summary> The ClientDiagnostics is used to provide tracing support for the client library. </summary>
         internal ClientDiagnostics ClientDiagnostics { get; }
 
-        internal HttpMessage CreateGetByQueryRequest(Guid subscriptionId, string resourceGroupName, string serverName, string databaseName, string topQueryName, bool? includeQueryText, RequestContext context)
+        internal HttpMessage CreateGetQueryTextsRequest(Guid subscriptionId, string resourceGroupName, string serverName, string databaseName, string topQueryName, bool? includeQueryText, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -76,7 +76,7 @@ namespace Azure.ResourceManager.Sql
             return message;
         }
 
-        internal HttpMessage CreateNextGetByQueryRequest(Uri nextPage, Guid subscriptionId, string resourceGroupName, string serverName, string databaseName, string topQueryName, bool? includeQueryText, RequestContext context)
+        internal HttpMessage CreateNextGetQueryTextsRequest(Uri nextPage, Guid subscriptionId, string resourceGroupName, string serverName, string databaseName, string topQueryName, bool? includeQueryText, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             if (nextPage.IsAbsoluteUri)

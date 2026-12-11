@@ -547,12 +547,12 @@ namespace Azure.ResourceManager.Sql.Mocking
             return new ManagedRestorableDroppedDbBackupShortTermRetentionPolicyResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="ManagedBackupShortTermRetentionPolicyResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicyResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="ManagedBackupShortTermRetentionPolicyResource"/> object. </returns>
-        public virtual ManagedBackupShortTermRetentionPolicyResource GetManagedBackupShortTermRetentionPolicyResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicyResource"/> object. </returns>
+        public virtual ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicyResource GetManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicyResource(ResourceIdentifier id)
         {
-            return new ManagedBackupShortTermRetentionPolicyResource(Client, id);
+            return new ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPolicyResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="RestorableDroppedManagedDatabaseFromDroppedManagedInstanceResource"/> along with the instance operations that can be performed on it but with no data. </summary>

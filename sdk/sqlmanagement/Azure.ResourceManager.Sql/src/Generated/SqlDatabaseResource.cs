@@ -2265,7 +2265,7 @@ namespace Azure.ResourceManager.Sql
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="TopQueriesDatabase"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<TopQueriesDatabase> GetByDatabaseAsync(CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<TopQueriesDatabase> GetTopQueriesAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
@@ -2278,7 +2278,7 @@ namespace Azure.ResourceManager.Sql
                 Id.Parent.Name,
                 Id.Name,
                 context,
-                "SqlDatabaseResource.GetByDatabase");
+                "SqlDatabaseResource.GetTopQueries");
         }
 
         /// <summary>
@@ -2304,7 +2304,7 @@ namespace Azure.ResourceManager.Sql
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="TopQueriesDatabase"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<TopQueriesDatabase> GetByDatabase(CancellationToken cancellationToken = default)
+        public virtual Pageable<TopQueriesDatabase> GetTopQueries(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
@@ -2317,7 +2317,7 @@ namespace Azure.ResourceManager.Sql
                 Id.Parent.Name,
                 Id.Name,
                 context,
-                "SqlDatabaseResource.GetByDatabase");
+                "SqlDatabaseResource.GetTopQueries");
         }
 
         /// <summary>
@@ -2343,7 +2343,7 @@ namespace Azure.ResourceManager.Sql
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="ReaderEndpointResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<ReaderEndpointResource> GetByDatabaseAsync(CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<ReaderEndpointResource> GetReaderEndpointsAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
@@ -2356,7 +2356,7 @@ namespace Azure.ResourceManager.Sql
                 Id.Parent.Name,
                 Id.Name,
                 context,
-                "SqlDatabaseResource.GetByDatabase"), data => new ReaderEndpointResource(Client, data));
+                "SqlDatabaseResource.GetReaderEndpoints"), data => new ReaderEndpointResource(Client, data));
         }
 
         /// <summary>
@@ -2382,7 +2382,7 @@ namespace Azure.ResourceManager.Sql
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="ReaderEndpointResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<ReaderEndpointResource> GetByDatabase(CancellationToken cancellationToken = default)
+        public virtual Pageable<ReaderEndpointResource> GetReaderEndpoints(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
@@ -2395,7 +2395,7 @@ namespace Azure.ResourceManager.Sql
                 Id.Parent.Name,
                 Id.Name,
                 context,
-                "SqlDatabaseResource.GetByDatabase"), data => new ReaderEndpointResource(Client, data));
+                "SqlDatabaseResource.GetReaderEndpoints"), data => new ReaderEndpointResource(Client, data));
         }
 
         /// <summary>
@@ -2425,7 +2425,7 @@ namespace Azure.ResourceManager.Sql
         /// <exception cref="ArgumentNullException"> <paramref name="topQueryName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="topQueryName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <returns> A collection of <see cref="QueryTextDatabase"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<QueryTextDatabase> GetByQueryAsync(string topQueryName, bool? includeQueryText = default, CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<QueryTextDatabase> GetQueryTextsAsync(string topQueryName, bool? includeQueryText = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(topQueryName, nameof(topQueryName));
 
@@ -2442,7 +2442,7 @@ namespace Azure.ResourceManager.Sql
                 topQueryName,
                 includeQueryText,
                 context,
-                "SqlDatabaseResource.GetByQuery");
+                "SqlDatabaseResource.GetQueryTexts");
         }
 
         /// <summary>
@@ -2472,7 +2472,7 @@ namespace Azure.ResourceManager.Sql
         /// <exception cref="ArgumentNullException"> <paramref name="topQueryName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="topQueryName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <returns> A collection of <see cref="QueryTextDatabase"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<QueryTextDatabase> GetByQuery(string topQueryName, bool? includeQueryText = default, CancellationToken cancellationToken = default)
+        public virtual Pageable<QueryTextDatabase> GetQueryTexts(string topQueryName, bool? includeQueryText = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(topQueryName, nameof(topQueryName));
 
@@ -2489,7 +2489,7 @@ namespace Azure.ResourceManager.Sql
                 topQueryName,
                 includeQueryText,
                 context,
-                "SqlDatabaseResource.GetByQuery");
+                "SqlDatabaseResource.GetQueryTexts");
         }
 
         /// <summary>
@@ -2518,7 +2518,7 @@ namespace Azure.ResourceManager.Sql
         /// <exception cref="ArgumentNullException"> <paramref name="topQueryName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="topQueryName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <returns> A collection of <see cref="QueryStatisticsDatabase"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<QueryStatisticsDatabase> GetByQueryAsync(string topQueryName, CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<QueryStatisticsDatabase> GetQueryStatisticsAsync(string topQueryName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(topQueryName, nameof(topQueryName));
 
@@ -2534,7 +2534,7 @@ namespace Azure.ResourceManager.Sql
                 Id.Name,
                 topQueryName,
                 context,
-                "SqlDatabaseResource.GetByQuery");
+                "SqlDatabaseResource.GetQueryStatistics");
         }
 
         /// <summary>
@@ -2563,7 +2563,7 @@ namespace Azure.ResourceManager.Sql
         /// <exception cref="ArgumentNullException"> <paramref name="topQueryName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="topQueryName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <returns> A collection of <see cref="QueryStatisticsDatabase"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<QueryStatisticsDatabase> GetByQuery(string topQueryName, CancellationToken cancellationToken = default)
+        public virtual Pageable<QueryStatisticsDatabase> GetQueryStatistics(string topQueryName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(topQueryName, nameof(topQueryName));
 
@@ -2579,7 +2579,7 @@ namespace Azure.ResourceManager.Sql
                 Id.Name,
                 topQueryName,
                 context,
-                "SqlDatabaseResource.GetByQuery");
+                "SqlDatabaseResource.GetQueryStatistics");
         }
 
         /// <summary> Add a tag to the current resource. </summary>

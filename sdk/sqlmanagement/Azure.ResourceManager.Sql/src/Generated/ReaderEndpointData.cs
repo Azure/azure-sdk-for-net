@@ -34,7 +34,7 @@ namespace Azure.ResourceManager.Sql
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> Resource location inherited from the parent server. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ReaderEndpointData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ReaderEndpointProperties properties, IDictionary<string, string> tags, string location, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal ReaderEndpointData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ReaderEndpointProperties properties, IDictionary<string, string> tags, AzureLocation? location, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
         {
             Properties = properties;
             Tags = tags;
@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.Sql
 
         /// <summary> Resource location inherited from the parent server. </summary>
         [WirePath("location")]
-        public string Location { get; }
+        public AzureLocation? Location { get; }
 
         /// <summary> Provisioning state of the reader endpoint. </summary>
         [WirePath("properties.provisioningState")]

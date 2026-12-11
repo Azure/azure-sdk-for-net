@@ -84,7 +84,7 @@ namespace Azure.ResourceManager.Sql
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
         {
-            HttpMessage message = nextLink != null ? _client.CreateNextGetByDatabaseRequest(nextLink, _subscriptionId, _resourceGroupName, _serverName, _databaseName, _context) : _client.CreateGetByDatabaseRequest(_subscriptionId, _resourceGroupName, _serverName, _databaseName, _context);
+            HttpMessage message = nextLink != null ? _client.CreateNextGetReaderEndpointsRequest(nextLink, _subscriptionId, _resourceGroupName, _serverName, _databaseName, _context) : _client.CreateGetReaderEndpointsRequest(_subscriptionId, _resourceGroupName, _serverName, _databaseName, _context);
             using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
             scope.Start();
             try
