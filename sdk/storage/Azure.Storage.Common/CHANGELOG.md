@@ -8,6 +8,9 @@
 
 ### Bugs Fixed
 
+- Fixed CRC64 uploads failing or sending an invalid request for certain large payload sizes. (#65601)
+
+
 ### Other Changes
 
 ## 12.30.0-beta.2 (2026-11-19)

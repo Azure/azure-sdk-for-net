@@ -8,8 +8,10 @@
 
 ### Bugs Fixed
 
-### Other Changes
+- Fixed CRC64 uploads over 16 MiB failing or sending a cut-off structured message body for payload lengths just above a multiple of 4 MiB. (#65601)
 
+### Other Changes
+ 
 ## 12.31.0-beta.2 (2026-11-19)
 
 ### Bugs Fixed
