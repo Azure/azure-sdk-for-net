@@ -982,7 +982,7 @@ namespace Azure.ResourceManager.Authorization.Mocking
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{parentResourcePath}/{resourceType}/{resourceName}/providers/Microsoft.Authorization/denyAssignments. </description>
+        /// <description> /{scope}/providers/Microsoft.Authorization/denyAssignments. </description>
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
@@ -995,32 +995,16 @@ namespace Azure.ResourceManager.Authorization.Mocking
         /// </list>
         /// </summary>
         /// <param name="scope"> The scope that the resource will apply against. </param>
-        /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
-        /// <param name="resourceProviderNamespace"> The namespace of the resource provider. </param>
-        /// <param name="parentResourcePath"> The parent resource identity. </param>
-        /// <param name="resourceType"> The resource type of the resource. </param>
-        /// <param name="resourceName"> The name of the resource to get deny assignments for. </param>
-        /// <param name="subscriptionId"> The ID of the target subscription. </param>
         /// <param name="filter"> The filter to apply on the operation. Use $filter=atScope() to return all deny assignments at or above the scope. Use $filter=denyAssignmentName eq '{name}' to search deny assignments by name at specified scope. Use $filter=principalId eq '{id}' to return all deny assignments at, above and below the scope for the specified principal. Use $filter=gdprExportPrincipalId eq '{id}' to return all deny assignments at, above and below the scope for the specified principal. This filter is different from the principalId filter as it returns not only those deny assignments that contain the specified principal is the Principals list but also those deny assignments that contain the specified principal is the ExcludePrincipals list. Additionally, when gdprExportPrincipalId filter is used, only the deny assignment name and description properties are returned. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="DenyAssignmentResource"/> that may take multiple service requests to iterate over. </returns>
-        internal virtual AsyncPageable<DenyAssignmentResource> GetForResourceAsync(ResourceIdentifier scope, string resourceGroupName, string resourceProviderNamespace, string parentResourcePath, string resourceType, string resourceName, string subscriptionId, string filter = default, CancellationToken cancellationToken = default)
+        internal virtual AsyncPageable<DenyAssignmentResource> GetForResourceAsync(ResourceIdentifier scope, string filter = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DenyAssignmentData, DenyAssignmentResource>(new DenyAssignments.GetForResourceAsyncCollectionResultOfT(
-                DenyAssignmentsRestClient,
-                subscriptionId,
-                resourceGroupName,
-                resourceProviderNamespace,
-                parentResourcePath,
-                resourceType,
-                resourceName,
-                filter,
-                context,
-                "MockableAuthorizationArmClient.GetForResource"), data => new DenyAssignmentResource(Client, data));
+            return new AsyncPageableWrapper<DenyAssignmentData, DenyAssignmentResource>(new DenyAssignments.GetForResourceAsyncCollectionResultOfT(DenyAssignmentsRestClient, scope.ToString(), filter, context, "MockableAuthorizationArmClient.GetForResource"), data => new DenyAssignmentResource(Client, data));
         }
 
         /// <summary>
@@ -1028,7 +1012,7 @@ namespace Azure.ResourceManager.Authorization.Mocking
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{parentResourcePath}/{resourceType}/{resourceName}/providers/Microsoft.Authorization/denyAssignments. </description>
+        /// <description> /{scope}/providers/Microsoft.Authorization/denyAssignments. </description>
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
@@ -1041,32 +1025,16 @@ namespace Azure.ResourceManager.Authorization.Mocking
         /// </list>
         /// </summary>
         /// <param name="scope"> The scope that the resource will apply against. </param>
-        /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
-        /// <param name="resourceProviderNamespace"> The namespace of the resource provider. </param>
-        /// <param name="parentResourcePath"> The parent resource identity. </param>
-        /// <param name="resourceType"> The resource type of the resource. </param>
-        /// <param name="resourceName"> The name of the resource to get deny assignments for. </param>
-        /// <param name="subscriptionId"> The ID of the target subscription. </param>
         /// <param name="filter"> The filter to apply on the operation. Use $filter=atScope() to return all deny assignments at or above the scope. Use $filter=denyAssignmentName eq '{name}' to search deny assignments by name at specified scope. Use $filter=principalId eq '{id}' to return all deny assignments at, above and below the scope for the specified principal. Use $filter=gdprExportPrincipalId eq '{id}' to return all deny assignments at, above and below the scope for the specified principal. This filter is different from the principalId filter as it returns not only those deny assignments that contain the specified principal is the Principals list but also those deny assignments that contain the specified principal is the ExcludePrincipals list. Additionally, when gdprExportPrincipalId filter is used, only the deny assignment name and description properties are returned. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="DenyAssignmentResource"/> that may take multiple service requests to iterate over. </returns>
-        internal virtual Pageable<DenyAssignmentResource> GetForResource(ResourceIdentifier scope, string resourceGroupName, string resourceProviderNamespace, string parentResourcePath, string resourceType, string resourceName, string subscriptionId, string filter = default, CancellationToken cancellationToken = default)
+        internal virtual Pageable<DenyAssignmentResource> GetForResource(ResourceIdentifier scope, string filter = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DenyAssignmentData, DenyAssignmentResource>(new DenyAssignments.GetForResourceCollectionResultOfT(
-                DenyAssignmentsRestClient,
-                subscriptionId,
-                resourceGroupName,
-                resourceProviderNamespace,
-                parentResourcePath,
-                resourceType,
-                resourceName,
-                filter,
-                context,
-                "MockableAuthorizationArmClient.GetForResource"), data => new DenyAssignmentResource(Client, data));
+            return new PageableWrapper<DenyAssignmentData, DenyAssignmentResource>(new DenyAssignments.GetForResourceCollectionResultOfT(DenyAssignmentsRestClient, scope.ToString(), filter, context, "MockableAuthorizationArmClient.GetForResource"), data => new DenyAssignmentResource(Client, data));
         }
 
         /// <summary>
@@ -1325,6 +1293,70 @@ namespace Azure.ResourceManager.Authorization.Mocking
                 CancellationToken = cancellationToken
             };
             return new EligibleChildResources.GetEligibleChildResourcesCollectionResultOfT(EligibleChildResourcesRestClient, scope.ToString(), filter, context, "MockableAuthorizationArmClient.GetEligibleChildResources");
+        }
+
+        /// <summary>
+        /// Gets all permissions the caller has for a resource.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /{scope}/providers/Microsoft.Authorization/permissions. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> PermissionsOperationGroup_ListForResource. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2022-05-01-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
+        /// <returns> A collection of <see cref="RoleDefinitionPermission"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<RoleDefinitionPermission> GetAzurePermissionsForResourceAsync(ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(scope, nameof(scope));
+
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new Permissions.GetAzurePermissionsForResourceAsyncCollectionResultOfT(PermissionsRestClient, scope.ToString(), context, "MockableAuthorizationArmClient.GetAzurePermissionsForResource");
+        }
+
+        /// <summary>
+        /// Gets all permissions the caller has for a resource.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /{scope}/providers/Microsoft.Authorization/permissions. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> PermissionsOperationGroup_ListForResource. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2022-05-01-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
+        /// <returns> A collection of <see cref="RoleDefinitionPermission"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<RoleDefinitionPermission> GetAzurePermissionsForResource(ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(scope, nameof(scope));
+
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new Permissions.GetAzurePermissionsForResourceCollectionResultOfT(PermissionsRestClient, scope.ToString(), context, "MockableAuthorizationArmClient.GetAzurePermissionsForResource");
         }
 
         /// <summary>
