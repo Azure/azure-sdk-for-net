@@ -586,14 +586,18 @@ namespace Azure.Generator.Visitors
 
             var updatedStatements = new List<MethodBodyStatement>();
             bool updatedIfStatement = false;
+            bool writeOptionalHeadersSeparately = HasModificationTimeHeaders(headerFlags) &&
+                method.ServiceMethod!.Operation.Parameters.Any(parameter =>
+                    parameter.IsRequired && parameter is InputHeaderParameter &&
+                    GetRequestConditionHeader(parameter.SerializedName) != RequestConditionHeaders.None);
 
             foreach (var statement in method.BodyStatements)
             {
-                if (!TryUpdateIfStatement(statement, headerFlags, matchConditionParams, out var updatedStatement))
+                if (!TryUpdateIfStatement(statement, headerFlags, matchConditionParams, writeOptionalHeadersSeparately, out var updatedStatement))
                 {
                     updatedStatements.Add(statement);
                 }
-                else if (!updatedIfStatement)
+                else if (!updatedIfStatement || writeOptionalHeadersSeparately)
                 {
                     updatedIfStatement = true;
                     updatedStatements.Add(updatedStatement);
@@ -607,6 +611,7 @@ namespace Azure.Generator.Visitors
             MethodBodyStatement statement,
             RequestConditionHeaders headerFlags,
             IReadOnlyList<ParameterProvider> matchConditionParams,
+            bool writeOptionalHeadersSeparately,
             out MethodBodyStatement updatedStatement)
         {
             updatedStatement = statement;
@@ -635,6 +640,32 @@ namespace Azure.Generator.Visitors
                                 ifStatement.Update(body: variableExpression.As<Request>().AddHeaderValue(headerName, matchConditionParams[0].Property("Value")));
                                 break;
                             case var flags when HasModificationTimeHeaders(flags):
+                                if (writeOptionalHeadersSeparately)
+                                {
+                                    var flag = GetRequestConditionHeader(headerName);
+                                    if (!flags.HasFlag(flag))
+                                    {
+                                        return false;
+                                    }
+
+                                    string propertyName = flag switch
+                                    {
+                                        RequestConditionHeaders.IfMatch => nameof(RequestConditions.IfMatch),
+                                        RequestConditionHeaders.IfNoneMatch => nameof(RequestConditions.IfNoneMatch),
+                                        RequestConditionHeaders.IfModifiedSince => nameof(RequestConditions.IfModifiedSince),
+                                        RequestConditionHeaders.IfUnmodifiedSince => nameof(RequestConditions.IfUnmodifiedSince),
+                                        _ => throw new InvalidOperationException()
+                                    };
+                                    var conditions = KnownAzureParameters.RequestConditionsParameter;
+                                    var property = conditions.Property(propertyName);
+                                    string? format = flag is RequestConditionHeaders.IfModifiedSince or RequestConditionHeaders.IfUnmodifiedSince
+                                        ? matchConditionParams.First(p => GetRequestConditionHeader(p.WireInfo.SerializedName) == flag).WireInfo.SerializationFormat.ToFormatSpecifier() ?? "R"
+                                        : null;
+                                    ifStatement.Update(
+                                        condition: Snippet.NullConditional(conditions).Property(propertyName).NotEqual(Null),
+                                        body: variableExpression.As<Request>().AddHeaderValue(headerName, property.Property(nameof(Nullable<ETag>.Value)), format));
+                                    break;
+                                }
                                 string? serializationFormat = ParseRequestConditionsSerializationFormat(matchConditionParams);
                                 ifStatement.Update(
                                     condition: KnownAzureParameters.RequestConditionsParameter.NotEqual(Null),
