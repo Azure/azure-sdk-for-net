@@ -15,7 +15,7 @@ namespace Azure.Security.Attestation
     /// <summary> Client options for <see cref="AttestationServiceClient"/>. </summary>
     internal partial class AttestationServiceClientOptions : ClientOptions
     {
-        private const ServiceVersion LatestVersion = ServiceVersion.V2025_06_01;
+        private const ServiceVersion LatestVersion = ServiceVersion.V2027_01_01_Preview;
 
         /// <summary> Initializes a new instance of AttestationServiceClientOptions. </summary>
         /// <param name="version"> The service version. </param>
@@ -24,6 +24,7 @@ namespace Azure.Security.Attestation
             Version = version switch
             {
                 ServiceVersion.V2025_06_01 => "2025-06-01",
+                ServiceVersion.V2027_01_01_Preview => "2027-01-01-preview",
                 _ => throw new NotSupportedException()
             };
             ConfigureLogging();
@@ -34,7 +35,7 @@ namespace Azure.Security.Attestation
         [Experimental("SCME0002")]
         internal AttestationServiceClientOptions(IConfigurationSection section) : base(section, null)
         {
-            Version = "2025-06-01";
+            Version = "2027-01-01-preview";
             if (section is null || !section.Exists())
             {
                 return;
@@ -55,7 +56,9 @@ namespace Azure.Security.Attestation
         internal enum ServiceVersion
         {
             /// <summary> The 2025-06-01 API version. </summary>
-            V2025_06_01 = 1
+            V2025_06_01 = 1,
+            /// <summary> The 2027-01-01-preview API version. </summary>
+            V2027_01_01_Preview = 2
         }
     }
 }

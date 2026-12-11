@@ -54,16 +54,20 @@ namespace Azure.Security.Attestation
         /// </list>
         /// </summary>
         /// <param name="attestationType"> Specifies the trusted execution environment to be used to validate the evidence. </param>
+        /// <param name="baselineVersion">
+        /// When specified, returns only the baseline with this baseline version.
+        /// When omitted, all baselines are returned.
+        /// </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        internal virtual Response Get(string attestationType, RequestContext context = null)
+        internal virtual Response Get(string attestationType, string baselineVersion = default, RequestContext context = null)
         {
             using DiagnosticScope scope = ClientDiagnostics.CreateScope("TcbBaselinesRestClient.Get");
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetRequest(attestationType, context);
+                using HttpMessage message = CreateGetRequest(attestationType, baselineVersion, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -84,16 +88,20 @@ namespace Azure.Security.Attestation
         /// </list>
         /// </summary>
         /// <param name="attestationType"> Specifies the trusted execution environment to be used to validate the evidence. </param>
+        /// <param name="baselineVersion">
+        /// When specified, returns only the baseline with this baseline version.
+        /// When omitted, all baselines are returned.
+        /// </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        internal virtual async Task<Response> GetAsync(string attestationType, RequestContext context = null)
+        internal virtual async Task<Response> GetAsync(string attestationType, string baselineVersion = default, RequestContext context = null)
         {
             using DiagnosticScope scope = ClientDiagnostics.CreateScope("TcbBaselinesRestClient.Get");
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetRequest(attestationType, context);
+                using HttpMessage message = CreateGetRequest(attestationType, baselineVersion, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -109,11 +117,15 @@ namespace Azure.Security.Attestation
         /// provider.
         /// </summary>
         /// <param name="attestationType"> Specifies the trusted execution environment to be used to validate the evidence. </param>
+        /// <param name="baselineVersion">
+        /// When specified, returns only the baseline with this baseline version.
+        /// When omitted, all baselines are returned.
+        /// </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        internal virtual Response<TcbBaselineResult> Get(AttestationType attestationType, CancellationToken cancellationToken = default)
+        internal virtual Response<TcbBaselineResult> Get(AttestationType attestationType, string baselineVersion = default, CancellationToken cancellationToken = default)
         {
-            Response result = Get(attestationType.ToString(), cancellationToken.ToRequestContext());
+            Response result = Get(attestationType.ToString(), baselineVersion, cancellationToken.ToRequestContext());
             return Response.FromValue((TcbBaselineResult)result, result);
         }
 
@@ -123,11 +135,15 @@ namespace Azure.Security.Attestation
         /// provider.
         /// </summary>
         /// <param name="attestationType"> Specifies the trusted execution environment to be used to validate the evidence. </param>
+        /// <param name="baselineVersion">
+        /// When specified, returns only the baseline with this baseline version.
+        /// When omitted, all baselines are returned.
+        /// </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        internal virtual async Task<Response<TcbBaselineResult>> GetAsync(AttestationType attestationType, CancellationToken cancellationToken = default)
+        internal virtual async Task<Response<TcbBaselineResult>> GetAsync(AttestationType attestationType, string baselineVersion = default, CancellationToken cancellationToken = default)
         {
-            Response result = await GetAsync(attestationType.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await GetAsync(attestationType.ToString(), baselineVersion, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             return Response.FromValue((TcbBaselineResult)result, result);
         }
     }
