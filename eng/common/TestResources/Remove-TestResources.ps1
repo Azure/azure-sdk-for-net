@@ -262,7 +262,7 @@ $verifyDeleteScript = {
 $purgeableResources = Get-PurgeableGroupResources $ResourceGroupName
 
 SetResourceNetworkAccessRules -ResourceGroupName $ResourceGroupName -AllowIpRanges $AllowIpRanges -SetFirewall -CI:$CI
-Remove-WormStorageAccounts -GroupPrefix $ResourceGroupName -CI:$CI
+Remove-WormStorageAccounts -GroupPrefix $ResourceGroupName -CI:$CI -ExactMatch
 Remove-StorageSyncServices -GroupPrefix $ResourceGroupName -CI:$CI
 
 Log "Deleting resource group '$ResourceGroupName'"
