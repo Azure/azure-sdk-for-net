@@ -12,5 +12,8 @@
   },
   "devDependencies": {
     "@microsoft/vally-cli": "0.19.0"
+  },
+  "overrides": {
+    "cross-spawn": "^7.1.2"
   }
 }
