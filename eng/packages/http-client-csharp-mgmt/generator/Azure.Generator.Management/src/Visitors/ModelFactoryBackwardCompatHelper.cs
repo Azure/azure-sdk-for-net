@@ -34,15 +34,26 @@ namespace Azure.Generator.Management.Visitors
                     continue;
                 }
 
+                // Rebuilt list arguments preserve omission (null stays an undefined change-tracking
+                // list), so the upstream `param ??= new ChangeTrackingList<T>()` preambles for those
+                // parameters are redundant and would defeat the null check. Collect them first so
+                // the preambles can be dropped together with the rebuilt return.
+                var nullAwareListParameters = GetNullAwareListParameters(method);
+
                 var updatedBodyStatements = new List<MethodBodyStatement>();
                 var bodyUpdated = false;
                 foreach (var statement in method.BodyStatements)
                 {
+                    if (IsRedundantNullCoalescingAssignment(statement, method, nullAwareListParameters))
+                    {
+                        bodyUpdated = true;
+                        continue;
+                    }
                     // Primary factory methods are created before later visitors may reset/reorder model constructors.
                     // Rebuild direct constructor calls from the method signature so the public factory parameters
                     // keep flowing into the final constructor slots.
                     if (statement is ExpressionStatement { Expression: KeywordExpression { Expression: NewInstanceExpression newInstanceExpression } }
-                        && TryRebuildNewInstanceFromMethodSignature(method, newInstanceExpression, out var updatedArguments))
+                        && TryRebuildNewInstanceFromMethodSignature(method, newInstanceExpression, out var updatedArguments, out _))
                     {
                         updatedBodyStatements.Add(Return(New.Instance(newInstanceExpression.Type!, updatedArguments)));
                         bodyUpdated = true;
@@ -60,6 +71,63 @@ namespace Azure.Generator.Management.Visitors
                     method.Update(bodyStatements: updatedBodyStatements);
                 }
             }
+        }
+
+        /// <summary>
+        /// Collects the factory parameters whose rebuilt constructor arguments preserve a null
+        /// (omitted) collection as an undefined change-tracking list. Input is a primary factory
+        /// method; output is the parameter names whose upstream null-coalescing preamble is redundant.
+        /// Used by <see cref="FixModelFactoryConstructorCalls"/> before the body is rewritten.
+        /// </summary>
+        private static HashSet<string> GetNullAwareListParameters(MethodProvider method)
+        {
+            var result = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            if (method.BodyStatements is null)
+            {
+                return result;
+            }
+            foreach (var statement in method.BodyStatements)
+            {
+                if (statement is ExpressionStatement { Expression: KeywordExpression { Expression: NewInstanceExpression newInstanceExpression } }
+                    && TryRebuildNewInstanceFromMethodSignature(method, newInstanceExpression, out _, out var nullAwareListParameters))
+                {
+                    result.UnionWith(nullAwareListParameters);
+                }
+            }
+            return result;
+        }
+
+        /// <summary>
+        /// Returns true for an upstream `param ??= new ChangeTrackingList&lt;T&gt;()` preamble whose
+        /// parameter is now handled by a null-preserving rebuilt argument. The preamble is only
+        /// dropped when no other body statement still relies on the parameter being non-null.
+        /// </summary>
+        private static bool IsRedundantNullCoalescingAssignment(
+            MethodBodyStatement statement,
+            MethodProvider method,
+            IReadOnlySet<string> nullAwareListParameters)
+        {
+            if (nullAwareListParameters.Count == 0
+                || method.BodyStatements is null
+                || statement is not ExpressionStatement { Expression: AssignmentExpression { UseNullCoalesce: true } assignment })
+            {
+                return false;
+            }
+            var parameter = method.Signature.Parameters.FirstOrDefault(p =>
+                nullAwareListParameters.Contains(p.Name) && ReferencesParameter(assignment.Variable, p));
+            if (parameter is null
+                || assignment.Value is not NewInstanceExpression { Type: not null } assignedValue
+                || !assignedValue.Type.AreNamesEqual(
+                    ManagementClientGenerator.Instance.TypeFactory.ListInitializationType.MakeGenericType(parameter.Type.Arguments)))
+            {
+                return false;
+            }
+            // Keep the preamble when another statement still relies on the parameter being non-null;
+            // the rebuilt return handles null itself.
+            return !method.BodyStatements.Any(other =>
+                !ReferenceEquals(other, statement)
+                && other is not ExpressionStatement { Expression: KeywordExpression { Expression: NewInstanceExpression } }
+                && ReferencesParameter(other, parameter));
         }
 
         /// <summary>
@@ -94,17 +162,29 @@ namespace Azure.Generator.Management.Visitors
                     continue;
                 }
 
+                // Rebuilt list arguments preserve omission (null stays an undefined change-tracking
+                // list), so the upstream `param ??= new ChangeTrackingList<T>()` preambles for those
+                // parameters are redundant and would defeat the null check. Collect them first so
+                // the preambles can be dropped together with the rebuilt return, same as for the
+                // primary overloads in FixModelFactoryConstructorCalls.
+                var nullAwareListParameters = GetNullAwareListParameters(method);
+
                 var updatedBodyStatements = new List<MethodBodyStatement>();
                 var bodyUpdated = false;
                 foreach (var statement in method.BodyStatements)
                 {
+                    if (IsRedundantNullCoalescingAssignment(statement, method, nullAwareListParameters))
+                    {
+                        bodyUpdated = true;
+                        continue;
+                    }
                     if (TryUpdatePrimaryMethodInvocation(statement, primaryMethods, out var updatedInvocation))
                     {
                         updatedBodyStatements.Add(updatedInvocation);
                         bodyUpdated = true;
                     }
                     else if (statement is ExpressionStatement { Expression: KeywordExpression { Expression: NewInstanceExpression newInstanceExpression } }
-                        && TryRebuildNewInstanceFromMethodSignature(method, newInstanceExpression, out var rebuiltArguments))
+                        && TryRebuildNewInstanceFromMethodSignature(method, newInstanceExpression, out var rebuiltArguments, out _))
                     {
                         updatedBodyStatements.Add(Return(New.Instance(newInstanceExpression.Type!, rebuiltArguments)));
                         bodyUpdated = true;
@@ -198,9 +278,12 @@ namespace Azure.Generator.Management.Visitors
         private static bool TryRebuildNewInstanceFromMethodSignature(
             MethodProvider method,
             NewInstanceExpression newInstanceExpression,
-            [NotNullWhen(true)] out IReadOnlyList<ValueExpression>? updatedArguments)
+            [NotNullWhen(true)] out IReadOnlyList<ValueExpression>? updatedArguments,
+            out IReadOnlySet<string> nullAwareListParameters)
         {
             updatedArguments = null;
+            var nullAwareParameters = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            nullAwareListParameters = nullAwareParameters;
             if (newInstanceExpression.Type is null || !TryGetModelProvider(newInstanceExpression.Type, out var modelProvider))
             {
                 return false;
@@ -233,7 +316,7 @@ namespace Azure.Generator.Management.Visitors
                 {
                     rebuiltArgument = discriminatorArgument;
                 }
-                else if (TryBuildCompatibilityArgument(method, constructorParameter, unavailableDirectParameterNames, out var argument))
+                else if (TryBuildCompatibilityArgument(method, constructorParameter, unavailableDirectParameterNames, out var argument, nullAwareParameters))
                 {
                     rebuiltArgument = argument.Argument;
                 }
@@ -245,13 +328,12 @@ namespace Azure.Generator.Management.Visitors
                 }
                 else
                 {
-                    arguments.Add(GetDefaultArgument(constructorParameter));
-                    var index = arguments.Count - 1;
-                    if (!changed && !IsDefaultExpression(newInstanceExpression.Parameters[index]))
-                    {
-                        changed = true;
-                    }
-                    continue;
+                    // No matching input and no initializer: fall back to the default for this slot,
+                    // which is an empty change-tracking collection for a newly added get-only
+                    // collection property. Route it through the common change detection below so a
+                    // same-arity all-default call still picks up the new collection instance instead
+                    // of discarding it by reporting no change.
+                    rebuiltArgument = GetDefaultArgumentForConstructorParameter(constructorParameter);
                 }
 
                 arguments.Add(rebuiltArgument);
@@ -370,7 +452,7 @@ namespace Azure.Generator.Management.Visitors
                 }
                 else
                 {
-                    arguments.Add(GetDefaultArgument(constructorParameter));
+                    arguments.Add(GetDefaultArgumentForConstructorParameter(constructorParameter));
                 }
             }
             return new FactoryConstructorMapping(arguments, matchedParameters, parameterDescriptions);
@@ -758,24 +840,81 @@ namespace Azure.Generator.Management.Visitors
             // when a generated model exposes multiple constructors with the same arity.
             => parameter.DefaultValue ?? Default.CastTo(parameter.Type);
 
+        /// <summary>
+        /// Returns an empty change-tracking collection for a newly added get-only collection property,
+        /// or the default argument otherwise. A restored factory overload has no input for the new
+        /// property, so the returned model must still expose a usable, non-null collection; an
+        /// undefined change-tracking collection preserves the omitted wire state while supporting
+        /// Count, enumeration, and Add.
+        /// </summary>
+        private static ValueExpression GetDefaultArgumentForConstructorParameter(ParameterProvider parameter)
+        {
+            if (TryGetEmptyCollectionArgument(parameter, out var emptyCollection))
+            {
+                return emptyCollection;
+            }
+            return GetDefaultArgument(parameter);
+        }
+
+        private static bool TryGetEmptyCollectionArgument(ParameterProvider parameter, [NotNullWhen(true)] out ValueExpression? argument)
+        {
+            argument = null;
+            // Only get-only collection properties need this: the constructor argument is the only
+            // way to initialize them, and a null value would break collection access on the model.
+            if (parameter.Property?.Body.HasSetter != false)
+            {
+                return false;
+            }
+            if (parameter.Type.IsList)
+            {
+                argument = New.Instance(ManagementClientGenerator.Instance.TypeFactory.ListInitializationType.MakeGenericType(parameter.Type.Arguments));
+                return true;
+            }
+            if (parameter.Type.IsDictionary)
+            {
+                argument = New.Instance(ManagementClientGenerator.Instance.TypeFactory.DictionaryInitializationType.MakeGenericType(parameter.Type.Arguments));
+                return true;
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// Returns true when an argument is the null-preserving list expression built by
+        /// <see cref="BuildParameterArgument"/>: a ternary that keeps a null factory input as an
+        /// undefined change-tracking list instead of materializing an empty list.
+        /// Used to find factory parameters whose upstream null-coalescing preamble is redundant.
+        /// </summary>
+        private static bool IsNullPreservingListArgument(ValueExpression argument, CSharpType expectedType)
+            => argument is TernaryConditionalExpression { Consequent: NewInstanceExpression consequent }
+                && consequent.Type is not null
+                && expectedType.IsList
+                && consequent.Type.AreNamesEqual(
+                    ManagementClientGenerator.Instance.TypeFactory.ListInitializationType.MakeGenericType(expectedType.Arguments));
+
         private static bool TryBuildCompatibilityArgument(
             MethodProvider method,
             ParameterProvider constructorParameter,
             IReadOnlySet<string> unavailableDirectParameterNames,
-            [NotNullWhen(true)] out CompatibilityArgument? argument)
+            [NotNullWhen(true)] out CompatibilityArgument? argument,
+            ICollection<string>? nullAwareListParameters = null)
         {
             // Direct matching is only safe for the constructor slot currently being repaired. Recursive nested
             // resolution uses combined/contextual names to avoid stealing outer parameters with the same name.
             if (TryGetMethodParameter(method, constructorParameter.Name, constructorParameter.Type, constructorParameter.Property, out var directParameter))
             {
+                var argumentExpression = BuildParameterArgument(directParameter, constructorParameter.Type);
+                if (IsNullPreservingListArgument(argumentExpression, constructorParameter.Type))
+                {
+                    nullAwareListParameters?.Add(directParameter.Name);
+                }
                 argument = new CompatibilityArgument(
-                    BuildParameterArgument(directParameter, constructorParameter.Type),
+                    argumentExpression,
                     [directParameter],
                     [new ParameterDocumentation(directParameter, constructorParameter.Description)]);
                 return true;
             }
 
-            return TryBuildModelCompatibilityArgument(method, constructorParameter, [], unavailableDirectParameterNames, useNullGuard: true, out argument);
+            return TryBuildModelCompatibilityArgument(method, constructorParameter, [], unavailableDirectParameterNames, useNullGuard: true, out argument, nullAwareListParameters);
         }
 
         /// <summary>
@@ -787,13 +926,15 @@ namespace Azure.Generator.Management.Visitors
         /// <param name="unavailableDirectParameterNames">Old parameter names that should not be reused by direct nested-name fallback.</param>
         /// <param name="useNullGuard">Whether omission of all parameters mapped to this model should preserve a null model value.</param>
         /// <param name="argument">The reconstructed model argument and old parameters used by it.</param>
+        /// <param name="nullAwareListParameters">When provided, collects factory parameters whose rebuilt list arguments preserve a null input as an undefined change-tracking list.</param>
         private static bool TryBuildModelCompatibilityArgument(
             MethodProvider method,
             ParameterProvider constructorParameter,
             List<CSharpType> visitedTypes,
             IReadOnlySet<string> unavailableDirectParameterNames,
             bool useNullGuard,
-            [NotNullWhen(true)] out CompatibilityArgument? argument)
+            [NotNullWhen(true)] out CompatibilityArgument? argument,
+            ICollection<string>? nullAwareListParameters = null)
         {
             // For flattened models, old overload parameters often correspond to leaves of a nested model. Track visited
             // model types by name to avoid infinite recursion in self-referential model graphs.
@@ -820,7 +961,7 @@ namespace Azure.Generator.Management.Visitors
             var parameterDocumentation = new List<ParameterDocumentation>();
             foreach (var nestedParameter in nestedConstructorParameters)
             {
-                if (TryGetNestedCompatibilityArgument(method, constructorParameter.Property, constructorParameter.Name, nestedParameter, visitedTypes, unavailableDirectParameterNames, out var nestedArgument))
+                if (TryGetNestedCompatibilityArgument(method, constructorParameter.Property, constructorParameter.Name, nestedParameter, visitedTypes, unavailableDirectParameterNames, out var nestedArgument, nullAwareListParameters))
                 {
                     nestedArguments.Add(nestedArgument.Argument);
                     matchedParameters.AddRange(nestedArgument.MatchedParameters);
@@ -828,7 +969,7 @@ namespace Azure.Generator.Management.Visitors
                 }
                 else
                 {
-                    nestedArguments.Add(GetDefaultArgument(nestedParameter));
+                    nestedArguments.Add(GetDefaultArgumentForConstructorParameter(nestedParameter));
                 }
             }
 
@@ -863,7 +1004,8 @@ namespace Azure.Generator.Management.Visitors
             ParameterProvider nestedParameter,
             List<CSharpType> visitedTypes,
             IReadOnlySet<string> unavailableDirectParameterNames,
-            [NotNullWhen(true)] out CompatibilityArgument? argument)
+            [NotNullWhen(true)] out CompatibilityArgument? argument,
+            ICollection<string>? nullAwareListParameters = null)
         {
             // Prefer the flattened combined name (for example, parent + child) when available so it wins over unrelated
             // top-level parameters with the same child name.
@@ -873,7 +1015,7 @@ namespace Azure.Generator.Management.Visitors
                 if (TryGetMethodParameter(method, combinedName, nestedParameter.Type, nestedParameter.Property, out var combinedParameter))
                 {
                     argument = new CompatibilityArgument(
-                        BuildParameterArgument(combinedParameter, nestedParameter.Type),
+                        BuildNullAwareParameterArgument(combinedParameter, nestedParameter.Type, nullAwareListParameters),
                         [combinedParameter],
                         [new ParameterDocumentation(combinedParameter, nestedParameter.Description)]);
                     return true;
@@ -888,7 +1030,7 @@ namespace Azure.Generator.Management.Visitors
                 && TryGetContextualMethodParameter(method, parentName, nestedParameter, out var contextualParameter))
             {
                 argument = new CompatibilityArgument(
-                    BuildParameterArgument(contextualParameter, nestedParameter.Type),
+                    BuildNullAwareParameterArgument(contextualParameter, nestedParameter.Type, nullAwareListParameters),
                     [contextualParameter],
                     [new ParameterDocumentation(contextualParameter, nestedParameter.Description)]);
                 return true;
@@ -901,7 +1043,7 @@ namespace Azure.Generator.Management.Visitors
                 && !unavailableDirectParameterNames.Contains(directParameter.Name))
             {
                 argument = new CompatibilityArgument(
-                    BuildParameterArgument(directParameter, nestedParameter.Type),
+                    BuildNullAwareParameterArgument(directParameter, nestedParameter.Type, nullAwareListParameters),
                     [directParameter],
                     [new ParameterDocumentation(directParameter, nestedParameter.Description)]);
                 return true;
@@ -920,7 +1062,7 @@ namespace Azure.Generator.Management.Visitors
                 && CountMatchingDestinations(returnModel, wireName, wireParameter.Type, []) == 1)
             {
                 argument = new CompatibilityArgument(
-                    BuildParameterArgument(wireParameter, nestedParameter.Type),
+                    BuildNullAwareParameterArgument(wireParameter, nestedParameter.Type, nullAwareListParameters),
                     [wireParameter],
                     [new ParameterDocumentation(wireParameter, nestedParameter.Description)]);
                 return true;
@@ -932,7 +1074,27 @@ namespace Azure.Generator.Management.Visitors
                 visitedTypes,
                 unavailableDirectParameterNames,
                 useNullGuard: nestedParameter.Property?.WireInfo?.IsRequired == false,
-                out argument);
+                out argument,
+                nullAwareListParameters);
+        }
+
+        /// <summary>
+        /// Builds a compatibility argument for a matched old parameter, recording the parameter when
+        /// the result preserves a null (omitted) collection as an undefined change-tracking list.
+        /// Used by nested compatibility repair so the caller can drop the upstream null-coalescing
+        /// preamble for that parameter.
+        /// </summary>
+        private static ValueExpression BuildNullAwareParameterArgument(
+            ParameterProvider parameter,
+            CSharpType expectedType,
+            ICollection<string>? nullAwareListParameters)
+        {
+            var argument = BuildParameterArgument(parameter, expectedType);
+            if (IsNullPreservingListArgument(argument, expectedType))
+            {
+                nullAwareListParameters?.Add(parameter.Name);
+            }
+            return argument;
         }
 
         /// <summary>
@@ -1046,7 +1208,11 @@ namespace Azure.Generator.Management.Visitors
         {
             if (AreCompatibleListTypes(parameter.Type, expectedType))
             {
-                return parameter.NullCoalesce(New.Instance(ManagementClientGenerator.Instance.TypeFactory.ListInitializationType.MakeGenericType(parameter.Type.Arguments))).ToList();
+                // Preserve omission: a null factory input must stay an undefined change-tracking
+                // list so wire serialization omits the collection. Materializing it with ToList()
+                // would turn an omitted collection into a defined empty array on the wire.
+                var emptyList = New.Instance(ManagementClientGenerator.Instance.TypeFactory.ListInitializationType.MakeGenericType(parameter.Type.Arguments));
+                return new TernaryConditionalExpression(parameter.Is(Null), emptyList, parameter.ToList());
             }
 
             if (AreCompatibleDictionaryTypes(parameter.Type, expectedType))
