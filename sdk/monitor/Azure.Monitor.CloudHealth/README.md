@@ -81,11 +81,11 @@ using Azure.Identity;
 using Azure.Monitor.CloudHealth;
 ```
 
-Create a `CloudHealthDataPlaneClient` with your data-plane endpoint and a credential. The following example uses [DefaultAzureCredential](https://learn.microsoft.com/dotnet/azure/sdk/authentication/credential-chains?tabs=dac), which supports developer credentials locally and managed identities in Azure:
+Create a `CloudHealthClient` with your data-plane endpoint and a credential. The following example uses [DefaultAzureCredential](https://learn.microsoft.com/dotnet/azure/sdk/authentication/credential-chains?tabs=dac), which supports developer credentials locally and managed identities in Azure:
 
 ```C# Snippet:CloudHealth_Authenticate
 var endpoint = new Uri("https://contoso-1f33ba.eastus.data.cloudhealth.azure.com");
-var client = new CloudHealthDataPlaneClient(endpoint, new DefaultAzureCredential());
+var client = new CloudHealthClient(endpoint, new DefaultAzureCredential());
 ```
 
 Use an identity with the required data-plane permissions. For authentication options and configuration, see the [Azure Identity authentication guidance](https://learn.microsoft.com/dotnet/azure/sdk/authentication/).
@@ -96,7 +96,7 @@ The Azure Monitor health models data plane provides health-model status, entity 
 
 ## Examples
 
-The examples below follow the operation-group and operation order in the [data-plane REST API reference](https://learn.microsoft.com/rest/api/health-models/data-plane/operation-groups). They cover every data-plane operation, all available directly on `CloudHealthDataPlaneClient` without subclients.
+The examples below follow the operation-group and operation order in the [data-plane REST API reference](https://learn.microsoft.com/rest/api/health-models/data-plane/operation-groups). They cover every data-plane operation, all available directly on `CloudHealthClient` without subclients.
 
 The examples use the `client` created in [Authenticate the client](#authenticate-the-client). Reuse an authenticated client in your application. They use asynchronous methods; synchronous counterparts are also available without the `Async` suffix. For synchronous collection queries, use `foreach` instead of `await foreach`.
 
@@ -164,7 +164,7 @@ var analysisResponse = await client.GetHealthAnalysisAsync(
     lookbacks: new[] { "PT1H", "P1D" },
     endsOn: endsOn);
 
-foreach (EntityHealthAnalysisResult window in analysisResponse.Value.Value)
+foreach (EntityHealthAnalysisResult window in analysisResponse.Value.Results)
 {
     Console.WriteLine($"Lookback: {window.Lookback}");
     Console.WriteLine($"Healthy: {window.StateDurations.Healthy}");
@@ -181,7 +181,7 @@ foreach (EntityHealthAnalysisResult window in analysisResponse.Value.Value)
 }
 ```
 
-In this preview, the input is a collection of strings such as `"PT1H"` and `"P1D"`, not `TimeSpan` values. The response's `Value` contains an `EntityHealthAnalysisQueryResult`, whose `Value` collection contains one result per requested lookback, in the same order; it is not paged.
+In this preview, the input is a collection of strings such as `"PT1H"` and `"P1D"`, not `TimeSpan` values. The response's `Value` contains an `EntityHealthAnalysisQueryResult`, whose `Results` collection contains one result per requested lookback, in the same order; it is not paged.
 
 The optional `timestamp` selects the entity configuration used for the health objective, not the history window. `ObjectiveResolvedOn` identifies when that configuration was resolved; it is not the end of the analysis window. `IsMet` is absent when the objective evaluation is not conclusive. Check `EvaluationStatus` rather than treating an absent result as success or failure.
 

@@ -16,11 +16,11 @@ namespace Azure.Monitor.CloudHealth.Tests.Samples
         {
             #region Snippet:CloudHealth_Authenticate
             var endpoint = new Uri("https://contoso-1f33ba.eastus.data.cloudhealth.azure.com");
-            var client = new CloudHealthDataPlaneClient(endpoint, new DefaultAzureCredential());
+            var client = new CloudHealthClient(endpoint, new DefaultAzureCredential());
             #endregion
         }
 
-        public async System.Threading.Tasks.Task QueryAndIngestAsync(CloudHealthDataPlaneClient client)
+        public async System.Threading.Tasks.Task QueryAndIngestAsync(CloudHealthClient client)
         {
             #region Snippet:CloudHealth_QueryParameters
             string entityName = "frontend-web-app";
@@ -64,7 +64,7 @@ namespace Azure.Monitor.CloudHealth.Tests.Samples
                 lookbacks: new[] { "PT1H", "P1D" },
                 endsOn: endsOn);
 
-            foreach (EntityHealthAnalysisResult window in analysisResponse.Value.Value)
+            foreach (EntityHealthAnalysisResult window in analysisResponse.Value.Results)
             {
                 Console.WriteLine($"Lookback: {window.Lookback}");
                 Console.WriteLine($"Healthy: {window.StateDurations.Healthy}");

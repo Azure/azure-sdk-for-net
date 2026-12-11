@@ -18,22 +18,22 @@ namespace Azure.Monitor.CloudHealth
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="EntityHealthAnalysisQueryResult"/>. </summary>
-        /// <param name="value"> The analysis results, in the same order as the requested lookbacks. </param>
-        internal EntityHealthAnalysisQueryResult(IEnumerable<EntityHealthAnalysisResult> value)
+        /// <param name="results"> The analysis results, in the same order as the requested lookbacks. </param>
+        internal EntityHealthAnalysisQueryResult(IEnumerable<EntityHealthAnalysisResult> results)
         {
-            Value = value.ToList();
+            Results = results.ToList();
         }
 
         /// <summary> Initializes a new instance of <see cref="EntityHealthAnalysisQueryResult"/>. </summary>
-        /// <param name="value"> The analysis results, in the same order as the requested lookbacks. </param>
+        /// <param name="results"> The analysis results, in the same order as the requested lookbacks. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal EntityHealthAnalysisQueryResult(IList<EntityHealthAnalysisResult> value, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal EntityHealthAnalysisQueryResult(IList<EntityHealthAnalysisResult> results, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            Value = value;
+            Results = results;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The analysis results, in the same order as the requested lookbacks. </summary>
-        public IList<EntityHealthAnalysisResult> Value { get; }
+        public IList<EntityHealthAnalysisResult> Results { get; }
     }
 }

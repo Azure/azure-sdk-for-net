@@ -12,14 +12,14 @@ using Microsoft.Extensions.Configuration;
 
 namespace Azure.Monitor.CloudHealth
 {
-    /// <summary> Client options for <see cref="CloudHealthDataPlaneClient"/>. </summary>
-    public partial class CloudHealthDataPlaneClientOptions : ClientOptions
+    /// <summary> Client options for <see cref="CloudHealthClient"/>. </summary>
+    public partial class CloudHealthClientOptions : ClientOptions
     {
         private const ServiceVersion LatestVersion = ServiceVersion.V2026_10_01_Preview;
 
-        /// <summary> Initializes a new instance of CloudHealthDataPlaneClientOptions. </summary>
+        /// <summary> Initializes a new instance of CloudHealthClientOptions. </summary>
         /// <param name="version"> The service version. </param>
-        public CloudHealthDataPlaneClientOptions(ServiceVersion version = LatestVersion)
+        public CloudHealthClientOptions(ServiceVersion version = LatestVersion)
         {
             Version = version switch
             {
@@ -29,10 +29,10 @@ namespace Azure.Monitor.CloudHealth
             ConfigureLogging();
         }
 
-        /// <summary> Initializes a new instance of CloudHealthDataPlaneClientOptions from configuration. </summary>
+        /// <summary> Initializes a new instance of CloudHealthClientOptions from configuration. </summary>
         /// <param name="section"> The configuration section. </param>
         [Experimental("SCME0002")]
-        internal CloudHealthDataPlaneClientOptions(IConfigurationSection section) : base(section, null)
+        internal CloudHealthClientOptions(IConfigurationSection section) : base(section, null)
         {
             Version = "2026-10-01-preview";
             if (section is null || !section.Exists())

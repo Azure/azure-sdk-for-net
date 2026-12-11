@@ -20,24 +20,24 @@ namespace Azure.Monitor.CloudHealth
         /// <summary> Initializes a new instance of <see cref="EntityDiagnosisSignalHistory"/>. </summary>
         /// <param name="status"> Availability status for signal history in the current response. </param>
         /// <param name="isTruncated"> True when history has additional points not included in this response. </param>
-        /// <param name="value"> Signal history points included in this response, newest first. </param>
-        internal EntityDiagnosisSignalHistory(EntityDiagnosisSignalHistoryStatus status, bool isTruncated, IEnumerable<EntityDiagnosisSignalHistoryPoint> value)
+        /// <param name="entries"> Signal history points included in this response, newest first. </param>
+        internal EntityDiagnosisSignalHistory(EntityDiagnosisSignalHistoryStatus status, bool isTruncated, IEnumerable<EntityDiagnosisSignalHistoryPoint> entries)
         {
             Status = status;
             IsTruncated = isTruncated;
-            Value = value.ToList();
+            Entries = entries.ToList();
         }
 
         /// <summary> Initializes a new instance of <see cref="EntityDiagnosisSignalHistory"/>. </summary>
         /// <param name="status"> Availability status for signal history in the current response. </param>
         /// <param name="isTruncated"> True when history has additional points not included in this response. </param>
-        /// <param name="value"> Signal history points included in this response, newest first. </param>
+        /// <param name="entries"> Signal history points included in this response, newest first. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal EntityDiagnosisSignalHistory(EntityDiagnosisSignalHistoryStatus status, bool isTruncated, IList<EntityDiagnosisSignalHistoryPoint> value, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal EntityDiagnosisSignalHistory(EntityDiagnosisSignalHistoryStatus status, bool isTruncated, IList<EntityDiagnosisSignalHistoryPoint> entries, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Status = status;
             IsTruncated = isTruncated;
-            Value = value;
+            Entries = entries;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -48,6 +48,6 @@ namespace Azure.Monitor.CloudHealth
         public bool IsTruncated { get; }
 
         /// <summary> Signal history points included in this response, newest first. </summary>
-        public IList<EntityDiagnosisSignalHistoryPoint> Value { get; }
+        public IList<EntityDiagnosisSignalHistoryPoint> Entries { get; }
     }
 }

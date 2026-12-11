@@ -16,35 +16,35 @@ using Azure.Core.Pipeline;
 
 namespace Azure.Monitor.CloudHealth
 {
-    /// <summary> The CloudHealthDataPlaneClient. </summary>
-    public partial class CloudHealthDataPlaneClient
+    /// <summary> The CloudHealthClient. </summary>
+    public partial class CloudHealthClient
     {
         private readonly Uri _endpoint;
         private static readonly string[] AuthorizationScopes = new string[] { "https://data.cloudhealth.azure.com/.default" };
         private readonly string _apiVersion;
 
-        /// <summary> Initializes a new instance of CloudHealthDataPlaneClient for mocking. </summary>
-        protected CloudHealthDataPlaneClient()
+        /// <summary> Initializes a new instance of CloudHealthClient for mocking. </summary>
+        protected CloudHealthClient()
         {
         }
 
-        /// <summary> Initializes a new instance of CloudHealthDataPlaneClient. </summary>
+        /// <summary> Initializes a new instance of CloudHealthClient. </summary>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="credential"> A credential used to authenticate to the service. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="endpoint"/> or <paramref name="credential"/> is null. </exception>
-        public CloudHealthDataPlaneClient(Uri endpoint, TokenCredential credential) : this(endpoint, credential, new CloudHealthDataPlaneClientOptions())
+        public CloudHealthClient(Uri endpoint, TokenCredential credential) : this(endpoint, credential, new CloudHealthClientOptions())
         {
         }
 
-        /// <summary> Initializes a new instance of CloudHealthDataPlaneClient. </summary>
+        /// <summary> Initializes a new instance of CloudHealthClient. </summary>
         /// <param name="authenticationPolicy"> The authentication policy to use for pipeline creation. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="options"> The options for configuring the client. </param>
-        internal CloudHealthDataPlaneClient(HttpPipelinePolicy authenticationPolicy, Uri endpoint, CloudHealthDataPlaneClientOptions options)
+        internal CloudHealthClient(HttpPipelinePolicy authenticationPolicy, Uri endpoint, CloudHealthClientOptions options)
         {
             Argument.AssertNotNull(endpoint, nameof(endpoint));
 
-            options ??= new CloudHealthDataPlaneClientOptions();
+            options ??= new CloudHealthClientOptions();
 
             _endpoint = endpoint;
             if (authenticationPolicy != null)
@@ -59,19 +59,19 @@ namespace Azure.Monitor.CloudHealth
             ClientDiagnostics = new ClientDiagnostics(options, true);
         }
 
-        /// <summary> Initializes a new instance of CloudHealthDataPlaneClient. </summary>
+        /// <summary> Initializes a new instance of CloudHealthClient. </summary>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="credential"> A credential used to authenticate to the service. </param>
         /// <param name="options"> The options for configuring the client. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="endpoint"/> or <paramref name="credential"/> is null. </exception>
-        public CloudHealthDataPlaneClient(Uri endpoint, TokenCredential credential, CloudHealthDataPlaneClientOptions options) : this(new BearerTokenAuthenticationPolicy(credential, AuthorizationScopes), endpoint, options)
+        public CloudHealthClient(Uri endpoint, TokenCredential credential, CloudHealthClientOptions options) : this(new BearerTokenAuthenticationPolicy(credential, AuthorizationScopes), endpoint, options)
         {
         }
 
-        /// <summary> Initializes a new instance of CloudHealthDataPlaneClient from a <see cref="CloudHealthDataPlaneClientSettings"/>. </summary>
-        /// <param name="settings"> The settings for CloudHealthDataPlaneClient. </param>
+        /// <summary> Initializes a new instance of CloudHealthClient from a <see cref="CloudHealthClientSettings"/>. </summary>
+        /// <param name="settings"> The settings for CloudHealthClient. </param>
         [Experimental("SCME0002")]
-        public CloudHealthDataPlaneClient(CloudHealthDataPlaneClientSettings settings) : this(settings?.Endpoint, settings?.CredentialProvider as TokenCredential, settings?.Options)
+        public CloudHealthClient(CloudHealthClientSettings settings) : this(settings?.Endpoint, settings?.CredentialProvider as TokenCredential, settings?.Options)
         {
         }
 
@@ -94,7 +94,7 @@ namespace Azure.Monitor.CloudHealth
         /// <returns> The response returned from the service. </returns>
         public virtual Response GetStatus(RequestContext context)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("CloudHealthDataPlaneClient.GetStatus");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("CloudHealthClient.GetStatus");
             scope.Start();
             try
             {
@@ -121,7 +121,7 @@ namespace Azure.Monitor.CloudHealth
         /// <returns> The response returned from the service. </returns>
         public virtual async Task<Response> GetStatusAsync(RequestContext context)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("CloudHealthDataPlaneClient.GetStatus");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("CloudHealthClient.GetStatus");
             scope.Start();
             try
             {
@@ -182,7 +182,7 @@ namespace Azure.Monitor.CloudHealth
                 maxPageSize,
                 default,
                 context,
-                "CloudHealthDataPlaneClient.GetHealthStateTransitions");
+                "CloudHealthClient.GetHealthStateTransitions");
         }
 
         /// <summary>
@@ -214,7 +214,7 @@ namespace Azure.Monitor.CloudHealth
                 maxPageSize,
                 default,
                 context,
-                "CloudHealthDataPlaneClient.GetHealthStateTransitions");
+                "CloudHealthClient.GetHealthStateTransitions");
         }
 
         /// <summary> Return the health-state transitions recorded for an entity, newest first. </summary>
@@ -238,7 +238,7 @@ namespace Azure.Monitor.CloudHealth
                 maxPageSize,
                 default,
                 cancellationToken.ToRequestContext(),
-                "CloudHealthDataPlaneClient.GetHealthStateTransitions");
+                "CloudHealthClient.GetHealthStateTransitions");
         }
 
         /// <summary> Return the health-state transitions recorded for an entity, newest first. </summary>
@@ -262,7 +262,7 @@ namespace Azure.Monitor.CloudHealth
                 maxPageSize,
                 default,
                 cancellationToken.ToRequestContext(),
-                "CloudHealthDataPlaneClient.GetHealthStateTransitions");
+                "CloudHealthClient.GetHealthStateTransitions");
         }
 
         /// <summary>
@@ -282,7 +282,7 @@ namespace Azure.Monitor.CloudHealth
         /// <returns> The response returned from the service. </returns>
         public virtual Response GetEntity(string entityName, DateTimeOffset? timestamp, RequestContext context)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("CloudHealthDataPlaneClient.GetEntity");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("CloudHealthClient.GetEntity");
             scope.Start();
             try
             {
@@ -315,7 +315,7 @@ namespace Azure.Monitor.CloudHealth
         /// <returns> The response returned from the service. </returns>
         public virtual async Task<Response> GetEntityAsync(string entityName, DateTimeOffset? timestamp, RequestContext context)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("CloudHealthDataPlaneClient.GetEntity");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("CloudHealthClient.GetEntity");
             scope.Start();
             try
             {
@@ -388,7 +388,7 @@ namespace Azure.Monitor.CloudHealth
                 default,
                 timestamp,
                 context,
-                "CloudHealthDataPlaneClient.GetEntityDiagnosis");
+                "CloudHealthClient.GetEntityDiagnosis");
         }
 
         /// <summary>
@@ -418,7 +418,7 @@ namespace Azure.Monitor.CloudHealth
                 default,
                 timestamp,
                 context,
-                "CloudHealthDataPlaneClient.GetEntityDiagnosis");
+                "CloudHealthClient.GetEntityDiagnosis");
         }
 
         /// <summary> Return one bounded diagnosis for an entity, paged through nextLink. </summary>
@@ -440,7 +440,7 @@ namespace Azure.Monitor.CloudHealth
                 default,
                 timestamp,
                 cancellationToken.ToRequestContext(),
-                "CloudHealthDataPlaneClient.GetEntityDiagnosis");
+                "CloudHealthClient.GetEntityDiagnosis");
         }
 
         /// <summary> Return one bounded diagnosis for an entity, paged through nextLink. </summary>
@@ -462,7 +462,7 @@ namespace Azure.Monitor.CloudHealth
                 default,
                 timestamp,
                 cancellationToken.ToRequestContext(),
-                "CloudHealthDataPlaneClient.GetEntityDiagnosis");
+                "CloudHealthClient.GetEntityDiagnosis");
         }
 
         /// <summary>
@@ -494,7 +494,7 @@ namespace Azure.Monitor.CloudHealth
                 maxPageSize,
                 default,
                 context,
-                "CloudHealthDataPlaneClient.GetHealthStateHistory");
+                "CloudHealthClient.GetHealthStateHistory");
         }
 
         /// <summary>
@@ -526,7 +526,7 @@ namespace Azure.Monitor.CloudHealth
                 maxPageSize,
                 default,
                 context,
-                "CloudHealthDataPlaneClient.GetHealthStateHistory");
+                "CloudHealthClient.GetHealthStateHistory");
         }
 
         /// <summary> Return the health-state periods active during the requested window for an entity. </summary>
@@ -550,7 +550,7 @@ namespace Azure.Monitor.CloudHealth
                 maxPageSize,
                 default,
                 cancellationToken.ToRequestContext(),
-                "CloudHealthDataPlaneClient.GetHealthStateHistory");
+                "CloudHealthClient.GetHealthStateHistory");
         }
 
         /// <summary> Return the health-state periods active during the requested window for an entity. </summary>
@@ -574,7 +574,7 @@ namespace Azure.Monitor.CloudHealth
                 maxPageSize,
                 default,
                 cancellationToken.ToRequestContext(),
-                "CloudHealthDataPlaneClient.GetHealthStateHistory");
+                "CloudHealthClient.GetHealthStateHistory");
         }
 
         /// <summary>
@@ -596,7 +596,7 @@ namespace Azure.Monitor.CloudHealth
         /// <returns> The response returned from the service. </returns>
         public virtual Response GetHealthAnalysis(string entityName, IEnumerable<string> lookbacks, DateTimeOffset? endsOn, DateTimeOffset? timestamp, RequestContext context)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("CloudHealthDataPlaneClient.GetHealthAnalysis");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("CloudHealthClient.GetHealthAnalysis");
             scope.Start();
             try
             {
@@ -632,7 +632,7 @@ namespace Azure.Monitor.CloudHealth
         /// <returns> The response returned from the service. </returns>
         public virtual async Task<Response> GetHealthAnalysisAsync(string entityName, IEnumerable<string> lookbacks, DateTimeOffset? endsOn, DateTimeOffset? timestamp, RequestContext context)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("CloudHealthDataPlaneClient.GetHealthAnalysis");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("CloudHealthClient.GetHealthAnalysis");
             scope.Start();
             try
             {
@@ -717,7 +717,7 @@ namespace Azure.Monitor.CloudHealth
                 maxPageSize,
                 default,
                 context,
-                "CloudHealthDataPlaneClient.GetSignalHistory");
+                "CloudHealthClient.GetSignalHistory");
         }
 
         /// <summary>
@@ -752,7 +752,7 @@ namespace Azure.Monitor.CloudHealth
                 maxPageSize,
                 default,
                 context,
-                "CloudHealthDataPlaneClient.GetSignalHistory");
+                "CloudHealthClient.GetSignalHistory");
         }
 
         /// <summary> Return the data points recorded for an entity's signal, newest first. </summary>
@@ -779,7 +779,7 @@ namespace Azure.Monitor.CloudHealth
                 maxPageSize,
                 default,
                 cancellationToken.ToRequestContext(),
-                "CloudHealthDataPlaneClient.GetSignalHistory");
+                "CloudHealthClient.GetSignalHistory");
         }
 
         /// <summary> Return the data points recorded for an entity's signal, newest first. </summary>
@@ -806,7 +806,7 @@ namespace Azure.Monitor.CloudHealth
                 maxPageSize,
                 default,
                 cancellationToken.ToRequestContext(),
-                "CloudHealthDataPlaneClient.GetSignalHistory");
+                "CloudHealthClient.GetSignalHistory");
         }
 
         /// <summary>
@@ -838,7 +838,7 @@ namespace Azure.Monitor.CloudHealth
                 maxPageSize,
                 default,
                 context,
-                "CloudHealthDataPlaneClient.GetDataAnnotations");
+                "CloudHealthClient.GetDataAnnotations");
         }
 
         /// <summary>
@@ -870,7 +870,7 @@ namespace Azure.Monitor.CloudHealth
                 maxPageSize,
                 default,
                 context,
-                "CloudHealthDataPlaneClient.GetDataAnnotations");
+                "CloudHealthClient.GetDataAnnotations");
         }
 
         /// <summary> Return the data annotations recorded for an entity, newest first. </summary>
@@ -894,7 +894,7 @@ namespace Azure.Monitor.CloudHealth
                 maxPageSize,
                 default,
                 cancellationToken.ToRequestContext(),
-                "CloudHealthDataPlaneClient.GetDataAnnotations");
+                "CloudHealthClient.GetDataAnnotations");
         }
 
         /// <summary> Return the data annotations recorded for an entity, newest first. </summary>
@@ -918,7 +918,7 @@ namespace Azure.Monitor.CloudHealth
                 maxPageSize,
                 default,
                 cancellationToken.ToRequestContext(),
-                "CloudHealthDataPlaneClient.GetDataAnnotations");
+                "CloudHealthClient.GetDataAnnotations");
         }
 
         /// <summary>
@@ -942,7 +942,7 @@ namespace Azure.Monitor.CloudHealth
         /// <returns> The response returned from the service. </returns>
         public virtual Response IngestHealthReport(string entityName, RequestContent content, RequestContext context = null)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("CloudHealthDataPlaneClient.IngestHealthReport");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("CloudHealthClient.IngestHealthReport");
             scope.Start();
             try
             {
@@ -980,7 +980,7 @@ namespace Azure.Monitor.CloudHealth
         /// <returns> The response returned from the service. </returns>
         public virtual async Task<Response> IngestHealthReportAsync(string entityName, RequestContent content, RequestContext context = null)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("CloudHealthDataPlaneClient.IngestHealthReport");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("CloudHealthClient.IngestHealthReport");
             scope.Start();
             try
             {

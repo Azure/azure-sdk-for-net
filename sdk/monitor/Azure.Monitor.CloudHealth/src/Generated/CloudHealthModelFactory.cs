@@ -197,13 +197,13 @@ namespace Azure.Monitor.CloudHealth
         /// <summary> Signal history attached to diagnosis evidence. </summary>
         /// <param name="status"> Availability status for signal history in the current response. </param>
         /// <param name="isTruncated"> True when history has additional points not included in this response. </param>
-        /// <param name="value"> Signal history points included in this response, newest first. </param>
+        /// <param name="entries"> Signal history points included in this response, newest first. </param>
         /// <returns> A new <see cref="CloudHealth.EntityDiagnosisSignalHistory"/> instance for mocking. </returns>
-        public static EntityDiagnosisSignalHistory EntityDiagnosisSignalHistory(EntityDiagnosisSignalHistoryStatus status = default, bool isTruncated = default, IEnumerable<EntityDiagnosisSignalHistoryPoint> value = default)
+        public static EntityDiagnosisSignalHistory EntityDiagnosisSignalHistory(EntityDiagnosisSignalHistoryStatus status = default, bool isTruncated = default, IEnumerable<EntityDiagnosisSignalHistoryPoint> entries = default)
         {
-            value ??= new ChangeTrackingList<EntityDiagnosisSignalHistoryPoint>();
+            entries ??= new ChangeTrackingList<EntityDiagnosisSignalHistoryPoint>();
 
-            return new EntityDiagnosisSignalHistory(status, isTruncated, value.ToList(), additionalBinaryDataProperties: null);
+            return new EntityDiagnosisSignalHistory(status, isTruncated, entries.ToList(), additionalBinaryDataProperties: null);
         }
 
         /// <summary> A single signal history point in diagnosis evidence. </summary>
@@ -315,13 +315,13 @@ namespace Azure.Monitor.CloudHealth
         }
 
         /// <summary> Health analysis for an entity over the requested lookback windows. </summary>
-        /// <param name="value"> The analysis results, in the same order as the requested lookbacks. </param>
+        /// <param name="results"> The analysis results, in the same order as the requested lookbacks. </param>
         /// <returns> A new <see cref="CloudHealth.EntityHealthAnalysisQueryResult"/> instance for mocking. </returns>
-        public static EntityHealthAnalysisQueryResult EntityHealthAnalysisQueryResult(IEnumerable<EntityHealthAnalysisResult> value = default)
+        public static EntityHealthAnalysisQueryResult EntityHealthAnalysisQueryResult(IEnumerable<EntityHealthAnalysisResult> results = default)
         {
-            value ??= new ChangeTrackingList<EntityHealthAnalysisResult>();
+            results ??= new ChangeTrackingList<EntityHealthAnalysisResult>();
 
-            return new EntityHealthAnalysisQueryResult(value.ToList(), additionalBinaryDataProperties: null);
+            return new EntityHealthAnalysisQueryResult(results.ToList(), additionalBinaryDataProperties: null);
         }
 
         /// <summary> Health-state durations and evaluation of the entity's configured Health Objective for one lookback window. </summary>

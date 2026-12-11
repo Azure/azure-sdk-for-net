@@ -88,7 +88,7 @@ namespace Azure.Monitor.CloudHealth
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (EntityHealthAnalysisResult item in Value)
+            foreach (EntityHealthAnalysisResult item in Results)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -135,7 +135,7 @@ namespace Azure.Monitor.CloudHealth
             {
                 return null;
             }
-            IList<EntityHealthAnalysisResult> value = default;
+            IList<EntityHealthAnalysisResult> results = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -146,7 +146,7 @@ namespace Azure.Monitor.CloudHealth
                     {
                         array.Add(EntityHealthAnalysisResult.DeserializeEntityHealthAnalysisResult(item, options));
                     }
-                    value = array;
+                    results = array;
                     continue;
                 }
                 if (options.Format != "W")
@@ -154,7 +154,7 @@ namespace Azure.Monitor.CloudHealth
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new EntityHealthAnalysisQueryResult(value ?? new ChangeTrackingList<EntityHealthAnalysisResult>(), additionalBinaryDataProperties);
+            return new EntityHealthAnalysisQueryResult(results ?? new ChangeTrackingList<EntityHealthAnalysisResult>(), additionalBinaryDataProperties);
         }
     }
 }

@@ -18,11 +18,11 @@ using Azure.Core.Pipeline;
 namespace Azure.Monitor.CloudHealth
 {
     /// <summary></summary>
-    public partial class CloudHealthDataPlaneClient
+    public partial class CloudHealthClient
     {
         internal partial class GetHealthStateTransitionsCollectionResult : Pageable<BinaryData>
         {
-            private readonly CloudHealthDataPlaneClient _client;
+            private readonly CloudHealthClient _client;
             private readonly string _entityName;
             private readonly DateTimeOffset? _startsOn;
             private readonly DateTimeOffset? _endsOn;
@@ -32,7 +32,7 @@ namespace Azure.Monitor.CloudHealth
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetHealthStateTransitionsCollectionResult, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The CloudHealthDataPlaneClient client used to send requests. </param>
+            /// <param name="client"> The CloudHealthClient client used to send requests. </param>
             /// <param name="entityName"> Name of the entity represented by this diagnostic snapshot. </param>
             /// <param name="startsOn"> Start of the requested window (UTC); defaults to 24 hours before now when omitted. </param>
             /// <param name="endsOn"> End of the requested window (UTC); defaults to now when omitted. </param>
@@ -40,7 +40,7 @@ namespace Azure.Monitor.CloudHealth
             /// <param name="nextMarker"> An opaque string value that identifies the portion of the result set to be returned with the next operation. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetHealthStateTransitionsCollectionResult(CloudHealthDataPlaneClient client, string entityName, DateTimeOffset? startsOn, DateTimeOffset? endsOn, int? maxPageSize, string nextMarker, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetHealthStateTransitionsCollectionResult(CloudHealthClient client, string entityName, DateTimeOffset? startsOn, DateTimeOffset? endsOn, int? maxPageSize, string nextMarker, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _entityName = entityName;
@@ -103,7 +103,7 @@ namespace Azure.Monitor.CloudHealth
 
         internal partial class GetHealthStateTransitionsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
-            private readonly CloudHealthDataPlaneClient _client;
+            private readonly CloudHealthClient _client;
             private readonly string _entityName;
             private readonly DateTimeOffset? _startsOn;
             private readonly DateTimeOffset? _endsOn;
@@ -113,7 +113,7 @@ namespace Azure.Monitor.CloudHealth
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetHealthStateTransitionsAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The CloudHealthDataPlaneClient client used to send requests. </param>
+            /// <param name="client"> The CloudHealthClient client used to send requests. </param>
             /// <param name="entityName"> Name of the entity represented by this diagnostic snapshot. </param>
             /// <param name="startsOn"> Start of the requested window (UTC); defaults to 24 hours before now when omitted. </param>
             /// <param name="endsOn"> End of the requested window (UTC); defaults to now when omitted. </param>
@@ -121,7 +121,7 @@ namespace Azure.Monitor.CloudHealth
             /// <param name="nextMarker"> An opaque string value that identifies the portion of the result set to be returned with the next operation. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetHealthStateTransitionsAsyncCollectionResult(CloudHealthDataPlaneClient client, string entityName, DateTimeOffset? startsOn, DateTimeOffset? endsOn, int? maxPageSize, string nextMarker, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetHealthStateTransitionsAsyncCollectionResult(CloudHealthClient client, string entityName, DateTimeOffset? startsOn, DateTimeOffset? endsOn, int? maxPageSize, string nextMarker, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _entityName = entityName;
@@ -201,7 +201,7 @@ namespace Azure.Monitor.CloudHealth
 
         internal partial class GetHealthStateTransitionsCollectionResultOfT : Pageable<HealthStateTransition>
         {
-            private readonly CloudHealthDataPlaneClient _client;
+            private readonly CloudHealthClient _client;
             private readonly string _entityName;
             private readonly DateTimeOffset? _startsOn;
             private readonly DateTimeOffset? _endsOn;
@@ -211,7 +211,7 @@ namespace Azure.Monitor.CloudHealth
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetHealthStateTransitionsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The CloudHealthDataPlaneClient client used to send requests. </param>
+            /// <param name="client"> The CloudHealthClient client used to send requests. </param>
             /// <param name="entityName"> Name of the entity represented by this diagnostic snapshot. </param>
             /// <param name="startsOn"> Start of the requested window (UTC); defaults to 24 hours before now when omitted. </param>
             /// <param name="endsOn"> End of the requested window (UTC); defaults to now when omitted. </param>
@@ -219,7 +219,7 @@ namespace Azure.Monitor.CloudHealth
             /// <param name="nextMarker"> An opaque string value that identifies the portion of the result set to be returned with the next operation. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetHealthStateTransitionsCollectionResultOfT(CloudHealthDataPlaneClient client, string entityName, DateTimeOffset? startsOn, DateTimeOffset? endsOn, int? maxPageSize, string nextMarker, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetHealthStateTransitionsCollectionResultOfT(CloudHealthClient client, string entityName, DateTimeOffset? startsOn, DateTimeOffset? endsOn, int? maxPageSize, string nextMarker, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _entityName = entityName;
@@ -277,7 +277,7 @@ namespace Azure.Monitor.CloudHealth
 
         internal partial class GetHealthStateTransitionsAsyncCollectionResultOfT : AsyncPageable<HealthStateTransition>
         {
-            private readonly CloudHealthDataPlaneClient _client;
+            private readonly CloudHealthClient _client;
             private readonly string _entityName;
             private readonly DateTimeOffset? _startsOn;
             private readonly DateTimeOffset? _endsOn;
@@ -287,7 +287,7 @@ namespace Azure.Monitor.CloudHealth
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetHealthStateTransitionsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The CloudHealthDataPlaneClient client used to send requests. </param>
+            /// <param name="client"> The CloudHealthClient client used to send requests. </param>
             /// <param name="entityName"> Name of the entity represented by this diagnostic snapshot. </param>
             /// <param name="startsOn"> Start of the requested window (UTC); defaults to 24 hours before now when omitted. </param>
             /// <param name="endsOn"> End of the requested window (UTC); defaults to now when omitted. </param>
@@ -295,7 +295,7 @@ namespace Azure.Monitor.CloudHealth
             /// <param name="nextMarker"> An opaque string value that identifies the portion of the result set to be returned with the next operation. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetHealthStateTransitionsAsyncCollectionResultOfT(CloudHealthDataPlaneClient client, string entityName, DateTimeOffset? startsOn, DateTimeOffset? endsOn, int? maxPageSize, string nextMarker, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetHealthStateTransitionsAsyncCollectionResultOfT(CloudHealthClient client, string entityName, DateTimeOffset? startsOn, DateTimeOffset? endsOn, int? maxPageSize, string nextMarker, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _entityName = entityName;
@@ -370,7 +370,7 @@ namespace Azure.Monitor.CloudHealth
 
         internal partial class GetEntityDiagnosisCollectionResult : Pageable<BinaryData>
         {
-            private readonly CloudHealthDataPlaneClient _client;
+            private readonly CloudHealthClient _client;
             private readonly string _entityName;
             private readonly int? _maxDepth;
             private readonly string _nextMarker;
@@ -379,14 +379,14 @@ namespace Azure.Monitor.CloudHealth
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetEntityDiagnosisCollectionResult, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The CloudHealthDataPlaneClient client used to send requests. </param>
+            /// <param name="client"> The CloudHealthClient client used to send requests. </param>
             /// <param name="entityName"> Name of the entity represented by this diagnostic snapshot. </param>
             /// <param name="maxDepth"> Maximum dependency depth for the whole diagnosis across all pages, from 0 through 10; defaults to 10. The root is depth 0; 0 returns only the root fragment with dependency summaries. Continuation never resets depth or extends scope. </param>
             /// <param name="nextMarker"> An opaque string value that identifies the next page of the diagnosis. </param>
             /// <param name="timestamp"> As-of time for the diagnosis. If not specified, the latest time is resolved on the first page and reused by all pages. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetEntityDiagnosisCollectionResult(CloudHealthDataPlaneClient client, string entityName, int? maxDepth, string nextMarker, DateTimeOffset? timestamp, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetEntityDiagnosisCollectionResult(CloudHealthClient client, string entityName, int? maxDepth, string nextMarker, DateTimeOffset? timestamp, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _entityName = entityName;
@@ -448,7 +448,7 @@ namespace Azure.Monitor.CloudHealth
 
         internal partial class GetEntityDiagnosisAsyncCollectionResult : AsyncPageable<BinaryData>
         {
-            private readonly CloudHealthDataPlaneClient _client;
+            private readonly CloudHealthClient _client;
             private readonly string _entityName;
             private readonly int? _maxDepth;
             private readonly string _nextMarker;
@@ -457,14 +457,14 @@ namespace Azure.Monitor.CloudHealth
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetEntityDiagnosisAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The CloudHealthDataPlaneClient client used to send requests. </param>
+            /// <param name="client"> The CloudHealthClient client used to send requests. </param>
             /// <param name="entityName"> Name of the entity represented by this diagnostic snapshot. </param>
             /// <param name="maxDepth"> Maximum dependency depth for the whole diagnosis across all pages, from 0 through 10; defaults to 10. The root is depth 0; 0 returns only the root fragment with dependency summaries. Continuation never resets depth or extends scope. </param>
             /// <param name="nextMarker"> An opaque string value that identifies the next page of the diagnosis. </param>
             /// <param name="timestamp"> As-of time for the diagnosis. If not specified, the latest time is resolved on the first page and reused by all pages. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetEntityDiagnosisAsyncCollectionResult(CloudHealthDataPlaneClient client, string entityName, int? maxDepth, string nextMarker, DateTimeOffset? timestamp, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetEntityDiagnosisAsyncCollectionResult(CloudHealthClient client, string entityName, int? maxDepth, string nextMarker, DateTimeOffset? timestamp, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _entityName = entityName;
@@ -543,7 +543,7 @@ namespace Azure.Monitor.CloudHealth
 
         internal partial class GetEntityDiagnosisCollectionResultOfT : Pageable<EntityDiagnosisFragment>
         {
-            private readonly CloudHealthDataPlaneClient _client;
+            private readonly CloudHealthClient _client;
             private readonly string _entityName;
             private readonly int? _maxDepth;
             private readonly string _nextMarker;
@@ -552,14 +552,14 @@ namespace Azure.Monitor.CloudHealth
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetEntityDiagnosisCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The CloudHealthDataPlaneClient client used to send requests. </param>
+            /// <param name="client"> The CloudHealthClient client used to send requests. </param>
             /// <param name="entityName"> Name of the entity represented by this diagnostic snapshot. </param>
             /// <param name="maxDepth"> Maximum dependency depth for the whole diagnosis across all pages, from 0 through 10; defaults to 10. The root is depth 0; 0 returns only the root fragment with dependency summaries. Continuation never resets depth or extends scope. </param>
             /// <param name="nextMarker"> An opaque string value that identifies the next page of the diagnosis. </param>
             /// <param name="timestamp"> As-of time for the diagnosis. If not specified, the latest time is resolved on the first page and reused by all pages. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetEntityDiagnosisCollectionResultOfT(CloudHealthDataPlaneClient client, string entityName, int? maxDepth, string nextMarker, DateTimeOffset? timestamp, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetEntityDiagnosisCollectionResultOfT(CloudHealthClient client, string entityName, int? maxDepth, string nextMarker, DateTimeOffset? timestamp, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _entityName = entityName;
@@ -616,7 +616,7 @@ namespace Azure.Monitor.CloudHealth
 
         internal partial class GetEntityDiagnosisAsyncCollectionResultOfT : AsyncPageable<EntityDiagnosisFragment>
         {
-            private readonly CloudHealthDataPlaneClient _client;
+            private readonly CloudHealthClient _client;
             private readonly string _entityName;
             private readonly int? _maxDepth;
             private readonly string _nextMarker;
@@ -625,14 +625,14 @@ namespace Azure.Monitor.CloudHealth
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetEntityDiagnosisAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The CloudHealthDataPlaneClient client used to send requests. </param>
+            /// <param name="client"> The CloudHealthClient client used to send requests. </param>
             /// <param name="entityName"> Name of the entity represented by this diagnostic snapshot. </param>
             /// <param name="maxDepth"> Maximum dependency depth for the whole diagnosis across all pages, from 0 through 10; defaults to 10. The root is depth 0; 0 returns only the root fragment with dependency summaries. Continuation never resets depth or extends scope. </param>
             /// <param name="nextMarker"> An opaque string value that identifies the next page of the diagnosis. </param>
             /// <param name="timestamp"> As-of time for the diagnosis. If not specified, the latest time is resolved on the first page and reused by all pages. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetEntityDiagnosisAsyncCollectionResultOfT(CloudHealthDataPlaneClient client, string entityName, int? maxDepth, string nextMarker, DateTimeOffset? timestamp, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetEntityDiagnosisAsyncCollectionResultOfT(CloudHealthClient client, string entityName, int? maxDepth, string nextMarker, DateTimeOffset? timestamp, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _entityName = entityName;
@@ -706,7 +706,7 @@ namespace Azure.Monitor.CloudHealth
 
         internal partial class GetHealthStateHistoryCollectionResult : Pageable<BinaryData>
         {
-            private readonly CloudHealthDataPlaneClient _client;
+            private readonly CloudHealthClient _client;
             private readonly string _entityName;
             private readonly DateTimeOffset? _startsOn;
             private readonly DateTimeOffset? _endsOn;
@@ -716,7 +716,7 @@ namespace Azure.Monitor.CloudHealth
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetHealthStateHistoryCollectionResult, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The CloudHealthDataPlaneClient client used to send requests. </param>
+            /// <param name="client"> The CloudHealthClient client used to send requests. </param>
             /// <param name="entityName"> Name of the entity represented by this diagnostic snapshot. </param>
             /// <param name="startsOn"> Start of the requested window (UTC); defaults to 24 hours before now when omitted. </param>
             /// <param name="endsOn"> End of the requested window (UTC); defaults to now when omitted. </param>
@@ -724,7 +724,7 @@ namespace Azure.Monitor.CloudHealth
             /// <param name="nextMarker"> An opaque string value that identifies the portion of the result set to be returned with the next operation. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetHealthStateHistoryCollectionResult(CloudHealthDataPlaneClient client, string entityName, DateTimeOffset? startsOn, DateTimeOffset? endsOn, int? maxPageSize, string nextMarker, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetHealthStateHistoryCollectionResult(CloudHealthClient client, string entityName, DateTimeOffset? startsOn, DateTimeOffset? endsOn, int? maxPageSize, string nextMarker, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _entityName = entityName;
@@ -787,7 +787,7 @@ namespace Azure.Monitor.CloudHealth
 
         internal partial class GetHealthStateHistoryAsyncCollectionResult : AsyncPageable<BinaryData>
         {
-            private readonly CloudHealthDataPlaneClient _client;
+            private readonly CloudHealthClient _client;
             private readonly string _entityName;
             private readonly DateTimeOffset? _startsOn;
             private readonly DateTimeOffset? _endsOn;
@@ -797,7 +797,7 @@ namespace Azure.Monitor.CloudHealth
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetHealthStateHistoryAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The CloudHealthDataPlaneClient client used to send requests. </param>
+            /// <param name="client"> The CloudHealthClient client used to send requests. </param>
             /// <param name="entityName"> Name of the entity represented by this diagnostic snapshot. </param>
             /// <param name="startsOn"> Start of the requested window (UTC); defaults to 24 hours before now when omitted. </param>
             /// <param name="endsOn"> End of the requested window (UTC); defaults to now when omitted. </param>
@@ -805,7 +805,7 @@ namespace Azure.Monitor.CloudHealth
             /// <param name="nextMarker"> An opaque string value that identifies the portion of the result set to be returned with the next operation. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetHealthStateHistoryAsyncCollectionResult(CloudHealthDataPlaneClient client, string entityName, DateTimeOffset? startsOn, DateTimeOffset? endsOn, int? maxPageSize, string nextMarker, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetHealthStateHistoryAsyncCollectionResult(CloudHealthClient client, string entityName, DateTimeOffset? startsOn, DateTimeOffset? endsOn, int? maxPageSize, string nextMarker, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _entityName = entityName;
@@ -885,7 +885,7 @@ namespace Azure.Monitor.CloudHealth
 
         internal partial class GetHealthStateHistoryCollectionResultOfT : Pageable<EntityHealthStatePeriod>
         {
-            private readonly CloudHealthDataPlaneClient _client;
+            private readonly CloudHealthClient _client;
             private readonly string _entityName;
             private readonly DateTimeOffset? _startsOn;
             private readonly DateTimeOffset? _endsOn;
@@ -895,7 +895,7 @@ namespace Azure.Monitor.CloudHealth
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetHealthStateHistoryCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The CloudHealthDataPlaneClient client used to send requests. </param>
+            /// <param name="client"> The CloudHealthClient client used to send requests. </param>
             /// <param name="entityName"> Name of the entity represented by this diagnostic snapshot. </param>
             /// <param name="startsOn"> Start of the requested window (UTC); defaults to 24 hours before now when omitted. </param>
             /// <param name="endsOn"> End of the requested window (UTC); defaults to now when omitted. </param>
@@ -903,7 +903,7 @@ namespace Azure.Monitor.CloudHealth
             /// <param name="nextMarker"> An opaque string value that identifies the portion of the result set to be returned with the next operation. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetHealthStateHistoryCollectionResultOfT(CloudHealthDataPlaneClient client, string entityName, DateTimeOffset? startsOn, DateTimeOffset? endsOn, int? maxPageSize, string nextMarker, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetHealthStateHistoryCollectionResultOfT(CloudHealthClient client, string entityName, DateTimeOffset? startsOn, DateTimeOffset? endsOn, int? maxPageSize, string nextMarker, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _entityName = entityName;
@@ -961,7 +961,7 @@ namespace Azure.Monitor.CloudHealth
 
         internal partial class GetHealthStateHistoryAsyncCollectionResultOfT : AsyncPageable<EntityHealthStatePeriod>
         {
-            private readonly CloudHealthDataPlaneClient _client;
+            private readonly CloudHealthClient _client;
             private readonly string _entityName;
             private readonly DateTimeOffset? _startsOn;
             private readonly DateTimeOffset? _endsOn;
@@ -971,7 +971,7 @@ namespace Azure.Monitor.CloudHealth
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetHealthStateHistoryAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The CloudHealthDataPlaneClient client used to send requests. </param>
+            /// <param name="client"> The CloudHealthClient client used to send requests. </param>
             /// <param name="entityName"> Name of the entity represented by this diagnostic snapshot. </param>
             /// <param name="startsOn"> Start of the requested window (UTC); defaults to 24 hours before now when omitted. </param>
             /// <param name="endsOn"> End of the requested window (UTC); defaults to now when omitted. </param>
@@ -979,7 +979,7 @@ namespace Azure.Monitor.CloudHealth
             /// <param name="nextMarker"> An opaque string value that identifies the portion of the result set to be returned with the next operation. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetHealthStateHistoryAsyncCollectionResultOfT(CloudHealthDataPlaneClient client, string entityName, DateTimeOffset? startsOn, DateTimeOffset? endsOn, int? maxPageSize, string nextMarker, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetHealthStateHistoryAsyncCollectionResultOfT(CloudHealthClient client, string entityName, DateTimeOffset? startsOn, DateTimeOffset? endsOn, int? maxPageSize, string nextMarker, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _entityName = entityName;
@@ -1054,7 +1054,7 @@ namespace Azure.Monitor.CloudHealth
 
         internal partial class GetSignalHistoryCollectionResult : Pageable<BinaryData>
         {
-            private readonly CloudHealthDataPlaneClient _client;
+            private readonly CloudHealthClient _client;
             private readonly string _entityName;
             private readonly string _signalName;
             private readonly DateTimeOffset? _startsOn;
@@ -1065,7 +1065,7 @@ namespace Azure.Monitor.CloudHealth
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetSignalHistoryCollectionResult, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The CloudHealthDataPlaneClient client used to send requests. </param>
+            /// <param name="client"> The CloudHealthClient client used to send requests. </param>
             /// <param name="entityName"> Name of the entity represented by this diagnostic snapshot. </param>
             /// <param name="signalName"> Name of the signal under an entity. </param>
             /// <param name="startsOn"> Start of the requested window (UTC); defaults to 24 hours before now when omitted. </param>
@@ -1074,7 +1074,7 @@ namespace Azure.Monitor.CloudHealth
             /// <param name="nextMarker"> An opaque string value that identifies the portion of the result set to be returned with the next operation. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSignalHistoryCollectionResult(CloudHealthDataPlaneClient client, string entityName, string signalName, DateTimeOffset? startsOn, DateTimeOffset? endsOn, int? maxPageSize, string nextMarker, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSignalHistoryCollectionResult(CloudHealthClient client, string entityName, string signalName, DateTimeOffset? startsOn, DateTimeOffset? endsOn, int? maxPageSize, string nextMarker, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _entityName = entityName;
@@ -1138,7 +1138,7 @@ namespace Azure.Monitor.CloudHealth
 
         internal partial class GetSignalHistoryAsyncCollectionResult : AsyncPageable<BinaryData>
         {
-            private readonly CloudHealthDataPlaneClient _client;
+            private readonly CloudHealthClient _client;
             private readonly string _entityName;
             private readonly string _signalName;
             private readonly DateTimeOffset? _startsOn;
@@ -1149,7 +1149,7 @@ namespace Azure.Monitor.CloudHealth
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetSignalHistoryAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The CloudHealthDataPlaneClient client used to send requests. </param>
+            /// <param name="client"> The CloudHealthClient client used to send requests. </param>
             /// <param name="entityName"> Name of the entity represented by this diagnostic snapshot. </param>
             /// <param name="signalName"> Name of the signal under an entity. </param>
             /// <param name="startsOn"> Start of the requested window (UTC); defaults to 24 hours before now when omitted. </param>
@@ -1158,7 +1158,7 @@ namespace Azure.Monitor.CloudHealth
             /// <param name="nextMarker"> An opaque string value that identifies the portion of the result set to be returned with the next operation. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSignalHistoryAsyncCollectionResult(CloudHealthDataPlaneClient client, string entityName, string signalName, DateTimeOffset? startsOn, DateTimeOffset? endsOn, int? maxPageSize, string nextMarker, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSignalHistoryAsyncCollectionResult(CloudHealthClient client, string entityName, string signalName, DateTimeOffset? startsOn, DateTimeOffset? endsOn, int? maxPageSize, string nextMarker, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _entityName = entityName;
@@ -1239,7 +1239,7 @@ namespace Azure.Monitor.CloudHealth
 
         internal partial class GetSignalHistoryCollectionResultOfT : Pageable<SignalHistoryDataPoint>
         {
-            private readonly CloudHealthDataPlaneClient _client;
+            private readonly CloudHealthClient _client;
             private readonly string _entityName;
             private readonly string _signalName;
             private readonly DateTimeOffset? _startsOn;
@@ -1250,7 +1250,7 @@ namespace Azure.Monitor.CloudHealth
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetSignalHistoryCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The CloudHealthDataPlaneClient client used to send requests. </param>
+            /// <param name="client"> The CloudHealthClient client used to send requests. </param>
             /// <param name="entityName"> Name of the entity represented by this diagnostic snapshot. </param>
             /// <param name="signalName"> Name of the signal under an entity. </param>
             /// <param name="startsOn"> Start of the requested window (UTC); defaults to 24 hours before now when omitted. </param>
@@ -1259,7 +1259,7 @@ namespace Azure.Monitor.CloudHealth
             /// <param name="nextMarker"> An opaque string value that identifies the portion of the result set to be returned with the next operation. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSignalHistoryCollectionResultOfT(CloudHealthDataPlaneClient client, string entityName, string signalName, DateTimeOffset? startsOn, DateTimeOffset? endsOn, int? maxPageSize, string nextMarker, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSignalHistoryCollectionResultOfT(CloudHealthClient client, string entityName, string signalName, DateTimeOffset? startsOn, DateTimeOffset? endsOn, int? maxPageSize, string nextMarker, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _entityName = entityName;
@@ -1318,7 +1318,7 @@ namespace Azure.Monitor.CloudHealth
 
         internal partial class GetSignalHistoryAsyncCollectionResultOfT : AsyncPageable<SignalHistoryDataPoint>
         {
-            private readonly CloudHealthDataPlaneClient _client;
+            private readonly CloudHealthClient _client;
             private readonly string _entityName;
             private readonly string _signalName;
             private readonly DateTimeOffset? _startsOn;
@@ -1329,7 +1329,7 @@ namespace Azure.Monitor.CloudHealth
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetSignalHistoryAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The CloudHealthDataPlaneClient client used to send requests. </param>
+            /// <param name="client"> The CloudHealthClient client used to send requests. </param>
             /// <param name="entityName"> Name of the entity represented by this diagnostic snapshot. </param>
             /// <param name="signalName"> Name of the signal under an entity. </param>
             /// <param name="startsOn"> Start of the requested window (UTC); defaults to 24 hours before now when omitted. </param>
@@ -1338,7 +1338,7 @@ namespace Azure.Monitor.CloudHealth
             /// <param name="nextMarker"> An opaque string value that identifies the portion of the result set to be returned with the next operation. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSignalHistoryAsyncCollectionResultOfT(CloudHealthDataPlaneClient client, string entityName, string signalName, DateTimeOffset? startsOn, DateTimeOffset? endsOn, int? maxPageSize, string nextMarker, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetSignalHistoryAsyncCollectionResultOfT(CloudHealthClient client, string entityName, string signalName, DateTimeOffset? startsOn, DateTimeOffset? endsOn, int? maxPageSize, string nextMarker, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _entityName = entityName;
@@ -1414,7 +1414,7 @@ namespace Azure.Monitor.CloudHealth
 
         internal partial class GetDataAnnotationsCollectionResult : Pageable<BinaryData>
         {
-            private readonly CloudHealthDataPlaneClient _client;
+            private readonly CloudHealthClient _client;
             private readonly string _entityName;
             private readonly DateTimeOffset? _startsOn;
             private readonly DateTimeOffset? _endsOn;
@@ -1424,7 +1424,7 @@ namespace Azure.Monitor.CloudHealth
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetDataAnnotationsCollectionResult, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The CloudHealthDataPlaneClient client used to send requests. </param>
+            /// <param name="client"> The CloudHealthClient client used to send requests. </param>
             /// <param name="entityName"> Name of the entity represented by this diagnostic snapshot. </param>
             /// <param name="startsOn"> Start of the requested window (UTC); defaults to 24 hours before now when omitted. </param>
             /// <param name="endsOn"> End of the requested window (UTC); defaults to now when omitted. </param>
@@ -1432,7 +1432,7 @@ namespace Azure.Monitor.CloudHealth
             /// <param name="nextMarker"> An opaque string value that identifies the portion of the result set to be returned with the next operation. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDataAnnotationsCollectionResult(CloudHealthDataPlaneClient client, string entityName, DateTimeOffset? startsOn, DateTimeOffset? endsOn, int? maxPageSize, string nextMarker, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDataAnnotationsCollectionResult(CloudHealthClient client, string entityName, DateTimeOffset? startsOn, DateTimeOffset? endsOn, int? maxPageSize, string nextMarker, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _entityName = entityName;
@@ -1495,7 +1495,7 @@ namespace Azure.Monitor.CloudHealth
 
         internal partial class GetDataAnnotationsAsyncCollectionResult : AsyncPageable<BinaryData>
         {
-            private readonly CloudHealthDataPlaneClient _client;
+            private readonly CloudHealthClient _client;
             private readonly string _entityName;
             private readonly DateTimeOffset? _startsOn;
             private readonly DateTimeOffset? _endsOn;
@@ -1505,7 +1505,7 @@ namespace Azure.Monitor.CloudHealth
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetDataAnnotationsAsyncCollectionResult, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The CloudHealthDataPlaneClient client used to send requests. </param>
+            /// <param name="client"> The CloudHealthClient client used to send requests. </param>
             /// <param name="entityName"> Name of the entity represented by this diagnostic snapshot. </param>
             /// <param name="startsOn"> Start of the requested window (UTC); defaults to 24 hours before now when omitted. </param>
             /// <param name="endsOn"> End of the requested window (UTC); defaults to now when omitted. </param>
@@ -1513,7 +1513,7 @@ namespace Azure.Monitor.CloudHealth
             /// <param name="nextMarker"> An opaque string value that identifies the portion of the result set to be returned with the next operation. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDataAnnotationsAsyncCollectionResult(CloudHealthDataPlaneClient client, string entityName, DateTimeOffset? startsOn, DateTimeOffset? endsOn, int? maxPageSize, string nextMarker, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDataAnnotationsAsyncCollectionResult(CloudHealthClient client, string entityName, DateTimeOffset? startsOn, DateTimeOffset? endsOn, int? maxPageSize, string nextMarker, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _entityName = entityName;
@@ -1593,7 +1593,7 @@ namespace Azure.Monitor.CloudHealth
 
         internal partial class GetDataAnnotationsCollectionResultOfT : Pageable<CloudHealthAnnotation>
         {
-            private readonly CloudHealthDataPlaneClient _client;
+            private readonly CloudHealthClient _client;
             private readonly string _entityName;
             private readonly DateTimeOffset? _startsOn;
             private readonly DateTimeOffset? _endsOn;
@@ -1603,7 +1603,7 @@ namespace Azure.Monitor.CloudHealth
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetDataAnnotationsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The CloudHealthDataPlaneClient client used to send requests. </param>
+            /// <param name="client"> The CloudHealthClient client used to send requests. </param>
             /// <param name="entityName"> Name of the entity represented by this diagnostic snapshot. </param>
             /// <param name="startsOn"> Start of the requested window (UTC); defaults to 24 hours before now when omitted. </param>
             /// <param name="endsOn"> End of the requested window (UTC); defaults to now when omitted. </param>
@@ -1611,7 +1611,7 @@ namespace Azure.Monitor.CloudHealth
             /// <param name="nextMarker"> An opaque string value that identifies the portion of the result set to be returned with the next operation. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDataAnnotationsCollectionResultOfT(CloudHealthDataPlaneClient client, string entityName, DateTimeOffset? startsOn, DateTimeOffset? endsOn, int? maxPageSize, string nextMarker, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDataAnnotationsCollectionResultOfT(CloudHealthClient client, string entityName, DateTimeOffset? startsOn, DateTimeOffset? endsOn, int? maxPageSize, string nextMarker, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _entityName = entityName;
@@ -1669,7 +1669,7 @@ namespace Azure.Monitor.CloudHealth
 
         internal partial class GetDataAnnotationsAsyncCollectionResultOfT : AsyncPageable<CloudHealthAnnotation>
         {
-            private readonly CloudHealthDataPlaneClient _client;
+            private readonly CloudHealthClient _client;
             private readonly string _entityName;
             private readonly DateTimeOffset? _startsOn;
             private readonly DateTimeOffset? _endsOn;
@@ -1679,7 +1679,7 @@ namespace Azure.Monitor.CloudHealth
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetDataAnnotationsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The CloudHealthDataPlaneClient client used to send requests. </param>
+            /// <param name="client"> The CloudHealthClient client used to send requests. </param>
             /// <param name="entityName"> Name of the entity represented by this diagnostic snapshot. </param>
             /// <param name="startsOn"> Start of the requested window (UTC); defaults to 24 hours before now when omitted. </param>
             /// <param name="endsOn"> End of the requested window (UTC); defaults to now when omitted. </param>
@@ -1687,7 +1687,7 @@ namespace Azure.Monitor.CloudHealth
             /// <param name="nextMarker"> An opaque string value that identifies the portion of the result set to be returned with the next operation. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDataAnnotationsAsyncCollectionResultOfT(CloudHealthDataPlaneClient client, string entityName, DateTimeOffset? startsOn, DateTimeOffset? endsOn, int? maxPageSize, string nextMarker, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetDataAnnotationsAsyncCollectionResultOfT(CloudHealthClient client, string entityName, DateTimeOffset? startsOn, DateTimeOffset? endsOn, int? maxPageSize, string nextMarker, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _entityName = entityName;

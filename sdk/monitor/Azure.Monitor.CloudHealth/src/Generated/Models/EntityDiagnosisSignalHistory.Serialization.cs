@@ -84,7 +84,7 @@ namespace Azure.Monitor.CloudHealth
             writer.WriteBooleanValue(IsTruncated);
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (EntityDiagnosisSignalHistoryPoint item in Value)
+            foreach (EntityDiagnosisSignalHistoryPoint item in Entries)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -133,7 +133,7 @@ namespace Azure.Monitor.CloudHealth
             }
             EntityDiagnosisSignalHistoryStatus status = default;
             bool isTruncated = default;
-            IList<EntityDiagnosisSignalHistoryPoint> value = default;
+            IList<EntityDiagnosisSignalHistoryPoint> entries = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -154,7 +154,7 @@ namespace Azure.Monitor.CloudHealth
                     {
                         array.Add(EntityDiagnosisSignalHistoryPoint.DeserializeEntityDiagnosisSignalHistoryPoint(item, options));
                     }
-                    value = array;
+                    entries = array;
                     continue;
                 }
                 if (options.Format != "W")
@@ -162,7 +162,7 @@ namespace Azure.Monitor.CloudHealth
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new EntityDiagnosisSignalHistory(status, isTruncated, value ?? new ChangeTrackingList<EntityDiagnosisSignalHistoryPoint>(), additionalBinaryDataProperties);
+            return new EntityDiagnosisSignalHistory(status, isTruncated, entries ?? new ChangeTrackingList<EntityDiagnosisSignalHistoryPoint>(), additionalBinaryDataProperties);
         }
     }
 }

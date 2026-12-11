@@ -32,11 +32,11 @@ namespace Azure.Monitor.CloudHealth.Tests
         [Test]
         public async Task GetStatusWithCodeBasedClient()
         {
-            CloudHealthDataPlaneClient client = InstrumentClient(new CloudHealthDataPlaneClient(
+            CloudHealthClient client = InstrumentClient(new CloudHealthClient(
                 TestEnvironment.Endpoint,
                 TestEnvironment.Credential,
-                InstrumentClientOptions(new CloudHealthDataPlaneClientOptions(
-                    CloudHealthDataPlaneClientOptions.ServiceVersion.V2026_10_01_Preview))));
+                InstrumentClientOptions(new CloudHealthClientOptions(
+                    CloudHealthClientOptions.ServiceVersion.V2026_10_01_Preview))));
 
             await AssertProvisionedModelStatusAsync(client);
         }
@@ -51,16 +51,16 @@ namespace Azure.Monitor.CloudHealth.Tests
                     ["CloudHealth:Options:Version"] = "2026-10-01-preview"
                 })
                 .Build();
-            var settings = new CloudHealthDataPlaneClientSettings();
+            var settings = new CloudHealthClientSettings();
             settings.Bind(configuration.GetSection("CloudHealth"));
             settings.CredentialProvider = TestEnvironment.Credential;
             settings.Options = InstrumentClientOptions(settings.Options);
-            CloudHealthDataPlaneClient client = InstrumentClient(new CloudHealthDataPlaneClient(settings));
+            CloudHealthClient client = InstrumentClient(new CloudHealthClient(settings));
 
             await AssertProvisionedModelStatusAsync(client);
         }
 
-        private static async Task AssertProvisionedModelStatusAsync(CloudHealthDataPlaneClient client)
+        private static async Task AssertProvisionedModelStatusAsync(CloudHealthClient client)
         {
             Response<HealthModelStatus> response = await client.GetStatusAsync();
 

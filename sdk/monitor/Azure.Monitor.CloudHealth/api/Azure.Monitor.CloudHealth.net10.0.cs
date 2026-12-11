@@ -59,13 +59,13 @@ namespace Azure.Monitor.CloudHealth
         string System.ClientModel.Primitives.IPersistableModel<Azure.Monitor.CloudHealth.CloudHealthAnnotation>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.Monitor.CloudHealth.CloudHealthAnnotation>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
-    public partial class CloudHealthDataPlaneClient
+    public partial class CloudHealthClient
     {
-        protected CloudHealthDataPlaneClient() { }
+        protected CloudHealthClient() { }
         [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("SCME0002")]
-        public CloudHealthDataPlaneClient(Azure.Monitor.CloudHealth.CloudHealthDataPlaneClientSettings settings) { }
-        public CloudHealthDataPlaneClient(System.Uri endpoint, Azure.Core.TokenCredential credential) { }
-        public CloudHealthDataPlaneClient(System.Uri endpoint, Azure.Core.TokenCredential credential, Azure.Monitor.CloudHealth.CloudHealthDataPlaneClientOptions options) { }
+        public CloudHealthClient(Azure.Monitor.CloudHealth.CloudHealthClientSettings settings) { }
+        public CloudHealthClient(System.Uri endpoint, Azure.Core.TokenCredential credential) { }
+        public CloudHealthClient(System.Uri endpoint, Azure.Core.TokenCredential credential, Azure.Monitor.CloudHealth.CloudHealthClientOptions options) { }
         public virtual Azure.Core.Pipeline.HttpPipeline Pipeline { get { throw null; } }
         public virtual Azure.Pageable<System.BinaryData> GetDataAnnotations(string entityName, System.DateTimeOffset? startsOn, System.DateTimeOffset? endsOn, int? maxPageSize, Azure.RequestContext context) { throw null; }
         public virtual Azure.Pageable<Azure.Monitor.CloudHealth.CloudHealthAnnotation> GetDataAnnotations(string entityName, System.DateTimeOffset? startsOn = default(System.DateTimeOffset?), System.DateTimeOffset? endsOn = default(System.DateTimeOffset?), int? maxPageSize = default(int?), System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
@@ -105,27 +105,27 @@ namespace Azure.Monitor.CloudHealth
         public virtual System.Threading.Tasks.Task<Azure.Response<Azure.Monitor.CloudHealth.IngestHealthReportResult>> IngestHealthReportAsync(string entityName, Azure.Monitor.CloudHealth.HealthReport body, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
     }
     [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("SCME0002")]
-    public static partial class CloudHealthDataPlaneClientHostExtensions
+    public static partial class CloudHealthClientHostExtensions
     {
-        public static System.ClientModel.Primitives.IClientBuilder AddCloudHealthDataPlaneClient(this Microsoft.Extensions.Hosting.IHostApplicationBuilder host, string sectionName) { throw null; }
-        public static System.ClientModel.Primitives.IClientBuilder AddCloudHealthDataPlaneClient(this Microsoft.Extensions.Hosting.IHostApplicationBuilder host, string sectionName, System.Action<Azure.Monitor.CloudHealth.CloudHealthDataPlaneClientSettings> configureSettings) { throw null; }
-        public static System.ClientModel.Primitives.IClientBuilder AddKeyedCloudHealthDataPlaneClient(this Microsoft.Extensions.Hosting.IHostApplicationBuilder host, string key, string sectionName) { throw null; }
-        public static System.ClientModel.Primitives.IClientBuilder AddKeyedCloudHealthDataPlaneClient(this Microsoft.Extensions.Hosting.IHostApplicationBuilder host, string key, string sectionName, System.Action<Azure.Monitor.CloudHealth.CloudHealthDataPlaneClientSettings> configureSettings) { throw null; }
+        public static System.ClientModel.Primitives.IClientBuilder AddCloudHealthClient(this Microsoft.Extensions.Hosting.IHostApplicationBuilder host, string sectionName) { throw null; }
+        public static System.ClientModel.Primitives.IClientBuilder AddCloudHealthClient(this Microsoft.Extensions.Hosting.IHostApplicationBuilder host, string sectionName, System.Action<Azure.Monitor.CloudHealth.CloudHealthClientSettings> configureSettings) { throw null; }
+        public static System.ClientModel.Primitives.IClientBuilder AddKeyedCloudHealthClient(this Microsoft.Extensions.Hosting.IHostApplicationBuilder host, string key, string sectionName) { throw null; }
+        public static System.ClientModel.Primitives.IClientBuilder AddKeyedCloudHealthClient(this Microsoft.Extensions.Hosting.IHostApplicationBuilder host, string key, string sectionName, System.Action<Azure.Monitor.CloudHealth.CloudHealthClientSettings> configureSettings) { throw null; }
     }
-    public partial class CloudHealthDataPlaneClientOptions : Azure.Core.ClientOptions
+    public partial class CloudHealthClientOptions : Azure.Core.ClientOptions
     {
-        public CloudHealthDataPlaneClientOptions(Azure.Monitor.CloudHealth.CloudHealthDataPlaneClientOptions.ServiceVersion version = Azure.Monitor.CloudHealth.CloudHealthDataPlaneClientOptions.ServiceVersion.V2026_10_01_Preview) { }
+        public CloudHealthClientOptions(Azure.Monitor.CloudHealth.CloudHealthClientOptions.ServiceVersion version = Azure.Monitor.CloudHealth.CloudHealthClientOptions.ServiceVersion.V2026_10_01_Preview) { }
         public enum ServiceVersion
         {
             V2026_10_01_Preview = 1,
         }
     }
     [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("SCME0002")]
-    public partial class CloudHealthDataPlaneClientSettings : System.ClientModel.Primitives.ClientSettings
+    public partial class CloudHealthClientSettings : System.ClientModel.Primitives.ClientSettings
     {
-        public CloudHealthDataPlaneClientSettings() { }
+        public CloudHealthClientSettings() { }
         public System.Uri Endpoint { get { throw null; } set { } }
-        public Azure.Monitor.CloudHealth.CloudHealthDataPlaneClientOptions Options { get { throw null; } set { } }
+        public Azure.Monitor.CloudHealth.CloudHealthClientOptions Options { get { throw null; } set { } }
         protected override void BindCore(Microsoft.Extensions.Configuration.IConfigurationSection section) { }
     }
     public static partial class CloudHealthModelFactory
@@ -141,14 +141,14 @@ namespace Azure.Monitor.CloudHealth
         public static Azure.Monitor.CloudHealth.EntityDiagnosisFragment EntityDiagnosisFragment(string entityName = null, Azure.Monitor.CloudHealth.EntityDiagnosisEntityEvidence evidence = null, string parentEntityName = null, Azure.Monitor.CloudHealth.CloudHealthState? contributedHealthState = default(Azure.Monitor.CloudHealth.CloudHealthState?), System.Collections.Generic.IEnumerable<string> nonContributingDependencyNames = null, Azure.Core.ResourceIdentifier azureResourceId = null, System.Collections.Generic.IDictionary<string, string> tags = null) { throw null; }
         public static Azure.Monitor.CloudHealth.EntityDiagnosisSignalEvidence EntityDiagnosisSignalEvidence(Azure.Monitor.CloudHealth.EntityDiagnosisSignalKind kind = default(Azure.Monitor.CloudHealth.EntityDiagnosisSignalKind), string signalName = null, Azure.Monitor.CloudHealth.CloudHealthState healthState = default(Azure.Monitor.CloudHealth.CloudHealthState), Azure.Monitor.CloudHealth.EntityDiagnosisSignalHistory history = null) { throw null; }
         public static Azure.Monitor.CloudHealth.EntityDiagnosisSignalGroupAggregationEvidence EntityDiagnosisSignalGroupAggregationEvidence(string name = null, Azure.Monitor.CloudHealth.EntityDiagnosisAggregationEvidence aggregation = null) { throw null; }
-        public static Azure.Monitor.CloudHealth.EntityDiagnosisSignalHistory EntityDiagnosisSignalHistory(Azure.Monitor.CloudHealth.EntityDiagnosisSignalHistoryStatus status = default(Azure.Monitor.CloudHealth.EntityDiagnosisSignalHistoryStatus), bool isTruncated = false, System.Collections.Generic.IEnumerable<Azure.Monitor.CloudHealth.EntityDiagnosisSignalHistoryPoint> value = null) { throw null; }
+        public static Azure.Monitor.CloudHealth.EntityDiagnosisSignalHistory EntityDiagnosisSignalHistory(Azure.Monitor.CloudHealth.EntityDiagnosisSignalHistoryStatus status = default(Azure.Monitor.CloudHealth.EntityDiagnosisSignalHistoryStatus), bool isTruncated = false, System.Collections.Generic.IEnumerable<Azure.Monitor.CloudHealth.EntityDiagnosisSignalHistoryPoint> entries = null) { throw null; }
         public static Azure.Monitor.CloudHealth.EntityDiagnosisSignalHistoryPoint EntityDiagnosisSignalHistoryPoint(System.DateTimeOffset occurredOn = default(System.DateTimeOffset), Azure.Monitor.CloudHealth.CloudHealthState healthState = default(Azure.Monitor.CloudHealth.CloudHealthState), double? value = default(double?)) { throw null; }
         public static Azure.Monitor.CloudHealth.EntityDiagnosticAggregationConfiguration EntityDiagnosticAggregationConfiguration(Azure.Monitor.CloudHealth.CloudHealthAggregationType aggregationType = default(Azure.Monitor.CloudHealth.CloudHealthAggregationType), double? degradedThreshold = default(double?), double? unhealthyThreshold = default(double?), Azure.Monitor.CloudHealth.CloudHealthAggregationUnit? unit = default(Azure.Monitor.CloudHealth.CloudHealthAggregationUnit?), bool shouldIgnoreUnknown = false) { throw null; }
         public static Azure.Monitor.CloudHealth.EntityDiagnosticEffectiveAggregation EntityDiagnosticEffectiveAggregation(Azure.Monitor.CloudHealth.EntityDiagnosticAggregationConfiguration configuration = null, Azure.Monitor.CloudHealth.EntityDiagnosticAggregationResolution resolution = default(Azure.Monitor.CloudHealth.EntityDiagnosticAggregationResolution)) { throw null; }
         public static Azure.Monitor.CloudHealth.EntityDiagnosticHealthInput EntityDiagnosticHealthInput(string name = null, Azure.Monitor.CloudHealth.CloudHealthState effectiveHealthState = default(Azure.Monitor.CloudHealth.CloudHealthState)) { throw null; }
         public static Azure.Monitor.CloudHealth.EntityDiagnosticSignalAggregationGroup EntityDiagnosticSignalAggregationGroup(string name = null, System.Collections.Generic.IEnumerable<string> members = null, Azure.Monitor.CloudHealth.EntityDiagnosticEffectiveAggregation effectiveAggregation = null, Azure.Monitor.CloudHealth.CloudHealthState aggregatedHealthState = default(Azure.Monitor.CloudHealth.CloudHealthState), System.Collections.Generic.IEnumerable<string> unresolvedMembers = null) { throw null; }
         public static Azure.Monitor.CloudHealth.EntityDiagnosticSnapshot EntityDiagnosticSnapshot(string entityName = null, Azure.Monitor.CloudHealth.CloudHealthState healthState = default(Azure.Monitor.CloudHealth.CloudHealthState), System.DateTimeOffset? lastHealthTransitionOn = default(System.DateTimeOffset?), Azure.Monitor.CloudHealth.EntityTransitionReason? lastHealthTransitionReason = default(Azure.Monitor.CloudHealth.EntityTransitionReason?), Azure.Monitor.CloudHealth.EntityImpact impact = default(Azure.Monitor.CloudHealth.EntityImpact), System.Collections.Generic.IEnumerable<Azure.Monitor.CloudHealth.EntityDiagnosticHealthInput> signalInputs = null, System.Collections.Generic.IEnumerable<Azure.Monitor.CloudHealth.EntityDiagnosticHealthInput> dependencyInputs = null, Azure.Monitor.CloudHealth.EntityDiagnosticEffectiveAggregation effectiveDependencyAggregation = null, System.Collections.Generic.IEnumerable<Azure.Monitor.CloudHealth.EntityDiagnosticSignalAggregationGroup> signalAggregationGroups = null, System.Collections.Generic.IDictionary<string, string> tags = null) { throw null; }
-        public static Azure.Monitor.CloudHealth.EntityHealthAnalysisQueryResult EntityHealthAnalysisQueryResult(System.Collections.Generic.IEnumerable<Azure.Monitor.CloudHealth.EntityHealthAnalysisResult> value = null) { throw null; }
+        public static Azure.Monitor.CloudHealth.EntityHealthAnalysisQueryResult EntityHealthAnalysisQueryResult(System.Collections.Generic.IEnumerable<Azure.Monitor.CloudHealth.EntityHealthAnalysisResult> results = null) { throw null; }
         public static Azure.Monitor.CloudHealth.EntityHealthAnalysisResult EntityHealthAnalysisResult(System.TimeSpan lookback = default(System.TimeSpan), System.DateTimeOffset startsOn = default(System.DateTimeOffset), System.DateTimeOffset endsOn = default(System.DateTimeOffset), Azure.Monitor.CloudHealth.EntityHealthStateDurations stateDurations = null, Azure.Monitor.CloudHealth.EntityHealthObjectiveAnalysis objective = null) { throw null; }
         public static Azure.Monitor.CloudHealth.EntityHealthObjectiveAnalysis EntityHealthObjectiveAnalysis(System.DateTimeOffset objectiveResolvedOn = default(System.DateTimeOffset), Azure.Monitor.CloudHealth.EntityHealthObjectiveEvaluationStatus evaluationStatus = default(Azure.Monitor.CloudHealth.EntityHealthObjectiveEvaluationStatus), float? healthObjective = default(float?), double? allowedNonHealthyPercent = default(double?), double? actualNonHealthyPercent = default(double?), double? exceededNonHealthyPercent = default(double?), System.TimeSpan? allowedNonHealthyDuration = default(System.TimeSpan?), System.TimeSpan actualNonHealthyDuration = default(System.TimeSpan), System.TimeSpan? exceededNonHealthyDuration = default(System.TimeSpan?), bool? isMet = default(bool?)) { throw null; }
         public static Azure.Monitor.CloudHealth.EntityHealthStateDurations EntityHealthStateDurations(System.TimeSpan healthy = default(System.TimeSpan), System.TimeSpan degraded = default(System.TimeSpan), System.TimeSpan unhealthy = default(System.TimeSpan), System.TimeSpan unknown = default(System.TimeSpan)) { throw null; }
@@ -434,9 +434,9 @@ namespace Azure.Monitor.CloudHealth
     public partial class EntityDiagnosisSignalHistory : System.ClientModel.Primitives.IJsonModel<Azure.Monitor.CloudHealth.EntityDiagnosisSignalHistory>, System.ClientModel.Primitives.IPersistableModel<Azure.Monitor.CloudHealth.EntityDiagnosisSignalHistory>
     {
         internal EntityDiagnosisSignalHistory() { }
+        public System.Collections.Generic.IList<Azure.Monitor.CloudHealth.EntityDiagnosisSignalHistoryPoint> Entries { get { throw null; } }
         public bool IsTruncated { get { throw null; } }
         public Azure.Monitor.CloudHealth.EntityDiagnosisSignalHistoryStatus Status { get { throw null; } }
-        public System.Collections.Generic.IList<Azure.Monitor.CloudHealth.EntityDiagnosisSignalHistoryPoint> Value { get { throw null; } }
         protected virtual Azure.Monitor.CloudHealth.EntityDiagnosisSignalHistory JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.Monitor.CloudHealth.EntityDiagnosisSignalHistory PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -610,7 +610,7 @@ namespace Azure.Monitor.CloudHealth
     public partial class EntityHealthAnalysisQueryResult : System.ClientModel.Primitives.IJsonModel<Azure.Monitor.CloudHealth.EntityHealthAnalysisQueryResult>, System.ClientModel.Primitives.IPersistableModel<Azure.Monitor.CloudHealth.EntityHealthAnalysisQueryResult>
     {
         internal EntityHealthAnalysisQueryResult() { }
-        public System.Collections.Generic.IList<Azure.Monitor.CloudHealth.EntityHealthAnalysisResult> Value { get { throw null; } }
+        public System.Collections.Generic.IList<Azure.Monitor.CloudHealth.EntityHealthAnalysisResult> Results { get { throw null; } }
         protected virtual Azure.Monitor.CloudHealth.EntityHealthAnalysisQueryResult JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         public static explicit operator Azure.Monitor.CloudHealth.EntityHealthAnalysisQueryResult (Azure.Response response) { throw null; }

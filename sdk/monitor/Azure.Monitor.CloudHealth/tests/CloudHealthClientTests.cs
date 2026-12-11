@@ -21,7 +21,7 @@ using NUnit.Framework;
 
 namespace Azure.Monitor.CloudHealth.Tests
 {
-    public class CloudHealthDataPlaneClientTests
+    public class CloudHealthClientTests
     {
         private static readonly Uri Endpoint = new Uri("https://cloudhealth.example.com");
         private static readonly DateTimeOffset StartsOn = new DateTimeOffset(2026, 10, 1, 0, 0, 0, TimeSpan.Zero);
@@ -34,29 +34,46 @@ namespace Azure.Monitor.CloudHealth.Tests
         public void UnsupportedServiceVersionThrows(int version)
         {
             Assert.Throws<NotSupportedException>(
-                () => new CloudHealthDataPlaneClientOptions((CloudHealthDataPlaneClientOptions.ServiceVersion)version));
+                () => new CloudHealthClientOptions((CloudHealthClientOptions.ServiceVersion)version));
         }
 
         [TestCase(false)]
         [TestCase(true)]
         public async Task CanQueryHealthModel(bool isAsync)
         {
-            using var listener = new ClientDiagnosticListener(typeof(CloudHealthDataPlaneClient).Namespace, asyncLocal: true);
+            using var listener = new ClientDiagnosticListener(typeof(CloudHealthClient).Namespace, asyncLocal: true);
             var transport = new MockTransport(CreateResponse(
                 """{"rootEntityName":"root","healthModelExists":true,"healthModelState":"Healthy"}"""));
-            CloudHealthDataPlaneClient client = CreateClient(transport);
+            CloudHealthClient client = CreateClient(transport);
 
             HealthModelStatus result = isAsync
                 ? (await client.GetStatusAsync()).Value
                 : client.GetStatus().Value;
 
-            listener.AssertScope("CloudHealthDataPlaneClient.GetStatus",
+            listener.AssertScope("CloudHealthClient.GetStatus",
                 new KeyValuePair<string, string>("az.namespace", "Microsoft.CloudHealth"));
             Assert.That(result.RootEntityName, Is.EqualTo("root"));
             Assert.That(result.HasHealthModel, Is.True);
             Assert.That(result.HealthModelState, Is.EqualTo(CloudHealthState.Healthy));
             Assert.That(transport.SingleRequest.Method, Is.EqualTo(RequestMethod.Get));
             Assert.That(transport.SingleRequest.Uri.ToUri(), Is.EqualTo(new Uri(Endpoint, $"/api?api-version={ApiVersion}")));
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public async Task HealthAnalysisReadsResultsFromValue(bool isAsync)
+        {
+            var transport = new MockTransport(CreateResponse(
+                """{"value":[{"lookback":"PT1H"},{"lookback":"P1D"}]}"""));
+            CloudHealthClient client = CreateClient(transport);
+            string[] lookbacks = { "PT1H", "P1D" };
+
+            EntityHealthAnalysisQueryResult analysis = isAsync
+                ? (await client.GetHealthAnalysisAsync("entity", lookbacks)).Value
+                : client.GetHealthAnalysis("entity", lookbacks).Value;
+
+            Assert.That(analysis.Results.Select(result => result.Lookback),
+                Is.EqualTo(new[] { TimeSpan.FromHours(1), TimeSpan.FromDays(1) }));
         }
 
         [TestCase(false, false)]
@@ -72,7 +89,7 @@ namespace Azure.Monitor.CloudHealth.Tests
                     """[{"healthState":"Healthy","startAt":"2026-10-01T00:00:00Z","endAt":"2026-10-02T00:00:00Z"}]""",
                     nextLink),
                 CreatePageResponse("""[{"healthState":"Unhealthy","startAt":"2026-10-02T00:00:00Z"}]"""));
-            CloudHealthDataPlaneClient client = CreateClient(transport);
+            CloudHealthClient client = CreateClient(transport);
             Pageable<EntityHealthStatePeriod> history = client.GetHealthStateHistory(
                 "entity", startsOn: StartsOn, endsOn: EndsOn, maxPageSize: 1);
             AsyncPageable<EntityHealthStatePeriod> asyncHistory = client.GetHealthStateHistoryAsync(
@@ -104,7 +121,7 @@ namespace Azure.Monitor.CloudHealth.Tests
             var transport = new MockTransport(
                 CreatePageResponse("[]", nextLink),
                 CreatePageResponse("""[{"healthState":"Healthy"}]"""));
-            CloudHealthDataPlaneClient client = CreateClient(transport);
+            CloudHealthClient client = CreateClient(transport);
 
             List<Page<EntityHealthStatePeriod>> pages = await ReadPagesAsync(
                 isAsync, client.GetHealthStateHistory("entity"), client.GetHealthStateHistoryAsync("entity"));
@@ -123,11 +140,28 @@ namespace Azure.Monitor.CloudHealth.Tests
             string nextLink = CreateNextLink("/api/entities/entity/diagnosis", relativeLink: false) + "&maxDepth=1";
             var transport = new MockTransport(
                 CreatePageResponse(
-                    """[{"entityName":"entity","evidence":{"healthState":"Unhealthy","outcome":"ContributingInputsAndAggregation"}}]""",
+                    """
+                    [{
+                        "entityName":"entity",
+                        "evidence":{
+                            "healthState":"Unhealthy",
+                            "outcome":"ContributingInputsAndAggregation",
+                            "signals":[{
+                                "kind":"Signal",
+                                "healthState":"Healthy",
+                                "history":{
+                                    "status":"Available",
+                                    "truncated":false,
+                                    "value":[{"occurredAt":"2026-10-01T00:00:00Z","healthState":"Healthy","value":180.5}]
+                                }
+                            }]
+                        }
+                    }]
+                    """,
                     nextLink),
                 CreatePageResponse(
                     """[{"entityName":"dependency","parentEntityName":"entity","evidence":{"healthState":"Degraded","outcome":"ContributingInputsAndAggregation"}}]"""));
-            CloudHealthDataPlaneClient client = CreateClient(transport);
+            CloudHealthClient client = CreateClient(transport);
 
             List<Page<EntityDiagnosisFragment>> pages = await ReadPagesAsync(
                 isAsync,
@@ -138,6 +172,10 @@ namespace Azure.Monitor.CloudHealth.Tests
             Assert.That(pages[0].Values.Single().EntityName, Is.EqualTo("entity"));
             Assert.That(pages[0].Values.Single().Evidence.HealthState, Is.EqualTo(CloudHealthState.Unhealthy));
             Assert.That(pages[0].Values.Single().Evidence.Outcome, Is.EqualTo(EntityDiagnosisOutcome.ContributingInputsAndAggregation));
+            EntityDiagnosisSignalHistoryPoint entry = pages[0].Values.Single().Evidence.Signals.Single().History.Entries.Single();
+            Assert.That(entry.OccurredOn, Is.EqualTo(StartsOn));
+            Assert.That(entry.HealthState, Is.EqualTo(CloudHealthState.Healthy));
+            Assert.That(entry.Value, Is.EqualTo(180.5));
             Assert.That(pages[1].Values.Single().EntityName, Is.EqualTo("dependency"));
             Assert.That(pages[1].Values.Single().ParentEntityName, Is.EqualTo("entity"));
             Assert.That(pages[1].Values.Single().Evidence.HealthState, Is.EqualTo(CloudHealthState.Degraded));
@@ -158,7 +196,7 @@ namespace Azure.Monitor.CloudHealth.Tests
             var firstTransport = new MockTransport(CreatePageResponse(
                 """[{"occurredAt":"2026-10-02T00:00:00Z","healthState":"Healthy","value":180.5}]""",
                 nextLink));
-            CloudHealthDataPlaneClient firstClient = CreateClient(firstTransport);
+            CloudHealthClient firstClient = CreateClient(firstTransport);
             Page<SignalHistoryDataPoint> firstPage = await ReadFirstPageAsync(
                 isAsync,
                 firstClient.GetSignalHistory("entity", "signal", StartsOn, EndsOn, maxPageSize: 1),
@@ -170,7 +208,7 @@ namespace Azure.Monitor.CloudHealth.Tests
 
             var resumedTransport = new MockTransport(CreatePageResponse(
                 """[{"occurredAt":"2026-10-01T00:00:00Z","healthState":"Degraded","value":250,"additionalContext":"Earlier observation"}]"""));
-            CloudHealthDataPlaneClient resumedClient = CreateClient(resumedTransport);
+            CloudHealthClient resumedClient = CreateClient(resumedTransport);
             List<Page<SignalHistoryDataPoint>> resumedPages = await ReadPagesAsync(
                 isAsync,
                 resumedClient.GetSignalHistory("entity", "signal", StartsOn, EndsOn, maxPageSize: 1),
@@ -211,7 +249,7 @@ namespace Azure.Monitor.CloudHealth.Tests
                 response.AddHeader("Retry-After", "0");
                 return response;
             });
-            CloudHealthDataPlaneClient client = CreateClient(transport);
+            CloudHealthClient client = CreateClient(transport);
             var report = new HealthReport("signal", CloudHealthState.Healthy)
             {
                 Value = 180.5,
@@ -254,7 +292,7 @@ namespace Azure.Monitor.CloudHealth.Tests
         public async Task ConfigurationAndDIUseTheSameRequestAndRetryOptionsAsCode(bool isAsync)
         {
             MockTransport codeTransport = CreateUnavailableTransport();
-            CloudHealthDataPlaneClient codeClient = CreateClient(codeTransport);
+            CloudHealthClient codeClient = CreateClient(codeTransport);
             IConfiguration configuration = new ConfigurationBuilder()
                 .AddInMemoryCollection(new Dictionary<string, string>
                 {
@@ -268,25 +306,25 @@ namespace Azure.Monitor.CloudHealth.Tests
                 })
                 .Build();
             MockTransport configurationTransport = CreateUnavailableTransport();
-            var settings = new CloudHealthDataPlaneClientSettings();
+            var settings = new CloudHealthClientSettings();
             settings.Bind(configuration.GetSection("CloudHealth"));
             settings.CredentialProvider = new MockCredential();
             settings.Options.Transport = configurationTransport;
-            var configurationClient = new CloudHealthDataPlaneClient(settings);
+            var configurationClient = new CloudHealthClient(settings);
 
             MockTransport diTransport = CreateUnavailableTransport();
             var builder = new HostApplicationBuilder(new HostApplicationBuilderSettings { DisableDefaults = true });
             builder.Configuration.AddInMemoryCollection(configuration.AsEnumerable());
-            builder.AddCloudHealthDataPlaneClient("CloudHealth", clientSettings =>
+            builder.AddCloudHealthClient("CloudHealth", clientSettings =>
             {
                 clientSettings.CredentialProvider = new MockCredential();
                 clientSettings.Options.Transport = diTransport;
             });
             using IHost host = builder.Build();
-            CloudHealthDataPlaneClient diClient = host.Services.GetRequiredService<CloudHealthDataPlaneClient>();
-            Assert.That(host.Services.GetRequiredService<CloudHealthDataPlaneClient>(), Is.SameAs(diClient));
+            CloudHealthClient diClient = host.Services.GetRequiredService<CloudHealthClient>();
+            Assert.That(host.Services.GetRequiredService<CloudHealthClient>(), Is.SameAs(diClient));
 
-            foreach (CloudHealthDataPlaneClient client in new[] { codeClient, configurationClient, diClient })
+            foreach (CloudHealthClient client in new[] { codeClient, configurationClient, diClient })
             {
                 RequestFailedException exception;
                 if (isAsync)
@@ -315,10 +353,10 @@ namespace Azure.Monitor.CloudHealth.Tests
             }
         }
 
-        private static CloudHealthDataPlaneClient CreateClient(HttpPipelineTransport transport)
+        private static CloudHealthClient CreateClient(HttpPipelineTransport transport)
         {
-            return new CloudHealthDataPlaneClient(Endpoint, new MockCredential(), new CloudHealthDataPlaneClientOptions(
-                CloudHealthDataPlaneClientOptions.ServiceVersion.V2026_10_01_Preview)
+            return new CloudHealthClient(Endpoint, new MockCredential(), new CloudHealthClientOptions(
+                CloudHealthClientOptions.ServiceVersion.V2026_10_01_Preview)
             {
                 Transport = transport,
                 Retry =
