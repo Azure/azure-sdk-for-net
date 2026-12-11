@@ -1066,7 +1066,35 @@ extends:
         @($ci.extends.parameters.Artifacts.name) | Should -Contain $script:artifact
     }
 
-    It "rejects path exclusions without changing the existing file" {
+    It "preserves existing path filters when includes already cover the new package and exclusions are unrelated" {
+        @'
+trigger:
+  branches:
+    include:
+    - main
+  paths:
+    include:
+    - sdk/test/**
+    exclude:
+    - sdk/test/docs/**
+    - sdk/test/Azure.ResourceManager.Test/
+    - sdk/test/Azure.ResourceManager.Test/*
+extends:
+  parameters:
+    ServiceDirectory: test
+    Artifacts:
+    - name: Azure.ResourceManager.Test
+      safeName: AzureResourceManagerTest
+'@ | Set-Content $script:ciPath
+
+        Update-MgmtCIYmlFile -ciFilePath $script:ciPath -artifact $script:artifact -service test
+        $ci = Get-Content $script:ciPath -Raw | ConvertFrom-Yaml
+        @($ci.trigger.paths.include) | Should -Be @('sdk/test/**')
+        @($ci.trigger.paths.exclude) | Should -Be @('sdk/test/docs/**', 'sdk/test/Azure.ResourceManager.Test/', 'sdk/test/Azure.ResourceManager.Test/*')
+        @($ci.extends.parameters.Artifacts.name) | Should -Contain $script:artifact
+    }
+
+    It "adds the package path while preserving unrelated path exclusions" {
         @'
 trigger:
   branches:
@@ -1076,7 +1104,7 @@ trigger:
     include:
     - sdk/test/Azure.ResourceManager.Test
     exclude:
-    - sdk/test/Azure.ResourceManager.Test.New
+    - sdk/test/docs/**
 extends:
   parameters:
     ServiceDirectory: test
@@ -1084,6 +1112,65 @@ extends:
     - name: Azure.ResourceManager.Test
       safeName: AzureResourceManagerTest
 '@ | Set-Content $script:ciPath
+
+        Update-MgmtCIYmlFile -ciFilePath $script:ciPath -artifact $script:artifact -service test
+        $ci = Get-Content $script:ciPath -Raw | ConvertFrom-Yaml
+        @($ci.trigger.paths.include) | Should -Contain 'sdk/test/Azure.ResourceManager.Test'
+        @($ci.trigger.paths.include) | Should -Contain $script:packagePath
+        @($ci.trigger.paths.exclude) | Should -Be @('sdk/test/docs/**')
+        @($ci.extends.parameters.Artifacts.name) | Should -Contain $script:artifact
+    }
+
+    It "preserves exclude-only path filters that do not affect the new package" {
+        @'
+trigger:
+  branches:
+    include:
+    - main
+  paths:
+    exclude:
+    - sdk/test/docs/**
+extends:
+  parameters:
+    ServiceDirectory: test
+    Artifacts:
+    - name: Azure.ResourceManager.Test
+      safeName: AzureResourceManagerTest
+'@ | Set-Content $script:ciPath
+
+        Update-MgmtCIYmlFile -ciFilePath $script:ciPath -artifact $script:artifact -service test
+        $ci = Get-Content $script:ciPath -Raw | ConvertFrom-Yaml
+        $ci.trigger.paths.Contains('include') | Should -BeFalse
+        @($ci.trigger.paths.exclude) | Should -Be @('sdk/test/docs/**')
+        @($ci.extends.parameters.Artifacts.name) | Should -Contain $script:artifact
+    }
+
+    It "rejects path exclusions that block the new package or cannot establish coverage" -TestCases @(
+        @{ Exclude = 'sdk/test/Azure.ResourceManager.Test.New' }
+        @{ Exclude = 'sdk/test/Azure.ResourceManager.Test.New/docs/**' }
+        @{ Exclude = 'sdk/test/**' }
+        @{ Exclude = 'sdk/test/Azure.ResourceManager.Test.*' }
+        @{ Exclude = '**/*.md' }
+        @{ Exclude = 'sdk/test/docs/../Azure.ResourceManager.Test.New' }
+    ) {
+        param($Exclude)
+        @"
+trigger:
+  branches:
+    include:
+    - main
+  paths:
+    include:
+    - sdk/test/**
+    exclude:
+    - '$Exclude'
+extends:
+  parameters:
+    ServiceDirectory: test
+    Artifacts:
+    - name: Azure.ResourceManager.Test
+      safeName: AzureResourceManagerTest
+"@ | Set-Content $script:ciPath
         $before = Get-Content $script:ciPath -Raw
         { Update-MgmtCIYmlFile -ciFilePath $script:ciPath -artifact $script:artifact -service test } | Should -Throw '*path filters*'
         (Get-Content $script:ciPath -Raw) | Should -BeExactly $before
