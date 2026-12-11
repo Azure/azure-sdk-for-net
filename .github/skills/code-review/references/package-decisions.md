@@ -25,16 +25,20 @@ that apply to every library belong in [repository-rules.md](repository-rules.md)
   until its copies of Compute's VM models were replaced, and the 1.2.0 GA review asked for the same
   ([#65536](https://github.com/Azure/azure-sdk-for-net/pull/65536#discussion_r4865476589)). A copy
   here is a public type duplicating a model that `Azure.ResourceManager.Compute.Models` already
-  ships, such as `ImageReference`, `CachingType`, or `StorageProfile` (Compute's
+  ships, such as `ImageReference`, `StorageAccountType`, or `StorageProfile` (Compute's
   `VirtualMachineStorageProfile`). Flag a change that makes the package's `<Version>` stable while
   copies that no stable release has shipped remain, or that adds, renames, or regenerates a copy
   while the version is stable 🟡. The fix is a C#-scoped `@@alternateType` in `client.tsp` that maps
-  the model to its Compute equivalent, plus a package reference to `Azure.ResourceManager.Compute`.
-  Renaming or prefixing a copy does not satisfy this entry; if the mapping turns out not to be
-  possible, the alternative needs a revised entry. Models Compute does not expose publicly, such as
-  `BulkActionVMProperties`, stay in this package. Remove this entry when no copies remain. If a
-  stable release ships the copies first, replacing them becomes a breaking change, so revise this
-  entry instead of flagging them.
+  the copy to its Compute equivalent, plus a package reference to `Azure.ResourceManager.Compute`,
+  when the two are wire-compatible: they read and write the same JSON, and the Compute type keeps
+  every unknown value the copy keeps. A copy without a wire-compatible equivalent, such as
+  `CachingType`, whose Compute counterpart is a closed `enum` that throws on unknown values, stays
+  in this package under a package prefix so its name doesn't collide. Renaming or prefixing a copy
+  that has a wire-compatible equivalent does not satisfy this entry; if the generator can't map to
+  another package's types, the alternative needs a revised entry. Models Compute does not expose
+  publicly, such as `BulkActionVMProperties`, stay in this package. Remove this entry when every
+  copy is mapped or prefixed. If a stable release ships the copies first, replacing them becomes a
+  breaking change, so revise this entry instead of flagging them.
 
 ## Azure.ResourceManager.ComputeSchedule
 
@@ -47,5 +51,8 @@ that apply to every library belong in [repository-rules.md](repository-rules.md)
   type duplicating a model that `Azure.ResourceManager.Compute.Models` already ships. Flag a change
   that makes the package's `<Version>` stable while copies that no stable release has shipped
   remain, or that adds, renames, or regenerates a copy while the version is stable 🟡. The fix is a
-  C#-scoped `@@alternateType` in `client.tsp` that maps the model to its Compute equivalent, plus a
-  package reference to `Azure.ResourceManager.Compute`. Remove this entry when no copies remain.
+  C#-scoped `@@alternateType` in `client.tsp` that maps the copy to its Compute equivalent, plus a
+  package reference to `Azure.ResourceManager.Compute`, when the two are wire-compatible: they read
+  and write the same JSON, and the Compute type keeps every unknown value the copy keeps. A copy
+  without a wire-compatible equivalent stays in this package under a package prefix so its name
+  doesn't collide. Remove this entry when every copy is mapped or prefixed.
