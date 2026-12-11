@@ -331,6 +331,41 @@ namespace TestProjects.Local.Tests
                 ReadXmlWriterContent(handler.RawRequestBodies[1]));
         }
 
+        // Clients without proxies write models nested in XML (wrapped, unwrapped, namespaced, and in lists and dictionaries)
+        // exactly as shipped Azure libraries always have. The expected XML is what the generated code sent before model proxies.
+        [Test]
+        public void NestedXmlRequestBodiesWithoutProxiesKeepShippedSerialization()
+        {
+            var handler = new StubHandler(("""<XmlAdvancedModel><name>response</name></XmlAdvancedModel>""", "application/xml"));
+
+            CreateClient(handler, _ => { }).UpdateXmlAdvancedModel(CreateNestedXmlAdvancedModel());
+
+            Assert.AreEqual(NestedXmlAdvancedModelXml, ReadXmlWriterContent(handler.RawRequestBodies.Single()));
+        }
+
+        // Clients without proxies read models nested in XML (wrapped, unwrapped, namespaced, and in lists and dictionaries)
+        // with the deserializers shipped Azure libraries have always used.
+        [Test]
+        public void NestedXmlResponsesWithoutProxiesKeepShippedDeserialization()
+        {
+            var handler = new StubHandler((NestedXmlAdvancedModelXml, "application/xml"));
+
+            var model = CreateClient(handler, _ => { }).GetXmlAdvancedModel().Value;
+
+            CollectionAssert.AreEqual(new[] { "id-unwrapped1/unwrapped1/1", "id-unwrapped2/unwrapped2/2" }, model.UnwrappedItems.Select(Describe));
+            CollectionAssert.AreEqual(new[] { "id-wrapped/wrapped/3" }, model.Items.Select(Describe));
+            Assert.AreEqual("7/nested", Describe(model.NestedModel));
+            Assert.AreEqual("9/optionalNested", Describe(model.OptionalNestedModel));
+            Assert.AreEqual("8/another", Describe(model.AnotherModel));
+            CollectionAssert.AreEqual(new[] { "wrappedNamespaced" }, model.ModelsWithNamespaces.Select(m => m.Foo));
+            CollectionAssert.AreEqual(new[] { "unwrappedNamespaced" }, model.UnwrappedModelsWithNamespaces.Select(m => m.Foo));
+            CollectionAssert.AreEqual(new[] { "id-listOfList/listOfList/4" }, model.ListOfListFoo.Single().Select(Describe));
+            Assert.AreEqual("id-dictionary/dictionary/5", Describe(model.DictionaryFoo["entry"]));
+            Assert.AreEqual("id-dictionaryOfDictionary/dictionaryOfDictionary/6", Describe(model.DictionaryOfDictionaryFoo["outer"]["inner"]));
+            CollectionAssert.AreEqual(new[] { "id-dictionaryList/dictionaryList/7" }, model.DictionaryListFoo["list"].Select(Describe));
+            Assert.AreEqual("id-listOfDictionary/listOfDictionary/8", Describe(model.ListOfDictionaryFoo.Single()["entry"]));
+        }
+
         // Clients whose options carry proxies write XML models through ModelReaderWriter so the proxies apply, then copy the
         // XML into the same XmlWriterContent, so XML bodies keep their framing.
         [Test]
@@ -349,7 +384,7 @@ namespace TestProjects.Local.Tests
         [Test]
         public void UnrelatedProxiesDoNotChangeXmlRequestBodies()
         {
-            var body = CreateXmlAdvancedModel();
+            var body = CreateNestedXmlAdvancedModel();
             var withProxy = new StubHandler(("""<XmlAdvancedModel><name>response</name></XmlAdvancedModel>""", "application/xml"));
             var withoutProxy = new StubHandler(("""<XmlAdvancedModel><name>response</name></XmlAdvancedModel>""", "application/xml"));
 
@@ -848,6 +883,63 @@ namespace TestProjects.Local.Tests
                 data: BinaryData.FromString("data"),
                 nestedModel: BasicTypeSpecModelFactory.XmlNestedModel("nested", 7),
                 anotherModel: BasicTypeSpecModelFactory.XmlNestedModel("another", 8));
+
+        // An XmlAdvancedModel with a value for every property, including each shape of nested model.
+        private static XmlAdvancedModel CreateNestedXmlAdvancedModel()
+            => BasicTypeSpecModelFactory.XmlAdvancedModel(
+                name: "root",
+                age: 30,
+                enabled: true,
+                score: 1.5f,
+                optionalString: "optional",
+                optionalInt: 5,
+                nullableString: "nullable",
+                id: "id",
+                version: 2,
+                isActive: true,
+                originalName: "original",
+                xmlIdentifier: "identifier",
+                content: "content",
+                unwrappedStrings: ["a", "b"],
+                unwrappedCounts: [1, 2],
+                unwrappedItems: [CreateXmlItem("unwrapped1", 1), CreateXmlItem("unwrapped2", 2)],
+                wrappedColors: ["red", "blue"],
+                items: [CreateXmlItem("wrapped", 3)],
+                nestedModel: BasicTypeSpecModelFactory.XmlNestedModel("nested", 7),
+                optionalNestedModel: BasicTypeSpecModelFactory.XmlNestedModel("optionalNested", 9),
+                metadata: new Dictionary<string, string> { ["key"] = "value" },
+                createdOn: new DateTimeOffset(2024, 1, 2, 3, 4, 5, TimeSpan.Zero),
+                duration: TimeSpan.FromMinutes(5),
+                data: BinaryData.FromString("data"),
+                fixedEnum: StringFixedEnum.Two,
+                extensibleEnum: StringExtensibleEnum.Four,
+                optionalFixedEnum: IntFixedEnum.Four,
+                optionalExtensibleEnum: IntExtensibleEnum.Two,
+                label: "label",
+                daysUsed: 4,
+                fooItems: ["foo"],
+                anotherModel: BasicTypeSpecModelFactory.XmlNestedModel("another", 8),
+                modelsWithNamespaces: [new XmlModelWithNamespace("wrappedNamespaced")],
+                unwrappedModelsWithNamespaces: [new XmlModelWithNamespace("unwrappedNamespaced")],
+                listOfListFoo: [new List<XmlItem> { CreateXmlItem("listOfList", 4) }],
+                dictionaryFoo: new Dictionary<string, XmlItem> { ["entry"] = CreateXmlItem("dictionary", 5) },
+                dictionaryOfDictionaryFoo: new Dictionary<string, IDictionary<string, XmlItem>>
+                {
+                    ["outer"] = new Dictionary<string, XmlItem> { ["inner"] = CreateXmlItem("dictionaryOfDictionary", 6) }
+                },
+                dictionaryListFoo: new Dictionary<string, IList<XmlItem>> { ["list"] = new List<XmlItem> { CreateXmlItem("dictionaryList", 7) } },
+                listOfDictionaryFoo: [new Dictionary<string, XmlItem> { ["entry"] = CreateXmlItem("listOfDictionary", 8) }]);
+
+        private static XmlItem CreateXmlItem(string name, int value) => BasicTypeSpecModelFactory.XmlItem(name, value, $"id-{name}");
+
+        private static string Describe(XmlItem item) => $"{item.ItemId}/{item.ItemName}/{item.ItemValue}";
+
+        private static string Describe(XmlNestedModel model) => $"{model.NestedId}/{model.Value}";
+
+        // The XML that CreateNestedXmlAdvancedModel serializes to.
+        private const string NestedXmlAdvancedModelXml = """
+            <AdvancedXmlModel id="id" version="2" isActive="true" xml-id="identifier" ns1:label="label" xmlns:ns1="https://example.com/ns1"><name>root</name><age>30</age><enabled>true</enabled><score>1.5</score><optionalString>optional</optionalString><optionalInt>5</optionalInt><nullableString>nullable</nullableString><RenamedProperty>original</RenamedProperty><unwrappedStrings>a</unwrappedStrings><unwrappedStrings>b</unwrappedStrings><unwrappedCounts>1</unwrappedCounts><unwrappedCounts>2</unwrappedCounts><unwrappedItems itemId="id-unwrapped1"><itemName>unwrapped1</itemName><itemValue>1</itemValue></unwrappedItems><unwrappedItems itemId="id-unwrapped2"><itemName>unwrapped2</itemName><itemValue>2</itemValue></unwrappedItems><wrappedColors><string>red</string><string>blue</string></wrappedColors><ItemCollection><Item itemId="id-wrapped"><itemName>wrapped</itemName><itemValue>3</itemValue></Item></ItemCollection><nestedModel nestedId="7"><value>nested</value></nestedModel><optionalNestedModel nestedId="9"><value>optionalNested</value></optionalNestedModel><metadata><key>value</key></metadata><createdAt>2024-01-02T03:04:05.0000000Z</createdAt><duration>PT5M</duration><data>ZGF0YQ==</data><fixedEnum>2</fixedEnum><extensibleEnum>4</extensibleEnum><optionalFixedEnum>4</optionalFixedEnum><optionalExtensibleEnum>2</optionalExtensibleEnum><ns2:daysUsed xmlns:ns2="https://example.com/ns2">4</ns2:daysUsed><foo:fooItems xmlns:foo="http://www.contoso.com/anotherbook.dtd"><string>foo</string></foo:fooItems><bar:anotherModel nestedId="8" xmlns:bar="http://www.contoso.com/anothermodel.dtd"><value>another</value></bar:anotherModel><modelsWithNamespaces><ns1:XmlModelWithNamespace xmlns:ns1="http://www.example.com/namespace"><foo>wrappedNamespaced</foo></ns1:XmlModelWithNamespace></modelsWithNamespaces><unwrappedModelsWithNamespaces><foo>unwrappedNamespaced</foo></unwrappedModelsWithNamespaces><listOfListFoo><Array><XmlItem itemId="id-listOfList"><itemName>listOfList</itemName><itemValue>4</itemValue></XmlItem></Array></listOfListFoo><dictionaryFoo><entry itemId="id-dictionary"><itemName>dictionary</itemName><itemValue>5</itemValue></entry></dictionaryFoo><dictionaryOfDictionaryFoo><outer><inner itemId="id-dictionaryOfDictionary"><itemName>dictionaryOfDictionary</itemName><itemValue>6</itemValue></inner></outer></dictionaryOfDictionaryFoo><dictionaryListFoo><list><XmlItem itemId="id-dictionaryList"><itemName>dictionaryList</itemName><itemValue>7</itemValue></XmlItem></list></dictionaryListFoo><listOfDictionaryFoo><Record><entry itemId="id-listOfDictionary"><itemName>listOfDictionary</itemName><itemValue>8</itemValue></entry></Record></listOfDictionaryFoo>content</AdvancedXmlModel>
+            """;
 
         private static async IAsyncEnumerable<T> ToAsyncEnumerable<T>(params T[] items)
         {

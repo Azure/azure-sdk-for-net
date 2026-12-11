@@ -249,7 +249,7 @@ namespace Azure.Generator.Tests.Visitors
 
         // Options that can't carry model proxies keep the IXmlSerializable serialization; options the client created from its
         // registered proxies fall through to the IPersistableModel case, which writes the model through ModelReaderWriter with
-        // the XML options a model that also supports JSON needs, and copies empty elements without reading past their end.
+        // the client's XML options, and copies empty elements without reading past their end.
         [Test]
         public void WriteObjectValueWritesXmlThroughModelReaderWriterWhenOptionsMayCarryProxies()
         {
@@ -262,12 +262,40 @@ namespace Azure.Generator.Tests.Visitors
             var modelSerializationExtensions = new ModelSerializationExtensionsDefinition();
             visitor.InvokeVisitType(modelSerializationExtensions);
 
-            // Compare the method as it's written to the generated file.
-            var file = new TypeProviderWriter(modelSerializationExtensions).Write().Content;
-            var start = System.Text.RegularExpressions.Regex.Match(file, @"public static void WriteObjectValue<T>\(this (global::System\.Xml\.)?XmlWriter writer").Index;
-            Assert.Greater(start, 0, "WriteObjectValue for XmlWriter should be generated");
+            Assert.AreEqual(
+                Helpers.GetExpectedFromFile(),
+                GetWrittenMethod(modelSerializationExtensions, @"public static void WriteObjectValue<T>\(this (global::System\.Xml\.)?XmlWriter writer"));
+        }
+
+        // WriteObjectValue keeps the IXmlSerializable serialization unless ShouldWriteThroughProxy tells that the options may
+        // carry proxies. The visitor adds it next to ShouldReadThroughProxy, which makes the same decision for reads.
+        [Test]
+        public void AddsShouldWriteThroughProxyNextToShouldReadThroughProxy()
+        {
+            var visitor = new TestXmlSerializableVisitor();
+            var inputModel = InputFactory.Model(
+                "TestXmlModel",
+                usage: InputModelTypeUsage.Output | InputModelTypeUsage.Input | InputModelTypeUsage.Xml);
+            MockHelpers.LoadMockGenerator(inputModels: () => [inputModel]);
+
+            var modelSerializationExtensions = new ModelSerializationExtensionsDefinition();
+            visitor.InvokeVisitType(modelSerializationExtensions);
+
+            var methodNames = modelSerializationExtensions.Methods.Select(m => m.Signature.Name).ToList();
+            Assert.AreEqual(methodNames.IndexOf("ShouldReadThroughProxy") + 1, methodNames.IndexOf("ShouldWriteThroughProxy"));
+            Assert.AreEqual(
+                Helpers.GetExpectedFromFile(),
+                GetWrittenMethod(modelSerializationExtensions, @"public static bool ShouldWriteThroughProxy\("));
+        }
+
+        // Returns a method as it's written to the generated file.
+        private static string GetWrittenMethod(TypeProvider type, string signaturePattern)
+        {
+            var file = new TypeProviderWriter(type).Write().Content;
+            var start = System.Text.RegularExpressions.Regex.Match(file, signaturePattern).Index;
+            Assert.Greater(start, 0, $"No method matching '{signaturePattern}' was generated");
             var end = file.IndexOf("\n        }\n", start, StringComparison.Ordinal) + "\n        }\n".Length;
-            Assert.AreEqual(Helpers.GetExpectedFromFile(), file.Substring(start, end - start));
+            return file.Substring(start, end - start);
         }
 
         [Test]
@@ -398,15 +426,38 @@ namespace Azure.Generator.Tests.Visitors
                 "XML-only model without element name should not have operator modified");
         }
 
-        [TestCase(true)]
-        [TestCase(false)]
-        public void XmlModel_ToRequestContentWithOptionsKeepsXmlWriterContent(bool supportsJson)
+        [Test]
+        public void JsonAndXmlModel_ToRequestContentMethodUpdatedWithSwitch()
+        {
+            var toRequestContentMethod = GetVisitedToRequestContentMethod(
+                "DualFormatModel",
+                InputModelTypeUsage.Output | InputModelTypeUsage.Input | InputModelTypeUsage.Xml | InputModelTypeUsage.Json);
+
+            var bodyString = toRequestContentMethod.BodyStatements?.ToDisplayString();
+            Assert.IsNotNull(bodyString);
+            Assert.AreEqual(Helpers.GetExpectedFromFile(), bodyString);
+        }
+
+        [Test]
+        public void XmlOnlyModel_ToRequestContentMethodUsesXmlWriterContent()
+        {
+            var toRequestContentMethod = GetVisitedToRequestContentMethod(
+                "XmlOnlyModel",
+                InputModelTypeUsage.Output | InputModelTypeUsage.Input | InputModelTypeUsage.Xml);
+
+            var bodyString = toRequestContentMethod.BodyStatements?.ToDisplayString();
+            Assert.IsNotNull(bodyString);
+            Assert.AreEqual(Helpers.GetExpectedFromFile(), bodyString);
+        }
+
+        // Clients pass their options to ToRequestContent(ModelReaderWriterOptions); XML bodies keep the XmlWriterContent
+        // serialization of the implicit operator.
+        private static MethodProvider GetVisitedToRequestContentMethod(string modelName, InputModelTypeUsage usage)
         {
             var visitor = new TestXmlSerializableVisitor();
-            var usage = InputModelTypeUsage.Output | InputModelTypeUsage.Input | InputModelTypeUsage.Xml;
             var inputModel = InputFactory.Model(
-                "XmlBodyModel",
-                usage: supportsJson ? usage | InputModelTypeUsage.Json : usage,
+                modelName,
+                usage: usage,
                 serializationOptions: new InputSerializationOptions(
                     json: null,
                     xml: new InputXmlSerializationOptions("TestElement", false, null)));
@@ -424,12 +475,14 @@ namespace Azure.Generator.Tests.Visitors
             var serializationProvider = modelProvider!.SerializationProviders[0];
             visitor.InvokeVisitType(serializationProvider);
 
-            // Clients pass their options to this method; XML bodies keep the XmlWriterContent serialization of the implicit operator.
             var toRequestContentMethod = serializationProvider.Methods
-                .SingleOrDefault(m => m.Signature.Name == "ToRequestContent");
+                .FirstOrDefault(m => m.Signature.Name == "ToRequestContent" &&
+                                    m.Signature.Modifiers.HasFlag(MethodSignatureModifiers.Internal) &&
+                                    m.Signature.ReturnType?.Equals(typeof(RequestContent)) == true &&
+                                    m.Signature.Parameters.Count == 1 &&
+                                    m.Signature.Parameters[0].Type.Equals(typeof(ModelReaderWriterOptions)));
             Assert.IsNotNull(toRequestContentMethod, "ToRequestContent method should exist");
-            Assert.AreEqual(typeof(ModelReaderWriterOptions), toRequestContentMethod!.Signature.Parameters.Single().Type.FrameworkType);
-            Assert.AreEqual(Helpers.GetExpectedFromFile(supportsJson.ToString()), toRequestContentMethod.BodyStatements?.ToDisplayString());
+            return toRequestContentMethod!;
         }
 
         [Test]

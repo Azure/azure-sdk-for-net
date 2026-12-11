@@ -361,6 +361,11 @@ namespace BasicTypeSpec
             return options != WireOptions && options != ModelReaderWriterOptions.Json && options != ModelReaderWriterOptions.Xml && context.TryGetTypeBuilder(typeof(T), out _);
         }
 
+        public static bool ShouldWriteThroughProxy(this ModelReaderWriterOptions options)
+        {
+            return options != null && options != WireOptions && options != ModelReaderWriterOptions.Json && options != ModelReaderWriterOptions.Xml;
+        }
+
         public static ModelReaderWriterOptions ToWireOptions(this ClientOptions clientOptions)
         {
 #pragma warning disable SCME0007 // Type is for evaluation purposes only and is subject to change or removal in future updates.
@@ -507,12 +512,11 @@ namespace BasicTypeSpec
         {
             switch (value)
             {
-                case IXmlSerializable xmlSerializable when options == null || options == WireOptions || options == ModelReaderWriterOptions.Json || options == ModelReaderWriterOptions.Xml:
+                case IXmlSerializable xmlSerializable when !options.ShouldWriteThroughProxy():
                     xmlSerializable.Write(writer, nameHint);
                     break;
                 case IPersistableModel<T> persistableModel:
-                    ModelReaderWriterOptions writeOptions = options ?? WireOptions;
-                    BinaryData data = ModelReaderWriter.Write(persistableModel, persistableModel.GetFormatFromOptions(writeOptions) == "X" ? writeOptions : writeOptions.ToXmlOptions(), BasicTypeSpecContext.Default);
+                    BinaryData data = ModelReaderWriter.Write(persistableModel, (options ?? WireOptions).ToXmlOptions(), BasicTypeSpecContext.Default);
                     using (Stream stream = data.ToStream())
                     {
                         using (XmlReader reader = XmlReader.Create(stream, XmlReaderSettings))
@@ -523,7 +527,14 @@ namespace BasicTypeSpec
                             {
                                 writer.WriteStartElement(reader.Prefix, nameHint, reader.NamespaceURI);
                             }
-                            writer.WriteAttributes(reader, true);
+                            while (reader.MoveToNextAttribute())
+                            {
+                                if (reader.NamespaceURI != "http://www.w3.org/2000/xmlns/")
+                                {
+                                    writer.WriteAttributeString(reader.Prefix, reader.LocalName, reader.NamespaceURI, reader.Value);
+                                }
+                            }
+                            reader.MoveToElement();
                             if (!isEmptyElement)
                             {
                                 reader.ReadStartElement();

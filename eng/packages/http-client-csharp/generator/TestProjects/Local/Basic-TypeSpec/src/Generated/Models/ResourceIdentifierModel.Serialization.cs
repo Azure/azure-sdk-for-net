@@ -100,13 +100,17 @@ namespace BasicTypeSpec
         /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
         internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
         {
-            if (options.Format == "X")
+            switch (options.Format)
             {
-                XmlWriterContent content = new XmlWriterContent();
-                content.XmlWriter.WriteObjectValue(this, options, "ResourceIdentifierModel");
-                return content;
+                case "X":
+                    XmlWriterContent content = new XmlWriterContent();
+                    content.XmlWriter.WriteObjectValue(this, options, "ResourceIdentifierModel");
+                    return content;
+                case "J":
+                    return RequestContent.Create(this, options);
+                default:
+                    return RequestContent.Create(this, options);
             }
-            return RequestContent.Create(this, options);
         }
 
         /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ResourceIdentifierModel"/> from. </param>

@@ -2,12 +2,11 @@
         {
             switch (value)
             {
-                case global::Azure.Core.IXmlSerializable xmlSerializable when ((((options == null) || (options == global::Samples.ModelSerializationExtensions.WireOptions)) || (options == global::System.ClientModel.Primitives.ModelReaderWriterOptions.Json)) || (options == global::System.ClientModel.Primitives.ModelReaderWriterOptions.Xml)):
+                case global::Azure.Core.IXmlSerializable xmlSerializable when !options.ShouldWriteThroughProxy():
                     xmlSerializable.Write(writer, nameHint);
                     break;
                 case global::System.ClientModel.Primitives.IPersistableModel<T> persistableModel:
-                    global::System.ClientModel.Primitives.ModelReaderWriterOptions writeOptions = (options ?? global::Samples.ModelSerializationExtensions.WireOptions);
-                    global::System.BinaryData data = global::System.ClientModel.Primitives.ModelReaderWriter.Write(persistableModel, (persistableModel.GetFormatFromOptions(writeOptions) == "X") ? writeOptions : writeOptions.ToXmlOptions(), global::Samples.SamplesContext.Default);
+                    global::System.BinaryData data = global::System.ClientModel.Primitives.ModelReaderWriter.Write(persistableModel, (options ?? global::Samples.ModelSerializationExtensions.WireOptions).ToXmlOptions(), global::Samples.SamplesContext.Default);
                     using (global::System.IO.Stream stream = data.ToStream())
                     {
                         using (global::System.Xml.XmlReader reader = global::System.Xml.XmlReader.Create(stream, global::Samples.ModelSerializationExtensions.XmlReaderSettings))
@@ -18,7 +17,14 @@
                             {
                                 writer.WriteStartElement(reader.Prefix, nameHint, reader.NamespaceURI);
                             }
-                            writer.WriteAttributes(reader, true);
+                            while (reader.MoveToNextAttribute())
+                            {
+                                if ((reader.NamespaceURI != "http://www.w3.org/2000/xmlns/"))
+                                {
+                                    writer.WriteAttributeString(reader.Prefix, reader.LocalName, reader.NamespaceURI, reader.Value);
+                                }
+                            }
+                            reader.MoveToElement();
                             if (!isEmptyElement)
                             {
                                 reader.ReadStartElement();
