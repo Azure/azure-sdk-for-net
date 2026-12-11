@@ -11,24 +11,24 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.Confluent.Models
 {
     /// <summary> Connector Info Base properties. </summary>
-    public partial class ConnectorInfoBase
+    public partial class ConfluentConnectorInfo
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ConnectorInfoBase"/>. </summary>
-        public ConnectorInfoBase()
+        /// <summary> Initializes a new instance of <see cref="ConfluentConnectorInfo"/>. </summary>
+        public ConfluentConnectorInfo()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="ConnectorInfoBase"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ConfluentConnectorInfo"/>. </summary>
         /// <param name="connectorType"> Connector Type. </param>
         /// <param name="connectorClass"> Connector Class. </param>
         /// <param name="connectorName"> Connector Name. </param>
         /// <param name="connectorId"> Connector Id. </param>
         /// <param name="connectorState"> Connector Status. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ConnectorInfoBase(ConnectorType? connectorType, ConnectorClass? connectorClass, string connectorName, string connectorId, ConnectorStatus? connectorState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ConfluentConnectorInfo(ConfluentConnectorType? connectorType, ConfluentConnectorClass? connectorClass, string connectorName, string connectorId, ConfluentConnectorStatus? connectorState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ConnectorType = connectorType;
             ConnectorClass = connectorClass;
@@ -39,10 +39,10 @@ namespace Azure.ResourceManager.Confluent.Models
         }
 
         /// <summary> Connector Type. </summary>
-        public ConnectorType? ConnectorType { get; set; }
+        public ConfluentConnectorType? ConnectorType { get; set; }
 
         /// <summary> Connector Class. </summary>
-        public ConnectorClass? ConnectorClass { get; set; }
+        public ConfluentConnectorClass? ConnectorClass { get; set; }
 
         /// <summary> Connector Name. </summary>
         public string ConnectorName { get; set; }
@@ -51,6 +51,6 @@ namespace Azure.ResourceManager.Confluent.Models
         public string ConnectorId { get; set; }
 
         /// <summary> Connector Status. </summary>
-        public ConnectorStatus? ConnectorState { get; set; }
+        public ConfluentConnectorStatus? ConnectorState { get; set; }
     }
 }

@@ -34,6 +34,22 @@ namespace Azure.ResourceManager.Confluent.Mocking
             return new ConfluentOrganizationResource(Client, id);
         }
 
+        /// <summary> Gets an object representing a <see cref="ConfluentMonitorResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="ConfluentMonitorResource"/> object. </returns>
+        public virtual ConfluentMonitorResource GetConfluentMonitorResource(ResourceIdentifier id)
+        {
+            return new ConfluentMonitorResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="ConfluentMonitorTagRuleResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="ConfluentMonitorTagRuleResource"/> object. </returns>
+        public virtual ConfluentMonitorTagRuleResource GetConfluentMonitorTagRuleResource(ResourceIdentifier id)
+        {
+            return new ConfluentMonitorTagRuleResource(Client, id);
+        }
+
         /// <summary> Gets an object representing a <see cref="SCEnvironmentRecordResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <returns> Returns a <see cref="SCEnvironmentRecordResource"/> object. </returns>

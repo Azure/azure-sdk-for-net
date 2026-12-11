@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.Confluent.Models
 {
     /// <summary> The partner connector type is KafkaAzureBlobStorageSource. </summary>
-    public partial class KafkaAzureBlobStorageSourceConnectorInfo : PartnerInfoBase
+    public partial class KafkaAzureBlobStorageSourceConnectorInfo : ConfluentPartnerConnectorInfo
     {
         /// <summary> Initializes a new instance of <see cref="KafkaAzureBlobStorageSourceConnectorInfo"/>. </summary>
         public KafkaAzureBlobStorageSourceConnectorInfo() : base(PartnerConnectorType.KafkaAzureBlobStorageSource)

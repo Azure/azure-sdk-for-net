@@ -5,8 +5,8 @@
 
 using System;
 using System.ClientModel.Primitives;
+using System.Collections.Generic;
 using System.ComponentModel;
-using System.Text.Json;
 
 namespace Azure.ResourceManager.Confluent.Models
 {
@@ -17,16 +17,19 @@ namespace Azure.ResourceManager.Confluent.Models
     [EditorBrowsable(EditorBrowsableState.Never)]
     public partial class SCEnvironmentRecord : IJsonModel<SCEnvironmentRecord>, IPersistableModel<SCEnvironmentRecord>
     {
+        private readonly IDictionary<string, BinaryData> _serializedAdditionalRawData;
+
         internal SCEnvironmentRecord()
         {
         }
 
-        internal SCEnvironmentRecord(string kind, string id, string name, SCMetadataEntity metadata)
+        internal SCEnvironmentRecord(string kind, string id, string name, SCMetadataEntity metadata, IDictionary<string, BinaryData> serializedAdditionalRawData = null)
         {
             Kind = kind;
             Id = id;
             Name = name;
             Metadata = metadata;
+            _serializedAdditionalRawData = serializedAdditionalRawData;
         }
 
         /// <summary> Environment id. </summary>
@@ -52,34 +55,6 @@ namespace Azure.ResourceManager.Confluent.Models
                 data.Id?.ToString(),
                 data.Name,
                 data.Metadata);
-        }
-
-        /// <summary> Serialization is not supported for this backward-compatible type. </summary>
-        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
-        {
-            throw new NotSupportedException("SCEnvironmentRecord serialization is not supported. Use SCEnvironmentRecordData instead.");
-        }
-
-        SCEnvironmentRecord IJsonModel<SCEnvironmentRecord>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
-        {
-            throw new NotSupportedException("SCEnvironmentRecord deserialization is not supported. Use SCEnvironmentRecordData instead.");
-        }
-
-        void IJsonModel<SCEnvironmentRecord>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
-        {
-            JsonModelWriteCore(writer, options);
-        }
-
-        SCEnvironmentRecord IPersistableModel<SCEnvironmentRecord>.Create(BinaryData data, ModelReaderWriterOptions options)
-        {
-            throw new NotSupportedException("SCEnvironmentRecord deserialization is not supported. Use SCEnvironmentRecordData instead.");
-        }
-
-        string IPersistableModel<SCEnvironmentRecord>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
-
-        BinaryData IPersistableModel<SCEnvironmentRecord>.Write(ModelReaderWriterOptions options)
-        {
-            throw new NotSupportedException("SCEnvironmentRecord serialization is not supported. Use SCEnvironmentRecordData instead.");
         }
     }
 }

@@ -139,14 +139,14 @@ namespace Azure.ResourceManager.Confluent.Models
             {
                 return null;
             }
-            string saasGuid = default;
+            Guid saasGuid = default;
             string publisherId = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("saasGuid"u8))
                 {
-                    saasGuid = prop.Value.GetString();
+                    saasGuid = new Guid(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("publisherId"u8))
