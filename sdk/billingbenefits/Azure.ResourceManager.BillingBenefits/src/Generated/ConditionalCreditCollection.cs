@@ -300,7 +300,7 @@ namespace Azure.ResourceManager.BillingBenefits
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ConditionalCreditData, ConditionalCreditResource>(new ConditionalCreditDataAsyncCollectionResultOfT(_conditionalCreditsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ConditionalCreditCollection.GetAll"), data => new ConditionalCreditResource(Client, data));
+            return new AsyncPageableWrapper<ConditionalCreditData, ConditionalCreditResource>(new ConditionalCredits.GetByResourceGroupAsyncCollectionResultOfT(_conditionalCreditsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ConditionalCreditCollection.GetAll"), data => new ConditionalCreditResource(Client, data));
         }
 
         /// <summary>
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.BillingBenefits
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ConditionalCreditData, ConditionalCreditResource>(new ConditionalCreditDataCollectionResultOfT(_conditionalCreditsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ConditionalCreditCollection.GetAll"), data => new ConditionalCreditResource(Client, data));
+            return new PageableWrapper<ConditionalCreditData, ConditionalCreditResource>(new ConditionalCredits.GetByResourceGroupCollectionResultOfT(_conditionalCreditsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ConditionalCreditCollection.GetAll"), data => new ConditionalCreditResource(Client, data));
         }
 
         /// <summary>

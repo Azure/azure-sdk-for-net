@@ -60,7 +60,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="VoiceAgentToolResponseScheduling"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VoiceAgentToolResponseScheduling?(string value) => value == null ? null : new VoiceAgentToolResponseScheduling(value);
+        public static implicit operator VoiceAgentToolResponseScheduling?(string value) => value == null ? (VoiceAgentToolResponseScheduling?)null : new VoiceAgentToolResponseScheduling(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

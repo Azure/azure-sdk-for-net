@@ -45,7 +45,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="TelephonyOutboundRetryPolicyType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator TelephonyOutboundRetryPolicyType?(string value) => value == null ? null : new TelephonyOutboundRetryPolicyType(value);
+        public static implicit operator TelephonyOutboundRetryPolicyType?(string value) => value == null ? (TelephonyOutboundRetryPolicyType?)null : new TelephonyOutboundRetryPolicyType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

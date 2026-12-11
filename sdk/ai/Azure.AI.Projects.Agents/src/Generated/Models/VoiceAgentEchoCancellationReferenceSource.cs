@@ -48,7 +48,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="VoiceAgentEchoCancellationReferenceSource"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VoiceAgentEchoCancellationReferenceSource?(string value) => value == null ? null : new VoiceAgentEchoCancellationReferenceSource(value);
+        public static implicit operator VoiceAgentEchoCancellationReferenceSource?(string value) => value == null ? (VoiceAgentEchoCancellationReferenceSource?)null : new VoiceAgentEchoCancellationReferenceSource(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

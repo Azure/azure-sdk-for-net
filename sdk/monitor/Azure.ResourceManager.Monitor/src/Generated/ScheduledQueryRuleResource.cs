@@ -535,7 +535,7 @@ namespace Azure.ResourceManager.Monitor
             {
                 CancellationToken = cancellationToken
             };
-            return new MonitorNetworkSecurityPerimeterConfigurationDataAsync0CollectionResultOfT(
+            return new ScheduledQueryRule.GetNetworkSecurityPerimeterConfigurationsAsyncCollectionResultOfT(
                 _scheduledQueryRuleRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -573,7 +573,7 @@ namespace Azure.ResourceManager.Monitor
             {
                 CancellationToken = cancellationToken
             };
-            return new MonitorNetworkSecurityPerimeterConfigurationData0CollectionResultOfT(
+            return new ScheduledQueryRule.GetNetworkSecurityPerimeterConfigurationsCollectionResultOfT(
                 _scheduledQueryRuleRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

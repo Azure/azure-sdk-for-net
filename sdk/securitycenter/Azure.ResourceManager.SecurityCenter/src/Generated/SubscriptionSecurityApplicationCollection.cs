@@ -292,7 +292,7 @@ namespace Azure.ResourceManager.SecurityCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SecurityApplicationData, SubscriptionSecurityApplicationResource>(new SecurityApplicationDataAsync0CollectionResultOfT(_applicationsRestClient, Guid.Parse(Id.SubscriptionId), context, "SubscriptionSecurityApplicationCollection.GetAll"), data => new SubscriptionSecurityApplicationResource(Client, data));
+            return new AsyncPageableWrapper<SecurityApplicationData, SubscriptionSecurityApplicationResource>(new Applications.GetAllAsyncCollectionResultOfT(_applicationsRestClient, Guid.Parse(Id.SubscriptionId), context, "SubscriptionSecurityApplicationCollection.GetAll"), data => new SubscriptionSecurityApplicationResource(Client, data));
         }
 
         /// <summary>
@@ -320,7 +320,7 @@ namespace Azure.ResourceManager.SecurityCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SecurityApplicationData, SubscriptionSecurityApplicationResource>(new SecurityApplicationData0CollectionResultOfT(_applicationsRestClient, Guid.Parse(Id.SubscriptionId), context, "SubscriptionSecurityApplicationCollection.GetAll"), data => new SubscriptionSecurityApplicationResource(Client, data));
+            return new PageableWrapper<SecurityApplicationData, SubscriptionSecurityApplicationResource>(new Applications.GetAllCollectionResultOfT(_applicationsRestClient, Guid.Parse(Id.SubscriptionId), context, "SubscriptionSecurityApplicationCollection.GetAll"), data => new SubscriptionSecurityApplicationResource(Client, data));
         }
 
         /// <summary>

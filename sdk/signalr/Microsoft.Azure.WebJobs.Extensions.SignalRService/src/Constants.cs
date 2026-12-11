@@ -16,6 +16,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
         public const string AsrsHeaderPrefix = "X-ASRS-";
         public const string AsrsConnectionIdHeader = AsrsHeaderPrefix + "Connection-Id";
         public const string AsrsUserClaims = AsrsHeaderPrefix + "User-Claims";
+        public const string AsrsHeaderEncoding = AsrsHeaderPrefix + "Header-Encoding";
         public const string AsrsUserId = AsrsHeaderPrefix + "User-Id";
         public const string AsrsHubNameHeader = AsrsHeaderPrefix + "Hub";
         public const string AsrsCategory = AsrsHeaderPrefix + "Category";

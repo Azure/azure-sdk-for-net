@@ -48,7 +48,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="VoiceAgentInterimResponseTrigger"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VoiceAgentInterimResponseTrigger?(string value) => value == null ? null : new VoiceAgentInterimResponseTrigger(value);
+        public static implicit operator VoiceAgentInterimResponseTrigger?(string value) => value == null ? (VoiceAgentInterimResponseTrigger?)null : new VoiceAgentInterimResponseTrigger(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

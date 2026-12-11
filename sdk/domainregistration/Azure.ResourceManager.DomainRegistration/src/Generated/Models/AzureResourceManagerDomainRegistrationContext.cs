@@ -23,7 +23,10 @@ namespace Azure.ResourceManager.DomainRegistration
     [ModelReaderWriterBuildable(typeof(DomainAvailabilityCheckResult))]
     [ModelReaderWriterBuildable(typeof(DomainControlCenterSsoRequestInfo))]
     [ModelReaderWriterBuildable(typeof(DomainOwnershipIdentifierData))]
+    [ModelReaderWriterBuildable(typeof(DomainOwnershipIdentifierProperties))]
     [ModelReaderWriterBuildable(typeof(DomainOwnershipIdentifierResource))]
+    [ModelReaderWriterBuildable(typeof(DomainPatchResourceProperties))]
+    [ModelReaderWriterBuildable(typeof(DomainProperties))]
     [ModelReaderWriterBuildable(typeof(DomainPurchaseConsent))]
     [ModelReaderWriterBuildable(typeof(DomainRecommendationSearchContent))]
     [ModelReaderWriterBuildable(typeof(RegistrationAddressInfo))]
@@ -32,6 +35,7 @@ namespace Azure.ResourceManager.DomainRegistration
     [ModelReaderWriterBuildable(typeof(TopLevelDomainAgreementContent))]
     [ModelReaderWriterBuildable(typeof(TopLevelDomainData))]
     [ModelReaderWriterBuildable(typeof(TopLevelDomainLegalAgreement))]
+    [ModelReaderWriterBuildable(typeof(TopLevelDomainProperties))]
     [ModelReaderWriterBuildable(typeof(TopLevelDomainResource))]
     public partial class AzureResourceManagerDomainRegistrationContext : ModelReaderWriterContext
     {

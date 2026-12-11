@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.Avs
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HcxEnterpriseSiteData, HcxEnterpriseSiteResource>(new HcxEnterpriseSiteDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<HcxEnterpriseSiteData, HcxEnterpriseSiteResource>(new HcxEnterpriseSites.GetAllAsyncCollectionResultOfT(
                 _hcxEnterpriseSitesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.Avs
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HcxEnterpriseSiteData, HcxEnterpriseSiteResource>(new HcxEnterpriseSiteDataCollectionResultOfT(
+            return new PageableWrapper<HcxEnterpriseSiteData, HcxEnterpriseSiteResource>(new HcxEnterpriseSites.GetAllCollectionResultOfT(
                 _hcxEnterpriseSitesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

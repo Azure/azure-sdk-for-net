@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Azure.Core;
 using Azure.ResourceManager.Compute.WorkloadManager;
 using Azure.ResourceManager.Models;
@@ -16,15 +17,17 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
     /// <summary> A factory class for creating instances of the models for mocking. </summary>
     public static partial class ArmComputeWorkloadManagerModelFactory
     {
+        /// <summary> A regional governance and lifecycle boundary for composed runtimes. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="workloadSpaceProvisioningState"> The provisioning state of the workload space. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <returns> A new <see cref="WorkloadManager.WorkloadSpaceData"/> instance for mocking. </returns>
-        public static WorkloadSpaceData WorkloadSpaceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, WorkloadManagerProvisioningState? workloadSpaceProvisioningState = default)
+        public static WorkloadSpaceData WorkloadSpaceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, WorkloadSpaceProperties properties = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -35,18 +38,63 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                workloadSpaceProvisioningState is null ? default : new WorkloadSpaceProperties(workloadSpaceProvisioningState, default),
+                properties,
+                identity,
                 default);
         }
 
+        /// <summary> Properties of a workload space. </summary>
+        /// <param name="provisioningState"> The provisioning state of the workload space. </param>
+        /// <param name="state"> The readiness of the composed runtime environment. </param>
+        /// <param name="operationStatus"> Aggregate status across children and dependencies. </param>
+        /// <returns> A new <see cref="Models.WorkloadSpaceProperties"/> instance for mocking. </returns>
+        public static WorkloadSpaceProperties WorkloadSpaceProperties(WorkloadManagerProvisioningState? provisioningState = default, WorkloadSpaceState? state = default, WorkloadSpaceAggregateOperationStatus operationStatus = default)
+        {
+            return new WorkloadSpaceProperties(provisioningState, state, operationStatus, default);
+        }
+
+        /// <summary> Aggregate status across workload-space dependencies. </summary>
+        /// <param name="kubernetesBinding"> The summarized status of Kubernetes runtime bindings. </param>
+        /// <param name="serverlessBinding"> The summarized status of serverless container runtime bindings. </param>
+        /// <param name="runtimeLink"> The summarized status of runtime links. </param>
+        /// <param name="capabilities"> Dependency status for each capability, identified by its resource name. </param>
+        /// <returns> A new <see cref="Models.WorkloadSpaceAggregateOperationStatus"/> instance for mocking. </returns>
+        public static WorkloadSpaceAggregateOperationStatus WorkloadSpaceAggregateOperationStatus(WorkloadSpaceDependencyStatus kubernetesBinding = default, WorkloadSpaceDependencyStatus serverlessBinding = default, WorkloadSpaceDependencyStatus runtimeLink = default, IEnumerable<WorkloadSpaceCapabilityDependencyStatus> capabilities = default)
+        {
+            capabilities ??= new ChangeTrackingList<WorkloadSpaceCapabilityDependencyStatus>();
+
+            return new WorkloadSpaceAggregateOperationStatus(kubernetesBinding, serverlessBinding, runtimeLink, (capabilities ?? new ChangeTrackingList<WorkloadSpaceCapabilityDependencyStatus>()).ToList(), default);
+        }
+
+        /// <summary> The provisioning and readiness status of a workload-space dependency. </summary>
+        /// <param name="state"> The current dependency state. </param>
+        /// <param name="providerResourceId"> The provider resource realizing the dependency. </param>
+        /// <param name="message"> Actionable detail when the dependency is not ready. </param>
+        /// <returns> A new <see cref="Models.WorkloadSpaceDependencyStatus"/> instance for mocking. </returns>
+        public static WorkloadSpaceDependencyStatus WorkloadSpaceDependencyStatus(WorkloadSpaceDependencyState state = default, ResourceIdentifier providerResourceId = default, string message = default)
+        {
+            return new WorkloadSpaceDependencyStatus(state, providerResourceId, message, default);
+        }
+
+        /// <summary> The status of an individual capability within a workload space. </summary>
+        /// <param name="name"> The capability resource name. </param>
+        /// <param name="state"> The current dependency state. </param>
+        /// <param name="message"> Actionable detail when the dependency is not ready. </param>
+        /// <returns> A new <see cref="Models.WorkloadSpaceCapabilityDependencyStatus"/> instance for mocking. </returns>
+        public static WorkloadSpaceCapabilityDependencyStatus WorkloadSpaceCapabilityDependencyStatus(string name = default, WorkloadSpaceDependencyState state = default, string message = default)
+        {
+            return new WorkloadSpaceCapabilityDependencyStatus(name, state, message, default);
+        }
+
         /// <summary> Mutable properties of a workload space. </summary>
+        /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <returns> A new <see cref="Models.WorkloadSpacePatch"/> instance for mocking. </returns>
-        public static WorkloadSpacePatch WorkloadSpacePatch(IDictionary<string, string> tags = default)
+        public static WorkloadSpacePatch WorkloadSpacePatch(ManagedServiceIdentity identity = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new WorkloadSpacePatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
+            return new WorkloadSpacePatch(identity, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> A runtime participant in a workload space. </summary>
@@ -54,22 +102,16 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <param name="kind"> Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g. ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this value. </param>
+        /// <param name="kind"> The runtime technology, fixed when the binding is created. </param>
         /// <returns> A new <see cref="WorkloadManager.RuntimeBindingData"/> instance for mocking. </returns>
-        public static RuntimeBindingData RuntimeBindingData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, RuntimeBindingProperties properties = default, RuntimeBindingKind? kind = default)
+        public static RuntimeBindingData RuntimeBindingData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, RuntimeBindingProperties properties = default, RuntimeBindingKind kind = default)
         {
-            tags ??= new ChangeTrackingDictionary<string, string>();
-
             return new RuntimeBindingData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
                 properties,
                 kind,
                 default);
@@ -77,15 +119,21 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
 
         /// <param name="provisioningState"> The provisioning state of the runtime binding. </param>
         /// <param name="providerResourceId"> The provider resource created or referenced by the binding. </param>
+        /// <param name="state"> Runtime readiness, independent of the most recent write operation. </param>
+        /// <param name="ownership"> The ownership of the provider resource. </param>
+        /// <param name="message"> Actionable detail when the binding is not ready. </param>
         /// <param name="provisioningMode"> Indicates whether Workload Manager owns or references the runtime. </param>
         /// <param name="executionIdentity"> The identity made available to the execution runtime. </param>
         /// <param name="networkProfile"> The runtime network configuration for a managed runtime. </param>
         /// <returns> A new <see cref="Models.RuntimeBindingProperties"/> instance for mocking. </returns>
-        public static RuntimeBindingProperties RuntimeBindingProperties(WorkloadManagerProvisioningState? provisioningState = default, ResourceIdentifier providerResourceId = default, string provisioningMode = default, ExecutionIdentity executionIdentity = default, RuntimeNetworkProfile networkProfile = default)
+        public static RuntimeBindingProperties RuntimeBindingProperties(WorkloadManagerProvisioningState? provisioningState = default, ResourceIdentifier providerResourceId = default, RuntimeState? state = default, RuntimeOwnership? ownership = default, string message = default, string provisioningMode = default, ExecutionIdentity executionIdentity = default, RuntimeNetworkProfile networkProfile = default)
         {
             return new UnknownRuntimeBindingProperties(
                 provisioningState,
                 providerResourceId,
+                state,
+                ownership,
+                message,
                 provisioningMode is null ? default : new RuntimeBindingProvisioningMode(provisioningMode),
                 executionIdentity is null ? default : new RuntimeIdentityProfile(executionIdentity, default),
                 networkProfile,
@@ -133,15 +181,21 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
 
         /// <param name="provisioningState"> The provisioning state of the runtime binding. </param>
         /// <param name="providerResourceId"> The provider resource created or referenced by the binding. </param>
+        /// <param name="state"> Runtime readiness, independent of the most recent write operation. </param>
+        /// <param name="ownership"> The ownership of the provider resource. </param>
+        /// <param name="message"> Actionable detail when the binding is not ready. </param>
         /// <param name="executionIdentity"> The identity made available to the execution runtime. </param>
         /// <param name="networkProfile"> The runtime network configuration for a managed runtime. </param>
         /// <param name="managedProfile"> The limited service-managed runtime configuration. </param>
         /// <returns> A new <see cref="Models.ManagedRuntimeBindingProperties"/> instance for mocking. </returns>
-        public static ManagedRuntimeBindingProperties ManagedRuntimeBindingProperties(WorkloadManagerProvisioningState? provisioningState = default, ResourceIdentifier providerResourceId = default, ExecutionIdentity executionIdentity = default, RuntimeNetworkProfile networkProfile = default, ManagedRuntimeProfile managedProfile = default)
+        public static ManagedRuntimeBindingProperties ManagedRuntimeBindingProperties(WorkloadManagerProvisioningState? provisioningState = default, ResourceIdentifier providerResourceId = default, RuntimeState? state = default, RuntimeOwnership? ownership = default, string message = default, ExecutionIdentity executionIdentity = default, RuntimeNetworkProfile networkProfile = default, ManagedRuntimeProfile managedProfile = default)
         {
             return new ManagedRuntimeBindingProperties(
                 provisioningState,
                 providerResourceId,
+                state,
+                ownership,
+                message,
                 RuntimeBindingProvisioningMode.Managed,
                 executionIdentity is null ? default : new RuntimeIdentityProfile(executionIdentity, default),
                 networkProfile,
@@ -160,15 +214,21 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
 
         /// <param name="provisioningState"> The provisioning state of the runtime binding. </param>
         /// <param name="providerResourceId"> The provider resource created or referenced by the binding. </param>
+        /// <param name="state"> Runtime readiness, independent of the most recent write operation. </param>
+        /// <param name="ownership"> The ownership of the provider resource. </param>
+        /// <param name="message"> Actionable detail when the binding is not ready. </param>
         /// <param name="executionIdentity"> The identity made available to the execution runtime. </param>
         /// <param name="networkProfile"> The runtime network configuration for a managed runtime. </param>
         /// <param name="resourceId"> The existing customer-owned runtime resource. </param>
         /// <returns> A new <see cref="Models.ReferencedRuntimeBindingProperties"/> instance for mocking. </returns>
-        public static ReferencedRuntimeBindingProperties ReferencedRuntimeBindingProperties(WorkloadManagerProvisioningState? provisioningState = default, ResourceIdentifier providerResourceId = default, ExecutionIdentity executionIdentity = default, RuntimeNetworkProfile networkProfile = default, ResourceIdentifier resourceId = default)
+        public static ReferencedRuntimeBindingProperties ReferencedRuntimeBindingProperties(WorkloadManagerProvisioningState? provisioningState = default, ResourceIdentifier providerResourceId = default, RuntimeState? state = default, RuntimeOwnership? ownership = default, string message = default, ExecutionIdentity executionIdentity = default, RuntimeNetworkProfile networkProfile = default, ResourceIdentifier resourceId = default)
         {
             return new ReferencedRuntimeBindingProperties(
                 provisioningState,
                 providerResourceId,
+                state,
+                ownership,
+                message,
                 RuntimeBindingProvisioningMode.Referenced,
                 executionIdentity is null ? default : new RuntimeIdentityProfile(executionIdentity, default),
                 networkProfile,
@@ -177,14 +237,11 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
         }
 
         /// <summary> Mutable properties of a runtime binding. </summary>
-        /// <param name="tags"> Resource tags. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <returns> A new <see cref="Models.RuntimeBindingPatch"/> instance for mocking. </returns>
-        public static RuntimeBindingPatch RuntimeBindingPatch(IDictionary<string, string> tags = default, RuntimeBindingUpdateProperties properties = default)
+        public static RuntimeBindingPatch RuntimeBindingPatch(RuntimeBindingUpdateProperties properties = default)
         {
-            tags ??= new ChangeTrackingDictionary<string, string>();
-
-            return new RuntimeBindingPatch(tags ?? new ChangeTrackingDictionary<string, string>(), properties, default);
+            return new RuntimeBindingPatch(properties, default);
         }
 
         /// <param name="executionIdentityScope"> The execution boundary across which the identity is shared. </param>
@@ -200,41 +257,41 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <returns> A new <see cref="WorkloadManager.RuntimeLinkData"/> instance for mocking. </returns>
-        public static RuntimeLinkData RuntimeLinkData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, RuntimeLinkProperties properties = default)
+        public static RuntimeLinkData RuntimeLinkData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, RuntimeLinkProperties properties = default)
         {
-            tags ??= new ChangeTrackingDictionary<string, string>();
-
             return new RuntimeLinkData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
                 properties,
                 default);
         }
 
         /// <param name="orchestratorBindingResourceId"> The sibling runtime binding that provides orchestration. </param>
         /// <param name="executionBindingResourceId"> The optional sibling runtime binding that provides execution. </param>
+        /// <param name="subnetResourceId"> The dedicated managed virtual node pool subnet in the bindings' shared virtual network. Required for customer networks; otherwise uses the space-owned subnet. Immutable after creation. </param>
         /// <param name="integrationManagedIdentityResourceId"> The user-assigned identity used by the provider integration. </param>
-        /// <param name="capacityProfile"> The mutable capacity policy for the runtime composition. </param>
+        /// <param name="capacityProfile"> Accepted capacity intent only. </param>
         /// <param name="provisioningState"> The provisioning state of the runtime link. </param>
         /// <param name="providerResourceId"> The provider resource that realizes the runtime composition. </param>
+        /// <param name="state"> Runtime-link readiness, independent of provisioning success. </param>
+        /// <param name="message"> Actionable detail when the link is not ready. </param>
         /// <returns> A new <see cref="Models.RuntimeLinkProperties"/> instance for mocking. </returns>
-        public static RuntimeLinkProperties RuntimeLinkProperties(ResourceIdentifier orchestratorBindingResourceId = default, ResourceIdentifier executionBindingResourceId = default, ResourceIdentifier integrationManagedIdentityResourceId = default, RuntimeLinkCapacityProfile capacityProfile = default, WorkloadManagerProvisioningState? provisioningState = default, ResourceIdentifier providerResourceId = default)
+        public static RuntimeLinkProperties RuntimeLinkProperties(ResourceIdentifier orchestratorBindingResourceId = default, ResourceIdentifier executionBindingResourceId = default, ResourceIdentifier subnetResourceId = default, ResourceIdentifier integrationManagedIdentityResourceId = default, RuntimeLinkCapacityProfile capacityProfile = default, WorkloadManagerProvisioningState? provisioningState = default, ResourceIdentifier providerResourceId = default, RuntimeState? state = default, string message = default)
         {
             return new RuntimeLinkProperties(
                 orchestratorBindingResourceId,
                 executionBindingResourceId,
+                subnetResourceId,
                 integrationManagedIdentityResourceId is null ? default : new RuntimeLinkIntegrationProfile(integrationManagedIdentityResourceId, default),
                 capacityProfile,
                 provisioningState,
                 providerResourceId,
+                state,
+                message,
                 default);
         }
 
@@ -247,14 +304,11 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
             return new RuntimeLinkCapacityProfile(minimumNodes, maximumNodes, default);
         }
 
-        /// <param name="tags"> Resource tags. </param>
         /// <param name="runtimeLinkUpdateCapacityProfile"> The mutable capacity policy for the runtime composition. </param>
         /// <returns> A new <see cref="Models.RuntimeLinkPatch"/> instance for mocking. </returns>
-        public static RuntimeLinkPatch RuntimeLinkPatch(IDictionary<string, string> tags = default, RuntimeLinkCapacityProfilePatch runtimeLinkUpdateCapacityProfile = default)
+        public static RuntimeLinkPatch RuntimeLinkPatch(RuntimeLinkCapacityProfilePatch runtimeLinkUpdateCapacityProfile = default)
         {
-            tags ??= new ChangeTrackingDictionary<string, string>();
-
-            return new RuntimeLinkPatch(tags ?? new ChangeTrackingDictionary<string, string>(), runtimeLinkUpdateCapacityProfile is null ? default : new RuntimeLinkUpdateProperties(runtimeLinkUpdateCapacityProfile, default), default);
+            return new RuntimeLinkPatch(runtimeLinkUpdateCapacityProfile is null ? default : new RuntimeLinkUpdateProperties(runtimeLinkUpdateCapacityProfile, default), default);
         }
 
         /// <summary> Capacity policy values that may be updated for the runtime composition. </summary>
@@ -271,22 +325,16 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <param name="kind"> Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g. ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this value. </param>
+        /// <param name="kind"> The capability to enable, fixed when the capability is created. </param>
         /// <returns> A new <see cref="WorkloadManager.WorkloadCapabilityData"/> instance for mocking. </returns>
-        public static WorkloadCapabilityData WorkloadCapabilityData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, WorkloadCapabilityProperties properties = default, WorkloadCapabilityKind? kind = default)
+        public static WorkloadCapabilityData WorkloadCapabilityData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, WorkloadCapabilityProperties properties = default, WorkloadCapabilityKind kind = default)
         {
-            tags ??= new ChangeTrackingDictionary<string, string>();
-
             return new WorkloadCapabilityData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
                 properties,
                 kind,
                 default);
@@ -294,22 +342,50 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
 
         /// <summary> Properties of a capability enabled for a workload space. </summary>
         /// <param name="versionPolicy"> The version selection policy for the capability. </param>
-        /// <param name="effectiveVersion"> The effective capability version selected by the service. </param>
+        /// <param name="settings"> Capability-specific configuration entries. AKS core capabilities require this collection to be empty or omitted. </param>
         /// <param name="provisioningState"> The provisioning state of the capability. </param>
+        /// <param name="state"> Capability readiness, independent of the most recent write operation. </param>
+        /// <param name="message"> Actionable detail when the capability is not ready. </param>
         /// <returns> A new <see cref="Models.WorkloadCapabilityProperties"/> instance for mocking. </returns>
-        public static WorkloadCapabilityProperties WorkloadCapabilityProperties(WorkloadCapabilityVersionPolicy versionPolicy = default, string effectiveVersion = default, WorkloadManagerProvisioningState? provisioningState = default)
+        public static WorkloadCapabilityProperties WorkloadCapabilityProperties(WorkloadCapabilityVersionPolicy? versionPolicy = default, IEnumerable<WorkloadCapabilitySetting> settings = default, WorkloadManagerProvisioningState? provisioningState = default, WorkloadCapabilityState? state = default, string message = default)
         {
-            return new WorkloadCapabilityProperties(versionPolicy, effectiveVersion, provisioningState, default);
+            settings ??= new ChangeTrackingList<WorkloadCapabilitySetting>();
+
+            return new WorkloadCapabilityProperties(
+                versionPolicy,
+                (settings ?? new ChangeTrackingList<WorkloadCapabilitySetting>()).ToList(),
+                provisioningState,
+                state,
+                message,
+                default);
         }
 
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="capabilityUpdateVersionPolicy"> The version selection policy for the capability. </param>
-        /// <returns> A new <see cref="Models.WorkloadCapabilityPatch"/> instance for mocking. </returns>
-        public static WorkloadCapabilityPatch WorkloadCapabilityPatch(IDictionary<string, string> tags = default, WorkloadCapabilityVersionPolicy? capabilityUpdateVersionPolicy = default)
+        /// <summary> A named capability-specific configuration value. </summary>
+        /// <param name="name"> The name of the capability-specific setting. </param>
+        /// <param name="value"> The string value of the capability-specific setting. </param>
+        /// <returns> A new <see cref="Models.WorkloadCapabilitySetting"/> instance for mocking. </returns>
+        public static WorkloadCapabilitySetting WorkloadCapabilitySetting(string name = default, string value = default)
         {
-            tags ??= new ChangeTrackingDictionary<string, string>();
+            return new WorkloadCapabilitySetting(name, value, default);
+        }
 
-            return new WorkloadCapabilityPatch(tags ?? new ChangeTrackingDictionary<string, string>(), capabilityUpdateVersionPolicy is null ? default : new CapabilityUpdateProperties(capabilityUpdateVersionPolicy, default), default);
+        /// <summary> Mutable properties of a capability. </summary>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="Models.WorkloadCapabilityPatch"/> instance for mocking. </returns>
+        public static WorkloadCapabilityPatch WorkloadCapabilityPatch(CapabilityUpdateProperties properties = default)
+        {
+            return new WorkloadCapabilityPatch(properties, default);
+        }
+
+        /// <summary> The updatable properties of the Capability. </summary>
+        /// <param name="versionPolicy"> The version selection policy for the capability. </param>
+        /// <param name="settings"> Capability-specific configuration entries. AKS core capabilities require this collection to be empty or omitted. </param>
+        /// <returns> A new <see cref="Models.CapabilityUpdateProperties"/> instance for mocking. </returns>
+        public static CapabilityUpdateProperties CapabilityUpdateProperties(WorkloadCapabilityVersionPolicy? versionPolicy = default, IEnumerable<WorkloadCapabilitySetting> settings = default)
+        {
+            settings ??= new ChangeTrackingList<WorkloadCapabilitySetting>();
+
+            return new CapabilityUpdateProperties(versionPolicy, (settings ?? new ChangeTrackingList<WorkloadCapabilitySetting>()).ToList(), default);
         }
     }
 }
