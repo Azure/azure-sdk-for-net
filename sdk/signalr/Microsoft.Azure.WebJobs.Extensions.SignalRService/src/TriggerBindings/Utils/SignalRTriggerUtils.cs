@@ -15,6 +15,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
         private const string CommaSeparator = ",";
         private static readonly char[] HeaderSeparator = { ',' };
         private static readonly string[] ClaimsSeparator = { ": " };
+        private static readonly string[] EncodedClaimsSeparator = { ", " };
 
         public static IDictionary<string, string> GetQueryDictionary(string queryString)
         {
@@ -40,6 +41,41 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
                 .Select(p => p.Split(ClaimsSeparator, StringSplitOptions.RemoveEmptyEntries)).Where(l => l.Length == 2)
                 .GroupBy(s => s[0].Trim(), (k, g) => new KeyValuePair<string, string>(k, g.Select(gk => gk[1].Trim()).FirstOrDefault()))
                 .ToDictionary(x => x.Key, x => x.Value);
+        }
+
+        public static bool TryGetEncodedClaimDictionary(string claims, out IDictionary<string, string> result)
+        {
+            result = null;
+            if (string.IsNullOrEmpty(claims))
+            {
+                return false;
+            }
+
+            var decoded = new Dictionary<string, string>(StringComparer.Ordinal);
+            // Split before decoding so escaped delimiters remain part of their original field.
+            foreach (var entry in claims.Split(EncodedClaimsSeparator, StringSplitOptions.None))
+            {
+                var fields = entry.Split(ClaimsSeparator, StringSplitOptions.None);
+                if (fields.Length == 1 && entry.EndsWith(":", StringComparison.Ordinal))
+                {
+                    fields = new[] { entry.Substring(0, entry.Length - 1), string.Empty };
+                }
+                else if (fields.Length != 2)
+                {
+                    return false;
+                }
+
+                var type = Uri.UnescapeDataString(fields[0]);
+                var value = Uri.UnescapeDataString(fields[1]);
+                // InvocationContext.Claims keeps the first value for each claim type.
+                if (!decoded.ContainsKey(type))
+                {
+                    decoded.Add(type, value);
+                }
+            }
+
+            result = decoded;
+            return true;
         }
 
         public static IReadOnlyList<string> GetSignatureList(string signatures)

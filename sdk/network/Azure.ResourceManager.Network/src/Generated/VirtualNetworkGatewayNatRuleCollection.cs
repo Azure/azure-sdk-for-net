@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<VirtualNetworkGatewayNatRuleData, VirtualNetworkGatewayNatRuleResource>(new VirtualNetworkGatewayNatRuleDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<VirtualNetworkGatewayNatRuleData, VirtualNetworkGatewayNatRuleResource>(new VirtualNetworkGatewayNatRules.GetByVirtualNetworkGatewayAsyncCollectionResultOfT(
                 _virtualNetworkGatewayNatRulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<VirtualNetworkGatewayNatRuleData, VirtualNetworkGatewayNatRuleResource>(new VirtualNetworkGatewayNatRuleDataCollectionResultOfT(
+            return new PageableWrapper<VirtualNetworkGatewayNatRuleData, VirtualNetworkGatewayNatRuleResource>(new VirtualNetworkGatewayNatRules.GetByVirtualNetworkGatewayCollectionResultOfT(
                 _virtualNetworkGatewayNatRulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

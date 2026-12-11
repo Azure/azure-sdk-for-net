@@ -808,7 +808,7 @@ namespace Azure.ResourceManager.Marketplace
             {
                 CancellationToken = cancellationToken
             };
-            return new MarketplaceSubscriptionAsyncCollectionResultOfT(_privateStoreRestClient, Guid.Parse(Id.Name), nextPageToken, context, "PrivateStoreResource.FetchAllMarketplaceSubscriptions");
+            return new PrivateStore.FetchAllMarketplaceSubscriptionsAsyncCollectionResultOfT(_privateStoreRestClient, Guid.Parse(Id.Name), nextPageToken, context, "PrivateStoreResource.FetchAllMarketplaceSubscriptions");
         }
 
         /// <summary>
@@ -841,7 +841,7 @@ namespace Azure.ResourceManager.Marketplace
             {
                 CancellationToken = cancellationToken
             };
-            return new MarketplaceSubscriptionCollectionResultOfT(_privateStoreRestClient, Guid.Parse(Id.Name), nextPageToken, context, "PrivateStoreResource.FetchAllMarketplaceSubscriptions");
+            return new PrivateStore.FetchAllMarketplaceSubscriptionsCollectionResultOfT(_privateStoreRestClient, Guid.Parse(Id.Name), nextPageToken, context, "PrivateStoreResource.FetchAllMarketplaceSubscriptions");
         }
 
         /// <summary>
@@ -1357,7 +1357,7 @@ namespace Azure.ResourceManager.Marketplace
             {
                 CancellationToken = cancellationToken
             };
-            return new PrivateStoreOfferResultAsyncCollectionResultOfT(_privateStoreRestClient, Guid.Parse(Id.Name), context, "PrivateStoreResource.QueryOffers");
+            return new PrivateStore.QueryOffersAsyncCollectionResultOfT(_privateStoreRestClient, Guid.Parse(Id.Name), context, "PrivateStoreResource.QueryOffers");
         }
 
         /// <summary>
@@ -1389,7 +1389,7 @@ namespace Azure.ResourceManager.Marketplace
             {
                 CancellationToken = cancellationToken
             };
-            return new PrivateStoreOfferResultCollectionResultOfT(_privateStoreRestClient, Guid.Parse(Id.Name), context, "PrivateStoreResource.QueryOffers");
+            return new PrivateStore.QueryOffersCollectionResultOfT(_privateStoreRestClient, Guid.Parse(Id.Name), context, "PrivateStoreResource.QueryOffers");
         }
 
         /// <summary>
@@ -1422,7 +1422,7 @@ namespace Azure.ResourceManager.Marketplace
             {
                 CancellationToken = cancellationToken
             };
-            return new PrivateStoreOfferResultAsync0CollectionResultOfT(_privateStoreRestClient, Guid.Parse(Id.Name), QueryUserOffersContent.ToRequestContent(content), context, "PrivateStoreResource.QueryUserOffers");
+            return new PrivateStore.QueryUserOffersAsyncCollectionResultOfT(_privateStoreRestClient, Guid.Parse(Id.Name), QueryUserOffersContent.ToRequestContent(content), context, "PrivateStoreResource.QueryUserOffers");
         }
 
         /// <summary>
@@ -1455,7 +1455,7 @@ namespace Azure.ResourceManager.Marketplace
             {
                 CancellationToken = cancellationToken
             };
-            return new PrivateStoreOfferResult0CollectionResultOfT(_privateStoreRestClient, Guid.Parse(Id.Name), QueryUserOffersContent.ToRequestContent(content), context, "PrivateStoreResource.QueryUserOffers");
+            return new PrivateStore.QueryUserOffersCollectionResultOfT(_privateStoreRestClient, Guid.Parse(Id.Name), QueryUserOffersContent.ToRequestContent(content), context, "PrivateStoreResource.QueryUserOffers");
         }
 
         /// <summary>
@@ -1488,7 +1488,7 @@ namespace Azure.ResourceManager.Marketplace
             {
                 CancellationToken = cancellationToken
             };
-            return new MarketplaceRuleAsyncCollectionResultOfT(_marketplaceClientRestClient, Guid.Parse(Id.Name), QueryUserRulesContent.ToRequestContent(content), context, "PrivateStoreResource.QueryUserRules");
+            return new MarketplaceClient.QueryUserRulesAsyncCollectionResultOfT(_marketplaceClientRestClient, Guid.Parse(Id.Name), QueryUserRulesContent.ToRequestContent(content), context, "PrivateStoreResource.QueryUserRules");
         }
 
         /// <summary>
@@ -1521,7 +1521,7 @@ namespace Azure.ResourceManager.Marketplace
             {
                 CancellationToken = cancellationToken
             };
-            return new MarketplaceRuleCollectionResultOfT(_marketplaceClientRestClient, Guid.Parse(Id.Name), QueryUserRulesContent.ToRequestContent(content), context, "PrivateStoreResource.QueryUserRules");
+            return new MarketplaceClient.QueryUserRulesCollectionResultOfT(_marketplaceClientRestClient, Guid.Parse(Id.Name), QueryUserRulesContent.ToRequestContent(content), context, "PrivateStoreResource.QueryUserRules");
         }
 
         /// <summary>

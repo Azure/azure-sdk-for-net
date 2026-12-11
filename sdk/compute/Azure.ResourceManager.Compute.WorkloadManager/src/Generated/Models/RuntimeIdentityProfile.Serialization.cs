@@ -16,6 +16,11 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
     /// <summary> Identity configuration for a managed runtime. </summary>
     internal partial class RuntimeIdentityProfile : IJsonModel<RuntimeIdentityProfile>
     {
+        /// <summary> Initializes a new instance of <see cref="RuntimeIdentityProfile"/> for deserialization. </summary>
+        internal RuntimeIdentityProfile()
+        {
+        }
+
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual RuntimeIdentityProfile PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
@@ -74,11 +79,8 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
             {
                 throw new FormatException($"The model {nameof(RuntimeIdentityProfile)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(ExecutionIdentity))
-            {
-                writer.WritePropertyName("executionIdentity"u8);
-                writer.WriteObjectValue(ExecutionIdentity, options);
-            }
+            writer.WritePropertyName("executionIdentity"u8);
+            writer.WriteObjectValue(ExecutionIdentity, options);
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -127,10 +129,6 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
             {
                 if (prop.NameEquals("executionIdentity"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
                     executionIdentity = ExecutionIdentity.DeserializeExecutionIdentity(prop.Value, options);
                     continue;
                 }

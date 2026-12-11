@@ -289,7 +289,7 @@ namespace Azure.ResourceManager.SecurityCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ApiCollectionData, ApiCollectionResource>(new ApiCollectionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ApiCollectionData, ApiCollectionResource>(new APICollections.ListByAzureApiManagementServiceAsyncCollectionResultOfT(
                 _apiCollectionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -323,7 +323,7 @@ namespace Azure.ResourceManager.SecurityCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ApiCollectionData, ApiCollectionResource>(new ApiCollectionDataCollectionResultOfT(
+            return new PageableWrapper<ApiCollectionData, ApiCollectionResource>(new APICollections.ListByAzureApiManagementServiceCollectionResultOfT(
                 _apiCollectionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

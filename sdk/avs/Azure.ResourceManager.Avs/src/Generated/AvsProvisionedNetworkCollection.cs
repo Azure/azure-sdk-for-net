@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.Avs
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AvsProvisionedNetworkData, AvsProvisionedNetworkResource>(new AvsProvisionedNetworkDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<AvsProvisionedNetworkData, AvsProvisionedNetworkResource>(new ProvisionedNetworks.GetAllAsyncCollectionResultOfT(
                 _provisionedNetworksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.Avs
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AvsProvisionedNetworkData, AvsProvisionedNetworkResource>(new AvsProvisionedNetworkDataCollectionResultOfT(
+            return new PageableWrapper<AvsProvisionedNetworkData, AvsProvisionedNetworkResource>(new ProvisionedNetworks.GetAllCollectionResultOfT(
                 _provisionedNetworksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

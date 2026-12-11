@@ -99,26 +99,26 @@ namespace Azure.AI.Projects.Agents
             writer.WritePropertyName("phase"u8);
             writer.WriteStringValue(Phase.ToString());
             writer.WritePropertyName("started_at"u8);
-            writer.WriteNumberValue(StartedOn, "U");
-            if (Optional.IsDefined(AnsweredOn))
+            writer.WriteNumberValue(StartedAt, "U");
+            if (Optional.IsDefined(AnsweredAt))
             {
                 writer.WritePropertyName("answered_at"u8);
-                writer.WriteNumberValue(AnsweredOn.Value, "U");
+                writer.WriteNumberValue(AnsweredAt.Value, "U");
             }
-            if (Optional.IsDefined(MediaConnectedOn))
+            if (Optional.IsDefined(MediaConnectedAt))
             {
                 writer.WritePropertyName("media_connected_at"u8);
-                writer.WriteNumberValue(MediaConnectedOn.Value, "U");
+                writer.WriteNumberValue(MediaConnectedAt.Value, "U");
             }
-            if (Optional.IsDefined(AgentSessionReadyOn))
+            if (Optional.IsDefined(AgentSessionReadyAt))
             {
                 writer.WritePropertyName("agent_session_ready_at"u8);
-                writer.WriteNumberValue(AgentSessionReadyOn.Value, "U");
+                writer.WriteNumberValue(AgentSessionReadyAt.Value, "U");
             }
-            if (Optional.IsDefined(EndedOn))
+            if (Optional.IsDefined(EndedAt))
             {
                 writer.WritePropertyName("ended_at"u8);
-                writer.WriteNumberValue(EndedOn.Value, "U");
+                writer.WriteNumberValue(EndedAt.Value, "U");
             }
             if (Optional.IsDefined(Duration))
             {
@@ -194,11 +194,11 @@ namespace Azure.AI.Projects.Agents
             string providerNumber = default;
             TelephonyCallStatus status = default;
             TelephonyCallPhase phase = default;
-            DateTimeOffset startedOn = default;
-            DateTimeOffset? answeredOn = default;
-            DateTimeOffset? mediaConnectedOn = default;
-            DateTimeOffset? agentSessionReadyOn = default;
-            DateTimeOffset? endedOn = default;
+            DateTimeOffset startedAt = default;
+            DateTimeOffset? answeredAt = default;
+            DateTimeOffset? mediaConnectedAt = default;
+            DateTimeOffset? agentSessionReadyAt = default;
+            DateTimeOffset? endedAt = default;
             TimeSpan? duration = default;
             TelephonyCallEndReason? endReason = default;
             int? providerStatusCode = default;
@@ -244,7 +244,7 @@ namespace Azure.AI.Projects.Agents
                 }
                 if (prop.NameEquals("started_at"u8))
                 {
-                    startedOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
+                    startedAt = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
                 if (prop.NameEquals("answered_at"u8))
@@ -253,7 +253,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    answeredOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
+                    answeredAt = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
                 if (prop.NameEquals("media_connected_at"u8))
@@ -262,7 +262,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    mediaConnectedOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
+                    mediaConnectedAt = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
                 if (prop.NameEquals("agent_session_ready_at"u8))
@@ -271,7 +271,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    agentSessionReadyOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
+                    agentSessionReadyAt = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
                 if (prop.NameEquals("ended_at"u8))
@@ -280,7 +280,7 @@ namespace Azure.AI.Projects.Agents
                     {
                         continue;
                     }
-                    endedOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
+                    endedAt = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
                 if (prop.NameEquals("duration_ms"u8))
@@ -337,11 +337,11 @@ namespace Azure.AI.Projects.Agents
                 providerNumber,
                 status,
                 phase,
-                startedOn,
-                answeredOn,
-                mediaConnectedOn,
-                agentSessionReadyOn,
-                endedOn,
+                startedAt,
+                answeredAt,
+                mediaConnectedAt,
+                agentSessionReadyAt,
+                endedAt,
                 duration,
                 endReason,
                 providerStatusCode,
