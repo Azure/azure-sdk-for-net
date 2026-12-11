@@ -47,6 +47,7 @@ steps:
             --threshold ${{ parameters.threshold }}
       env:
         COPILOT_GITHUB_TOKEN: $(COPILOT_GITHUB_TOKEN)
+        AZSDK_COPILOT_GITHUB_TOKEN: $(COPILOT_GITHUB_TOKEN)
         VALLY_ARGUMENTS_JSON: ${{ replace(convertToJson(parameters.vallyArguments), '$', '\u0024') }}
 
   - ${{ else }}:
@@ -60,4 +61,6 @@ steps:
       workingDirectory: ${{ parameters.vallyRoot }}
       env:
         COPILOT_GITHUB_TOKEN: $(COPILOT_GITHUB_TOKEN)
+        AZSDK_COPILOT_GITHUB_TOKEN: $(COPILOT_GITHUB_TOKEN)
+        AZSDK_COPILOT_CLI_PATH: $(Build.SourcesDirectory)/node_modules/.bin/copilot
         VALLY_ARGUMENTS_JSON: ${{ replace(convertToJson(parameters.vallyArguments), '$', '\u0024') }}
