@@ -26,7 +26,7 @@ namespace Azure.Provisioning.Sql
         /// <summary> Creates a new VirtualCluster. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public VirtualCluster(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Sql/virtualClusters", resourceVersion ?? "2025-08-01-preview")
+        public VirtualCluster(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Sql/virtualClusters", resourceVersion ?? "2026-08-01-preview")
         {
         }
 
@@ -182,6 +182,9 @@ namespace Azure.Provisioning.Sql
         /// <summary></summary>
         public static partial class ResourceVersions
         {
+            /// <summary> API version "2026-08-01-preview". </summary>
+            [Experimental("AZPROVISION001")]
+            public static readonly string V2026_08_01_PREVIEW = "2026-08-01-preview";
             /// <summary> API version "2025-08-01-preview". </summary>
             [Experimental("AZPROVISION001")]
             public static readonly string V2025_08_01_PREVIEW = "2025-08-01-preview";
