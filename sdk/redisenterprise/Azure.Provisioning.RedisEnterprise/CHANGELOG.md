@@ -4,7 +4,7 @@
 
 ### Features Added
 
-- Added support for Redis Enterprise migrations, maintenance windows, access policy assignment details, and API versions through `2026-06-01-preview`.
+- Added support for Redis Enterprise migrations (including unlink states and `RollbackEligibilityExpiresOn`), firewall rules (`RedisEnterpriseCluster.FirewallRules` and `RedisEnterpriseFirewallRule`), maintenance windows, access policy assignment details, and API versions through `2026-10-01-preview` (with `2026-10-01-preview` as the default).
 
 ### Other Changes
 
