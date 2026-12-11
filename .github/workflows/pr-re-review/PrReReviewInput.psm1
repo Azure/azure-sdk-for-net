@@ -133,6 +133,18 @@ function Get-PrReReviewLocalDiff {
     }
 }
 
+function Get-PrReReviewFrameworkRank {
+    param([Parameter(Mandatory)][string]$Framework)
+
+    # .NET 5 and later outrank .NET Standard, which outranks .NET Framework (net462, net472, net48).
+    if ($Framework -match '^net(\d+)\.(\d+)$') { return [version]::new(3, [int]$Matches[1], [int]$Matches[2], 0) }
+    if ($Framework -match '^netstandard(\d+)\.(\d+)$') { return [version]::new(2, [int]$Matches[1], [int]$Matches[2], 0) }
+    $digits = @($Framework.Substring(3).ToCharArray() | ForEach-Object { [int]"$_" }) + @(0, 0, 0)
+    return [version]::new(1, $digits[0], $digits[1], $digits[2])
+}
+
+$script:ApiListingPattern = '^(?<package>.+/api/[^/]+)\.(?<framework>net\d+\.\d+|netstandard\d+\.\d+|net\d{2,3})\.cs$'
+
 function Export-PrReReviewInput {
     param(
         [Parameter(Mandatory)][AllowEmptyCollection()][object[]]$Files,
@@ -155,6 +167,21 @@ function Export-PrReReviewInput {
 
     # Returned so the dependency report reads the same changes as the agent for files GitHub listed without a patch.
     $recovered = [hashtable]::new([StringComparer]::Ordinal)
+    # Each target framework's API listing repeats the package's public API, and generated packages carry several, so only
+    # the listing for the newest framework is exported. One that still exists wins over a removed one, so removing the
+    # newest framework's listing can't hide changes to the others.
+    $newestListings = @{}
+    foreach ($file in $Files) {
+        $listing = [regex]::Match([string]$file.filename, $script:ApiListingPattern)
+        if (!$listing.Success) { continue }
+        $rank = Get-PrReReviewFrameworkRank $listing.Groups['framework'].Value
+        $remains = [string]$file.status -cne 'removed'
+        $package = $listing.Groups['package'].Value
+        $current = $newestListings[$package]
+        if (!$current -or ($remains -and !$current.Remains) -or ($remains -eq $current.Remains -and $rank -gt $current.Rank)) {
+            $newestListings[$package] = @{ Path = [string]$file.filename; Rank = $rank; Remains = $remains }
+        }
+    }
     $total = $Files.Count
     $width = [Math]::Max(4, "$total".Length)
     $list = [System.Collections.Generic.List[object]]::new()
@@ -166,11 +193,14 @@ function Export-PrReReviewInput {
         $number = $i + 1
         $patchFile = "patches/$("$number".PadLeft($width, '0')).patch"
         $marker = [Convert]::ToHexString([Security.Cryptography.RandomNumberGenerator]::GetBytes(8)).ToLowerInvariant()
+        $listing = [regex]::Match([string]$file.filename, $script:ApiListingPattern)
+        $newest = if ($listing.Success) { $newestListings[$listing.Groups['package'].Value].Path } else { '' }
+        $olderListing = $newest -and $newest -cne [string]$file.filename
 
         # Zero line counts also describe binary changes, including binary renames. Only skip
         # the full-content fallback after confirming that the old and new blobs are identical.
         $unchangedRename = $false
-        if ($null -eq $file.patch -and $file.status -ceq 'renamed' -and $file.additions -eq 0 -and $file.deletions -eq 0) {
+        if (!$olderListing -and $null -eq $file.patch -and $file.status -ceq 'renamed' -and $file.additions -eq 0 -and $file.deletions -eq 0) {
             if (!$MergeBaseSha) { throw "GitHub returned no patch for '$($file.filename)', and the merge base is unavailable." }
             if (!$file.previous_filename) { throw "GitHub returned no patch or previous path for renamed file '$($file.filename)'." }
             $previousPath = ($file.previous_filename -split '/' | ForEach-Object { [uri]::EscapeDataString($_) }) -join '/'
@@ -178,7 +208,9 @@ function Export-PrReReviewInput {
             $unchangedRename = $file.sha -cmatch '^(?:[0-9a-f]{40}|[0-9a-f]{64})$' -and $previousMetadata.sha -ceq $file.sha
         }
 
-        $body = if ($null -ne $file.patch) {
+        $body = if ($olderListing) {
+            "Not exported: the same package's API listing $newest is exported instead, and its listings for other target frameworks repeat the same public API."
+        } elseif ($null -ne $file.patch) {
             [string]$file.patch
         } elseif ($file.status -ceq 'removed') {
             if (!$MergeBaseSha) { throw "GitHub returned no patch for removed file '$($file.filename)', and the merge base is unavailable." }

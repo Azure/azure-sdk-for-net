@@ -87,6 +87,11 @@ function Process-Package([string]$packageInfoPath)
     # Do not inherit plan IDs from package metadata; unrelated bug-fix builds can reuse those files.
     Write-Host "Correlating release status for package '$PackageName', language '$LanguageDisplayName'."
     $releaseArgs = @("release-plan", "update-release-status", "--package-name", $PackageName, "--language", $LanguageDisplayName, "--status", "Released")
+    if ($PackageName -imatch '^(?:@azure/provisioning-|Azure\.Provisioning\.)')
+    {
+        Write-Host "Provisioning SDK identified for package '$PackageName'."
+        $releaseArgs += "--is-provisioning"
+    }
     if ($suppliedPlanId -gt 0)
     {
         $releaseArgs += @("--release-plan-id", "$suppliedPlanId")
