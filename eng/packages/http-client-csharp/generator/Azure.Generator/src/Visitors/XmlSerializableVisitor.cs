@@ -58,7 +58,6 @@ namespace Azure.Generator.Visitors
         private const string ToRequestContentMethodName = "ToRequestContent";
         private const string NameHintParameterName = "nameHint";
         private const string FromEnumerableMethodName = "FromEnumerable";
-        private const string WriteXmlThroughProxiesMethodName = "WriteXmlThroughProxies";
         private const string ToXmlOptionsMethodName = "ToXmlOptions";
         private const string XmlReaderSettingsFieldName = "XmlReaderSettings";
         private static readonly CSharpType IXmlSerializableType = typeof(IXmlSerializable);
@@ -174,43 +173,29 @@ namespace Azure.Generator.Visitors
 
             var writerParam = writeObjectValueMethod.Signature.Parameters[0];
             var caseMatch = new DeclarationExpression(IXmlSerializableType, "xmlSerializable", out var xmlSerializableVar);
-            MethodBodyStatement writeXml = xmlSerializableVar.Invoke(IXmlSerializableWriteMethodName, [writerParam, nameHintParam]).Terminate();
-            MethodProvider? writeXmlThroughProxiesMethod = null;
-            var optionsParam = writeObjectValueMethod.Signature.Parameters.FirstOrDefault(p => p.Type.WithNullable(false).Equals(ModelReaderWriterOptionsType));
-            if (ModelProxyHelpers.SupportsModelProxies && optionsParam is not null && writeObjectValueMethod.Signature.GenericArguments is [var tType])
-            {
-                // Options that can't carry model proxies keep the IXmlSerializable serialization models have always used.
-                // Options the client created from its registered proxies write the model through ModelReaderWriter instead,
-                // so the proxies apply to it and to the models nested in it:
-                // if (options != null && options != WireOptions && options != ModelReaderWriterOptions.Json && options != ModelReaderWriterOptions.Xml && value is IPersistableModel<T> xmlModel)
-                // {
-                //     writer.WriteXmlThroughProxies(xmlModel, options, nameHint);
-                // }
-                // else
-                // {
-                //     xmlSerializable.Write(writer, nameHint);
-                // }
-                writeXmlThroughProxiesMethod = BuildWriteXmlThroughProxiesMethod(type, tType);
-                var options = optionsParam.As<ModelReaderWriterOptions>();
-                var valueParam = writeObjectValueMethod.Signature.Parameters[1];
-                var mayCarryProxies = options.NotEqual(Null)
-                    .And(options.NotEqual(ModelProxyHelpers.WireOptions))
-                    .And(options.NotEqual(Static<ModelReaderWriterOptions>().Property(nameof(ModelReaderWriterOptions.Json))))
-                    .And(options.NotEqual(Static<ModelReaderWriterOptions>().Property(nameof(ModelReaderWriterOptions.Xml))))
-                    .And(valueParam.Is(new DeclarationExpression(new CSharpType(typeof(IPersistableModel<>), tType), "xmlModel", out var xmlModel)));
-                writeXml = new IfElseStatement(
-                    mayCarryProxies,
-                    writerParam.Invoke(WriteXmlThroughProxiesMethodName, [xmlModel, optionsParam, nameHintParam]).Terminate(),
-                    writeXml);
-            }
-
             var caseBody = new MethodBodyStatements(
             [
-                writeXml,
+                xmlSerializableVar.Invoke(IXmlSerializableWriteMethodName, [writerParam, nameHintParam]).Terminate(),
                 Break
             ]);
+            var optionsParam = writeObjectValueMethod.Signature.Parameters.FirstOrDefault(p => p.Type.WithNullable(false).Equals(ModelReaderWriterOptionsType));
+            bool writesThroughProxies = ModelProxyHelpers.SupportsModelProxies && optionsParam is not null;
+            ValueExpression ixmlSerializableMatch = caseMatch;
+            if (writesThroughProxies)
+            {
+                // Options that can't carry model proxies keep the IXmlSerializable serialization models have always used.
+                // Options the client created from its registered proxies fall through to the IPersistableModel case, which writes
+                // the model through ModelReaderWriter so the proxies apply to it and to the models nested in it:
+                // case IXmlSerializable xmlSerializable when options == null || options == WireOptions || options == ModelReaderWriterOptions.Json || options == ModelReaderWriterOptions.Xml:
+                var options = optionsParam!.As<ModelReaderWriterOptions>();
+                var cannotCarryProxies = options.Equal(Null)
+                    .Or(options.Equal(ModelProxyHelpers.WireOptions))
+                    .Or(options.Equal(Static<ModelReaderWriterOptions>().Property(nameof(ModelReaderWriterOptions.Json))))
+                    .Or(options.Equal(Static<ModelReaderWriterOptions>().Property(nameof(ModelReaderWriterOptions.Xml))));
+                ixmlSerializableMatch = new SwitchCaseWhenExpression(caseMatch, cannotCarryProxies);
+            }
             var ixmlSerializableCase = new SwitchCaseStatement(
-                caseMatch,
+                ixmlSerializableMatch,
                 caseBody);
 
             List<MethodBodyStatement> newBodyStatements = [];
@@ -228,7 +213,9 @@ namespace Azure.Generator.Visitors
                 if (statement is SwitchStatement switchStatement && !caseAdded)
                 {
                     var newCases = new List<SwitchCaseStatement> { ixmlSerializableCase };
-                    newCases.AddRange(switchStatement.Cases);
+                    newCases.AddRange(writesThroughProxies
+                        ? switchStatement.Cases.Select(c => UpdatePersistableModelCase(c, writerParam, optionsParam!, nameHintParam))
+                        : switchStatement.Cases);
 
                     var newSwitchStatement = new SwitchStatement(switchStatement.MatchExpression, [.. newCases]);
                     newBodyStatements.Add(newSwitchStatement);
@@ -243,60 +230,64 @@ namespace Azure.Generator.Visitors
             if (caseAdded)
             {
                 writeObjectValueMethod.Update(bodyStatements: newBodyStatements);
-                if (writeXmlThroughProxiesMethod is not null)
-                {
-                    type.Update(methods: [.. type.Methods, writeXmlThroughProxiesMethod]);
-                }
             }
         }
 
-        // Writes an XML model through ModelReaderWriter, so the proxies the options carry apply, and copies its XML into the
-        // writer. A model that also supports JSON resolves the wire format to JSON, so it's written with the XML copy of the
-        // options. Unlike the IPersistableModel fallback, the copy handles models written as an empty element.
-        private static MethodProvider BuildWriteXmlThroughProxiesMethod(TypeProvider enclosingType, CSharpType tType)
+        // Rewrites the body of `case IPersistableModel<T> persistableModel:`, which writes a model through ModelReaderWriter and
+        // copies its XML into the writer, so that models written with options that carry proxies serialize correctly:
+        // - A model that also supports JSON resolves the wire format to JSON, so it's written with the XML copy of the options.
+        // - A model written as an empty element, such as <Model id="1" />, is copied without reading past the end of its XML.
+        // Other cases are returned unchanged.
+        private static SwitchCaseStatement UpdatePersistableModelCase(
+            SwitchCaseStatement switchCase,
+            ParameterProvider writerParam,
+            ParameterProvider optionsParam,
+            ParameterProvider nameHintParam)
         {
-            var writerParameter = new ParameterProvider("writer", $"", typeof(XmlWriter));
-            var modelParameter = new ParameterProvider("model", $"", new CSharpType(typeof(IPersistableModel<>), tType));
-            var optionsParameter = new ParameterProvider("options", $"", ModelReaderWriterOptionsType);
-            var nameHintParameter = new ParameterProvider(NameHintParameterName, $"", typeof(string));
-            var signature = new MethodSignature(
-                Name: WriteXmlThroughProxiesMethodName,
-                Description: null,
-                Modifiers: MethodSignatureModifiers.Public | MethodSignatureModifiers.Static | MethodSignatureModifiers.Extension,
-                ReturnType: null,
-                ReturnDescription: null,
-                Parameters: [writerParameter, modelParameter, optionsParameter, nameHintParameter],
-                GenericArguments: [tType]);
+            if (switchCase.Matches is not [DeclarationExpression { Variable: { } persistableModel }] ||
+                !persistableModel.Type.IsGenericType ||
+                !persistableModel.Type.GetGenericTypeDefinition().Equals(typeof(IPersistableModel<>)))
+            {
+                return switchCase;
+            }
 
-            var writer = writerParameter.As<XmlWriter>();
-            var hasNameHint = nameHintParameter.NotEqual(Null);
-            MethodBodyStatement[] body =
+            var writer = writerParam.As<XmlWriter>();
+            var hasNameHint = nameHintParam.NotEqual(Null);
+            // ModelReaderWriterOptions writeOptions = options ?? WireOptions;
+            var writeOptionsDeclaration = Declare(
+                "writeOptions",
+                ModelReaderWriterOptionsType,
+                optionsParam.NullCoalesce(ModelProxyHelpers.WireOptions),
+                out var writeOptions);
+            // BinaryData data = ModelReaderWriter.Write(persistableModel, persistableModel.GetFormatFromOptions(writeOptions) == "X" ? writeOptions : writeOptions.ToXmlOptions(), Context.Default);
+            var dataDeclaration = Declare(
+                "data",
+                typeof(BinaryData),
+                Static(typeof(ModelReaderWriter)).Invoke(
+                    nameof(ModelReaderWriter.Write),
+                    [
+                        persistableModel,
+                        new TernaryConditionalExpression(
+                            persistableModel.Invoke(nameof(IPersistableModel<object>.GetFormatFromOptions), writeOptions).Equal(Literal("X")),
+                            writeOptions,
+                            writeOptions.Invoke(ToXmlOptionsMethodName)),
+                        ModelReaderWriterContextSnippets.Default
+                    ]),
+                out var data);
+
+            var streamScope = new UsingScopeStatement(typeof(Stream), "stream", data.Invoke(nameof(BinaryData.ToStream)), out var stream);
+            var readerScope = new UsingScopeStatement(
+                typeof(XmlReader),
+                "reader",
+                Static(typeof(XmlReader)).Invoke(nameof(XmlReader.Create), [stream, Static<ModelSerializationExtensionsDefinition>().Property(XmlReaderSettingsFieldName)]),
+                out var reader);
+            readerScope.AddRange(
             [
-                // ModelReaderWriterOptions xmlOptions = model.GetFormatFromOptions(options) == "X" ? options : options.ToXmlOptions();
-                Declare(
-                    "xmlOptions",
-                    ModelReaderWriterOptionsType,
-                    new TernaryConditionalExpression(
-                        modelParameter.Invoke(nameof(IPersistableModel<object>.GetFormatFromOptions), optionsParameter).Equal(Literal("X")),
-                        optionsParameter,
-                        optionsParameter.Invoke(ToXmlOptionsMethodName)),
-                    out var xmlOptions),
-                Declare(
-                    "data",
-                    typeof(BinaryData),
-                    Static(typeof(ModelReaderWriter)).Invoke(nameof(ModelReaderWriter.Write), [modelParameter, xmlOptions, ModelReaderWriterContextSnippets.Default]),
-                    out var data),
-                UsingDeclare("stream", typeof(Stream), data.Invoke(nameof(BinaryData.ToStream)), out var stream),
-                UsingDeclare(
-                    "reader",
-                    typeof(XmlReader),
-                    Static(typeof(XmlReader)).Invoke(nameof(XmlReader.Create), [stream, Static<ModelSerializationExtensionsDefinition>().Property(XmlReaderSettingsFieldName)]),
-                    out var reader),
                 reader.Invoke(nameof(XmlReader.MoveToContent)).Terminate(),
                 Declare("isEmptyElement", typeof(bool), reader.Property(nameof(XmlReader.IsEmptyElement)), out var isEmptyElement),
                 new IfStatement(hasNameHint)
                 {
-                    writer.Invoke(nameof(XmlWriter.WriteStartElement), nameHintParameter).Terminate()
+                    writer.Invoke(nameof(XmlWriter.WriteStartElement), nameHintParam).Terminate()
                 },
                 writer.Invoke(nameof(XmlWriter.WriteAttributes), [reader, True]).Terminate(),
                 new IfStatement(Not(isEmptyElement.As<bool>()))
@@ -311,9 +302,12 @@ namespace Azure.Generator.Visitors
                 {
                     writer.Invoke(nameof(XmlWriter.WriteEndElement)).Terminate()
                 }
-            ];
+            ]);
+            streamScope.Add(readerScope);
 
-            return new MethodProvider(signature, body, enclosingType, XmlDocProvider.Empty);
+            return new SwitchCaseStatement(
+                switchCase.Matches,
+                new MethodBodyStatements([writeOptionsDeclaration, dataDeclaration, streamScope, Return()]));
         }
 
         private static void UpdateFromEnumerableMethod(TypeProvider type)

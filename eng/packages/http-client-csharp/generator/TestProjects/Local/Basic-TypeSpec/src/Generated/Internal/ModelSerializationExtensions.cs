@@ -507,75 +507,40 @@ namespace BasicTypeSpec
         {
             switch (value)
             {
-                case IXmlSerializable xmlSerializable:
-                    if (options != null && options != WireOptions && options != ModelReaderWriterOptions.Json && options != ModelReaderWriterOptions.Xml && value is IPersistableModel<T> xmlModel)
-                    {
-                        writer.WriteXmlThroughProxies(xmlModel, options, nameHint);
-                    }
-                    else
-                    {
-                        xmlSerializable.Write(writer, nameHint);
-                    }
+                case IXmlSerializable xmlSerializable when options == null || options == WireOptions || options == ModelReaderWriterOptions.Json || options == ModelReaderWriterOptions.Xml:
+                    xmlSerializable.Write(writer, nameHint);
                     break;
                 case IPersistableModel<T> persistableModel:
-                    BinaryData data = ModelReaderWriter.Write(persistableModel, options ?? WireOptions, BasicTypeSpecContext.Default);
+                    ModelReaderWriterOptions writeOptions = options ?? WireOptions;
+                    BinaryData data = ModelReaderWriter.Write(persistableModel, persistableModel.GetFormatFromOptions(writeOptions) == "X" ? writeOptions : writeOptions.ToXmlOptions(), BasicTypeSpecContext.Default);
                     using (Stream stream = data.ToStream())
                     {
                         using (XmlReader reader = XmlReader.Create(stream, XmlReaderSettings))
                         {
                             reader.MoveToContent();
+                            bool isEmptyElement = reader.IsEmptyElement;
                             if (nameHint != null)
                             {
                                 writer.WriteStartElement(nameHint);
-                                writer.WriteAttributes(reader, true);
-                                reader.ReadStartElement();
-                                while (reader.NodeType != XmlNodeType.EndElement)
-                                {
-                                    writer.WriteNode(reader, true);
-                                }
-                                writer.WriteEndElement();
                             }
-                            else
+                            writer.WriteAttributes(reader, true);
+                            if (!isEmptyElement)
                             {
-                                writer.WriteAttributes(reader, true);
                                 reader.ReadStartElement();
                                 while (reader.NodeType != XmlNodeType.EndElement)
                                 {
                                     writer.WriteNode(reader, true);
                                 }
+                            }
+                            if (nameHint != null)
+                            {
+                                writer.WriteEndElement();
                             }
                         }
                     }
                     return;
                 default:
                     throw new NotSupportedException($"Not supported type {typeof(T)}");
-            }
-        }
-
-        public static void WriteXmlThroughProxies<T>(this XmlWriter writer, IPersistableModel<T> model, ModelReaderWriterOptions options, string nameHint)
-        {
-            ModelReaderWriterOptions xmlOptions = model.GetFormatFromOptions(options) == "X" ? options : options.ToXmlOptions();
-            BinaryData data = ModelReaderWriter.Write(model, xmlOptions, BasicTypeSpecContext.Default);
-            using Stream stream = data.ToStream();
-            using XmlReader reader = XmlReader.Create(stream, XmlReaderSettings);
-            reader.MoveToContent();
-            bool isEmptyElement = reader.IsEmptyElement;
-            if (nameHint != null)
-            {
-                writer.WriteStartElement(nameHint);
-            }
-            writer.WriteAttributes(reader, true);
-            if (!isEmptyElement)
-            {
-                reader.ReadStartElement();
-                while (reader.NodeType != XmlNodeType.EndElement)
-                {
-                    writer.WriteNode(reader, true);
-                }
-            }
-            if (nameHint != null)
-            {
-                writer.WriteEndElement();
             }
         }
     }

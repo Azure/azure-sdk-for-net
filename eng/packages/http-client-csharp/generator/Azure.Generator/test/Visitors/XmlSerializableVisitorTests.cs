@@ -248,9 +248,10 @@ namespace Azure.Generator.Tests.Visitors
         }
 
         // Options that can't carry model proxies keep the IXmlSerializable serialization; options the client created from its
-        // registered proxies write the model through ModelReaderWriter with a copy that handles empty elements.
+        // registered proxies fall through to the IPersistableModel case, which writes the model through ModelReaderWriter with
+        // the XML options a model that also supports JSON needs, and copies empty elements without reading past their end.
         [Test]
-        public void WriteObjectValueWritesXmlThroughProxiesWhenOptionsMayCarryThem()
+        public void WriteObjectValueWritesXmlThroughModelReaderWriterWhenOptionsMayCarryProxies()
         {
             var visitor = new TestXmlSerializableVisitor();
             var inputModel = InputFactory.Model(
@@ -261,18 +262,12 @@ namespace Azure.Generator.Tests.Visitors
             var modelSerializationExtensions = new ModelSerializationExtensionsDefinition();
             visitor.InvokeVisitType(modelSerializationExtensions);
 
-            var writeObjectValueMethod = modelSerializationExtensions.Methods
-                .Single(m => m.Signature.Name == "WriteObjectValue" && m.Signature.Parameters[0].Type.Equals(typeof(XmlWriter)));
-            var ixmlSerializableCase = GetSwitchStatement(writeObjectValueMethod.BodyStatements!)!.Cases.First();
-            Assert.AreEqual(Helpers.GetExpectedFromFile(), ixmlSerializableCase.ToDisplayString());
-
-            // The helper is an extension on XmlWriter: WriteXmlThroughProxies<T>(this XmlWriter writer, IPersistableModel<T> model, ModelReaderWriterOptions options, string nameHint).
-            var writeXmlThroughProxies = modelSerializationExtensions.Methods.Single(m => m.Signature.Name == "WriteXmlThroughProxies").Signature;
-            Assert.IsTrue(writeXmlThroughProxies.Modifiers.HasFlag(MethodSignatureModifiers.Extension));
-            Assert.AreEqual(1, writeXmlThroughProxies.GenericArguments?.Count);
-            CollectionAssert.AreEqual(
-                new[] { "XmlWriter", "IPersistableModel", "ModelReaderWriterOptions", "String" },
-                writeXmlThroughProxies.Parameters.Select(p => p.Type.Name));
+            // Compare the method as it's written to the generated file.
+            var file = new TypeProviderWriter(modelSerializationExtensions).Write().Content;
+            var start = System.Text.RegularExpressions.Regex.Match(file, @"public static void WriteObjectValue<T>\(this (global::System\.Xml\.)?XmlWriter writer").Index;
+            Assert.Greater(start, 0, "WriteObjectValue for XmlWriter should be generated");
+            var end = file.IndexOf("\n        }\n", start, StringComparison.Ordinal) + "\n        }\n".Length;
+            Assert.AreEqual(Helpers.GetExpectedFromFile(), file.Substring(start, end - start));
         }
 
         [Test]
