@@ -1,6 +1,7 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+using Azure.Generator.Management.Utilities;
 using Microsoft.TypeSpec.Generator.Expressions;
 using Microsoft.TypeSpec.Generator.Primitives;
 using Microsoft.TypeSpec.Generator.Providers;
@@ -37,7 +38,7 @@ internal static class SerializationConstructorCallHelper
                 {
                     foreach (var unusedArgument in unusedArguments)
                     {
-                        if (unusedArgument is VariableExpression unusedVariable)
+                        if (TryExtractVariableExpression(unusedArgument, out var unusedVariable))
                         {
                             unusedLocalVariables.Add(unusedVariable);
                         }
@@ -55,16 +56,104 @@ internal static class SerializationConstructorCallHelper
             {
                 if (unusedLocalVariables.Count > 0)
                 {
-                    updatedBodyStatements.RemoveAll(statement => IsUnusedLocalDeclaration(statement, unusedLocalVariables));
+                    updatedBodyStatements.RemoveAll(statement =>
+                        IsUnusedLocalDeclaration(statement, unusedLocalVariables, out var declaredVariable)
+                        && !IsVariableReferencedInStatements(declaredVariable, statement, updatedBodyStatements));
                 }
                 method.Update(bodyStatements: updatedBodyStatements);
             }
         }
     }
 
-    private static bool IsUnusedLocalDeclaration(MethodBodyStatement statement, IReadOnlySet<VariableExpression> unusedLocalVariables)
-        => statement is ExpressionStatement { Expression: AssignmentExpression { Variable: DeclarationExpression declaration } }
-            && unusedLocalVariables.Contains(declaration.Variable);
+    private static bool IsUnusedLocalDeclaration(
+        MethodBodyStatement statement,
+        IReadOnlySet<VariableExpression> unusedLocalVariables,
+        [NotNullWhen(true)] out VariableExpression? declaredVariable)
+    {
+        if (statement is ExpressionStatement { Expression: AssignmentExpression { Variable: DeclarationExpression declaration } }
+            && unusedLocalVariables.Contains(declaration.Variable))
+        {
+            declaredVariable = declaration.Variable;
+            return true;
+        }
+
+        declaredVariable = null;
+        return false;
+    }
+
+    private static bool TryExtractVariableExpression(ValueExpression expression, [NotNullWhen(true)] out VariableExpression? variable)
+    {
+        switch (expression)
+        {
+            case VariableExpression variableExpression:
+                variable = variableExpression;
+                return true;
+            case BinaryOperatorExpression binary:
+                return TryExtractVariableExpression(binary.Left, out variable);
+            case PositionalParameterReferenceExpression positional:
+                return TryExtractVariableExpression(positional.ParameterValue, out variable);
+            default:
+                variable = null;
+                return false;
+        }
+    }
+
+    private static bool IsVariableReferencedInStatements(
+        VariableExpression variable,
+        MethodBodyStatement declarationStatement,
+        IReadOnlyList<MethodBodyStatement> statements)
+    {
+        var variableIdentifier = variable.ToDisplayString();
+        foreach (var statement in statements)
+        {
+            if (ReferenceEquals(statement, declarationStatement))
+            {
+                continue;
+            }
+
+            if (ContainsIdentifier(statement.ToDisplayString(), variableIdentifier))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static bool ContainsIdentifier(string code, string identifier)
+    {
+        if (string.IsNullOrEmpty(identifier))
+        {
+            return false;
+        }
+
+        var inString = false;
+        for (var i = 0; i < code.Length; i++)
+        {
+            if (code[i] == '"' && (i == 0 || code[i - 1] != '\\'))
+            {
+                inString = !inString;
+                continue;
+            }
+
+            if (inString)
+            {
+                continue;
+            }
+
+            if (i + identifier.Length <= code.Length
+                && code.AsSpan(i, identifier.Length).SequenceEqual(identifier)
+                && (i == 0 || (!IsIdentifierChar(code[i - 1]) && code[i - 1] != '@'))
+                && (i + identifier.Length == code.Length || !IsIdentifierChar(code[i + identifier.Length])))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static bool IsIdentifierChar(char c) => char.IsLetterOrDigit(c) || c == '_';
 
     private static bool TryRebuildNewInstanceFromNamedArguments(
         NewInstanceExpression newInstanceExpression,
@@ -78,7 +167,7 @@ internal static class SerializationConstructorCallHelper
             return false;
         }
 
-        var constructorParameters = modelProvider.FullConstructor.Signature.Parameters;
+        var constructorParameters = ConstructorProviderHelpers.GetFullConstructorParameters(modelProvider);
         var argumentsByName = new Dictionary<string, ValueExpression>(StringComparer.Ordinal);
         foreach (var argument in newInstanceExpression.Parameters)
         {

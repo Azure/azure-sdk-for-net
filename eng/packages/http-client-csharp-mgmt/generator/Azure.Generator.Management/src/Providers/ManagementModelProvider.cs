@@ -23,6 +23,9 @@ namespace Azure.Generator.Management.Providers
 
         internal string NormalizeRequestModelName(string name) => NormalizeTypeNameForNewContract(name);
 
+        protected override ConstructorProvider[] BuildConstructors()
+            => ConstructorProviderHelpers.ExcludeNonAssignableCustomProperties(this, base.BuildConstructors());
+
         protected override IReadOnlyList<ConstructorProvider> BuildConstructorsForBackCompatibility(IEnumerable<ConstructorProvider> originalConstructors)
         {
             var original = originalConstructors.ToArray();

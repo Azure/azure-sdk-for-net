@@ -206,7 +206,7 @@ namespace Azure.Generator.Management.Visitors
                 return false;
             }
 
-            var constructorParameters = modelProvider.FullConstructor.Signature.Parameters;
+            var constructorParameters = ConstructorProviderHelpers.GetFullConstructorParameters(modelProvider);
             if (constructorParameters.Count == newInstanceExpression.Parameters.Count
                 && HasNamedArgumentMismatchingFullConstructor(newInstanceExpression.Parameters, constructorParameters))
             {
@@ -345,7 +345,7 @@ namespace Azure.Generator.Management.Visitors
 
         private static FactoryConstructorMapping BuildFactoryConstructorMapping(MethodProvider method, ModelProvider model)
         {
-            var constructorParameters = model.FullConstructor.Signature.Parameters;
+            var constructorParameters = ConstructorProviderHelpers.GetFullConstructorParameters(model);
             var directParameterNames = constructorParameters
                 .Where(parameter => TryGetMethodParameter(method, parameter.Name, parameter.Type, parameter.Property, out _))
                 .Select(parameter => parameter.Name)
@@ -525,7 +525,7 @@ namespace Azure.Generator.Management.Visitors
 
             // The repair maps arguments by the generated full constructor. If the expression contains named arguments that
             // target a customization constructor instead, the full-constructor parameter order is not authoritative.
-            var constructorParameters = modelProvider.FullConstructor.Signature.Parameters;
+            var constructorParameters = ConstructorProviderHelpers.GetFullConstructorParameters(modelProvider);
             if (constructorParameters.Count != newInstanceExpression.Parameters.Count)
             {
                 return false;
@@ -647,7 +647,7 @@ namespace Azure.Generator.Management.Visitors
             if (typeMatches.Length > 1 && TryGetModelProvider(constructorParameter.Type, out var nestedModel))
             {
                 var contextualParameters = new HashSet<ParameterProvider>();
-                foreach (var nestedParameter in nestedModel.FullConstructor.Signature.Parameters)
+                foreach (var nestedParameter in ConstructorProviderHelpers.GetFullConstructorParameters(nestedModel))
                 {
                     if (constructorParameter.Property is not null && nestedParameter.Property is not null)
                     {
@@ -814,7 +814,7 @@ namespace Azure.Generator.Management.Visitors
 
             // Reconstruct the nested model by independently resolving each constructor parameter from the old overload.
             // Missing nested parameters intentionally stay defaulted to preserve old overload shape.
-            var nestedConstructorParameters = nestedModel.FullConstructor.Signature.Parameters;
+            var nestedConstructorParameters = ConstructorProviderHelpers.GetFullConstructorParameters(nestedModel);
             var nestedArguments = new List<ValueExpression>(nestedConstructorParameters.Count);
             var matchedParameters = new List<ParameterProvider>();
             var parameterDocumentation = new List<ParameterDocumentation>();
@@ -975,7 +975,7 @@ namespace Azure.Generator.Management.Visitors
             }
 
             var count = 0;
-            foreach (var parameter in model.FullConstructor.Signature.Parameters)
+            foreach (var parameter in ConstructorProviderHelpers.GetFullConstructorParameters(model))
             {
                 // Include ordinary C# name matches: a wire-name fallback must not reuse an old
                 // argument already claimed by a different constructor slot.

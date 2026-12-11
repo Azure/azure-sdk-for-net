@@ -358,7 +358,7 @@ namespace Azure.Generator.Management.Visitors
             }
             var constructorParameters = publicConstructor
                 ? propertyModelType.Constructors.First(c => c.Signature.Modifiers.HasFlag(MethodSignatureModifiers.Public)).Signature.Parameters
-                : propertyModelType.FullConstructor.Signature.Parameters;
+                : ConstructorProviderHelpers.GetFullConstructorParameters(propertyModelType);
 
             var parameters = new List<ValueExpression>();
             var additionalPropertyIndex = GetAdditionalPropertyIndex();

@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 
 using Azure.Generator.Management.Primitives;
+using Azure.Generator.Management.Utilities;
 using Microsoft.TypeSpec.Generator;
 using Microsoft.TypeSpec.Generator.ClientModel;
 using Microsoft.TypeSpec.Generator.ClientModel.Providers;
@@ -41,6 +42,12 @@ internal class InheritableSystemObjectModelVisitor : ScmLibraryVisitor
         if (type is ModelProvider model3 && model3.BaseModelProvider is not null && model3 is not SystemObjectModelProvider)
         {
             UpdateRegularModelInheritance(model3);
+        }
+
+        if (type is ModelProvider model && model is not SystemObjectModelProvider
+            && ConstructorProviderHelpers.HasNonAssignableCustomProperties(model))
+        {
+            _ = model.Constructors;
         }
 
         return type;
