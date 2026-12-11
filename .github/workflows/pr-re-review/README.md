@@ -13,7 +13,7 @@ gh workflow run pr-re-review.lock.yml --repo Azure/azure-sdk-for-net --ref <bran
 ```
 
 - `--ref` selects the workflow and helpers to test. A replay runs that branch's prompt and helpers, not the default branch's.
-- `head_sha` is the head in the original run's name, `Re-review PR #<number> at <head_sha>`.
+- `head_sha` is the head in the original run's name, `Re-review PR #<number> at <head_sha> against <base_sha>` (older run names omit the base).
 - `base_sha` is the `PR_BASE_SHA` value in the log of the original run's `Export changed-file patches for the re-review` step.
 - `history_cutoff` is when the original agent first read the review history: the timestamp of its first `pull_request_read` call in `events.jsonl` in the original run's `agent` artifact. If that artifact has expired, use the run's start time. Anything published after the cutoff, including the original run's own review, is hidden from the replay.
 
@@ -35,6 +35,87 @@ The `pr-re-review-replay` artifact holds `replay-result.json`, and the job summa
 - `items`: everything the agent submitted, including the review body and inline comments to score.
 
 The `agent` artifact's `aw_info.json` records the model the run used. Compare only replays that ran on the same model.
+
+## MCP integrity filtering
+
+Compile this workflow with gh-aw v1.3.1, which pins MCP gateway v0.5.10. This includes
+the v0.5.2 fix for nested `get_review_comments` responses as well as the earlier
+`issue_read` envelope fix, without lowering the public-repository `approved`
+integrity requirement. Gateway v0.4.37 fixes conversation-comment envelopes but
+rejects review-thread responses even when their authors are trusted. gh-aw v1.2.0
+includes the gateway fix but cannot serialize this workflow's indented prompt
+chunks correctly; v1.3.1 also fixes that compiler bug. Keep compiler strict mode enabled;
+it does not permit a workflow-level override of the gateway version.
+
+Preserve the immutable setup-action pin when recompiling:
+
+```powershell
+gh aw compile pr-re-review --action-mode action --action-tag dfe97a19c8249d41e2adfc95f92db2b8facea58f
+```
+
+The explicit all-forks opt-in preserves the existing `pull_request_target` route;
+it does not relax actor authorization or the trusted-helper checks. Model routing
+is explicitly disabled to preserve the previous model-selection behavior.
+The compiler also adds `id-token: write` to the trusted activation and conclusion
+jobs; the agent job does not receive this permission.
+
+Within-limit runs tolerate the skipped oversized-notification job, but still require
+successful activation and size measurement. Failed threat detection has a separate
+manual-review notification using trusted event metadata only, without reading or
+publishing agent output. It also covers tooling warnings when the original run
+ends green. `pr-re-review-detection-notification.yml` runs after a live re-review
+completes, because gh-aw gates in-workflow post-detection jobs on detection success.
+It identifies tooling warnings by the skipped validation job, and checks only jobs
+from the completed run's attempt. Replays and skipped detection jobs do not take
+this notification path. The companion workflow must be deployed to the default branch.
+Before posting a failure notice, it checks for a newer run or attempt
+whose name pins the current head and base and whose current-attempt jobs confirm
+review publication and successful notification cleanup, even while its final
+workflow job is still running. Such a run suppresses a stale warning, even if no earlier
+manual-review notification exists. Older successful runs without a base in their
+name cannot establish that coverage and do not suppress the notice.
+The companion resolves the PR number before acquiring the shared notification
+concurrency group, including for fork payloads without `pull_requests`. Its notice
+records the failed attempt's start time, so a newer successful run can clear a
+delayed notice even when the notice was posted after that successful run started.
+
+The envelope fix does not make every comment readable: the gateway also classifies
+comments by their author's integrity. Compiler strict mode is separate from gateway
+DIFC mode: this workflow uses gateway filter mode, which removes restricted items
+from otherwise successful responses and adds `[Filtered] ... removed` notices naming
+them. A response containing only a filtered item can instead return an error.
+`sandbox.mcp.trusted-bots` adds `azure-pipelines[bot]`,
+`copilot-pull-request-reviewer`, and `copilot-pull-request-reviewer[bot]` to the
+gateway's trusted bots without lowering `min-integrity` or changing gateway
+filtering. Both exact Copilot reviewer identities are needed to read its reviews
+and inline comments. Its findings may quote PR text, which Step 3 already reads;
+Step 2 still verifies every concern against current code.
+`azure-sdk-automation[bot]` remains deliberately untrusted.
+
+The agent reads `conversation-comments.json` first, preserving main's export-time
+integrity policy, and discloses every withheld comment's identifier and link.
+It calls `get_comments` only when that export is missing. The agent also records
+every item named by filtering notices from fallback `get_comments` calls and
+`get_reviews`, including successful responses, and reads all returned items.
+It keeps the page size unchanged, follows pagination metadata when available, and
+otherwise continues until a successful empty page without a filtering notice.
+Shortened filtered pages and integrity-only errors do not end pagination. The
+review lists withheld item identifiers (or method and page if an error supplies no
+identifier) and the tool's reason, and states their concerns were not verified.
+There is no single-comment retry or additional author trust. Review-thread history
+and changed-file coverage remain required; other read failures still make the
+re-review incomplete.
+
+An approving pull request review is not the guard's `approved` integrity level.
+Moving a branch out of a fork does not fix response-envelope classification either.
+After deploying a workflow runtime fix to the default branch, trigger a new run:
+rerunning an existing run uses its original workflow revision.
+Before merging a runtime upgrade, inspect a fresh live re-review's tool log and
+confirm `get_review_comments` and `get_reviews` return readable history, including
+Copilot's prior reviews and inline comments, and that conversation comments are
+read from the export (or `get_comments` fallback). Compilation and local tests alone do
+not validate hosted gateway access. Check that any filtering notices from
+`get_comments` and `get_reviews` are disclosed in the submitted review.
 
 ## Limits
 

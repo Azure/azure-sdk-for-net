@@ -1,5 +1,5 @@
 ---
-run-name: "${{ inputs.pull_request && 'Replay' || 'Re-review' }} PR #${{ github.event.pull_request.number || inputs.pull_request }} at ${{ github.event.pull_request.head.sha || inputs.head_sha }}"
+run-name: "${{ inputs.pull_request && 'Replay' || 'Re-review' }} PR #${{ github.event.pull_request.number || inputs.pull_request }} at ${{ github.event.pull_request.head.sha || inputs.head_sha }} against ${{ github.event.pull_request.base.sha || inputs.base_sha }}"
 on:
   # The `if:` skips pushes to a draft, so ready_for_review re-reviews them unless size_gate finds another review covers them.
   pull_request:
@@ -10,6 +10,7 @@ on:
   # and AGENTS.md from the base branch after checking out the PR head.
   pull_request_target:
     types: [synchronize, ready_for_review]
+    forks: ["*"]
     acknowledge-risk: true
   # GitHub Apps aren't repo collaborators, so they report permission "none" and fail the
   # default [admin, maintainer, write] role check even though they're trusted automation —
@@ -157,9 +158,67 @@ jobs:
             Write-Host '::notice::The base branch predates the re-review size gate, so the re-review runs without a size limit.'
             Add-Content -LiteralPath $env:GITHUB_OUTPUT -Value 'within_cap=true'
           }
+  notify_oversized_review:
+    needs: [size_gate]
+    if: ${{ always() && !cancelled() && github.event_name != 'workflow_dispatch' && needs.size_gate.outputs.within_cap == 'false' }}
+    runs-on: ubuntu-latest
+    concurrency:
+      group: pr-re-review-notification-${{ github.event.pull_request.number }}
+      queue: max
+    permissions:
+      actions: read
+      issues: read
+      pull-requests: write
+    steps:
+      - name: Notify that manual review is needed for an oversized read set
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          REVIEW_CHARACTERS: ${{ needs.size_gate.outputs.characters }}
+          REVIEW_LIMIT: ${{ needs.size_gate.outputs.max_characters }}
+        with:
+          script: |
+            const characters = process.env.REVIEW_CHARACTERS;
+            const limit = process.env.REVIEW_LIMIT;
+            if (!/^\d+$/.test(characters) || !/^\d+$/.test(limit)) {
+              throw new Error('Missing read-set size or limit for the size-gate notification');
+            }
+            const reason = `The automated re-review was skipped because its read set is ${Number(characters).toLocaleString('en-US')} characters (limit: ${Number(limit).toLocaleString('en-US')}).`;
+            const eventPr = context.payload.pull_request;
+            if (!eventPr?.number || !eventPr.head?.sha || !eventPr.base?.sha) throw new Error('Missing pull request number or analyzed head/base SHA');
+            const { owner, repo } = context.repo;
+            const pull_number = eventPr.number;
+            const attemptNumber = Number(process.env.GITHUB_RUN_ATTEMPT);
+            if (!Number.isInteger(attemptNumber) || attemptNumber < 1) throw new Error('Missing workflow attempt number');
+            if (attemptNumber > 1) {
+              const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRunAttempt, { owner, repo, run_id: Number(process.env.GITHUB_RUN_ID), attempt_number: attemptNumber, per_page: 100 });
+              if (!jobs.some(job => job.name === 'size_gate' && job.run_attempt === attemptNumber && job.conclusion !== 'skipped')) {
+                throw new Error('The size_gate evidence is from an earlier attempt; rerun all jobs before notifying.');
+              }
+            }
+            const pr = await github.rest.pulls.get({ owner, repo, pull_number });
+            if (pr.data.state !== 'open' || pr.data.draft || pr.data.head.sha !== eventPr.head.sha) {
+              core.info('The pull request is closed, draft, or has a different head; no notification to post.');
+              return;
+            }
+            const marker = `<!-- pr-re-review-manual-review:pr-${pull_number} -->`;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: pull_number, per_page: 100 });
+            const previous = comments.find(comment => comment.user?.login === 'github-actions[bot]' && /^<!-- pr-re-review-manual-review:(?:\d+|pr-\d+) -->/.test(comment.body || '') && comment.body.includes('Please request a manual review'));
+            const url = `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`;
+            const baseNote = pr.data.base.sha !== eventPr.base.sha ? ' The base has changed since this run.' : '';
+            const runLink = '[View workflow run]' + `(${url})`;
+            const body = `${marker}\n${reason} The run analyzed base \`${eventPr.base.sha}\`.${baseNote} Please request a manual review of commit \`${eventPr.head.sha}\` against the current base unless a later automated re-review completes. ${runLink}.\n\n&#45; by copilot`;
+            if (previous) {
+              if (previous.body !== body) await github.rest.issues.updateComment({ owner, repo, comment_id: previous.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number: pull_number, body });
+            }
+      - name: Warn about oversized re-review
+        if: ${{ always() && !cancelled() && github.event_name != 'workflow_dispatch' && needs.size_gate.outputs.within_cap == 'false' }}
+        run: |
+          echo '::warning::The automated re-review was skipped because the read set exceeds the size limit; manual review is needed.'
   agent:
     needs: [size_gate]
-    if: needs.size_gate.outputs.within_cap == 'true'
+    if: ${{ !cancelled() && needs.activation.result == 'success' && needs.size_gate.result == 'success' && needs.size_gate.outputs.within_cap == 'true' }}
     # The agentic step's 60-minute timeout-minutes, plus time to set up before it and upload results after it.
     timeout-minutes: 70
   assess_publication:
@@ -261,7 +320,7 @@ jobs:
             }
   notify_manual_review:
     needs: [size_gate, agent, validate_agent_output, safe_outputs, assess_publication]
-    if: ${{ always() && !cancelled() && github.event_name != 'workflow_dispatch' && (needs.size_gate.outputs.within_cap == 'false' || (needs.agent.result != 'skipped' && needs.validate_agent_output.result == 'failure') || needs.safe_outputs.result == 'failure' || (needs.agent.result != 'skipped' && (needs.safe_outputs.result == 'skipped' || (needs.safe_outputs.result == 'success' && needs.assess_publication.outputs.published != 'true')))) }}
+    if: ${{ always() && !cancelled() && github.event_name != 'workflow_dispatch' && ((needs.agent.result != 'skipped' && needs.validate_agent_output.result == 'failure') || needs.safe_outputs.result == 'failure' || (needs.agent.result != 'skipped' && (needs.safe_outputs.result == 'skipped' || (needs.safe_outputs.result == 'success' && needs.assess_publication.outputs.published != 'true')))) }}
     runs-on: ubuntu-latest
     concurrency:
       group: pr-re-review-notification-${{ github.event.pull_request.number }}
@@ -281,25 +340,14 @@ jobs:
       - name: Notify that manual review is needed
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
-          REVIEW_OVERSIZED: ${{ needs.size_gate.outputs.within_cap == 'false' }}
           REVIEW_BLOCKED: ${{ needs.safe_outputs.result == 'failure' || (needs.agent.result != 'skipped' && (needs.safe_outputs.result == 'skipped' || (needs.safe_outputs.result == 'success' && needs.assess_publication.outputs.published != 'true'))) }}
           REVIEW_OUTPUT_TYPES: ${{ needs.agent.outputs.output_types }}
-          REVIEW_CHARACTERS: ${{ needs.size_gate.outputs.characters }}
-          REVIEW_LIMIT: ${{ needs.size_gate.outputs.max_characters }}
         with:
           script: |
             const fs = require('fs');
             const path = require('path');
-            const oversized = process.env.REVIEW_OVERSIZED === 'true';
             let reason;
-            if (oversized) {
-              const characters = process.env.REVIEW_CHARACTERS;
-              const limit = process.env.REVIEW_LIMIT;
-              if (!/^\d+$/.test(characters) || !/^\d+$/.test(limit)) {
-                throw new Error('Missing read-set size or limit for the size-gate notification');
-              }
-              reason = `The automated re-review was skipped because its read set is ${Number(characters).toLocaleString('en-US')} characters (limit: ${Number(limit).toLocaleString('en-US')}).`;
-            } else if (process.env.REVIEW_BLOCKED === 'true') {
+            if (process.env.REVIEW_BLOCKED === 'true') {
               reason = 'The automated re-review did not finish publishing its results.';
             } else {
               let types = process.env.REVIEW_OUTPUT_TYPES.split(',').filter(Boolean);
@@ -307,7 +355,7 @@ jobs:
                 const output = JSON.parse(fs.readFileSync(path.join(process.env.RUNNER_TEMP, 'agent-result', 'agent_output.json'), 'utf8'));
                 types = Array.isArray(output?.items) ? output.items.map(item => item?.type) : [];
               }
-              if (!types.some(type => ['report_incomplete', 'missing_tool', 'missing_data'].includes(type))) {
+              if (!types.some(type => ['report_incomplete', 'missing_tool', 'missing_data', 'report_missing_tool', 'report_missing_data'].includes(type))) {
                 core.info('No explicit incomplete agent output; no manual-review notification to post.');
                 return;
               }
@@ -321,9 +369,8 @@ jobs:
             if (!Number.isInteger(attemptNumber) || attemptNumber < 1) throw new Error('Missing workflow attempt number');
             if (attemptNumber > 1) {
               const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRunAttempt, { owner, repo, run_id: Number(process.env.GITHUB_RUN_ID), attempt_number: attemptNumber, per_page: 100 });
-              const sourceJob = oversized ? 'size_gate' : 'agent';
-              if (!jobs.some(job => job.name === sourceJob && job.run_attempt === attemptNumber && job.conclusion !== 'skipped')) {
-                throw new Error(`The ${sourceJob} evidence is from an earlier attempt; rerun all jobs before notifying.`);
+              if (!jobs.some(job => job.name === 'agent' && job.run_attempt === attemptNumber && job.conclusion !== 'skipped')) {
+                throw new Error('The agent evidence is from an earlier attempt; rerun all jobs before notifying.');
               }
             }
             const pr = await github.rest.pulls.get({ owner, repo, pull_number });
@@ -350,10 +397,6 @@ jobs:
         run: |
           echo '::error::The automated re-review did not finish publishing its results; manual review is needed.'
           exit 1
-      - name: Warn about oversized re-review
-        if: ${{ always() && needs.size_gate.outputs.within_cap == 'false' }}
-        run: |
-          echo '::warning::The automated re-review was skipped because the read set exceeds the size limit; manual review is needed.'
   update_manual_review:
     needs: [agent, detection, validate_agent_output, safe_outputs, assess_publication]
     if: ${{ always() && !cancelled() && github.event_name != 'workflow_dispatch' && needs.agent.result == 'success' && needs.detection.outputs.detection_conclusion == 'success' && needs.validate_agent_output.result == 'success' && needs.safe_outputs.result == 'success' && needs.assess_publication.outputs.published == 'true' }}
@@ -397,7 +440,10 @@ jobs:
             for (const comment of comments) {
               const marker = /^<!-- pr-re-review-manual-review:(?:\d+|pr-\d+) -->/.exec(comment.body || '')?.[0];
               const updatedAt = Date.parse(comment.updated_at);
-              if (comment.user?.login !== 'github-actions[bot]' || !marker || !comment.body.includes('Please request a manual review') || !Number.isFinite(updatedAt) || updatedAt > startedAt) continue;
+              // A companion notification can be delayed until after this successful run starts.
+              const detectionSource = /^<!-- pr-re-review-detection-source:(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z) -->$/m.exec(comment.body || '');
+              const sourceTime = detectionSource ? Date.parse(detectionSource[1]) : updatedAt;
+              if (comment.user?.login !== 'github-actions[bot]' || !marker || !comment.body.includes('Please request a manual review') || !Number.isFinite(sourceTime) || sourceTime > startedAt) continue;
               const body = `${marker}\nThe automated re-review of commit \`${eventPr.head.sha}\` completed in a later run or attempt. ${runLink}.\n\n&#45; by copilot`;
               await github.rest.issues.updateComment({ owner, repo, comment_id: comment.id, body });
             }
@@ -412,6 +458,7 @@ engine:
   version: "1.0.103"
   # Without this, 1.0.103 sends medium effort, and agents that stopped early blamed their effort budget.
   args: ["--reasoning-effort", "high"]
+  model-routing: false
   concurrency:
     group: "gh-aw-copilot-${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}"
     queue: max
@@ -504,6 +551,15 @@ tools:
   github:
     toolsets: [context, repos, pull_requests, issues]
   bash: true
+sandbox:
+  mcp:
+    trusted-bots:
+      - azure-pipelines[bot]
+      - copilot-pull-request-reviewer
+      - copilot-pull-request-reviewer[bot]
+features:
+  # Preserve fork re-reviews; actor authorization and trusted-helper checks still apply.
+  dangerously-allow-pull-request-target-forks-all: true
 timeout-minutes: 60
 # Re-reviews read every changed file, including generated pull requests of up to 5,000,000 characters, so the budget covers
 # busy days with several of them.
@@ -520,7 +576,7 @@ concurrency:
 
 # Pull Request Re-Review
 
-<!-- After editing this file, run 'gh aw compile pr-re-review' to regenerate the lock file. -->
+<!-- After editing this file, use gh-aw v1.3.1 to run 'gh aw compile pr-re-review --action-mode action --action-tag dfe97a19c8249d41e2adfc95f92db2b8facea58f' and regenerate the lock file. -->
 
 You are the automated re-review follow-up for `${{ github.repository }}`, running after every new commit pushed to a pull request. GitHub's native Copilot code review (configured via `.github/skills/code-review/SKILL.md`) already performs the first-pass review on this PR. Your job is different: verify what happened since the last review and catch anything that was missed. Do not treat this as a generic from-scratch review — it is a follow-up pass layered on top of the existing review history.
 
@@ -579,7 +635,15 @@ Read GitHub data with the GitHub MCP `pull_request_read` tool. Page every list t
 - `get_review_comments`: every review thread with its resolution state and comments. Request `perPage: 100` and, while `pageInfo.hasNextPage` is true, request the next page with `after` set to the previous `pageInfo.endCursor`. Record the response's `totalCount`. If a thread's `total_count` exceeds the comments returned for it, that thread's history is incomplete.
 - `get_reviews`: all prior reviews submitted on this PR, paged with `page` and `perPage`, to see what earlier passes (the native Copilot reviewer, human reviewers, and this workflow's own earlier runs) already said.
 
-`conversation-comments.json` in the same directory holds the conversation comments. `comments` has the text of each one whose author the integrity policy trusts, and `withheld` lists the others by author and link only. Read the file in full instead of calling `issue_read`, and don't try to read a withheld comment another way. If it is missing, read the conversation comments with the GitHub MCP `issue_read` tool: `get_comments` for the pull request number, paged with `page` and `perPage` until a page returns fewer comments than `perPage`.
+`conversation-comments.json` in the same directory holds the conversation comments. `comments` has the text of each one whose author the integrity policy trusts, and `withheld` lists the others by author and link only. Read the file in full instead of calling `issue_read`, and don't try to read a withheld comment another way. Record every withheld comment's identifier and link for disclosure in the review body. If it is missing, read the conversation comments with the GitHub MCP `issue_read` tool: `get_comments` for the pull request number, starting with `page: 1` and `perPage: 100`.
+
+The compiler's strict mode is separate from the gateway's DIFC filter mode. The gateway can return a successful page with readable items plus a `[Filtered] ... removed` notice identifying withheld items. Inspect every `get_comments` and `get_reviews` response for these notices, including successful responses:
+
+- Read all returned items and record every item identifier named by each notice, the method, page, and the tool's reason. Do not infer withheld items' authors or contents. Do not retry one comment per page, bypass the filter, or trust additional authors.
+- Keep paging both methods with the same `perPage`. A shortened or empty filtered page is not proof of the end of the list: follow pagination metadata when available; otherwise continue until a successful empty page with no filtering notice. Increment `page` by one after each request.
+- A response containing only a filtered item may be an integrity-policy error instead of a successful page. Record any item identifiers the error names (or the method, page, and reason when none are supplied), then continue to the next page. Other tool errors still make the review incomplete.
+
+Then continue Steps 2-4 using the available history. This exception applies only to integrity-filtered `get_comments` and `get_reviews` items, not missing review-thread history from `get_review_comments`, other tool errors, or unread changed files. In the submitted review body, list every withheld item identifier and any blocked requests without identifiers, and state that concerns in those unread items were not verified.
 
 `reply_to_pull_request_review_comment` takes the database ID of the thread's first comment, because GitHub accepts replies only to a thread's first comment. That ID is the number after `discussion_r` in the comment's `html_url`.
 
@@ -627,8 +691,8 @@ Before posting any new finding, confirm it is not already covered by an existing
 
 Submit a review only when the re-review is complete:
 
-- Step 1 fetched every `get_review_comments` page (until `hasNextPage` was false), every thread's comments, and every `get_reviews` page, and read every conversation comment.
-- Step 2 verified every unresolved thread and every concern raised outside threads against current file content.
+- Step 1 fetched every `get_review_comments` page (until `hasNextPage` was false), every thread's comments, and every `get_reviews` page, and read every available conversation comment from the export or fallback, except integrity-filtered `get_comments` and `get_reviews` items disclosed as described in Step 1. Every `withheld` entry in `conversation-comments.json` is also disclosed.
+- Step 2 verified every unresolved thread and every concern raised outside threads in the available history against current file content.
 - Step 3 read every changed file's `readFiles` in full and reviewed it.
 
 If any of these is not true, do not call `submit_pull_request_review`, `create_pull_request_review_comment`, or `noop`; call `report_incomplete` instead. Report incomplete only because of something that happened while you worked: a page failed to load, a tool was unavailable or returned an error, or the 60-minute limit is close while you are still reviewing. An estimate that the pull request is too large to finish is not a reason; keep reviewing until the work is done or one of those happens. In `report_incomplete`, give the counts you completed, list the files you reviewed, and state the work remaining and why. The publishing job blocks any review or inline comment from an incomplete re-review, and the run fails.
@@ -645,5 +709,6 @@ The rest of the review body should summarize:
 
 - What was verified from prior review threads (addressed / still open / re-raised counts, and why any were re-raised), and which concerns raised outside threads are still open
 - Any new findings from the fresh pass, or a clear statement that there are none
+- Every withheld comment identifier and link from `conversation-comments.json`, every item identifier named by `[Filtered] ... removed` notices from `get_comments` and `get_reviews`, including successful responses, and any integrity-blocked requests without identifiers, with the method, page, and tool's reason where applicable. Explicitly state that unread items' concerns were not verified. Do not describe the comment or review history as complete when any items were withheld.
 
 Use the same 🔴/🟡/ℹ️ severity markers and comment structure as the `code-review` skill. If there is nothing new to report and no action was taken in Steps 2-3, submit a short, compact body rather than a full repeated summary; it still includes the coverage line.

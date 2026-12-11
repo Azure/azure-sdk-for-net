@@ -9,7 +9,7 @@ $ErrorActionPreference = 'Stop'
 $script:CoverageTemplate = 'Coverage: <fetched>/<total> threads fetched, <verified>/<unresolved> unresolved threads verified, <reviewed>/<changed> changed files reviewed'
 $script:CoveragePattern = '^coverage\s*:\s*(?<fetched>[0-9]{1,6})\s*/\s*(?<total>[0-9]{1,6})\s+threads\s+fetched\s*,\s*(?<verified>[0-9]{1,6})\s*/\s*(?<unresolved>[0-9]{1,6})\s+unresolved\s+threads\s+verified\s*,\s*(?<reviewed>[0-9]{1,6})\s*/\s*(?<changed>[0-9]{1,6})\s+changed\s+files\s+reviewed\s*\.?$'
 # The same output types that shared/agent-output-validation.md fails the run on.
-$script:IncompleteTypes = @('report_incomplete', 'missing_tool', 'missing_data')
+$script:IncompleteTypes = @('report_incomplete', 'missing_tool', 'missing_data', 'report_missing_tool', 'report_missing_data')
 # pr-re-review.md asks for this exact first line on a comment that re-raises a resolved thread.
 $script:ReRaisePattern = '^Re-raising https://github\.com/(?<repository>[A-Za-z0-9._-]+/[A-Za-z0-9._-]+)/pull/(?<number>[0-9]+)#discussion_r(?<id>[0-9]+)$'
 # A finding can start with the word too, such as about an exception or a concern raised outside review threads, so only a
