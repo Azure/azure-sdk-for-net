@@ -22,36 +22,21 @@ namespace Azure.ResourceManager.Authorization
         internal partial class GetForResourceCollectionResultOfT : Pageable<DenyAssignmentData>
         {
             private readonly DenyAssignments _client;
-            private readonly string _subscriptionId;
-            private readonly string _resourceGroupName;
-            private readonly string _resourceProviderNamespace;
-            private readonly string _parentResourcePath;
-            private readonly string _resourceType;
-            private readonly string _resourceName;
+            private readonly string _scope;
             private readonly string _filter;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetForResourceCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The DenyAssignments client used to send requests. </param>
-            /// <param name="subscriptionId"> The ID of the target subscription. </param>
-            /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
-            /// <param name="resourceProviderNamespace"> The namespace of the resource provider. </param>
-            /// <param name="parentResourcePath"> The parent resource identity. </param>
-            /// <param name="resourceType"> The resource type of the resource. </param>
-            /// <param name="resourceName"> The name of the resource to get deny assignments for. </param>
+            /// <param name="scope"> The fully qualified Azure Resource manager identifier of the resource. </param>
             /// <param name="filter"> The filter to apply on the operation. Use $filter=atScope() to return all deny assignments at or above the scope. Use $filter=denyAssignmentName eq '{name}' to search deny assignments by name at specified scope. Use $filter=principalId eq '{id}' to return all deny assignments at, above and below the scope for the specified principal. Use $filter=gdprExportPrincipalId eq '{id}' to return all deny assignments at, above and below the scope for the specified principal. This filter is different from the principalId filter as it returns not only those deny assignments that contain the specified principal is the Principals list but also those deny assignments that contain the specified principal is the ExcludePrincipals list. Additionally, when gdprExportPrincipalId filter is used, only the deny assignment name and description properties are returned. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetForResourceCollectionResultOfT(DenyAssignments client, string subscriptionId, string resourceGroupName, string resourceProviderNamespace, string parentResourcePath, string resourceType, string resourceName, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetForResourceCollectionResultOfT(DenyAssignments client, string scope, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
-                _subscriptionId = subscriptionId;
-                _resourceGroupName = resourceGroupName;
-                _resourceProviderNamespace = resourceProviderNamespace;
-                _parentResourcePath = parentResourcePath;
-                _resourceType = resourceType;
-                _resourceName = resourceName;
+                _scope = scope;
                 _filter = filter;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -86,7 +71,7 @@ namespace Azure.ResourceManager.Authorization
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetForResourceRequest(nextLink, _subscriptionId, _resourceGroupName, _resourceProviderNamespace, _parentResourcePath, _resourceType, _resourceName, _filter, _context) : _client.CreateGetForResourceRequest(_subscriptionId, _resourceGroupName, _resourceProviderNamespace, _parentResourcePath, _resourceType, _resourceName, _filter, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetForResourceRequest(nextLink, _scope, _filter, _context) : _client.CreateGetForResourceRequest(_scope, _filter, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -104,36 +89,21 @@ namespace Azure.ResourceManager.Authorization
         internal partial class GetForResourceAsyncCollectionResultOfT : AsyncPageable<DenyAssignmentData>
         {
             private readonly DenyAssignments _client;
-            private readonly string _subscriptionId;
-            private readonly string _resourceGroupName;
-            private readonly string _resourceProviderNamespace;
-            private readonly string _parentResourcePath;
-            private readonly string _resourceType;
-            private readonly string _resourceName;
+            private readonly string _scope;
             private readonly string _filter;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetForResourceAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The DenyAssignments client used to send requests. </param>
-            /// <param name="subscriptionId"> The ID of the target subscription. </param>
-            /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
-            /// <param name="resourceProviderNamespace"> The namespace of the resource provider. </param>
-            /// <param name="parentResourcePath"> The parent resource identity. </param>
-            /// <param name="resourceType"> The resource type of the resource. </param>
-            /// <param name="resourceName"> The name of the resource to get deny assignments for. </param>
+            /// <param name="scope"> The fully qualified Azure Resource manager identifier of the resource. </param>
             /// <param name="filter"> The filter to apply on the operation. Use $filter=atScope() to return all deny assignments at or above the scope. Use $filter=denyAssignmentName eq '{name}' to search deny assignments by name at specified scope. Use $filter=principalId eq '{id}' to return all deny assignments at, above and below the scope for the specified principal. Use $filter=gdprExportPrincipalId eq '{id}' to return all deny assignments at, above and below the scope for the specified principal. This filter is different from the principalId filter as it returns not only those deny assignments that contain the specified principal is the Principals list but also those deny assignments that contain the specified principal is the ExcludePrincipals list. Additionally, when gdprExportPrincipalId filter is used, only the deny assignment name and description properties are returned. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetForResourceAsyncCollectionResultOfT(DenyAssignments client, string subscriptionId, string resourceGroupName, string resourceProviderNamespace, string parentResourcePath, string resourceType, string resourceName, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetForResourceAsyncCollectionResultOfT(DenyAssignments client, string scope, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
-                _subscriptionId = subscriptionId;
-                _resourceGroupName = resourceGroupName;
-                _resourceProviderNamespace = resourceProviderNamespace;
-                _parentResourcePath = parentResourcePath;
-                _resourceType = resourceType;
-                _resourceName = resourceName;
+                _scope = scope;
                 _filter = filter;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
@@ -177,7 +147,7 @@ namespace Azure.ResourceManager.Authorization
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetForResourceRequest(nextLink, _subscriptionId, _resourceGroupName, _resourceProviderNamespace, _parentResourcePath, _resourceType, _resourceName, _filter, _context) : _client.CreateGetForResourceRequest(_subscriptionId, _resourceGroupName, _resourceProviderNamespace, _parentResourcePath, _resourceType, _resourceName, _filter, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetForResourceRequest(nextLink, _scope, _filter, _context) : _client.CreateGetForResourceRequest(_scope, _filter, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
