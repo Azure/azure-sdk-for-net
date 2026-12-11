@@ -20,7 +20,7 @@ namespace Azure.Security.ConfidentialLedger.Tests
     /// <summary>
     /// Unit tests for the combined SDK resiliency features:
     /// archived-collection (pruning) fallback, GetLedgerEntry auto-poll while Loading,
-    /// and PostLedgerEntryOperation 406/404 polling tolerance.
+    /// and LedgerEntryPollingOperation 406/404 polling tolerance.
     /// </summary>
     public class ConfidentialLedgerPruningTests : ClientTestBase
     {
