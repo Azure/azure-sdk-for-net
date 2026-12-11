@@ -8,11 +8,9 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure.AI.Projects;
-using Azure.AI.Projects.Evaluation;
 
-namespace Azure.Core
+namespace Azure.AI.Projects.Evaluation
 {
-    /// <summary> Paged collection of Schedule items. </summary>
     internal partial class PagedProjectsSchedule : IJsonModel<PagedProjectsSchedule>
     {
         /// <summary> Initializes a new instance of <see cref="PagedProjectsSchedule"/> for deserialization. </summary>

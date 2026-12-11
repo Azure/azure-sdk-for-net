@@ -9,7 +9,6 @@ using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Azure.AI.Projects.Evaluation;
-using Azure.Core;
 
 namespace Azure.AI.Projects
 {
