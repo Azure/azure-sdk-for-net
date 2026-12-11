@@ -1,8 +1,14 @@
 {
   "dependencies": {
-    "@azure-tools/typespec-client-generator-cli": "0.33.1"
+    "@azure-tools/typespec-client-generator-cli": "0.33.1",
+    "@typespec/compiler": "^1.19.0"
   },
   "engines": {
     "node": ">=22.13.0"
+  },
+  "overrides": {
+    "@typespec/compiler": {
+      "tar": "^8.1.7"
+    }
   }
 }
