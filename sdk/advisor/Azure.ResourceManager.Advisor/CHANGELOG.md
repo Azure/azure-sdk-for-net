@@ -1,10 +1,15 @@
 # Release History
 
-## 1.0.0-beta.7 (Unreleased)
+## 1.0.0 (Unreleased)
 
 ### Features Added
 
+- First stable release, targeting the generally available service api-version `2026-10-01`.
+- Added support for listing the recommendations of a subscription.
+
 ### Breaking Changes
+
+- Operations that exist only in preview api-versions (for example assessments, assessment types, triage and tenant-level recommendation listing) are no longer part of the stable package. Use the `1.1.0-beta.x` packages to access them.
 
 ### Bugs Fixed
 

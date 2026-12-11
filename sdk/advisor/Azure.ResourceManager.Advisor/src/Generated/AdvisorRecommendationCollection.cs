@@ -6,8 +6,6 @@
 #nullable disable
 
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -22,7 +20,7 @@ namespace Azure.ResourceManager.Advisor
     /// Each <see cref="AdvisorRecommendationResource"/> in the collection will belong to the same instance of <see cref="ArmResource"/>.
     /// To get a <see cref="AdvisorRecommendationCollection"/> instance call the GetAdvisorRecommendations method from an instance of <see cref="ArmResource"/>.
     /// </summary>
-    public partial class AdvisorRecommendationCollection : ArmCollection, IEnumerable<AdvisorRecommendationResource>, IAsyncEnumerable<AdvisorRecommendationResource>
+    public partial class AdvisorRecommendationCollection : ArmCollection
     {
         private readonly ClientDiagnostics _resourceRecommendationBasesClientDiagnostics;
         private readonly ResourceRecommendationBases _resourceRecommendationBasesRestClient;
@@ -39,7 +37,13 @@ namespace Azure.ResourceManager.Advisor
         {
             TryGetApiVersion(AdvisorRecommendationResource.ResourceType, out string advisorRecommendationApiVersion);
             _resourceRecommendationBasesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Advisor", AdvisorRecommendationResource.ResourceType.Namespace, Diagnostics);
-            _resourceRecommendationBasesRestClient = new ResourceRecommendationBases(_resourceRecommendationBasesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, advisorRecommendationApiVersion ?? "2025-05-01-preview");
+            _resourceRecommendationBasesRestClient = new ResourceRecommendationBases(
+                _resourceRecommendationBasesClientDiagnostics,
+                Pipeline,
+                Diagnostics.ApplicationId,
+                Endpoint,
+                advisorRecommendationApiVersion ?? "2026-10-01",
+                resourceType => TryGetApiVersion(resourceType, out string apiVersion) ? apiVersion : null);
         }
 
         /// <summary>
@@ -55,7 +59,7 @@ namespace Azure.ResourceManager.Advisor
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-05-01-preview. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -104,7 +108,7 @@ namespace Azure.ResourceManager.Advisor
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-05-01-preview. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -141,82 +145,6 @@ namespace Azure.ResourceManager.Advisor
         }
 
         /// <summary>
-        /// Obtains cached recommendations for a subscription. The recommendations are generated or computed by invoking generateRecommendations.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /{resourceUri}/providers/Microsoft.Advisor/recommendations. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> ResourceRecommendationBases_ListByTenant. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2025-05-01-preview. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="filter"> The filter to apply to the recommendations.&lt;br&gt;Filter can be applied to properties ['ResourceId', 'ResourceGroup', 'RecommendationTypeGuid', '[Category](#category)'] with operators ['eq', 'and', 'or'].&lt;br&gt;Example:&lt;br&gt;- $filter=Category eq 'Cost' and ResourceGroup eq 'MyResourceGroup'. </param>
-        /// <param name="top"> The number of recommendations per page if a paged version of this API is being used. </param>
-        /// <param name="skipToken"> The page-continuation token to use with a paged version of this API. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="AdvisorRecommendationResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<AdvisorRecommendationResource> GetAllAsync(string filter = default, int? top = default, string skipToken = default, CancellationToken cancellationToken = default)
-        {
-            RequestContext context = new RequestContext
-            {
-                CancellationToken = cancellationToken
-            };
-            return new AsyncPageableWrapper<AdvisorRecommendationData, AdvisorRecommendationResource>(new AdvisorRecommendationDataAsyncCollectionResultOfT(
-                _resourceRecommendationBasesRestClient,
-                Id.ToString(),
-                filter,
-                top,
-                skipToken,
-                context,
-                "AdvisorRecommendationCollection.GetAll"), data => new AdvisorRecommendationResource(Client, data));
-        }
-
-        /// <summary>
-        /// Obtains cached recommendations for a subscription. The recommendations are generated or computed by invoking generateRecommendations.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /{resourceUri}/providers/Microsoft.Advisor/recommendations. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> ResourceRecommendationBases_ListByTenant. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2025-05-01-preview. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="filter"> The filter to apply to the recommendations.&lt;br&gt;Filter can be applied to properties ['ResourceId', 'ResourceGroup', 'RecommendationTypeGuid', '[Category](#category)'] with operators ['eq', 'and', 'or'].&lt;br&gt;Example:&lt;br&gt;- $filter=Category eq 'Cost' and ResourceGroup eq 'MyResourceGroup'. </param>
-        /// <param name="top"> The number of recommendations per page if a paged version of this API is being used. </param>
-        /// <param name="skipToken"> The page-continuation token to use with a paged version of this API. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="AdvisorRecommendationResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<AdvisorRecommendationResource> GetAll(string filter = default, int? top = default, string skipToken = default, CancellationToken cancellationToken = default)
-        {
-            RequestContext context = new RequestContext
-            {
-                CancellationToken = cancellationToken
-            };
-            return new PageableWrapper<AdvisorRecommendationData, AdvisorRecommendationResource>(new AdvisorRecommendationDataCollectionResultOfT(
-                _resourceRecommendationBasesRestClient,
-                Id.ToString(),
-                filter,
-                top,
-                skipToken,
-                context,
-                "AdvisorRecommendationCollection.GetAll"), data => new AdvisorRecommendationResource(Client, data));
-        }
-
-        /// <summary>
         /// Checks to see if the resource exists in azure.
         /// <list type="bullet">
         /// <item>
@@ -229,7 +157,7 @@ namespace Azure.ResourceManager.Advisor
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-05-01-preview. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -286,7 +214,7 @@ namespace Azure.ResourceManager.Advisor
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-05-01-preview. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -343,7 +271,7 @@ namespace Azure.ResourceManager.Advisor
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-05-01-preview. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -404,7 +332,7 @@ namespace Azure.ResourceManager.Advisor
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-05-01-preview. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -450,22 +378,6 @@ namespace Azure.ResourceManager.Advisor
                 scope.Failed(e);
                 throw;
             }
-        }
-
-        IEnumerator<AdvisorRecommendationResource> IEnumerable<AdvisorRecommendationResource>.GetEnumerator()
-        {
-            return GetAll().GetEnumerator();
-        }
-
-        IEnumerator IEnumerable.GetEnumerator()
-        {
-            return GetAll().GetEnumerator();
-        }
-
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        IAsyncEnumerator<AdvisorRecommendationResource> IAsyncEnumerable<AdvisorRecommendationResource>.GetAsyncEnumerator(CancellationToken cancellationToken)
-        {
-            return GetAllAsync(cancellationToken: cancellationToken).GetAsyncEnumerator(cancellationToken);
         }
     }
 }

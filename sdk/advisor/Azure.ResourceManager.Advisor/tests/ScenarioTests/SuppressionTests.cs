@@ -24,8 +24,7 @@ namespace Azure.ResourceManager.Advisor.Tests
         public async Task SuppressionsTest()
         {
             // get recommendations, we should get a non-empty list
-            var collection = Client.GetAdvisorRecommendations(DefaultSubscription.Id);
-            var recs = await collection.GetAllAsync().ToEnumerableAsync();
+            var recs = await DefaultSubscription.GetAdvisorRecommendationsAsync().ToEnumerableAsync();
             Assert.GreaterOrEqual(recs.Count, 1);
 
             AdvisorRecommendationResource recommendation = null;
@@ -51,6 +50,7 @@ namespace Azure.ResourceManager.Advisor.Tests
             Assert.NotNull(recommendation);
 
             // we should be able to fetch the recommendation by name
+            var collection = Client.GetAdvisorRecommendations(DefaultSubscription.Id);
             var output = (await collection.GetAsync(recommendation.Data.Name)).Value;
             Assert.AreEqual(recommendation.Id, output.Id);
             Assert.AreEqual(recommendation.Data.Name, output.Data.Name);

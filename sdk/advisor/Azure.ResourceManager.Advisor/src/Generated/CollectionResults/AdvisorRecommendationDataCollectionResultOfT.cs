@@ -17,7 +17,7 @@ namespace Azure.ResourceManager.Advisor
     internal partial class AdvisorRecommendationDataCollectionResultOfT : Pageable<AdvisorRecommendationData>
     {
         private readonly ResourceRecommendationBases _client;
-        private readonly string _resourceUri;
+        private readonly Guid _subscriptionId;
         private readonly string _filter;
         private readonly int? _top;
         private readonly string _skipToken;
@@ -26,16 +26,25 @@ namespace Azure.ResourceManager.Advisor
 
         /// <summary> Initializes a new instance of AdvisorRecommendationDataCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
         /// <param name="client"> The ResourceRecommendationBases client used to send requests. </param>
-        /// <param name="resourceUri"> The fully qualified Azure Resource manager identifier of the resource. </param>
-        /// <param name="filter"> The filter to apply to the recommendations.&lt;br&gt;Filter can be applied to properties ['ResourceId', 'ResourceGroup', 'RecommendationTypeGuid', '[Category](#category)'] with operators ['eq', 'and', 'or'].&lt;br&gt;Example:&lt;br&gt;- $filter=Category eq 'Cost' and ResourceGroup eq 'MyResourceGroup'. </param>
+        /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
+        /// <param name="filter">
+        /// The filter to apply to the recommendations.&lt;br&gt;Filter can be applied to properties ['ResourceId', 'ResourceGroup', 'RecommendationTypeGuid', '[Category](#category)', 'SubCategory', 'RetirementDate', '[RecommendationStatus](#recommendationStatus)'] with operators ['eq', 'and', 'or', 'lt', 'gt', 'le', 'ge']&lt;br&gt;.
+        /// &lt;br&gt;The filter can also be applied to property ['trackingIds'], which uses the collection syntax `trackingIds/any(t: t eq '&lt;trackingId&gt;')`.&lt;br&gt;
+        /// &lt;br&gt;<b>Note:</b> `Control` is a legacy filter property and will be deprecated in the future. Please use `SubCategory` for filtering recommendation subcategory.&lt;br&gt;
+        /// &lt;br&gt;<b>Note:</b> `RecommendationStatus` filter is available from API Version 2026-02-01-preview and onwards.&lt;br&gt;
+        /// &lt;br&gt;<b>Note:</b> Each `trackingIds/any(...)` predicate matches a single tracking ID; supplying multiple values inside one predicate is not supported. To match several tracking IDs, combine predicates with `or`. `trackingIds` can also be combined with the other supported filter properties using `and`.&lt;br&gt;
+        /// &lt;br&gt;<b>Note:</b> A tracking ID is an Azure Service Health tracking ID, for example 'VN1S-1V8'. It is not a GUID and is not the same value as `RecommendationTypeGuid`. A single tracking ID can map to more than one recommendation type, so a result set filtered by `trackingIds` is not guaranteed to contain a single `RecommendationTypeGuid`. `trackingIds` is a filter-only property and is not returned on the recommendation resource; use the recommendation metadata API to resolve a tracking ID to the recommendation types that carry it.&lt;br&gt;
+        /// &lt;br&gt;Valid options for SubCategory:&lt;br&gt;['BusinessContinuity', 'DisasterRecovery', 'HighAvailability', 'MonitoringAndAlerting', 'Other', 'Personalized', 'PrioritizedRecommendations', 'Scalability', 'ServiceUpgradeAndRetirement', 'Validation']&lt;br&gt;
+        /// &lt;br&gt;Example:&lt;br&gt;- $filter=Category eq 'Cost' and ResourceGroup eq 'MyResourceGroup'&lt;br&gt;-$filter=SubCategory eq 'ServiceUpgradeAndRetirement' and RetirementDate ge '2024-01-01' and RetirementDate le '2028-01-01'. Filter can be applied on trackingIds as well.&lt;br&gt;- $filter=trackingIds/any(t: t eq 'VN1S-1V8')&lt;br&gt;- $filter=ResourceId eq '/subscriptions/{subscriptionId}/resourceGroups/MyResourceGroup/providers/Microsoft.Storage/storageAccounts/mystorage' and trackingIds/any(t: t eq 'VN1S-1V8')&lt;br&gt;- $filter=trackingIds/any(t: t eq 'VN1S-1V8') or trackingIds/any(t: t eq '6TH2-BV8')
+        /// </param>
         /// <param name="top"> The number of recommendations per page if a paged version of this API is being used. </param>
         /// <param name="skipToken"> The page-continuation token to use with a paged version of this API. </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
         /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-        public AdvisorRecommendationDataCollectionResultOfT(ResourceRecommendationBases client, string resourceUri, string filter, int? top, string skipToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+        public AdvisorRecommendationDataCollectionResultOfT(ResourceRecommendationBases client, Guid subscriptionId, string filter, int? top, string skipToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
         {
             _client = client;
-            _resourceUri = resourceUri;
+            _subscriptionId = subscriptionId;
             _filter = filter;
             _top = top;
             _skipToken = skipToken;
@@ -72,7 +81,7 @@ namespace Azure.ResourceManager.Advisor
         /// <param name="nextLink"> The next link to use for the next page of results. </param>
         private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
         {
-            HttpMessage message = nextLink != null ? _client.CreateNextGetByTenantRequest(nextLink, _resourceUri, _filter, _top, _skipToken, _context) : _client.CreateGetByTenantRequest(_resourceUri, _filter, _top, _skipToken, _context);
+            HttpMessage message = nextLink != null ? _client.CreateNextGetAllRequest(nextLink, _subscriptionId, _filter, _top, _skipToken, _context) : _client.CreateGetAllRequest(_subscriptionId, _filter, _top, _skipToken, _context);
             using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
             scope.Start();
             try

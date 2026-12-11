@@ -51,7 +51,7 @@ namespace Azure.ResourceManager.Advisor
         {
             TryGetApiVersion(ResourceType, out string advisorScoreEntityApiVersion);
             _advisorScoreEntitiesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Advisor", ResourceType.Namespace, Diagnostics);
-            _advisorScoreEntitiesRestClient = new AdvisorScoreEntities(_advisorScoreEntitiesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, advisorScoreEntityApiVersion ?? "2025-05-01-preview");
+            _advisorScoreEntitiesRestClient = new AdvisorScoreEntities(_advisorScoreEntitiesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, advisorScoreEntityApiVersion ?? "2026-10-01");
             ValidateResourceId(id);
         }
 
@@ -103,7 +103,7 @@ namespace Azure.ResourceManager.Advisor
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-05-01-preview. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -151,7 +151,7 @@ namespace Azure.ResourceManager.Advisor
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-05-01-preview. </description>
+        /// <description> 2026-10-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>

@@ -15,9 +15,6 @@ namespace Azure.ResourceManager.Advisor
     /// Context class which will be filled in by the System.ClientModel.SourceGeneration.
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
-    [ModelReaderWriterBuildable(typeof(AdvisorAssessmentData))]
-    [ModelReaderWriterBuildable(typeof(AdvisorAssessmentResource))]
-    [ModelReaderWriterBuildable(typeof(AdvisorAssessmentType))]
     [ModelReaderWriterBuildable(typeof(AdvisorConfigurationData))]
     [ModelReaderWriterBuildable(typeof(AdvisorDigestConfiguration))]
     [ModelReaderWriterBuildable(typeof(AdvisorMetadataEntityData))]
@@ -25,7 +22,6 @@ namespace Azure.ResourceManager.Advisor
     [ModelReaderWriterBuildable(typeof(AdvisorPredictionContent))]
     [ModelReaderWriterBuildable(typeof(AdvisorPredictionResult))]
     [ModelReaderWriterBuildable(typeof(AdvisorRecommendationData))]
-    [ModelReaderWriterBuildable(typeof(AdvisorRecommendationPatch))]
     [ModelReaderWriterBuildable(typeof(AdvisorRecommendationResource))]
     [ModelReaderWriterBuildable(typeof(AdvisorResiliencyReviewData))]
     [ModelReaderWriterBuildable(typeof(AdvisorResiliencyReviewResource))]
@@ -35,19 +31,14 @@ namespace Azure.ResourceManager.Advisor
     [ModelReaderWriterBuildable(typeof(AdvisorSuppressionContractData))]
     [ModelReaderWriterBuildable(typeof(AdvisorSuppressionContractResource))]
     [ModelReaderWriterBuildable(typeof(AdvisorTimeSeriesEntity))]
-    [ModelReaderWriterBuildable(typeof(AdvisorTriageData))]
-    [ModelReaderWriterBuildable(typeof(AdvisorTriageRecommendationData))]
-    [ModelReaderWriterBuildable(typeof(AdvisorTriageRecommendationResource))]
-    [ModelReaderWriterBuildable(typeof(AdvisorTriageResource))]
-    [ModelReaderWriterBuildable(typeof(AdvisorWorkload))]
     [ModelReaderWriterBuildable(typeof(MetadataSupportedValueDetail))]
-    [ModelReaderWriterBuildable(typeof(RecommendationRejectContent))]
+    [ModelReaderWriterBuildable(typeof(RecommendationPatchPayload))]
     [ModelReaderWriterBuildable(typeof(RecommendationResourceMetadata))]
     [ModelReaderWriterBuildable(typeof(RecommendationResourceWorkload))]
     [ModelReaderWriterBuildable(typeof(RecommendationReview))]
     [ModelReaderWriterBuildable(typeof(RecommendationShortDescription))]
+    [ModelReaderWriterBuildable(typeof(RecommendationStatePropertiesPayload))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
-    [ModelReaderWriterBuildable(typeof(TrackedRecommendationProperties))]
     public partial class AzureResourceManagerAdvisorContext : ModelReaderWriterContext
     {
     }

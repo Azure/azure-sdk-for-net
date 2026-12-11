@@ -9,56 +9,67 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
+using Azure.Core;
 using Azure.ResourceManager.Advisor;
 
 namespace Azure.ResourceManager.Advisor.Models
 {
-    /// <summary> The AdvisorRecommendationPatchProperties. </summary>
-    internal partial class AdvisorRecommendationPatchProperties : IJsonModel<AdvisorRecommendationPatchProperties>
+    /// <summary> The recommendation patch payload. </summary>
+    public partial class RecommendationPatchPayload : IJsonModel<RecommendationPatchPayload>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual AdvisorRecommendationPatchProperties PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual RecommendationPatchPayload PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AdvisorRecommendationPatchProperties>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<RecommendationPatchPayload>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeAdvisorRecommendationPatchProperties(document.RootElement, options);
+                        return DeserializeRecommendationPatchPayload(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(AdvisorRecommendationPatchProperties)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(RecommendationPatchPayload)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AdvisorRecommendationPatchProperties>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<RecommendationPatchPayload>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerAdvisorContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(AdvisorRecommendationPatchProperties)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(RecommendationPatchPayload)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<AdvisorRecommendationPatchProperties>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<RecommendationPatchPayload>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AdvisorRecommendationPatchProperties IPersistableModel<AdvisorRecommendationPatchProperties>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        RecommendationPatchPayload IPersistableModel<RecommendationPatchPayload>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<AdvisorRecommendationPatchProperties>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<RecommendationPatchPayload>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+
+        /// <param name="recommendationPatchPayload"> The <see cref="RecommendationPatchPayload"/> to serialize into <see cref="RequestContent"/>. </param>
+        internal static RequestContent ToRequestContent(RecommendationPatchPayload recommendationPatchPayload)
+        {
+            if (recommendationPatchPayload == null)
+            {
+                return null;
+            }
+            return RequestContent.Create(recommendationPatchPayload, ModelSerializationExtensions.WireOptions);
+        }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<AdvisorRecommendationPatchProperties>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<RecommendationPatchPayload>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -69,15 +80,15 @@ namespace Azure.ResourceManager.Advisor.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AdvisorRecommendationPatchProperties>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<RecommendationPatchPayload>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(AdvisorRecommendationPatchProperties)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(RecommendationPatchPayload)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(TrackedProperties))
+            if (Optional.IsDefined(Properties))
             {
-                writer.WritePropertyName("trackedProperties"u8);
-                writer.WriteObjectValue(TrackedProperties, options);
+                writer.WritePropertyName("properties"u8);
+                writer.WriteObjectValue(Properties, options);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -98,40 +109,40 @@ namespace Azure.ResourceManager.Advisor.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AdvisorRecommendationPatchProperties IJsonModel<AdvisorRecommendationPatchProperties>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        RecommendationPatchPayload IJsonModel<RecommendationPatchPayload>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual AdvisorRecommendationPatchProperties JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual RecommendationPatchPayload JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AdvisorRecommendationPatchProperties>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<RecommendationPatchPayload>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(AdvisorRecommendationPatchProperties)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(RecommendationPatchPayload)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeAdvisorRecommendationPatchProperties(document.RootElement, options);
+            return DeserializeRecommendationPatchPayload(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static AdvisorRecommendationPatchProperties DeserializeAdvisorRecommendationPatchProperties(JsonElement element, ModelReaderWriterOptions options)
+        internal static RecommendationPatchPayload DeserializeRecommendationPatchPayload(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
-            TrackedRecommendationProperties trackedProperties = default;
+            RecommendationStatePropertiesPayload properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
-                if (prop.NameEquals("trackedProperties"u8))
+                if (prop.NameEquals("properties"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
                     {
                         continue;
                     }
-                    trackedProperties = TrackedRecommendationProperties.DeserializeTrackedRecommendationProperties(prop.Value, options);
+                    properties = RecommendationStatePropertiesPayload.DeserializeRecommendationStatePropertiesPayload(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -139,7 +150,7 @@ namespace Azure.ResourceManager.Advisor.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AdvisorRecommendationPatchProperties(trackedProperties, additionalBinaryDataProperties);
+            return new RecommendationPatchPayload(properties, additionalBinaryDataProperties);
         }
     }
 }

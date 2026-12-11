@@ -7,6 +7,7 @@ using System;
 using System.Threading.Tasks;
 using Azure.Core;
 using Azure.Identity;
+using Azure.ResourceManager.Resources;
 using NUnit.Framework;
 
 namespace Azure.ResourceManager.Advisor.Samples
@@ -52,14 +53,13 @@ namespace Azure.ResourceManager.Advisor.Samples
             // authenticate your client
             ArmClient client = new ArmClient(cred);
 
-            // get the collection of this AdvisorRecommendationResource
+            // get the subscription
             string subscriptionId = "subscriptionId";
-            string scope = $"/subscriptions/{subscriptionId}";
-            AdvisorRecommendationCollection collection = client.GetAdvisorRecommendations(new ResourceIdentifier(scope));
+            SubscriptionResource subscription = client.GetSubscriptionResource(SubscriptionResource.CreateResourceIdentifier(subscriptionId));
 
             // invoke the operation and iterate over the result
             int? top = 10;
-            await foreach (AdvisorRecommendationResource item in collection.GetAllAsync(top: top))
+            await foreach (AdvisorRecommendationResource item in subscription.GetAdvisorRecommendationsAsync(top: top))
             {
                 // the variable item is a resource, you could call other operations on this instance as well
                 // but just for demo, we get its data from this resource instance

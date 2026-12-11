@@ -93,12 +93,18 @@ namespace Azure.ResourceManager.Advisor.Models
         /// <param name="impact"> The business impact of the recommendation. </param>
         /// <param name="impactedField"> The resource type identified by Advisor. </param>
         /// <param name="impactedValue"> The resource identified by Advisor. </param>
-        /// <param name="lastUpdatedOn"> The most recent time that Advisor checked the validity of the recommendation. </param>
+        /// <param name="recommendationStatus"> The state of the Recommendation. </param>
+        /// <param name="completionType"> The type of recommendation completion, which is either MarkedByUser or SystemVerified. </param>
+        /// <param name="recommendationDismissReason"> The reason the Recommendation was dismissed. </param>
+        /// <param name="postponedUntilOn"> The time the Recommendation was postponed until. </param>
+        /// <param name="lastRefreshed"> The most recent time Advisor evaluated the recommendation for validity (re-ingested). </param>
+        /// <param name="lastUpdatedOn"> The most recent time the recommendation state changed (manual or automated). </param>
+        /// <param name="createdOn"> The created time of the recommendation. </param>
         /// <param name="metadata"> The recommendation metadata. </param>
         /// <param name="recommendationTypeId"> The recommendation-type GUID. </param>
         /// <param name="risk"> The potential risk of not implementing the recommendation. </param>
         /// <param name="shortDescription"> A summary of the recommendation. </param>
-        /// <param name="suppressionIds"> The list of snoozed and dismissed rules for the recommendation. </param>
+        /// <param name="suppressionId"> The single snoozed or dismissed rule for the recommendation. </param>
         /// <param name="extendedProperties"> Extended properties. </param>
         /// <param name="resourceMetadata"> Metadata of resource that was assessed. </param>
         /// <param name="description"> The detailed description of recommendation. </param>
@@ -108,32 +114,37 @@ namespace Azure.ResourceManager.Advisor.Models
         /// <param name="actions"> The list of recommended actions to implement recommendation. </param>
         /// <param name="remediation"> The automated way to apply recommendation. </param>
         /// <param name="exposedMetadataProperties"> The recommendation metadata properties exposed to customer to provide additional information. </param>
-        /// <param name="isTracked"> If the Recommendation has Tracking enabled. </param>
-        /// <param name="trackedProperties"> The properties of a tracked recommendation. </param>
         /// <param name="review"> The Review that this Recommendation belongs to. </param>
         /// <param name="resourceWorkload"> The Workload that this Resource belongs to. </param>
         /// <param name="sourceSystem"> The Source System that this Recommendation originated from. </param>
         /// <param name="notes"> Additional notes for the Recommendation. </param>
+        /// <param name="trackedPriority"> The Priority of the Recommendation. </param>
         /// <returns> A new <see cref="Advisor.AdvisorRecommendationData"/> instance for mocking. </returns>
-        public static AdvisorRecommendationData AdvisorRecommendationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, RecommendationCategory? category = default, RecommendationControlType? control = default, RecommendationBusinessImpact? impact = default, string impactedField = default, string impactedValue = default, DateTimeOffset? lastUpdatedOn = default, IDictionary<string, BinaryData> metadata = default, string recommendationTypeId = default, RecommendationRisk? risk = default, RecommendationShortDescription shortDescription = default, IEnumerable<Guid> suppressionIds = default, IDictionary<string, string> extendedProperties = default, RecommendationResourceMetadata resourceMetadata = default, string description = default, string label = default, string learnMoreLink = default, string potentialBenefits = default, IEnumerable<IDictionary<string, BinaryData>> actions = default, IDictionary<string, BinaryData> remediation = default, IDictionary<string, BinaryData> exposedMetadataProperties = default, bool? isTracked = default, TrackedRecommendationProperties trackedProperties = default, RecommendationReview review = default, RecommendationResourceWorkload resourceWorkload = default, string sourceSystem = default, string notes = default)
+        public static AdvisorRecommendationData AdvisorRecommendationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, RecommendationCategory? category = default, RecommendationControlType? control = default, RecommendationBusinessImpact? impact = default, string impactedField = default, string impactedValue = default, RecommendationStatus? recommendationStatus = default, string completionType = default, RecommendationDismissReason? recommendationDismissReason = default, DateTimeOffset? postponedUntilOn = default, DateTimeOffset? lastRefreshed = default, DateTimeOffset? lastUpdatedOn = default, DateTimeOffset? createdOn = default, IDictionary<string, BinaryData> metadata = default, string recommendationTypeId = default, RecommendationRisk? risk = default, RecommendationShortDescription shortDescription = default, string suppressionId = default, IDictionary<string, string> extendedProperties = default, RecommendationResourceMetadata resourceMetadata = default, string description = default, string label = default, string learnMoreLink = default, string potentialBenefits = default, IEnumerable<IDictionary<string, BinaryData>> actions = default, IDictionary<string, BinaryData> remediation = default, IDictionary<string, BinaryData> exposedMetadataProperties = default, RecommendationReview review = default, RecommendationResourceWorkload resourceWorkload = default, string sourceSystem = default, string notes = default, RecommendationPriority? trackedPriority = default)
         {
             return new AdvisorRecommendationData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                category is null && control is null && impact is null && impactedField is null && impactedValue is null && lastUpdatedOn is null && metadata is null && recommendationTypeId is null && risk is null && shortDescription is null && suppressionIds is null && extendedProperties is null && resourceMetadata is null && description is null && label is null && learnMoreLink is null && potentialBenefits is null && actions is null && remediation is null && exposedMetadataProperties is null && isTracked is null && trackedProperties is null && review is null && resourceWorkload is null && sourceSystem is null && notes is null ? default : new AdvisorRecommendationProperties(
+                category is null && control is null && impact is null && impactedField is null && impactedValue is null && recommendationStatus is null && completionType is null && recommendationDismissReason is null && postponedUntilOn is null && lastRefreshed is null && lastUpdatedOn is null && createdOn is null && metadata is null && recommendationTypeId is null && risk is null && shortDescription is null && suppressionId is null && extendedProperties is null && resourceMetadata is null && description is null && label is null && learnMoreLink is null && potentialBenefits is null && actions is null && remediation is null && exposedMetadataProperties is null && trackedPriority is null && review is null && resourceWorkload is null && sourceSystem is null && notes is null ? default : new AdvisorRecommendationProperties(
                     category,
                     control,
                     impact,
                     impactedField,
                     impactedValue,
+                    recommendationStatus,
+                    completionType,
+                    recommendationDismissReason,
+                    postponedUntilOn,
+                    lastRefreshed,
                     lastUpdatedOn,
+                    createdOn,
                     metadata ?? new ChangeTrackingDictionary<string, BinaryData>(),
                     recommendationTypeId,
                     risk,
                     shortDescription,
-                    (suppressionIds ?? new ChangeTrackingList<Guid>()).ToList(),
+                    suppressionId,
                     extendedProperties ?? new ChangeTrackingDictionary<string, string>(),
                     resourceMetadata,
                     description,
@@ -143,8 +154,7 @@ namespace Azure.ResourceManager.Advisor.Models
                     (actions ?? new ChangeTrackingList<IDictionary<string, BinaryData>>()).ToList(),
                     remediation ?? new ChangeTrackingDictionary<string, BinaryData>(),
                     exposedMetadataProperties ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                    isTracked,
-                    trackedProperties,
+                    trackedPriority is null ? default : new TrackedRecommendationProperties(trackedPriority, default),
                     review,
                     resourceWorkload,
                     sourceSystem,
@@ -173,17 +183,6 @@ namespace Azure.ResourceManager.Advisor.Models
                 default);
         }
 
-        /// <summary> The tracked properties of a Recommendation. </summary>
-        /// <param name="state"> The state of the Recommendation. </param>
-        /// <param name="postponedUntil"> The time the Recommendation was postponed until. </param>
-        /// <param name="reason"> The reason the state of the Recommendation was changed. </param>
-        /// <param name="priority"> The Priority of the Recommendation. </param>
-        /// <returns> A new <see cref="Models.TrackedRecommendationProperties"/> instance for mocking. </returns>
-        public static TrackedRecommendationProperties TrackedRecommendationProperties(RecommendationState? state = default, DateTimeOffset? postponedUntil = default, RecommendationStateChangeReason? reason = default, RecommendationPriority? priority = default)
-        {
-            return new TrackedRecommendationProperties(state, postponedUntil, reason, priority, default);
-        }
-
         /// <summary> The Review that this Recommendation belongs to. </summary>
         /// <param name="id"> The ARM Resource Id of the Review. </param>
         /// <param name="name"> The Name of the Review. </param>
@@ -202,11 +201,22 @@ namespace Azure.ResourceManager.Advisor.Models
             return new RecommendationResourceWorkload(id, name, default);
         }
 
-        /// <param name="advisorRecommendationPatchTrackedProperties"> The tracked properties of a Recommendation. </param>
-        /// <returns> A new <see cref="Models.AdvisorRecommendationPatch"/> instance for mocking. </returns>
-        public static AdvisorRecommendationPatch AdvisorRecommendationPatch(TrackedRecommendationProperties advisorRecommendationPatchTrackedProperties = default)
+        /// <summary> The recommendation patch payload. </summary>
+        /// <param name="properties"> The properties for recommendation patch payload. </param>
+        /// <returns> A new <see cref="Models.RecommendationPatchPayload"/> instance for mocking. </returns>
+        public static RecommendationPatchPayload RecommendationPatchPayload(RecommendationStatePropertiesPayload properties = default)
         {
-            return new AdvisorRecommendationPatch(advisorRecommendationPatchTrackedProperties is null ? default : new AdvisorRecommendationPatchProperties(advisorRecommendationPatchTrackedProperties, default), default);
+            return new RecommendationPatchPayload(properties, default);
+        }
+
+        /// <summary> Properties for recommendation state patch payload. </summary>
+        /// <param name="recommendationStatus"> The state of the recommendation. </param>
+        /// <param name="recommendationDismissReason"> The reason the state of the Recommendation was changed. </param>
+        /// <param name="postponedUntilOn"> The time the Recommendation was postponed until. </param>
+        /// <returns> A new <see cref="Models.RecommendationStatePropertiesPayload"/> instance for mocking. </returns>
+        public static RecommendationStatePropertiesPayload RecommendationStatePropertiesPayload(RecommendationStatus? recommendationStatus = default, RecommendationDismissReason? recommendationDismissReason = default, DateTimeOffset? postponedUntilOn = default)
+        {
+            return new RecommendationStatePropertiesPayload(recommendationStatus, recommendationDismissReason, postponedUntilOn, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -281,43 +291,6 @@ namespace Azure.ResourceManager.Advisor.Models
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="workloadId"> Workload Id. </param>
-        /// <param name="workloadName"> Workload Name. </param>
-        /// <param name="assessmentId"> Assessment Id. </param>
-        /// <param name="description"> Assessment Type Description. </param>
-        /// <param name="typeId"> Assessment Type Id. </param>
-        /// <param name="type"> Assessment Type. </param>
-        /// <param name="score"> Assessment Score. </param>
-        /// <param name="state"> Assessment State. </param>
-        /// <param name="typeVersion"> Assessment Type Version. </param>
-        /// <param name="locale"> Assessment Type Locale. </param>
-        /// <returns> A new <see cref="Advisor.AdvisorAssessmentData"/> instance for mocking. </returns>
-        public static AdvisorAssessmentData AdvisorAssessmentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string workloadId = default, string workloadName = default, string assessmentId = default, string description = default, string typeId = default, string @type = default, int? score = default, string state = default, string typeVersion = default, string locale = default)
-        {
-            return new AdvisorAssessmentData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                workloadId is null && workloadName is null && assessmentId is null && description is null && typeId is null && @type is null && score is null && state is null && typeVersion is null && locale is null ? default : new AdvisorAssessmentProperties(
-                    workloadId,
-                    workloadName,
-                    assessmentId,
-                    description,
-                    typeId,
-                    @type,
-                    score,
-                    state,
-                    typeVersion,
-                    locale,
-                    default),
-                default);
-        }
-
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="reviewName"> Review name. </param>
         /// <param name="workloadName"> Workload Name. </param>
         /// <param name="reviewStatus"> Review status. </param>
@@ -339,82 +312,6 @@ namespace Azure.ResourceManager.Advisor.Models
                     recommendationsCount,
                     publishedOn,
                     updatedOn,
-                    default),
-                default);
-        }
-
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="reviewId"> Review id. </param>
-        /// <param name="title"> Recommendation label. </param>
-        /// <param name="priority"> Recommendation priority. </param>
-        /// <param name="appliesToSubscriptions"> List of subscription ids. </param>
-        /// <param name="recommendationStatus"> Recommendation status. </param>
-        /// <param name="updatedOn"> Recommendation potential benefit. </param>
-        /// <param name="rejectReason"> Recommendation rejection reason. </param>
-        /// <param name="potentialBenefits"> Recommendation potential benefit. </param>
-        /// <param name="description"> Recommendation description. </param>
-        /// <param name="notes"> Recommendation notes. </param>
-        /// <returns> A new <see cref="Advisor.AdvisorTriageRecommendationData"/> instance for mocking. </returns>
-        public static AdvisorTriageRecommendationData AdvisorTriageRecommendationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string reviewId = default, string title = default, RecommendationPriorityName? priority = default, IEnumerable<string> appliesToSubscriptions = default, RecommendationStatusName? recommendationStatus = default, DateTimeOffset? updatedOn = default, string rejectReason = default, string potentialBenefits = default, string description = default, string notes = default)
-        {
-            return new AdvisorTriageRecommendationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                reviewId is null && title is null && priority is null && appliesToSubscriptions is null && recommendationStatus is null && updatedOn is null && rejectReason is null && potentialBenefits is null && description is null && notes is null ? default : new AdvisorTriageRecommendationProperties(
-                    reviewId,
-                    title,
-                    priority,
-                    (appliesToSubscriptions ?? new ChangeTrackingList<string>()).ToList(),
-                    recommendationStatus,
-                    updatedOn,
-                    rejectReason,
-                    potentialBenefits,
-                    description,
-                    notes,
-                    default),
-                default);
-        }
-
-        /// <summary> Recommendation reject body. </summary>
-        /// <param name="reasonForRejection"> Reason for rejecting recommendation. </param>
-        /// <returns> A new <see cref="Models.RecommendationRejectContent"/> instance for mocking. </returns>
-        public static RecommendationRejectContent RecommendationRejectContent(RejectingRecommendationReason? reasonForRejection = default)
-        {
-            return new RecommendationRejectContent(reasonForRejection, default);
-        }
-
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="reviewId"> Unique identifier for the review resource this triageResource belongs to. </param>
-        /// <param name="recommendationId"> Unique identifier for the recommendation resource this triageResource belongs to. </param>
-        /// <param name="subscriptionId"> Unique identifier for the subscription resource this triageResource belongs to. </param>
-        /// <param name="resourceGroup"> Name of the resource group this triageResource belongs to. </param>
-        /// <param name="triageResourceType"> Type of resource this triageResource corresponds to e.g. "Cosmos DB". </param>
-        /// <param name="resourceId"> Full Azure resource id path of the resource this triageResource corresponds to. </param>
-        /// <param name="resourceName"> Name of the resource this triageResource corresponds to. </param>
-        /// <returns> A new <see cref="Advisor.AdvisorTriageData"/> instance for mocking. </returns>
-        public static AdvisorTriageData AdvisorTriageData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string reviewId = default, string recommendationId = default, string subscriptionId = default, string resourceGroup = default, string triageResourceType = default, ResourceIdentifier resourceId = default, string resourceName = default)
-        {
-            return new AdvisorTriageData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                reviewId is null && recommendationId is null && subscriptionId is null && resourceGroup is null && triageResourceType is null && resourceId is null && resourceName is null ? default : new AdvisorTriageProperties(
-                    reviewId,
-                    recommendationId,
-                    subscriptionId,
-                    resourceGroup,
-                    triageResourceType,
-                    resourceId,
-                    resourceName,
                     default),
                 default);
         }
@@ -459,35 +356,6 @@ namespace Azure.ResourceManager.Advisor.Models
                 language,
                 state,
                 default);
-        }
-
-        /// <summary> The Advisor assessment type result data structure. </summary>
-        /// <param name="id"> Assessment Type Id. </param>
-        /// <param name="title"> Assessment Type Title. </param>
-        /// <param name="description"> Assessment Type Description. </param>
-        /// <param name="locale"> Assessment Type Locale. </param>
-        /// <param name="version"> Assessment Type Version. </param>
-        /// <returns> A new <see cref="Models.AdvisorAssessmentType"/> instance for mocking. </returns>
-        public static AdvisorAssessmentType AdvisorAssessmentType(string id = default, string title = default, string description = default, string locale = default, string version = default)
-        {
-            return new AdvisorAssessmentType(
-                id,
-                title,
-                description,
-                locale,
-                version,
-                default);
-        }
-
-        /// <summary> The Workload result data structure. </summary>
-        /// <param name="id"> Workload Id. </param>
-        /// <param name="name"> Workload Name. </param>
-        /// <param name="subscriptionId"> Subscription Id. </param>
-        /// <param name="subscriptionName"> Subscription Name. </param>
-        /// <returns> A new <see cref="Models.AdvisorWorkload"/> instance for mocking. </returns>
-        public static AdvisorWorkload AdvisorWorkload(string id = default, string name = default, string subscriptionId = default, string subscriptionName = default)
-        {
-            return new AdvisorWorkload(id, name, subscriptionId, subscriptionName, default);
         }
     }
 }

@@ -85,12 +85,66 @@ namespace Azure.ResourceManager.Advisor
             }
         }
 
-        /// <summary> The most recent time that Advisor checked the validity of the recommendation. </summary>
+        /// <summary> The state of the Recommendation. </summary>
+        public RecommendationStatus? RecommendationStatus
+        {
+            get
+            {
+                return Properties is null ? default : Properties.RecommendationStatus;
+            }
+        }
+
+        /// <summary> The type of recommendation completion, which is either MarkedByUser or SystemVerified. </summary>
+        public string CompletionType
+        {
+            get
+            {
+                return Properties is null ? default : Properties.CompletionType;
+            }
+        }
+
+        /// <summary> The reason the Recommendation was dismissed. </summary>
+        public RecommendationDismissReason? RecommendationDismissReason
+        {
+            get
+            {
+                return Properties is null ? default : Properties.RecommendationDismissReason;
+            }
+        }
+
+        /// <summary> The time the Recommendation was postponed until. </summary>
+        public DateTimeOffset? PostponedUntilOn
+        {
+            get
+            {
+                return Properties is null ? default : Properties.PostponedUntilOn;
+            }
+        }
+
+        /// <summary> The most recent time Advisor evaluated the recommendation for validity (re-ingested). </summary>
+        public DateTimeOffset? LastRefreshed
+        {
+            get
+            {
+                return Properties is null ? default : Properties.LastRefreshed;
+            }
+        }
+
+        /// <summary> The most recent time the recommendation state changed (manual or automated). </summary>
         public DateTimeOffset? LastUpdatedOn
         {
             get
             {
                 return Properties is null ? default : Properties.LastUpdatedOn;
+            }
+        }
+
+        /// <summary> The created time of the recommendation. </summary>
+        public DateTimeOffset? CreatedOn
+        {
+            get
+            {
+                return Properties is null ? default : Properties.CreatedOn;
             }
         }
 
@@ -130,12 +184,12 @@ namespace Azure.ResourceManager.Advisor
             }
         }
 
-        /// <summary> The list of snoozed and dismissed rules for the recommendation. </summary>
-        public IList<Guid> SuppressionIds
+        /// <summary> The single snoozed or dismissed rule for the recommendation. </summary>
+        public string SuppressionId
         {
             get
             {
-                return Properties is null ? default : Properties.SuppressionIds;
+                return Properties is null ? default : Properties.SuppressionId;
             }
         }
 
@@ -220,24 +274,6 @@ namespace Azure.ResourceManager.Advisor
             }
         }
 
-        /// <summary> If the Recommendation has Tracking enabled. </summary>
-        public bool? IsTracked
-        {
-            get
-            {
-                return Properties is null ? default : Properties.IsTracked;
-            }
-        }
-
-        /// <summary> The properties of a tracked recommendation. </summary>
-        public TrackedRecommendationProperties TrackedProperties
-        {
-            get
-            {
-                return Properties is null ? default : Properties.TrackedProperties;
-            }
-        }
-
         /// <summary> The Review that this Recommendation belongs to. </summary>
         public RecommendationReview Review
         {
@@ -271,6 +307,15 @@ namespace Azure.ResourceManager.Advisor
             get
             {
                 return Properties is null ? default : Properties.Notes;
+            }
+        }
+
+        /// <summary> The Priority of the Recommendation. </summary>
+        public RecommendationPriority? TrackedPriority
+        {
+            get
+            {
+                return Properties is null ? default : Properties.TrackedPriority;
             }
         }
     }
