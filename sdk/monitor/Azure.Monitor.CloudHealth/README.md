@@ -327,4 +327,4 @@ For more detailed instructions on how to enable logs, see [Azure SDK for .NET lo
 
 If you'd like to contribute to this library, please read the [contributing guide](https://github.com/Azure/azure-sdk-for-net/blob/main/CONTRIBUTING.md) to learn more about how to build and test the code.
 
-For package-specific live test instructions, see [Testing](CONTRIBUTING.md#testing).
+For package-specific live test instructions, see [Testing](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/monitor/Azure.Monitor.CloudHealth/CONTRIBUTING.md#testing).
