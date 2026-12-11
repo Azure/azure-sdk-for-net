@@ -521,7 +521,7 @@ namespace BasicTypeSpec
                             bool isEmptyElement = reader.IsEmptyElement;
                             if (nameHint != null)
                             {
-                                writer.WriteStartElement(nameHint);
+                                writer.WriteStartElement(reader.Prefix, nameHint, reader.NamespaceURI);
                             }
                             writer.WriteAttributes(reader, true);
                             if (!isEmptyElement)

@@ -12,6 +12,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Xml;
 using System.Xml.Linq;
 using Azure;
 using Azure.Core;
@@ -372,6 +373,21 @@ namespace TestProjects.Local.Tests
             var nested = XElement.Parse(handler.RequestBodies.Single()).Element("nestedModel");
             Assert.AreEqual("7", nested?.Attribute("nestedId")?.Value);
             Assert.IsTrue(nested?.IsEmpty);
+        }
+
+        // A model written with a name hint keeps its root element's prefix and namespace when the options carry proxies.
+        [Test]
+        public void XmlWritesWithNameHintKeepRootNamespace()
+        {
+            var clientOptions = new BasicTypeSpecClientOptions();
+            clientOptions.AddProxy(new ThingProxy());
+            var model = new XmlModelWithNamespace("value");
+
+            var withoutProxies = WriteXmlWithNameHint(model, ModelSerializationExtensions.WireOptions);
+            var withProxies = WriteXmlWithNameHint(model, clientOptions.ToWireOptions());
+
+            Assert.AreEqual("""<ns1:XmlModelWithNamespace xmlns:ns1="http://www.example.com/namespace"><foo>value</foo></ns1:XmlModelWithNamespace>""", withoutProxies);
+            Assert.AreEqual(withoutProxies, withProxies);
         }
 
         // Sub-clients receive the parent's options, so their JSON and XML reads and writes use the same proxies.
@@ -809,6 +825,16 @@ namespace TestProjects.Local.Tests
             var xml = Encoding.UTF8.GetString(body, 3, body.Length - 3);
             StringAssert.DoesNotStartWith("<?xml", xml);
             return xml;
+        }
+
+        private static string WriteXmlWithNameHint<T>(T model, ModelReaderWriterOptions options)
+        {
+            var builder = new StringBuilder();
+            using (var writer = XmlWriter.Create(builder, new XmlWriterSettings { OmitXmlDeclaration = true }))
+            {
+                writer.WriteObjectValue(model, options, typeof(T).Name);
+            }
+            return builder.ToString();
         }
 
         private static XmlAdvancedModel CreateXmlAdvancedModel()

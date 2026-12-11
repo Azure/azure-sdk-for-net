@@ -237,6 +237,7 @@ namespace Azure.Generator.Visitors
         // copies its XML into the writer, so that models written with options that carry proxies serialize correctly:
         // - A model that also supports JSON resolves the wire format to JSON, so it's written with the XML copy of the options.
         // - A model written as an empty element, such as <Model id="1" />, is copied without reading past the end of its XML.
+        // - A model written with a name hint keeps the prefix and namespace of its root element.
         // Other cases are returned unchanged.
         private static SwitchCaseStatement UpdatePersistableModelCase(
             SwitchCaseStatement switchCase,
@@ -287,7 +288,7 @@ namespace Azure.Generator.Visitors
                 Declare("isEmptyElement", typeof(bool), reader.Property(nameof(XmlReader.IsEmptyElement)), out var isEmptyElement),
                 new IfStatement(hasNameHint)
                 {
-                    writer.Invoke(nameof(XmlWriter.WriteStartElement), nameHintParam).Terminate()
+                    writer.Invoke(nameof(XmlWriter.WriteStartElement), [reader.Property(nameof(XmlReader.Prefix)), nameHintParam, reader.Property(nameof(XmlReader.NamespaceURI))]).Terminate()
                 },
                 writer.Invoke(nameof(XmlWriter.WriteAttributes), [reader, True]).Terminate(),
                 new IfStatement(Not(isEmptyElement.As<bool>()))
