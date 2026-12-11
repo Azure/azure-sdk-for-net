@@ -34,6 +34,14 @@ az keyvault set-policy -n MyVault --object-id <application_id> --key-permissions
 ### Thread safety
 We guarantee that all client instance methods are thread-safe and independent of each other ([guideline](https://azure.github.io/azure-sdk/dotnet_introduction.html#dotnet-service-methods-thread-safety)). This ensures that the recommendation of reusing client instances is always safe, even across threads.
 
+### What key protection covers
+
+Protecting keys with Key Vault keeps the Data Protection key material confidential from anyone who can **read** the key repository (Blob Storage, Redis, a database, a file share) but cannot use the Key Vault key to unwrap it.
+
+It does not protect against anyone who can **write** to the key repository. ASP.NET Core Data Protection loads every key it finds in the repository, including keys stored without encryption, so a repository writer can add a key that the application will trust and use, without any access to Key Vault. This is part of the [Data Protection threat model][aspnetcore_dataprotection_threat_model], and it applies to every key encryption option, not only this package.
+
+Restrict write access to the key repository as tightly as the keys themselves: only the applications that share the key ring should be able to create or change entries.
+
 ### Additional concepts
 <!-- CLIENT COMMON BAR -->
 [Client options](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/README.md#configuring-service-clients-using-clientoptions) |
@@ -58,6 +66,28 @@ public void ConfigureServices(IServiceCollection services)
 ```
 
 The [Azure Identity library][identity] provides easy Azure Active Directory support for authentication.
+
+### Using the authenticated key format
+
+By default, keys are encrypted with AES-128-CBC and the data key is wrapped with RSA-OAEP, for compatibility with earlier versions of this package. To write new keys with AES-256-CBC and an HMAC-SHA256 over the encrypted key material and the fields used to unwrap it, and to choose the key wrap algorithm, configure `AzureKeyVaultKeyProtectionOptions` from the `Azure.Extensions.AspNetCore.DataProtection.Keys` namespace:
+
+```C# Snippet:ProtectKeysWithAzureKeyVaultAuthenticatedFormat
+public void ConfigureServices(IServiceCollection services)
+{
+    services.AddDataProtection()
+            .ProtectKeysWithAzureKeyVault(new Uri("<Key-ID>"), new DefaultAzureCredential());
+
+    services.Configure<AzureKeyVaultKeyProtectionOptions>(options =>
+    {
+        options.UseAuthenticatedEncryption = true;
+        options.KeyWrapAlgorithm = KeyWrapAlgorithm.RsaOaep256.ToString();
+    });
+}
+```
+
+Keys already in the repository stay readable whichever format they were written in. Versions of this package before 1.7.0-beta.1 cannot read the authenticated format, so enable it only after every application that shares the key repository runs 1.7.0-beta.1 or later. The authenticated format detects corruption and edits to an existing entry's encrypted key material and wrapping fields. It does not cover the rest of the Data Protection key entry, such as its id or dates. As described in [What key protection covers](#what-key-protection-covers), it does not stop someone who can write to the repository from adding keys or replacing an entry outright: anyone with the Key Vault key's public half can write an entry in either format that passes these checks.
+
+`KeyWrapAlgorithm` must suit the key: `RSA-OAEP` and `RSA-OAEP-256` need an RSA key, and `A128KW`, `A192KW` and `A256KW` need a symmetric key of at least that size, such as an `oct-HSM` key in Managed HSM, or a key stored as a Key Vault secret and resolved locally by its secret identifier. A mismatch is reported when wrapping is attempted, which is when the next key is created, either by Key Vault or by the local cryptography provider.
 
 ## Next steps
 
@@ -87,6 +117,7 @@ additional questions or comments.
 [azure_cli]: https://learn.microsoft.com/cli/azure
 [azure_sub]: https://azure.microsoft.com/free/dotnet/
 [identity]: https://github.com/Azure/azure-sdk-for-net/tree/main/sdk/identity/Azure.Identity/README.md
+[aspnetcore_dataprotection_threat_model]: https://learn.microsoft.com/aspnet/core/security/data-protection/configuration/overview#per-application-isolation
 [aspnetcore_dataprotection_doc]: https://learn.microsoft.com/aspnet/core/security/data-protection/introduction?view=aspnetcore-3.1
 [RequestFailedException]: https://github.com/Azure/azure-sdk-for-net/tree/main/sdk/core/Azure.Core/src/RequestFailedException.cs
 [error_codes]: https://learn.microsoft.com/rest/api/storageservices/blob-service-error-codes
