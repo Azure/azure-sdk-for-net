@@ -2,15 +2,19 @@
 // Licensed under the MIT License.
 
 using Azure.Core;
+using Azure.Generator.Management;
 using Azure.Generator.Management.Models;
+using Azure.Generator.Management.Tests.Common;
 using Azure.Generator.Management.Tests.TestHelpers;
 using Microsoft.TypeSpec.Generator.Expressions;
+using Microsoft.TypeSpec.Generator.Input;
 using Microsoft.TypeSpec.Generator.Primitives;
 using Microsoft.TypeSpec.Generator.Providers;
 using Microsoft.TypeSpec.Generator.Snippets;
 using NUnit.Framework;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 
 namespace Azure.Generator.Mgmt.Tests
 {
@@ -1425,6 +1429,215 @@ namespace Azure.Generator.Mgmt.Tests
             Assert.That(resourceGroupMapping!.ContextualParameter, Is.Not.Null);
             Assert.That(registry.TryGetValue("parentName", out var parentNameMapping), Is.True);
             Assert.That(parentNameMapping!.ContextualParameter, Is.Not.Null);
+        }
+
+        [TestCase(typeof(int), "int.Parse(id.Name, global::System.Globalization.CultureInfo.InvariantCulture)")]
+        [TestCase(typeof(long), "long.Parse(id.Name, global::System.Globalization.CultureInfo.InvariantCulture)")]
+        [TestCase(typeof(short), "short.Parse(id.Name, global::System.Globalization.CultureInfo.InvariantCulture)")]
+        [TestCase(typeof(sbyte), "sbyte.Parse(id.Name, global::System.Globalization.CultureInfo.InvariantCulture)")]
+        [TestCase(typeof(byte), "byte.Parse(id.Name, global::System.Globalization.CultureInfo.InvariantCulture)")]
+        [TestCase(typeof(ushort), "ushort.Parse(id.Name, global::System.Globalization.CultureInfo.InvariantCulture)")]
+        [TestCase(typeof(uint), "uint.Parse(id.Name, global::System.Globalization.CultureInfo.InvariantCulture)")]
+        [TestCase(typeof(ulong), "ulong.Parse(id.Name, global::System.Globalization.CultureInfo.InvariantCulture)")]
+        [TestCase(typeof(float), "float.Parse(id.Name, global::System.Globalization.CultureInfo.InvariantCulture)")]
+        [TestCase(typeof(double), "double.Parse(id.Name, global::System.Globalization.CultureInfo.InvariantCulture)")]
+        [TestCase(typeof(decimal), "decimal.Parse(id.Name, global::System.Globalization.CultureInfo.InvariantCulture)")]
+        [TestCase(typeof(DateTimeOffset), "global::System.DateTimeOffset.Parse(id.Name, global::System.Globalization.CultureInfo.InvariantCulture)")]
+        [TestCase(typeof(TimeSpan), "global::System.TimeSpan.Parse(id.Name, global::System.Globalization.CultureInfo.InvariantCulture)")]
+        [TestCase(typeof(bool), "bool.Parse(id.Name)")]
+        [TestCase(typeof(Guid), "global::System.Guid.Parse(id.Name)")]
+        [TestCase(typeof(Uri), "new global::System.Uri(id.Name)")]
+        [TestCase(typeof(ResourceIdentifier), "new global::Azure.Core.ResourceIdentifier(id.Name)")]
+        public void PopulateArguments_NonStringResourceName_ConvertsFromIdName(Type targetType, string expectedExpression)
+        {
+            var path = new RequestPathPattern(
+                "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/jobs/{jobName}/versions/{jobVersion}");
+            var operationContext = OperationContext.Create(path);
+            var registry = operationContext.BuildParameterMapping(path);
+
+            var requestParameters = new List<ParameterProvider>
+            {
+                new("jobVersion", $"The version of the job.", targetType, wireInfo: new WireInformation(SerializationFormat.Default, "jobVersion"))
+            };
+            var contextVar = new VariableExpression(typeof(RequestContext), "context");
+
+            var arguments = registry.PopulateArguments(_idVariable, requestParameters, contextVar, []);
+
+            Assert.That(arguments.Count, Is.EqualTo(1));
+            Assert.That(arguments[0].ToDisplayString(), Is.EqualTo(expectedExpression));
+        }
+
+        [Test]
+        public void PopulateArguments_ChildOfNonStringResourceName_ConvertsFromIdParentName()
+        {
+            var path = new RequestPathPattern(
+                "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/jobs/{jobName}/versions/{jobVersion}/steps/{stepName}");
+            var operationContext = OperationContext.Create(path);
+            var registry = operationContext.BuildParameterMapping(path);
+
+            var requestParameters = new List<ParameterProvider>
+            {
+                new("jobVersion", $"The version of the job.", typeof(int), wireInfo: new WireInformation(SerializationFormat.Default, "jobVersion")),
+                new("stepName", $"The name of the step.", typeof(string), wireInfo: new WireInformation(SerializationFormat.Default, "stepName"))
+            };
+            var contextVar = new VariableExpression(typeof(RequestContext), "context");
+
+            var arguments = registry.PopulateArguments(_idVariable, requestParameters, contextVar, []);
+
+            Assert.That(arguments.Count, Is.EqualTo(2));
+            Assert.That(arguments[0].ToDisplayString(), Is.EqualTo("int.Parse(id.Parent.Name, global::System.Globalization.CultureInfo.InvariantCulture)"));
+            Assert.That(arguments[1].ToDisplayString(), Is.EqualTo("id.Name"));
+        }
+
+        [Test]
+        public void PopulateArguments_SecondaryContextualParameterWithIntField_DoesNotParseAgain()
+        {
+            var primaryPath = new RequestPathPattern(
+                "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/jobs/{jobName}");
+            var secondaryPath = new RequestPathPattern(
+                "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/jobs/{jobName}/versions/{jobVersion}/steps");
+
+            var versionField = new FieldProvider(FieldModifiers.Private | FieldModifiers.ReadOnly, typeof(int), "_jobVersion", enclosingType: null!);
+            var operationContext = OperationContext.Create(primaryPath, secondaryPath, _ => versionField);
+
+            var operationPath = new RequestPathPattern(
+                "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/jobs/{jobName}/versions/{jobVersion}/steps/{stepName}");
+            var registry = operationContext.BuildParameterMapping(operationPath);
+
+            var requestParameters = new List<ParameterProvider>
+            {
+                new("jobVersion", $"The version of the job.", typeof(int), wireInfo: new WireInformation(SerializationFormat.Default, "jobVersion"))
+            };
+            var contextVar = new VariableExpression(typeof(RequestContext), "context");
+
+            var arguments = registry.PopulateArguments(_idVariable, requestParameters, contextVar, []);
+
+            Assert.That(arguments.Count, Is.EqualTo(1));
+            Assert.That(arguments[0].ToDisplayString(), Is.EqualTo("_jobVersion"));
+        }
+
+        private enum TestFixedIntEnum
+        {
+            One = 1,
+            Two = 2
+        }
+
+        [Test]
+        public void PopulateArguments_FixedIntEnumPassThroughParameter_CastsToInt()
+        {
+            var path = new RequestPathPattern(
+                "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/jobs/{jobName}");
+            var operationContext = OperationContext.Create(path);
+            var operationPath = new RequestPathPattern(
+                "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/jobs/{jobName}/versions/{jobVersion}");
+            var registry = operationContext.BuildParameterMapping(operationPath);
+
+            var fixedIntEnumType = new CSharpType(typeof(TestFixedIntEnum));
+
+            var methodParameters = new List<ParameterProvider>
+            {
+                new("jobVersion", $"The version of the job.", fixedIntEnumType, wireInfo: new WireInformation(SerializationFormat.Default, "jobVersion"))
+            };
+            var requestParameters = new List<ParameterProvider>
+            {
+                new("jobVersion", $"The version of the job.", typeof(int), wireInfo: new WireInformation(SerializationFormat.Default, "jobVersion"))
+            };
+            var contextVar = new VariableExpression(typeof(RequestContext), "context");
+
+            var arguments = registry.PopulateArguments(_idVariable, requestParameters, contextVar, methodParameters);
+
+            Assert.That(arguments.Count, Is.EqualTo(1));
+            Assert.That(arguments[0].ToDisplayString(), Is.EqualTo("((int)jobVersion)"));
+        }
+
+        [Test]
+        public void PopulateArguments_ExtensibleIntEnumPassThroughParameter_UsesToSerial()
+        {
+            var enumValues = new List<InputEnumTypeValue>();
+            var inputEnum = new InputEnumType(
+                "TestExtensibleIntEnum",
+                "Sample.Models",
+                "TestExtensibleIntEnum",
+                "public",
+                null,
+                "",
+                "Test extensible int enum",
+                InputModelTypeUsage.Input | InputModelTypeUsage.Output,
+                InputPrimitiveType.Int32,
+                enumValues,
+                isExtensible: true);
+            enumValues.Add(new InputEnumTypeValue("One", 1, InputPrimitiveType.Int32, "", "One", inputEnum));
+            enumValues.Add(new InputEnumTypeValue("Two", 2, InputPrimitiveType.Int32, "", "Two", inputEnum));
+
+            ManagementMockHelpers.LoadMockPlugin();
+            var extensibleIntEnumType = ManagementClientGenerator.Instance.TypeFactory.CreateCSharpType(inputEnum)!;
+
+            var path = new RequestPathPattern(
+                "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/jobs/{jobName}");
+            var operationContext = OperationContext.Create(path);
+            var operationPath = new RequestPathPattern(
+                "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/jobs/{jobName}/versions/{jobVersion}");
+            var registry = operationContext.BuildParameterMapping(operationPath);
+
+            var methodParameters = new List<ParameterProvider>
+            {
+                new("jobVersion", $"The version of the job.", extensibleIntEnumType, wireInfo: new WireInformation(SerializationFormat.Default, "jobVersion"))
+            };
+            var requestParameters = new List<ParameterProvider>
+            {
+                new("jobVersion", $"The version of the job.", typeof(int), wireInfo: new WireInformation(SerializationFormat.Default, "jobVersion"))
+            };
+            var contextVar = new VariableExpression(typeof(RequestContext), "context");
+
+            var arguments = registry.PopulateArguments(_idVariable, requestParameters, contextVar, methodParameters);
+
+            Assert.That(arguments.Count, Is.EqualTo(1));
+            Assert.That(arguments[0].ToDisplayString(), Is.EqualTo("jobVersion.ToSerialInt32()"));
+        }
+
+        [Test]
+        public void PopulateArguments_FixedFloatEnumPassThroughParameter_UsesToSerial()
+        {
+            var enumValues = new List<InputEnumTypeValue>();
+            var inputEnum = new InputEnumType(
+                "TestFixedFloatEnum",
+                "Sample.Models",
+                "TestFixedFloatEnum",
+                "public",
+                null,
+                "",
+                "Test fixed float enum",
+                InputModelTypeUsage.Input | InputModelTypeUsage.Output,
+                InputPrimitiveType.Float32,
+                enumValues,
+                isExtensible: false);
+            enumValues.Add(new InputEnumTypeValue("OneDotOne", 1.1f, InputPrimitiveType.Float32, "", "OneDotOne", inputEnum));
+            enumValues.Add(new InputEnumTypeValue("TwoDotTwo", 2.2f, InputPrimitiveType.Float32, "", "TwoDotTwo", inputEnum));
+
+            ManagementMockHelpers.LoadMockPlugin();
+            var fixedFloatEnumType = ManagementClientGenerator.Instance.TypeFactory.CreateCSharpType(inputEnum)!;
+
+            var path = new RequestPathPattern(
+                "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/jobs/{jobName}");
+            var operationContext = OperationContext.Create(path);
+            var operationPath = new RequestPathPattern(
+                "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/jobs/{jobName}/versions/{jobVersion}");
+            var registry = operationContext.BuildParameterMapping(operationPath);
+
+            var methodParameters = new List<ParameterProvider>
+            {
+                new("jobVersion", $"The version of the job.", fixedFloatEnumType, wireInfo: new WireInformation(SerializationFormat.Default, "jobVersion"))
+            };
+            var requestParameters = new List<ParameterProvider>
+            {
+                new("jobVersion", $"The version of the job.", typeof(float), wireInfo: new WireInformation(SerializationFormat.Default, "jobVersion"))
+            };
+            var contextVar = new VariableExpression(typeof(RequestContext), "context");
+
+            var arguments = registry.PopulateArguments(_idVariable, requestParameters, contextVar, methodParameters);
+
+            Assert.That(arguments.Count, Is.EqualTo(1));
+            Assert.That(arguments[0].ToDisplayString(), Is.EqualTo("jobVersion.ToSerialSingle()"));
         }
     }
 }

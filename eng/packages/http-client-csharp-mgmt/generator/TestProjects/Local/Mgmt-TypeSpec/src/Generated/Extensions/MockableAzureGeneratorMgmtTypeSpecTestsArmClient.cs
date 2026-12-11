@@ -829,6 +829,38 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
             return new LocationSingletonResource(Client, id);
         }
 
+        /// <summary> Gets an object representing a <see cref="NumericJobResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="NumericJobResource"/> object. </returns>
+        public virtual NumericJobResource GetNumericJobResource(ResourceIdentifier id)
+        {
+            return new NumericJobResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="NumericJobVersionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="NumericJobVersionResource"/> object. </returns>
+        public virtual NumericJobVersionResource GetNumericJobVersionResource(ResourceIdentifier id)
+        {
+            return new NumericJobVersionResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="NumericJobVersionStepResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="NumericJobVersionStepResource"/> object. </returns>
+        public virtual NumericJobVersionStepResource GetNumericJobVersionStepResource(ResourceIdentifier id)
+        {
+            return new NumericJobVersionStepResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="NumericJobSlotResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="NumericJobSlotResource"/> object. </returns>
+        public virtual NumericJobSlotResource GetNumericJobSlotResource(ResourceIdentifier id)
+        {
+            return new NumericJobSlotResource(Client, id);
+        }
+
         /// <summary> Gets an object representing a <see cref="BarResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <returns> Returns a <see cref="BarResource"/> object. </returns>

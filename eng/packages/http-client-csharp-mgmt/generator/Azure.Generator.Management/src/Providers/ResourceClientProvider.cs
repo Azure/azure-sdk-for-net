@@ -21,6 +21,7 @@ using Microsoft.TypeSpec.Generator.Statements;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -510,13 +511,36 @@ namespace Azure.Generator.Management.Providers
                 null,
                 parameters);
 
+            var formatArguments = parameters
+                .Select(FormatCreateResourceIdentifierArgument)
+                .ToArray();
+
             var bodyStatements = new MethodBodyStatement[]
             {
-                Declare("resourceId", typeof(string), new FormattableStringExpression(formatBuilder.ToString(), parameters.Select(p => p.AsArgument()).ToArray()), out var resourceIdVar),
+                Declare("resourceId", typeof(string), new FormattableStringExpression(formatBuilder.ToString(), formatArguments), out var resourceIdVar),
                 Return(New.Instance(typeof(ResourceIdentifier), resourceIdVar))
             };
 
             return new MethodProvider(signature, bodyStatements, this);
+
+            static ValueExpression FormatCreateResourceIdentifierArgument(ParameterProvider parameter)
+            {
+                if (parameter.Type.IsEnum && !parameter.Type.IsStruct)
+                {
+                    var underlyingType = parameter.Type.UnderlyingEnumType;
+                    var serialized = ParameterContextRegistry.SerializeEnum(parameter, parameter.Type, underlyingType);
+                    return ParameterContextRegistry.IsInvariantCultureParsableType(underlyingType)
+                        ? serialized.Invoke(nameof(object.ToString), Static<CultureInfo>().Property(nameof(CultureInfo.InvariantCulture)))
+                        : serialized;
+                }
+
+                if (parameter.Type.IsFrameworkType && ParameterContextRegistry.IsInvariantCultureParsableType(parameter.Type.FrameworkType))
+                {
+                    return parameter.Invoke(nameof(object.ToString), Static<CultureInfo>().Property(nameof(CultureInfo.InvariantCulture)));
+                }
+
+                return parameter.AsArgument();
+            }
 
             static string EscapeFormatLiteral(string value)
                 => value.Replace("{", "{{{{").Replace("}", "}}}}");

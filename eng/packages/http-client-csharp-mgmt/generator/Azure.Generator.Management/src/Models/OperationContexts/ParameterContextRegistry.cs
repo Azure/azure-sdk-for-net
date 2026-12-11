@@ -13,6 +13,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
 using System.Linq;
 using static Microsoft.TypeSpec.Generator.Snippets.Snippet;
 using TernaryConditionalExpression = Microsoft.TypeSpec.Generator.Expressions.TernaryConditionalExpression;
@@ -246,15 +247,28 @@ internal class ParameterContextRegistry : IReadOnlyDictionary<string, ParameterC
                 return Static<Guid>().Invoke(nameof(Guid.Parse), expression);
             }
 
-            if (fromType.IsEnum && toType.FrameworkType == typeof(string))
+            if (fromType.Equals(typeof(string)) && toType.IsFrameworkType)
             {
-                if (!fromType.IsStruct)
+                var targetType = toType.FrameworkType;
+                if (targetType == typeof(bool))
                 {
-                    // Fixed enums (IsStruct=false) have a ToSerialString() extension method
-                    return fromType.IsNullable ? expression.NullConditional().Invoke("ToSerialString") : expression.Invoke("ToSerialString");
+                    return Static<bool>().Invoke(nameof(bool.Parse), expression);
                 }
-                // Extensible enums (IsStruct=true, readonly structs) use ToString()
-                return fromType.IsNullable ? expression.NullConditional().InvokeToString() : expression.InvokeToString();
+
+                if (IsInvariantCultureParsableType(targetType))
+                {
+                    return Static(toType.WithNullable(false)).Invoke("Parse", expression, Static<CultureInfo>().Property(nameof(CultureInfo.InvariantCulture)));
+                }
+
+                if (targetType == typeof(Uri) || targetType == typeof(ResourceIdentifier))
+                {
+                    return New.Instance(toType.WithNullable(false), expression);
+                }
+            }
+
+            if (fromType.IsEnum && toType.IsFrameworkType && (toType.FrameworkType == typeof(string) || IsNumericType(toType.FrameworkType)))
+            {
+                return SerializeEnum(expression, fromType, toType);
             }
 
             // Convert ResourceIdentifier to string by calling ToString()
@@ -266,6 +280,62 @@ internal class ParameterContextRegistry : IReadOnlyDictionary<string, ParameterC
             // other unhandled cases, we will add when we need them in the future.
             return expression;
         }
+    }
+
+    private static bool IsNumericType(Type type)
+    {
+        return type == typeof(sbyte)
+            || type == typeof(byte)
+            || type == typeof(short)
+            || type == typeof(ushort)
+            || type == typeof(int)
+            || type == typeof(uint)
+            || type == typeof(long)
+            || type == typeof(ulong)
+            || type == typeof(float)
+            || type == typeof(double)
+            || type == typeof(decimal);
+    }
+
+    internal static ValueExpression SerializeEnum(ValueExpression expression, CSharpType enumType, CSharpType targetType)
+    {
+        if (targetType.FrameworkType == typeof(string))
+        {
+            if (!enumType.IsStruct)
+            {
+                // Fixed enums (IsStruct=false) have a ToSerialString() extension method
+                return enumType.IsNullable ? expression.NullConditional().Invoke("ToSerialString") : expression.Invoke("ToSerialString");
+            }
+            // Extensible enums (IsStruct=true, readonly structs) use ToString()
+            return enumType.IsNullable ? expression.NullConditional().InvokeToString() : expression.InvokeToString();
+        }
+
+        if (!enumType.IsStruct)
+        {
+            string? serialMethodName = targetType.FrameworkType switch
+            {
+                var t when t == typeof(float) => "ToSerialSingle",
+                var t when t == typeof(double) => "ToSerialDouble",
+                var t when t == typeof(decimal) => "ToSerialDecimal",
+                _ => null
+            };
+            if (serialMethodName is not null)
+            {
+                return enumType.IsNullable ? expression.NullConditional().Invoke(serialMethodName) : expression.Invoke(serialMethodName);
+            }
+            return expression.CastTo(targetType);
+        }
+
+        return enumType.IsNullable
+            ? expression.NullConditional().Invoke($"ToSerial{targetType.FrameworkType.Name}")
+            : enumType.ToSerial(expression);
+    }
+
+    internal static bool IsInvariantCultureParsableType(Type type)
+    {
+        return IsNumericType(type)
+            || type == typeof(DateTimeOffset)
+            || type == typeof(TimeSpan);
     }
 
     private static bool IsMatchConditionType(CSharpType type)
