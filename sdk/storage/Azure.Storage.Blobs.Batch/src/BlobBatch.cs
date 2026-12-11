@@ -145,12 +145,39 @@ namespace Azure.Storage.Blobs.Specialized
             _client == client;
 
         /// <summary>
-        /// Set the batch operation type or throw if not allowed.
+        /// Validate a sub-request and add it to the batch.  The request is
+        /// validated when it's added so invalid arguments fail at the call
+        /// site rather than when the batch is submitted.  The batch operation
+        /// type is only set once the sub-request has been accepted so a
+        /// rejected sub-request doesn't leave the batch locked to it.
+        /// </summary>
+        /// <param name="message">The sub-request message.</param>
+        /// <param name="operationType">
+        /// The type of operation the sub-request performs.
+        /// </param>
+        private void AddMessage(HttpMessage message, BlobBatchOperationType operationType)
+        {
+            try
+            {
+                Multipart.ValidateRequest(message.Request);
+            }
+            catch
+            {
+                message.Dispose();
+                throw;
+            }
+
+            _operationType = operationType;
+            _messages.Add(message);
+        }
+
+        /// <summary>
+        /// Throw if the batch can't accept an operation of the given type.
         /// </summary>
         /// <param name="operationType">
         /// The type of operation to perform.
         /// </param>
-        private void SetBatchOperationType(BlobBatchOperationType operationType)
+        private void ValidateBatchOperationType(BlobBatchOperationType operationType)
         {
             if (Submitted)
             {
@@ -160,7 +187,6 @@ namespace Azure.Storage.Blobs.Specialized
             {
                 throw BatchErrors.OnlyHomogenousOperationsAllowed(_operationType.Value);
             }
-            _operationType = operationType;
         }
 
         #region DeleteBlob
@@ -243,7 +269,7 @@ namespace Azure.Storage.Blobs.Specialized
             string blobName,
             BatchDeleteBlobOptions options = default)
         {
-            SetBatchOperationType(BlobBatchOperationType.Delete);
+            ValidateBatchOperationType(BlobBatchOperationType.Delete);
 
             HttpMessage message = BlobRestClient.CreateDeleteRequest(
                 containerName: blobContainerName,
@@ -260,7 +286,7 @@ namespace Azure.Storage.Blobs.Specialized
                 blobDeleteType: null,
                 context: CancellationToken.None.ToRequestContext());
 
-            _messages.Add(message);
+            AddMessage(message, BlobBatchOperationType.Delete);
 
             return new DelayedResponse(
                 message,
@@ -358,7 +384,7 @@ namespace Azure.Storage.Blobs.Specialized
             RehydratePriority? rehydratePriority = default,
             BlobRequestConditions leaseAccessConditions = default)
         {
-            SetBatchOperationType(BlobBatchOperationType.SetAccessTier);
+            ValidateBatchOperationType(BlobBatchOperationType.SetAccessTier);
 
             HttpMessage message = BlobRestClient.CreateSetAccessTierRequest(
                 containerName: blobContainerName,
@@ -372,7 +398,7 @@ namespace Azure.Storage.Blobs.Specialized
                 snapshot: null,
                 context: CancellationToken.None.ToRequestContext());
 
-            _messages.Add(message);
+            AddMessage(message, BlobBatchOperationType.SetAccessTier);
 
             return new DelayedResponse(
                 message,
