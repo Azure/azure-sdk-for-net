@@ -285,7 +285,6 @@ export function resolveArmResources(
   // their matching resource (avoiding a round-trip through nonResourceMethods), and add
   // remaining provider operations as non-resource methods.
   if (provider.providerOperations) {
-    const resourcesWithNewLists = new Set<ArmResourceSchema>();
     for (const operation of provider.providerOperations) {
       // Get method ID from the operation
       const methodId = getMethodIdFromOperation(
@@ -329,7 +328,6 @@ export function resolveArmResources(
               operationPath: opPath,
               scope
             });
-            resourcesWithNewLists.add(match);
             continue;
           }
         }
@@ -341,10 +339,6 @@ export function resolveArmResources(
         // TODO: this is also temporary because resolveArmResources does not have the scope of a provider operation
         scope
       });
-    }
-
-    for (const resource of resourcesWithNewLists) {
-      sortResourceMethods(resource.metadata.methods);
     }
   }
 
@@ -393,9 +387,10 @@ export function resolveArmResources(
   // move it into that resource as an Action (longest prefix wins).
   assignNonResourceMethodsToResources(filteredResources, nonResourceMethods);
 
-  // Compute per-resource API versions after all post-processing is complete,
-  // so that merged/moved methods are reflected in the final version set.
+  // Finalize per-resource method ordering and API versions after all post-processing
+  // and method assignments are complete.
   for (const resource of filteredResources) {
+    sortResourceMethods(resource.metadata.methods);
     resource.metadata.apiVersions = resolveResourceApiVersions(
       resource.metadata.methods,
       methodMap

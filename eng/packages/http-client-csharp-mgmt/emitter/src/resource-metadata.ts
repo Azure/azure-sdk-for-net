@@ -811,10 +811,6 @@ export function assignNonResourceMethodsToResources(
         nonResourceMethods.splice(i, 1);
       }
     }
-
-    for (const resource of resources) {
-      sortResourceMethods(resource.metadata.methods);
-    }
   }
 }
 
@@ -1333,11 +1329,6 @@ function postProcessExpandedArmResources(
       continue;
     }
     filteredResources.push(resource);
-  }
-
-  // Re-sort methods in resources that may have received additional methods from filtered resources
-  for (const resource of filteredResources) {
-    sortResourceMethods(resource.metadata.methods);
   }
 
   // Step 8: Update scope from resource ID patterns
