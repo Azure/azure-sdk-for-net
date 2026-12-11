@@ -145,6 +145,28 @@ namespace Azure.Storage.Blobs.Specialized
             _client == client;
 
         /// <summary>
+        /// Validate a sub-request when it's added so invalid arguments fail at
+        /// the call site rather than when the batch is submitted.
+        /// </summary>
+        /// <param name="message">The sub-request message.</param>
+        /// <param name="previousOperationType">
+        /// The batch operation type to restore if the sub-request is rejected.
+        /// </param>
+        private void ValidateMessage(HttpMessage message, BlobBatchOperationType? previousOperationType)
+        {
+            try
+            {
+                Multipart.ValidateRequest(message.Request);
+            }
+            catch
+            {
+                _operationType = previousOperationType;
+                message.Dispose();
+                throw;
+            }
+        }
+
+        /// <summary>
         /// Set the batch operation type or throw if not allowed.
         /// </summary>
         /// <param name="operationType">
@@ -243,6 +265,7 @@ namespace Azure.Storage.Blobs.Specialized
             string blobName,
             BatchDeleteBlobOptions options = default)
         {
+            BlobBatchOperationType? previousOperationType = _operationType;
             SetBatchOperationType(BlobBatchOperationType.Delete);
 
             HttpMessage message = BlobRestClient.CreateDeleteRequest(
@@ -260,6 +283,7 @@ namespace Azure.Storage.Blobs.Specialized
                 blobDeleteType: null,
                 context: CancellationToken.None.ToRequestContext());
 
+            ValidateMessage(message, previousOperationType);
             _messages.Add(message);
 
             return new DelayedResponse(
@@ -358,6 +382,7 @@ namespace Azure.Storage.Blobs.Specialized
             RehydratePriority? rehydratePriority = default,
             BlobRequestConditions leaseAccessConditions = default)
         {
+            BlobBatchOperationType? previousOperationType = _operationType;
             SetBatchOperationType(BlobBatchOperationType.SetAccessTier);
 
             HttpMessage message = BlobRestClient.CreateSetAccessTierRequest(
@@ -372,6 +397,7 @@ namespace Azure.Storage.Blobs.Specialized
                 snapshot: null,
                 context: CancellationToken.None.ToRequestContext());
 
+            ValidateMessage(message, previousOperationType);
             _messages.Add(message);
 
             return new DelayedResponse(
