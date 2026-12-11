@@ -250,6 +250,25 @@ Describe 'pr-re-review trigger routing' {
         }
     }
 
+    It 'uses a gateway that labels nested review threads and trusts only the intended additional bots' {
+        $manifestLine = $LockLines | Where-Object { $_.StartsWith('# gh-aw-manifest: ', [StringComparison]::Ordinal) }
+        $manifestLine | Should -HaveCount 1
+        $manifest = $manifestLine.Substring('# gh-aw-manifest: '.Length) | ConvertFrom-Json
+        $gateway = @($manifest.containers | Where-Object { $_.image.StartsWith('ghcr.io/github/gh-aw-mcpg:', [StringComparison]::Ordinal) })
+        $gateway | Should -HaveCount 1
+        [version]($gateway[0].image -replace '^.*:v', '') | Should -BeGreaterOrEqual ([version]'0.5.2')
+        $agent = (Get-YamlSection (Get-YamlSection $LockLines 'jobs' 0) 'agent' 2) -join "`n"
+        $match = [regex]::Match($agent, '"trustedBots": (\[[^\r\n]*\])')
+        $match.Success | Should -BeTrue
+        $bots = @($match.Groups[1].Value | ConvertFrom-Json)
+        $bots | Should -HaveCount 3
+        foreach ($bot in 'azure-pipelines[bot]', 'copilot-pull-request-reviewer', 'copilot-pull-request-reviewer[bot]') {
+            $bots | Should -Contain $bot
+        }
+        $agent | Should -Match '"min-integrity": "\$GITHUB_MCP_GUARD_MIN_INTEGRITY"'
+        $agent | Should -Not -Match '"(guard-)?mode": "(filter|allow)"'
+    }
+
     It 'triggers only on synchronize and ready_for_review under <EventName>' -ForEach @(
         @{ EventName = 'pull_request' }
         @{ EventName = 'pull_request_target' }

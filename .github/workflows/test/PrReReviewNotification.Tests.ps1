@@ -558,7 +558,7 @@ Describe 'PR re-review manual-review notifications' {
             $gate | Should -Match 'MAX_CHARACTERS: [''"]?700000'
             $gate | Should -Match '& \$gate -MaxCharacters \(\[long\]\$env:MAX_CHARACTERS\)'
             $gate | Should -Match 'max_characters=\$env:MAX_CHARACTERS'
-            $gate | Should -Match 'max_characters: \$\{\{ steps\.measure\.outputs\.max_characters \}\}'
+            $gate | Should -Match 'max_characters: ["'']?\$\{\{ steps\.measure\.outputs\.max_characters \}\}["'']?'
         }
     }
 }

@@ -10,6 +10,7 @@ on:
   # and AGENTS.md from the base branch after checking out the PR head.
   pull_request_target:
     types: [synchronize, ready_for_review]
+    forks: ["*"]
     acknowledge-risk: true
   # GitHub Apps aren't repo collaborators, so they report permission "none" and fail the
   # default [admin, maintainer, write] role check even though they're trusted automation —
@@ -456,6 +457,7 @@ engine:
   version: "1.0.103"
   # Without this, 1.0.103 sends medium effort, and agents that stopped early blamed their effort budget.
   args: ["--reasoning-effort", "high"]
+  model-routing: false
   concurrency:
     group: "gh-aw-copilot-${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}"
     queue: max
@@ -554,6 +556,11 @@ sandbox:
   mcp:
     trusted-bots:
       - azure-pipelines[bot]
+      - copilot-pull-request-reviewer
+      - copilot-pull-request-reviewer[bot]
+features:
+  # Preserve fork re-reviews; actor authorization and trusted-helper checks still apply.
+  dangerously-allow-pull-request-target-forks-all: true
 timeout-minutes: 25
 # Re-reviews read every changed file, so the gh-aw default of 5,000 credits a day ran out on busy days.
 max-daily-ai-credits: 10000
@@ -567,7 +574,7 @@ concurrency:
 
 # Pull Request Re-Review
 
-<!-- After editing this file, use gh-aw v0.93.2 to run 'gh aw compile pr-re-review --action-mode action --action-tag d9128eb3ea40c18b77c76184eda03c0ff2608d79' and regenerate the lock file. -->
+<!-- After editing this file, use gh-aw v1.3.1 to run 'gh aw compile pr-re-review --action-mode action --action-tag dfe97a19c8249d41e2adfc95f92db2b8facea58f' and regenerate the lock file. -->
 
 You are the automated re-review follow-up for `${{ github.repository }}`, running after every new commit pushed to a pull request. GitHub's native Copilot code review (configured via `.github/skills/code-review/SKILL.md`) already performs the first-pass review on this PR. Your job is different: verify what happened since the last review and catch anything that was missed. Do not treat this as a generic from-scratch review — it is a follow-up pass layered on top of the existing review history.
 
@@ -626,15 +633,15 @@ Read GitHub data with the GitHub MCP `pull_request_read` tool. Page every list t
 - `get_review_comments`: every review thread with its resolution state and comments. Request `perPage: 100` and, while `pageInfo.hasNextPage` is true, request the next page with `after` set to the previous `pageInfo.endCursor`. Record the response's `totalCount`. If a thread's `total_count` exceeds the comments returned for it, that thread's history is incomplete.
 - `get_reviews`: all prior reviews submitted on this PR, paged with `page` and `perPage`, to see what earlier passes (the native Copilot reviewer, human reviewers, and this workflow's own earlier runs) already said.
 
-Read the conversation comments with the GitHub MCP `issue_read` tool: `get_comments` for the pull request number, starting with `page: 1` and `perPage: 100`. Continue until a successful page returns fewer comments than `perPage`, unless integrity filtering requires the single-comment fallback below.
+Read the conversation comments with the GitHub MCP `issue_read` tool: `get_comments` for the pull request number, starting with `page: 1` and `perPage: 100`.
 
-If `get_comments` is blocked specifically by the gateway's integrity filter, do not bypass the filter or trust additional authors. Strict filtering can block a whole page because of one comment; recover the comments the filter permits:
+The compiler's strict mode is separate from the gateway's DIFC filter mode. The gateway can return a successful page with readable items plus a `[Filtered] ... removed` notice identifying withheld items. Inspect every `get_comments` and `get_reviews` response for these notices, including successful responses:
 
-- Keep any conversation comments already read. Record the blocked request's `page` as `blockedPage` and its `perPage` as `originalPerPage`. Retry with `perPage: 1` and `page: (blockedPage - 1) * originalPerPage + 1`. For example, blocked page 2 at 100 comments per page starts at single-comment page 101, not page 2.
-- Keep `perPage: 1` for the rest of the conversation history. Read each allowed comment, increment `page` by one, and continue until a successful response returns zero comments.
-- If an individual request is integrity-blocked, record that blocked single-comment position and the tool's reason, increment `page` by one, and continue. A blocked response is not the end of the list. Do not list the original bulk page as unread after retry; disclose only the single-comment positions still blocked. Do not infer withheld comments' IDs, authors, or contents.
+- Read all returned items and record every item identifier named by each notice, the method, page, and the tool's reason. Do not infer withheld items' authors or contents. Do not retry one comment per page, bypass the filter, or trust additional authors.
+- Keep paging both methods with the same `perPage`. A shortened or empty filtered page is not proof of the end of the list: follow pagination metadata when available; otherwise continue until a successful empty page with no filtering notice. Increment `page` by one after each request.
+- A response containing only a filtered item may be an integrity-policy error instead of a successful page. Record any item identifiers the error names (or the method, page, and reason when none are supplied), then continue to the next page. Other tool errors still make the review incomplete.
 
-Then continue Steps 2-4 using the recovered history. This exception applies only to integrity-blocked conversation comments, not failed review-thread or review reads, other tool errors, or unread changed files. In the submitted review body, list any single-comment positions still blocked after retry and state that concerns in those unread comments were not verified.
+Then continue Steps 2-4 using the available history. This exception applies only to integrity-filtered `get_comments` and `get_reviews` items, not missing review-thread history from `get_review_comments`, other tool errors, or unread changed files. In the submitted review body, list every withheld item identifier and any blocked requests without identifiers, and state that concerns in those unread items were not verified.
 
 `resolve_pull_request_review_thread` takes a thread's `id`. `reply_to_pull_request_review_comment` takes the database ID of the thread's first comment, because GitHub accepts replies only to a thread's first comment. That ID is the number after `discussion_r` in the comment's `html_url`.
 
@@ -680,7 +687,7 @@ Before posting any new finding, confirm it is not already covered by an existing
 
 Submit a review only when the re-review is complete:
 
-- Step 1 fetched every `get_review_comments` page (until `hasNextPage` was false), every thread's comments, every `get_reviews` page, and every page of conversation comments, except conversation comments blocked by the integrity filter as described in Step 1.
+- Step 1 fetched every `get_review_comments` page (until `hasNextPage` was false), every thread's comments, every `get_reviews` page, and every page of conversation comments, except integrity-filtered `get_comments` and `get_reviews` items disclosed as described in Step 1.
 - Step 2 verified every unresolved thread and every concern raised outside threads in the available history against current file content.
 - Step 3 read every changed file's `readFiles` in full and reviewed it.
 
@@ -698,6 +705,6 @@ The rest of the review body should summarize:
 
 - What was verified from prior review threads (addressed / still open / re-raised counts, and why any were re-raised), and which concerns raised outside threads are still open
 - Any new findings from the fresh pass, or a clear statement that there are none
-- Any conversation-comment single-comment positions still blocked after retry and the tool's reason, explicitly noting that unread comments' concerns were not verified. Do not describe conversation-comment history as complete when any positions remain blocked.
+- Every item identifier named by `[Filtered] ... removed` notices from `get_comments` and `get_reviews`, including successful responses, and any integrity-blocked requests without identifiers, with the method, page, and tool's reason. Explicitly state that unread items' concerns were not verified. Do not describe the comment or review history as complete when any items were withheld.
 
 Use the same 🔴/🟡/ℹ️ severity markers and comment structure as the `code-review` skill. If there is nothing new to report and no action was taken in Steps 2-3, submit a short, compact body rather than a full repeated summary; it still includes the coverage line.

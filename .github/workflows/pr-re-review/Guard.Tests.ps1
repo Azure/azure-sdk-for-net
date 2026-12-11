@@ -723,14 +723,15 @@ Describe 'Compiled re-review publication guard' {
         $uploadWith | Should -Contain '          name: agent'
         $paths = @((Get-YamlBlock $uploadWith 'path: |' 10) | ForEach-Object Trim | Where-Object { $_ })
         $paths | Should -Contain $sessionLog
-        @($paths | Where-Object { !$_.StartsWith($directory, [StringComparison]::Ordinal) }) | Should -BeNullOrEmpty
+        $logPaths = @($paths | Where-Object { $_ -cne '${{ env.GH_AW_OTEL_METRICS == ''true'' && ''/tmp/gh-aw/otel-metrics.jsonl'' || '''' }}' })
+        @($logPaths | Where-Object { !$_.StartsWith($directory, [StringComparison]::Ordinal) }) | Should -BeNullOrEmpty
         $download = Get-StepMapping (Get-Step 'Download agent output artifact') 'with'
         $download['pattern'].Trim('"') -split '[{},]' | Should -Contain 'agent'
         $download['path'] | Should -BeExactly $directory
     }
 
     It 'grants the publishing job read access for that checkout' {
-        $permissions = Get-YamlBlock (Get-CompiledJob) 'permissions:' 4
+        $permissions = (Get-YamlBlock (Get-CompiledJob) 'permissions:' 4) -replace '\s+#.*$', ''
         $permissions | Should -Contain '      contents: read'
         $permissions | Should -Contain '      pull-requests: write'
     }
@@ -985,7 +986,7 @@ Describe 'Compiled re-review size gate' {
             $environment[$name] | Should -BeExactly $export[$name] -Because "the gate must measure what the agent job exports ($name)"
         }
 
-        $permissions = Get-YamlBlock (Get-CompiledJob 'size_gate') 'permissions:' 4
+        $permissions = (Get-YamlBlock (Get-CompiledJob 'size_gate') 'permissions:' 4) -replace '\s+#.*$', ''
         foreach ($scope in 'contents', 'issues', 'pull-requests') { $permissions | Should -Contain "      ${scope}: read" }
         @($permissions | Where-Object { $_ -match ': write$' }) | Should -BeNullOrEmpty
     }
@@ -1055,27 +1056,25 @@ Describe 'Re-review prompt' {
         $script:PromptBody | Should -Match '\bpull_request_read\b'
     }
 
-    It 'allows integrity-blocked conversation comments only with explicit disclosure and complete code coverage' {
+    It 'discloses filtered conversation comments and reviews even when their requests succeed' {
         $step1 = [regex]::Match($script:PromptBody, '(?ms)^## Step 1\b.*?(?=^## |\z)').Value
-        $step1 | Should -Match 'If `get_comments` is blocked specifically by the gateway''s integrity filter'
-        $step1 | Should -Match 'do not bypass the filter or trust additional authors'
-        $step1 | Should -Match 'not failed review-thread or review reads, other tool errors, or unread changed files'
-        $script:Step4 | Should -Match 'except conversation comments blocked by the integrity filter'
-        $script:Step4 | Should -Match 'unread comments'' concerns were not verified'
+        $step1 | Should -Match 'Inspect every `get_comments` and `get_reviews` response.*including successful responses'
+        $step1 | Should -Match 'record every item identifier named by each notice'
+        $step1 | Should -Match 'not missing review-thread history from `get_review_comments`, other tool errors, or unread changed files'
+        $script:Step4 | Should -Match 'except integrity-filtered `get_comments` and `get_reviews` items disclosed'
+        $script:Step4 | Should -Match 'Every item identifier named by `\[Filtered\] \.\.\. removed` notices'
+        $script:Step4 | Should -Match 'unread items'' concerns were not verified'
         $script:Step4 | Should -Match 'Step 3 read every changed file''s `readFiles` in full and reviewed it'
     }
 
-    It 'recovers readable conversation comments from a blocked page and continues to the end' {
+    It 'continues filtered pagination without single-comment retries or treating withheld items as the end' {
         $step1 = [regex]::Match($script:PromptBody, '(?ms)^## Step 1\b.*?(?=^## |\z)').Value
-        $step1 | Should -Match 'perPage: 100'
-        $step1 | Should -Match 'page: \(blockedPage - 1\) \* originalPerPage \+ 1'
-        $step1 | Should -Match 'perPage: 1'
-        $step1 | Should -Match 'Keep `perPage: 1` for the rest of the conversation history'
-        $step1 | Should -Match 'until a successful response returns zero comments'
-        $step1 | Should -Match 'blocked single-comment position.*increment `page`.*continue'
-        $step1 | Should -Match 'A blocked response is not the end of the list'
-        $step1 | Should -Match 'Do not list the original bulk page as unread'
-        $script:Step4 | Should -Match 'single-comment positions still blocked after retry'
+        $step1 | Should -Match 'Do not retry one comment per page, bypass the filter, or trust additional authors'
+        $step1 | Should -Match 'Keep paging both methods with the same `perPage`'
+        $step1 | Should -Match 'continue until a successful empty page with no filtering notice'
+        $step1 | Should -Match 'integrity-policy error.*\n.*continue to the next page|integrity-policy error.*continue to the next page'
+        $step1 | Should -Not -Match 'originalPerPage|perPage: 1`'
+        $script:Step4 | Should -Match 'integrity-blocked requests without identifiers'
     }
 
     It 'points the agent at the patches the export step writes instead of get_files' {
