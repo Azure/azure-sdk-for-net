@@ -1,5 +1,5 @@
 directory: specification/mission/resource-manager/Microsoft.Mission/Mission
-commit: ae8bfcbd69fc161651b0509f4869f55376750f1a
+commit: e3fff2b88bcbe2bfaebff4afd066b69bc82098b8
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 
