@@ -41,6 +41,14 @@ namespace Azure.Generator.Providers.Abstraction
         public override CSharpType? TokenCredentialType => typeof(TokenCredential);
 
         /// <inheritdoc/>
+        /// <remarks>
+        /// Azure.Core's <see cref="ClientOptions"/> carries model proxies through <c>AddProxy</c> and
+        /// <c>TryCreateModelReaderWriterOptions</c>, so generated clients build their <c>ModelReaderWriterOptions</c>
+        /// from their client options and route models through the registered proxies.
+        /// </remarks>
+        public override bool ClientPipelineOptionsSupportsModelProxies => true;
+
+        /// <inheritdoc/>
         public override ValueExpression Create(ValueExpression options, ValueExpression perRetryPolicies)
             => Static(typeof(HttpPipelineBuilder)).Invoke(nameof(HttpPipelineBuilder.Build), [options, perRetryPolicies]);
 

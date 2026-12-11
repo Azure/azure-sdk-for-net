@@ -122,7 +122,7 @@ namespace Azure.Generator.Tests.Visitors
             Assert.IsNotNull(updatedFactoryMethod?.BodyStatements);
 
             var bodyText = updatedFactoryMethod!.BodyStatements!.ToDisplayString();
-            Assert.IsTrue(bodyText.Contains("new global::Samples.SubClient(ClientDiagnostics, Pipeline, _endpoint)"));
+            Assert.IsTrue(bodyText.Contains("new global::Samples.SubClient(ClientDiagnostics, Pipeline, _modelReaderWriterOptions, _endpoint)"));
         }
 
         [TestCase(true)]

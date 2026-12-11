@@ -1,8 +1,9 @@
-﻿global::Azure.Core.XmlWriterContent content = new global::Azure.Core.XmlWriterContent();
+﻿options ??= global::Samples.ModelSerializationExtensions.WireOptions;
+global::Azure.Core.XmlWriterContent content = new global::Azure.Core.XmlWriterContent();
 content.XmlWriter.WriteStartElement(rootNameHint);
 foreach (var item in enumerable)
 {
-    content.XmlWriter.WriteObjectValue(item, global::Samples.ModelSerializationExtensions.WireOptions, childNameHint);
+    content.XmlWriter.WriteObjectValue(item, options, childNameHint);
 }
 content.XmlWriter.WriteEndElement();
 return content;

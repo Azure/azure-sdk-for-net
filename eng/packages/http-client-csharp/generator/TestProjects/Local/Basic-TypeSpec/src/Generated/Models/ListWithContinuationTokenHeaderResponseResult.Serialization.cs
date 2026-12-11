@@ -68,6 +68,18 @@ namespace BasicTypeSpec
             return DeserializeListWithContinuationTokenHeaderResponseResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ListWithContinuationTokenHeaderResponseResult"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ListWithContinuationTokenHeaderResponseResult FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ListWithContinuationTokenHeaderResponseResult>(BasicTypeSpecContext.Default))
+            {
+                return ModelReaderWriter.Read<ListWithContinuationTokenHeaderResponseResult>(response.Content, options, BasicTypeSpecContext.Default);
+            }
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeListWithContinuationTokenHeaderResponseResult(document.RootElement, options);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ListWithContinuationTokenHeaderResponseResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -144,7 +156,8 @@ namespace BasicTypeSpec
                     List<ThingModel> array = new List<ThingModel>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ThingModel.DeserializeThingModel(item, item.GetUtf8Bytes(), options));
+                        ThingModel thingModel = options.ShouldReadThroughProxy<ThingModel>(BasicTypeSpecContext.Default) ? ModelReaderWriter.Read<ThingModel>(item.GetUtf8Bytes(), options, BasicTypeSpecContext.Default) : ThingModel.DeserializeThingModel(item, item.GetUtf8Bytes(), options);
+                        array.Add(thingModel);
                     }
                     things = array;
                     continue;

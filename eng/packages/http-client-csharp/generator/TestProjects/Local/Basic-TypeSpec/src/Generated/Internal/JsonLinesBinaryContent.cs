@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
@@ -23,12 +24,15 @@ namespace BasicTypeSpec
             10
         };
         private readonly bool _writeRawData;
+        private readonly ModelReaderWriterOptions _options;
 
         /// <param name="values"></param>
+        /// <param name="options"></param>
         /// <param name="writeRawData"></param>
-        public JsonLinesBinaryContent(IAsyncEnumerable<T> values, bool writeRawData = false)
+        public JsonLinesBinaryContent(IAsyncEnumerable<T> values, ModelReaderWriterOptions options, bool writeRawData = false)
         {
             _values = values;
+            _options = options;
             _writeRawData = writeRawData;
         }
 
@@ -58,7 +62,7 @@ namespace BasicTypeSpec
                     }
                     else
                     {
-                        writer.WriteObjectValue(value, ModelSerializationExtensions.WireOptions);
+                        writer.WriteObjectValue(value, _options);
                     }
                     await writer.FlushAsync(cancellationToken).ConfigureAwait(false);
                 }

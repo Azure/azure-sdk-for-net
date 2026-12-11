@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using Azure;
 using Azure.Core;
@@ -17,18 +18,21 @@ namespace Samples
     internal partial class GetCatsCollectionResultOfT : global::Azure.Pageable<global::Samples.Models.Cat>
     {
         private readonly global::Samples.CatClient _client;
+        private readonly global::System.ClientModel.Primitives.ModelReaderWriterOptions _modelReaderWriterOptions;
         private readonly string _myToken;
         private readonly global::Azure.RequestContext _context;
         private readonly string _diagnosticScope;
 
         /// <summary> Initializes a new instance of GetCatsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
         /// <param name="client"> The CatClient client used to send requests. </param>
+        /// <param name="modelReaderWriterOptions"> The options used to read the pages, including the model proxies configured on the client options. </param>
         /// <param name="myToken"> myToken description. </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
         /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-        public GetCatsCollectionResultOfT(global::Samples.CatClient client, string myToken, global::Azure.RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
+        public GetCatsCollectionResultOfT(global::Samples.CatClient client, global::System.ClientModel.Primitives.ModelReaderWriterOptions modelReaderWriterOptions, string myToken, global::Azure.RequestContext context, string diagnosticScope) : base((context?.CancellationToken ?? default))
         {
             _client = client;
+            _modelReaderWriterOptions = modelReaderWriterOptions;
             _myToken = myToken;
             _context = context;
             _diagnosticScope = diagnosticScope;
@@ -48,7 +52,7 @@ namespace Samples
                 {
                     yield break;
                 }
-                global::Samples.Models.Page result = ((global::Samples.Models.Page)response);
+                global::Samples.Models.Page result = global::Samples.Models.Page.FromResponse(response, _modelReaderWriterOptions);
                 if ((response.Headers.TryGetValue("nextPage", out string value) && !string.IsNullOrEmpty(value)))
                 {
                     nextPage = value;

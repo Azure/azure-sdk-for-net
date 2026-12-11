@@ -73,12 +73,32 @@ namespace BasicTypeSpec
             return RequestContent.Create(thingModel, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ThingModel"/> from. </param>
         public static explicit operator ThingModel(Response response)
         {
             BinaryData data = response.Content;
             using JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions);
             return DeserializeThingModel(document.RootElement, data, ModelSerializationExtensions.WireOptions);
+        }
+
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ThingModel"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static ThingModel FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<ThingModel>(BasicTypeSpecContext.Default))
+            {
+                return ModelReaderWriter.Read<ThingModel>(response.Content, options, BasicTypeSpecContext.Default);
+            }
+            BinaryData data = response.Content;
+            using JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeThingModel(document.RootElement, data, options);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -379,7 +399,7 @@ namespace BasicTypeSpec
                     requiredNullableList = array;
                     continue;
                 }
-                patch.Set(prop.GetJsonPatchPath(), prop.Value.GetUtf8Bytes());
+                patch.Set([.. "$."u8, .. Encoding.UTF8.GetBytes(prop.Name)], prop.Value.GetUtf8Bytes());
             }
             return new ThingModel(
                 name,

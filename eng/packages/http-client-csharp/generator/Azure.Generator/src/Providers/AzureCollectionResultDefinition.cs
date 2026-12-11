@@ -12,6 +12,7 @@ using Azure.Core;
 using Azure.Core.Pipeline;
 using Azure.Generator.Extensions;
 using Azure.Generator.Providers.Abstraction;
+using Azure.Generator.Utilities;
 using Microsoft.TypeSpec.Generator.ClientModel.Providers;
 using Microsoft.TypeSpec.Generator.Expressions;
 using Microsoft.TypeSpec.Generator.Input;
@@ -158,7 +159,7 @@ namespace Azure.Generator.Providers
                     out var responseVariable),
                 // Early exit if response is null
                 new IfStatement(responseVariable.Is(Null)) { new YieldBreakStatement() },
-                Declare("result", ResponseModelType, responseVariable.CastTo(ResponseModelType), out var resultVariable),
+                Declare("result", ResponseModelType, ToResponseModel(responseVariable), out var resultVariable),
             };
 
             // Determine the next page link/token from the current response BEFORE yielding, so that the
@@ -248,6 +249,15 @@ namespace Azure.Generator.Providers
             return new IfStatement(condition) { new YieldBreakStatement() };
         }
 
+        // Pages, including their next link or continuation token, are read with the client's options so the model proxies
+        // configured on the client options apply. The explicit cast operator can't take those options. Protocol pages keep
+        // the cast: their items are written back to BinaryData with the proxy-free JSON or XML options, so reading them through
+        // the proxies would change the raw item payloads.
+        private ValueExpression ToResponseModel(ValueExpression response)
+            => !_isProtocol && ModelReaderWriterOptionsField != null && ModelProxyHelpers.HasFromResponseWithOptions(ResponseModel)
+                ? ModelProxyHelpers.FromResponse(ResponseModelType, response, ModelReaderWriterOptionsField)
+                : response.CastTo(ResponseModelType);
+
         private MethodBodyStatement[] ConvertItemsToListOfBinaryData(VariableExpression responseVariable, out VariableExpression itemsVariable)
         {
             return
@@ -275,7 +285,7 @@ namespace Azure.Generator.Providers
                         ? [PageSizeHintParameter, Null, EnumerationCancellationTokenParameter]
                         : [PageSizeHintParameter, Null], IsAsync),
                     out var responseVariable),
-                Declare("result", ResponseModelType, responseVariable.CastTo(ResponseModelType), out var resultVariable),
+                Declare("result", ResponseModelType, ToResponseModel(responseVariable), out var resultVariable),
             };
 
             if (_isProtocol)

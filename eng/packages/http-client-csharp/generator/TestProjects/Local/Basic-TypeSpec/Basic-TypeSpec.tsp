@@ -655,6 +655,21 @@ model Page<T> {
 @list
 op ListWithPaging(): Page<ThingModel>;
 
+@doc("A page of things whose model is public, so model proxies registered for it apply to paging.")
+@access(Access.public)
+model ThingPage {
+  @pageItems
+  things: ThingModel[];
+
+  @nextLink next?: url;
+}
+
+@route("/link/public")
+@doc("List things with nextlink using a public page model")
+@convenientAPI(true)
+@list
+op ListWithPublicPageModel(): ThingPage;
+
 @route("conditionalrequest")
 @doc("A sample operation with conditional requests")
 @convenientAPI(true)
@@ -722,6 +737,74 @@ op UpdateXmlAdvancedModel(@body body: XmlAdvancedModel, @header contentType: "ap
   @header contentType: "application/xml";
   @body body: XmlAdvancedModel;
 };
+
+@doc("Base animal with discriminator")
+@discriminator("kind")
+model Animal {
+  @doc("The kind of animal")
+  kind: string;
+
+  @doc("Name of the animal")
+  name: string;
+}
+
+alias PetContent = {
+  @doc("Whether the pet is trained")
+  trained: boolean;
+};
+
+@doc("Pet is a discriminated animal")
+model Pet extends Animal {
+  kind: "pet";
+  ...PetContent;
+}
+
+alias DogContent = {
+  @doc("The breed of the dog")
+  breed: string;
+};
+
+@doc("Dog is a specific type of pet with hierarchy building")
+@Azure.ClientGenerator.Core.Legacy.hierarchyBuilding(Pet)
+model Dog extends Animal {
+  kind: "dog";
+  ...PetContent;
+  ...DogContent;
+}
+
+@route("/animals")
+interface AnimalOperations {
+  @doc("Update a pet as an animal")
+  @put
+  @route("/pet/as-animal")
+  updatePetAsAnimal(@body animal: Animal): Animal;
+
+  @doc("Update a dog as an animal")
+  @put
+  @route("/dog/as-animal")
+  updateDogAsAnimal(@body animal: Animal): Animal;
+}
+
+@route("/pets")
+interface PetOperations {
+  @doc("Update a pet as a pet")
+  @put
+  @route("/pet/as-pet")
+  updatePetAsPet(@body pet: Pet): Pet;
+
+  @doc("Update a dog as a pet")
+  @put
+  @route("/dog/as-pet")
+  updateDogAsPet(@body pet: Pet): Pet;
+}
+
+@route("/dogs")
+interface DogOperations {
+  @doc("Update a dog as a dog")
+  @put
+  @route("/dog/as-dog")
+  updateDogAsDog(@body dog: Dog): Dog;
+}
 
 @route("/plants")
 interface PlantOperations {

@@ -39,7 +39,7 @@
     "dist/generator/**"
   ],
   "dependencies": {
-    "@typespec/http-client-csharp": "1.0.0-alpha.20261207.4"
+    "@typespec/http-client-csharp": "file:../../../../typespec/packages/http-client-csharp/debug/20261209/typespec-http-client-csharp-1.0.0-alpha-20261209154734.2a8eecf.tgz"
   },
   "peerDependencies": {
     "@azure-tools/typespec-azure-core": ">=0.74.0 <0.75.0",

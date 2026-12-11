@@ -90,6 +90,15 @@ namespace BasicTypeSpec
             return content;
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            XmlWriterContent content = new XmlWriterContent();
+            content.XmlWriter.WriteObjectValue(this, options, "AdvancedXmlModel");
+            return content;
+        }
+
         /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="XmlAdvancedModel"/> from. </param>
         public static explicit operator XmlAdvancedModel(Response response)
         {
@@ -100,6 +109,23 @@ namespace BasicTypeSpec
             }
 
             return DeserializeXmlAdvancedModel(XElement.Load(stream, LoadOptions.PreserveWhitespace), ModelSerializationExtensions.WireOptions);
+        }
+
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="XmlAdvancedModel"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static XmlAdvancedModel FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<XmlAdvancedModel>(BasicTypeSpecContext.Default))
+            {
+                return ModelReaderWriter.Read<XmlAdvancedModel>(response.Content, options, BasicTypeSpecContext.Default);
+            }
+            using Stream stream = response.ContentStream;
+            if (stream == null)
+            {
+                return default;
+            }
+
+            return DeserializeXmlAdvancedModel(XElement.Load(stream, LoadOptions.PreserveWhitespace), options);
         }
 
         /// <param name="writer"> The XML writer. </param>
@@ -501,7 +527,8 @@ namespace BasicTypeSpec
                 }
                 if (localName == "unwrappedItems")
                 {
-                    unwrappedItems.Add(XmlItem.DeserializeXmlItem(child, options));
+                    XmlItem xmlItem = options.ShouldReadThroughProxy<XmlItem>(BasicTypeSpecContext.Default) ? ModelReaderWriter.Read<XmlItem>(child.GetUtf8Bytes(), options, BasicTypeSpecContext.Default) : XmlItem.DeserializeXmlItem(child, options);
+                    unwrappedItems.Add(xmlItem);
                     continue;
                 }
                 if (localName == "wrappedColors")
@@ -519,19 +546,20 @@ namespace BasicTypeSpec
                     List<XmlItem> array = new List<XmlItem>();
                     foreach (var e in child.Elements("Item"))
                     {
-                        array.Add(XmlItem.DeserializeXmlItem(e, options));
+                        XmlItem xmlItem = options.ShouldReadThroughProxy<XmlItem>(BasicTypeSpecContext.Default) ? ModelReaderWriter.Read<XmlItem>(e.GetUtf8Bytes(), options, BasicTypeSpecContext.Default) : XmlItem.DeserializeXmlItem(e, options);
+                        array.Add(xmlItem);
                     }
                     items = array;
                     continue;
                 }
                 if (localName == "nestedModel")
                 {
-                    nestedModel = XmlNestedModel.DeserializeXmlNestedModel(child, options);
+                    nestedModel = options.ShouldReadThroughProxy<XmlNestedModel>(BasicTypeSpecContext.Default) ? ModelReaderWriter.Read<XmlNestedModel>(child.GetUtf8Bytes(), options, BasicTypeSpecContext.Default) : XmlNestedModel.DeserializeXmlNestedModel(child, options);
                     continue;
                 }
                 if (localName == "optionalNestedModel")
                 {
-                    optionalNestedModel = XmlNestedModel.DeserializeXmlNestedModel(child, options);
+                    optionalNestedModel = options.ShouldReadThroughProxy<XmlNestedModel>(BasicTypeSpecContext.Default) ? ModelReaderWriter.Read<XmlNestedModel>(child.GetUtf8Bytes(), options, BasicTypeSpecContext.Default) : XmlNestedModel.DeserializeXmlNestedModel(child, options);
                     continue;
                 }
                 if (localName == "metadata")
@@ -606,7 +634,7 @@ namespace BasicTypeSpec
                 }
                 if (localName == "anotherModel" && ns == anotherModelNs)
                 {
-                    anotherModel = XmlNestedModel.DeserializeXmlNestedModel(child, options);
+                    anotherModel = options.ShouldReadThroughProxy<XmlNestedModel>(BasicTypeSpecContext.Default) ? ModelReaderWriter.Read<XmlNestedModel>(child.GetUtf8Bytes(), options, BasicTypeSpecContext.Default) : XmlNestedModel.DeserializeXmlNestedModel(child, options);
                     continue;
                 }
                 if (localName == "modelsWithNamespaces")
@@ -614,14 +642,16 @@ namespace BasicTypeSpec
                     List<XmlModelWithNamespace> array = new List<XmlModelWithNamespace>();
                     foreach (var e in child.Elements(modelsWithNamespacesNs + "XmlModelWithNamespace"))
                     {
-                        array.Add(XmlModelWithNamespace.DeserializeXmlModelWithNamespace(e, options));
+                        XmlModelWithNamespace xmlModelWithNamespace = options.ShouldReadThroughProxy<XmlModelWithNamespace>(BasicTypeSpecContext.Default) ? ModelReaderWriter.Read<XmlModelWithNamespace>(e.GetUtf8Bytes(), options, BasicTypeSpecContext.Default) : XmlModelWithNamespace.DeserializeXmlModelWithNamespace(e, options);
+                        array.Add(xmlModelWithNamespace);
                     }
                     modelsWithNamespaces = array;
                     continue;
                 }
                 if (localName == "unwrappedModelsWithNamespaces")
                 {
-                    unwrappedModelsWithNamespaces.Add(XmlModelWithNamespace.DeserializeXmlModelWithNamespace(child, options));
+                    XmlModelWithNamespace xmlModelWithNamespace = options.ShouldReadThroughProxy<XmlModelWithNamespace>(BasicTypeSpecContext.Default) ? ModelReaderWriter.Read<XmlModelWithNamespace>(child.GetUtf8Bytes(), options, BasicTypeSpecContext.Default) : XmlModelWithNamespace.DeserializeXmlModelWithNamespace(child, options);
+                    unwrappedModelsWithNamespaces.Add(xmlModelWithNamespace);
                     continue;
                 }
                 if (localName == "listOfListFoo")
@@ -632,7 +662,8 @@ namespace BasicTypeSpec
                         List<XmlItem> list = new List<XmlItem>();
                         foreach (var item in e.Elements())
                         {
-                            list.Add(XmlItem.DeserializeXmlItem(item, options));
+                            XmlItem xmlItem = options.ShouldReadThroughProxy<XmlItem>(BasicTypeSpecContext.Default) ? ModelReaderWriter.Read<XmlItem>(item.GetUtf8Bytes(), options, BasicTypeSpecContext.Default) : XmlItem.DeserializeXmlItem(item, options);
+                            list.Add(xmlItem);
                         }
                         array.Add(list);
                     }
@@ -644,7 +675,8 @@ namespace BasicTypeSpec
                     Dictionary<string, XmlItem> dictionary = new Dictionary<string, XmlItem>();
                     foreach (var e in child.Elements())
                     {
-                        dictionary.Add(e.Name.LocalName, XmlItem.DeserializeXmlItem(e, options));
+                        XmlItem xmlItem = options.ShouldReadThroughProxy<XmlItem>(BasicTypeSpecContext.Default) ? ModelReaderWriter.Read<XmlItem>(e.GetUtf8Bytes(), options, BasicTypeSpecContext.Default) : XmlItem.DeserializeXmlItem(e, options);
+                        dictionary.Add(e.Name.LocalName, xmlItem);
                     }
                     dictionaryFoo = dictionary;
                     continue;
@@ -657,7 +689,8 @@ namespace BasicTypeSpec
                         Dictionary<string, XmlItem> dict = new Dictionary<string, XmlItem>();
                         foreach (var item in e.Elements())
                         {
-                            dict.Add(item.Name.LocalName, XmlItem.DeserializeXmlItem(item, options));
+                            XmlItem xmlItem = options.ShouldReadThroughProxy<XmlItem>(BasicTypeSpecContext.Default) ? ModelReaderWriter.Read<XmlItem>(item.GetUtf8Bytes(), options, BasicTypeSpecContext.Default) : XmlItem.DeserializeXmlItem(item, options);
+                            dict.Add(item.Name.LocalName, xmlItem);
                         }
                         dictionary.Add(e.Name.LocalName, dict);
                     }
@@ -672,7 +705,8 @@ namespace BasicTypeSpec
                         List<XmlItem> list = new List<XmlItem>();
                         foreach (var item in e.Elements())
                         {
-                            list.Add(XmlItem.DeserializeXmlItem(item, options));
+                            XmlItem xmlItem = options.ShouldReadThroughProxy<XmlItem>(BasicTypeSpecContext.Default) ? ModelReaderWriter.Read<XmlItem>(item.GetUtf8Bytes(), options, BasicTypeSpecContext.Default) : XmlItem.DeserializeXmlItem(item, options);
+                            list.Add(xmlItem);
                         }
                         dictionary.Add(e.Name.LocalName, list);
                     }
@@ -687,7 +721,8 @@ namespace BasicTypeSpec
                         Dictionary<string, XmlItem> dict = new Dictionary<string, XmlItem>();
                         foreach (var item in e.Elements())
                         {
-                            dict.Add(item.Name.LocalName, XmlItem.DeserializeXmlItem(item, options));
+                            XmlItem xmlItem = options.ShouldReadThroughProxy<XmlItem>(BasicTypeSpecContext.Default) ? ModelReaderWriter.Read<XmlItem>(item.GetUtf8Bytes(), options, BasicTypeSpecContext.Default) : XmlItem.DeserializeXmlItem(item, options);
+                            dict.Add(item.Name.LocalName, xmlItem);
                         }
                         array.Add(dict);
                     }

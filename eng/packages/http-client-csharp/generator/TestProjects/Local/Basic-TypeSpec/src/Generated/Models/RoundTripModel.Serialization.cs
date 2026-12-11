@@ -75,12 +75,32 @@ namespace BasicTypeSpec
             return RequestContent.Create(roundTripModel, ModelSerializationExtensions.WireOptions);
         }
 
+        /// <summary> Converts the model to RequestContent using the specified options. </summary>
+        /// <param name="options"> The options used to write the model, including the registered model proxies. </param>
+        internal virtual RequestContent ToRequestContent(ModelReaderWriterOptions options)
+        {
+            return RequestContent.Create(this, options);
+        }
+
         /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="RoundTripModel"/> from. </param>
         public static explicit operator RoundTripModel(Response response)
         {
             BinaryData data = response.Content;
             using JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions);
             return DeserializeRoundTripModel(document.RootElement, data, ModelSerializationExtensions.WireOptions);
+        }
+
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="RoundTripModel"/> from. </param>
+        /// <param name="options"> The options used to read the model, including the registered model proxies. </param>
+        internal static RoundTripModel FromResponse(Response response, ModelReaderWriterOptions options)
+        {
+            if (options.ShouldReadThroughProxy<RoundTripModel>(BasicTypeSpecContext.Default))
+            {
+                return ModelReaderWriter.Read<RoundTripModel>(response.Content, options, BasicTypeSpecContext.Default);
+            }
+            BinaryData data = response.Content;
+            using JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeRoundTripModel(document.RootElement, data, options);
         }
 
         /// <param name="writer"> The JSON writer. </param>
@@ -687,7 +707,7 @@ namespace BasicTypeSpec
                 }
                 if (prop.NameEquals("requiredModel"u8))
                 {
-                    requiredModel = ThingModel.DeserializeThingModel(prop.Value, prop.Value.GetUtf8Bytes(), options);
+                    requiredModel = options.ShouldReadThroughProxy<ThingModel>(BasicTypeSpecContext.Default) ? ModelReaderWriter.Read<ThingModel>(prop.Value.GetUtf8Bytes(), options, BasicTypeSpecContext.Default) : ThingModel.DeserializeThingModel(prop.Value, prop.Value.GetUtf8Bytes(), options);
                     continue;
                 }
                 if (prop.NameEquals("intExtensibleEnum"u8))
@@ -901,7 +921,7 @@ namespace BasicTypeSpec
                 }
                 if (prop.NameEquals("modelWithRequiredNullable"u8))
                 {
-                    modelWithRequiredNullable = ModelWithRequiredNullableProperties.DeserializeModelWithRequiredNullableProperties(prop.Value, prop.Value.GetUtf8Bytes(), options);
+                    modelWithRequiredNullable = options.ShouldReadThroughProxy<ModelWithRequiredNullableProperties>(BasicTypeSpecContext.Default) ? ModelReaderWriter.Read<ModelWithRequiredNullableProperties>(prop.Value.GetUtf8Bytes(), options, BasicTypeSpecContext.Default) : ModelWithRequiredNullableProperties.DeserializeModelWithRequiredNullableProperties(prop.Value, prop.Value.GetUtf8Bytes(), options);
                     continue;
                 }
                 if (prop.NameEquals("requiredBytes"u8))
@@ -909,7 +929,7 @@ namespace BasicTypeSpec
                     requiredBytes = BinaryData.FromBytes(prop.Value.GetBytesFromBase64("D"));
                     continue;
                 }
-                patch.Set(prop.GetJsonPatchPath(), prop.Value.GetUtf8Bytes());
+                patch.Set([.. "$."u8, .. Encoding.UTF8.GetBytes(prop.Name)], prop.Value.GetUtf8Bytes());
             }
             return new RoundTripModel(
                 requiredString,
