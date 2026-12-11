@@ -72,7 +72,7 @@ namespace Azure.ResourceManager.CostManagement.PriceEstimation.Models
 
         /// <summary> Converts a string to a <see cref="EstimateValueKind"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator EstimateValueKind?(string value) => value == null ? null : new EstimateValueKind(value);
+        public static implicit operator EstimateValueKind?(string value) => value == null ? (EstimateValueKind?)null : new EstimateValueKind(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
