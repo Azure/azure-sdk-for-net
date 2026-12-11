@@ -250,7 +250,7 @@ namespace Azure.Generator.Visitors
                 return false;
             }
 
-            matchConditionParams = GetMatchConditionParameters(method.Signature.Parameters);
+            matchConditionParams = GetMatchConditionParameters(method.Signature.Parameters, headerFlags);
             return matchConditionParams.Count > 0;
         }
 
@@ -271,21 +271,22 @@ namespace Azure.Generator.Visitors
                 case RequestConditionHeaders.IfMatch | RequestConditionHeaders.IfNoneMatch:
                     // Handle the case where both IfMatch/IfNoneMatch parameters are present
                     // Group them into a single MatchConditions parameter
-                    UpdateMethodWithConditionsParameter(method, matchConditionParams[0], headerFlags);
+                    UpdateMethodWithConditionsParameter(method, matchConditionParams, headerFlags);
                     break;
 
                 default:
                     // Default to RequestConditions type
-                    UpdateMethodWithConditionsParameter(method, matchConditionParams[0], headerFlags);
+                    UpdateMethodWithConditionsParameter(method, matchConditionParams, headerFlags);
                     break;
             }
         }
 
         private static void UpdateMethodWithConditionsParameter(
             ScmMethodProvider method,
-            ParameterProvider originalMatchConditionsParameter,
+            IReadOnlyList<ParameterProvider> matchConditionParams,
             RequestConditionHeaders headerFlags)
         {
+            var originalMatchConditionsParameter = matchConditionParams[0];
             var updatedConditionsParameter = GetConditionsParameter(
                 originalMatchConditionsParameter,
                 headerFlags);
@@ -303,7 +304,7 @@ namespace Azure.Generator.Visitors
 
             foreach (var param in method.Signature.Parameters)
             {
-                if (_conditionalHeaders.Contains(param.WireInfo.SerializedName))
+                if (matchConditionParams.Contains(param))
                 {
                     if (!addedConditionsParameter)
                     {
@@ -311,7 +312,7 @@ namespace Azure.Generator.Visitors
                         xmlParameterDocs.Add(new XmlDocParamStatement(updatedConditionsParameter));
                         addedConditionsParameter = true;
                     }
-                    // Skip all conditional header parameters
+                    // Skip the grouped conditional header parameters
                 }
                 else
                 {
@@ -347,36 +348,37 @@ namespace Azure.Generator.Visitors
                     continue;
                 }
 
-                var headerName = parameter.SerializedName;
-                if (!_conditionalHeaders.Contains(headerName))
-                {
-                    continue;
-                }
-
-                // Map header names to flags using string comparison
-                if (string.Equals(headerName, IfMatch, StringComparison.OrdinalIgnoreCase) ||
-                    string.Equals(headerName, IfMatch.ToIdentifierName(), StringComparison.OrdinalIgnoreCase))
-                {
-                    flags |= RequestConditionHeaders.IfMatch;
-                }
-                else if (string.Equals(headerName, IfNoneMatch, StringComparison.OrdinalIgnoreCase) ||
-                         string.Equals(headerName, IfNoneMatch.ToIdentifierName(), StringComparison.OrdinalIgnoreCase))
-                {
-                    flags |= RequestConditionHeaders.IfNoneMatch;
-                }
-                else if (string.Equals(headerName, IfModifiedSince, StringComparison.OrdinalIgnoreCase) ||
-                         string.Equals(headerName, IfModifiedSince.ToIdentifierName(), StringComparison.OrdinalIgnoreCase))
-                {
-                    flags |= RequestConditionHeaders.IfModifiedSince;
-                }
-                else if (string.Equals(headerName, IfUnmodifiedSince, StringComparison.OrdinalIgnoreCase) ||
-                         string.Equals(headerName, IfUnmodifiedSince.ToIdentifierName(), StringComparison.OrdinalIgnoreCase))
-                {
-                    flags |= RequestConditionHeaders.IfUnmodifiedSince;
-                }
+                flags |= GetRequestConditionHeader(parameter.SerializedName);
             }
 
             return flags;
+        }
+
+        private static RequestConditionHeaders GetRequestConditionHeader(string headerName)
+        {
+            // Map header names to flags using string comparison
+            if (string.Equals(headerName, IfMatch, StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(headerName, IfMatch.ToIdentifierName(), StringComparison.OrdinalIgnoreCase))
+            {
+                return RequestConditionHeaders.IfMatch;
+            }
+            if (string.Equals(headerName, IfNoneMatch, StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(headerName, IfNoneMatch.ToIdentifierName(), StringComparison.OrdinalIgnoreCase))
+            {
+                return RequestConditionHeaders.IfNoneMatch;
+            }
+            if (string.Equals(headerName, IfModifiedSince, StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(headerName, IfModifiedSince.ToIdentifierName(), StringComparison.OrdinalIgnoreCase))
+            {
+                return RequestConditionHeaders.IfModifiedSince;
+            }
+            if (string.Equals(headerName, IfUnmodifiedSince, StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(headerName, IfUnmodifiedSince.ToIdentifierName(), StringComparison.OrdinalIgnoreCase))
+            {
+                return RequestConditionHeaders.IfUnmodifiedSince;
+            }
+
+            return RequestConditionHeaders.None;
         }
 
         private static string? ParseRequestConditionsSerializationFormat(IReadOnlyList<ParameterProvider> matchConditionParams)
@@ -461,12 +463,14 @@ namespace Azure.Generator.Visitors
                 }
             }
 
+            var matchConditionParamNames = new HashSet<string>(matchConditionParams.Select(p => p.Name));
             foreach (var statement in method.BodyStatements)
             {
                 var updatedStatement = UpdateMethodInvocationStatement(
                     method.Kind == ScmMethodKind.Protocol,
                     statement,
-                    requestConditionsParameter);
+                    requestConditionsParameter,
+                    matchConditionParamNames);
                 updatedStatements.Add(updatedStatement);
             }
 
@@ -476,7 +480,8 @@ namespace Azure.Generator.Visitors
         private static MethodBodyStatement UpdateMethodInvocationStatement(
             bool isProtocolMethod,
             MethodBodyStatement statement,
-            ParameterProvider replacementParameter)
+            ParameterProvider replacementParameter,
+            IReadOnlySet<string> matchConditionParamNames)
         {
             switch (statement)
             {
@@ -486,12 +491,12 @@ namespace Azure.Generator.Visitors
                         if (tryBodyStatement is ExpressionStatement { Expression: AssignmentExpression { Value: InvokeMethodExpression invoke } } expr &&
                             IsCreateRequestMethodInvocation(invoke))
                         {
-                            UpdateInvokeMethodArguments(invoke, replacementParameter);
+                            UpdateInvokeMethodArguments(invoke, replacementParameter, matchConditionParamNames);
                             expr.Update(expression: new AssignmentExpression(((AssignmentExpression)expr.Expression).Variable, invoke));
                         }
                         else if (tryBodyStatement is ExpressionStatement { Expression: KeywordExpression { Expression: NewInstanceExpression newInstanceExpression } keyword } expr1)
                         {
-                            var updatedNewInstanceExpression1 = GetNewInstanceExpression(newInstanceExpression, replacementParameter);
+                            var updatedNewInstanceExpression1 = GetNewInstanceExpression(newInstanceExpression, replacementParameter, matchConditionParamNames);
                             keyword.Update(keyword.Keyword, updatedNewInstanceExpression1);
                             expr1.Update(expression: keyword);
                         }
@@ -499,18 +504,18 @@ namespace Azure.Generator.Visitors
                     break;
 
                 case ExpressionStatement { Expression: KeywordExpression { Expression: InvokeMethodExpression invoke } keyword } expr:
-                    UpdateInvokeMethodArguments(invoke, replacementParameter);
+                    UpdateInvokeMethodArguments(invoke, replacementParameter, matchConditionParamNames);
                     keyword.Update(keyword.Keyword, invoke);
                     expr.Update(expression: keyword);
                     break;
                 case ExpressionStatement { Expression: AssignmentExpression { Value: ClientResponseApi { Original: InvokeMethodExpression invoke } } }:
-                    UpdateInvokeMethodArguments(invoke, replacementParameter);
+                    UpdateInvokeMethodArguments(invoke, replacementParameter, matchConditionParamNames);
                     break;
                 case ExpressionStatement { Expression: AssignmentExpression { Value: InvokeMethodExpression invoke } }:
-                    UpdateInvokeMethodArguments(invoke, replacementParameter);
+                    UpdateInvokeMethodArguments(invoke, replacementParameter, matchConditionParamNames);
                     break;
                 case ExpressionStatement { Expression: KeywordExpression { Expression: NewInstanceExpression newInstanceExpression } keyword } expr:
-                    var updatedNewInstanceExpression = GetNewInstanceExpression(newInstanceExpression, replacementParameter);
+                    var updatedNewInstanceExpression = GetNewInstanceExpression(newInstanceExpression, replacementParameter, matchConditionParamNames);
                     keyword.Update(keyword.Keyword, updatedNewInstanceExpression);
                     expr.Update(expression: keyword);
                     break;
@@ -518,26 +523,35 @@ namespace Azure.Generator.Visitors
 
             return statement;
 
-            static void UpdateInvokeMethodArguments(InvokeMethodExpression invokeExpression, ParameterProvider replacementParameter)
+            static void UpdateInvokeMethodArguments(
+                InvokeMethodExpression invokeExpression,
+                ParameterProvider replacementParameter,
+                IReadOnlySet<string> matchConditionParamNames)
             {
-                var updatedArguments = ReplaceConditionalHeaderArguments(invokeExpression.Arguments, replacementParameter);
+                var updatedArguments = ReplaceConditionalHeaderArguments(invokeExpression.Arguments, replacementParameter, matchConditionParamNames);
                 invokeExpression.Update(arguments: updatedArguments);
             }
 
-            static NewInstanceExpression GetNewInstanceExpression(NewInstanceExpression newInstanceExpression, ParameterProvider replacementParameter)
+            static NewInstanceExpression GetNewInstanceExpression(
+                NewInstanceExpression newInstanceExpression,
+                ParameterProvider replacementParameter,
+                IReadOnlySet<string> matchConditionParamNames)
             {
-                var updatedArguments = ReplaceConditionalHeaderArguments(newInstanceExpression.Parameters, replacementParameter);
+                var updatedArguments = ReplaceConditionalHeaderArguments(newInstanceExpression.Parameters, replacementParameter, matchConditionParamNames);
                 return new NewInstanceExpression(newInstanceExpression.Type, updatedArguments, newInstanceExpression.InitExpression);
             }
 
-            static List<ValueExpression> ReplaceConditionalHeaderArguments(IReadOnlyList<ValueExpression> arguments, ParameterProvider replacementParameter)
+            static List<ValueExpression> ReplaceConditionalHeaderArguments(
+                IReadOnlyList<ValueExpression> arguments,
+                ParameterProvider replacementParameter,
+                IReadOnlySet<string> matchConditionParamNames)
             {
                 var updatedArguments = new List<ValueExpression>();
                 bool addedMatchConditions = false;
 
                 foreach (var argument in arguments)
                 {
-                    if (argument is VariableExpression variable && _conditionalHeaders.Contains(variable.Declaration.RequestedName))
+                    if (argument is VariableExpression variable && matchConditionParamNames.Contains(variable.Declaration.RequestedName))
                     {
                         if (!addedMatchConditions)
                         {
@@ -644,14 +658,20 @@ namespace Azure.Generator.Visitors
             return false;
         }
 
-        private static List<ParameterProvider> GetMatchConditionParameters(IReadOnlyList<ParameterProvider> parameters)
+        private static List<ParameterProvider> GetMatchConditionParameters(
+            IReadOnlyList<ParameterProvider> parameters,
+            RequestConditionHeaders headerFlags)
         {
             var matchConditionParams = new List<ParameterProvider>();
 
             foreach (var parameter in parameters)
             {
+                // Only include the optional conditional headers represented in the header flags.
+                // Required conditional headers are kept as separate parameters.
                 if (parameter.Location == ParameterLocation.Header &&
-                   _conditionalHeaders.Contains(parameter.WireInfo.SerializedName))
+                    GetRequestConditionHeader(parameter.WireInfo.SerializedName) is var headerFlag &&
+                    headerFlag != RequestConditionHeaders.None &&
+                    headerFlags.HasFlag(headerFlag))
                 {
                     matchConditionParams.Add(parameter);
                 }

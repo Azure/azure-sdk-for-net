@@ -348,6 +348,127 @@ namespace Azure.Generator.Tests.Visitors
             Assert.AreEqual(Helpers.GetExpectedFromFile(), file.Content);
         }
 
+        // Regression test ensuring that a required conditional header is not grouped with
+        // the optional conditional headers of the same operation.
+        [Test]
+        public void TestValidateCreateRequestMethod_RequiredIfMatchWithOptionalIfNoneMatch()
+        {
+            var visitor = new TestMatchConditionsHeaderVisitor();
+            var eTagType = InputFactory.Primitive.String("eTag", "Azure.Core.eTag");
+            var parameters = new List<InputParameter>
+            {
+                CreateTestParameter("ifMatch", "If-Match", InputRequestLocation.Header, isRequired: true, type: eTagType),
+                CreateTestParameter("ifNoneMatch", "If-None-Match", InputRequestLocation.Header, type: eTagType)
+            };
+            var methodParameters = new List<InputMethodParameter>
+            {
+                CreateTestMethodParameter("ifMatch", "If-Match", InputRequestLocation.Header, isRequired: true, type: eTagType),
+                CreateTestMethodParameter("ifNoneMatch", "If-None-Match", InputRequestLocation.Header, type: eTagType)
+            };
+            var responseModel = InputFactory.Model("foo");
+            var operation = InputFactory.Operation(
+                "foo",
+                parameters: parameters,
+                responses: [InputFactory.OperationResponse(bodytype: responseModel)]);
+            var serviceMethod = InputFactory.LongRunningServiceMethod(
+                "foo",
+                operation,
+                parameters: methodParameters,
+                response: InputFactory.ServiceMethodResponse(responseModel, ["result"]));
+            var inputClient = InputFactory.Client("TestClient", methods: [serviceMethod]);
+            MockHelpers.LoadMockGenerator(clients: () => [inputClient]);
+
+            var clientProvider = AzureClientGenerator.Instance.TypeFactory.CreateClient(inputClient);
+            Assert.IsNotNull(clientProvider);
+
+            var restClient = clientProvider!.RestClient;
+            var method = restClient.Methods.First();
+            _ = visitor.VisitCreateRequest(serviceMethod, restClient, method);
+
+            var writer = new TypeProviderWriter(restClient);
+            var file = writer.Write();
+
+            Assert.AreEqual(Helpers.GetExpectedFromFile(), file.Content);
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void TestRequiredConditionalHeaderIsNotGrouped(bool includeModificationTimeHeader)
+        {
+            var visitor = new TestMatchConditionsHeaderVisitor();
+            var eTagType = InputFactory.Primitive.String("eTag", "Azure.Core.eTag");
+            var parameters = new List<InputParameter>
+            {
+                CreateTestParameter("ifMatch", "If-Match", InputRequestLocation.Header, isRequired: true, type: eTagType),
+                CreateTestParameter("ifNoneMatch", "If-None-Match", InputRequestLocation.Header, type: eTagType)
+            };
+            var methodParameters = new List<InputMethodParameter>
+            {
+                CreateTestMethodParameter("ifMatch", "If-Match", InputRequestLocation.Header, isRequired: true, type: eTagType),
+                CreateTestMethodParameter("ifNoneMatch", "If-None-Match", InputRequestLocation.Header, type: eTagType)
+            };
+            if (includeModificationTimeHeader)
+            {
+                parameters.Add(CreateTestParameter("ifModifiedSince", "If-Modified-Since", InputRequestLocation.Header));
+                methodParameters.Add(CreateTestMethodParameter("ifModifiedSince", "If-Modified-Since", InputRequestLocation.Header));
+            }
+            var responseModel = InputFactory.Model("foo");
+            var operation = InputFactory.Operation(
+                "foo",
+                parameters: parameters,
+                responses: [InputFactory.OperationResponse(bodytype: responseModel)]);
+            var serviceMethod = InputFactory.LongRunningServiceMethod(
+                "foo",
+                operation,
+                parameters: methodParameters,
+                response: InputFactory.ServiceMethodResponse(responseModel, ["result"]));
+            var inputClient = InputFactory.Client("TestClient", methods: [serviceMethod]);
+            MockHelpers.LoadMockGenerator(clients: () => [inputClient]);
+
+            var clientProvider = AzureClientGenerator.Instance.TypeFactory.CreateClient(inputClient);
+            Assert.IsNotNull(clientProvider);
+
+            var restClient = clientProvider!.RestClient;
+            var createRequestMethod = restClient.Methods.OfType<ScmMethodProvider>().First();
+            _ = visitor.VisitCreateRequest(serviceMethod, restClient, createRequestMethod);
+
+            var methods = new List<ScmMethodProvider> { createRequestMethod };
+            methods.AddRange(new ScmMethodProviderCollection(serviceMethod, clientProvider!));
+
+            foreach (var method in methods)
+            {
+                visitor.VisitScmMethod(method);
+
+                // The required If-Match parameter is kept as a non-nullable ETag parameter
+                var ifMatchParameter = method.Signature.Parameters.FirstOrDefault(p => p.Name == "ifMatch");
+                Assert.IsNotNull(ifMatchParameter, $"Required If-Match parameter should be kept in {method.Signature.Name}.");
+                Assert.IsTrue(ifMatchParameter!.Type.Equals(new CSharpType(typeof(ETag))));
+                Assert.IsFalse(ifMatchParameter.Type.IsNullable);
+
+                // The optional conditional headers are transformed
+                if (includeModificationTimeHeader)
+                {
+                    Assert.IsTrue(method.Signature.Parameters.Any(p => p.Name == "requestConditions"));
+                    Assert.IsFalse(method.Signature.Parameters.Any(p => p.Name == "ifNoneMatch" || p.Name == "ifModifiedSince"));
+                }
+                else
+                {
+                    var ifNoneMatchParameter = method.Signature.Parameters.FirstOrDefault(p => p.Name == "ifNoneMatch");
+                    Assert.IsNotNull(ifNoneMatchParameter);
+                    Assert.IsTrue(ifNoneMatchParameter!.Type.Equals(ETagType));
+                }
+
+                if (method.Kind == ScmMethodKind.Protocol)
+                {
+                    var body = method.BodyStatements!.ToDisplayString();
+                    var expectedArguments = includeModificationTimeHeader
+                        ? "CreateFooRequest(ifMatch, requestConditions, context)"
+                        : "CreateFooRequest(ifMatch, ifNoneMatch, context)";
+                    StringAssert.Contains(expectedArguments, body);
+                }
+            }
+        }
+
         [Test]
         public void TestValidateCreateRequestMethod_RequestConditionParameter()
         {
