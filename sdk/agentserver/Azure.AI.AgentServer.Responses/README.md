@@ -11,7 +11,7 @@ Azure.AI.AgentServer.Responses is a .NET library for building ASP.NET Core serve
 Install the library for .NET with [NuGet](https://www.nuget.org/):
 
 ```dotnetcli
-dotnet add package Azure.AI.AgentServer.Responses --prerelease
+dotnet add package Azure.AI.AgentServer.Responses
 ```
 
 ### Prerequisites

@@ -11,7 +11,7 @@ The server library deserializes all three into a `ResponseContentPart` whose `Ki
 ## Prerequisites
 
 ```dotnetcli
-dotnet add package Azure.AI.AgentServer.Responses --prerelease
+dotnet add package Azure.AI.AgentServer.Responses
 ```
 
 ## Handle URL image input
