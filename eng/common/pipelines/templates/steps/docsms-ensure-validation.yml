@@ -5,7 +5,11 @@ steps:
     if ('$(DocsMsPackagesAllValid)' -eq 'true') {
       Write-Host "All packages passed validation."
     } else {
-      Write-Error "Some packages failed validation."
+      $message = "Some packages failed validation."
+      if ($env:DOCSMSFAILEDPACKAGES) {
+        $message += " Failed packages: $env:DOCSMSFAILEDPACKAGES."
+      }
+      Write-Error "$message See the earlier docs update step log for details."
       exit 1
     }
   displayName: Check package validation results

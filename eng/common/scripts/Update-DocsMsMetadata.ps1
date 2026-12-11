@@ -187,6 +187,7 @@ function UpdateDocsMsMetadataForPackage($packageInfo, $packageMetadataName) {
 }
 
 $allSucceeded = $true
+$failedPackages = @()
 foreach ($packageInfoLocation in $PackageInfoJsonLocations) {
 
   $packageInfo =  GetPackageInfoJson $packageInfoLocation
@@ -201,7 +202,9 @@ foreach ($packageInfoLocation in $PackageInfoJsonLocations) {
       -DocRepoLocation $DocRepoLocation
 
     if (!$isValid) {
-      Write-Host "Package validation failed for package: $packageInfoLocation"
+      $packageIdentity = "$($packageInfo.Name)@$($packageInfo.Version)"
+      LogWarning "Package validation failed for package: $packageIdentity ($packageInfoLocation)"
+      $failedPackages += $packageIdentity
       $allSucceeded = $false
 
       # Skip the later call to UpdateDocsMsMetadataForPackage because this
@@ -218,8 +221,5 @@ foreach ($packageInfoLocation in $PackageInfoJsonLocations) {
 
 # Set a variable which will be used by the pipeline later to fail the build if
 # any packages failed validation
-if ($allSucceeded) {
-  Write-Host "##vso[task.setvariable variable=DocsMsPackagesAllValid;]$true"
-} else {
-  Write-Host "##vso[task.setvariable variable=DocsMsPackagesAllValid;]$false"
-}
+Set-PipelineVariable -Name "DocsMsFailedPackages" -Value ($failedPackages -join ',')
+Set-PipelineVariable -Name "DocsMsPackagesAllValid" -Value $allSucceeded
