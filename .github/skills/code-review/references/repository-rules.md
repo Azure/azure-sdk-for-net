@@ -828,3 +828,8 @@ or in-repo path. Entries that map to no service directory are owned by `sdk/core
   report's "Not looked up" list or a comment on the pull request; a skip with no such record makes
   a partial review look complete 🔴. A rule that reads the input and finds nothing to report is
   not a skip.
+- <a name="skill-package-decision-entries" href="#skill-package-decision-entries">§</a> **A `package-decisions.md` entry states what to check, its severity, the fix, a public
+  source, and when to remove it** 🟡. An entry without a check reviewers can apply goes unenforced,
+  and one without a removal condition outlives its reason. This repository is public: cite a pull
+  request, issue, or APIView review, and summarize a decision reached in a meeting or chat rather
+  than quoting it.
