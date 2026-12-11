@@ -4,12 +4,10 @@
 
 using System;
 using System.ComponentModel;
-using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> An output-audio timestamp kind supported by a voice agent. </summary>
-    [Experimental("AAIP001")]
     public readonly partial struct VoiceAgentAudioTimestampType : IEquatable<VoiceAgentAudioTimestampType>
     {
         private readonly string _value;

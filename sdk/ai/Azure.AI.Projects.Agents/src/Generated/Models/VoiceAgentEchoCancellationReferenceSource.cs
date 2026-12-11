@@ -4,12 +4,10 @@
 
 using System;
 using System.ComponentModel;
-using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> The source of reference audio used for echo cancellation. </summary>
-    [Experimental("AAIP001")]
     public readonly partial struct VoiceAgentEchoCancellationReferenceSource : IEquatable<VoiceAgentEchoCancellationReferenceSource>
     {
         private readonly string _value;

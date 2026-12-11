@@ -18,19 +18,23 @@ namespace Azure.AI.Projects
 
         /// <summary> Initializes a new instance of <see cref="DataGenerationJobOutput"/>. </summary>
         /// <param name="type"> The type of the output. </param>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         private protected DataGenerationJobOutput(DataGenerationJobOutputType @type)
         {
             Type = @type;
         }
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <summary> Initializes a new instance of <see cref="DataGenerationJobOutput"/>. </summary>
         /// <param name="type"> The type of the output. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         internal DataGenerationJobOutput(DataGenerationJobOutputType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Type = @type;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <summary> The type of the output. </summary>
         internal DataGenerationJobOutputType Type { get; set; }

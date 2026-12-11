@@ -18,10 +18,12 @@ namespace Azure.AI.Projects.Agents
         private bool _filtersIsDefined;
 
         /// <summary> Initializes a new instance of <see cref="FileSearchToolboxTool"/>. </summary>
+#pragma warning disable AAIP002 // Model initialization and serialization support experimental members and variants.
         public FileSearchToolboxTool() : base(ToolboxToolType.FileSearch)
         {
             VectorStoreIds = new ChangeTrackingList<string>();
         }
+#pragma warning restore AAIP002 // Model initialization and serialization support experimental members and variants.
 
         /// <summary> Initializes a new instance of <see cref="FileSearchToolboxTool"/>. </summary>
         /// <param name="type"> The type of tool. </param>

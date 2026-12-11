@@ -15,6 +15,8 @@ namespace Azure.AI.Projects.Agents
         private const string BotServiceValue = "BotService";
         private const string BotServiceRbacValue = "BotServiceRbac";
         private const string BotServiceTenantValue = "BotServiceTenant";
+        /// <summary> Use the Autopilot's instance read policy to authorize inbound Activity Protocol messages. </summary>
+        private const string AccessBoundaryValue = "AccessBoundary";
 
         /// <summary> Initializes a new instance of <see cref="AgentEndpointAuthorizationSchemeType"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -37,6 +39,9 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Gets the BotServiceTenant. </summary>
         public static AgentEndpointAuthorizationSchemeType BotServiceTenant { get; } = new AgentEndpointAuthorizationSchemeType(BotServiceTenantValue);
+
+        /// <summary> Use the Autopilot's instance read policy to authorize inbound Activity Protocol messages. </summary>
+        public static AgentEndpointAuthorizationSchemeType AccessBoundary { get; } = new AgentEndpointAuthorizationSchemeType(AccessBoundaryValue);
 
         /// <summary> Determines if two <see cref="AgentEndpointAuthorizationSchemeType"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

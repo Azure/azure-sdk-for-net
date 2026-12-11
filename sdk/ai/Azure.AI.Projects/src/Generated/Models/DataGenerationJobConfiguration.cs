@@ -9,7 +9,7 @@ namespace Azure.AI.Projects
 {
     /// <summary>
     /// Configuration for managing data generation jobs.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="SimpleQnADataGenerationJobConfiguration"/>, <see cref="SimulationSeedDataGenerationJobConfiguration"/>, <see cref="ToolUseFineTuningDataGenerationJobConfiguration"/>, and <see cref="TracesDataGenerationJobConfiguration"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="ConversationsDataGenerationJobConfiguration"/>, <see cref="SimpleQnADataGenerationJobConfiguration"/>, <see cref="SimulationSeedDataGenerationJobConfiguration"/>, <see cref="ToolUseFineTuningDataGenerationJobConfiguration"/>, and <see cref="TracesDataGenerationJobConfiguration"/>.
     /// </summary>
     public abstract partial class DataGenerationJobConfiguration
     {
@@ -18,16 +18,19 @@ namespace Azure.AI.Projects
 
         /// <summary> Initializes a new instance of <see cref="DataGenerationJobConfiguration"/>. </summary>
         /// <param name="type"> The data generation job type. </param>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         private protected DataGenerationJobConfiguration(DataGenerationJobKind @type)
         {
             Type = @type;
         }
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <summary> Initializes a new instance of <see cref="DataGenerationJobConfiguration"/>. </summary>
         /// <param name="type"> The data generation job type. </param>
         /// <param name="trainSplit"> The proportion of the generated data to be used for training when the data is used for fine-tuning. The rest will be used for validation. Value should be between 0 and 1. </param>
         /// <param name="modelOptions"> The LLM model options. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         internal DataGenerationJobConfiguration(DataGenerationJobKind @type, float? trainSplit, DataGenerationModelOptions modelOptions, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Type = @type;
@@ -35,6 +38,7 @@ namespace Azure.AI.Projects
             ModelOptions = modelOptions;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <summary> The data generation job type. </summary>
         internal DataGenerationJobKind Type { get; set; }
@@ -43,6 +47,6 @@ namespace Azure.AI.Projects
         public float? TrainSplit { get; set; }
 
         /// <summary> The LLM model options. </summary>
-        public DataGenerationModelOptions ModelOptions { get; set; }
+        public virtual DataGenerationModelOptions ModelOptions { get; set; }
     }
 }

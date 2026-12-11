@@ -11,6 +11,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="value"> The value to serialize. </param>
         public static string ToSerialString(this AgentDefinitionOptInKeys value) => value switch
         {
+            AgentDefinitionOptInKeys.A2aAgentsV1Preview => "A2AAgents=V1Preview",
             AgentDefinitionOptInKeys.WorkflowAgentsV1Preview => "WorkflowAgents=V1Preview",
             AgentDefinitionOptInKeys.ExternalAgentsV1Preview => "ExternalAgents=V1Preview",
             AgentDefinitionOptInKeys.DraftAgentsV1Preview => "DraftAgents=V1Preview",
@@ -18,6 +19,7 @@ namespace Azure.AI.Projects.Agents
             AgentDefinitionOptInKeys.DigitalWorkerV1Preview => "DigitalWorker=V1Preview",
             AgentDefinitionOptInKeys.GithubCopilotV1Preview => "GitHubCopilot=V1Preview",
             AgentDefinitionOptInKeys.SkillsV1Preview => "Skills=V1Preview",
+            AgentDefinitionOptInKeys.EgressCredentialRulesV1Preview => "EgressCredentialRules=V1Preview",
             AgentDefinitionOptInKeys.MicrosoftCopilotV1Preview => "MicrosoftCopilot=V1Preview",
             _ => throw new ArgumentOutOfRangeException(nameof(value), value, "Unknown AgentDefinitionOptInKeys value.")
         };
@@ -25,6 +27,10 @@ namespace Azure.AI.Projects.Agents
         /// <param name="value"> The value to deserialize. </param>
         public static AgentDefinitionOptInKeys ToAgentDefinitionOptInKeys(this string value)
         {
+            if (StringComparer.OrdinalIgnoreCase.Equals(value, "A2AAgents=V1Preview"))
+            {
+                return AgentDefinitionOptInKeys.A2aAgentsV1Preview;
+            }
             if (StringComparer.OrdinalIgnoreCase.Equals(value, "WorkflowAgents=V1Preview"))
             {
                 return AgentDefinitionOptInKeys.WorkflowAgentsV1Preview;
@@ -52,6 +58,10 @@ namespace Azure.AI.Projects.Agents
             if (StringComparer.OrdinalIgnoreCase.Equals(value, "Skills=V1Preview"))
             {
                 return AgentDefinitionOptInKeys.SkillsV1Preview;
+            }
+            if (StringComparer.OrdinalIgnoreCase.Equals(value, "EgressCredentialRules=V1Preview"))
+            {
+                return AgentDefinitionOptInKeys.EgressCredentialRulesV1Preview;
             }
             if (StringComparer.OrdinalIgnoreCase.Equals(value, "MicrosoftCopilot=V1Preview"))
             {

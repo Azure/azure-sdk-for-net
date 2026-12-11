@@ -16,6 +16,7 @@ namespace Azure.AI.Projects.Evaluation
         public TracesEvaluatorGenerationJobSource(DateTimeOffset startsAt) : base(EvaluatorGenerationJobSourceType.Traces)
         {
             StartsAt = startsAt;
+            TraceIds = new ChangeTrackingList<string>();
         }
 
         /// <summary> Initializes a new instance of <see cref="TracesEvaluatorGenerationJobSource"/>. </summary>
@@ -27,7 +28,8 @@ namespace Azure.AI.Projects.Evaluation
         /// <param name="agentVersion"> The agent version. If not specified, traces for ALL versions of the agent are included within the time window. </param>
         /// <param name="startsAt"> Start of the time window (Unix timestamp in seconds) for fetching traces. </param>
         /// <param name="endsAt"> End of the time window (Unix timestamp in seconds). Defaults to current time. </param>
-        internal TracesEvaluatorGenerationJobSource(EvaluatorGenerationJobSourceType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, string description, string agentId, string agentName, string agentVersion, DateTimeOffset startsAt, DateTimeOffset? endsAt) : base(@type, additionalBinaryDataProperties)
+        /// <param name="traceIds"> Optional explicit list of trace IDs to include. </param>
+        internal TracesEvaluatorGenerationJobSource(EvaluatorGenerationJobSourceType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, string description, string agentId, string agentName, string agentVersion, DateTimeOffset startsAt, DateTimeOffset? endsAt, IList<string> traceIds) : base(@type, additionalBinaryDataProperties)
         {
             Description = description;
             AgentId = agentId;
@@ -35,6 +37,7 @@ namespace Azure.AI.Projects.Evaluation
             AgentVersion = agentVersion;
             StartsAt = startsAt;
             EndsAt = endsAt;
+            TraceIds = traceIds;
         }
 
         /// <summary> Optional description of what this source represents — helps the pipeline interpret its content (e.g., 'Company refund policy document' or 'Describes the agent's core capabilities'). </summary>
@@ -54,5 +57,8 @@ namespace Azure.AI.Projects.Evaluation
 
         /// <summary> End of the time window (Unix timestamp in seconds). Defaults to current time. </summary>
         public DateTimeOffset? EndsAt { get; set; }
+
+        /// <summary> Optional explicit list of trace IDs to include. </summary>
+        public IList<string> TraceIds { get; }
     }
 }

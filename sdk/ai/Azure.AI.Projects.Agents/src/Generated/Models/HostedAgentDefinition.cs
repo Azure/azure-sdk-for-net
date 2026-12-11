@@ -4,6 +4,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 
 namespace Azure.AI.Projects.Agents
 {
@@ -14,6 +15,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="cpu"> The CPU configuration for the hosted agent. </param>
         /// <param name="memory"> The memory configuration for the hosted agent. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="cpu"/> or <paramref name="memory"/> is null. </exception>
+#pragma warning disable AAIP001 // Model initialization and serialization support experimental members and variants.
         public HostedAgentDefinition(string cpu, string memory) : base(ProjectsAgentKind.Hosted)
         {
             Argument.AssertNotNull(cpu, nameof(cpu));
@@ -24,6 +26,7 @@ namespace Azure.AI.Projects.Agents
             EnvironmentVariables = new ChangeTrackingDictionary<string, string>();
             Versions = new ChangeTrackingList<ProtocolVersionRecord>();
         }
+#pragma warning restore AAIP001 // Model initialization and serialization support experimental members and variants.
 
         /// <summary> Initializes a new instance of <see cref="HostedAgentDefinition"/>. </summary>
         /// <param name="kind"></param>
@@ -33,12 +36,14 @@ namespace Azure.AI.Projects.Agents
         /// <param name="memory"> The memory configuration for the hosted agent. </param>
         /// <param name="environmentVariables"> Environment variables to set in the hosted agent container. </param>
         /// <param name="containerConfiguration"> Container-based deployment configuration. Provide this for image-based deployments. Mutually exclusive with code_configuration — the service validates that exactly one is set. </param>
-        /// <param name="versions"> The protocols that the agent supports for ingress communication. </param>
+        /// <param name="versions"> The protocols that the agent supports for ingress communication. (Preview) Declaring the `a2a` protocol enables A2A passthrough to the hosted agent and requires `Foundry-Features: A2AAgents=V1Preview` when creating or modifying the hosted agent definition. </param>
         /// <param name="codeConfiguration"> Code-based deployment configuration. Provide this for code-based deployments. Mutually exclusive with container_configuration — the service validates that exactly one is set. </param>
         /// <param name="telemetryConfig"> Optional customer-supplied telemetry configuration for exporting container logs, traces, and metrics. </param>
         /// <param name="sessionConfiguration"> Optional session defaults (for example, the idle timeout) applied to sessions created for this agent version. </param>
         /// <param name="enableMemorySnapshot"> Whether this agent version uses memory snapshots. Sessions for a snapshot-enabled version start from a snapshot of the agent's initialized process rather than starting the process from its image. Defaults to false. </param>
-        internal HostedAgentDefinition(ProjectsAgentKind kind, ContentFilterConfiguration contentFilterConfiguration, IDictionary<string, BinaryData> additionalBinaryDataProperties, string cpu, string memory, IDictionary<string, string> environmentVariables, ContainerConfiguration containerConfiguration, IList<ProtocolVersionRecord> versions, CodeConfiguration codeConfiguration, TelemetryConfiguration telemetryConfig, SessionConfiguration sessionConfiguration, bool? enableMemorySnapshot) : base(kind, contentFilterConfiguration, additionalBinaryDataProperties)
+        /// <param name="egressPolicy"> Egress settings for this agent version. `credential_rules` say which credential Foundry may deliver and where egress may use it. Requires `Foundry-Features: EgressCredentialRules=V1Preview`. </param>
+        [Experimental("AAIP001")]
+        internal HostedAgentDefinition(ProjectsAgentKind kind, ContentFilterConfiguration contentFilterConfiguration, IDictionary<string, BinaryData> additionalBinaryDataProperties, string cpu, string memory, IDictionary<string, string> environmentVariables, ContainerConfiguration containerConfiguration, IList<ProtocolVersionRecord> versions, CodeConfiguration codeConfiguration, TelemetryConfiguration telemetryConfig, SessionConfiguration sessionConfiguration, bool? enableMemorySnapshot, EgressPolicy egressPolicy) : base(kind, contentFilterConfiguration, additionalBinaryDataProperties)
         {
             Cpu = cpu;
             Memory = memory;
@@ -49,6 +54,7 @@ namespace Azure.AI.Projects.Agents
             TelemetryConfig = telemetryConfig;
             SessionConfiguration = sessionConfiguration;
             EnableMemorySnapshot = enableMemorySnapshot;
+            EgressPolicy = egressPolicy;
         }
 
         /// <summary> The CPU configuration for the hosted agent. </summary>
@@ -63,7 +69,7 @@ namespace Azure.AI.Projects.Agents
         /// <summary> Container-based deployment configuration. Provide this for image-based deployments. Mutually exclusive with code_configuration — the service validates that exactly one is set. </summary>
         public ContainerConfiguration ContainerConfiguration { get; set; }
 
-        /// <summary> The protocols that the agent supports for ingress communication. </summary>
+        /// <summary> The protocols that the agent supports for ingress communication. (Preview) Declaring the `a2a` protocol enables A2A passthrough to the hosted agent and requires `Foundry-Features: A2AAgents=V1Preview` when creating or modifying the hosted agent definition. </summary>
         public IList<ProtocolVersionRecord> Versions { get; }
 
         /// <summary> Code-based deployment configuration. Provide this for code-based deployments. Mutually exclusive with container_configuration — the service validates that exactly one is set. </summary>
@@ -77,5 +83,9 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Whether this agent version uses memory snapshots. Sessions for a snapshot-enabled version start from a snapshot of the agent's initialized process rather than starting the process from its image. Defaults to false. </summary>
         public bool? EnableMemorySnapshot { get; set; }
+
+        /// <summary> Egress settings for this agent version. `credential_rules` say which credential Foundry may deliver and where egress may use it. Requires `Foundry-Features: EgressCredentialRules=V1Preview`. </summary>
+        [Experimental("AAIP001")]
+        public EgressPolicy EgressPolicy { get; set; }
     }
 }

@@ -17,6 +17,9 @@ public class AgentTelephonyTests : AgentsTestBase
 {
     public AgentTelephonyTests(bool isAsync) : base(isAsync)
     {
+        ProjectsTestSanitizers.ApplyLegacyRealtimeVoiceRecordingDefaults(this);
+        ProjectsTestSanitizers.ApplyLegacyTelephonyCallJobRecordingRoutes(this);
+        ProjectsTestSanitizers.ApplyLegacyVoiceHistoryRecordingHeaders(this);
     }
 
     private async Task<string> EnsureTelephonyAgentAsync(AgentAdministrationClient agentsClient)
@@ -46,7 +49,7 @@ public class AgentTelephonyTests : AgentsTestBase
     public async Task TestTelephonyBindingsCRUD()
     {
         AgentAdministrationClient agentsClient = GetTestClient();
-        BetaVoiceAgentsTelephony telephonyClient = agentsClient.GetBetaVoiceAgentTelephony();
+        VoiceAgentsTelephony telephonyClient = agentsClient.GetVoiceAgentTelephony();
         string agentName = await EnsureTelephonyAgentAsync(agentsClient);
 
         // Clean up any binding left over from a prior failed run.
@@ -62,7 +65,7 @@ public class AgentTelephonyTests : AgentsTestBase
             }
         }
 
-        CreateTwilioTelephonyBindingContent content = new(
+        TwilioTelephonyBinding content = new(
             connectionName: "cs-e2e-tests-twilio-connection",
             phoneNumber: "+15551234567")
         {
@@ -111,7 +114,7 @@ public class AgentTelephonyTests : AgentsTestBase
     public async Task TestGetTelephonyCallsReturnsEmptyForNewAgent()
     {
         AgentAdministrationClient agentsClient = GetTestClient();
-        BetaVoiceAgentsTelephony telephonyClient = agentsClient.GetBetaVoiceAgentTelephony();
+        VoiceAgentsTelephony telephonyClient = agentsClient.GetVoiceAgentTelephony();
         string agentName = await EnsureTelephonyAgentAsync(agentsClient);
 
         List<TelephonyCallSummary> calls = await telephonyClient.GetTelephonyCallsAsync(agentName, (TelephonyProvider?)null).ToListAsync();
@@ -132,7 +135,7 @@ public class AgentTelephonyTests : AgentsTestBase
     public async Task TestTelephonyTransferTargetsRoundTrip()
     {
         AgentAdministrationClient agentsClient = GetTestClient();
-        BetaVoiceAgentsTelephony telephonyClient = agentsClient.GetBetaVoiceAgentTelephony();
+        VoiceAgentsTelephony telephonyClient = agentsClient.GetVoiceAgentTelephony();
         string agentName = await EnsureTelephonyAgentAsync(agentsClient);
 
         TelephonyTransferTargets targets = await telephonyClient.GetTelephonyTransferTargetsAsync(agentName, CancellationToken.None);
@@ -140,15 +143,12 @@ public class AgentTelephonyTests : AgentsTestBase
 
         TelephonyTransferTarget newTarget = new(
             description: "Transfers to the sales desk for pricing questions.",
-            destination: new PstnTelephonyTransferDestination("+14255550123"))
-        {
-            Name = "sales_desk",
-        };
+            destination: new PhoneNumber("+14255550123"));
 
         TelephonyTransferTargets replaced = await telephonyClient.ReplaceTelephonyTransferTargetsAsync(agentName, "*", [newTarget], CancellationToken.None);
         Assert.That(replaced.TransferTargets, Has.Count.EqualTo(1));
         Assert.That(replaced.TransferTargets[0].Name, Is.EqualTo("sales_desk"));
-        Assert.That(replaced.TransferTargets[0].Destination, Is.InstanceOf<PstnTelephonyTransferDestination>());
+        Assert.That(replaced.TransferTargets[0].Destination, Is.InstanceOf<PhoneNumber>());
 
         TelephonyTransferTargets confirmed = await telephonyClient.GetTelephonyTransferTargetsAsync(agentName, CancellationToken.None);
         Assert.That(confirmed.TransferTargets, Has.Count.EqualTo(1));
@@ -168,7 +168,7 @@ public class AgentTelephonyTests : AgentsTestBase
     public async Task TestTelephonyBindingNotFoundOperations()
     {
         AgentAdministrationClient agentsClient = GetTestClient();
-        BetaVoiceAgentsTelephony telephonyClient = agentsClient.GetBetaVoiceAgentTelephony();
+        VoiceAgentsTelephony telephonyClient = agentsClient.GetVoiceAgentTelephony();
         string agentName = await EnsureTelephonyAgentAsync(agentsClient);
         const string fakeBindingId = "twilio:+10000000000";
 
@@ -198,7 +198,7 @@ public class AgentTelephonyTests : AgentsTestBase
     public async Task TestTelephonyCallNotFoundOperations()
     {
         AgentAdministrationClient agentsClient = GetTestClient();
-        BetaVoiceAgentsTelephony telephonyClient = agentsClient.GetBetaVoiceAgentTelephony();
+        VoiceAgentsTelephony telephonyClient = agentsClient.GetVoiceAgentTelephony();
         string agentName = await EnsureTelephonyAgentAsync(agentsClient);
         const string fakeCallId = "cs-e2e-tests-nonexistent-call";
 
@@ -233,7 +233,7 @@ public class AgentTelephonyTests : AgentsTestBase
     public async Task TestTelephonyCallJobNotFoundOperations()
     {
         AgentAdministrationClient agentsClient = GetTestClient();
-        BetaVoiceAgentsTelephony telephonyClient = agentsClient.GetBetaVoiceAgentTelephony();
+        VoiceAgentsTelephony telephonyClient = agentsClient.GetVoiceAgentTelephony();
         string agentName = await EnsureTelephonyAgentAsync(agentsClient);
         const string fakeCallJobId = "cs-e2e-tests-nonexistent-call-job";
 
