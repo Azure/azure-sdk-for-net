@@ -21,7 +21,7 @@ Following parameter is available
 | ---- | ---- | ---- |
 | -p, --provider | Yes | The Azure provider name. For example, `Microsoft.Network` or `Microsoft.Compute`. Note this parameter is also used for diagnostic attribute in AssemblyInfo.cs. The second part of the provider name `Compute` is also used in  `src\autorest.md` to point to REST Api spec `specifications\Compute\resource-manager\readme.md`. If they mismatch, manual adjustment is needed in `autorest.md`. |
 | -t, --tagVersion | No | Specifies the package tag in the README.MD. If empty, CodeGen will rely on the default tag in the README.MD is used. If default tag isn't present, CodeGen may fail. |
-| -in, --includeCI | No | Specifies whether `ci.mgmt.yml` will be created in the parent folder. Token replacements have been performed on `ci.mgmt.yml` based on current project name. *Note*, for now, you still need to change `sdk/template/` to `sdk/RP` and serviceDirectory: to RP folder name. This issue would be fixed in the future. |
+| -in, --includeCI | No | Specifies whether `ci.mgmt.yml` will be created in the parent folder. Check that the generated `ServiceDirectory` and trigger path match the actual service directory, especially when it differs from the provider name. |
 
 ---
 

@@ -10,7 +10,6 @@ trigger:
     include:
     - sdk/resourcemanager/Azure.ResourceManager
     - common/ManagementTestShared
-    - common/ManagementCoreShared
 
 extends:
   template: /eng/pipelines/templates/stages/archetype-sdk-client.yml
