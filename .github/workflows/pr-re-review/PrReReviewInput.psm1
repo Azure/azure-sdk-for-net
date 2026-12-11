@@ -642,17 +642,42 @@ function Get-PrReReviewChangedPins {
         if ($kind -cne '-') { $line++ }
     }
 
-    # A removed pin of the same package is what an added pin replaced; the same version means it only moved.
-    foreach ($pin in $added) {
-        $same = $removed | Where-Object { $_.Id -eq $pin.Id -and $_.Version -ceq $pin.Version } | Select-Object -First 1
-        if ($same) {
-            [void]$removed.Remove($same)
-            continue
+    # A removed pin of the same package is what an added pin replaced; the same version means it only moved. Removed pins are
+    # queued by package and by version within it, and each is paired once, so no added pin searches them all.
+    $removedByPackage = [System.Collections.Generic.Dictionary[string, object]]::new([StringComparer]::InvariantCultureIgnoreCase)
+    foreach ($pin in $removed) {
+        $package = $removedByPackage[$pin.Id]
+        if ($null -eq $package) {
+            $package = [pscustomobject]@{
+                Pins = [System.Collections.Generic.Queue[object]]::new()
+                Versions = [System.Collections.Generic.Dictionary[string, System.Collections.Generic.Queue[object]]]::new([StringComparer]::InvariantCulture)
+            }
+            $removedByPackage[$pin.Id] = $package
         }
-        $previous = $removed | Where-Object { $_.Id -eq $pin.Id } | Select-Object -First 1
-        if ($previous) {
-            [void]$removed.Remove($previous)
-            $pin.Previous = $previous.Version
+        $package.Pins.Enqueue($pin)
+        if (!$package.Versions.ContainsKey($pin.Version)) {
+            $package.Versions[$pin.Version] = [System.Collections.Generic.Queue[object]]::new()
+        }
+        $package.Versions[$pin.Version].Enqueue($pin)
+    }
+    # A removed pin is in both of its package's queues, so one already paired through the other is skipped.
+    $paired = [System.Collections.Generic.HashSet[object]]::new([System.Collections.Generic.ReferenceEqualityComparer]::Instance)
+    foreach ($pin in $added) {
+        $package = $removedByPackage[$pin.Id]
+        if ($null -ne $package) {
+            $same = $null
+            $sameVersion = $package.Versions[$pin.Version]
+            while ($null -eq $same -and $null -ne $sameVersion -and $sameVersion.Count -gt 0) {
+                $candidate = $sameVersion.Dequeue()
+                if ($paired.Add($candidate)) { $same = $candidate }
+            }
+            if ($null -ne $same) { continue }
+            $previous = $null
+            while ($null -eq $previous -and $package.Pins.Count -gt 0) {
+                $candidate = $package.Pins.Dequeue()
+                if ($paired.Add($candidate)) { $previous = $candidate }
+            }
+            if ($null -ne $previous) { $pin.Previous = $previous.Version }
         }
         $pin
     }
@@ -671,9 +696,11 @@ function Get-PrReReviewFilePins {
     $pins = @(foreach ($token in [regex]::Matches($uncommented, $pattern, [Text.RegularExpressions.RegexOptions]::Singleline)) {
         if ($token.Groups['open'].Success) {
             if (!$token.Groups['self'].Value) {
+                # A scope inherits its parent's condition, so a pin only checks the innermost one.
                 $scopes.Add([pscustomobject]@{
                     Kind = $token.Groups['open'].Value
-                    Conditional = $token.Groups['open'].Value -cne 'ItemGroup' -or $token.Groups['attributes'].Value -match '\sCondition\s*='
+                    Conditional = $token.Groups['open'].Value -cne 'ItemGroup' -or $token.Groups['attributes'].Value -match '\sCondition\s*=' -or
+                        ($scopes.Count -gt 0 -and $scopes[$scopes.Count - 1].Conditional)
                 })
             }
         } elseif ($token.Groups['close'].Success) {
@@ -685,14 +712,15 @@ function Get-PrReReviewFilePins {
             [pscustomobject]@{
                 Id = $token.Groups['id'].Value
                 Version = $token.Groups['version'].Value
-                Conditional = @($scopes | Where-Object Conditional).Count -gt 0 -or $token.Value -match '\sCondition\s*='
+                Conditional = ($scopes.Count -gt 0 -and $scopes[$scopes.Count - 1].Conditional) -or $token.Value -match '\sCondition\s*='
             }
         }
     })
     # A package pinned twice in one file, by two conditional Includes or by an Include and a later Update, isn't evaluated either.
-    $repeated = @($pins | Group-Object Id | Where-Object Count -gt 1 | ForEach-Object Name)
+    $repeated = [System.Collections.Generic.HashSet[string]]::new(
+        [string[]]@($pins | Group-Object Id | Where-Object Count -gt 1 | ForEach-Object Name), [StringComparer]::InvariantCultureIgnoreCase)
     foreach ($pin in $pins) {
-        if ($repeated -contains $pin.Id) { $pin.Conditional = $true }
+        if ($repeated.Contains($pin.Id)) { $pin.Conditional = $true }
     }
     $pins
 }
