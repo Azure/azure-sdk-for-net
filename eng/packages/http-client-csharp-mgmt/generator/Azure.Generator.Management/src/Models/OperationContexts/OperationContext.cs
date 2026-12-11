@@ -274,19 +274,19 @@ internal class OperationContext
                 if (!key.IsConstant)
                 {
                     // Handle the case when key is a variable
-                    var keyContextualParameter = new ContextualParameter(key.VariableName, key.VariableName, _ => fieldSelector(key.VariableName));
+                    var keyContextualParameter = new ContextualParameter(key.VariableName, key.VariableName, _ => fieldSelector(key.VariableName), () => fieldSelector(key.VariableName).Type);
                     result.Add(keyContextualParameter);
                     if (!value.IsConstant)
                     {
                         // in this case we need to build a contextual parameter for the value too
-                        var valueContextualParameter = new ContextualParameter(value.VariableName, value.VariableName, _ => fieldSelector(value.VariableName));
+                        var valueContextualParameter = new ContextualParameter(value.VariableName, value.VariableName, _ => fieldSelector(value.VariableName), () => fieldSelector(value.VariableName).Type);
                         result.Add(valueContextualParameter);
                     }
                 }
                 else if (!value.IsConstant)
                 {
                     // in this case we need to build a contextual parameter
-                    var contextualParameter = new ContextualParameter(key.Value, value.VariableName, _ => fieldSelector(value.VariableName));
+                    var contextualParameter = new ContextualParameter(key.Value, value.VariableName, _ => fieldSelector(value.VariableName), () => fieldSelector(value.VariableName).Type);
                     result.Add(contextualParameter);
                 }
             }

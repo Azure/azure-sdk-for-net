@@ -42,6 +42,7 @@ import "./solutions.tsp";
 import "./acronym-resource.tsp";
 import "./acronymparameters.tsp";
 import "./location-singleton.tsp";
+import "./non-string-resource-name.tsp";
 using TypeSpec.Versioning;
 using Azure.ClientGenerator.Core;
 using Azure.ResourceManager;
