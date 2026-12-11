@@ -63,7 +63,7 @@ namespace Azure.ResourceManager.Windows365.ServiceConnector.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<Windows365ServiceConnectorData, Windows365ServiceConnectorResource>(new Windows365ServiceConnectorDataAsync0CollectionResultOfT(ServiceConnectorsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWindows365ServiceConnectorSubscriptionResource.GetWindows365ServiceConnectors"), data => new Windows365ServiceConnectorResource(Client, data));
+            return new AsyncPageableWrapper<Windows365ServiceConnectorData, Windows365ServiceConnectorResource>(new ServiceConnectors.GetBySubscriptionAsyncCollectionResultOfT(ServiceConnectorsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWindows365ServiceConnectorSubscriptionResource.GetWindows365ServiceConnectors"), data => new Windows365ServiceConnectorResource(Client, data));
         }
 
         /// <summary>
@@ -91,7 +91,7 @@ namespace Azure.ResourceManager.Windows365.ServiceConnector.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<Windows365ServiceConnectorData, Windows365ServiceConnectorResource>(new Windows365ServiceConnectorData0CollectionResultOfT(ServiceConnectorsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWindows365ServiceConnectorSubscriptionResource.GetWindows365ServiceConnectors"), data => new Windows365ServiceConnectorResource(Client, data));
+            return new PageableWrapper<Windows365ServiceConnectorData, Windows365ServiceConnectorResource>(new ServiceConnectors.GetBySubscriptionCollectionResultOfT(ServiceConnectorsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWindows365ServiceConnectorSubscriptionResource.GetWindows365ServiceConnectors"), data => new Windows365ServiceConnectorResource(Client, data));
         }
     }
 }

@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.Windows365.ServiceConnector
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<Windows365ServiceConnectorData, Windows365ServiceConnectorResource>(new Windows365ServiceConnectorDataAsyncCollectionResultOfT(_serviceConnectorsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "Windows365ServiceConnectorCollection.GetAll"), data => new Windows365ServiceConnectorResource(Client, data));
+            return new AsyncPageableWrapper<Windows365ServiceConnectorData, Windows365ServiceConnectorResource>(new ServiceConnectors.GetByResourceGroupAsyncCollectionResultOfT(_serviceConnectorsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "Windows365ServiceConnectorCollection.GetAll"), data => new Windows365ServiceConnectorResource(Client, data));
         }
 
         /// <summary>
@@ -315,7 +315,7 @@ namespace Azure.ResourceManager.Windows365.ServiceConnector
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<Windows365ServiceConnectorData, Windows365ServiceConnectorResource>(new Windows365ServiceConnectorDataCollectionResultOfT(_serviceConnectorsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "Windows365ServiceConnectorCollection.GetAll"), data => new Windows365ServiceConnectorResource(Client, data));
+            return new PageableWrapper<Windows365ServiceConnectorData, Windows365ServiceConnectorResource>(new ServiceConnectors.GetByResourceGroupCollectionResultOfT(_serviceConnectorsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "Windows365ServiceConnectorCollection.GetAll"), data => new Windows365ServiceConnectorResource(Client, data));
         }
 
         /// <summary>

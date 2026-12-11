@@ -1,5 +1,5 @@
 directory: specification/windows365/resource-manager/Microsoft.Windows365/Windows365
-commit: f48fa4349c253068ec104125d49ef74b69c3d7e8
+commit: 099365577bdc006b02e1b11d75ab9a7c477eb2f0
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 
