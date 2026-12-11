@@ -87,6 +87,7 @@ Please follow the [Azure SignalR trigger](https://learn.microsoft.com/azure/azur
 
 ## Supported scenarios
 - Negotiate for a SignalR client.
+- Refresh authentication for a live SignalR client connection.
 - Manage group like add/remove a single user/connection in a group.
 - Send messages to a single user/connection, to a group, to all users/connections.
 - Use multiple Azure SignalR Service instances for resiliency and disaster recovery in Azure Functions. See details in [Multiple Azure SignalR Service Instances Support in Azure Functions](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/signalr/Microsoft.Azure.WebJobs.Extensions.SignalRService/docs/sharding.md).
@@ -104,6 +105,30 @@ public static SignalRConnectionInfo Negotiate(
     [SignalRConnectionInfo(HubName = "<hub_name>", UserId = "<user_id>")] SignalRConnectionInfo connectionInfo)
 {
     return connectionInfo;
+}
+```
+
+### Authentication refresh
+
+Set `EnableAuthenticationRefresh = true` on the negotiate binding for the same hub. The refresh binding reads the client's connection token from the `X-SignalR-Connection-Token` header. If your app requires additional authorization, enforce it before the input binding runs.
+
+The binding returns refreshed connection information on success and `null` if the connection token is missing or an optional in-process validator or configurer rejects the request. Management SDK errors propagate as binding failures. The function app defines its HTTP response; for example, it can check the request header to distinguish a missing token from other rejections.
+
+Set `AuthenticationExpiresOn` on negotiate or refresh to supply an application-controlled deadline, for example `2030-01-02T03:04:05Z`. Timestamps are parsed using the invariant culture and are interpreted as UTC if no offset is supplied. A binding expression must resolve to a trusted timestamp; do not bind it directly to an untrusted client value. If neither the refresh binding nor the application configurer supplies a deadline, the existing deadline is preserved.
+
+A successful refresh returns a new access token and its lifetime in seconds. It renews the existing connection, so the response does not need a connection URL.
+
+```csharp
+[FunctionName("Refresh")]
+public static object Refresh(
+    [HttpTrigger(AuthorizationLevel.Anonymous, "post", Route = "chat/refresh")] HttpRequest request,
+    [SignalRRefresh(HubName = "chat")] SignalRConnectionInfo connectionInfo)
+{
+    return connectionInfo is null ? null : new
+    {
+        accessToken = connectionInfo.AccessToken,
+        tokenLifetimeSeconds = connectionInfo.TokenLifetimeSeconds
+    };
 }
 ```
 
