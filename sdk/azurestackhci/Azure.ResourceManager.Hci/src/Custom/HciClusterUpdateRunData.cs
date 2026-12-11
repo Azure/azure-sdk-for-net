@@ -2,11 +2,8 @@
 // Licensed under the MIT License.
 
 using System;
-using System.Collections.Generic;
 using System.ComponentModel;
-using Azure.Core;
 using Azure.ResourceManager.Hci.Models;
-using Azure.ResourceManager.Models;
 using Microsoft.TypeSpec.Generator.Customizations;
 
 namespace Azure.ResourceManager.Hci
@@ -17,15 +14,6 @@ namespace Azure.ResourceManager.Hci
     [CodeGenSuppress("LastUpdatedTimeUtc")]
     public partial class HciClusterUpdateRunData
     {
-        // Keep accepting the legacy argument from the model factory and deserializer without
-        // assigning it to the getter-only UpdateRunName alias. See https://github.com/Azure/azure-sdk-for-net/issues/65199.
-        internal HciClusterUpdateRunData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, UpdateRunProperties properties, string updateRunName, AzureLocation? location, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
-        {
-            Properties = properties;
-            Location = location;
-            _additionalBinaryDataProperties = additionalBinaryDataProperties;
-        }
-
         // Retain the legacy property as an alias for the resource name.
         /// <summary> Gets the name of the update run. </summary>
         [EditorBrowsable(EditorBrowsableState.Never)]
