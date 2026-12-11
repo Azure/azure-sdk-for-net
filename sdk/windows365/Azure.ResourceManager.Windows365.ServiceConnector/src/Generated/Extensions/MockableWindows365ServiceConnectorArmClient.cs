@@ -26,12 +26,12 @@ namespace Azure.ResourceManager.Windows365.ServiceConnector.Mocking
         {
         }
 
-        /// <summary> Gets an object representing a <see cref="ServiceConnectorResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="Windows365ServiceConnectorResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="ServiceConnectorResource"/> object. </returns>
-        public virtual ServiceConnectorResource GetServiceConnectorResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="Windows365ServiceConnectorResource"/> object. </returns>
+        public virtual Windows365ServiceConnectorResource GetWindows365ServiceConnectorResource(ResourceIdentifier id)
         {
-            return new ServiceConnectorResource(Client, id);
+            return new Windows365ServiceConnectorResource(Client, id);
         }
     }
 }

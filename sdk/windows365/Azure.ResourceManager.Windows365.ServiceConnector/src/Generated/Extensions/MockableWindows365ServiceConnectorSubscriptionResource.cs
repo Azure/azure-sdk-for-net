@@ -56,14 +56,14 @@ namespace Azure.ResourceManager.Windows365.ServiceConnector.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="ServiceConnectorResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<ServiceConnectorResource> GetServiceConnectorsAsync(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="Windows365ServiceConnectorResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<Windows365ServiceConnectorResource> GetWindows365ServiceConnectorsAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ServiceConnectorData, ServiceConnectorResource>(new ServiceConnectorDataAsync0CollectionResultOfT(ServiceConnectorsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWindows365ServiceConnectorSubscriptionResource.GetServiceConnectors"), data => new ServiceConnectorResource(Client, data));
+            return new AsyncPageableWrapper<Windows365ServiceConnectorData, Windows365ServiceConnectorResource>(new Windows365ServiceConnectorDataAsync0CollectionResultOfT(ServiceConnectorsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWindows365ServiceConnectorSubscriptionResource.GetWindows365ServiceConnectors"), data => new Windows365ServiceConnectorResource(Client, data));
         }
 
         /// <summary>
@@ -84,14 +84,14 @@ namespace Azure.ResourceManager.Windows365.ServiceConnector.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="ServiceConnectorResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<ServiceConnectorResource> GetServiceConnectors(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="Windows365ServiceConnectorResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<Windows365ServiceConnectorResource> GetWindows365ServiceConnectors(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ServiceConnectorData, ServiceConnectorResource>(new ServiceConnectorData0CollectionResultOfT(ServiceConnectorsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWindows365ServiceConnectorSubscriptionResource.GetServiceConnectors"), data => new ServiceConnectorResource(Client, data));
+            return new PageableWrapper<Windows365ServiceConnectorData, Windows365ServiceConnectorResource>(new Windows365ServiceConnectorData0CollectionResultOfT(ServiceConnectorsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWindows365ServiceConnectorSubscriptionResource.GetWindows365ServiceConnectors"), data => new Windows365ServiceConnectorResource(Client, data));
         }
     }
 }

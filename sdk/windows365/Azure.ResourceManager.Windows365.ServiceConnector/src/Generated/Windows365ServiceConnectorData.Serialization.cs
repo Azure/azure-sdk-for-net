@@ -18,10 +18,10 @@ using Azure.ResourceManager.Windows365.ServiceConnector.Models;
 namespace Azure.ResourceManager.Windows365.ServiceConnector
 {
     /// <summary> A Windows 365 service connector resource. </summary>
-    public partial class ServiceConnectorData : TrackedResourceData, IJsonModel<ServiceConnectorData>
+    public partial class Windows365ServiceConnectorData : TrackedResourceData, IJsonModel<Windows365ServiceConnectorData>
     {
-        /// <summary> Initializes a new instance of <see cref="ServiceConnectorData"/> for deserialization. </summary>
-        internal ServiceConnectorData()
+        /// <summary> Initializes a new instance of <see cref="Windows365ServiceConnectorData"/> for deserialization. </summary>
+        internal Windows365ServiceConnectorData()
         {
         }
 
@@ -29,62 +29,62 @@ namespace Azure.ResourceManager.Windows365.ServiceConnector
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ResourceData PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ServiceConnectorData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<Windows365ServiceConnectorData>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeServiceConnectorData(document.RootElement, options);
+                        return DeserializeWindows365ServiceConnectorData(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(ServiceConnectorData)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Windows365ServiceConnectorData)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ServiceConnectorData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<Windows365ServiceConnectorData>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerWindows365ServiceConnectorContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(ServiceConnectorData)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Windows365ServiceConnectorData)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ServiceConnectorData>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<Windows365ServiceConnectorData>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ServiceConnectorData IPersistableModel<ServiceConnectorData>.Create(BinaryData data, ModelReaderWriterOptions options) => (ServiceConnectorData)PersistableModelCreateCore(data, options);
+        Windows365ServiceConnectorData IPersistableModel<Windows365ServiceConnectorData>.Create(BinaryData data, ModelReaderWriterOptions options) => (Windows365ServiceConnectorData)PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<ServiceConnectorData>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<Windows365ServiceConnectorData>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="serviceConnectorData"> The <see cref="ServiceConnectorData"/> to serialize into <see cref="RequestContent"/>. </param>
-        internal static RequestContent ToRequestContent(ServiceConnectorData serviceConnectorData)
+        /// <param name="windows365ServiceConnectorData"> The <see cref="Windows365ServiceConnectorData"/> to serialize into <see cref="RequestContent"/>. </param>
+        internal static RequestContent ToRequestContent(Windows365ServiceConnectorData windows365ServiceConnectorData)
         {
-            if (serviceConnectorData == null)
+            if (windows365ServiceConnectorData == null)
             {
                 return null;
             }
-            return RequestContent.Create(serviceConnectorData, ModelSerializationExtensions.WireOptions);
+            return RequestContent.Create(windows365ServiceConnectorData, ModelSerializationExtensions.WireOptions);
         }
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ServiceConnectorData"/> from. </param>
-        internal static ServiceConnectorData FromResponse(Response response)
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="Windows365ServiceConnectorData"/> from. </param>
+        internal static Windows365ServiceConnectorData FromResponse(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeServiceConnectorData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeserializeWindows365ServiceConnectorData(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<ServiceConnectorData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<Windows365ServiceConnectorData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -95,10 +95,10 @@ namespace Azure.ResourceManager.Windows365.ServiceConnector
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ServiceConnectorData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<Windows365ServiceConnectorData>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ServiceConnectorData)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(Windows365ServiceConnectorData)} does not support writing '{format}' format.");
             }
             base.JsonModelWriteCore(writer, options);
             if (Optional.IsDefined(Properties))
@@ -130,24 +130,24 @@ namespace Azure.ResourceManager.Windows365.ServiceConnector
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ServiceConnectorData IJsonModel<ServiceConnectorData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (ServiceConnectorData)JsonModelCreateCore(ref reader, options);
+        Windows365ServiceConnectorData IJsonModel<Windows365ServiceConnectorData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (Windows365ServiceConnectorData)JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ResourceData JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ServiceConnectorData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<Windows365ServiceConnectorData>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ServiceConnectorData)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(Windows365ServiceConnectorData)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeServiceConnectorData(document.RootElement, options);
+            return DeserializeWindows365ServiceConnectorData(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static ServiceConnectorData DeserializeServiceConnectorData(JsonElement element, ModelReaderWriterOptions options)
+        internal static Windows365ServiceConnectorData DeserializeWindows365ServiceConnectorData(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -159,7 +159,7 @@ namespace Azure.ResourceManager.Windows365.ServiceConnector
             SystemData systemData = default;
             IDictionary<string, string> tags = default;
             AzureLocation location = default;
-            ServiceConnectorProperties properties = default;
+            Windows365ServiceConnectorProperties properties = default;
             ManagedServiceIdentity identity = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -228,7 +228,7 @@ namespace Azure.ResourceManager.Windows365.ServiceConnector
                     {
                         continue;
                     }
-                    properties = ServiceConnectorProperties.DeserializeServiceConnectorProperties(prop.Value, options);
+                    properties = Windows365ServiceConnectorProperties.DeserializeWindows365ServiceConnectorProperties(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("identity"u8))
@@ -245,7 +245,7 @@ namespace Azure.ResourceManager.Windows365.ServiceConnector
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ServiceConnectorData(
+            return new Windows365ServiceConnectorData(
                 id,
                 name,
                 resourceType,

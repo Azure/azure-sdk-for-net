@@ -14,18 +14,18 @@ using Azure.ResourceManager.Windows365.ServiceConnector.Models;
 namespace Azure.ResourceManager.Windows365.ServiceConnector
 {
     /// <summary> A Windows 365 service connector resource. </summary>
-    public partial class ServiceConnectorData : TrackedResourceData
+    public partial class Windows365ServiceConnectorData : TrackedResourceData
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ServiceConnectorData"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Windows365ServiceConnectorData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
-        public ServiceConnectorData(AzureLocation location) : base(location)
+        public Windows365ServiceConnectorData(AzureLocation location) : base(location)
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="ServiceConnectorData"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Windows365ServiceConnectorData"/>. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
@@ -35,7 +35,7 @@ namespace Azure.ResourceManager.Windows365.ServiceConnector
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ServiceConnectorData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ServiceConnectorProperties properties, ManagedServiceIdentity identity, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
+        internal Windows365ServiceConnectorData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, Windows365ServiceConnectorProperties properties, ManagedServiceIdentity identity, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
         {
             Properties = properties;
             Identity = identity;
@@ -43,7 +43,7 @@ namespace Azure.ResourceManager.Windows365.ServiceConnector
         }
 
         /// <summary> The resource-specific properties for this resource. </summary>
-        public ServiceConnectorProperties Properties { get; set; }
+        public Windows365ServiceConnectorProperties Properties { get; set; }
 
         /// <summary> The managed service identities assigned to this resource. </summary>
         public ManagedServiceIdentity Identity { get; set; }

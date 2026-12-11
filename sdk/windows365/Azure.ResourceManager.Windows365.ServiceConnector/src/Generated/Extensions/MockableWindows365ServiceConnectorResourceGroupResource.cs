@@ -31,11 +31,11 @@ namespace Azure.ResourceManager.Windows365.ServiceConnector.Mocking
         {
         }
 
-        /// <summary> Gets a collection of ServiceConnectors in the <see cref="ResourceGroupResource"/>. </summary>
-        /// <returns> An object representing collection of ServiceConnectors and their operations over a ServiceConnectorResource. </returns>
-        public virtual ServiceConnectorCollection GetServiceConnectors()
+        /// <summary> Gets a collection of Windows365ServiceConnectors in the <see cref="ResourceGroupResource"/>. </summary>
+        /// <returns> An object representing collection of Windows365ServiceConnectors and their operations over a Windows365ServiceConnectorResource. </returns>
+        public virtual Windows365ServiceConnectorCollection GetWindows365ServiceConnectors()
         {
-            return GetCachedClient(client => new ServiceConnectorCollection(client, Id));
+            return GetCachedClient(client => new Windows365ServiceConnectorCollection(client, Id));
         }
 
         /// <summary>
@@ -60,11 +60,11 @@ namespace Azure.ResourceManager.Windows365.ServiceConnector.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="serviceConnectorName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="serviceConnectorName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<ServiceConnectorResource>> GetServiceConnectorAsync(string serviceConnectorName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<Windows365ServiceConnectorResource>> GetWindows365ServiceConnectorAsync(string serviceConnectorName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(serviceConnectorName, nameof(serviceConnectorName));
 
-            return await GetServiceConnectors().GetAsync(serviceConnectorName, cancellationToken).ConfigureAwait(false);
+            return await GetWindows365ServiceConnectors().GetAsync(serviceConnectorName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -89,11 +89,11 @@ namespace Azure.ResourceManager.Windows365.ServiceConnector.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="serviceConnectorName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="serviceConnectorName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<ServiceConnectorResource> GetServiceConnector(string serviceConnectorName, CancellationToken cancellationToken = default)
+        public virtual Response<Windows365ServiceConnectorResource> GetWindows365ServiceConnector(string serviceConnectorName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(serviceConnectorName, nameof(serviceConnectorName));
 
-            return GetServiceConnectors().Get(serviceConnectorName, cancellationToken);
+            return GetWindows365ServiceConnectors().Get(serviceConnectorName, cancellationToken);
         }
     }
 }

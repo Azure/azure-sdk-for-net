@@ -13,23 +13,23 @@ using Azure.ResourceManager.Windows365.ServiceConnector;
 namespace Azure.ResourceManager.Windows365.ServiceConnector.Models
 {
     /// <summary> The ServiceConnector resource properties that can be updated. </summary>
-    public partial class ServiceConnectorPatch
+    public partial class Windows365ServiceConnectorPatch
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ServiceConnectorPatch"/>. </summary>
-        public ServiceConnectorPatch()
+        /// <summary> Initializes a new instance of <see cref="Windows365ServiceConnectorPatch"/>. </summary>
+        public Windows365ServiceConnectorPatch()
         {
             Tags = new ChangeTrackingDictionary<string, string>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ServiceConnectorPatch"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Windows365ServiceConnectorPatch"/>. </summary>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <param name="properties"> The service connector configuration to update. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ServiceConnectorPatch(IDictionary<string, string> tags, ManagedServiceIdentity identity, ServiceConnectorUpdateProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal Windows365ServiceConnectorPatch(IDictionary<string, string> tags, ManagedServiceIdentity identity, ServiceConnectorUpdateProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Tags = tags;
             Identity = identity;
@@ -54,7 +54,7 @@ namespace Azure.ResourceManager.Windows365.ServiceConnector.Models
         /// A PUT or PATCH request replaces the entire supplied list; an empty list clears all mappings.
         /// Omitting this property in a PATCH request leaves existing mappings unchanged.
         /// </summary>
-        public IList<TargetResourceIdentityMapping> ServiceConnectorUpdateTargetResourceIdentityMappings
+        public IList<TargetResourceIdentityMapping> TargetResourceIdentityMappings
         {
             get
             {

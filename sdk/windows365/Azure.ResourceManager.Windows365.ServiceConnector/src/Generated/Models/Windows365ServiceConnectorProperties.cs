@@ -12,18 +12,18 @@ using Azure.ResourceManager.Windows365.ServiceConnector;
 namespace Azure.ResourceManager.Windows365.ServiceConnector.Models
 {
     /// <summary> Properties of a Windows 365 service connector. </summary>
-    public partial class ServiceConnectorProperties
+    public partial class Windows365ServiceConnectorProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ServiceConnectorProperties"/>. </summary>
-        public ServiceConnectorProperties()
+        /// <summary> Initializes a new instance of <see cref="Windows365ServiceConnectorProperties"/>. </summary>
+        public Windows365ServiceConnectorProperties()
         {
             TargetResourceIdentityMappings = new ChangeTrackingList<TargetResourceIdentityMapping>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ServiceConnectorProperties"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Windows365ServiceConnectorProperties"/>. </summary>
         /// <param name="provisioningState"> The provisioning state of the resource. </param>
         /// <param name="targetResourceIdentityMappings">
         /// The mappings from target resources to managed identities assigned to this service connector.
@@ -34,7 +34,7 @@ namespace Azure.ResourceManager.Windows365.ServiceConnector.Models
         /// Omitting this property in a PATCH request leaves existing mappings unchanged.
         /// </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ServiceConnectorProperties(ResourceProvisioningState? provisioningState, IList<TargetResourceIdentityMapping> targetResourceIdentityMappings, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal Windows365ServiceConnectorProperties(Windows365ServiceConnectorProvisioningState? provisioningState, IList<TargetResourceIdentityMapping> targetResourceIdentityMappings, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             TargetResourceIdentityMappings = targetResourceIdentityMappings;
@@ -42,7 +42,7 @@ namespace Azure.ResourceManager.Windows365.ServiceConnector.Models
         }
 
         /// <summary> The provisioning state of the resource. </summary>
-        public ResourceProvisioningState? ProvisioningState { get; }
+        public Windows365ServiceConnectorProvisioningState? ProvisioningState { get; }
 
         /// <summary>
         /// The mappings from target resources to managed identities assigned to this service connector.

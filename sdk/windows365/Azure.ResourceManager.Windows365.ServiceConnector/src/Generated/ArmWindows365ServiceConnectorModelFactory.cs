@@ -27,12 +27,12 @@ namespace Azure.ResourceManager.Windows365.ServiceConnector.Models
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
-        /// <returns> A new <see cref="ServiceConnector.ServiceConnectorData"/> instance for mocking. </returns>
-        public static ServiceConnectorData ServiceConnectorData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ServiceConnectorProperties properties = default, ManagedServiceIdentity identity = default)
+        /// <returns> A new <see cref="ServiceConnector.Windows365ServiceConnectorData"/> instance for mocking. </returns>
+        public static Windows365ServiceConnectorData Windows365ServiceConnectorData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, Windows365ServiceConnectorProperties properties = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new ServiceConnectorData(
+            return new Windows365ServiceConnectorData(
                 id,
                 name,
                 resourceType,
@@ -54,12 +54,12 @@ namespace Azure.ResourceManager.Windows365.ServiceConnector.Models
         /// A PUT or PATCH request replaces the entire supplied list; an empty list clears all mappings.
         /// Omitting this property in a PATCH request leaves existing mappings unchanged.
         /// </param>
-        /// <returns> A new <see cref="Models.ServiceConnectorProperties"/> instance for mocking. </returns>
-        public static ServiceConnectorProperties ServiceConnectorProperties(ResourceProvisioningState? provisioningState = default, IEnumerable<TargetResourceIdentityMapping> targetResourceIdentityMappings = default)
+        /// <returns> A new <see cref="Models.Windows365ServiceConnectorProperties"/> instance for mocking. </returns>
+        public static Windows365ServiceConnectorProperties Windows365ServiceConnectorProperties(Windows365ServiceConnectorProvisioningState? provisioningState = default, IEnumerable<TargetResourceIdentityMapping> targetResourceIdentityMappings = default)
         {
             targetResourceIdentityMappings ??= new ChangeTrackingList<TargetResourceIdentityMapping>();
 
-            return new ServiceConnectorProperties(provisioningState, (targetResourceIdentityMappings ?? new ChangeTrackingList<TargetResourceIdentityMapping>()).ToList(), default);
+            return new Windows365ServiceConnectorProperties(provisioningState, (targetResourceIdentityMappings ?? new ChangeTrackingList<TargetResourceIdentityMapping>()).ToList(), default);
         }
 
         /// <summary> Maps a target resource to a managed identity assigned to the service connector. </summary>
@@ -77,7 +77,7 @@ namespace Azure.ResourceManager.Windows365.ServiceConnector.Models
 
         /// <param name="tags"> Resource tags. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
-        /// <param name="serviceConnectorUpdateTargetResourceIdentityMappings">
+        /// <param name="targetResourceIdentityMappings">
         /// The mappings from target resources to managed identities assigned to this service connector.
         /// Existing user-assigned identities can be assigned and mapped in the same PUT request using their known principal IDs.
         /// Configure mappings for a system-assigned identity after its principal ID is available.
@@ -85,12 +85,12 @@ namespace Azure.ResourceManager.Windows365.ServiceConnector.Models
         /// A PUT or PATCH request replaces the entire supplied list; an empty list clears all mappings.
         /// Omitting this property in a PATCH request leaves existing mappings unchanged.
         /// </param>
-        /// <returns> A new <see cref="Models.ServiceConnectorPatch"/> instance for mocking. </returns>
-        public static ServiceConnectorPatch ServiceConnectorPatch(IDictionary<string, string> tags = default, ManagedServiceIdentity identity = default, IEnumerable<TargetResourceIdentityMapping> serviceConnectorUpdateTargetResourceIdentityMappings = default)
+        /// <returns> A new <see cref="Models.Windows365ServiceConnectorPatch"/> instance for mocking. </returns>
+        public static Windows365ServiceConnectorPatch Windows365ServiceConnectorPatch(IDictionary<string, string> tags = default, ManagedServiceIdentity identity = default, IEnumerable<TargetResourceIdentityMapping> targetResourceIdentityMappings = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new ServiceConnectorPatch(tags ?? new ChangeTrackingDictionary<string, string>(), identity, serviceConnectorUpdateTargetResourceIdentityMappings is null ? default : new ServiceConnectorUpdateProperties((serviceConnectorUpdateTargetResourceIdentityMappings ?? new ChangeTrackingList<TargetResourceIdentityMapping>()).ToList(), default), default);
+            return new Windows365ServiceConnectorPatch(tags ?? new ChangeTrackingDictionary<string, string>(), identity, targetResourceIdentityMappings is null ? default : new ServiceConnectorUpdateProperties((targetResourceIdentityMappings ?? new ChangeTrackingList<TargetResourceIdentityMapping>()).ToList(), default), default);
         }
     }
 }

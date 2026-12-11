@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.Windows365.ServiceConnector.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (ServiceConnectorData item in Value)
+            foreach (Windows365ServiceConnectorData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.Windows365.ServiceConnector.Models
             {
                 return null;
             }
-            IList<ServiceConnectorData> value = default;
+            IList<Windows365ServiceConnectorData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<ServiceConnectorData> array = new List<ServiceConnectorData>();
+                    List<Windows365ServiceConnectorData> array = new List<Windows365ServiceConnectorData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ServiceConnectorData.DeserializeServiceConnectorData(item, options));
+                        array.Add(Windows365ServiceConnectorData.DeserializeWindows365ServiceConnectorData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.Windows365.ServiceConnector.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ServiceConnectorListResult(value ?? new ChangeTrackingList<ServiceConnectorData>(), nextLink, additionalBinaryDataProperties);
+            return new ServiceConnectorListResult(value ?? new ChangeTrackingList<Windows365ServiceConnectorData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

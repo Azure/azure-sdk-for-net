@@ -7,6 +7,9 @@
 
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
+using System.Threading;
+using System.Threading.Tasks;
 using Azure;
 using Azure.Core;
 using Azure.Core.Pipeline;
@@ -14,19 +17,19 @@ using Azure.ResourceManager.Windows365.ServiceConnector.Models;
 
 namespace Azure.ResourceManager.Windows365.ServiceConnector
 {
-    internal partial class ServiceConnectorData0CollectionResultOfT : Pageable<ServiceConnectorData>
+    internal partial class Windows365ServiceConnectorDataAsync0CollectionResultOfT : AsyncPageable<Windows365ServiceConnectorData>
     {
         private readonly ServiceConnectors _client;
         private readonly Guid _subscriptionId;
         private readonly RequestContext _context;
         private readonly string _diagnosticScope;
 
-        /// <summary> Initializes a new instance of ServiceConnectorData0CollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+        /// <summary> Initializes a new instance of Windows365ServiceConnectorDataAsync0CollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
         /// <param name="client"> The ServiceConnectors client used to send requests. </param>
         /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
         /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-        public ServiceConnectorData0CollectionResultOfT(ServiceConnectors client, Guid subscriptionId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+        public Windows365ServiceConnectorDataAsync0CollectionResultOfT(ServiceConnectors client, Guid subscriptionId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
         {
             _client = client;
             _subscriptionId = subscriptionId;
@@ -34,23 +37,31 @@ namespace Azure.ResourceManager.Windows365.ServiceConnector
             _diagnosticScope = diagnosticScope;
         }
 
-        /// <summary> Gets the pages of ServiceConnectorData0CollectionResultOfT as an enumerable collection. </summary>
+        /// <summary> Gets the pages of Windows365ServiceConnectorDataAsync0CollectionResultOfT as an enumerable collection. </summary>
         /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
         /// <param name="pageSizeHint"> The number of items per page. </param>
-        /// <returns> The pages of ServiceConnectorData0CollectionResultOfT as an enumerable collection. </returns>
-        public override IEnumerable<Page<ServiceConnectorData>> AsPages(string continuationToken, int? pageSizeHint)
+        /// <returns> The pages of Windows365ServiceConnectorDataAsync0CollectionResultOfT as an enumerable collection. </returns>
+        public override IAsyncEnumerable<Page<Windows365ServiceConnectorData>> AsPages(string continuationToken, int? pageSizeHint)
+        {
+            return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+        }
+
+        /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
+        /// <param name="pageSizeHint"> The number of items per page. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        private async IAsyncEnumerable<Page<Windows365ServiceConnectorData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
         {
             Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
             while (true)
             {
-                Response response = GetNextResponse(pageSizeHint, nextPage);
+                Response response = await GetNextResponseAsync(pageSizeHint, nextPage, cancellationToken).ConfigureAwait(false);
                 if (response is null)
                 {
                     yield break;
                 }
                 ServiceConnectorListResult result = ServiceConnectorListResult.FromResponse(response);
                 nextPage = result.NextLink;
-                yield return Page<ServiceConnectorData>.FromValues((IReadOnlyList<ServiceConnectorData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                yield return Page<Windows365ServiceConnectorData>.FromValues((IReadOnlyList<Windows365ServiceConnectorData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                 if (nextPage == null)
                 {
                     yield break;
@@ -61,14 +72,23 @@ namespace Azure.ResourceManager.Windows365.ServiceConnector
         /// <summary> Get next page. </summary>
         /// <param name="pageSizeHint"> The number of items per page. </param>
         /// <param name="nextLink"> The next link to use for the next page of results. </param>
-        private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
         {
             HttpMessage message = nextLink != null ? _client.CreateNextGetBySubscriptionRequest(nextLink, _subscriptionId, _context) : _client.CreateGetBySubscriptionRequest(_subscriptionId, _context);
             using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
             scope.Start();
             try
             {
-                return _client.Pipeline.ProcessMessage(message, _context);
+                ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
+
+                if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                {
+                    throw new RequestFailedException(message.Response);
+                }
+
+                return message.Response;
             }
             catch (Exception e)
             {

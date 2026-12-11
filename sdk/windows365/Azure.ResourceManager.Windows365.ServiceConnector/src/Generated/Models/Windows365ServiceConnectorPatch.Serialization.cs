@@ -17,61 +17,61 @@ using Azure.ResourceManager.Windows365.ServiceConnector;
 namespace Azure.ResourceManager.Windows365.ServiceConnector.Models
 {
     /// <summary> The ServiceConnector resource properties that can be updated. </summary>
-    public partial class ServiceConnectorPatch : IJsonModel<ServiceConnectorPatch>
+    public partial class Windows365ServiceConnectorPatch : IJsonModel<Windows365ServiceConnectorPatch>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual ServiceConnectorPatch PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual Windows365ServiceConnectorPatch PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ServiceConnectorPatch>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<Windows365ServiceConnectorPatch>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeServiceConnectorPatch(document.RootElement, options);
+                        return DeserializeWindows365ServiceConnectorPatch(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(ServiceConnectorPatch)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Windows365ServiceConnectorPatch)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ServiceConnectorPatch>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<Windows365ServiceConnectorPatch>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerWindows365ServiceConnectorContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(ServiceConnectorPatch)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(Windows365ServiceConnectorPatch)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ServiceConnectorPatch>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<Windows365ServiceConnectorPatch>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ServiceConnectorPatch IPersistableModel<ServiceConnectorPatch>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        Windows365ServiceConnectorPatch IPersistableModel<Windows365ServiceConnectorPatch>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<ServiceConnectorPatch>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<Windows365ServiceConnectorPatch>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="serviceConnectorPatch"> The <see cref="ServiceConnectorPatch"/> to serialize into <see cref="RequestContent"/>. </param>
-        internal static RequestContent ToRequestContent(ServiceConnectorPatch serviceConnectorPatch)
+        /// <param name="windows365ServiceConnectorPatch"> The <see cref="Windows365ServiceConnectorPatch"/> to serialize into <see cref="RequestContent"/>. </param>
+        internal static RequestContent ToRequestContent(Windows365ServiceConnectorPatch windows365ServiceConnectorPatch)
         {
-            if (serviceConnectorPatch == null)
+            if (windows365ServiceConnectorPatch == null)
             {
                 return null;
             }
-            return RequestContent.Create(serviceConnectorPatch, ModelSerializationExtensions.WireOptions);
+            return RequestContent.Create(windows365ServiceConnectorPatch, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<ServiceConnectorPatch>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<Windows365ServiceConnectorPatch>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -82,10 +82,10 @@ namespace Azure.ResourceManager.Windows365.ServiceConnector.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ServiceConnectorPatch>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<Windows365ServiceConnectorPatch>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ServiceConnectorPatch)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(Windows365ServiceConnectorPatch)} does not support writing '{format}' format.");
             }
             if (Optional.IsCollectionDefined(Tags))
             {
@@ -132,24 +132,24 @@ namespace Azure.ResourceManager.Windows365.ServiceConnector.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ServiceConnectorPatch IJsonModel<ServiceConnectorPatch>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        Windows365ServiceConnectorPatch IJsonModel<Windows365ServiceConnectorPatch>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual ServiceConnectorPatch JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual Windows365ServiceConnectorPatch JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ServiceConnectorPatch>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<Windows365ServiceConnectorPatch>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ServiceConnectorPatch)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(Windows365ServiceConnectorPatch)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeServiceConnectorPatch(document.RootElement, options);
+            return DeserializeWindows365ServiceConnectorPatch(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static ServiceConnectorPatch DeserializeServiceConnectorPatch(JsonElement element, ModelReaderWriterOptions options)
+        internal static Windows365ServiceConnectorPatch DeserializeWindows365ServiceConnectorPatch(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -205,7 +205,7 @@ namespace Azure.ResourceManager.Windows365.ServiceConnector.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ServiceConnectorPatch(tags ?? new ChangeTrackingDictionary<string, string>(), identity, properties, additionalBinaryDataProperties);
+            return new Windows365ServiceConnectorPatch(tags ?? new ChangeTrackingDictionary<string, string>(), identity, properties, additionalBinaryDataProperties);
         }
     }
 }

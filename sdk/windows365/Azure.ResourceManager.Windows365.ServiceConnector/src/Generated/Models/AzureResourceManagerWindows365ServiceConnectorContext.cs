@@ -16,13 +16,13 @@ namespace Azure.ResourceManager.Windows365.ServiceConnector
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
     [ModelReaderWriterBuildable(typeof(ManagedServiceIdentity))]
-    [ModelReaderWriterBuildable(typeof(ServiceConnectorData))]
-    [ModelReaderWriterBuildable(typeof(ServiceConnectorPatch))]
-    [ModelReaderWriterBuildable(typeof(ServiceConnectorProperties))]
-    [ModelReaderWriterBuildable(typeof(ServiceConnectorResource))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
     [ModelReaderWriterBuildable(typeof(TargetResourceIdentityMapping))]
     [ModelReaderWriterBuildable(typeof(UserAssignedIdentity))]
+    [ModelReaderWriterBuildable(typeof(Windows365ServiceConnectorData))]
+    [ModelReaderWriterBuildable(typeof(Windows365ServiceConnectorPatch))]
+    [ModelReaderWriterBuildable(typeof(Windows365ServiceConnectorProperties))]
+    [ModelReaderWriterBuildable(typeof(Windows365ServiceConnectorResource))]
     public partial class AzureResourceManagerWindows365ServiceConnectorContext : ModelReaderWriterContext
     {
     }

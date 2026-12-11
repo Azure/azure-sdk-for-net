@@ -38,45 +38,45 @@ namespace Azure.ResourceManager.Windows365.ServiceConnector
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="ServiceConnectorResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="Windows365ServiceConnectorResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableWindows365ServiceConnectorArmClient.GetServiceConnectorResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableWindows365ServiceConnectorArmClient.GetWindows365ServiceConnectorResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="ServiceConnectorResource"/> object. </returns>
-        public static ServiceConnectorResource GetServiceConnectorResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="Windows365ServiceConnectorResource"/> object. </returns>
+        public static Windows365ServiceConnectorResource GetWindows365ServiceConnectorResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableWindows365ServiceConnectorArmClient(client).GetServiceConnectorResource(id);
+            return GetMockableWindows365ServiceConnectorArmClient(client).GetWindows365ServiceConnectorResource(id);
         }
 
         /// <summary>
-        /// Gets a collection of ServiceConnectors in the <see cref="ResourceGroupResource"/>
+        /// Gets a collection of Windows365ServiceConnectors in the <see cref="ResourceGroupResource"/>
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableWindows365ServiceConnectorResourceGroupResource.GetServiceConnectors()"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableWindows365ServiceConnectorResourceGroupResource.GetWindows365ServiceConnectors()"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
-        /// <returns> An object representing collection of ServiceConnectors and their operations over a ServiceConnectorResource. </returns>
-        public static ServiceConnectorCollection GetServiceConnectors(this ResourceGroupResource resourceGroupResource)
+        /// <returns> An object representing collection of Windows365ServiceConnectors and their operations over a Windows365ServiceConnectorResource. </returns>
+        public static Windows365ServiceConnectorCollection GetWindows365ServiceConnectors(this ResourceGroupResource resourceGroupResource)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockableWindows365ServiceConnectorResourceGroupResource(resourceGroupResource).GetServiceConnectors();
+            return GetMockableWindows365ServiceConnectorResourceGroupResource(resourceGroupResource).GetWindows365ServiceConnectors();
         }
 
         /// <summary>
         /// Get a service connector resource.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableWindows365ServiceConnectorResourceGroupResource.GetServiceConnectorAsync(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableWindows365ServiceConnectorResourceGroupResource.GetWindows365ServiceConnectorAsync(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -84,18 +84,18 @@ namespace Azure.ResourceManager.Windows365.ServiceConnector
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<ServiceConnectorResource>> GetServiceConnectorAsync(this ResourceGroupResource resourceGroupResource, string serviceConnectorName, CancellationToken cancellationToken = default)
+        public static async Task<Response<Windows365ServiceConnectorResource>> GetWindows365ServiceConnectorAsync(this ResourceGroupResource resourceGroupResource, string serviceConnectorName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return await GetMockableWindows365ServiceConnectorResourceGroupResource(resourceGroupResource).GetServiceConnectorAsync(serviceConnectorName, cancellationToken).ConfigureAwait(false);
+            return await GetMockableWindows365ServiceConnectorResourceGroupResource(resourceGroupResource).GetWindows365ServiceConnectorAsync(serviceConnectorName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Get a service connector resource.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableWindows365ServiceConnectorResourceGroupResource.GetServiceConnector(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableWindows365ServiceConnectorResourceGroupResource.GetWindows365ServiceConnector(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -103,47 +103,47 @@ namespace Azure.ResourceManager.Windows365.ServiceConnector
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static Response<ServiceConnectorResource> GetServiceConnector(this ResourceGroupResource resourceGroupResource, string serviceConnectorName, CancellationToken cancellationToken = default)
+        public static Response<Windows365ServiceConnectorResource> GetWindows365ServiceConnector(this ResourceGroupResource resourceGroupResource, string serviceConnectorName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockableWindows365ServiceConnectorResourceGroupResource(resourceGroupResource).GetServiceConnector(serviceConnectorName, cancellationToken);
+            return GetMockableWindows365ServiceConnectorResourceGroupResource(resourceGroupResource).GetWindows365ServiceConnector(serviceConnectorName, cancellationToken);
         }
 
         /// <summary>
         /// List service connector resources by subscription.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableWindows365ServiceConnectorSubscriptionResource.GetServiceConnectorsAsync(CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableWindows365ServiceConnectorSubscriptionResource.GetWindows365ServiceConnectorsAsync(CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="ServiceConnectorResource"/> that may take multiple service requests to iterate over. </returns>
-        public static AsyncPageable<ServiceConnectorResource> GetServiceConnectorsAsync(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="Windows365ServiceConnectorResource"/> that may take multiple service requests to iterate over. </returns>
+        public static AsyncPageable<Windows365ServiceConnectorResource> GetWindows365ServiceConnectorsAsync(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableWindows365ServiceConnectorSubscriptionResource(subscriptionResource).GetServiceConnectorsAsync(cancellationToken);
+            return GetMockableWindows365ServiceConnectorSubscriptionResource(subscriptionResource).GetWindows365ServiceConnectorsAsync(cancellationToken);
         }
 
         /// <summary>
         /// List service connector resources by subscription.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableWindows365ServiceConnectorSubscriptionResource.GetServiceConnectors(CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableWindows365ServiceConnectorSubscriptionResource.GetWindows365ServiceConnectors(CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="ServiceConnectorResource"/> that may take multiple service requests to iterate over. </returns>
-        public static Pageable<ServiceConnectorResource> GetServiceConnectors(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="Windows365ServiceConnectorResource"/> that may take multiple service requests to iterate over. </returns>
+        public static Pageable<Windows365ServiceConnectorResource> GetWindows365ServiceConnectors(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableWindows365ServiceConnectorSubscriptionResource(subscriptionResource).GetServiceConnectors(cancellationToken);
+            return GetMockableWindows365ServiceConnectorSubscriptionResource(subscriptionResource).GetWindows365ServiceConnectors(cancellationToken);
         }
     }
 }

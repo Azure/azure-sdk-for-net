@@ -14,34 +14,31 @@ using Azure.ResourceManager.Windows365.ServiceConnector.Models;
 
 namespace Azure.ResourceManager.Windows365.ServiceConnector
 {
-    internal partial class ServiceConnectorDataCollectionResultOfT : Pageable<ServiceConnectorData>
+    internal partial class Windows365ServiceConnectorData0CollectionResultOfT : Pageable<Windows365ServiceConnectorData>
     {
         private readonly ServiceConnectors _client;
         private readonly Guid _subscriptionId;
-        private readonly string _resourceGroupName;
         private readonly RequestContext _context;
         private readonly string _diagnosticScope;
 
-        /// <summary> Initializes a new instance of ServiceConnectorDataCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+        /// <summary> Initializes a new instance of Windows365ServiceConnectorData0CollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
         /// <param name="client"> The ServiceConnectors client used to send requests. </param>
         /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
-        /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
         /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-        public ServiceConnectorDataCollectionResultOfT(ServiceConnectors client, Guid subscriptionId, string resourceGroupName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+        public Windows365ServiceConnectorData0CollectionResultOfT(ServiceConnectors client, Guid subscriptionId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
         {
             _client = client;
             _subscriptionId = subscriptionId;
-            _resourceGroupName = resourceGroupName;
             _context = context;
             _diagnosticScope = diagnosticScope;
         }
 
-        /// <summary> Gets the pages of ServiceConnectorDataCollectionResultOfT as an enumerable collection. </summary>
+        /// <summary> Gets the pages of Windows365ServiceConnectorData0CollectionResultOfT as an enumerable collection. </summary>
         /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
         /// <param name="pageSizeHint"> The number of items per page. </param>
-        /// <returns> The pages of ServiceConnectorDataCollectionResultOfT as an enumerable collection. </returns>
-        public override IEnumerable<Page<ServiceConnectorData>> AsPages(string continuationToken, int? pageSizeHint)
+        /// <returns> The pages of Windows365ServiceConnectorData0CollectionResultOfT as an enumerable collection. </returns>
+        public override IEnumerable<Page<Windows365ServiceConnectorData>> AsPages(string continuationToken, int? pageSizeHint)
         {
             Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
             while (true)
@@ -53,7 +50,7 @@ namespace Azure.ResourceManager.Windows365.ServiceConnector
                 }
                 ServiceConnectorListResult result = ServiceConnectorListResult.FromResponse(response);
                 nextPage = result.NextLink;
-                yield return Page<ServiceConnectorData>.FromValues((IReadOnlyList<ServiceConnectorData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                yield return Page<Windows365ServiceConnectorData>.FromValues((IReadOnlyList<Windows365ServiceConnectorData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                 if (nextPage == null)
                 {
                     yield break;
@@ -66,7 +63,7 @@ namespace Azure.ResourceManager.Windows365.ServiceConnector
         /// <param name="nextLink"> The next link to use for the next page of results. </param>
         private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
         {
-            HttpMessage message = nextLink != null ? _client.CreateNextGetByResourceGroupRequest(nextLink, _subscriptionId, _resourceGroupName, _context) : _client.CreateGetByResourceGroupRequest(_subscriptionId, _resourceGroupName, _context);
+            HttpMessage message = nextLink != null ? _client.CreateNextGetBySubscriptionRequest(nextLink, _subscriptionId, _context) : _client.CreateGetBySubscriptionRequest(_subscriptionId, _context);
             using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
             scope.Start();
             try
