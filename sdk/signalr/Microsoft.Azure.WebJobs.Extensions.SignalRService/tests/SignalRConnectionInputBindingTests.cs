@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.IdentityModel.Tokens.Jwt;
 using System.Linq;
+using System.Reflection;
 using System.Security.Claims;
 using System.Threading;
 using System.Threading.Tasks;
@@ -61,6 +62,39 @@ namespace SignalRServiceExtension.Tests
 
             Assert.IsType<SignalRConnectionInfo>(await provider.GetValueAsync());
             Assert.Equal(new DateTimeOffset(2030, 1, 2, 1, 4, 5, TimeSpan.Zero), capturedOptions.Value.AuthenticationExpiresOn);
+        }
+
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public async Task BuildAsync_RefreshEnabled_ForwardsOptionsAndReturnsEffectiveLifetime(bool useValidator)
+        {
+            const int requestedLifetimeSeconds = 300;
+            const int effectiveLifetimeSeconds = 111;
+            var negotiationResult = (NegotiationResult)Activator.CreateInstance(
+                typeof(NegotiationResult),
+                BindingFlags.Instance | BindingFlags.NonPublic,
+                binder: null,
+                args: new object[] { "https://example.test/client", "access-token", effectiveLifetimeSeconds },
+                culture: null);
+            var (binding, capturedOptions) = CreateBinding(null, useValidator, negotiationResult);
+            var attr = new SignalRConnectionInfoAttribute
+            {
+                HubName = HubName,
+                ConnectionStringSetting = ConnectionStringSetting,
+                EnableAuthenticationRefresh = true,
+                TokenLifetimeSeconds = requestedLifetimeSeconds,
+                AuthenticationExpiresOn = "2030-01-02T03:04:05+02:00",
+                CloseOnAuthenticationExpiration = true,
+            };
+
+            var provider = await binding.InvokeBuildAsync(attr, CreateBindingData());
+
+            var info = Assert.IsType<SignalRConnectionInfo>(await provider.GetValueAsync());
+            Assert.Equal(effectiveLifetimeSeconds, info.TokenLifetimeSeconds);
+            Assert.Equal(TimeSpan.FromSeconds(requestedLifetimeSeconds), capturedOptions.Value.TokenLifetime);
+            Assert.Equal(new DateTimeOffset(2030, 1, 2, 1, 4, 5, TimeSpan.Zero), capturedOptions.Value.AuthenticationExpiresOn);
+            Assert.True(capturedOptions.Value.CloseOnAuthenticationExpiration);
         }
 
         [Fact]
@@ -153,18 +187,29 @@ namespace SignalRServiceExtension.Tests
 
         private static (TestableConnectionBinding Binding, StrongBox<NegotiationOptions> CapturedOptions) CreateBinding(
             ISignalRConnectionInfoConfigurer configurer,
-            bool useValidator = true)
+            bool useValidator = true,
+            NegotiationResult refreshNegotiationResult = null)
         {
             var capturedOptions = new StrongBox<NegotiationOptions>();
             var hubContext = new Mock<ServiceHubContext>(MockBehavior.Strict);
-            hubContext
-                .Setup(c => c.NegotiateAsync(It.IsAny<NegotiationOptions>(), It.IsAny<CancellationToken>()))
-                .Callback<NegotiationOptions, CancellationToken>((options, _) => capturedOptions.Value = options)
-                .Returns(new ValueTask<NegotiationResponse>(new NegotiationResponse
-                {
-                    Url = "https://example.test/client",
-                    AccessToken = "access-token",
-                }));
+            if (refreshNegotiationResult is null)
+            {
+                hubContext
+                    .Setup(c => c.NegotiateAsync(It.IsAny<NegotiationOptions>(), It.IsAny<CancellationToken>()))
+                    .Callback<NegotiationOptions, CancellationToken>((options, _) => capturedOptions.Value = options)
+                    .Returns(new ValueTask<NegotiationResponse>(new NegotiationResponse
+                    {
+                        Url = "https://example.test/client",
+                        AccessToken = "access-token",
+                    }));
+            }
+            else
+            {
+                hubContext
+                    .Setup(c => c.NegotiateWithTokenLifetimeAsync(It.IsAny<NegotiationOptions>(), It.IsAny<CancellationToken>()))
+                    .Callback<NegotiationOptions, CancellationToken>((options, _) => capturedOptions.Value = options)
+                    .ReturnsAsync(refreshNegotiationResult);
+            }
             StaticServiceHubContextStore.ServiceManagerStore = Mock.Of<IServiceManagerStore>(s =>
                 s.GetOrAddByConnectionStringKey(It.IsAny<string>()).GetAsync(It.IsAny<string>())
                     == new ValueTask<IServiceHubContext>(hubContext.Object));

@@ -8,7 +8,6 @@ using System.Security.Claims;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Http;
-using Microsoft.Azure.SignalR.Common;
 using Microsoft.Azure.WebJobs.Host.Bindings;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
@@ -55,7 +54,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
 
             if (string.IsNullOrWhiteSpace(connectionToken))
             {
-                return CreateValueProvider(SignalRRefreshStatus.MissingConnectionToken);
+                return new SignalRConnectionInfoValueProvider(null, _userType, "");
             }
 
             SecurityTokenResult tokenResult = null;
@@ -67,12 +66,12 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
                 }
                 catch (SecurityTokenInvalidIssuerException)
                 {
-                    return CreateValueProvider(SignalRRefreshStatus.Unauthorized);
+                    return new SignalRConnectionInfoValueProvider(null, _userType, "");
                 }
 
                 if (tokenResult.Status != SecurityTokenStatus.Valid)
                 {
-                    return CreateValueProvider(SignalRRefreshStatus.Unauthorized);
+                    return new SignalRConnectionInfoValueProvider(null, _userType, "");
                 }
             }
 
@@ -90,7 +89,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
                 signalRConnectionDetail = _signalRConnectionInfoConfigurer.ConfigureAuthenticatedConnection(tokenResult, request, signalRConnectionDetail);
                 if (signalRConnectionDetail is null)
                 {
-                    return CreateValueProvider(SignalRRefreshStatus.Unauthorized);
+                    return new SignalRConnectionInfoValueProvider(null, _userType, "");
                 }
             }
 
@@ -101,26 +100,10 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
                 claims.Insert(0, new Claim(SignalRUserIdClaimType, signalRConnectionDetail.UserId));
             }
 
-            try
-            {
-                var info = await azureSignalRClient.RefreshConnectionInfoAsync(
-                    connectionToken, signalRConnectionDetail.AuthenticationExpiresOn,
-                    claims is { Count: > 0 } ? claims : null, attrResolved.TokenLifetimeSeconds, cancellationToken).ConfigureAwait(false);
-                return CreateValueProvider(SignalRRefreshStatus.Succeeded, info);
-            }
-            catch (AzureSignalRException ex) when (_userType == typeof(SignalRRefreshResult) && ex.Message.Contains("different user"))
-            {
-                return CreateValueProvider(SignalRRefreshStatus.Forbidden);
-            }
-            catch (AzureSignalRException ex) when (_userType == typeof(SignalRRefreshResult) && ex.Message.Contains("not found"))
-            {
-                return CreateValueProvider(SignalRRefreshStatus.ConnectionNotFound);
-            }
+            var info = await azureSignalRClient.RefreshConnectionInfoAsync(
+                connectionToken, signalRConnectionDetail.AuthenticationExpiresOn,
+                claims is { Count: > 0 } ? claims : null, attrResolved.TokenLifetimeSeconds, cancellationToken).ConfigureAwait(false);
+            return new SignalRConnectionInfoValueProvider(info, _userType, "");
         }
-
-        private IValueProvider CreateValueProvider(SignalRRefreshStatus status, SignalRConnectionInfo info = null) =>
-            _userType == typeof(SignalRRefreshResult)
-                ? new SignalRConnectionInfoValueProvider(new SignalRRefreshResult(status, info), "")
-                : new SignalRConnectionInfoValueProvider(info, _userType, "");
     }
 }

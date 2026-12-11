@@ -21,8 +21,6 @@ namespace Microsoft.Azure.WebJobs.Extensions.SignalRService
     internal class AzureSignalRClient : IAzureSignalRSender
     {
         public const string AzureSignalRUserPrefix = "asrs.u.";
-
-        // Todo: Move this list to a common place.
         private static readonly string[] SystemClaims =
         {
             "aud", // Audience claim, used by service to make sure token is matched with target resource.

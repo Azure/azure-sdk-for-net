@@ -56,92 +56,68 @@ namespace SignalRServiceExtension.Tests
             {
             }
 
-            public static void ResultMethod([SignalRRefresh(ConnectionToken = "{headers.X-SignalR-Connection-Token}", HubName = HubName)] SignalRRefreshResult result)
-            {
-            }
-
-            public static void DefaultHeaderMethod([SignalRRefresh(HubName = HubName, AuthenticationExpiresOn = "{headers.X-Test-Deadline}")] SignalRRefreshResult result)
+            public static void DefaultHeaderMethod([SignalRRefresh(HubName = HubName, AuthenticationExpiresOn = "{headers.X-Test-Deadline}")] SignalRConnectionInfo info)
             {
             }
         }
 
         [Theory]
-        [InlineData(true, false, SignalRRefreshStatus.MissingConnectionToken)]
-        [InlineData(false, false, SignalRRefreshStatus.Unauthorized)]
-        [InlineData(false, true, SignalRRefreshStatus.Succeeded)]
-        public async Task BindAsync_ResultParameter_ReportsLocalOutcome(bool missingConnectionToken, bool authorized, SignalRRefreshStatus expectedStatus)
+        [InlineData(true, false)]
+        [InlineData(false, false)]
+        [InlineData(false, true)]
+        public async Task BindAsync_WithValidator_ReturnsInfoOnlyForAuthorizedRequestsWithToken(bool missingConnectionToken, bool authorized)
         {
             var validator = new Mock<ISecurityTokenValidator>();
             validator.Setup(v => v.ValidateToken(It.IsAny<HttpRequest>()))
                 .Returns(authorized ? SecurityTokenResult.Success(new ClaimsPrincipal(new ClaimsIdentity())) : SecurityTokenResult.Empty());
-            var (binding, hubContext) = CreateBinding(out _, validator.Object, useResultParameter: true);
+            var (binding, hubContext) = CreateBinding(out _, validator.Object);
             var request = new DefaultHttpContext().Request;
             request.Headers["X-SignalR-Connection-Token"] = missingConnectionToken ? " " : "ct";
 
             var provider = await binding.BindAsync(CreateBindingContext(request));
-            Assert.Equal(typeof(SignalRRefreshResult), provider.Type);
-            var result = Assert.IsType<SignalRRefreshResult>(await provider.GetValueAsync());
-            Assert.Equal(expectedStatus, result.Status);
-            if (authorized)
+            Assert.Equal(typeof(SignalRConnectionInfo), provider.Type);
+            var value = await provider.GetValueAsync();
+            var shouldRefresh = !missingConnectionToken && authorized;
+            if (shouldRefresh)
             {
-                Assert.Equal(RefreshedToken, result.ConnectionInfo.AccessToken);
-                Assert.Equal(RefreshedLifetime, result.ConnectionInfo.TokenLifetimeSeconds);
+                var info = Assert.IsType<SignalRConnectionInfo>(value);
+                Assert.Equal(RefreshedToken, info.AccessToken);
+                Assert.Equal(RefreshedLifetime, info.TokenLifetimeSeconds);
             }
             else
             {
-                Assert.Null(result.ConnectionInfo);
+                Assert.Null(value);
             }
             hubContext.Verify(
                 c => c.RefreshConnectionAuthenticationAsync(It.IsAny<string>(), It.IsAny<RefreshConnectionAuthenticationOptions>(), It.IsAny<CancellationToken>()),
-                authorized ? Times.Once() : Times.Never());
+                shouldRefresh ? Times.Once() : Times.Never());
         }
 
         [Theory]
-        [InlineData(UserMismatchMessage, SignalRRefreshStatus.Forbidden)]
-        [InlineData(ConnectionNotFoundMessage, SignalRRefreshStatus.ConnectionNotFound)]
-        public async Task BindAsync_ResultParameter_MapsKnownManagementSdkRejection(string message, SignalRRefreshStatus expectedStatus)
-        {
-            var (binding, context) = CreateFailingRefreshBinding(new AzureSignalRException(message), useResultParameter: true);
-
-            var provider = await binding.BindAsync(context);
-
-            var result = Assert.IsType<SignalRRefreshResult>(await provider.GetValueAsync());
-            Assert.Equal(expectedStatus, result.Status);
-            Assert.Null(result.ConnectionInfo);
-        }
-
-        [Theory]
-        [InlineData("The operation timed out before the service acknowledged it.", true)]
-        [InlineData("The user could not be resolved.", true)]
-        [InlineData(UserMismatchMessage, false)]
-        [InlineData(ConnectionNotFoundMessage, false)]
-        public async Task BindAsync_UnmappedManagementSdkFailure_PropagatesOriginalException(string message, bool useResultParameter)
+        [InlineData("The operation timed out before the service acknowledged it.")]
+        [InlineData("The user could not be resolved.")]
+        [InlineData(UserMismatchMessage)]
+        [InlineData(ConnectionNotFoundMessage)]
+        public async Task BindAsync_ManagementSdkFailure_PropagatesOriginalException(string message)
         {
             var failure = new AzureSignalRException(message);
-            var (binding, context) = CreateFailingRefreshBinding(failure, useResultParameter);
-
-            var actual = await Assert.ThrowsAsync<AzureSignalRException>(() => binding.BindAsync(context));
-
-            Assert.Same(failure, actual);
-        }
-
-        private static (TestableRefreshBinding Binding, BindingContext Context) CreateFailingRefreshBinding(AzureSignalRException failure, bool useResultParameter)
-        {
-            var (binding, hubContext) = CreateBinding(out _, CreateValidTokenValidator(), useResultParameter: useResultParameter);
+            var (binding, hubContext) = CreateBinding(out _, CreateValidTokenValidator());
             hubContext.Setup(c => c.RefreshConnectionAuthenticationAsync("ct", It.IsAny<RefreshConnectionAuthenticationOptions>(), It.IsAny<CancellationToken>()))
                 .ThrowsAsync(failure);
             var request = new DefaultHttpContext().Request;
             request.Headers["X-SignalR-Connection-Token"] = "ct";
 
-            return (binding, CreateBindingContext(request));
+            var actual = await Assert.ThrowsAsync<AzureSignalRException>(() => binding.BindAsync(CreateBindingContext(request)));
+
+            Assert.Same(failure, actual);
         }
 
         [Theory]
-        [InlineData(null, SignalRRefreshStatus.MissingConnectionToken)]
-        [InlineData("", SignalRRefreshStatus.MissingConnectionToken)]
-        [InlineData(" ", SignalRRefreshStatus.MissingConnectionToken)]
-        [InlineData("connection-token", SignalRRefreshStatus.Succeeded)]
-        public async Task BindAsync_WithoutValidator_ResolvesDeadlineAndUsesDefaultConnectionTokenHeader(string connectionToken, SignalRRefreshStatus expectedStatus)
+        [InlineData(null, false)]
+        [InlineData("", false)]
+        [InlineData(" ", false)]
+        [InlineData("connection-token", true)]
+        public async Task BindAsync_WithoutValidator_ResolvesDeadlineAndUsesDefaultConnectionTokenHeader(string connectionToken, bool shouldRefresh)
         {
             var parameter = typeof(ParameterHolder).GetMethod(nameof(ParameterHolder.DefaultHeaderMethod)).GetParameters()[0];
             var (binding, hubContext) = CreateBinding(out var capturedOptions, parameter: parameter);
@@ -154,12 +130,11 @@ namespace SignalRServiceExtension.Tests
             }
 
             var provider = await binding.BindAsync(CreateBindingContext(request));
-            var result = Assert.IsType<SignalRRefreshResult>(await provider.GetValueAsync());
-            Assert.Equal(expectedStatus, result.Status);
+            var value = await provider.GetValueAsync();
 
-            if (expectedStatus == SignalRRefreshStatus.Succeeded)
+            if (shouldRefresh)
             {
-                Assert.Equal(RefreshedToken, result.ConnectionInfo.AccessToken);
+                Assert.Equal(RefreshedToken, Assert.IsType<SignalRConnectionInfo>(value).AccessToken);
                 Assert.Equal(new DateTimeOffset(2030, 1, 2, 3, 4, 5, TimeSpan.Zero), capturedOptions.Value.AuthenticationExpiresOn);
                 hubContext.Verify(
                     c => c.RefreshConnectionAuthenticationAsync(connectionToken, It.IsAny<RefreshConnectionAuthenticationOptions>(), It.IsAny<CancellationToken>()),
@@ -167,7 +142,7 @@ namespace SignalRServiceExtension.Tests
             }
             else
             {
-                Assert.Null(result.ConnectionInfo);
+                Assert.Null(value);
                 hubContext.Verify(
                     c => c.RefreshConnectionAuthenticationAsync(It.IsAny<string>(), It.IsAny<RefreshConnectionAuthenticationOptions>(), It.IsAny<CancellationToken>()),
                     Times.Never);
@@ -242,20 +217,18 @@ namespace SignalRServiceExtension.Tests
         }
 
         [Fact]
-        public async Task BindAsync_ValidatorThrowsInvalidIssuer_ReturnsUnauthorizedWithoutRefreshing()
+        public async Task BindAsync_ValidatorThrowsInvalidIssuer_ReturnsNullWithoutRefreshing()
         {
             var validator = new Mock<ISecurityTokenValidator>();
             validator.Setup(v => v.ValidateToken(It.IsAny<HttpRequest>()))
                 .Throws(new SecurityTokenInvalidIssuerException());
-            var (binding, hubContext) = CreateBinding(out _, validator.Object, useResultParameter: true);
+            var (binding, hubContext) = CreateBinding(out _, validator.Object);
             var request = new DefaultHttpContext().Request;
             request.Headers["X-SignalR-Connection-Token"] = "ct";
 
             var provider = await binding.BindAsync(CreateBindingContext(request));
 
-            var result = Assert.IsType<SignalRRefreshResult>(await provider.GetValueAsync());
-            Assert.Equal(SignalRRefreshStatus.Unauthorized, result.Status);
-            Assert.Null(result.ConnectionInfo);
+            Assert.Null(await provider.GetValueAsync());
             hubContext.Verify(
                 c => c.RefreshConnectionAuthenticationAsync(It.IsAny<string>(), It.IsAny<RefreshConnectionAuthenticationOptions>(), It.IsAny<CancellationToken>()),
                 Times.Never);
@@ -524,7 +497,6 @@ namespace SignalRServiceExtension.Tests
             out StrongBox<RefreshConnectionAuthenticationOptions> capturedOptions,
             ISecurityTokenValidator validator = null,
             ISignalRConnectionInfoConfigurer configurer = null,
-            bool useResultParameter = false,
             ParameterInfo parameter = null)
         {
             var optionsBox = new StrongBox<RefreshConnectionAuthenticationOptions>();
@@ -551,8 +523,7 @@ namespace SignalRServiceExtension.Tests
                 .AddInMemoryCollection(new Dictionary<string, string> { [ConnectionStringSetting] = ConnectionString })
                 .Build();
 
-            var method = useResultParameter ? nameof(ParameterHolder.ResultMethod) : nameof(ParameterHolder.Method);
-            parameter ??= typeof(ParameterHolder).GetMethod(method).GetParameters()[0];
+            parameter ??= typeof(ParameterHolder).GetMethod(nameof(ParameterHolder.Method)).GetParameters()[0];
             var context = new BindingProviderContext(parameter,
                 new Dictionary<string, Type>(StringComparer.OrdinalIgnoreCase) { ["Headers"] = typeof(IDictionary<string, string>) }, CancellationToken.None);
 
