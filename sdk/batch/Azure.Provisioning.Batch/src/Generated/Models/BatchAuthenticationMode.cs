@@ -16,8 +16,6 @@ namespace Azure.Provisioning.Batch
         SharedKey = 0,
         /// <summary> The authentication mode using Microsoft Entra ID. </summary>
         [DataMember(Name = "AAD")]
-        Aad = 1,
-        /// <summary> The authentication mode using task authentication tokens. </summary>
-        TaskAuthenticationToken = 2
+        Aad = 1
     }
 }

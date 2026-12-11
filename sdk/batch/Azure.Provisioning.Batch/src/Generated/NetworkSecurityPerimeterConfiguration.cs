@@ -24,7 +24,7 @@ namespace Azure.Provisioning.Batch
         /// <summary> Creates a new NetworkSecurityPerimeterConfiguration. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        internal NetworkSecurityPerimeterConfiguration(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Batch/batchAccounts/networkSecurityPerimeterConfigurations", resourceVersion ?? "2025-06-01")
+        internal NetworkSecurityPerimeterConfiguration(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Batch/batchAccounts/networkSecurityPerimeterConfigurations", resourceVersion ?? "2026-10-01")
         {
         }
 
@@ -116,6 +116,8 @@ namespace Azure.Provisioning.Batch
         /// <summary></summary>
         public static partial class ResourceVersions
         {
+            /// <summary> API version "2026-10-01". </summary>
+            public static readonly string V2026_10_01 = "2026-10-01";
             /// <summary> API version "2025-06-01". </summary>
             public static readonly string V2025_06_01 = "2025-06-01";
             /// <summary> API version "2024-07-01". </summary>

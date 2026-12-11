@@ -26,6 +26,9 @@ namespace Azure.Provisioning.Batch
         private BatchOSDisk _osDisk;
         private BatchSecurityProfile _securityProfile;
         private ServiceArtifactReference _serviceArtifactReference;
+        private HardwareProfile _hardwareProfile;
+        private Placement _placement;
+        private ResiliencyPolicy _resiliencyPolicy;
 
         /// <summary> Creates a new BatchVmConfiguration. </summary>
         public BatchVmConfiguration()
@@ -212,6 +215,51 @@ namespace Azure.Provisioning.Batch
             }
         }
 
+        /// <summary> Gets or sets the HardwareProfile. </summary>
+        internal HardwareProfile HardwareProfile
+        {
+            get
+            {
+                Initialize();
+                return _hardwareProfile;
+            }
+            set
+            {
+                Initialize();
+                AssignOrReplace(ref _hardwareProfile, value);
+            }
+        }
+
+        /// <summary> Gets or sets the Placement. </summary>
+        internal Placement Placement
+        {
+            get
+            {
+                Initialize();
+                return _placement;
+            }
+            set
+            {
+                Initialize();
+                AssignOrReplace(ref _placement, value);
+            }
+        }
+
+        /// <summary> Gets or sets the ResiliencyPolicy. </summary>
+        internal ResiliencyPolicy ResiliencyPolicy
+        {
+            get
+            {
+                Initialize();
+                return _resiliencyPolicy;
+            }
+            set
+            {
+                Initialize();
+                AssignOrReplace(ref _resiliencyPolicy, value);
+            }
+        }
+
         /// <summary> Gets or sets the IsAutomaticUpdateEnabled. </summary>
         public BicepValue<bool> WindowsIsAutomaticUpdateEnabled
         {
@@ -263,6 +311,57 @@ namespace Azure.Provisioning.Batch
             }
         }
 
+        /// <summary> Gets or sets the VmSizeProperties. </summary>
+        public VmSizeProperties HardwareVmSizeProperties
+        {
+            get
+            {
+                return HardwareProfile is null ? default : HardwareProfile.VmSizeProperties;
+            }
+            set
+            {
+                if (HardwareProfile is null)
+                {
+                    HardwareProfile = new HardwareProfile();
+                }
+                HardwareProfile.VmSizeProperties = value;
+            }
+        }
+
+        /// <summary> Gets or sets the ZonePlacementPolicy. </summary>
+        public BicepValue<ZonePlacementPolicyType> ZonePlacementPolicy
+        {
+            get
+            {
+                return Placement is null ? default : Placement.ZonePlacementPolicy;
+            }
+            set
+            {
+                if (Placement is null)
+                {
+                    Placement = new Placement();
+                }
+                Placement.ZonePlacementPolicy = value;
+            }
+        }
+
+        /// <summary> Gets or sets the ZoneAllocationPolicy. </summary>
+        public ZoneAllocationPolicy ResiliencyZoneAllocationPolicy
+        {
+            get
+            {
+                return ResiliencyPolicy is null ? default : ResiliencyPolicy.ZoneAllocationPolicy;
+            }
+            set
+            {
+                if (ResiliencyPolicy is null)
+                {
+                    ResiliencyPolicy = new ResiliencyPolicy();
+                }
+                ResiliencyPolicy.ZoneAllocationPolicy = value;
+            }
+        }
+
         /// <summary> Define all the provisionable properties for BatchVmConfiguration. </summary>
         protected override void DefineProvisionableProperties()
         {
@@ -279,6 +378,9 @@ namespace Azure.Provisioning.Batch
             _osDisk = DefineModelProperty<BatchOSDisk>(nameof(OSDisk), new string[] { "osDisk" });
             _securityProfile = DefineModelProperty<BatchSecurityProfile>(nameof(SecurityProfile), new string[] { "securityProfile" });
             _serviceArtifactReference = DefineModelProperty<ServiceArtifactReference>(nameof(ServiceArtifactReference), new string[] { "serviceArtifactReference" });
+            _hardwareProfile = DefineModelProperty<HardwareProfile>(nameof(HardwareProfile), new string[] { "hardwareProfile" });
+            _placement = DefineModelProperty<Placement>(nameof(Placement), new string[] { "placement" });
+            _resiliencyPolicy = DefineModelProperty<ResiliencyPolicy>(nameof(ResiliencyPolicy), new string[] { "resiliencyPolicy" });
             DefineAdditionalProperties();
         }
 

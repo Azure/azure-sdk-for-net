@@ -72,6 +72,7 @@ namespace Azure.Provisioning.Batch
         {
             public static readonly string V2024_07_01;
             public static readonly string V2025_06_01;
+            public static readonly string V2026_10_01;
         }
     }
     public partial class BatchAccountAutoScaleSettings : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -111,6 +112,7 @@ namespace Azure.Provisioning.Batch
         {
             public static readonly string V2024_07_01;
             public static readonly string V2025_06_01;
+            public static readonly string V2026_10_01;
         }
     }
     public partial class BatchAccountEncryptionConfiguration : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -123,7 +125,7 @@ namespace Azure.Provisioning.Batch
     public partial class BatchAccountFixedScaleSettings : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public BatchAccountFixedScaleSettings() { }
-        public Azure.Provisioning.BicepValue<Azure.Provisioning.Batch.BatchNodeDeallocationOption> NodeDeallocationOption { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.Batch.RequestedComputeNodeDeallocationOption> NodeDeallocationOption { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<System.TimeSpan> ResizeTimeout { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<int> TargetDedicatedNodes { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<int> TargetLowPriorityNodes { get { throw null; } set { } }
@@ -170,6 +172,7 @@ namespace Azure.Provisioning.Batch
         public Azure.Provisioning.Batch.UpgradePolicy UpgradePolicy { get { throw null; } set { } }
         public Azure.Provisioning.BicepList<Azure.Provisioning.Batch.BatchUserAccount> UserAccounts { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> VmSize { get { throw null; } set { } }
+        public Azure.Provisioning.Batch.VirtualMachineSkuProfile VmSkuProfile { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
         public static Azure.Provisioning.Batch.BatchAccountPool FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
         public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
@@ -177,6 +180,7 @@ namespace Azure.Provisioning.Batch
         {
             public static readonly string V2024_07_01;
             public static readonly string V2025_06_01;
+            public static readonly string V2026_10_01;
         }
     }
     public enum BatchAccountPoolAllocationMode
@@ -248,6 +252,7 @@ namespace Azure.Provisioning.Batch
         {
             public static readonly string V2024_07_01;
             public static readonly string V2025_06_01;
+            public static readonly string V2026_10_01;
         }
     }
     public partial class BatchApplicationPackage : Azure.Provisioning.Primitives.ProvisionableResource
@@ -271,6 +276,7 @@ namespace Azure.Provisioning.Batch
         {
             public static readonly string V2024_07_01;
             public static readonly string V2025_06_01;
+            public static readonly string V2026_10_01;
         }
     }
     public partial class BatchApplicationPackageReference : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -290,7 +296,6 @@ namespace Azure.Provisioning.Batch
         SharedKey = 0,
         [System.Runtime.Serialization.DataMemberAttribute(Name="AAD")]
         Aad = 1,
-        TaskAuthenticationToken = 2,
     }
     public enum BatchAutoStorageAuthenticationMode
     {
@@ -589,6 +594,7 @@ namespace Azure.Provisioning.Batch
         {
             public static readonly string V2024_07_01;
             public static readonly string V2025_06_01;
+            public static readonly string V2026_10_01;
         }
     }
     public enum BatchPrivateEndpointConnectionProvisioningState
@@ -619,6 +625,7 @@ namespace Azure.Provisioning.Batch
         {
             public static readonly string V2024_07_01;
             public static readonly string V2025_06_01;
+            public static readonly string V2026_10_01;
         }
     }
     public partial class BatchPrivateLinkServiceConnectionState : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -814,14 +821,17 @@ namespace Azure.Provisioning.Batch
         public Azure.Provisioning.BicepList<Azure.Provisioning.Batch.BatchVmDataDisk> DataDisks { get { throw null; } set { } }
         public Azure.Provisioning.Batch.BatchDiskEncryptionConfiguration DiskEncryptionConfiguration { get { throw null; } set { } }
         public Azure.Provisioning.BicepList<Azure.Provisioning.Batch.BatchVmExtension> Extensions { get { throw null; } set { } }
+        public Azure.Provisioning.Batch.VmSizeProperties HardwareVmSizeProperties { get { throw null; } set { } }
         public Azure.Provisioning.Batch.BatchImageReference ImageReference { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> LicenseType { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<string> NodeAgentSkuId { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Batch.BatchNodePlacementPolicyType> NodePlacementPolicy { get { throw null; } set { } }
         public Azure.Provisioning.Batch.BatchOSDisk OSDisk { get { throw null; } set { } }
+        public Azure.Provisioning.Batch.ZoneAllocationPolicy ResiliencyZoneAllocationPolicy { get { throw null; } set { } }
         public Azure.Provisioning.Batch.BatchSecurityProfile SecurityProfile { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> ServiceArtifactReferenceId { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<bool> WindowsIsAutomaticUpdateEnabled { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.Batch.ZonePlacementPolicyType> ZonePlacementPolicy { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
     public partial class BatchVmContainerConfiguration : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -917,6 +927,13 @@ namespace Azure.Provisioning.Batch
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Batch.BatchStorageAccountType> StorageAccountType { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
+    public partial class MaxInstancePercentPerZonePolicy : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public MaxInstancePercentPerZonePolicy() { }
+        public Azure.Provisioning.BicepValue<bool> Enabled { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<int> Value { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
     public partial class NetworkSecurityPerimeter : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public NetworkSecurityPerimeter() { }
@@ -939,6 +956,7 @@ namespace Azure.Provisioning.Batch
         {
             public static readonly string V2024_07_01;
             public static readonly string V2025_06_01;
+            public static readonly string V2026_10_01;
         }
     }
     public partial class NetworkSecurityPerimeterConfigurationProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -970,6 +988,12 @@ namespace Azure.Provisioning.Batch
         public Azure.Provisioning.BicepList<string> EnabledLogCategories { get { throw null; } }
         public Azure.Provisioning.BicepValue<string> Name { get { throw null; } }
         protected override void DefineProvisionableProperties() { }
+    }
+    public enum RequestedComputeNodeDeallocationOption
+    {
+        Requeue = 0,
+        Terminate = 1,
+        TaskCompletion = 2,
     }
     public enum ResourceAssociationAccessMode
     {
@@ -1006,11 +1030,49 @@ namespace Azure.Provisioning.Batch
         public Azure.Provisioning.Batch.RollingUpgradePolicy RollingUpgradePolicy { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
+    public enum VirtualMachineSkuAllocationStrategy
+    {
+        LowestPrice = 0,
+        CapacityOptimized = 1,
+        Prioritized = 2,
+    }
+    public partial class VirtualMachineSkuProfile : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public VirtualMachineSkuProfile() { }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.Batch.VirtualMachineSkuAllocationStrategy> AllocationStrategy { get { throw null; } set { } }
+        public Azure.Provisioning.BicepList<Azure.Provisioning.Batch.VirtualMachineSkuProfileVmSize> VmSizes { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class VirtualMachineSkuProfileVmSize : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public VirtualMachineSkuProfileVmSize() { }
+        public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<int> Rank { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
     public partial class VmDiskSecurityProfile : Azure.Provisioning.Primitives.ProvisionableConstruct
     {
         public VmDiskSecurityProfile() { }
         public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> DiskEncryptionSetId { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Batch.BatchSecurityEncryptionType> SecurityEncryptionType { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
+    }
+    public partial class VmSizeProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public VmSizeProperties() { }
+        public Azure.Provisioning.BicepValue<int> VcpusAvailable { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<int> VcpusPerCore { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public partial class ZoneAllocationPolicy : Azure.Provisioning.Primitives.ProvisionableConstruct
+    {
+        public ZoneAllocationPolicy() { }
+        public Azure.Provisioning.Batch.MaxInstancePercentPerZonePolicy MaxInstancePercentPerZonePolicy { get { throw null; } set { } }
+        public Azure.Provisioning.BicepValue<int> MaxZoneCount { get { throw null; } set { } }
+        protected override void DefineProvisionableProperties() { }
+    }
+    public enum ZonePlacementPolicyType
+    {
+        Auto = 0,
     }
 }

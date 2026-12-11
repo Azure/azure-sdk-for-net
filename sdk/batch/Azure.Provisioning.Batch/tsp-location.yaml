@@ -1,4 +1,6 @@
 directory: specification/batch/resource-manager/Microsoft.Batch/Batch
-commit: 3be251f9a92eb6ae68f4e3ee706f462541de316e
+commit: 990b5f40cf5e39be201826cb52b827253b775ed1
 repo: Azure/azure-rest-api-specs
-emitterPackageJsonPath: "eng/azure-typespec-http-client-csharp-provisioning-emitter-package.json"
+additionalDirectories: 
+
+emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-provisioning-emitter-package.json

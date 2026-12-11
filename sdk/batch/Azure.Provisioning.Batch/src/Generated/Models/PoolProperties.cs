@@ -22,6 +22,7 @@ namespace Azure.Provisioning.Batch
         private BicepValue<BatchAccountPoolAllocationState> _allocationState;
         private BicepValue<DateTimeOffset> _allocationStateTransitionOn;
         private BicepValue<string> _vmSize;
+        private VirtualMachineSkuProfile _vmSkuProfile;
         private BatchDeploymentConfiguration _deploymentConfiguration;
         private BicepValue<int> _currentDedicatedNodes;
         private BicepValue<int> _currentLowPriorityNodes;
@@ -131,6 +132,21 @@ namespace Azure.Provisioning.Batch
             {
                 Initialize();
                 _vmSize.Assign(value);
+            }
+        }
+
+        /// <summary> Gets or sets the VmSkuProfile. </summary>
+        public VirtualMachineSkuProfile VmSkuProfile
+        {
+            get
+            {
+                Initialize();
+                return _vmSkuProfile;
+            }
+            set
+            {
+                Initialize();
+                AssignOrReplace(ref _vmSkuProfile, value);
             }
         }
 
@@ -383,6 +399,7 @@ namespace Azure.Provisioning.Batch
             _allocationState = DefineProperty<BatchAccountPoolAllocationState>(nameof(AllocationState), new string[] { "allocationState" }, isOutput: true);
             _allocationStateTransitionOn = DefineProperty<DateTimeOffset>(nameof(AllocationStateTransitionOn), new string[] { "allocationStateTransitionTime" }, isOutput: true, format: "O");
             _vmSize = DefineProperty<string>(nameof(VmSize), new string[] { "vmSize" });
+            _vmSkuProfile = DefineModelProperty<VirtualMachineSkuProfile>(nameof(VmSkuProfile), new string[] { "vmSkuProfile" });
             _deploymentConfiguration = DefineModelProperty<BatchDeploymentConfiguration>(nameof(DeploymentConfiguration), new string[] { "deploymentConfiguration" });
             _currentDedicatedNodes = DefineProperty<int>(nameof(CurrentDedicatedNodes), new string[] { "currentDedicatedNodes" }, isOutput: true);
             _currentLowPriorityNodes = DefineProperty<int>(nameof(CurrentLowPriorityNodes), new string[] { "currentLowPriorityNodes" }, isOutput: true);

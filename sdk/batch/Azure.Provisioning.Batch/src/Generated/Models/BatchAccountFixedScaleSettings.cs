@@ -17,7 +17,7 @@ namespace Azure.Provisioning.Batch
         private BicepValue<TimeSpan> _resizeTimeout;
         private BicepValue<int> _targetDedicatedNodes;
         private BicepValue<int> _targetLowPriorityNodes;
-        private BicepValue<BatchNodeDeallocationOption> _nodeDeallocationOption;
+        private BicepValue<RequestedComputeNodeDeallocationOption> _nodeDeallocationOption;
 
         /// <summary> Creates a new BatchAccountFixedScaleSettings. </summary>
         public BatchAccountFixedScaleSettings()
@@ -70,7 +70,7 @@ namespace Azure.Provisioning.Batch
         }
 
         /// <summary> Gets or sets the NodeDeallocationOption. </summary>
-        public BicepValue<BatchNodeDeallocationOption> NodeDeallocationOption
+        public BicepValue<RequestedComputeNodeDeallocationOption> NodeDeallocationOption
         {
             get
             {
@@ -91,7 +91,7 @@ namespace Azure.Provisioning.Batch
             _resizeTimeout = DefineProperty<TimeSpan>(nameof(ResizeTimeout), new string[] { "resizeTimeout" }, format: "P");
             _targetDedicatedNodes = DefineProperty<int>(nameof(TargetDedicatedNodes), new string[] { "targetDedicatedNodes" });
             _targetLowPriorityNodes = DefineProperty<int>(nameof(TargetLowPriorityNodes), new string[] { "targetLowPriorityNodes" });
-            _nodeDeallocationOption = DefineProperty<BatchNodeDeallocationOption>(nameof(NodeDeallocationOption), new string[] { "nodeDeallocationOption" });
+            _nodeDeallocationOption = DefineProperty<RequestedComputeNodeDeallocationOption>(nameof(NodeDeallocationOption), new string[] { "nodeDeallocationOption" });
             DefineAdditionalProperties();
         }
 

@@ -30,7 +30,7 @@ namespace Azure.Provisioning.Batch
         /// <summary> Creates a new BatchAccountPool. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public BatchAccountPool(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Batch/batchAccounts/pools", resourceVersion ?? "2025-06-01")
+        public BatchAccountPool(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Batch/batchAccounts/pools", resourceVersion ?? "2026-10-01")
         {
         }
 
@@ -248,6 +248,23 @@ namespace Azure.Provisioning.Batch
                     Properties = new PoolProperties();
                 }
                 Properties.VmSize = value;
+            }
+        }
+
+        /// <summary> Gets or sets the VmSkuProfile. </summary>
+        public VirtualMachineSkuProfile VmSkuProfile
+        {
+            get
+            {
+                return Properties is null ? default : Properties.VmSkuProfile;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new PoolProperties();
+                }
+                Properties.VmSkuProfile = value;
             }
         }
 
@@ -535,6 +552,8 @@ namespace Azure.Provisioning.Batch
         /// <summary></summary>
         public static partial class ResourceVersions
         {
+            /// <summary> API version "2026-10-01". </summary>
+            public static readonly string V2026_10_01 = "2026-10-01";
             /// <summary> API version "2025-06-01". </summary>
             public static readonly string V2025_06_01 = "2025-06-01";
             /// <summary> API version "2024-07-01". </summary>
