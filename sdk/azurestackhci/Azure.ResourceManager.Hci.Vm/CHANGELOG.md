@@ -1,14 +1,20 @@
 # Release History
 
-## 1.0.0-beta.3 (Unreleased)
+## 1.0.0-beta.3 (2026-12-10)
 
 ### Features Added
 
-### Breaking Changes
-
-### Bugs Fixed
+- Upgraded API version to `2026-07-01-preview`.
+- Added snapshot management support via `HciVmSnapshotResource`, `HciVmSnapshotCollection`, `HciVmSnapshotData`, `HciVmSnapshotProperties` (including `CreatedOn` and `DiskSizeInBytes`), `HciVmSnapshotPatch`, `HciVmSnapshotStatus`, `HciVmSnapshotProvisioningStatus`, `HciVmDiskCreationSource`, and `HciVmDiskCreateOption`.
+- Added NAT gateway inbound rule management via `HciVmInboundRuleResource`, `HciVmInboundRuleCollection`, `HciVmInboundRuleData`, `HciVmInboundRuleProperties`, `HciVmInboundRuleProtocol`, `HciVmInboundRuleStatus`, and `HciVmInboundRuleProvisioningStatus`.
+- Added `PowerOff` / `PowerOffAsync` operations to `HciVmInstanceResource` accepting `HciVmPowerOffContent` (`ShouldSkipShutdown`).
+- Added `OperationDetails` (`HciVmInstanceOperationStepResult`) to `HciVmInstanceStatus`, `CreationData` (`HciVmDiskCreationSource`) to `HciVmVirtualHardDiskProperties`, `IsEnabled` to `HciVmInstanceHardwareProfileDynamicMemoryConfiguration`, and `DynamicMemoryConfiguration` to `HciVmInstanceHardwareProfilePatch`.
 
 ### Other Changes
+
+- Replaced preview `HciVmNatGatewayProperties.InboundNatRules`, `HciVmInboundNatRule`, and `HciVmInboundNatRuleProperties` with dedicated child resources (`HciVmInboundRuleResource`, `HciVmInboundRuleCollection`, `HciVmInboundRuleData`, and `HciVmInboundRuleProperties`), and renamed `HciVmInboundNatRuleProtocol` to `HciVmInboundRuleProtocol`.
+- Renamed `HciVmInstanceHardwareProfile.DynamicMemoryConfig` to `DynamicMemoryConfiguration` to align with `HciVmInstanceHardwareProfilePatch.DynamicMemoryConfiguration`.
+- Updated `ArmHciVmModelFactory` signatures for modified models.
 
 ## 1.0.0-beta.2 (2026-04-23)
 
