@@ -56,6 +56,7 @@ import {
   getMaxLength
 } from "@typespec/compiler";
 import { resolveArmResources } from "./resolve-arm-resources-converter.js";
+import { collapseExtensionScopeParameters } from "./extension-scope-transformer.js";
 import { AzureMgmtEmitterOptions } from "./options.js";
 import { getAllSdkClients, traverseClient } from "./sdk-client-utils.js";
 import { $lib } from "./lib/lib.js";
@@ -72,6 +73,8 @@ export function updateClients(
   } else {
     armProviderSchema = buildArmProviderSchema(sdkContext, codeModel);
   }
+
+  collapseExtensionScopeParameters(codeModel, armProviderSchema);
 
   applyArmProviderSchemaDecorator(codeModel, armProviderSchema);
   return armProviderSchema;
