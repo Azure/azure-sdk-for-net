@@ -1442,8 +1442,6 @@ namespace Azure.Generator.Mgmt.Tests
         [TestCase(typeof(float), "float.Parse(id.Name, global::System.Globalization.CultureInfo.InvariantCulture)")]
         [TestCase(typeof(double), "double.Parse(id.Name, global::System.Globalization.CultureInfo.InvariantCulture)")]
         [TestCase(typeof(decimal), "decimal.Parse(id.Name, global::System.Globalization.CultureInfo.InvariantCulture)")]
-        [TestCase(typeof(DateTimeOffset), "global::System.DateTimeOffset.Parse(id.Name, global::System.Globalization.CultureInfo.InvariantCulture)")]
-        [TestCase(typeof(TimeSpan), "global::System.TimeSpan.Parse(id.Name, global::System.Globalization.CultureInfo.InvariantCulture)")]
         [TestCase(typeof(bool), "bool.Parse(id.Name)")]
         [TestCase(typeof(Guid), "global::System.Guid.Parse(id.Name)")]
         [TestCase(typeof(Uri), "new global::System.Uri(id.Name)")]
@@ -1458,6 +1456,35 @@ namespace Azure.Generator.Mgmt.Tests
             var requestParameters = new List<ParameterProvider>
             {
                 new("jobVersion", $"The version of the job.", targetType, wireInfo: new WireInformation(SerializationFormat.Default, "jobVersion"))
+            };
+            var contextVar = new VariableExpression(typeof(RequestContext), "context");
+
+            var arguments = registry.PopulateArguments(_idVariable, requestParameters, contextVar, []);
+
+            Assert.That(arguments.Count, Is.EqualTo(1));
+            Assert.That(arguments[0].ToDisplayString(), Is.EqualTo(expectedExpression));
+        }
+
+        [TestCase(typeof(DateTimeOffset), SerializationFormat.Default, "global::System.DateTimeOffset.Parse(id.Name, global::System.Globalization.CultureInfo.InvariantCulture, global::System.Globalization.DateTimeStyles.AssumeUniversal)")]
+        [TestCase(typeof(DateTimeOffset), SerializationFormat.DateTime_RFC3339, "global::System.DateTimeOffset.Parse(id.Name, global::System.Globalization.CultureInfo.InvariantCulture, global::System.Globalization.DateTimeStyles.AssumeUniversal)")]
+        [TestCase(typeof(DateTimeOffset), SerializationFormat.DateTime_Unix, "global::System.DateTimeOffset.FromUnixTimeSeconds(long.Parse(id.Name, global::System.Globalization.CultureInfo.InvariantCulture))")]
+        [TestCase(typeof(TimeSpan), SerializationFormat.Default, "global::System.Xml.XmlConvert.ToTimeSpan(id.Name)")]
+        [TestCase(typeof(TimeSpan), SerializationFormat.Duration_ISO8601, "global::System.Xml.XmlConvert.ToTimeSpan(id.Name)")]
+        [TestCase(typeof(TimeSpan), SerializationFormat.Duration_Constant, "global::System.TimeSpan.ParseExact(id.Name, \"c\", global::System.Globalization.CultureInfo.InvariantCulture)")]
+        [TestCase(typeof(TimeSpan), SerializationFormat.Duration_Seconds, "global::System.TimeSpan.FromSeconds(long.Parse(id.Name, global::System.Globalization.CultureInfo.InvariantCulture))")]
+        [TestCase(typeof(TimeSpan), SerializationFormat.Duration_Seconds_Float, "global::System.TimeSpan.FromSeconds(double.Parse(id.Name, global::System.Globalization.CultureInfo.InvariantCulture))")]
+        [TestCase(typeof(TimeSpan), SerializationFormat.Duration_Milliseconds, "global::System.TimeSpan.FromMilliseconds(long.Parse(id.Name, global::System.Globalization.CultureInfo.InvariantCulture))")]
+        [TestCase(typeof(TimeSpan), SerializationFormat.Duration_Milliseconds_Double, "global::System.TimeSpan.FromMilliseconds(double.Parse(id.Name, global::System.Globalization.CultureInfo.InvariantCulture))")]
+        public void PopulateArguments_TemporalResourceName_DecodesByWireFormat(Type targetType, SerializationFormat serializationFormat, string expectedExpression)
+        {
+            var path = new RequestPathPattern(
+                "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Sql/jobs/{jobName}/versions/{jobVersion}");
+            var operationContext = OperationContext.Create(path);
+            var registry = operationContext.BuildParameterMapping(path);
+
+            var requestParameters = new List<ParameterProvider>
+            {
+                new("jobVersion", $"The version of the job.", targetType, wireInfo: new WireInformation(serializationFormat, "jobVersion"))
             };
             var contextVar = new VariableExpression(typeof(RequestContext), "context");
 
@@ -1638,6 +1665,33 @@ namespace Azure.Generator.Mgmt.Tests
 
             Assert.That(arguments.Count, Is.EqualTo(1));
             Assert.That(arguments[0].ToDisplayString(), Is.EqualTo("jobVersion.ToSerialSingle()"));
+        }
+
+        [Test]
+        public void GeneratedCreateResourceIdentifier_NonStringKeys_FormatWireValuesInvariant()
+        {
+            var previousCulture = CultureInfo.CurrentCulture;
+            try
+            {
+                // Use Finnish culture where the negative sign is U+2212 ('−') rather than ASCII '-'.
+                CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("fi-FI");
+
+                var versionId = Azure.Generator.MgmtTypeSpec.Tests.NumericJobVersionResource.CreateResourceIdentifier("00000000-0000-0000-0000-000000000000", "rg", "job1", -1);
+                Assert.That(versionId.Name, Is.EqualTo("-1"));
+
+                var slotId = Azure.Generator.MgmtTypeSpec.Tests.NumericJobSlotResource.CreateResourceIdentifier("00000000-0000-0000-0000-000000000000", "rg", "job1", Azure.Generator.MgmtTypeSpec.Tests.Models.NumericJobSlotKind.Secondary);
+                Assert.That(slotId.Name, Is.EqualTo("2"));
+
+                var windowId = Azure.Generator.MgmtTypeSpec.Tests.NumericJobWindowResource.CreateResourceIdentifier("00000000-0000-0000-0000-000000000000", "rg", "job1", TimeSpan.FromHours(1));
+                Assert.That(windowId.Name, Is.EqualTo("PT1H"));
+
+                var snapshotId = Azure.Generator.MgmtTypeSpec.Tests.NumericJobSnapshotResource.CreateResourceIdentifier("00000000-0000-0000-0000-000000000000", "rg", "job1", DateTimeOffset.FromUnixTimeSeconds(1700000000));
+                Assert.That(snapshotId.Name, Is.EqualTo("1700000000"));
+            }
+            finally
+            {
+                CultureInfo.CurrentCulture = previousCulture;
+            }
         }
     }
 }

@@ -1,10 +1,13 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
+using Azure.Generator.Management.Models;
 using Microsoft.TypeSpec.Generator.ClientModel;
 using Microsoft.TypeSpec.Generator.Expressions;
 using Microsoft.TypeSpec.Generator.Providers;
+using Microsoft.TypeSpec.Generator.Snippets;
 using System;
+using System.Globalization;
 using static Microsoft.TypeSpec.Generator.Snippets.Snippet;
 
 namespace Azure.Generator.Management.Visitors;
@@ -35,6 +38,18 @@ internal class RawRequestUriBuilderVisitor : ScmLibraryVisitor
                 expression.Arguments[2]
             ]);
         }
+        else if (expression.MethodName == "AppendPath"
+            && expression.Arguments.Count >= 1
+            && UnwrapScopedApi(expression.Arguments[0]) is InvokeMethodExpression { MethodName: nameof(object.ToString), Arguments.Count: 0 } toStringCall
+            && UnwrapScopedApi(toStringCall.InstanceReference) is VariableExpression variable
+            && variable.Type.IsFrameworkType
+            && ParameterContextRegistry.IsNumericType(variable.Type.FrameworkType))
+        {
+            toStringCall.Update(arguments: [Static<CultureInfo>().Property(nameof(CultureInfo.InvariantCulture))]);
+        }
         return expression;
+
+        static ValueExpression? UnwrapScopedApi(ValueExpression? value)
+            => value is ScopedApi scopedApi ? scopedApi.Original : value;
     }
 }

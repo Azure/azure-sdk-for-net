@@ -861,6 +861,22 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
             return new NumericJobSlotResource(Client, id);
         }
 
+        /// <summary> Gets an object representing a <see cref="NumericJobWindowResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="NumericJobWindowResource"/> object. </returns>
+        public virtual NumericJobWindowResource GetNumericJobWindowResource(ResourceIdentifier id)
+        {
+            return new NumericJobWindowResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="NumericJobSnapshotResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="NumericJobSnapshotResource"/> object. </returns>
+        public virtual NumericJobSnapshotResource GetNumericJobSnapshotResource(ResourceIdentifier id)
+        {
+            return new NumericJobSnapshotResource(Client, id);
+        }
+
         /// <summary> Gets an object representing a <see cref="BarResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <returns> Returns a <see cref="BarResource"/> object. </returns>

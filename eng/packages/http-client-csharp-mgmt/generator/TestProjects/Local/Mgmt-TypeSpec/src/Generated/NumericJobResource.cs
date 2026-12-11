@@ -601,5 +601,55 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
         {
             return GetNumericJobSlots().Get(slotKind, cancellationToken);
         }
+
+        /// <summary> Gets a collection of NumericJobWindows in the <see cref="NumericJobResource"/>. </summary>
+        /// <returns> An object representing collection of NumericJobWindows and their operations over a NumericJobWindowResource. </returns>
+        public virtual NumericJobWindowCollection GetNumericJobWindows()
+        {
+            return GetCachedClient(client => new NumericJobWindowCollection(client, Id));
+        }
+
+        /// <summary> Gets a job window. </summary>
+        /// <param name="windowDuration"> The window duration. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<NumericJobWindowResource>> GetNumericJobWindowAsync(TimeSpan windowDuration, CancellationToken cancellationToken = default)
+        {
+            return await GetNumericJobWindows().GetAsync(windowDuration, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary> Gets a job window. </summary>
+        /// <param name="windowDuration"> The window duration. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        [ForwardsClientCalls]
+        public virtual Response<NumericJobWindowResource> GetNumericJobWindow(TimeSpan windowDuration, CancellationToken cancellationToken = default)
+        {
+            return GetNumericJobWindows().Get(windowDuration, cancellationToken);
+        }
+
+        /// <summary> Gets a collection of NumericJobSnapshots in the <see cref="NumericJobResource"/>. </summary>
+        /// <returns> An object representing collection of NumericJobSnapshots and their operations over a NumericJobSnapshotResource. </returns>
+        public virtual NumericJobSnapshotCollection GetNumericJobSnapshots()
+        {
+            return GetCachedClient(client => new NumericJobSnapshotCollection(client, Id));
+        }
+
+        /// <summary> Gets a job snapshot. </summary>
+        /// <param name="snapshotOn"> The snapshot timestamp. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<NumericJobSnapshotResource>> GetNumericJobSnapshotAsync(DateTimeOffset snapshotOn, CancellationToken cancellationToken = default)
+        {
+            return await GetNumericJobSnapshots().GetAsync(snapshotOn, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary> Gets a job snapshot. </summary>
+        /// <param name="snapshotOn"> The snapshot timestamp. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        [ForwardsClientCalls]
+        public virtual Response<NumericJobSnapshotResource> GetNumericJobSnapshot(DateTimeOffset snapshotOn, CancellationToken cancellationToken = default)
+        {
+            return GetNumericJobSnapshots().Get(snapshotOn, cancellationToken);
+        }
     }
 }

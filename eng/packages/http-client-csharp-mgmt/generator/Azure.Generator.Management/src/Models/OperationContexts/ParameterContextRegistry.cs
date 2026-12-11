@@ -6,6 +6,7 @@ using Azure.Generator.Management.Utilities;
 using Azure.Generator.Management.Visitors;
 using Microsoft.TypeSpec.Generator.ClientModel.Providers;
 using Microsoft.TypeSpec.Generator.Expressions;
+using Microsoft.TypeSpec.Generator.Input;
 using Microsoft.TypeSpec.Generator.Primitives;
 using Microsoft.TypeSpec.Generator.Providers;
 using Microsoft.TypeSpec.Generator.Snippets;
@@ -15,6 +16,7 @@ using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Linq;
+using System.Xml;
 using static Microsoft.TypeSpec.Generator.Snippets.Snippet;
 using TernaryConditionalExpression = Microsoft.TypeSpec.Generator.Expressions.TernaryConditionalExpression;
 
@@ -112,7 +114,7 @@ internal class ParameterContextRegistry : IReadOnlyDictionary<string, ParameterC
                 // check if this is a contextual parameter
                 if (mapping.ContextualParameter is not null)
                 {
-                    arguments.Add(Convert(mapping.ContextualParameter.BuildValueExpression(idProperty), mapping.ContextualParameter.ValueType, parameter.Type));
+                    arguments.Add(Convert(mapping.ContextualParameter.BuildValueExpression(idProperty), mapping.ContextualParameter.ValueType, parameter.Type, parameter.WireInfo.SerializationFormat));
                 }
                 else
                 {
@@ -229,13 +231,13 @@ internal class ParameterContextRegistry : IReadOnlyDictionary<string, ParameterC
             var methodParam = parameters.SingleOrDefault(p => p.WireInfo.SerializedName == parameterToFind.WireInfo.SerializedName);
             if (methodParam != null)
             {
-                return Convert(methodParam, methodParam.Type, parameterToFind.Type);
+                return Convert(methodParam, methodParam.Type, parameterToFind.Type, parameterToFind.WireInfo.SerializationFormat);
             }
 
             return Default;
         }
 
-        static ValueExpression Convert(ValueExpression expression, CSharpType fromType, CSharpType toType)
+        static ValueExpression Convert(ValueExpression expression, CSharpType fromType, CSharpType toType, SerializationFormat serializationFormat = SerializationFormat.Default)
         {
             if (fromType.Equals(toType))
             {
@@ -255,9 +257,19 @@ internal class ParameterContextRegistry : IReadOnlyDictionary<string, ParameterC
                     return Static<bool>().Invoke(nameof(bool.Parse), expression);
                 }
 
-                if (IsInvariantCultureParsableType(targetType))
+                if (IsNumericType(targetType))
                 {
                     return Static(toType.WithNullable(false)).Invoke("Parse", expression, Static<CultureInfo>().Property(nameof(CultureInfo.InvariantCulture)));
+                }
+
+                if (targetType == typeof(DateTimeOffset))
+                {
+                    return ParseDateTimeOffset(expression, serializationFormat);
+                }
+
+                if (targetType == typeof(TimeSpan))
+                {
+                    return ParseTimeSpan(expression, serializationFormat);
                 }
 
                 if (targetType == typeof(Uri) || targetType == typeof(ResourceIdentifier))
@@ -282,19 +294,38 @@ internal class ParameterContextRegistry : IReadOnlyDictionary<string, ParameterC
         }
     }
 
-    private static bool IsNumericType(Type type)
+    private static ValueExpression ParseDateTimeOffset(ValueExpression expression, SerializationFormat serializationFormat)
     {
-        return type == typeof(sbyte)
-            || type == typeof(byte)
-            || type == typeof(short)
-            || type == typeof(ushort)
-            || type == typeof(int)
-            || type == typeof(uint)
-            || type == typeof(long)
-            || type == typeof(ulong)
-            || type == typeof(float)
-            || type == typeof(double)
-            || type == typeof(decimal);
+        var invariantCulture = Static<CultureInfo>().Property(nameof(CultureInfo.InvariantCulture));
+        if (serializationFormat == SerializationFormat.DateTime_Unix)
+        {
+            return Static<DateTimeOffset>().Invoke(
+                nameof(DateTimeOffset.FromUnixTimeSeconds),
+                Static<long>().Invoke(nameof(long.Parse), expression, invariantCulture));
+        }
+
+        return Static<DateTimeOffset>().Invoke(
+            nameof(DateTimeOffset.Parse),
+            [expression, invariantCulture, Static<DateTimeStyles>().Property(nameof(DateTimeStyles.AssumeUniversal))]);
+    }
+
+    private static ValueExpression ParseTimeSpan(ValueExpression expression, SerializationFormat serializationFormat)
+    {
+        var invariantCulture = Static<CultureInfo>().Property(nameof(CultureInfo.InvariantCulture));
+        return serializationFormat switch
+        {
+            SerializationFormat.Duration_Seconds or SerializationFormat.Duration_Seconds_Int64 =>
+                Static<TimeSpan>().Invoke(nameof(TimeSpan.FromSeconds), Static<long>().Invoke(nameof(long.Parse), expression, invariantCulture)),
+            SerializationFormat.Duration_Seconds_Float or SerializationFormat.Duration_Seconds_Double =>
+                Static<TimeSpan>().Invoke(nameof(TimeSpan.FromSeconds), Static<double>().Invoke(nameof(double.Parse), expression, invariantCulture)),
+            SerializationFormat.Duration_Milliseconds or SerializationFormat.Duration_Milliseconds_Int64 =>
+                Static<TimeSpan>().Invoke(nameof(TimeSpan.FromMilliseconds), Static<long>().Invoke(nameof(long.Parse), expression, invariantCulture)),
+            SerializationFormat.Duration_Milliseconds_Float or SerializationFormat.Duration_Milliseconds_Double =>
+                Static<TimeSpan>().Invoke(nameof(TimeSpan.FromMilliseconds), Static<double>().Invoke(nameof(double.Parse), expression, invariantCulture)),
+            SerializationFormat.Duration_Constant =>
+                Static<TimeSpan>().Invoke(nameof(TimeSpan.ParseExact), [expression, Literal("c"), invariantCulture]),
+            _ => Static<XmlConvert>().Invoke(nameof(XmlConvert.ToTimeSpan), expression)
+        };
     }
 
     internal static ValueExpression SerializeEnum(ValueExpression expression, CSharpType enumType, CSharpType targetType)
@@ -331,11 +362,19 @@ internal class ParameterContextRegistry : IReadOnlyDictionary<string, ParameterC
             : enumType.ToSerial(expression);
     }
 
-    internal static bool IsInvariantCultureParsableType(Type type)
+    internal static bool IsNumericType(Type type)
     {
-        return IsNumericType(type)
-            || type == typeof(DateTimeOffset)
-            || type == typeof(TimeSpan);
+        return type == typeof(sbyte)
+            || type == typeof(byte)
+            || type == typeof(short)
+            || type == typeof(ushort)
+            || type == typeof(int)
+            || type == typeof(uint)
+            || type == typeof(long)
+            || type == typeof(ulong)
+            || type == typeof(float)
+            || type == typeof(double)
+            || type == typeof(decimal);
     }
 
     private static bool IsMatchConditionType(CSharpType type)

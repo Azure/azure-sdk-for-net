@@ -171,3 +171,82 @@ interface NumericJobSlots {
   @doc("Gets a job slot.")
   get is NumericJobSlotOps.Read<NumericJobSlot>;
 }
+
+@doc("A child resource whose path key parameter is an ISO-8601 duration.")
+@parentResource(NumericJob)
+model NumericJobWindow is ProxyResource<never> {
+  ...ResourceNameParameter<
+    Resource = NumericJobWindow,
+    KeyName = "windowDuration",
+    SegmentName = "windows",
+    NamePattern = ""
+  >;
+}
+
+alias NumericJobWindowOps = Azure.ResourceManager.Legacy.LegacyOperations<
+  {
+    ...ApiVersionParameter;
+    ...SubscriptionIdParameter;
+    ...ResourceGroupParameter;
+    ...Azure.ResourceManager.Legacy.Provider;
+
+    @doc("The name of the job.")
+    @path
+    @segment("numericJobs")
+    @key
+    jobName: string;
+  },
+  {
+    @doc("The window duration.")
+    @path
+    @segment("windows")
+    @key
+    windowDuration: duration;
+  }
+>;
+
+@armResourceOperations
+interface NumericJobWindows {
+  @doc("Gets a job window.")
+  get is NumericJobWindowOps.Read<NumericJobWindow>;
+}
+
+@doc("A child resource whose path key parameter is a Unix timestamp.")
+@parentResource(NumericJob)
+model NumericJobSnapshot is ProxyResource<never> {
+  ...ResourceNameParameter<
+    Resource = NumericJobSnapshot,
+    KeyName = "snapshotTime",
+    SegmentName = "snapshots",
+    NamePattern = ""
+  >;
+}
+
+alias NumericJobSnapshotOps = Azure.ResourceManager.Legacy.LegacyOperations<
+  {
+    ...ApiVersionParameter;
+    ...SubscriptionIdParameter;
+    ...ResourceGroupParameter;
+    ...Azure.ResourceManager.Legacy.Provider;
+
+    @doc("The name of the job.")
+    @path
+    @segment("numericJobs")
+    @key
+    jobName: string;
+  },
+  {
+    @doc("The snapshot timestamp.")
+    @path
+    @segment("snapshots")
+    @key
+    @encode(DateTimeKnownEncoding.unixTimestamp, int64)
+    snapshotTime: utcDateTime;
+  }
+>;
+
+@armResourceOperations
+interface NumericJobSnapshots {
+  @doc("Gets a job snapshot.")
+  get is NumericJobSnapshotOps.Read<NumericJobSnapshot>;
+}

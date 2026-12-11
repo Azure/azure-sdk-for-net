@@ -6,6 +6,7 @@
 #nullable disable
 
 using System;
+using System.Globalization;
 using Azure;
 using Azure.Core;
 using Azure.Core.Pipeline;
@@ -55,7 +56,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
             uri.AppendPath("/providers/MgmtTypeSpec/numericJobs/", false);
             uri.AppendPath(jobName, true);
             uri.AppendPath("/versions/", false);
-            uri.AppendPath(jobVersion.ToString(), true);
+            uri.AppendPath(jobVersion.ToString(CultureInfo.InvariantCulture), true);
             if (_apiVersion != null)
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
