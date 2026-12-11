@@ -433,10 +433,11 @@ namespace Azure.Generator.Tests.Visitors
             var createRequestMethod = restClient.Methods.OfType<ScmMethodProvider>().First();
             _ = visitor.VisitCreateRequest(serviceMethod, restClient, createRequestMethod);
 
-            if (includeModificationTimeHeader)
-            {
-                Assert.AreEqual(Helpers.GetExpectedFromFile(), new TypeProviderWriter(restClient).Write().Content);
-            }
+            Assert.AreEqual(
+                Helpers.GetExpectedFromFile(method: includeModificationTimeHeader
+                    ? nameof(TestRequiredConditionalHeaderIsNotGrouped)
+                    : nameof(TestValidateCreateRequestMethod_RequiredIfMatchWithOptionalIfNoneMatch)),
+                new TypeProviderWriter(restClient).Write().Content);
 
             var methods = new List<ScmMethodProvider> { createRequestMethod };
             methods.AddRange(new ScmMethodProviderCollection(serviceMethod, clientProvider!));
@@ -475,9 +476,9 @@ namespace Azure.Generator.Tests.Visitors
             }
         }
 
-        [TestCase("If-Match", "If-None-Match", "IfNoneMatch")]
-        [TestCase("If-None-Match", "If-Match", "IfMatch")]
-        public void TestRequiredETagWithOptionalConditionsWritesOnlySupportedHeaders(string requiredHeader, string optionalHeader, string optionalProperty)
+        [TestCase("If-Match", "If-None-Match")]
+        [TestCase("If-None-Match", "If-Match")]
+        public void TestRequiredETagWithOptionalConditionsWritesOnlySupportedHeaders(string requiredHeader, string optionalHeader)
         {
             var visitor = new TestMatchConditionsHeaderVisitor();
             var eTagType = InputFactory.Primitive.String("eTag", "Azure.Core.eTag");
@@ -507,15 +508,6 @@ namespace Azure.Generator.Tests.Visitors
             var output = new TypeProviderWriter(restClient).Write().Content;
 
             Assert.AreEqual(Helpers.GetExpectedFromFile(requiredHeader), output);
-            StringAssert.Contains($"request.Headers.Add(\"{requiredHeader}\", {requiredHeader.ToVariableName()});", output);
-            StringAssert.Contains($"requestConditions?.{optionalProperty} != null", output);
-            StringAssert.Contains($"request.Headers.Add(\"{optionalHeader}\", requestConditions.{optionalProperty}.Value);", output);
-            StringAssert.Contains("requestConditions?.IfModifiedSince != null", output);
-            StringAssert.Contains("request.Headers.Add(\"If-Modified-Since\", requestConditions.IfModifiedSince.Value, \"R\");", output);
-            StringAssert.Contains("requestConditions?.IfUnmodifiedSince != null", output);
-            StringAssert.Contains("request.Headers.Add(\"If-Unmodified-Since\", requestConditions.IfUnmodifiedSince.Value, \"R\");", output);
-            StringAssert.DoesNotContain("request.Headers.Add(requestConditions", output);
-            StringAssert.DoesNotContain($"requestConditions.{requiredHeader.ToIdentifierName()}", output);
         }
 
         [Test]
@@ -549,12 +541,6 @@ namespace Azure.Generator.Tests.Visitors
             var output = new TypeProviderWriter(restClient).Write().Content;
 
             Assert.AreEqual(Helpers.GetExpectedFromFile(), output);
-            StringAssert.Contains("\"If-Modified-Since\"", output);
-            StringAssert.Contains("request.Headers.Add(\"If-Match\", requestConditions.IfMatch.Value);", output);
-            StringAssert.Contains("request.Headers.Add(\"If-None-Match\", requestConditions.IfNoneMatch.Value);", output);
-            StringAssert.Contains("request.Headers.Add(\"If-Unmodified-Since\", requestConditions.IfUnmodifiedSince.Value, \"R\");", output);
-            StringAssert.DoesNotContain("request.Headers.Add(requestConditions", output);
-            StringAssert.DoesNotContain("requestConditions.IfModifiedSince", output);
         }
 
         [Test]
@@ -584,7 +570,6 @@ namespace Azure.Generator.Tests.Visitors
             var output = new TypeProviderWriter(restClient).Write().Content;
 
             Assert.AreEqual(Helpers.GetExpectedFromFile(), output);
-            StringAssert.Contains("request.Headers.Add(requestConditions, \"R\");", output);
         }
 
         [Test]

@@ -587,7 +587,8 @@ namespace Azure.Generator.Visitors
             var updatedStatements = new List<MethodBodyStatement>();
             bool updatedIfStatement = false;
             bool writeOptionalHeadersSeparately = HasModificationTimeHeaders(headerFlags) &&
-                method.ServiceMethod!.Operation.Parameters.Any(parameter =>
+                method.ServiceMethod != null &&
+                method.ServiceMethod.Operation.Parameters.Any(parameter =>
                     parameter.IsRequired && parameter is InputHeaderParameter &&
                     GetRequestConditionHeader(parameter.SerializedName) != RequestConditionHeaders.None);
 
@@ -648,14 +649,21 @@ namespace Azure.Generator.Visitors
                                         return false;
                                     }
 
-                                    string propertyName = flag switch
+                                    string? propertyName = flag switch
                                     {
                                         RequestConditionHeaders.IfMatch => nameof(RequestConditions.IfMatch),
                                         RequestConditionHeaders.IfNoneMatch => nameof(RequestConditions.IfNoneMatch),
                                         RequestConditionHeaders.IfModifiedSince => nameof(RequestConditions.IfModifiedSince),
                                         RequestConditionHeaders.IfUnmodifiedSince => nameof(RequestConditions.IfUnmodifiedSince),
-                                        _ => throw new InvalidOperationException()
+                                        _ => null
                                     };
+                                    if (propertyName == null)
+                                    {
+                                        AzureClientGenerator.Instance.Emitter.ReportDiagnostic(
+                                            "MCH001",
+                                            $"Unsupported conditional header '{headerName}'. Skipping conditional header rewrite.");
+                                        return false;
+                                    }
                                     var conditions = KnownAzureParameters.RequestConditionsParameter;
                                     var property = conditions.Property(propertyName);
                                     string? format = flag is RequestConditionHeaders.IfModifiedSince or RequestConditionHeaders.IfUnmodifiedSince
