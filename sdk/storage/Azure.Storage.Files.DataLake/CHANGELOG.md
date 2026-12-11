@@ -9,6 +9,7 @@
 ### Bugs Fixed
 
 - Redacted the `x-ms-rename-source` header from diagnostic logs by default to prevent exposing SAS credentials during file and directory renames.
+- Fixed CRC64 uploads over 16 MiB failing or sending a cut-off structured message body for payload lengths just above a multiple of 4 MiB. (#65601)
 
 ### Other Changes
 
