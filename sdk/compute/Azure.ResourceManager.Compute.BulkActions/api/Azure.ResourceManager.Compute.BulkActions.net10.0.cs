@@ -20,10 +20,6 @@ namespace Azure.ResourceManager.Compute.BulkActions
         public static System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.Compute.BulkActions.Models.HibernateResourceOperationResult>> BulkHibernateOperationAsync(this Azure.ResourceManager.Resources.ResourceGroupResource resourceGroupResource, Azure.Core.AzureLocation location, Azure.ResourceManager.Compute.BulkActions.Models.ExecuteHibernateContent content, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public static Azure.Response<Azure.ResourceManager.Compute.BulkActions.Models.StartResourceOperationResult> BulkStartOperation(this Azure.ResourceManager.Resources.ResourceGroupResource resourceGroupResource, Azure.Core.AzureLocation location, Azure.ResourceManager.Compute.BulkActions.Models.ExecuteStartContent content, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public static System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.Compute.BulkActions.Models.StartResourceOperationResult>> BulkStartOperationAsync(this Azure.ResourceManager.Resources.ResourceGroupResource resourceGroupResource, Azure.Core.AzureLocation location, Azure.ResourceManager.Compute.BulkActions.Models.ExecuteStartContent content, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public static Azure.Response<Azure.ResourceManager.Models.OperationStatusResult> GetAsyncOperationStatus(this Azure.ResourceManager.Resources.SubscriptionResource subscriptionResource, Azure.Core.AzureLocation location, string asyncOperationId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public static System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.Models.OperationStatusResult>> GetAsyncOperationStatusAsync(this Azure.ResourceManager.Resources.SubscriptionResource subscriptionResource, Azure.Core.AzureLocation location, string asyncOperationId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public static Azure.Response<Azure.ResourceManager.Models.OperationStatusResult> GetBulkCreateAsyncOperationStatus(this Azure.ResourceManager.Resources.SubscriptionResource subscriptionResource, Azure.Core.AzureLocation location, string asyncOperationId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public static System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.Models.OperationStatusResult>> GetBulkCreateAsyncOperationStatusAsync(this Azure.ResourceManager.Resources.SubscriptionResource subscriptionResource, Azure.Core.AzureLocation location, string asyncOperationId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public static Azure.Response<Azure.ResourceManager.Compute.BulkActions.LocationBasedBulkCreateResource> GetLocationBasedBulkCreate(this Azure.ResourceManager.Resources.ResourceGroupResource resourceGroupResource, Azure.Core.AzureLocation location, string name, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public static System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.Compute.BulkActions.LocationBasedBulkCreateResource>> GetLocationBasedBulkCreateAsync(this Azure.ResourceManager.Resources.ResourceGroupResource resourceGroupResource, Azure.Core.AzureLocation location, string name, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public static Azure.Response<Azure.ResourceManager.Compute.BulkActions.LocationBasedBulkCreateCustomResource> GetLocationBasedBulkCreateCustom(this Azure.ResourceManager.Resources.ResourceGroupResource resourceGroupResource, Azure.Core.AzureLocation location, string name, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
@@ -77,7 +73,6 @@ namespace Azure.ResourceManager.Compute.BulkActions
         public Azure.ResourceManager.Resources.Models.ExtendedLocation ExtendedLocation { get { throw null; } set { } }
         public Azure.ResourceManager.Models.ManagedServiceIdentity Identity { get { throw null; } set { } }
         public Azure.Core.AzureLocation Location { get { throw null; } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachinePlacement Placement { get { throw null; } set { } }
         public Azure.ResourceManager.Models.ArmPlan Plan { get { throw null; } set { } }
         public Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateCustomProperties Properties { get { throw null; } set { } }
         public System.Collections.Generic.IList<string> Zones { get { throw null; } }
@@ -116,7 +111,6 @@ namespace Azure.ResourceManager.Compute.BulkActions
         public Azure.ResourceManager.Resources.Models.ExtendedLocation ExtendedLocation { get { throw null; } set { } }
         public Azure.ResourceManager.Models.ManagedServiceIdentity Identity { get { throw null; } set { } }
         public Azure.Core.AzureLocation Location { get { throw null; } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachinePlacement Placement { get { throw null; } set { } }
         public Azure.ResourceManager.Models.ArmPlan Plan { get { throw null; } set { } }
         public Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateProperties Properties { get { throw null; } set { } }
         public System.Collections.Generic.IList<string> Zones { get { throw null; } }
@@ -183,10 +177,6 @@ namespace Azure.ResourceManager.Compute.BulkActions.Mocking
     public partial class MockableComputeBulkActionsSubscriptionResource : Azure.ResourceManager.ArmResource
     {
         protected MockableComputeBulkActionsSubscriptionResource() { }
-        public virtual Azure.Response<Azure.ResourceManager.Models.OperationStatusResult> GetAsyncOperationStatus(Azure.Core.AzureLocation location, string asyncOperationId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.Models.OperationStatusResult>> GetAsyncOperationStatusAsync(Azure.Core.AzureLocation location, string asyncOperationId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Response<Azure.ResourceManager.Models.OperationStatusResult> GetBulkCreateAsyncOperationStatus(Azure.Core.AzureLocation location, string asyncOperationId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.Models.OperationStatusResult>> GetBulkCreateAsyncOperationStatusAsync(Azure.Core.AzureLocation location, string asyncOperationId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.Pageable<Azure.ResourceManager.Compute.BulkActions.LocationBasedBulkCreateCustomResource> GetLocationBasedBulkCreateCustoms(Azure.Core.AzureLocation location, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.AsyncPageable<Azure.ResourceManager.Compute.BulkActions.LocationBasedBulkCreateCustomResource> GetLocationBasedBulkCreateCustomsAsync(Azure.Core.AzureLocation location, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.Pageable<Azure.ResourceManager.Compute.BulkActions.LocationBasedBulkCreateResource> GetLocationBasedBulkCreates(Azure.Core.AzureLocation location, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
@@ -195,96 +185,58 @@ namespace Azure.ResourceManager.Compute.BulkActions.Mocking
 }
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
-    public partial class AdditionalCapabilities : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.AdditionalCapabilities>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.AdditionalCapabilities>
+    public partial class ApplicationProfile : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.ApplicationProfile>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.ApplicationProfile>
     {
-        public AdditionalCapabilities() { }
-        public bool? IsHibernationEnabled { get { throw null; } set { } }
-        public bool? IsUltraSsdEnabled { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.AdditionalCapabilities JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        public ApplicationProfile() { }
+        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.ApplicationProfile JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.AdditionalCapabilities PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.ApplicationProfile PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Compute.BulkActions.Models.AdditionalCapabilities System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.AdditionalCapabilities>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.AdditionalCapabilities>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Compute.BulkActions.Models.AdditionalCapabilities System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.AdditionalCapabilities>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.AdditionalCapabilities>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.AdditionalCapabilities>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    public partial class AdditionalUnattendContent : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.AdditionalUnattendContent>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.AdditionalUnattendContent>
-    {
-        public AdditionalUnattendContent() { }
-        public Azure.ResourceManager.Compute.BulkActions.Models.AdditionalUnattendContentComponentName? ComponentName { get { throw null; } set { } }
-        public string Content { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.AdditionalUnattendContentPassName? PassName { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.SettingName? SettingName { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.AdditionalUnattendContent JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.AdditionalUnattendContent PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Compute.BulkActions.Models.AdditionalUnattendContent System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.AdditionalUnattendContent>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.AdditionalUnattendContent>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Compute.BulkActions.Models.AdditionalUnattendContent System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.AdditionalUnattendContent>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.AdditionalUnattendContent>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.AdditionalUnattendContent>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct AdditionalUnattendContentComponentName : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.AdditionalUnattendContentComponentName>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public AdditionalUnattendContentComponentName(string value) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.AdditionalUnattendContentComponentName MicrosoftWindowsShellSetup { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.AdditionalUnattendContentComponentName other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.AdditionalUnattendContentComponentName left, Azure.ResourceManager.Compute.BulkActions.Models.AdditionalUnattendContentComponentName right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.AdditionalUnattendContentComponentName (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.AdditionalUnattendContentComponentName? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.AdditionalUnattendContentComponentName left, Azure.ResourceManager.Compute.BulkActions.Models.AdditionalUnattendContentComponentName right) { throw null; }
-        public override string ToString() { throw null; }
-    }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct AdditionalUnattendContentPassName : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.AdditionalUnattendContentPassName>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public AdditionalUnattendContentPassName(string value) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.AdditionalUnattendContentPassName OobeSystem { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.AdditionalUnattendContentPassName other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.AdditionalUnattendContentPassName left, Azure.ResourceManager.Compute.BulkActions.Models.AdditionalUnattendContentPassName right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.AdditionalUnattendContentPassName (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.AdditionalUnattendContentPassName? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.AdditionalUnattendContentPassName left, Azure.ResourceManager.Compute.BulkActions.Models.AdditionalUnattendContentPassName right) { throw null; }
-        public override string ToString() { throw null; }
+        Azure.ResourceManager.Compute.BulkActions.Models.ApplicationProfile System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.ApplicationProfile>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.ApplicationProfile>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.Compute.BulkActions.Models.ApplicationProfile System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.ApplicationProfile>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.ApplicationProfile>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.ApplicationProfile>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     public static partial class ArmComputeBulkActionsModelFactory
     {
-        public static Azure.ResourceManager.Compute.BulkActions.Models.AdditionalCapabilities AdditionalCapabilities(bool? isUltraSsdEnabled = default(bool?), bool? isHibernationEnabled = default(bool?)) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.AdditionalUnattendContent AdditionalUnattendContent(Azure.ResourceManager.Compute.BulkActions.Models.AdditionalUnattendContentPassName? passName = default(Azure.ResourceManager.Compute.BulkActions.Models.AdditionalUnattendContentPassName?), Azure.ResourceManager.Compute.BulkActions.Models.AdditionalUnattendContentComponentName? componentName = default(Azure.ResourceManager.Compute.BulkActions.Models.AdditionalUnattendContentComponentName?), Azure.ResourceManager.Compute.BulkActions.Models.SettingName? settingName = default(Azure.ResourceManager.Compute.BulkActions.Models.SettingName?), string content = null) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.BootDiagnostics BootDiagnostics(bool? enabled = default(bool?), string storageUri = null) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.ApplicationProfile ApplicationProfile() { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionCapacityRecommendationSettings BulkActionCapacityRecommendationSettings(System.Collections.Generic.IEnumerable<Azure.Core.AzureLocation> desiredLocations = null, System.Collections.Generic.IEnumerable<string> desiredSizes = null, bool? isAvailabilityZoneEnabled = default(bool?)) { throw null; }
         public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionExecutionParameterDetail BulkActionExecutionParameterDetail(Azure.ResourceManager.Compute.BulkActions.Models.BulkOperationRetryPolicy retryPolicy) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionExecutionParameterDetail BulkActionExecutionParameterDetail(Azure.ResourceManager.Compute.BulkActions.Models.BulkOperationRetryPolicy retryPolicy = null, bool? shouldVerifyVmAgentHealth = default(bool?), Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsCapacityRecommendationParametersContent capacityRecommendationParameters = null, System.Collections.Generic.IDictionary<string, System.BinaryData> additionalCreateParameters = null) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsCapacityRecommendationParametersContent BulkActionsCapacityRecommendationParametersContent(System.Collections.Generic.IEnumerable<string> desiredLocations = null, System.Collections.Generic.IEnumerable<string> desiredSizes = null, bool? isAvailabilityZoneEnabled = default(bool?)) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachinePlacement BulkActionsVirtualMachinePlacement(Azure.ResourceManager.Compute.BulkActions.Models.ZonePlacementPolicyType? zonePlacementPolicy = default(Azure.ResourceManager.Compute.BulkActions.Models.ZonePlacementPolicyType?), System.Collections.Generic.IEnumerable<string> includeZones = null, System.Collections.Generic.IEnumerable<string> excludeZones = null) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionExecutionParameterDetail BulkActionExecutionParameterDetail(Azure.ResourceManager.Compute.BulkActions.Models.BulkOperationRetryPolicy retryPolicy = null, bool? shouldVerifyVmAgentHealth = default(bool?), Azure.ResourceManager.Compute.BulkActions.Models.BulkActionCapacityRecommendationSettings capacityRecommendationSettings = null, System.Collections.Generic.IDictionary<string, System.BinaryData> additionalCreateParameters = null) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionImageReference BulkActionImageReference(Azure.Core.ResourceIdentifier id = null, string publisher = null, string offer = null, string sku = null, string version = null, string sharedGalleryImageId = null, string communityGalleryImageId = null) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionLinuxConfiguration BulkActionLinuxConfiguration(bool? disablePasswordAuthentication = default(bool?), Azure.ResourceManager.Compute.BulkActions.Models.SshConfiguration ssh = null, bool? isProvisionVMAgent = default(bool?), bool? enableVMAgentPlatformUpdates = default(bool?)) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalCapabilities BulkActionsAdditionalCapabilities(bool? isUltraSsdEnabled = default(bool?), bool? isHibernationEnabled = default(bool?)) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalUnattendContent BulkActionsAdditionalUnattendContent(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalUnattendContentPassName? passName = default(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalUnattendContentPassName?), Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalUnattendContentComponentName? componentName = default(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalUnattendContentComponentName?), Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsSettingName? settingName = default(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsSettingName?), string content = null) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiffDiskSettings BulkActionsDiffDiskSettings(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiffDiskOption? option = default(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiffDiskOption?), Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiffDiskPlacement? placement = default(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiffDiskPlacement?)) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionSecurityProfile BulkActionSecurityProfile(bool? isEncryptionAtHost = default(bool?), Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsSecurityType? securityType = default(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsSecurityType?), Azure.Core.ResourceIdentifier userAssignedIdentityResourceId = null) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineIPTag BulkActionsVirtualMachineIPTag(string ipTagType = null, string tag = null) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineNetworkInterfaceConfiguration BulkActionsVirtualMachineNetworkInterfaceConfiguration(string name = null, Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceConfigurationProperties properties = null, System.Collections.Generic.IDictionary<string, string> tags = null) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineNetworkInterfaceIPConfiguration BulkActionsVirtualMachineNetworkInterfaceIPConfiguration(string name = null, Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceIPConfigurationProperties properties = null) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachinePublicIPAddressConfiguration BulkActionsVirtualMachinePublicIPAddressConfiguration(string name = null, Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachinePublicIPAddressConfigurationProperties properties = null, System.Collections.Generic.IDictionary<string, string> tags = null) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineStorageProfile BulkActionsVirtualMachineStorageProfile(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionImageReference imageReference = null, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVirtualMachineOSDisk osDisk = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVirtualMachineDataDisk> dataDisks = null, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskControllerType? diskControllerType = default(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskControllerType?)) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVirtualMachineDataDisk BulkActionVirtualMachineDataDisk(int lun = 0, string name = null, System.Uri vhdUri = null, System.Uri imageUri = null, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsCachingType? caching = default(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsCachingType?), bool? isWriteAcceleratorEnabled = default(bool?), Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskCreateOptionType createOption = default(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskCreateOptionType), int? diskSizeGB = default(int?), Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVirtualMachineManagedDisk managedDisk = null, Azure.Core.ResourceIdentifier sourceResourceId = null, bool? isToBeDetached = default(bool?), Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskDetachOptionType? detachOption = default(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskDetachOptionType?), Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskDeleteOptionType? deleteOption = default(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskDeleteOptionType?)) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVirtualMachineManagedDisk BulkActionVirtualMachineManagedDisk(Azure.Core.ResourceIdentifier id = null, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsStorageAccountType? storageAccountType = default(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsStorageAccountType?), Azure.Core.ResourceIdentifier diskEncryptionSetId = null, Azure.ResourceManager.Compute.BulkActions.Models.VMDiskSecurityProfile securityProfile = null) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVirtualMachineOSDisk BulkActionVirtualMachineOSDisk(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsOperatingSystemType? osType = default(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsOperatingSystemType?), string name = null, System.Uri vhdUri = null, System.Uri imageUri = null, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsCachingType? caching = default(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsCachingType?), bool? isWriteAcceleratorEnabled = default(bool?), Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiffDiskSettings diffDiskSettings = null, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskCreateOptionType createOption = default(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskCreateOptionType), int? diskSizeGB = default(int?), Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVirtualMachineManagedDisk managedDisk = null, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskDeleteOptionType? deleteOption = default(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskDeleteOptionType?)) { throw null; }
         public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVMExtension BulkActionVMExtension(string name = null, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVMExtensionProperties properties = null) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVMExtensionProperties BulkActionVMExtensionProperties(string forceUpdateTag = null, string publisher = null, string type = null, string typeHandlerVersion = null, bool? isAutoUpgradeMinorVersion = default(bool?), bool? enableAutomaticUpgrade = default(bool?), System.Collections.Generic.IDictionary<string, System.BinaryData> settings = null, System.Collections.Generic.IDictionary<string, System.BinaryData> protectedSettings = null, bool? isSuppressFailures = default(bool?), Azure.ResourceManager.Compute.BulkActions.Models.KeyVaultSecretReference protectedSettingsFromKeyVault = null, System.Collections.Generic.IEnumerable<string> provisionAfterExtensions = null) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVMProperties BulkActionVMProperties(Azure.ResourceManager.Compute.BulkActions.Models.ScheduledEventsPolicy scheduledEventsPolicy = null, Azure.ResourceManager.Compute.BulkActions.Models.StorageProfile storageProfile = null, Azure.ResourceManager.Compute.BulkActions.Models.HardwareProfile hardwareProfile = null, Azure.ResourceManager.Compute.BulkActions.Models.AdditionalCapabilities additionalCapabilities = null, Azure.ResourceManager.Compute.BulkActions.Models.OSProfile osProfile = null, Azure.ResourceManager.Compute.BulkActions.Models.NetworkProfile networkProfile = null, Azure.ResourceManager.Compute.BulkActions.Models.SecurityProfile securityProfile = null, Azure.ResourceManager.Compute.BulkActions.Models.BootDiagnostics bootDiagnostics = null, string licenseType = null, string extensionsTimeBudget = null, Azure.ResourceManager.Compute.BulkActions.Models.ScheduledEventsProfile scheduledEventsProfile = null, string userData = null, string capacityReservationGroupId = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Compute.BulkActions.Models.VMGalleryApplication> galleryApplications = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVMExtension> vmExtensions = null, Azure.ResourceManager.Compute.BulkActions.Models.PriorityType? priority = default(Azure.ResourceManager.Compute.BulkActions.Models.PriorityType?), double? billingMaxPrice = default(double?), Azure.ResourceManager.Compute.BulkActions.Models.EvictionPolicy? evictionPolicy = default(Azure.ResourceManager.Compute.BulkActions.Models.EvictionPolicy?)) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateCustomOverride BulkCreateCustomOverride(string virtualMachineName = null, string zone = null, Azure.ResourceManager.Resources.Models.ExtendedLocation extendedLocation = null, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachinePlacement placement = null, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVMProperties virtualMachineProfile = null, System.Collections.Generic.IDictionary<string, string> tags = null, Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineIdentity identity = null, Azure.ResourceManager.Models.ArmPlan plan = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVMExtension> extensions = null) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVMExtensionProperties BulkActionVMExtensionProperties(string forceUpdateTag = null, string publisher = null, string type = null, string typeHandlerVersion = null, bool? isAutoUpgradeMinorVersion = default(bool?), bool? enableAutomaticUpgrade = default(bool?), System.Collections.Generic.IDictionary<string, System.BinaryData> settings = null, System.Collections.Generic.IDictionary<string, System.BinaryData> protectedSettings = null, bool? isSuppressFailures = default(bool?), System.Collections.Generic.IEnumerable<string> provisionAfterExtensions = null) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVMProperties BulkActionVMProperties(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineStorageProfile storageProfile = null, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalCapabilities additionalCapabilities = null, Azure.ResourceManager.Compute.BulkActions.Models.OSProfile osProfile = null, Azure.ResourceManager.Compute.BulkActions.Models.NetworkProfile networkProfile = null, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionSecurityProfile securityProfile = null, Azure.ResourceManager.Compute.BulkActions.Models.DiagnosticsProfile diagnosticsProfile = null, string licenseType = null, string extensionsTimeBudget = null, Azure.ResourceManager.Compute.BulkActions.Models.ScheduledEventsProfile scheduledEventsProfile = null, string userData = null, Azure.Core.ResourceIdentifier capacityReservationGroupId = null, Azure.ResourceManager.Compute.BulkActions.Models.ApplicationProfile applicationProfile = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVMExtension> vmExtensions = null, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachinePriorityType? priority = default(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachinePriorityType?), double? billingMaxPrice = default(double?), Azure.ResourceManager.Compute.BulkActions.Models.EvictionPolicy? evictionPolicy = default(Azure.ResourceManager.Compute.BulkActions.Models.EvictionPolicy?)) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionWindowsConfiguration BulkActionWindowsConfiguration(bool? isProvisionVMAgent = default(bool?), bool? enableAutomaticUpdates = default(bool?), string timeZone = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalUnattendContent> additionalUnattendContent = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionWinRMListener> winRMListeners = null) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionWinRMListener BulkActionWinRMListener(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsWinRMListenerProtocolType? protocol = default(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsWinRMListenerProtocolType?), System.Uri certificateUri = null) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateCustomOverride BulkCreateCustomOverride(string virtualMachineName = null, string zone = null, Azure.ResourceManager.Resources.Models.ExtendedLocation extendedLocation = null, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVMProperties virtualMachineProfile = null, System.Collections.Generic.IDictionary<string, string> tags = null, Azure.ResourceManager.Models.ManagedServiceIdentity identity = null, Azure.ResourceManager.Models.ArmPlan plan = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVMExtension> extensions = null) { throw null; }
         public static Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateCustomOverridesProfile BulkCreateCustomOverridesProfile(string virtualMachineNamePrefix = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateCustomOverride> overrides = null) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateCustomProperties BulkCreateCustomProperties(System.DateTimeOffset? createdOn = default(System.DateTimeOffset?), Azure.ResourceManager.Compute.BulkActions.Models.BulkInstancesOperationProvisioningState? provisioningState = default(Azure.ResourceManager.Compute.BulkActions.Models.BulkInstancesOperationProvisioningState?), int capacity = 0, Azure.ResourceManager.Compute.BulkActions.Models.CapacityType? capacityType = default(Azure.ResourceManager.Compute.BulkActions.Models.CapacityType?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateCustomResolvedItem> resources = null, Azure.ResourceManager.Compute.BulkActions.Models.ComputeProfile computeProfile = null, Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateCustomOverridesProfile overridesProfile = null, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionExecutionParameterDetail executionParameters = null) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateCustomProperties BulkCreateCustomProperties(System.DateTimeOffset? createdOn = default(System.DateTimeOffset?), Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateProvisioningState? provisioningState = default(Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateProvisioningState?), int capacity = 0, Azure.ResourceManager.Compute.BulkActions.Models.CapacityType? capacityType = default(Azure.ResourceManager.Compute.BulkActions.Models.CapacityType?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateCustomResolvedItem> resources = null, Azure.ResourceManager.Compute.BulkActions.Models.ComputeProfile computeProfile = null, Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateCustomOverridesProfile overridesProfile = null, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionExecutionParameterDetail executionParameters = null) { throw null; }
         public static Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateCustomResolvedItem BulkCreateCustomResolvedItem(Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateCustomVirtualMachineInfo virtualMachineInfo = null) { throw null; }
         public static Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateCustomVirtualMachineInfo BulkCreateCustomVirtualMachineInfo(string name = null, string vmSize = null, string zone = null) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateProperties BulkCreateProperties(System.DateTimeOffset? createdOn = default(System.DateTimeOffset?), Azure.ResourceManager.Compute.BulkActions.Models.BulkInstancesOperationProvisioningState? provisioningState = default(Azure.ResourceManager.Compute.BulkActions.Models.BulkInstancesOperationProvisioningState?), int capacity = 0, Azure.ResourceManager.Compute.BulkActions.Models.CapacityType? capacityType = default(Azure.ResourceManager.Compute.BulkActions.Models.CapacityType?), Azure.ResourceManager.Compute.BulkActions.Models.ComputeProfile computeProfile = null, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionExecutionParameterDetail executionParameters = null) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateProperties BulkCreateProperties(System.DateTimeOffset? createdOn = default(System.DateTimeOffset?), Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateProvisioningState? provisioningState = default(Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateProvisioningState?), int capacity = 0, Azure.ResourceManager.Compute.BulkActions.Models.CapacityType? capacityType = default(Azure.ResourceManager.Compute.BulkActions.Models.CapacityType?), Azure.ResourceManager.Compute.BulkActions.Models.ComputeProfile computeProfile = null, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionExecutionParameterDetail executionParameters = null) { throw null; }
         public static Azure.ResourceManager.Compute.BulkActions.Models.BulkOperationRetryPolicy BulkOperationRetryPolicy(int? retryCount = default(int?), int? retryWindowInMinutes = default(int?), Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkOperationKind? onFailureAction = default(Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkOperationKind?)) { throw null; }
         public static Azure.ResourceManager.Compute.BulkActions.Models.CancelBulkOperationsContent CancelBulkOperationsContent(System.Collections.Generic.IEnumerable<string> operationIds = null) { throw null; }
         public static Azure.ResourceManager.Compute.BulkActions.Models.CancelBulkOperationsResult CancelBulkOperationsResult(System.Collections.Generic.IEnumerable<Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkOperationResult> results = null) { throw null; }
         public static Azure.ResourceManager.Compute.BulkActions.Models.CapacityRecommendation CapacityRecommendation(Azure.ResourceManager.Compute.BulkActions.Models.CapacityRecommendationStatus status = default(Azure.ResourceManager.Compute.BulkActions.Models.CapacityRecommendationStatus), string error = null, string errorDetails = null, Azure.ResourceManager.Compute.BulkActions.Models.CapacityRecommendationDetails details = null) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.CapacityRecommendationDetails CapacityRecommendationDetails(System.Collections.Generic.IEnumerable<string> desiredLocations = null, System.DateTimeOffset? recommendationRequestedOn = default(System.DateTimeOffset?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.Compute.BulkActions.Models.CapacityRecommendationSize> desiredSizes = null, bool? isSplitByAvailabilityZone = default(bool?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.Compute.BulkActions.Models.CapacityRecommendationPlacementScore> placementScores = null) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.CapacityRecommendationPlacementScore CapacityRecommendationPlacementScore(string sku = null, string region = null, string availabilityZone = null, string score = null, bool? isQuotaAvailable = default(bool?)) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.CapacityRecommendationDetails CapacityRecommendationDetails(System.Collections.Generic.IEnumerable<Azure.Core.AzureLocation> desiredLocations = null, System.DateTimeOffset? recommendationRequestedOn = default(System.DateTimeOffset?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.Compute.BulkActions.Models.CapacityRecommendationSize> desiredSizes = null, bool? isSplitByAvailabilityZone = default(bool?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.Compute.BulkActions.Models.CapacityRecommendationPlacementScore> placementScores = null) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.CapacityRecommendationPlacementScore CapacityRecommendationPlacementScore(string sku = null, Azure.Core.AzureLocation? region = default(Azure.Core.AzureLocation?), string availabilityZone = null, string score = null, bool? isQuotaAvailable = default(bool?)) { throw null; }
         public static Azure.ResourceManager.Compute.BulkActions.Models.CapacityRecommendationSize CapacityRecommendationSize(string sku = null) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkActionsSubResourceInfo ComputeBulkActionsSubResourceInfo(string id = null) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkActionsSubResourceInfo ComputeBulkActionsSubResourceInfo(Azure.Core.ResourceIdentifier id = null) { throw null; }
         public static Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkFallbackOperationInfo ComputeBulkFallbackOperationInfo(Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkOperationKind lastOperationKind = default(Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkOperationKind), string status = null, Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkOperationError error = null) { throw null; }
         public static Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkOperationDetails ComputeBulkOperationDetails(string operationId, Azure.Core.ResourceIdentifier resourceId, Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkOperationKind? operationKind, System.Guid? subscriptionId, System.DateTimeOffset? deadlineOn, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionDeadlineKind? deadlineKind, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionOperationState? state, string timeZone, Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkOperationError error, Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkFallbackOperationInfo fallbackOperationInfo, System.DateTimeOffset? completedOn, Azure.ResourceManager.Compute.BulkActions.Models.BulkOperationRetryPolicy retryPolicy) { throw null; }
         public static Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkOperationDetails ComputeBulkOperationDetails(string operationId = null, Azure.Core.ResourceIdentifier resourceId = null, Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkOperationKind? operationKind = default(Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkOperationKind?), System.Guid? subscriptionId = default(System.Guid?), System.DateTimeOffset? deadlineOn = default(System.DateTimeOffset?), Azure.ResourceManager.Compute.BulkActions.Models.BulkActionDeadlineKind? deadlineKind = default(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionDeadlineKind?), Azure.ResourceManager.Compute.BulkActions.Models.BulkActionOperationState? state = default(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionOperationState?), string timeZone = null, Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkOperationError error = null, Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkFallbackOperationInfo fallbackOperationInfo = null, System.DateTimeOffset? completedOn = default(System.DateTimeOffset?), Azure.ResourceManager.Compute.BulkActions.Models.BulkOperationRetryPolicy retryPolicy = null, string resourceContext = null, Azure.ResourceManager.Compute.BulkActions.Models.CapacityRecommendation capacityRecommendation = null) { throw null; }
@@ -292,82 +244,46 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         public static Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkOperationResult ComputeBulkOperationResult(Azure.Core.ResourceIdentifier resourceId, string errorCode, string errorDetails, Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkOperationDetails operation) { throw null; }
         public static Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkOperationResult ComputeBulkOperationResult(Azure.Core.ResourceIdentifier resourceId = null, string errorCode = null, string errorDetails = null, Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkOperationDetails operation = null, Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineInfo virtualMachineInfo = null) { throw null; }
         public static Azure.ResourceManager.Compute.BulkActions.Models.ComputeProfile ComputeProfile(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVMProperties virtualMachineProfile = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVMExtension> extensions = null, string computeApiVersion = null) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.DataDisk DataDisk(int lun = 0, string name = null, string vhdUri = null, string imageUri = null, Azure.ResourceManager.Compute.BulkActions.Models.CachingType? caching = default(Azure.ResourceManager.Compute.BulkActions.Models.CachingType?), bool? isWriteAcceleratorEnabled = default(bool?), Azure.ResourceManager.Compute.BulkActions.Models.DiskCreateOptionType createOption = default(Azure.ResourceManager.Compute.BulkActions.Models.DiskCreateOptionType), int? diskSizeGB = default(int?), Azure.ResourceManager.Compute.BulkActions.Models.ManagedDiskParametersContent managedDisk = null, string sourceResourceId = null, bool? isToBeDetached = default(bool?), Azure.ResourceManager.Compute.BulkActions.Models.DiskDetachOptionType? detachOption = default(Azure.ResourceManager.Compute.BulkActions.Models.DiskDetachOptionType?), Azure.ResourceManager.Compute.BulkActions.Models.DiskDeleteOptionType? deleteOption = default(Azure.ResourceManager.Compute.BulkActions.Models.DiskDeleteOptionType?)) { throw null; }
         public static Azure.ResourceManager.Compute.BulkActions.Models.DeallocateResourceOperationResult DeallocateResourceOperationResult(string description = null, string resourceTypeName = null, Azure.Core.AzureLocation location = default(Azure.Core.AzureLocation), System.Collections.Generic.IEnumerable<Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkOperationResult> results = null) { throw null; }
         public static Azure.ResourceManager.Compute.BulkActions.Models.DeleteResourceOperationResult DeleteResourceOperationResult(string description = null, string resourceTypeName = null, Azure.Core.AzureLocation location = default(Azure.Core.AzureLocation), System.Collections.Generic.IEnumerable<Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkOperationResult> results = null) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.DiffDiskSettings DiffDiskSettings(Azure.ResourceManager.Compute.BulkActions.Models.DiffDiskConfig? option = default(Azure.ResourceManager.Compute.BulkActions.Models.DiffDiskConfig?), Azure.ResourceManager.Compute.BulkActions.Models.DiffDiskPlacement? placement = default(Azure.ResourceManager.Compute.BulkActions.Models.DiffDiskPlacement?)) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.DiskEncryptionSettings DiskEncryptionSettings(Azure.ResourceManager.Compute.BulkActions.Models.KeyVaultSecretReference diskEncryptionKey = null, Azure.ResourceManager.Compute.BulkActions.Models.KeyVaultKeyReference keyEncryptionKey = null, bool? enabled = default(bool?)) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.EventGridAndResourceGraph EventGridAndResourceGraph(bool? enable = default(bool?), string scheduledEventsApiVersion = null) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.DiagnosticsProfile DiagnosticsProfile() { throw null; }
         public static Azure.ResourceManager.Compute.BulkActions.Models.ExecuteDeallocateContent ExecuteDeallocateContent(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionExecutionParameterDetail executionParameters = null, Azure.ResourceManager.Compute.BulkActions.Models.UserRequestResources resources = null) { throw null; }
         public static Azure.ResourceManager.Compute.BulkActions.Models.ExecuteDeleteContent ExecuteDeleteContent(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionExecutionParameterDetail executionParameters = null, Azure.ResourceManager.Compute.BulkActions.Models.UserRequestResources resources = null, bool? isForceDeletion = default(bool?)) { throw null; }
         public static Azure.ResourceManager.Compute.BulkActions.Models.ExecuteHibernateContent ExecuteHibernateContent(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionExecutionParameterDetail executionParameters = null, Azure.ResourceManager.Compute.BulkActions.Models.UserRequestResources resources = null) { throw null; }
         public static Azure.ResourceManager.Compute.BulkActions.Models.ExecuteStartContent ExecuteStartContent(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionExecutionParameterDetail executionParameters = null, Azure.ResourceManager.Compute.BulkActions.Models.UserRequestResources resources = null) { throw null; }
         public static Azure.ResourceManager.Compute.BulkActions.Models.GetBulkOperationStatusContent GetBulkOperationStatusContent(System.Collections.Generic.IEnumerable<string> operationIds = null) { throw null; }
         public static Azure.ResourceManager.Compute.BulkActions.Models.GetBulkOperationStatusResult GetBulkOperationStatusResult(System.Collections.Generic.IEnumerable<Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkOperationResult> results = null) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.HardwareProfile HardwareProfile(string vmSize = null, Azure.ResourceManager.Compute.BulkActions.Models.VmSizeProperties vmSizeProperties = null) { throw null; }
         public static Azure.ResourceManager.Compute.BulkActions.Models.HibernateResourceOperationResult HibernateResourceOperationResult(string description = null, string resourceTypeName = null, Azure.Core.AzureLocation location = default(Azure.Core.AzureLocation), System.Collections.Generic.IEnumerable<Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkOperationResult> results = null) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.HostEndpointSettings HostEndpointSettings(Azure.ResourceManager.Compute.BulkActions.Models.ImdsAccessControlMode? mode = default(Azure.ResourceManager.Compute.BulkActions.Models.ImdsAccessControlMode?), string inVMAccessControlProfileReferenceId = null) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.ImageReference ImageReference(string id = null, string publisher = null, string offer = null, string sku = null, string version = null, string sharedGalleryImageId = null, string communityGalleryImageId = null) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.KeyVaultKeyReference KeyVaultKeyReference(string keyUri = null, string sourceVaultId = null) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.KeyVaultSecretReference KeyVaultSecretReference(string secretUri = null, string sourceVaultId = null) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.LinuxConfiguration LinuxConfiguration(bool? disablePasswordAuthentication = default(bool?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.Compute.BulkActions.Models.SshPublicKey> sshPublicKeys = null, bool? isProvisionVMAgent = default(bool?), Azure.ResourceManager.Compute.BulkActions.Models.LinuxPatchSettings patchSettings = null, bool? enableVMAgentPlatformUpdates = default(bool?)) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.LinuxPatchSettings LinuxPatchSettings(Azure.ResourceManager.Compute.BulkActions.Models.LinuxVMGuestPatchMode? patchMode = default(Azure.ResourceManager.Compute.BulkActions.Models.LinuxVMGuestPatchMode?), Azure.ResourceManager.Compute.BulkActions.Models.LinuxPatchAssessmentMode? assessmentMode = default(Azure.ResourceManager.Compute.BulkActions.Models.LinuxPatchAssessmentMode?), Azure.ResourceManager.Compute.BulkActions.Models.LinuxVMGuestPatchAutomaticByPlatformSettings automaticByPlatformSettings = null) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.LinuxVMGuestPatchAutomaticByPlatformSettings LinuxVMGuestPatchAutomaticByPlatformSettings(Azure.ResourceManager.Compute.BulkActions.Models.LinuxVMGuestPatchAutomaticByPlatformRebootSetting? rebootSetting = default(Azure.ResourceManager.Compute.BulkActions.Models.LinuxVMGuestPatchAutomaticByPlatformRebootSetting?), bool? shouldBypassPlatformSafetyChecksOnUserSchedule = default(bool?)) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.LocationBasedBulkCreateCustomData LocationBasedBulkCreateCustomData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateCustomProperties properties = null, Azure.Core.AzureLocation location = default(Azure.Core.AzureLocation), System.Collections.Generic.IEnumerable<string> zones = null, Azure.ResourceManager.Resources.Models.ExtendedLocation extendedLocation = null, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachinePlacement placement = null, Azure.ResourceManager.Models.ManagedServiceIdentity identity = null, Azure.ResourceManager.Models.ArmPlan plan = null) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.LocationBasedBulkCreateData LocationBasedBulkCreateData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateProperties properties = null, Azure.Core.AzureLocation location = default(Azure.Core.AzureLocation), System.Collections.Generic.IEnumerable<string> zones = null, Azure.ResourceManager.Resources.Models.ExtendedLocation extendedLocation = null, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachinePlacement placement = null, Azure.ResourceManager.Models.ManagedServiceIdentity identity = null, Azure.ResourceManager.Models.ArmPlan plan = null) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.ManagedDiskParametersContent ManagedDiskParametersContent(string id = null, Azure.ResourceManager.Compute.BulkActions.Models.StorageAccountType? storageAccountType = default(Azure.ResourceManager.Compute.BulkActions.Models.StorageAccountType?), string diskEncryptionSetId = null, Azure.ResourceManager.Compute.BulkActions.Models.VMDiskSecurityProfile securityProfile = null) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceReference NetworkInterfaceReference(string id = null, Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceReferenceProperties properties = null) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceReferenceProperties NetworkInterfaceReferenceProperties(bool? isPrimary = default(bool?), Azure.ResourceManager.Compute.BulkActions.Models.DeleteConfig? deleteOption = default(Azure.ResourceManager.Compute.BulkActions.Models.DeleteConfig?)) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.NetworkProfile NetworkProfile(System.Collections.Generic.IEnumerable<Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceReference> networkInterfaces = null, Azure.ResourceManager.Compute.BulkActions.Models.NetworkApiVersion? networkApiVersion = default(Azure.ResourceManager.Compute.BulkActions.Models.NetworkApiVersion?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceConfiguration> networkInterfaceConfigurations = null) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.OSDisk OSDisk(Azure.ResourceManager.Compute.BulkActions.Models.OperatingSystemType? osType = default(Azure.ResourceManager.Compute.BulkActions.Models.OperatingSystemType?), Azure.ResourceManager.Compute.BulkActions.Models.DiskEncryptionSettings encryptionSettings = null, string name = null, string vhdUri = null, string imageUri = null, Azure.ResourceManager.Compute.BulkActions.Models.CachingType? caching = default(Azure.ResourceManager.Compute.BulkActions.Models.CachingType?), bool? isWriteAcceleratorEnabled = default(bool?), Azure.ResourceManager.Compute.BulkActions.Models.DiffDiskSettings diffDiskSettings = null, Azure.ResourceManager.Compute.BulkActions.Models.DiskCreateOptionType createOption = default(Azure.ResourceManager.Compute.BulkActions.Models.DiskCreateOptionType), int? diskSizeGB = default(int?), Azure.ResourceManager.Compute.BulkActions.Models.ManagedDiskParametersContent managedDisk = null, Azure.ResourceManager.Compute.BulkActions.Models.DiskDeleteOptionType? deleteOption = default(Azure.ResourceManager.Compute.BulkActions.Models.DiskDeleteOptionType?)) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.OSImageNotificationProfile OSImageNotificationProfile(string notBeforeTimeout = null, bool? enable = default(bool?)) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.OSProfile OSProfile(string computerName = null, string adminUsername = null, string adminPassword = null, string customData = null, Azure.ResourceManager.Compute.BulkActions.Models.WindowsConfiguration windowsConfiguration = null, Azure.ResourceManager.Compute.BulkActions.Models.LinuxConfiguration linuxConfiguration = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Compute.BulkActions.Models.VaultSecretGroup> secrets = null, bool? allowExtensionOperations = default(bool?), bool? doesRequireGuestProvisionSignal = default(bool?)) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.PatchSettings PatchSettings(Azure.ResourceManager.Compute.BulkActions.Models.WindowsVMGuestPatchMode? patchMode = default(Azure.ResourceManager.Compute.BulkActions.Models.WindowsVMGuestPatchMode?), bool? enableHotpatching = default(bool?), Azure.ResourceManager.Compute.BulkActions.Models.WindowsPatchAssessmentMode? assessmentMode = default(Azure.ResourceManager.Compute.BulkActions.Models.WindowsPatchAssessmentMode?), Azure.ResourceManager.Compute.BulkActions.Models.WindowsVMGuestPatchAutomaticByPlatformSettings automaticByPlatformSettings = null) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.ProxyAgentSettings ProxyAgentSettings(bool? enabled = default(bool?), Azure.ResourceManager.Compute.BulkActions.Models.ProxyAgentMode? mode = default(Azure.ResourceManager.Compute.BulkActions.Models.ProxyAgentMode?), int? keyIncarnationId = default(int?), Azure.ResourceManager.Compute.BulkActions.Models.HostEndpointSettings wireServer = null, Azure.ResourceManager.Compute.BulkActions.Models.HostEndpointSettings imds = null, bool? shouldAddProxyAgentExtension = default(bool?)) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAddressSku PublicIPAddressSku(Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAddressSkuName? name = default(Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAddressSkuName?), Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAddressSkuTier? tier = default(Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAddressSkuTier?)) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.ScheduledEventsPolicy ScheduledEventsPolicy(bool? userInitiatedRedeployAutomaticallyApprove = default(bool?), bool? userInitiatedRebootAutomaticallyApprove = default(bool?), Azure.ResourceManager.Compute.BulkActions.Models.EventGridAndResourceGraph scheduledEventsAdditionalPublishingTargetsEventGridAndResourceGraph = null, bool? isAllInstancesDownAutomaticallyApproved = default(bool?)) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.ScheduledEventsProfile ScheduledEventsProfile(Azure.ResourceManager.Compute.BulkActions.Models.TerminateNotificationProfile terminateNotificationProfile = null, Azure.ResourceManager.Compute.BulkActions.Models.OSImageNotificationProfile osImageNotificationProfile = null) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.SecurityProfile SecurityProfile(Azure.ResourceManager.Compute.BulkActions.Models.UefiSettings uefiSettings = null, bool? isEncryptionAtHost = default(bool?), Azure.ResourceManager.Compute.BulkActions.Models.SecurityType? securityType = default(Azure.ResourceManager.Compute.BulkActions.Models.SecurityType?), string userAssignedIdentityResourceId = null, Azure.ResourceManager.Compute.BulkActions.Models.ProxyAgentSettings proxyAgentSettings = null) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.SshPublicKey SshPublicKey(string path = null, string keyData = null) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.LocationBasedBulkCreateCustomData LocationBasedBulkCreateCustomData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateCustomProperties properties = null, Azure.Core.AzureLocation location = default(Azure.Core.AzureLocation), System.Collections.Generic.IEnumerable<string> zones = null, Azure.ResourceManager.Resources.Models.ExtendedLocation extendedLocation = null, Azure.ResourceManager.Models.ManagedServiceIdentity identity = null, Azure.ResourceManager.Models.ArmPlan plan = null) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.LocationBasedBulkCreateData LocationBasedBulkCreateData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateProperties properties = null, Azure.Core.AzureLocation location = default(Azure.Core.AzureLocation), System.Collections.Generic.IEnumerable<string> zones = null, Azure.ResourceManager.Resources.Models.ExtendedLocation extendedLocation = null, Azure.ResourceManager.Models.ManagedServiceIdentity identity = null, Azure.ResourceManager.Models.ArmPlan plan = null) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceReference NetworkInterfaceReference(Azure.Core.ResourceIdentifier id = null, bool? isPrimary = default(bool?)) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.NetworkProfile NetworkProfile(System.Collections.Generic.IEnumerable<Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceReference> networkInterfaces = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineNetworkInterfaceConfiguration> networkInterfaceConfigurations = null) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.OSProfile OSProfile(string computerName = null, string adminUsername = null, string adminPassword = null, string customData = null, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionWindowsConfiguration windowsConfiguration = null, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionLinuxConfiguration linuxConfiguration = null, bool? allowExtensionOperations = default(bool?), bool? doesRequireGuestProvisionSignal = default(bool?)) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.ScheduledEventsProfile ScheduledEventsProfile() { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.SshConfiguration SshConfiguration() { throw null; }
         public static Azure.ResourceManager.Compute.BulkActions.Models.StartResourceOperationResult StartResourceOperationResult(string description = null, string resourceTypeName = null, Azure.Core.AzureLocation location = default(Azure.Core.AzureLocation), System.Collections.Generic.IEnumerable<Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkOperationResult> results = null) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.StorageProfile StorageProfile(Azure.ResourceManager.Compute.BulkActions.Models.ImageReference imageReference = null, Azure.ResourceManager.Compute.BulkActions.Models.OSDisk osDisk = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Compute.BulkActions.Models.DataDisk> dataDisks = null, Azure.ResourceManager.Compute.BulkActions.Models.DiskControllerType? diskControllerType = default(Azure.ResourceManager.Compute.BulkActions.Models.DiskControllerType?)) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.TerminateNotificationProfile TerminateNotificationProfile(string notBeforeTimeout = null, bool? enable = default(bool?)) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.UefiSettings UefiSettings(bool? isSecureBootEnabled = default(bool?), bool? isVirtualTpmEnabled = default(bool?)) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.UserAssignedIdentitiesValue UserAssignedIdentitiesValue(string principalId = null, string clientId = null) { throw null; }
         public static Azure.ResourceManager.Compute.BulkActions.Models.UserRequestResources UserRequestResources(System.Collections.Generic.IEnumerable<Azure.Core.ResourceIdentifier> ids = null) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.VaultCertificate VaultCertificate(string certificateUri = null, string certificateStore = null) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.VaultSecretGroup VaultSecretGroup(string sourceVaultId = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Compute.BulkActions.Models.VaultCertificate> vaultCertificates = null) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineIdentity VirtualMachineIdentity(string principalId = null, string tenantId = null, Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkActionsIdentityType? type = default(Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkActionsIdentityType?), System.Collections.Generic.IDictionary<string, Azure.ResourceManager.Compute.BulkActions.Models.UserAssignedIdentitiesValue> userAssignedIdentities = null) { throw null; }
         public static Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineInfo VirtualMachineInfo(string vmSize = null, string zone = null, string name = null) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineIPTag VirtualMachineIPTag(string ipTagType = null, string tag = null) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceConfiguration VirtualMachineNetworkInterfaceConfiguration(string name = null, Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceConfigurationProperties properties = null, System.Collections.Generic.IDictionary<string, string> tags = null) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceConfigurationProperties VirtualMachineNetworkInterfaceConfigurationProperties(bool? isPrimary = default(bool?), Azure.ResourceManager.Compute.BulkActions.Models.DeleteConfig? deleteOption = default(Azure.ResourceManager.Compute.BulkActions.Models.DeleteConfig?), bool? enableAcceleratedNetworking = default(bool?), bool? disableTcpStateTracking = default(bool?), bool? enableFpga = default(bool?), bool? enableIPForwarding = default(bool?), string networkSecurityGroupId = null, System.Collections.Generic.IEnumerable<string> dnsServers = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceIPConfiguration> ipConfigurations = null, string dscpConfigurationId = null, Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceAuxiliaryMode? auxiliaryMode = default(Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceAuxiliaryMode?), Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceAuxiliarySku? auxiliarySku = default(Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceAuxiliarySku?)) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceIPConfiguration VirtualMachineNetworkInterfaceIPConfiguration(string name = null, Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceIPConfigurationProperties properties = null) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceIPConfigurationProperties VirtualMachineNetworkInterfaceIPConfigurationProperties(string subnetId = null, bool? isPrimary = default(bool?), Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachinePublicIPAddressConfiguration publicIPAddressConfiguration = null, Azure.ResourceManager.Compute.BulkActions.Models.IPVersion? privateIPAddressVersion = default(Azure.ResourceManager.Compute.BulkActions.Models.IPVersion?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkActionsSubResourceInfo> applicationSecurityGroups = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkActionsSubResourceInfo> applicationGatewayBackendAddressPools = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkActionsSubResourceInfo> loadBalancerBackendAddressPools = null) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachinePublicIPAddressConfiguration VirtualMachinePublicIPAddressConfiguration(string name = null, Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachinePublicIPAddressConfigurationProperties properties = null, Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAddressSku sku = null, System.Collections.Generic.IDictionary<string, string> tags = null) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachinePublicIPAddressConfigurationProperties VirtualMachinePublicIPAddressConfigurationProperties(int? idleTimeoutInMinutes = default(int?), Azure.ResourceManager.Compute.BulkActions.Models.DeleteConfig? deleteOption = default(Azure.ResourceManager.Compute.BulkActions.Models.DeleteConfig?), Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachinePublicIPAddressDnsSettingsConfiguration dnsSettings = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineIPTag> ipTags = null, string publicIPPrefixId = null, Azure.ResourceManager.Compute.BulkActions.Models.IPVersion? publicIPAddressVersion = default(Azure.ResourceManager.Compute.BulkActions.Models.IPVersion?), Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAllocationMethod? publicIPAllocationMethod = default(Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAllocationMethod?)) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachinePublicIPAddressDnsSettingsConfiguration VirtualMachinePublicIPAddressDnsSettingsConfiguration(string domainNameLabel = null, Azure.ResourceManager.Compute.BulkActions.Models.DomainNameLabelScopeType? domainNameLabelScope = default(Azure.ResourceManager.Compute.BulkActions.Models.DomainNameLabelScopeType?)) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.VMDiskSecurityProfile VMDiskSecurityProfile(Azure.ResourceManager.Compute.BulkActions.Models.SecurityEncryptionType? securityEncryptionType = default(Azure.ResourceManager.Compute.BulkActions.Models.SecurityEncryptionType?), string diskEncryptionSetId = null) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.VMGalleryApplication VMGalleryApplication(string tags = null, int? order = default(int?), string packageReferenceId = null, string configurationReference = null, bool? isTreatFailureAsDeploymentFailure = default(bool?), bool? enableAutomaticUpgrade = default(bool?)) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.VmSizeProperties VmSizeProperties(int? vCpusAvailable = default(int?), int? vCpusPerCore = default(int?)) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.WindowsConfiguration WindowsConfiguration(bool? isProvisionVMAgent = default(bool?), bool? enableAutomaticUpdates = default(bool?), string timeZone = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Compute.BulkActions.Models.AdditionalUnattendContent> additionalUnattendContent = null, Azure.ResourceManager.Compute.BulkActions.Models.PatchSettings patchSettings = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Compute.BulkActions.Models.WinRMListener> winRMListeners = null) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.WindowsVMGuestPatchAutomaticByPlatformSettings WindowsVMGuestPatchAutomaticByPlatformSettings(Azure.ResourceManager.Compute.BulkActions.Models.WindowsVMGuestPatchAutomaticByPlatformRebootSetting? rebootSetting = default(Azure.ResourceManager.Compute.BulkActions.Models.WindowsVMGuestPatchAutomaticByPlatformRebootSetting?), bool? shouldBypassPlatformSafetyChecksOnUserSchedule = default(bool?)) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.WinRMListener WinRMListener(Azure.ResourceManager.Compute.BulkActions.Models.ProtocolType? protocol = default(Azure.ResourceManager.Compute.BulkActions.Models.ProtocolType?), string certificateUri = null) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceConfigurationProperties VirtualMachineNetworkInterfaceConfigurationProperties(bool? isPrimary = default(bool?), bool? enableAcceleratedNetworking = default(bool?), bool? disableTcpStateTracking = default(bool?), bool? enableFpga = default(bool?), bool? enableIPForwarding = default(bool?), Azure.Core.ResourceIdentifier networkSecurityGroupId = null, System.Collections.Generic.IEnumerable<string> dnsServers = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineNetworkInterfaceIPConfiguration> ipConfigurations = null, Azure.Core.ResourceIdentifier dscpConfigurationId = null) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceIPConfigurationProperties VirtualMachineNetworkInterfaceIPConfigurationProperties(Azure.Core.ResourceIdentifier subnetId = null, bool? isPrimary = default(bool?), Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachinePublicIPAddressConfiguration publicIPAddressConfiguration = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Resources.Models.WritableSubResource> applicationSecurityGroups = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Resources.Models.WritableSubResource> applicationGatewayBackendAddressPools = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Resources.Models.WritableSubResource> loadBalancerBackendAddressPools = null) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachinePublicIPAddressConfigurationProperties VirtualMachinePublicIPAddressConfigurationProperties(int? idleTimeoutInMinutes = default(int?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineIPTag> ipTags = null, Azure.Core.ResourceIdentifier publicIPPrefixId = null) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.VMDiskSecurityProfile VMDiskSecurityProfile(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsSecurityEncryptionType? securityEncryptionType = default(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsSecurityEncryptionType?), Azure.Core.ResourceIdentifier diskEncryptionSetId = null) { throw null; }
     }
-    public partial class BootDiagnostics : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BootDiagnostics>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BootDiagnostics>
+    public partial class BulkActionCapacityRecommendationSettings : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionCapacityRecommendationSettings>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionCapacityRecommendationSettings>
     {
-        public BootDiagnostics() { }
-        public bool? Enabled { get { throw null; } set { } }
-        public string StorageUri { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.BootDiagnostics JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        public BulkActionCapacityRecommendationSettings() { }
+        public System.Collections.Generic.IList<Azure.Core.AzureLocation> DesiredLocations { get { throw null; } }
+        public System.Collections.Generic.IList<string> DesiredSizes { get { throw null; } }
+        public bool? IsAvailabilityZoneEnabled { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.BulkActionCapacityRecommendationSettings JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.BootDiagnostics PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.BulkActionCapacityRecommendationSettings PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Compute.BulkActions.Models.BootDiagnostics System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BootDiagnostics>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BootDiagnostics>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Compute.BulkActions.Models.BootDiagnostics System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BootDiagnostics>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BootDiagnostics>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BootDiagnostics>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.Compute.BulkActions.Models.BulkActionCapacityRecommendationSettings System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionCapacityRecommendationSettings>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionCapacityRecommendationSettings>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.Compute.BulkActions.Models.BulkActionCapacityRecommendationSettings System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionCapacityRecommendationSettings>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionCapacityRecommendationSettings>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionCapacityRecommendationSettings>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
     public readonly partial struct BulkActionDeadlineKind : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionDeadlineKind>
@@ -391,7 +307,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
     {
         public BulkActionExecutionParameterDetail() { }
         public System.Collections.Generic.IDictionary<string, System.BinaryData> AdditionalCreateParameters { get { throw null; } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsCapacityRecommendationParametersContent CapacityRecommendationParameters { get { throw null; } set { } }
+        public Azure.ResourceManager.Compute.BulkActions.Models.BulkActionCapacityRecommendationSettings CapacityRecommendationSettings { get { throw null; } set { } }
         public Azure.ResourceManager.Compute.BulkActions.Models.BulkOperationRetryPolicy RetryPolicy { get { throw null; } set { } }
         public bool? ShouldVerifyVmAgentHealth { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.Compute.BulkActions.Models.BulkActionExecutionParameterDetail JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -403,6 +319,42 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         Azure.ResourceManager.Compute.BulkActions.Models.BulkActionExecutionParameterDetail System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionExecutionParameterDetail>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionExecutionParameterDetail>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionExecutionParameterDetail>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class BulkActionImageReference : Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkActionsSubResourceInfo, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionImageReference>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionImageReference>
+    {
+        public BulkActionImageReference() { }
+        public string CommunityGalleryImageId { get { throw null; } set { } }
+        public string Offer { get { throw null; } set { } }
+        public string Publisher { get { throw null; } set { } }
+        public string SharedGalleryImageId { get { throw null; } set { } }
+        public string Sku { get { throw null; } set { } }
+        public string Version { get { throw null; } set { } }
+        protected override Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkActionsSubResourceInfo JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected override Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkActionsSubResourceInfo PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected override System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.Compute.BulkActions.Models.BulkActionImageReference System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionImageReference>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionImageReference>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.Compute.BulkActions.Models.BulkActionImageReference System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionImageReference>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionImageReference>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionImageReference>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class BulkActionLinuxConfiguration : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionLinuxConfiguration>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionLinuxConfiguration>
+    {
+        public BulkActionLinuxConfiguration() { }
+        public bool? DisablePasswordAuthentication { get { throw null; } set { } }
+        public bool? EnableVMAgentPlatformUpdates { get { throw null; } set { } }
+        public bool? IsProvisionVMAgent { get { throw null; } set { } }
+        public Azure.ResourceManager.Compute.BulkActions.Models.SshConfiguration Ssh { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.BulkActionLinuxConfiguration JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.BulkActionLinuxConfiguration PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.Compute.BulkActions.Models.BulkActionLinuxConfiguration System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionLinuxConfiguration>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionLinuxConfiguration>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.Compute.BulkActions.Models.BulkActionLinuxConfiguration System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionLinuxConfiguration>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionLinuxConfiguration>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionLinuxConfiguration>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
     public readonly partial struct BulkActionOperationState : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionOperationState>
@@ -428,37 +380,492 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionOperationState left, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionOperationState right) { throw null; }
         public override string ToString() { throw null; }
     }
-    public partial class BulkActionsCapacityRecommendationParametersContent : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsCapacityRecommendationParametersContent>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsCapacityRecommendationParametersContent>
+    public partial class BulkActionsAdditionalCapabilities : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalCapabilities>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalCapabilities>
     {
-        public BulkActionsCapacityRecommendationParametersContent() { }
-        public System.Collections.Generic.IList<string> DesiredLocations { get { throw null; } }
-        public System.Collections.Generic.IList<string> DesiredSizes { get { throw null; } }
-        public bool? IsAvailabilityZoneEnabled { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsCapacityRecommendationParametersContent JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        public BulkActionsAdditionalCapabilities() { }
+        public bool? IsHibernationEnabled { get { throw null; } set { } }
+        public bool? IsUltraSsdEnabled { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalCapabilities JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsCapacityRecommendationParametersContent PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalCapabilities PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsCapacityRecommendationParametersContent System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsCapacityRecommendationParametersContent>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsCapacityRecommendationParametersContent>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsCapacityRecommendationParametersContent System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsCapacityRecommendationParametersContent>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsCapacityRecommendationParametersContent>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsCapacityRecommendationParametersContent>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalCapabilities System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalCapabilities>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalCapabilities>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalCapabilities System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalCapabilities>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalCapabilities>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalCapabilities>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
-    public partial class BulkActionsVirtualMachinePlacement : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachinePlacement>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachinePlacement>
+    public partial class BulkActionsAdditionalUnattendContent : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalUnattendContent>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalUnattendContent>
     {
-        public BulkActionsVirtualMachinePlacement() { }
-        public System.Collections.Generic.IList<string> ExcludeZones { get { throw null; } }
-        public System.Collections.Generic.IList<string> IncludeZones { get { throw null; } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.ZonePlacementPolicyType? ZonePlacementPolicy { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachinePlacement JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        public BulkActionsAdditionalUnattendContent() { }
+        public Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalUnattendContentComponentName? ComponentName { get { throw null; } set { } }
+        public string Content { get { throw null; } set { } }
+        public Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalUnattendContentPassName? PassName { get { throw null; } set { } }
+        public Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsSettingName? SettingName { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalUnattendContent JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachinePlacement PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalUnattendContent PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachinePlacement System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachinePlacement>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachinePlacement>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachinePlacement System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachinePlacement>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachinePlacement>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachinePlacement>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalUnattendContent System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalUnattendContent>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalUnattendContent>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalUnattendContent System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalUnattendContent>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalUnattendContent>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalUnattendContent>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct BulkActionsAdditionalUnattendContentComponentName : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalUnattendContentComponentName>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public BulkActionsAdditionalUnattendContentComponentName(string value) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalUnattendContentComponentName MicrosoftWindowsShellSetup { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalUnattendContentComponentName other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalUnattendContentComponentName left, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalUnattendContentComponentName right) { throw null; }
+        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalUnattendContentComponentName (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalUnattendContentComponentName? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalUnattendContentComponentName left, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalUnattendContentComponentName right) { throw null; }
+        public override string ToString() { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct BulkActionsAdditionalUnattendContentPassName : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalUnattendContentPassName>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public BulkActionsAdditionalUnattendContentPassName(string value) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalUnattendContentPassName OobeSystem { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalUnattendContentPassName other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalUnattendContentPassName left, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalUnattendContentPassName right) { throw null; }
+        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalUnattendContentPassName (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalUnattendContentPassName? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalUnattendContentPassName left, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalUnattendContentPassName right) { throw null; }
+        public override string ToString() { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct BulkActionsCachingType : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsCachingType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public BulkActionsCachingType(string value) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsCachingType None { get { throw null; } }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsCachingType ReadOnly { get { throw null; } }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsCachingType ReadWrite { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsCachingType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsCachingType left, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsCachingType right) { throw null; }
+        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsCachingType (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsCachingType? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsCachingType left, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsCachingType right) { throw null; }
+        public override string ToString() { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct BulkActionsDiffDiskOption : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiffDiskOption>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public BulkActionsDiffDiskOption(string value) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiffDiskOption Local { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiffDiskOption other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiffDiskOption left, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiffDiskOption right) { throw null; }
+        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiffDiskOption (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiffDiskOption? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiffDiskOption left, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiffDiskOption right) { throw null; }
+        public override string ToString() { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct BulkActionsDiffDiskPlacement : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiffDiskPlacement>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public BulkActionsDiffDiskPlacement(string value) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiffDiskPlacement CacheDisk { get { throw null; } }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiffDiskPlacement NvmeDisk { get { throw null; } }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiffDiskPlacement ResourceDisk { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiffDiskPlacement other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiffDiskPlacement left, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiffDiskPlacement right) { throw null; }
+        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiffDiskPlacement (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiffDiskPlacement? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiffDiskPlacement left, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiffDiskPlacement right) { throw null; }
+        public override string ToString() { throw null; }
+    }
+    public partial class BulkActionsDiffDiskSettings : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiffDiskSettings>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiffDiskSettings>
+    {
+        public BulkActionsDiffDiskSettings() { }
+        public Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiffDiskOption? Option { get { throw null; } set { } }
+        public Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiffDiskPlacement? Placement { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiffDiskSettings JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiffDiskSettings PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiffDiskSettings System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiffDiskSettings>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiffDiskSettings>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiffDiskSettings System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiffDiskSettings>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiffDiskSettings>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiffDiskSettings>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct BulkActionsDiskControllerType : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskControllerType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public BulkActionsDiskControllerType(string value) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskControllerType NVMe { get { throw null; } }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskControllerType Scsi { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskControllerType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskControllerType left, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskControllerType right) { throw null; }
+        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskControllerType (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskControllerType? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskControllerType left, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskControllerType right) { throw null; }
+        public override string ToString() { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct BulkActionsDiskCreateOptionType : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskCreateOptionType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public BulkActionsDiskCreateOptionType(string value) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskCreateOptionType Attach { get { throw null; } }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskCreateOptionType Copy { get { throw null; } }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskCreateOptionType Empty { get { throw null; } }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskCreateOptionType FromImage { get { throw null; } }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskCreateOptionType Restore { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskCreateOptionType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskCreateOptionType left, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskCreateOptionType right) { throw null; }
+        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskCreateOptionType (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskCreateOptionType? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskCreateOptionType left, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskCreateOptionType right) { throw null; }
+        public override string ToString() { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct BulkActionsDiskDeleteOptionType : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskDeleteOptionType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public BulkActionsDiskDeleteOptionType(string value) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskDeleteOptionType Delete { get { throw null; } }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskDeleteOptionType Detach { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskDeleteOptionType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskDeleteOptionType left, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskDeleteOptionType right) { throw null; }
+        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskDeleteOptionType (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskDeleteOptionType? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskDeleteOptionType left, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskDeleteOptionType right) { throw null; }
+        public override string ToString() { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct BulkActionsDiskDetachOptionType : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskDetachOptionType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public BulkActionsDiskDetachOptionType(string value) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskDetachOptionType ForceDetach { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskDetachOptionType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskDetachOptionType left, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskDetachOptionType right) { throw null; }
+        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskDetachOptionType (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskDetachOptionType? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskDetachOptionType left, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskDetachOptionType right) { throw null; }
+        public override string ToString() { throw null; }
+    }
+    public partial class BulkActionSecurityProfile : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionSecurityProfile>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionSecurityProfile>
+    {
+        public BulkActionSecurityProfile() { }
+        public bool? IsEncryptionAtHost { get { throw null; } set { } }
+        public Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsSecurityType? SecurityType { get { throw null; } set { } }
+        public Azure.Core.ResourceIdentifier UserAssignedIdentityResourceId { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.BulkActionSecurityProfile JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.BulkActionSecurityProfile PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.Compute.BulkActions.Models.BulkActionSecurityProfile System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionSecurityProfile>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionSecurityProfile>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.Compute.BulkActions.Models.BulkActionSecurityProfile System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionSecurityProfile>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionSecurityProfile>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionSecurityProfile>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct BulkActionsOperatingSystemType : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsOperatingSystemType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public BulkActionsOperatingSystemType(string value) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsOperatingSystemType Linux { get { throw null; } }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsOperatingSystemType Windows { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsOperatingSystemType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsOperatingSystemType left, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsOperatingSystemType right) { throw null; }
+        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsOperatingSystemType (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsOperatingSystemType? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsOperatingSystemType left, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsOperatingSystemType right) { throw null; }
+        public override string ToString() { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct BulkActionsSecurityEncryptionType : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsSecurityEncryptionType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public BulkActionsSecurityEncryptionType(string value) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsSecurityEncryptionType DiskWithVMGuestState { get { throw null; } }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsSecurityEncryptionType NonPersistedTpm { get { throw null; } }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsSecurityEncryptionType VMGuestStateOnly { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsSecurityEncryptionType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsSecurityEncryptionType left, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsSecurityEncryptionType right) { throw null; }
+        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsSecurityEncryptionType (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsSecurityEncryptionType? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsSecurityEncryptionType left, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsSecurityEncryptionType right) { throw null; }
+        public override string ToString() { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct BulkActionsSecurityType : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsSecurityType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public BulkActionsSecurityType(string value) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsSecurityType ConfidentialVM { get { throw null; } }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsSecurityType TrustedLaunch { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsSecurityType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsSecurityType left, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsSecurityType right) { throw null; }
+        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsSecurityType (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsSecurityType? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsSecurityType left, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsSecurityType right) { throw null; }
+        public override string ToString() { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct BulkActionsSettingName : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsSettingName>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public BulkActionsSettingName(string value) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsSettingName AutoLogon { get { throw null; } }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsSettingName FirstLogonCommands { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsSettingName other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsSettingName left, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsSettingName right) { throw null; }
+        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsSettingName (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsSettingName? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsSettingName left, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsSettingName right) { throw null; }
+        public override string ToString() { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct BulkActionsStorageAccountType : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsStorageAccountType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public BulkActionsStorageAccountType(string value) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsStorageAccountType PremiumLrs { get { throw null; } }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsStorageAccountType PremiumV2Lrs { get { throw null; } }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsStorageAccountType PremiumZrs { get { throw null; } }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsStorageAccountType StandardLrs { get { throw null; } }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsStorageAccountType StandardSsdLrs { get { throw null; } }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsStorageAccountType StandardSsdZrs { get { throw null; } }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsStorageAccountType UltraSsdLrs { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsStorageAccountType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsStorageAccountType left, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsStorageAccountType right) { throw null; }
+        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsStorageAccountType (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsStorageAccountType? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsStorageAccountType left, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsStorageAccountType right) { throw null; }
+        public override string ToString() { throw null; }
+    }
+    public partial class BulkActionsVirtualMachineIPTag : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineIPTag>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineIPTag>
+    {
+        public BulkActionsVirtualMachineIPTag() { }
+        public string IPTagType { get { throw null; } set { } }
+        public string Tag { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineIPTag JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineIPTag PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineIPTag System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineIPTag>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineIPTag>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineIPTag System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineIPTag>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineIPTag>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineIPTag>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class BulkActionsVirtualMachineNetworkInterfaceConfiguration : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineNetworkInterfaceConfiguration>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineNetworkInterfaceConfiguration>
+    {
+        public BulkActionsVirtualMachineNetworkInterfaceConfiguration(string name) { }
+        public string Name { get { throw null; } set { } }
+        public Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceConfigurationProperties Properties { get { throw null; } set { } }
+        public System.Collections.Generic.IDictionary<string, string> Tags { get { throw null; } }
+        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineNetworkInterfaceConfiguration JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineNetworkInterfaceConfiguration PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineNetworkInterfaceConfiguration System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineNetworkInterfaceConfiguration>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineNetworkInterfaceConfiguration>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineNetworkInterfaceConfiguration System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineNetworkInterfaceConfiguration>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineNetworkInterfaceConfiguration>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineNetworkInterfaceConfiguration>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class BulkActionsVirtualMachineNetworkInterfaceIPConfiguration : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineNetworkInterfaceIPConfiguration>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineNetworkInterfaceIPConfiguration>
+    {
+        public BulkActionsVirtualMachineNetworkInterfaceIPConfiguration(string name) { }
+        public string Name { get { throw null; } set { } }
+        public Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceIPConfigurationProperties Properties { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineNetworkInterfaceIPConfiguration JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineNetworkInterfaceIPConfiguration PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineNetworkInterfaceIPConfiguration System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineNetworkInterfaceIPConfiguration>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineNetworkInterfaceIPConfiguration>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineNetworkInterfaceIPConfiguration System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineNetworkInterfaceIPConfiguration>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineNetworkInterfaceIPConfiguration>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineNetworkInterfaceIPConfiguration>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct BulkActionsVirtualMachinePriorityType : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachinePriorityType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public BulkActionsVirtualMachinePriorityType(string value) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachinePriorityType Regular { get { throw null; } }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachinePriorityType Spot { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachinePriorityType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachinePriorityType left, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachinePriorityType right) { throw null; }
+        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachinePriorityType (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachinePriorityType? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachinePriorityType left, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachinePriorityType right) { throw null; }
+        public override string ToString() { throw null; }
+    }
+    public partial class BulkActionsVirtualMachinePublicIPAddressConfiguration : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachinePublicIPAddressConfiguration>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachinePublicIPAddressConfiguration>
+    {
+        public BulkActionsVirtualMachinePublicIPAddressConfiguration(string name) { }
+        public string Name { get { throw null; } set { } }
+        public Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachinePublicIPAddressConfigurationProperties Properties { get { throw null; } set { } }
+        public System.Collections.Generic.IDictionary<string, string> Tags { get { throw null; } }
+        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachinePublicIPAddressConfiguration JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachinePublicIPAddressConfiguration PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachinePublicIPAddressConfiguration System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachinePublicIPAddressConfiguration>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachinePublicIPAddressConfiguration>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachinePublicIPAddressConfiguration System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachinePublicIPAddressConfiguration>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachinePublicIPAddressConfiguration>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachinePublicIPAddressConfiguration>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class BulkActionsVirtualMachineStorageProfile : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineStorageProfile>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineStorageProfile>
+    {
+        public BulkActionsVirtualMachineStorageProfile() { }
+        public System.Collections.Generic.IList<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVirtualMachineDataDisk> DataDisks { get { throw null; } }
+        public Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskControllerType? DiskControllerType { get { throw null; } set { } }
+        public Azure.ResourceManager.Compute.BulkActions.Models.BulkActionImageReference ImageReference { get { throw null; } set { } }
+        public Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVirtualMachineOSDisk OSDisk { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineStorageProfile JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineStorageProfile PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineStorageProfile System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineStorageProfile>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineStorageProfile>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineStorageProfile System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineStorageProfile>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineStorageProfile>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineStorageProfile>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    public readonly partial struct BulkActionsWinRMListenerProtocolType : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsWinRMListenerProtocolType>
+    {
+        private readonly object _dummy;
+        private readonly int _dummyPrimitive;
+        public BulkActionsWinRMListenerProtocolType(string value) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsWinRMListenerProtocolType Http { get { throw null; } }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsWinRMListenerProtocolType Https { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsWinRMListenerProtocolType other) { throw null; }
+        public override bool Equals(object obj) { throw null; }
+        public override int GetHashCode() { throw null; }
+        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsWinRMListenerProtocolType left, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsWinRMListenerProtocolType right) { throw null; }
+        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsWinRMListenerProtocolType (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsWinRMListenerProtocolType? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsWinRMListenerProtocolType left, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsWinRMListenerProtocolType right) { throw null; }
+        public override string ToString() { throw null; }
+    }
+    public partial class BulkActionVirtualMachineDataDisk : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVirtualMachineDataDisk>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVirtualMachineDataDisk>
+    {
+        public BulkActionVirtualMachineDataDisk(int lun, Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskCreateOptionType createOption) { }
+        public Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsCachingType? Caching { get { throw null; } set { } }
+        public Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskCreateOptionType CreateOption { get { throw null; } set { } }
+        public Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskDeleteOptionType? DeleteOption { get { throw null; } set { } }
+        public Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskDetachOptionType? DetachOption { get { throw null; } set { } }
+        public int? DiskSizeGB { get { throw null; } set { } }
+        public System.Uri ImageUri { get { throw null; } set { } }
+        public bool? IsToBeDetached { get { throw null; } set { } }
+        public bool? IsWriteAcceleratorEnabled { get { throw null; } set { } }
+        public int Lun { get { throw null; } set { } }
+        public Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVirtualMachineManagedDisk ManagedDisk { get { throw null; } set { } }
+        public string Name { get { throw null; } set { } }
+        public Azure.Core.ResourceIdentifier SourceResourceId { get { throw null; } set { } }
+        public System.Uri VhdUri { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVirtualMachineDataDisk JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVirtualMachineDataDisk PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVirtualMachineDataDisk System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVirtualMachineDataDisk>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVirtualMachineDataDisk>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVirtualMachineDataDisk System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVirtualMachineDataDisk>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVirtualMachineDataDisk>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVirtualMachineDataDisk>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class BulkActionVirtualMachineManagedDisk : Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkActionsSubResourceInfo, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVirtualMachineManagedDisk>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVirtualMachineManagedDisk>
+    {
+        public BulkActionVirtualMachineManagedDisk() { }
+        public Azure.Core.ResourceIdentifier DiskEncryptionSetId { get { throw null; } set { } }
+        public Azure.ResourceManager.Compute.BulkActions.Models.VMDiskSecurityProfile SecurityProfile { get { throw null; } set { } }
+        public Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsStorageAccountType? StorageAccountType { get { throw null; } set { } }
+        protected override Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkActionsSubResourceInfo JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected override Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkActionsSubResourceInfo PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected override System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVirtualMachineManagedDisk System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVirtualMachineManagedDisk>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVirtualMachineManagedDisk>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVirtualMachineManagedDisk System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVirtualMachineManagedDisk>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVirtualMachineManagedDisk>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVirtualMachineManagedDisk>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class BulkActionVirtualMachineOSDisk : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVirtualMachineOSDisk>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVirtualMachineOSDisk>
+    {
+        public BulkActionVirtualMachineOSDisk(Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskCreateOptionType createOption) { }
+        public Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsCachingType? Caching { get { throw null; } set { } }
+        public Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskCreateOptionType CreateOption { get { throw null; } set { } }
+        public Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiskDeleteOptionType? DeleteOption { get { throw null; } set { } }
+        public Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsDiffDiskSettings DiffDiskSettings { get { throw null; } set { } }
+        public int? DiskSizeGB { get { throw null; } set { } }
+        public System.Uri ImageUri { get { throw null; } set { } }
+        public bool? IsWriteAcceleratorEnabled { get { throw null; } set { } }
+        public Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVirtualMachineManagedDisk ManagedDisk { get { throw null; } set { } }
+        public string Name { get { throw null; } set { } }
+        public Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsOperatingSystemType? OSType { get { throw null; } set { } }
+        public System.Uri VhdUri { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVirtualMachineOSDisk JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVirtualMachineOSDisk PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVirtualMachineOSDisk System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVirtualMachineOSDisk>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVirtualMachineOSDisk>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVirtualMachineOSDisk System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVirtualMachineOSDisk>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVirtualMachineOSDisk>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVirtualMachineOSDisk>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     public partial class BulkActionVMExtension : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVMExtension>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVMExtension>
     {
@@ -483,7 +890,6 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         public bool? IsAutoUpgradeMinorVersion { get { throw null; } set { } }
         public bool? IsSuppressFailures { get { throw null; } set { } }
         public System.Collections.Generic.IDictionary<string, System.BinaryData> ProtectedSettings { get { throw null; } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.KeyVaultSecretReference ProtectedSettingsFromKeyVault { get { throw null; } set { } }
         public System.Collections.Generic.IList<string> ProvisionAfterExtensions { get { throw null; } }
         public string Publisher { get { throw null; } set { } }
         public System.Collections.Generic.IDictionary<string, System.BinaryData> Settings { get { throw null; } }
@@ -502,22 +908,20 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
     public partial class BulkActionVMProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVMProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVMProperties>
     {
         public BulkActionVMProperties() { }
-        public Azure.ResourceManager.Compute.BulkActions.Models.AdditionalCapabilities AdditionalCapabilities { get { throw null; } set { } }
+        public Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalCapabilities AdditionalCapabilities { get { throw null; } set { } }
+        public Azure.ResourceManager.Compute.BulkActions.Models.ApplicationProfile ApplicationProfile { get { throw null; } set { } }
         public double? BillingMaxPrice { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.BootDiagnostics BootDiagnostics { get { throw null; } set { } }
-        public string CapacityReservationGroupId { get { throw null; } set { } }
+        public Azure.Core.ResourceIdentifier CapacityReservationGroupId { get { throw null; } set { } }
+        public Azure.ResourceManager.Compute.BulkActions.Models.DiagnosticsProfile DiagnosticsProfile { get { throw null; } set { } }
         public Azure.ResourceManager.Compute.BulkActions.Models.EvictionPolicy? EvictionPolicy { get { throw null; } set { } }
         public string ExtensionsTimeBudget { get { throw null; } set { } }
-        public System.Collections.Generic.IList<Azure.ResourceManager.Compute.BulkActions.Models.VMGalleryApplication> GalleryApplications { get { throw null; } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.HardwareProfile HardwareProfile { get { throw null; } set { } }
         public string LicenseType { get { throw null; } set { } }
         public Azure.ResourceManager.Compute.BulkActions.Models.NetworkProfile NetworkProfile { get { throw null; } set { } }
         public Azure.ResourceManager.Compute.BulkActions.Models.OSProfile OSProfile { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.PriorityType? Priority { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.ScheduledEventsPolicy ScheduledEventsPolicy { get { throw null; } set { } }
+        public Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachinePriorityType? Priority { get { throw null; } set { } }
         public Azure.ResourceManager.Compute.BulkActions.Models.ScheduledEventsProfile ScheduledEventsProfile { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.SecurityProfile SecurityProfile { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.StorageProfile StorageProfile { get { throw null; } set { } }
+        public Azure.ResourceManager.Compute.BulkActions.Models.BulkActionSecurityProfile SecurityProfile { get { throw null; } set { } }
+        public Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineStorageProfile StorageProfile { get { throw null; } set { } }
         public string UserData { get { throw null; } set { } }
         public System.Collections.Generic.IList<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVMExtension> VmExtensions { get { throw null; } }
         protected virtual Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVMProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -530,13 +934,45 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVMProperties>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVMProperties>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
+    public partial class BulkActionWindowsConfiguration : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionWindowsConfiguration>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionWindowsConfiguration>
+    {
+        public BulkActionWindowsConfiguration() { }
+        public System.Collections.Generic.IList<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsAdditionalUnattendContent> AdditionalUnattendContent { get { throw null; } }
+        public bool? EnableAutomaticUpdates { get { throw null; } set { } }
+        public bool? IsProvisionVMAgent { get { throw null; } set { } }
+        public string TimeZone { get { throw null; } set { } }
+        public System.Collections.Generic.IList<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionWinRMListener> WinRMListeners { get { throw null; } }
+        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.BulkActionWindowsConfiguration JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.BulkActionWindowsConfiguration PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.Compute.BulkActions.Models.BulkActionWindowsConfiguration System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionWindowsConfiguration>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionWindowsConfiguration>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.Compute.BulkActions.Models.BulkActionWindowsConfiguration System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionWindowsConfiguration>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionWindowsConfiguration>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionWindowsConfiguration>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class BulkActionWinRMListener : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionWinRMListener>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionWinRMListener>
+    {
+        public BulkActionWinRMListener() { }
+        public System.Uri CertificateUri { get { throw null; } set { } }
+        public Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsWinRMListenerProtocolType? Protocol { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.BulkActionWinRMListener JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.BulkActionWinRMListener PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.Compute.BulkActions.Models.BulkActionWinRMListener System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionWinRMListener>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionWinRMListener>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.Compute.BulkActions.Models.BulkActionWinRMListener System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionWinRMListener>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionWinRMListener>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionWinRMListener>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
     public partial class BulkCreateCustomOverride : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateCustomOverride>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateCustomOverride>
     {
         public BulkCreateCustomOverride() { }
         public Azure.ResourceManager.Resources.Models.ExtendedLocation ExtendedLocation { get { throw null; } set { } }
         public System.Collections.Generic.IList<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionVMExtension> Extensions { get { throw null; } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineIdentity Identity { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachinePlacement Placement { get { throw null; } set { } }
+        public Azure.ResourceManager.Models.ManagedServiceIdentity Identity { get { throw null; } set { } }
         public Azure.ResourceManager.Models.ArmPlan Plan { get { throw null; } set { } }
         public System.Collections.Generic.IDictionary<string, string> Tags { get { throw null; } }
         public string VirtualMachineName { get { throw null; } set { } }
@@ -576,7 +1012,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         public System.DateTimeOffset? CreatedOn { get { throw null; } }
         public Azure.ResourceManager.Compute.BulkActions.Models.BulkActionExecutionParameterDetail ExecutionParameters { get { throw null; } set { } }
         public Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateCustomOverridesProfile OverridesProfile { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.BulkInstancesOperationProvisioningState? ProvisioningState { get { throw null; } }
+        public Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateProvisioningState? ProvisioningState { get { throw null; } }
         public System.Collections.Generic.IReadOnlyList<Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateCustomResolvedItem> Resources { get { throw null; } }
         protected virtual Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateCustomProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -626,7 +1062,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         public Azure.ResourceManager.Compute.BulkActions.Models.ComputeProfile ComputeProfile { get { throw null; } set { } }
         public System.DateTimeOffset? CreatedOn { get { throw null; } }
         public Azure.ResourceManager.Compute.BulkActions.Models.BulkActionExecutionParameterDetail ExecutionParameters { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.BulkInstancesOperationProvisioningState? ProvisioningState { get { throw null; } }
+        public Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateProvisioningState? ProvisioningState { get { throw null; } }
         protected virtual Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateProperties PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -638,23 +1074,23 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateProperties>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct BulkInstancesOperationProvisioningState : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.BulkInstancesOperationProvisioningState>
+    public readonly partial struct BulkCreateProvisioningState : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateProvisioningState>
     {
         private readonly object _dummy;
         private readonly int _dummyPrimitive;
-        public BulkInstancesOperationProvisioningState(string value) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkInstancesOperationProvisioningState Canceled { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkInstancesOperationProvisioningState Creating { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkInstancesOperationProvisioningState Deleting { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkInstancesOperationProvisioningState Failed { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkInstancesOperationProvisioningState Succeeded { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.BulkInstancesOperationProvisioningState other) { throw null; }
+        public BulkCreateProvisioningState(string value) { throw null; }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateProvisioningState Canceled { get { throw null; } }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateProvisioningState Creating { get { throw null; } }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateProvisioningState Deleting { get { throw null; } }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateProvisioningState Failed { get { throw null; } }
+        public static Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateProvisioningState Succeeded { get { throw null; } }
+        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateProvisioningState other) { throw null; }
         public override bool Equals(object obj) { throw null; }
         public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.BulkInstancesOperationProvisioningState left, Azure.ResourceManager.Compute.BulkActions.Models.BulkInstancesOperationProvisioningState right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.BulkInstancesOperationProvisioningState (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.BulkInstancesOperationProvisioningState? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.BulkInstancesOperationProvisioningState left, Azure.ResourceManager.Compute.BulkActions.Models.BulkInstancesOperationProvisioningState right) { throw null; }
+        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateProvisioningState left, Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateProvisioningState right) { throw null; }
+        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateProvisioningState (string value) { throw null; }
+        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateProvisioningState? (string value) { throw null; }
+        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateProvisioningState left, Azure.ResourceManager.Compute.BulkActions.Models.BulkCreateProvisioningState right) { throw null; }
         public override string ToString() { throw null; }
     }
     public partial class BulkOperationRetryPolicy : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkOperationRetryPolicy>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkOperationRetryPolicy>
@@ -672,24 +1108,6 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         Azure.ResourceManager.Compute.BulkActions.Models.BulkOperationRetryPolicy System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkOperationRetryPolicy>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkOperationRetryPolicy>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.BulkOperationRetryPolicy>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct CachingType : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.CachingType>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public CachingType(string value) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.CachingType None { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.CachingType ReadOnly { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.CachingType ReadWrite { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.CachingType other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.CachingType left, Azure.ResourceManager.Compute.BulkActions.Models.CachingType right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.CachingType (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.CachingType? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.CachingType left, Azure.ResourceManager.Compute.BulkActions.Models.CachingType right) { throw null; }
-        public override string ToString() { throw null; }
     }
     public partial class CancelBulkOperationsContent : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.CancelBulkOperationsContent>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.CancelBulkOperationsContent>
     {
@@ -739,7 +1157,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
     public partial class CapacityRecommendationDetails : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.CapacityRecommendationDetails>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.CapacityRecommendationDetails>
     {
         internal CapacityRecommendationDetails() { }
-        public System.Collections.Generic.IList<string> DesiredLocations { get { throw null; } }
+        public System.Collections.Generic.IList<Azure.Core.AzureLocation> DesiredLocations { get { throw null; } }
         public System.Collections.Generic.IList<Azure.ResourceManager.Compute.BulkActions.Models.CapacityRecommendationSize> DesiredSizes { get { throw null; } }
         public bool? IsSplitByAvailabilityZone { get { throw null; } }
         public System.Collections.Generic.IList<Azure.ResourceManager.Compute.BulkActions.Models.CapacityRecommendationPlacementScore> PlacementScores { get { throw null; } }
@@ -759,7 +1177,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         internal CapacityRecommendationPlacementScore() { }
         public string AvailabilityZone { get { throw null; } }
         public bool? IsQuotaAvailable { get { throw null; } }
-        public string Region { get { throw null; } }
+        public Azure.Core.AzureLocation? Region { get { throw null; } }
         public string Score { get { throw null; } }
         public string Sku { get { throw null; } }
         protected virtual Azure.ResourceManager.Compute.BulkActions.Models.CapacityRecommendationPlacementScore JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -822,17 +1240,10 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.CapacityType left, Azure.ResourceManager.Compute.BulkActions.Models.CapacityType right) { throw null; }
         public override string ToString() { throw null; }
     }
-    public enum ComputeBulkActionsIdentityType
-    {
-        SystemAssigned = 0,
-        UserAssigned = 1,
-        SystemAssignedUserAssigned = 2,
-        None = 3,
-    }
     public partial class ComputeBulkActionsSubResourceInfo : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkActionsSubResourceInfo>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkActionsSubResourceInfo>
     {
         public ComputeBulkActionsSubResourceInfo() { }
-        public string Id { get { throw null; } set { } }
+        public Azure.Core.ResourceIdentifier Id { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkActionsSubResourceInfo JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkActionsSubResourceInfo PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -956,32 +1367,6 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.ComputeProfile>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.ComputeProfile>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
-    public partial class DataDisk : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.DataDisk>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.DataDisk>
-    {
-        public DataDisk(int lun, Azure.ResourceManager.Compute.BulkActions.Models.DiskCreateOptionType createOption) { }
-        public Azure.ResourceManager.Compute.BulkActions.Models.CachingType? Caching { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.DiskCreateOptionType CreateOption { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.DiskDeleteOptionType? DeleteOption { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.DiskDetachOptionType? DetachOption { get { throw null; } set { } }
-        public int? DiskSizeGB { get { throw null; } set { } }
-        public string ImageUri { get { throw null; } set { } }
-        public bool? IsToBeDetached { get { throw null; } set { } }
-        public bool? IsWriteAcceleratorEnabled { get { throw null; } set { } }
-        public int Lun { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.ManagedDiskParametersContent ManagedDisk { get { throw null; } set { } }
-        public string Name { get { throw null; } set { } }
-        public string SourceResourceId { get { throw null; } set { } }
-        public string VhdUri { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.DataDisk JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.DataDisk PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Compute.BulkActions.Models.DataDisk System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.DataDisk>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.DataDisk>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Compute.BulkActions.Models.DataDisk System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.DataDisk>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.DataDisk>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.DataDisk>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
     public partial class DeallocateResourceOperationResult : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.DeallocateResourceOperationResult>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.DeallocateResourceOperationResult>
     {
         internal DeallocateResourceOperationResult() { }
@@ -998,23 +1383,6 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         Azure.ResourceManager.Compute.BulkActions.Models.DeallocateResourceOperationResult System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.DeallocateResourceOperationResult>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.DeallocateResourceOperationResult>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.DeallocateResourceOperationResult>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct DeleteConfig : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.DeleteConfig>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public DeleteConfig(string value) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.DeleteConfig Delete { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.DeleteConfig Detach { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.DeleteConfig other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.DeleteConfig left, Azure.ResourceManager.Compute.BulkActions.Models.DeleteConfig right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.DeleteConfig (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.DeleteConfig? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.DeleteConfig left, Azure.ResourceManager.Compute.BulkActions.Models.DeleteConfig right) { throw null; }
-        public override string ToString() { throw null; }
     }
     public partial class DeleteResourceOperationResult : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.DeleteResourceOperationResult>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.DeleteResourceOperationResult>
     {
@@ -1033,174 +1401,18 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.DeleteResourceOperationResult>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.DeleteResourceOperationResult>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct DiffDiskConfig : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.DiffDiskConfig>
+    public partial class DiagnosticsProfile : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.DiagnosticsProfile>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.DiagnosticsProfile>
     {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public DiffDiskConfig(string value) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.DiffDiskConfig Local { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.DiffDiskConfig other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.DiffDiskConfig left, Azure.ResourceManager.Compute.BulkActions.Models.DiffDiskConfig right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.DiffDiskConfig (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.DiffDiskConfig? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.DiffDiskConfig left, Azure.ResourceManager.Compute.BulkActions.Models.DiffDiskConfig right) { throw null; }
-        public override string ToString() { throw null; }
-    }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct DiffDiskPlacement : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.DiffDiskPlacement>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public DiffDiskPlacement(string value) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.DiffDiskPlacement CacheDisk { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.DiffDiskPlacement NvmeDisk { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.DiffDiskPlacement ResourceDisk { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.DiffDiskPlacement other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.DiffDiskPlacement left, Azure.ResourceManager.Compute.BulkActions.Models.DiffDiskPlacement right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.DiffDiskPlacement (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.DiffDiskPlacement? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.DiffDiskPlacement left, Azure.ResourceManager.Compute.BulkActions.Models.DiffDiskPlacement right) { throw null; }
-        public override string ToString() { throw null; }
-    }
-    public partial class DiffDiskSettings : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.DiffDiskSettings>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.DiffDiskSettings>
-    {
-        public DiffDiskSettings() { }
-        public Azure.ResourceManager.Compute.BulkActions.Models.DiffDiskConfig? Option { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.DiffDiskPlacement? Placement { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.DiffDiskSettings JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        public DiagnosticsProfile() { }
+        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.DiagnosticsProfile JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.DiffDiskSettings PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.DiagnosticsProfile PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Compute.BulkActions.Models.DiffDiskSettings System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.DiffDiskSettings>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.DiffDiskSettings>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Compute.BulkActions.Models.DiffDiskSettings System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.DiffDiskSettings>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.DiffDiskSettings>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.DiffDiskSettings>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct DiskControllerType : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.DiskControllerType>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public DiskControllerType(string value) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.DiskControllerType NVMe { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.DiskControllerType Scsi { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.DiskControllerType other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.DiskControllerType left, Azure.ResourceManager.Compute.BulkActions.Models.DiskControllerType right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.DiskControllerType (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.DiskControllerType? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.DiskControllerType left, Azure.ResourceManager.Compute.BulkActions.Models.DiskControllerType right) { throw null; }
-        public override string ToString() { throw null; }
-    }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct DiskCreateOptionType : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.DiskCreateOptionType>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public DiskCreateOptionType(string value) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.DiskCreateOptionType Attach { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.DiskCreateOptionType Copy { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.DiskCreateOptionType Empty { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.DiskCreateOptionType FromImage { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.DiskCreateOptionType Restore { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.DiskCreateOptionType other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.DiskCreateOptionType left, Azure.ResourceManager.Compute.BulkActions.Models.DiskCreateOptionType right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.DiskCreateOptionType (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.DiskCreateOptionType? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.DiskCreateOptionType left, Azure.ResourceManager.Compute.BulkActions.Models.DiskCreateOptionType right) { throw null; }
-        public override string ToString() { throw null; }
-    }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct DiskDeleteOptionType : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.DiskDeleteOptionType>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public DiskDeleteOptionType(string value) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.DiskDeleteOptionType Delete { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.DiskDeleteOptionType Detach { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.DiskDeleteOptionType other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.DiskDeleteOptionType left, Azure.ResourceManager.Compute.BulkActions.Models.DiskDeleteOptionType right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.DiskDeleteOptionType (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.DiskDeleteOptionType? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.DiskDeleteOptionType left, Azure.ResourceManager.Compute.BulkActions.Models.DiskDeleteOptionType right) { throw null; }
-        public override string ToString() { throw null; }
-    }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct DiskDetachOptionType : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.DiskDetachOptionType>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public DiskDetachOptionType(string value) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.DiskDetachOptionType ForceDetach { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.DiskDetachOptionType other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.DiskDetachOptionType left, Azure.ResourceManager.Compute.BulkActions.Models.DiskDetachOptionType right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.DiskDetachOptionType (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.DiskDetachOptionType? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.DiskDetachOptionType left, Azure.ResourceManager.Compute.BulkActions.Models.DiskDetachOptionType right) { throw null; }
-        public override string ToString() { throw null; }
-    }
-    public partial class DiskEncryptionSettings : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.DiskEncryptionSettings>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.DiskEncryptionSettings>
-    {
-        public DiskEncryptionSettings() { }
-        public Azure.ResourceManager.Compute.BulkActions.Models.KeyVaultSecretReference DiskEncryptionKey { get { throw null; } set { } }
-        public bool? Enabled { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.KeyVaultKeyReference KeyEncryptionKey { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.DiskEncryptionSettings JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.DiskEncryptionSettings PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Compute.BulkActions.Models.DiskEncryptionSettings System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.DiskEncryptionSettings>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.DiskEncryptionSettings>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Compute.BulkActions.Models.DiskEncryptionSettings System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.DiskEncryptionSettings>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.DiskEncryptionSettings>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.DiskEncryptionSettings>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct DomainNameLabelScopeType : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.DomainNameLabelScopeType>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public DomainNameLabelScopeType(string value) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.DomainNameLabelScopeType NoReuse { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.DomainNameLabelScopeType ResourceGroupReuse { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.DomainNameLabelScopeType SubscriptionReuse { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.DomainNameLabelScopeType TenantReuse { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.DomainNameLabelScopeType other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.DomainNameLabelScopeType left, Azure.ResourceManager.Compute.BulkActions.Models.DomainNameLabelScopeType right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.DomainNameLabelScopeType (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.DomainNameLabelScopeType? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.DomainNameLabelScopeType left, Azure.ResourceManager.Compute.BulkActions.Models.DomainNameLabelScopeType right) { throw null; }
-        public override string ToString() { throw null; }
-    }
-    public partial class EventGridAndResourceGraph : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.EventGridAndResourceGraph>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.EventGridAndResourceGraph>
-    {
-        public EventGridAndResourceGraph() { }
-        public bool? Enable { get { throw null; } set { } }
-        public string ScheduledEventsApiVersion { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.EventGridAndResourceGraph JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.EventGridAndResourceGraph PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Compute.BulkActions.Models.EventGridAndResourceGraph System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.EventGridAndResourceGraph>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.EventGridAndResourceGraph>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Compute.BulkActions.Models.EventGridAndResourceGraph System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.EventGridAndResourceGraph>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.EventGridAndResourceGraph>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.EventGridAndResourceGraph>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.Compute.BulkActions.Models.DiagnosticsProfile System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.DiagnosticsProfile>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.DiagnosticsProfile>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.Compute.BulkActions.Models.DiagnosticsProfile System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.DiagnosticsProfile>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.DiagnosticsProfile>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.DiagnosticsProfile>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
     public readonly partial struct EvictionPolicy : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.EvictionPolicy>
@@ -1308,21 +1520,6 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.GetBulkOperationStatusResult>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.GetBulkOperationStatusResult>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
-    public partial class HardwareProfile : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.HardwareProfile>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.HardwareProfile>
-    {
-        public HardwareProfile() { }
-        public string VmSize { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.VmSizeProperties VmSizeProperties { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.HardwareProfile JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.HardwareProfile PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Compute.BulkActions.Models.HardwareProfile System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.HardwareProfile>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.HardwareProfile>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Compute.BulkActions.Models.HardwareProfile System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.HardwareProfile>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.HardwareProfile>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.HardwareProfile>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
     public partial class HibernateResourceOperationResult : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.HibernateResourceOperationResult>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.HibernateResourceOperationResult>
     {
         internal HibernateResourceOperationResult() { }
@@ -1340,282 +1537,10 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.HibernateResourceOperationResult>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.HibernateResourceOperationResult>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
-    public partial class HostEndpointSettings : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.HostEndpointSettings>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.HostEndpointSettings>
-    {
-        public HostEndpointSettings() { }
-        public string InVMAccessControlProfileReferenceId { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.ImdsAccessControlMode? Mode { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.HostEndpointSettings JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.HostEndpointSettings PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Compute.BulkActions.Models.HostEndpointSettings System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.HostEndpointSettings>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.HostEndpointSettings>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Compute.BulkActions.Models.HostEndpointSettings System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.HostEndpointSettings>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.HostEndpointSettings>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.HostEndpointSettings>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    public partial class ImageReference : Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkActionsSubResourceInfo, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.ImageReference>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.ImageReference>
-    {
-        public ImageReference() { }
-        public string CommunityGalleryImageId { get { throw null; } set { } }
-        public string Offer { get { throw null; } set { } }
-        public string Publisher { get { throw null; } set { } }
-        public string SharedGalleryImageId { get { throw null; } set { } }
-        public string Sku { get { throw null; } set { } }
-        public string Version { get { throw null; } set { } }
-        protected override Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkActionsSubResourceInfo JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected override Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkActionsSubResourceInfo PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected override System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Compute.BulkActions.Models.ImageReference System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.ImageReference>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.ImageReference>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Compute.BulkActions.Models.ImageReference System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.ImageReference>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.ImageReference>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.ImageReference>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct ImdsAccessControlMode : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.ImdsAccessControlMode>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public ImdsAccessControlMode(string value) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.ImdsAccessControlMode Audit { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.ImdsAccessControlMode Disabled { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.ImdsAccessControlMode Enforce { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.ImdsAccessControlMode other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.ImdsAccessControlMode left, Azure.ResourceManager.Compute.BulkActions.Models.ImdsAccessControlMode right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.ImdsAccessControlMode (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.ImdsAccessControlMode? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.ImdsAccessControlMode left, Azure.ResourceManager.Compute.BulkActions.Models.ImdsAccessControlMode right) { throw null; }
-        public override string ToString() { throw null; }
-    }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct IPVersion : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.IPVersion>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public IPVersion(string value) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.IPVersion IPv4 { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.IPVersion IPv6 { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.IPVersion other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.IPVersion left, Azure.ResourceManager.Compute.BulkActions.Models.IPVersion right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.IPVersion (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.IPVersion? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.IPVersion left, Azure.ResourceManager.Compute.BulkActions.Models.IPVersion right) { throw null; }
-        public override string ToString() { throw null; }
-    }
-    public partial class KeyVaultKeyReference : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.KeyVaultKeyReference>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.KeyVaultKeyReference>
-    {
-        public KeyVaultKeyReference(string keyUri) { }
-        public string KeyUri { get { throw null; } set { } }
-        public string SourceVaultId { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.KeyVaultKeyReference JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.KeyVaultKeyReference PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Compute.BulkActions.Models.KeyVaultKeyReference System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.KeyVaultKeyReference>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.KeyVaultKeyReference>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Compute.BulkActions.Models.KeyVaultKeyReference System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.KeyVaultKeyReference>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.KeyVaultKeyReference>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.KeyVaultKeyReference>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    public partial class KeyVaultSecretReference : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.KeyVaultSecretReference>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.KeyVaultSecretReference>
-    {
-        public KeyVaultSecretReference(string secretUri) { }
-        public string SecretUri { get { throw null; } set { } }
-        public string SourceVaultId { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.KeyVaultSecretReference JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.KeyVaultSecretReference PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Compute.BulkActions.Models.KeyVaultSecretReference System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.KeyVaultSecretReference>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.KeyVaultSecretReference>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Compute.BulkActions.Models.KeyVaultSecretReference System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.KeyVaultSecretReference>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.KeyVaultSecretReference>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.KeyVaultSecretReference>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    public partial class LinuxConfiguration : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.LinuxConfiguration>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.LinuxConfiguration>
-    {
-        public LinuxConfiguration() { }
-        public bool? DisablePasswordAuthentication { get { throw null; } set { } }
-        public bool? EnableVMAgentPlatformUpdates { get { throw null; } set { } }
-        public bool? IsProvisionVMAgent { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.LinuxPatchSettings PatchSettings { get { throw null; } set { } }
-        public System.Collections.Generic.IList<Azure.ResourceManager.Compute.BulkActions.Models.SshPublicKey> SshPublicKeys { get { throw null; } }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.LinuxConfiguration JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.LinuxConfiguration PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Compute.BulkActions.Models.LinuxConfiguration System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.LinuxConfiguration>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.LinuxConfiguration>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Compute.BulkActions.Models.LinuxConfiguration System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.LinuxConfiguration>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.LinuxConfiguration>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.LinuxConfiguration>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct LinuxPatchAssessmentMode : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.LinuxPatchAssessmentMode>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public LinuxPatchAssessmentMode(string value) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.LinuxPatchAssessmentMode AutomaticByPlatform { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.LinuxPatchAssessmentMode ImageDefault { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.LinuxPatchAssessmentMode other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.LinuxPatchAssessmentMode left, Azure.ResourceManager.Compute.BulkActions.Models.LinuxPatchAssessmentMode right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.LinuxPatchAssessmentMode (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.LinuxPatchAssessmentMode? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.LinuxPatchAssessmentMode left, Azure.ResourceManager.Compute.BulkActions.Models.LinuxPatchAssessmentMode right) { throw null; }
-        public override string ToString() { throw null; }
-    }
-    public partial class LinuxPatchSettings : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.LinuxPatchSettings>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.LinuxPatchSettings>
-    {
-        public LinuxPatchSettings() { }
-        public Azure.ResourceManager.Compute.BulkActions.Models.LinuxPatchAssessmentMode? AssessmentMode { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.LinuxVMGuestPatchAutomaticByPlatformSettings AutomaticByPlatformSettings { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.LinuxVMGuestPatchMode? PatchMode { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.LinuxPatchSettings JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.LinuxPatchSettings PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Compute.BulkActions.Models.LinuxPatchSettings System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.LinuxPatchSettings>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.LinuxPatchSettings>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Compute.BulkActions.Models.LinuxPatchSettings System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.LinuxPatchSettings>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.LinuxPatchSettings>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.LinuxPatchSettings>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct LinuxVMGuestPatchAutomaticByPlatformRebootSetting : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.LinuxVMGuestPatchAutomaticByPlatformRebootSetting>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public LinuxVMGuestPatchAutomaticByPlatformRebootSetting(string value) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.LinuxVMGuestPatchAutomaticByPlatformRebootSetting Always { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.LinuxVMGuestPatchAutomaticByPlatformRebootSetting IfRequired { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.LinuxVMGuestPatchAutomaticByPlatformRebootSetting Never { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.LinuxVMGuestPatchAutomaticByPlatformRebootSetting Unknown { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.LinuxVMGuestPatchAutomaticByPlatformRebootSetting other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.LinuxVMGuestPatchAutomaticByPlatformRebootSetting left, Azure.ResourceManager.Compute.BulkActions.Models.LinuxVMGuestPatchAutomaticByPlatformRebootSetting right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.LinuxVMGuestPatchAutomaticByPlatformRebootSetting (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.LinuxVMGuestPatchAutomaticByPlatformRebootSetting? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.LinuxVMGuestPatchAutomaticByPlatformRebootSetting left, Azure.ResourceManager.Compute.BulkActions.Models.LinuxVMGuestPatchAutomaticByPlatformRebootSetting right) { throw null; }
-        public override string ToString() { throw null; }
-    }
-    public partial class LinuxVMGuestPatchAutomaticByPlatformSettings : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.LinuxVMGuestPatchAutomaticByPlatformSettings>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.LinuxVMGuestPatchAutomaticByPlatformSettings>
-    {
-        public LinuxVMGuestPatchAutomaticByPlatformSettings() { }
-        public Azure.ResourceManager.Compute.BulkActions.Models.LinuxVMGuestPatchAutomaticByPlatformRebootSetting? RebootSetting { get { throw null; } set { } }
-        public bool? ShouldBypassPlatformSafetyChecksOnUserSchedule { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.LinuxVMGuestPatchAutomaticByPlatformSettings JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.LinuxVMGuestPatchAutomaticByPlatformSettings PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Compute.BulkActions.Models.LinuxVMGuestPatchAutomaticByPlatformSettings System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.LinuxVMGuestPatchAutomaticByPlatformSettings>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.LinuxVMGuestPatchAutomaticByPlatformSettings>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Compute.BulkActions.Models.LinuxVMGuestPatchAutomaticByPlatformSettings System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.LinuxVMGuestPatchAutomaticByPlatformSettings>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.LinuxVMGuestPatchAutomaticByPlatformSettings>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.LinuxVMGuestPatchAutomaticByPlatformSettings>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct LinuxVMGuestPatchMode : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.LinuxVMGuestPatchMode>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public LinuxVMGuestPatchMode(string value) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.LinuxVMGuestPatchMode AutomaticByPlatform { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.LinuxVMGuestPatchMode ImageDefault { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.LinuxVMGuestPatchMode other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.LinuxVMGuestPatchMode left, Azure.ResourceManager.Compute.BulkActions.Models.LinuxVMGuestPatchMode right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.LinuxVMGuestPatchMode (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.LinuxVMGuestPatchMode? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.LinuxVMGuestPatchMode left, Azure.ResourceManager.Compute.BulkActions.Models.LinuxVMGuestPatchMode right) { throw null; }
-        public override string ToString() { throw null; }
-    }
-    public partial class ManagedDiskParametersContent : Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkActionsSubResourceInfo, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.ManagedDiskParametersContent>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.ManagedDiskParametersContent>
-    {
-        public ManagedDiskParametersContent() { }
-        public string DiskEncryptionSetId { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.VMDiskSecurityProfile SecurityProfile { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.StorageAccountType? StorageAccountType { get { throw null; } set { } }
-        protected override Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkActionsSubResourceInfo JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected override Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkActionsSubResourceInfo PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected override System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Compute.BulkActions.Models.ManagedDiskParametersContent System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.ManagedDiskParametersContent>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.ManagedDiskParametersContent>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Compute.BulkActions.Models.ManagedDiskParametersContent System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.ManagedDiskParametersContent>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.ManagedDiskParametersContent>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.ManagedDiskParametersContent>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct NetworkApiVersion : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.NetworkApiVersion>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public NetworkApiVersion(string value) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.NetworkApiVersion _20201101 { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.NetworkApiVersion _20221101 { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.NetworkApiVersion other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.NetworkApiVersion left, Azure.ResourceManager.Compute.BulkActions.Models.NetworkApiVersion right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.NetworkApiVersion (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.NetworkApiVersion? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.NetworkApiVersion left, Azure.ResourceManager.Compute.BulkActions.Models.NetworkApiVersion right) { throw null; }
-        public override string ToString() { throw null; }
-    }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct NetworkInterfaceAuxiliaryMode : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceAuxiliaryMode>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public NetworkInterfaceAuxiliaryMode(string value) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceAuxiliaryMode AcceleratedConnections { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceAuxiliaryMode Floating { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceAuxiliaryMode None { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceAuxiliaryMode other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceAuxiliaryMode left, Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceAuxiliaryMode right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceAuxiliaryMode (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceAuxiliaryMode? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceAuxiliaryMode left, Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceAuxiliaryMode right) { throw null; }
-        public override string ToString() { throw null; }
-    }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct NetworkInterfaceAuxiliarySku : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceAuxiliarySku>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public NetworkInterfaceAuxiliarySku(string value) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceAuxiliarySku A1 { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceAuxiliarySku A2 { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceAuxiliarySku A4 { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceAuxiliarySku A8 { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceAuxiliarySku None { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceAuxiliarySku other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceAuxiliarySku left, Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceAuxiliarySku right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceAuxiliarySku (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceAuxiliarySku? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceAuxiliarySku left, Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceAuxiliarySku right) { throw null; }
-        public override string ToString() { throw null; }
-    }
     public partial class NetworkInterfaceReference : Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkActionsSubResourceInfo, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceReference>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceReference>
     {
         public NetworkInterfaceReference() { }
-        public Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceReferenceProperties Properties { get { throw null; } set { } }
+        public bool? IsPrimary { get { throw null; } set { } }
         protected override Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkActionsSubResourceInfo JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected override Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkActionsSubResourceInfo PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -1626,26 +1551,10 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceReference>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceReference>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
-    public partial class NetworkInterfaceReferenceProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceReferenceProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceReferenceProperties>
-    {
-        public NetworkInterfaceReferenceProperties() { }
-        public Azure.ResourceManager.Compute.BulkActions.Models.DeleteConfig? DeleteOption { get { throw null; } set { } }
-        public bool? IsPrimary { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceReferenceProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceReferenceProperties PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceReferenceProperties System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceReferenceProperties>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceReferenceProperties>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceReferenceProperties System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceReferenceProperties>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceReferenceProperties>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceReferenceProperties>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
     public partial class NetworkProfile : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.NetworkProfile>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.NetworkProfile>
     {
         public NetworkProfile() { }
-        public Azure.ResourceManager.Compute.BulkActions.Models.NetworkApiVersion? NetworkApiVersion { get { throw null; } set { } }
-        public System.Collections.Generic.IList<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceConfiguration> NetworkInterfaceConfigurations { get { throw null; } }
+        public System.Collections.Generic.IList<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineNetworkInterfaceConfiguration> NetworkInterfaceConfigurations { get { throw null; } }
         public System.Collections.Generic.IList<Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceReference> NetworkInterfaces { get { throw null; } }
         protected virtual Azure.ResourceManager.Compute.BulkActions.Models.NetworkProfile JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -1657,63 +1566,6 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.NetworkProfile>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.NetworkProfile>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct OperatingSystemType : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.OperatingSystemType>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public OperatingSystemType(string value) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.OperatingSystemType Linux { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.OperatingSystemType Windows { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.OperatingSystemType other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.OperatingSystemType left, Azure.ResourceManager.Compute.BulkActions.Models.OperatingSystemType right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.OperatingSystemType (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.OperatingSystemType? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.OperatingSystemType left, Azure.ResourceManager.Compute.BulkActions.Models.OperatingSystemType right) { throw null; }
-        public override string ToString() { throw null; }
-    }
-    public partial class OSDisk : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.OSDisk>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.OSDisk>
-    {
-        public OSDisk(Azure.ResourceManager.Compute.BulkActions.Models.DiskCreateOptionType createOption) { }
-        public Azure.ResourceManager.Compute.BulkActions.Models.CachingType? Caching { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.DiskCreateOptionType CreateOption { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.DiskDeleteOptionType? DeleteOption { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.DiffDiskSettings DiffDiskSettings { get { throw null; } set { } }
-        public int? DiskSizeGB { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.DiskEncryptionSettings EncryptionSettings { get { throw null; } set { } }
-        public string ImageUri { get { throw null; } set { } }
-        public bool? IsWriteAcceleratorEnabled { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.ManagedDiskParametersContent ManagedDisk { get { throw null; } set { } }
-        public string Name { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.OperatingSystemType? OSType { get { throw null; } set { } }
-        public string VhdUri { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.OSDisk JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.OSDisk PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Compute.BulkActions.Models.OSDisk System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.OSDisk>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.OSDisk>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Compute.BulkActions.Models.OSDisk System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.OSDisk>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.OSDisk>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.OSDisk>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    public partial class OSImageNotificationProfile : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.OSImageNotificationProfile>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.OSImageNotificationProfile>
-    {
-        public OSImageNotificationProfile() { }
-        public bool? Enable { get { throw null; } set { } }
-        public string NotBeforeTimeout { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.OSImageNotificationProfile JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.OSImageNotificationProfile PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Compute.BulkActions.Models.OSImageNotificationProfile System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.OSImageNotificationProfile>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.OSImageNotificationProfile>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Compute.BulkActions.Models.OSImageNotificationProfile System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.OSImageNotificationProfile>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.OSImageNotificationProfile>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.OSImageNotificationProfile>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
     public partial class OSProfile : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.OSProfile>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.OSProfile>
     {
         public OSProfile() { }
@@ -1723,9 +1575,8 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         public string ComputerName { get { throw null; } set { } }
         public string CustomData { get { throw null; } set { } }
         public bool? DoesRequireGuestProvisionSignal { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.LinuxConfiguration LinuxConfiguration { get { throw null; } set { } }
-        public System.Collections.Generic.IList<Azure.ResourceManager.Compute.BulkActions.Models.VaultSecretGroup> Secrets { get { throw null; } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.WindowsConfiguration WindowsConfiguration { get { throw null; } set { } }
+        public Azure.ResourceManager.Compute.BulkActions.Models.BulkActionLinuxConfiguration LinuxConfiguration { get { throw null; } set { } }
+        public Azure.ResourceManager.Compute.BulkActions.Models.BulkActionWindowsConfiguration WindowsConfiguration { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.Compute.BulkActions.Models.OSProfile JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.Compute.BulkActions.Models.OSProfile PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -1736,181 +1587,9 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.OSProfile>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.OSProfile>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
-    public partial class PatchSettings : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.PatchSettings>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.PatchSettings>
-    {
-        public PatchSettings() { }
-        public Azure.ResourceManager.Compute.BulkActions.Models.WindowsPatchAssessmentMode? AssessmentMode { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.WindowsVMGuestPatchAutomaticByPlatformSettings AutomaticByPlatformSettings { get { throw null; } set { } }
-        public bool? EnableHotpatching { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.WindowsVMGuestPatchMode? PatchMode { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.PatchSettings JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.PatchSettings PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Compute.BulkActions.Models.PatchSettings System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.PatchSettings>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.PatchSettings>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Compute.BulkActions.Models.PatchSettings System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.PatchSettings>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.PatchSettings>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.PatchSettings>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct PriorityType : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.PriorityType>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public PriorityType(string value) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.PriorityType Regular { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.PriorityType Spot { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.PriorityType other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.PriorityType left, Azure.ResourceManager.Compute.BulkActions.Models.PriorityType right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.PriorityType (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.PriorityType? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.PriorityType left, Azure.ResourceManager.Compute.BulkActions.Models.PriorityType right) { throw null; }
-        public override string ToString() { throw null; }
-    }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct ProtocolType : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.ProtocolType>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public ProtocolType(string value) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.ProtocolType Http { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.ProtocolType Https { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.ProtocolType other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.ProtocolType left, Azure.ResourceManager.Compute.BulkActions.Models.ProtocolType right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.ProtocolType (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.ProtocolType? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.ProtocolType left, Azure.ResourceManager.Compute.BulkActions.Models.ProtocolType right) { throw null; }
-        public override string ToString() { throw null; }
-    }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct ProxyAgentMode : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.ProxyAgentMode>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public ProxyAgentMode(string value) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.ProxyAgentMode Audit { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.ProxyAgentMode Enforce { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.ProxyAgentMode other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.ProxyAgentMode left, Azure.ResourceManager.Compute.BulkActions.Models.ProxyAgentMode right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.ProxyAgentMode (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.ProxyAgentMode? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.ProxyAgentMode left, Azure.ResourceManager.Compute.BulkActions.Models.ProxyAgentMode right) { throw null; }
-        public override string ToString() { throw null; }
-    }
-    public partial class ProxyAgentSettings : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.ProxyAgentSettings>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.ProxyAgentSettings>
-    {
-        public ProxyAgentSettings() { }
-        public bool? Enabled { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.HostEndpointSettings Imds { get { throw null; } set { } }
-        public int? KeyIncarnationId { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.ProxyAgentMode? Mode { get { throw null; } set { } }
-        public bool? ShouldAddProxyAgentExtension { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.HostEndpointSettings WireServer { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.ProxyAgentSettings JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.ProxyAgentSettings PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Compute.BulkActions.Models.ProxyAgentSettings System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.ProxyAgentSettings>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.ProxyAgentSettings>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Compute.BulkActions.Models.ProxyAgentSettings System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.ProxyAgentSettings>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.ProxyAgentSettings>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.ProxyAgentSettings>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    public partial class PublicIPAddressSku : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAddressSku>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAddressSku>
-    {
-        public PublicIPAddressSku() { }
-        public Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAddressSkuName? Name { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAddressSkuTier? Tier { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAddressSku JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAddressSku PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAddressSku System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAddressSku>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAddressSku>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAddressSku System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAddressSku>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAddressSku>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAddressSku>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct PublicIPAddressSkuName : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAddressSkuName>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public PublicIPAddressSkuName(string value) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAddressSkuName Basic { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAddressSkuName Standard { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAddressSkuName other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAddressSkuName left, Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAddressSkuName right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAddressSkuName (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAddressSkuName? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAddressSkuName left, Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAddressSkuName right) { throw null; }
-        public override string ToString() { throw null; }
-    }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct PublicIPAddressSkuTier : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAddressSkuTier>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public PublicIPAddressSkuTier(string value) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAddressSkuTier Global { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAddressSkuTier Regional { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAddressSkuTier other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAddressSkuTier left, Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAddressSkuTier right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAddressSkuTier (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAddressSkuTier? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAddressSkuTier left, Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAddressSkuTier right) { throw null; }
-        public override string ToString() { throw null; }
-    }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct PublicIPAllocationMethod : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAllocationMethod>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public PublicIPAllocationMethod(string value) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAllocationMethod Dynamic { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAllocationMethod Static { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAllocationMethod other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAllocationMethod left, Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAllocationMethod right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAllocationMethod (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAllocationMethod? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAllocationMethod left, Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAllocationMethod right) { throw null; }
-        public override string ToString() { throw null; }
-    }
-    public partial class ScheduledEventsPolicy : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.ScheduledEventsPolicy>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.ScheduledEventsPolicy>
-    {
-        public ScheduledEventsPolicy() { }
-        public bool? IsAllInstancesDownAutomaticallyApproved { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.EventGridAndResourceGraph ScheduledEventsAdditionalPublishingTargetsEventGridAndResourceGraph { get { throw null; } set { } }
-        public bool? UserInitiatedRebootAutomaticallyApprove { get { throw null; } set { } }
-        public bool? UserInitiatedRedeployAutomaticallyApprove { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.ScheduledEventsPolicy JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.ScheduledEventsPolicy PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Compute.BulkActions.Models.ScheduledEventsPolicy System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.ScheduledEventsPolicy>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.ScheduledEventsPolicy>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Compute.BulkActions.Models.ScheduledEventsPolicy System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.ScheduledEventsPolicy>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.ScheduledEventsPolicy>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.ScheduledEventsPolicy>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
     public partial class ScheduledEventsProfile : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.ScheduledEventsProfile>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.ScheduledEventsProfile>
     {
         public ScheduledEventsProfile() { }
-        public Azure.ResourceManager.Compute.BulkActions.Models.OSImageNotificationProfile OSImageNotificationProfile { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.TerminateNotificationProfile TerminateNotificationProfile { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.Compute.BulkActions.Models.ScheduledEventsProfile JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.Compute.BulkActions.Models.ScheduledEventsProfile PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -1921,90 +1600,18 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.ScheduledEventsProfile>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.ScheduledEventsProfile>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct SecurityEncryptionType : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.SecurityEncryptionType>
+    public partial class SshConfiguration : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.SshConfiguration>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.SshConfiguration>
     {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public SecurityEncryptionType(string value) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.SecurityEncryptionType DiskWithVMGuestState { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.SecurityEncryptionType NonPersistedTpm { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.SecurityEncryptionType VMGuestStateOnly { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.SecurityEncryptionType other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.SecurityEncryptionType left, Azure.ResourceManager.Compute.BulkActions.Models.SecurityEncryptionType right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.SecurityEncryptionType (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.SecurityEncryptionType? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.SecurityEncryptionType left, Azure.ResourceManager.Compute.BulkActions.Models.SecurityEncryptionType right) { throw null; }
-        public override string ToString() { throw null; }
-    }
-    public partial class SecurityProfile : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.SecurityProfile>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.SecurityProfile>
-    {
-        public SecurityProfile() { }
-        public bool? IsEncryptionAtHost { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.ProxyAgentSettings ProxyAgentSettings { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.SecurityType? SecurityType { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.UefiSettings UefiSettings { get { throw null; } set { } }
-        public string UserAssignedIdentityResourceId { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.SecurityProfile JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        public SshConfiguration() { }
+        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.SshConfiguration JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.SecurityProfile PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.SshConfiguration PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Compute.BulkActions.Models.SecurityProfile System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.SecurityProfile>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.SecurityProfile>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Compute.BulkActions.Models.SecurityProfile System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.SecurityProfile>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.SecurityProfile>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.SecurityProfile>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct SecurityType : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.SecurityType>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public SecurityType(string value) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.SecurityType ConfidentialVM { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.SecurityType TrustedLaunch { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.SecurityType other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.SecurityType left, Azure.ResourceManager.Compute.BulkActions.Models.SecurityType right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.SecurityType (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.SecurityType? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.SecurityType left, Azure.ResourceManager.Compute.BulkActions.Models.SecurityType right) { throw null; }
-        public override string ToString() { throw null; }
-    }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct SettingName : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.SettingName>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public SettingName(string value) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.SettingName AutoLogon { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.SettingName FirstLogonCommands { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.SettingName other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.SettingName left, Azure.ResourceManager.Compute.BulkActions.Models.SettingName right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.SettingName (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.SettingName? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.SettingName left, Azure.ResourceManager.Compute.BulkActions.Models.SettingName right) { throw null; }
-        public override string ToString() { throw null; }
-    }
-    public partial class SshPublicKey : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.SshPublicKey>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.SshPublicKey>
-    {
-        public SshPublicKey() { }
-        public string KeyData { get { throw null; } set { } }
-        public string Path { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.SshPublicKey JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.SshPublicKey PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Compute.BulkActions.Models.SshPublicKey System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.SshPublicKey>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.SshPublicKey>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Compute.BulkActions.Models.SshPublicKey System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.SshPublicKey>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.SshPublicKey>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.SshPublicKey>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.Compute.BulkActions.Models.SshConfiguration System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.SshConfiguration>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.SshConfiguration>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.Compute.BulkActions.Models.SshConfiguration System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.SshConfiguration>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.SshConfiguration>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.SshConfiguration>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     public partial class StartResourceOperationResult : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.StartResourceOperationResult>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.StartResourceOperationResult>
     {
@@ -2023,90 +1630,6 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.StartResourceOperationResult>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.StartResourceOperationResult>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct StorageAccountType : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.StorageAccountType>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public StorageAccountType(string value) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.StorageAccountType PremiumLrs { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.StorageAccountType PremiumV2Lrs { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.StorageAccountType PremiumZrs { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.StorageAccountType StandardLrs { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.StorageAccountType StandardSsdLrs { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.StorageAccountType StandardSsdZrs { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.StorageAccountType UltraSsdLrs { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.StorageAccountType other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.StorageAccountType left, Azure.ResourceManager.Compute.BulkActions.Models.StorageAccountType right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.StorageAccountType (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.StorageAccountType? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.StorageAccountType left, Azure.ResourceManager.Compute.BulkActions.Models.StorageAccountType right) { throw null; }
-        public override string ToString() { throw null; }
-    }
-    public partial class StorageProfile : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.StorageProfile>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.StorageProfile>
-    {
-        public StorageProfile() { }
-        public System.Collections.Generic.IList<Azure.ResourceManager.Compute.BulkActions.Models.DataDisk> DataDisks { get { throw null; } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.DiskControllerType? DiskControllerType { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.ImageReference ImageReference { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.OSDisk OSDisk { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.StorageProfile JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.StorageProfile PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Compute.BulkActions.Models.StorageProfile System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.StorageProfile>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.StorageProfile>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Compute.BulkActions.Models.StorageProfile System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.StorageProfile>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.StorageProfile>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.StorageProfile>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    public partial class TerminateNotificationProfile : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.TerminateNotificationProfile>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.TerminateNotificationProfile>
-    {
-        public TerminateNotificationProfile() { }
-        public bool? Enable { get { throw null; } set { } }
-        public string NotBeforeTimeout { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.TerminateNotificationProfile JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.TerminateNotificationProfile PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Compute.BulkActions.Models.TerminateNotificationProfile System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.TerminateNotificationProfile>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.TerminateNotificationProfile>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Compute.BulkActions.Models.TerminateNotificationProfile System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.TerminateNotificationProfile>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.TerminateNotificationProfile>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.TerminateNotificationProfile>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    public partial class UefiSettings : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.UefiSettings>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.UefiSettings>
-    {
-        public UefiSettings() { }
-        public bool? IsSecureBootEnabled { get { throw null; } set { } }
-        public bool? IsVirtualTpmEnabled { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.UefiSettings JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.UefiSettings PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Compute.BulkActions.Models.UefiSettings System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.UefiSettings>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.UefiSettings>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Compute.BulkActions.Models.UefiSettings System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.UefiSettings>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.UefiSettings>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.UefiSettings>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    public partial class UserAssignedIdentitiesValue : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.UserAssignedIdentitiesValue>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.UserAssignedIdentitiesValue>
-    {
-        public UserAssignedIdentitiesValue() { }
-        public string ClientId { get { throw null; } }
-        public string PrincipalId { get { throw null; } }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.UserAssignedIdentitiesValue JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.UserAssignedIdentitiesValue PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Compute.BulkActions.Models.UserAssignedIdentitiesValue System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.UserAssignedIdentitiesValue>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.UserAssignedIdentitiesValue>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Compute.BulkActions.Models.UserAssignedIdentitiesValue System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.UserAssignedIdentitiesValue>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.UserAssignedIdentitiesValue>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.UserAssignedIdentitiesValue>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
     public partial class UserRequestResources : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.UserRequestResources>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.UserRequestResources>
     {
         public UserRequestResources(System.Collections.Generic.IEnumerable<Azure.Core.ResourceIdentifier> ids) { }
@@ -2120,53 +1643,6 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         Azure.ResourceManager.Compute.BulkActions.Models.UserRequestResources System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.UserRequestResources>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.UserRequestResources>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.UserRequestResources>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    public partial class VaultCertificate : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.VaultCertificate>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VaultCertificate>
-    {
-        public VaultCertificate() { }
-        public string CertificateStore { get { throw null; } set { } }
-        public string CertificateUri { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.VaultCertificate JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.VaultCertificate PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Compute.BulkActions.Models.VaultCertificate System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.VaultCertificate>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.VaultCertificate>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Compute.BulkActions.Models.VaultCertificate System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VaultCertificate>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VaultCertificate>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VaultCertificate>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    public partial class VaultSecretGroup : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.VaultSecretGroup>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VaultSecretGroup>
-    {
-        public VaultSecretGroup() { }
-        public string SourceVaultId { get { throw null; } set { } }
-        public System.Collections.Generic.IList<Azure.ResourceManager.Compute.BulkActions.Models.VaultCertificate> VaultCertificates { get { throw null; } }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.VaultSecretGroup JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.VaultSecretGroup PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Compute.BulkActions.Models.VaultSecretGroup System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.VaultSecretGroup>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.VaultSecretGroup>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Compute.BulkActions.Models.VaultSecretGroup System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VaultSecretGroup>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VaultSecretGroup>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VaultSecretGroup>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    public partial class VirtualMachineIdentity : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineIdentity>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineIdentity>
-    {
-        public VirtualMachineIdentity() { }
-        public string PrincipalId { get { throw null; } }
-        public string TenantId { get { throw null; } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkActionsIdentityType? Type { get { throw null; } set { } }
-        public System.Collections.Generic.IDictionary<string, Azure.ResourceManager.Compute.BulkActions.Models.UserAssignedIdentitiesValue> UserAssignedIdentities { get { throw null; } }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineIdentity JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineIdentity PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineIdentity System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineIdentity>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineIdentity>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineIdentity System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineIdentity>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineIdentity>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineIdentity>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     public partial class VirtualMachineInfo : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineInfo>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineInfo>
     {
@@ -2184,52 +1660,18 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineInfo>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineInfo>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
-    public partial class VirtualMachineIPTag : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineIPTag>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineIPTag>
-    {
-        public VirtualMachineIPTag() { }
-        public string IPTagType { get { throw null; } set { } }
-        public string Tag { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineIPTag JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineIPTag PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineIPTag System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineIPTag>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineIPTag>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineIPTag System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineIPTag>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineIPTag>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineIPTag>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    public partial class VirtualMachineNetworkInterfaceConfiguration : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceConfiguration>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceConfiguration>
-    {
-        public VirtualMachineNetworkInterfaceConfiguration(string name) { }
-        public string Name { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceConfigurationProperties Properties { get { throw null; } set { } }
-        public System.Collections.Generic.IDictionary<string, string> Tags { get { throw null; } }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceConfiguration JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceConfiguration PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceConfiguration System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceConfiguration>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceConfiguration>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceConfiguration System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceConfiguration>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceConfiguration>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceConfiguration>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
     public partial class VirtualMachineNetworkInterfaceConfigurationProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceConfigurationProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceConfigurationProperties>
     {
-        public VirtualMachineNetworkInterfaceConfigurationProperties(System.Collections.Generic.IEnumerable<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceIPConfiguration> ipConfigurations) { }
-        public Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceAuxiliaryMode? AuxiliaryMode { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.NetworkInterfaceAuxiliarySku? AuxiliarySku { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.DeleteConfig? DeleteOption { get { throw null; } set { } }
+        public VirtualMachineNetworkInterfaceConfigurationProperties(System.Collections.Generic.IEnumerable<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineNetworkInterfaceIPConfiguration> ipConfigurations) { }
         public bool? DisableTcpStateTracking { get { throw null; } set { } }
         public System.Collections.Generic.IList<string> DnsServers { get { throw null; } }
-        public string DscpConfigurationId { get { throw null; } set { } }
+        public Azure.Core.ResourceIdentifier DscpConfigurationId { get { throw null; } set { } }
         public bool? EnableAcceleratedNetworking { get { throw null; } set { } }
         public bool? EnableFpga { get { throw null; } set { } }
         public bool? EnableIPForwarding { get { throw null; } set { } }
-        public System.Collections.Generic.IList<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceIPConfiguration> IPConfigurations { get { throw null; } }
+        public System.Collections.Generic.IList<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineNetworkInterfaceIPConfiguration> IPConfigurations { get { throw null; } }
         public bool? IsPrimary { get { throw null; } set { } }
-        public string NetworkSecurityGroupId { get { throw null; } set { } }
+        public Azure.Core.ResourceIdentifier NetworkSecurityGroupId { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceConfigurationProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceConfigurationProperties PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -2240,31 +1682,15 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceConfigurationProperties>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceConfigurationProperties>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
-    public partial class VirtualMachineNetworkInterfaceIPConfiguration : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceIPConfiguration>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceIPConfiguration>
-    {
-        public VirtualMachineNetworkInterfaceIPConfiguration(string name) { }
-        public string Name { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceIPConfigurationProperties Properties { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceIPConfiguration JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceIPConfiguration PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceIPConfiguration System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceIPConfiguration>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceIPConfiguration>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceIPConfiguration System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceIPConfiguration>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceIPConfiguration>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceIPConfiguration>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
     public partial class VirtualMachineNetworkInterfaceIPConfigurationProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceIPConfigurationProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceIPConfigurationProperties>
     {
         public VirtualMachineNetworkInterfaceIPConfigurationProperties() { }
-        public System.Collections.Generic.IList<Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkActionsSubResourceInfo> ApplicationGatewayBackendAddressPools { get { throw null; } }
-        public System.Collections.Generic.IList<Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkActionsSubResourceInfo> ApplicationSecurityGroups { get { throw null; } }
+        public System.Collections.Generic.IList<Azure.ResourceManager.Resources.Models.WritableSubResource> ApplicationGatewayBackendAddressPools { get { throw null; } }
+        public System.Collections.Generic.IList<Azure.ResourceManager.Resources.Models.WritableSubResource> ApplicationSecurityGroups { get { throw null; } }
         public bool? IsPrimary { get { throw null; } set { } }
-        public System.Collections.Generic.IList<Azure.ResourceManager.Compute.BulkActions.Models.ComputeBulkActionsSubResourceInfo> LoadBalancerBackendAddressPools { get { throw null; } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.IPVersion? PrivateIPAddressVersion { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachinePublicIPAddressConfiguration PublicIPAddressConfiguration { get { throw null; } set { } }
-        public string SubnetId { get { throw null; } set { } }
+        public System.Collections.Generic.IList<Azure.ResourceManager.Resources.Models.WritableSubResource> LoadBalancerBackendAddressPools { get { throw null; } }
+        public Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachinePublicIPAddressConfiguration PublicIPAddressConfiguration { get { throw null; } set { } }
+        public Azure.Core.ResourceIdentifier SubnetId { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceIPConfigurationProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceIPConfigurationProperties PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -2275,33 +1701,12 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceIPConfigurationProperties>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineNetworkInterfaceIPConfigurationProperties>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
-    public partial class VirtualMachinePublicIPAddressConfiguration : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachinePublicIPAddressConfiguration>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachinePublicIPAddressConfiguration>
-    {
-        public VirtualMachinePublicIPAddressConfiguration(string name) { }
-        public string Name { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachinePublicIPAddressConfigurationProperties Properties { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAddressSku Sku { get { throw null; } set { } }
-        public System.Collections.Generic.IDictionary<string, string> Tags { get { throw null; } }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachinePublicIPAddressConfiguration JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachinePublicIPAddressConfiguration PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachinePublicIPAddressConfiguration System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachinePublicIPAddressConfiguration>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachinePublicIPAddressConfiguration>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachinePublicIPAddressConfiguration System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachinePublicIPAddressConfiguration>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachinePublicIPAddressConfiguration>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachinePublicIPAddressConfiguration>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
     public partial class VirtualMachinePublicIPAddressConfigurationProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachinePublicIPAddressConfigurationProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachinePublicIPAddressConfigurationProperties>
     {
         public VirtualMachinePublicIPAddressConfigurationProperties() { }
-        public Azure.ResourceManager.Compute.BulkActions.Models.DeleteConfig? DeleteOption { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachinePublicIPAddressDnsSettingsConfiguration DnsSettings { get { throw null; } set { } }
         public int? IdleTimeoutInMinutes { get { throw null; } set { } }
-        public System.Collections.Generic.IList<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachineIPTag> IPTags { get { throw null; } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.IPVersion? PublicIPAddressVersion { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.PublicIPAllocationMethod? PublicIPAllocationMethod { get { throw null; } set { } }
-        public string PublicIPPrefixId { get { throw null; } set { } }
+        public System.Collections.Generic.IList<Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsVirtualMachineIPTag> IPTags { get { throw null; } }
+        public Azure.Core.ResourceIdentifier PublicIPPrefixId { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachinePublicIPAddressConfigurationProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachinePublicIPAddressConfigurationProperties PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -2312,26 +1717,11 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachinePublicIPAddressConfigurationProperties>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachinePublicIPAddressConfigurationProperties>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
-    public partial class VirtualMachinePublicIPAddressDnsSettingsConfiguration : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachinePublicIPAddressDnsSettingsConfiguration>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachinePublicIPAddressDnsSettingsConfiguration>
-    {
-        public VirtualMachinePublicIPAddressDnsSettingsConfiguration(string domainNameLabel) { }
-        public string DomainNameLabel { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.DomainNameLabelScopeType? DomainNameLabelScope { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachinePublicIPAddressDnsSettingsConfiguration JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachinePublicIPAddressDnsSettingsConfiguration PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachinePublicIPAddressDnsSettingsConfiguration System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachinePublicIPAddressDnsSettingsConfiguration>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachinePublicIPAddressDnsSettingsConfiguration>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachinePublicIPAddressDnsSettingsConfiguration System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachinePublicIPAddressDnsSettingsConfiguration>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachinePublicIPAddressDnsSettingsConfiguration>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VirtualMachinePublicIPAddressDnsSettingsConfiguration>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
     public partial class VMDiskSecurityProfile : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.VMDiskSecurityProfile>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VMDiskSecurityProfile>
     {
         public VMDiskSecurityProfile() { }
-        public string DiskEncryptionSetId { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.SecurityEncryptionType? SecurityEncryptionType { get { throw null; } set { } }
+        public Azure.Core.ResourceIdentifier DiskEncryptionSetId { get { throw null; } set { } }
+        public Azure.ResourceManager.Compute.BulkActions.Models.BulkActionsSecurityEncryptionType? SecurityEncryptionType { get { throw null; } set { } }
         protected virtual Azure.ResourceManager.Compute.BulkActions.Models.VMDiskSecurityProfile JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.Compute.BulkActions.Models.VMDiskSecurityProfile PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -2341,159 +1731,5 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         Azure.ResourceManager.Compute.BulkActions.Models.VMDiskSecurityProfile System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VMDiskSecurityProfile>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VMDiskSecurityProfile>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VMDiskSecurityProfile>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    public partial class VMGalleryApplication : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.VMGalleryApplication>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VMGalleryApplication>
-    {
-        public VMGalleryApplication(string packageReferenceId) { }
-        public string ConfigurationReference { get { throw null; } set { } }
-        public bool? EnableAutomaticUpgrade { get { throw null; } set { } }
-        public bool? IsTreatFailureAsDeploymentFailure { get { throw null; } set { } }
-        public int? Order { get { throw null; } set { } }
-        public string PackageReferenceId { get { throw null; } set { } }
-        public string Tags { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.VMGalleryApplication JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.VMGalleryApplication PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Compute.BulkActions.Models.VMGalleryApplication System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.VMGalleryApplication>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.VMGalleryApplication>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Compute.BulkActions.Models.VMGalleryApplication System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VMGalleryApplication>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VMGalleryApplication>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VMGalleryApplication>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    public partial class VmSizeProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.VmSizeProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VmSizeProperties>
-    {
-        public VmSizeProperties() { }
-        public int? VCpusAvailable { get { throw null; } set { } }
-        public int? VCpusPerCore { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.VmSizeProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.VmSizeProperties PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Compute.BulkActions.Models.VmSizeProperties System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.VmSizeProperties>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.VmSizeProperties>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Compute.BulkActions.Models.VmSizeProperties System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VmSizeProperties>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VmSizeProperties>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.VmSizeProperties>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    public partial class WindowsConfiguration : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.WindowsConfiguration>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.WindowsConfiguration>
-    {
-        public WindowsConfiguration() { }
-        public System.Collections.Generic.IList<Azure.ResourceManager.Compute.BulkActions.Models.AdditionalUnattendContent> AdditionalUnattendContent { get { throw null; } }
-        public bool? EnableAutomaticUpdates { get { throw null; } set { } }
-        public bool? IsProvisionVMAgent { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.PatchSettings PatchSettings { get { throw null; } set { } }
-        public string TimeZone { get { throw null; } set { } }
-        public System.Collections.Generic.IList<Azure.ResourceManager.Compute.BulkActions.Models.WinRMListener> WinRMListeners { get { throw null; } }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.WindowsConfiguration JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.WindowsConfiguration PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Compute.BulkActions.Models.WindowsConfiguration System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.WindowsConfiguration>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.WindowsConfiguration>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Compute.BulkActions.Models.WindowsConfiguration System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.WindowsConfiguration>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.WindowsConfiguration>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.WindowsConfiguration>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct WindowsPatchAssessmentMode : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.WindowsPatchAssessmentMode>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public WindowsPatchAssessmentMode(string value) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.WindowsPatchAssessmentMode AutomaticByPlatform { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.WindowsPatchAssessmentMode ImageDefault { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.WindowsPatchAssessmentMode other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.WindowsPatchAssessmentMode left, Azure.ResourceManager.Compute.BulkActions.Models.WindowsPatchAssessmentMode right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.WindowsPatchAssessmentMode (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.WindowsPatchAssessmentMode? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.WindowsPatchAssessmentMode left, Azure.ResourceManager.Compute.BulkActions.Models.WindowsPatchAssessmentMode right) { throw null; }
-        public override string ToString() { throw null; }
-    }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct WindowsVMGuestPatchAutomaticByPlatformRebootSetting : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.WindowsVMGuestPatchAutomaticByPlatformRebootSetting>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public WindowsVMGuestPatchAutomaticByPlatformRebootSetting(string value) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.WindowsVMGuestPatchAutomaticByPlatformRebootSetting Always { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.WindowsVMGuestPatchAutomaticByPlatformRebootSetting IfRequired { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.WindowsVMGuestPatchAutomaticByPlatformRebootSetting Never { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.WindowsVMGuestPatchAutomaticByPlatformRebootSetting Unknown { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.WindowsVMGuestPatchAutomaticByPlatformRebootSetting other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.WindowsVMGuestPatchAutomaticByPlatformRebootSetting left, Azure.ResourceManager.Compute.BulkActions.Models.WindowsVMGuestPatchAutomaticByPlatformRebootSetting right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.WindowsVMGuestPatchAutomaticByPlatformRebootSetting (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.WindowsVMGuestPatchAutomaticByPlatformRebootSetting? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.WindowsVMGuestPatchAutomaticByPlatformRebootSetting left, Azure.ResourceManager.Compute.BulkActions.Models.WindowsVMGuestPatchAutomaticByPlatformRebootSetting right) { throw null; }
-        public override string ToString() { throw null; }
-    }
-    public partial class WindowsVMGuestPatchAutomaticByPlatformSettings : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.WindowsVMGuestPatchAutomaticByPlatformSettings>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.WindowsVMGuestPatchAutomaticByPlatformSettings>
-    {
-        public WindowsVMGuestPatchAutomaticByPlatformSettings() { }
-        public Azure.ResourceManager.Compute.BulkActions.Models.WindowsVMGuestPatchAutomaticByPlatformRebootSetting? RebootSetting { get { throw null; } set { } }
-        public bool? ShouldBypassPlatformSafetyChecksOnUserSchedule { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.WindowsVMGuestPatchAutomaticByPlatformSettings JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.WindowsVMGuestPatchAutomaticByPlatformSettings PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Compute.BulkActions.Models.WindowsVMGuestPatchAutomaticByPlatformSettings System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.WindowsVMGuestPatchAutomaticByPlatformSettings>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.WindowsVMGuestPatchAutomaticByPlatformSettings>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Compute.BulkActions.Models.WindowsVMGuestPatchAutomaticByPlatformSettings System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.WindowsVMGuestPatchAutomaticByPlatformSettings>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.WindowsVMGuestPatchAutomaticByPlatformSettings>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.WindowsVMGuestPatchAutomaticByPlatformSettings>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct WindowsVMGuestPatchMode : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.WindowsVMGuestPatchMode>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public WindowsVMGuestPatchMode(string value) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.WindowsVMGuestPatchMode AutomaticByOS { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.WindowsVMGuestPatchMode AutomaticByPlatform { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.WindowsVMGuestPatchMode Manual { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.WindowsVMGuestPatchMode other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.WindowsVMGuestPatchMode left, Azure.ResourceManager.Compute.BulkActions.Models.WindowsVMGuestPatchMode right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.WindowsVMGuestPatchMode (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.WindowsVMGuestPatchMode? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.WindowsVMGuestPatchMode left, Azure.ResourceManager.Compute.BulkActions.Models.WindowsVMGuestPatchMode right) { throw null; }
-        public override string ToString() { throw null; }
-    }
-    public partial class WinRMListener : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.WinRMListener>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.WinRMListener>
-    {
-        public WinRMListener() { }
-        public string CertificateUri { get { throw null; } set { } }
-        public Azure.ResourceManager.Compute.BulkActions.Models.ProtocolType? Protocol { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.WinRMListener JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Compute.BulkActions.Models.WinRMListener PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Compute.BulkActions.Models.WinRMListener System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.WinRMListener>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Compute.BulkActions.Models.WinRMListener>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Compute.BulkActions.Models.WinRMListener System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.WinRMListener>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.WinRMListener>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Compute.BulkActions.Models.WinRMListener>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
-    public readonly partial struct ZonePlacementPolicyType : System.IEquatable<Azure.ResourceManager.Compute.BulkActions.Models.ZonePlacementPolicyType>
-    {
-        private readonly object _dummy;
-        private readonly int _dummyPrimitive;
-        public ZonePlacementPolicyType(string value) { throw null; }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.ZonePlacementPolicyType Any { get { throw null; } }
-        public static Azure.ResourceManager.Compute.BulkActions.Models.ZonePlacementPolicyType Auto { get { throw null; } }
-        public bool Equals(Azure.ResourceManager.Compute.BulkActions.Models.ZonePlacementPolicyType other) { throw null; }
-        public override bool Equals(object obj) { throw null; }
-        public override int GetHashCode() { throw null; }
-        public static bool operator ==(Azure.ResourceManager.Compute.BulkActions.Models.ZonePlacementPolicyType left, Azure.ResourceManager.Compute.BulkActions.Models.ZonePlacementPolicyType right) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.ZonePlacementPolicyType (string value) { throw null; }
-        public static implicit operator Azure.ResourceManager.Compute.BulkActions.Models.ZonePlacementPolicyType? (string value) { throw null; }
-        public static bool operator !=(Azure.ResourceManager.Compute.BulkActions.Models.ZonePlacementPolicyType left, Azure.ResourceManager.Compute.BulkActions.Models.ZonePlacementPolicyType right) { throw null; }
-        public override string ToString() { throw null; }
     }
 }

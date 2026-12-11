@@ -7,7 +7,9 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Core;
 using Azure.ResourceManager.Compute.BulkActions;
+using Azure.ResourceManager.Resources.Models;
 
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
@@ -20,26 +22,24 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <summary> Initializes a new instance of <see cref="VirtualMachineNetworkInterfaceIPConfigurationProperties"/>. </summary>
         public VirtualMachineNetworkInterfaceIPConfigurationProperties()
         {
-            ApplicationSecurityGroups = new ChangeTrackingList<ComputeBulkActionsSubResourceInfo>();
-            ApplicationGatewayBackendAddressPools = new ChangeTrackingList<ComputeBulkActionsSubResourceInfo>();
-            LoadBalancerBackendAddressPools = new ChangeTrackingList<ComputeBulkActionsSubResourceInfo>();
+            ApplicationSecurityGroups = new ChangeTrackingList<WritableSubResource>();
+            ApplicationGatewayBackendAddressPools = new ChangeTrackingList<WritableSubResource>();
+            LoadBalancerBackendAddressPools = new ChangeTrackingList<WritableSubResource>();
         }
 
         /// <summary> Initializes a new instance of <see cref="VirtualMachineNetworkInterfaceIPConfigurationProperties"/>. </summary>
         /// <param name="subnet"> Specifies the identifier of the subnet. </param>
         /// <param name="isPrimary"> Specifies the primary network interface in case the virtual machine has more than 1 network interface. </param>
         /// <param name="publicIPAddressConfiguration"> The publicIPAddressConfiguration. </param>
-        /// <param name="privateIPAddressVersion"> Available from Api-Version 2017-03-30 onwards, it represents whether the specific ipconfiguration is IPv4 or IPv6. Default is taken as IPv4.  Possible values are: 'IPv4' and 'IPv6'. </param>
         /// <param name="applicationSecurityGroups"> Specifies an array of references to application security group. </param>
         /// <param name="applicationGatewayBackendAddressPools"> Specifies an array of references to backend address pools of application gateways. A virtual machine can reference backend address pools of multiple application gateways. Multiple virtual machines cannot use the same application gateway. </param>
         /// <param name="loadBalancerBackendAddressPools"> Specifies an array of references to backend address pools of load balancers. A virtual machine can reference backend address pools of one public and one internal load balancer. [Multiple virtual machines cannot use the same basic sku load balancer]. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal VirtualMachineNetworkInterfaceIPConfigurationProperties(ComputeBulkActionsSubResourceInfo subnet, bool? isPrimary, VirtualMachinePublicIPAddressConfiguration publicIPAddressConfiguration, IPVersion? privateIPAddressVersion, IList<ComputeBulkActionsSubResourceInfo> applicationSecurityGroups, IList<ComputeBulkActionsSubResourceInfo> applicationGatewayBackendAddressPools, IList<ComputeBulkActionsSubResourceInfo> loadBalancerBackendAddressPools, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal VirtualMachineNetworkInterfaceIPConfigurationProperties(ComputeBulkActionsSubResourceInfo subnet, bool? isPrimary, BulkActionsVirtualMachinePublicIPAddressConfiguration publicIPAddressConfiguration, IList<WritableSubResource> applicationSecurityGroups, IList<WritableSubResource> applicationGatewayBackendAddressPools, IList<WritableSubResource> loadBalancerBackendAddressPools, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Subnet = subnet;
             IsPrimary = isPrimary;
             PublicIPAddressConfiguration = publicIPAddressConfiguration;
-            PrivateIPAddressVersion = privateIPAddressVersion;
             ApplicationSecurityGroups = applicationSecurityGroups;
             ApplicationGatewayBackendAddressPools = applicationGatewayBackendAddressPools;
             LoadBalancerBackendAddressPools = loadBalancerBackendAddressPools;
@@ -53,22 +53,19 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         public bool? IsPrimary { get; set; }
 
         /// <summary> The publicIPAddressConfiguration. </summary>
-        public VirtualMachinePublicIPAddressConfiguration PublicIPAddressConfiguration { get; set; }
-
-        /// <summary> Available from Api-Version 2017-03-30 onwards, it represents whether the specific ipconfiguration is IPv4 or IPv6. Default is taken as IPv4.  Possible values are: 'IPv4' and 'IPv6'. </summary>
-        public IPVersion? PrivateIPAddressVersion { get; set; }
+        public BulkActionsVirtualMachinePublicIPAddressConfiguration PublicIPAddressConfiguration { get; set; }
 
         /// <summary> Specifies an array of references to application security group. </summary>
-        public IList<ComputeBulkActionsSubResourceInfo> ApplicationSecurityGroups { get; }
+        public IList<WritableSubResource> ApplicationSecurityGroups { get; }
 
         /// <summary> Specifies an array of references to backend address pools of application gateways. A virtual machine can reference backend address pools of multiple application gateways. Multiple virtual machines cannot use the same application gateway. </summary>
-        public IList<ComputeBulkActionsSubResourceInfo> ApplicationGatewayBackendAddressPools { get; }
+        public IList<WritableSubResource> ApplicationGatewayBackendAddressPools { get; }
 
         /// <summary> Specifies an array of references to backend address pools of load balancers. A virtual machine can reference backend address pools of one public and one internal load balancer. [Multiple virtual machines cannot use the same basic sku load balancer]. </summary>
-        public IList<ComputeBulkActionsSubResourceInfo> LoadBalancerBackendAddressPools { get; }
+        public IList<WritableSubResource> LoadBalancerBackendAddressPools { get; }
 
         /// <summary> The Azure resource ID. </summary>
-        public string SubnetId
+        public ResourceIdentifier SubnetId
         {
             get
             {

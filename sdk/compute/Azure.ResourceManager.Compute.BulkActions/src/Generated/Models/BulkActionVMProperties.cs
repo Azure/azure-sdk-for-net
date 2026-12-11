@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Core;
 using Azure.ResourceManager.Compute.BulkActions;
 
 namespace Azure.ResourceManager.Compute.BulkActions.Models
@@ -24,9 +25,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="BulkActionVMProperties"/>. </summary>
-        /// <param name="scheduledEventsPolicy"> Specifies Redeploy, Reboot and ScheduledEventsAdditionalPublishingTargets Scheduled Event related configurations for the virtual machine. </param>
         /// <param name="storageProfile"> Specifies the storage settings for the virtual machine disks. </param>
-        /// <param name="hardwareProfile"> Specifies the hardware profile for the virtual machine. </param>
         /// <param name="additionalCapabilities"> Specifies additional capabilities enabled or disabled on the virtual machine. </param>
         /// <param name="osProfile"> Specifies the operating system settings used while creating the virtual machine. Some of the settings cannot be changed once VM is provisioned. </param>
         /// <param name="networkProfile"> Specifies the network interfaces of the virtual machine. </param>
@@ -43,11 +42,9 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <param name="billingProfile"> Specifies the billing related details of the Azure Spot virtual machines. Mirrors the billingProfile property on Microsoft.Compute/virtualMachines. Only applies when priority is Spot. </param>
         /// <param name="evictionPolicy"> Specifies the eviction policy for the Azure Spot virtual machines. Both Deallocate and Delete are supported. Mirrors the evictionPolicy property on Microsoft.Compute/virtualMachines. Only applies when priority is Spot. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal BulkActionVMProperties(ScheduledEventsPolicy scheduledEventsPolicy, StorageProfile storageProfile, HardwareProfile hardwareProfile, AdditionalCapabilities additionalCapabilities, OSProfile osProfile, NetworkProfile networkProfile, SecurityProfile securityProfile, DiagnosticsProfile diagnosticsProfile, string licenseType, string extensionsTimeBudget, ScheduledEventsProfile scheduledEventsProfile, string userData, CapacityReservationProfile capacityReservation, ApplicationProfile applicationProfile, IList<BulkActionVMExtension> vmExtensions, PriorityType? priority, BillingProfile billingProfile, EvictionPolicy? evictionPolicy, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal BulkActionVMProperties(BulkActionsVirtualMachineStorageProfile storageProfile, BulkActionsAdditionalCapabilities additionalCapabilities, OSProfile osProfile, NetworkProfile networkProfile, BulkActionSecurityProfile securityProfile, DiagnosticsProfile diagnosticsProfile, string licenseType, string extensionsTimeBudget, ScheduledEventsProfile scheduledEventsProfile, string userData, CapacityReservationProfile capacityReservation, ApplicationProfile applicationProfile, IList<BulkActionVMExtension> vmExtensions, BulkActionsVirtualMachinePriorityType? priority, BillingProfile billingProfile, EvictionPolicy? evictionPolicy, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            ScheduledEventsPolicy = scheduledEventsPolicy;
             StorageProfile = storageProfile;
-            HardwareProfile = hardwareProfile;
             AdditionalCapabilities = additionalCapabilities;
             OSProfile = osProfile;
             NetworkProfile = networkProfile;
@@ -66,17 +63,11 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Specifies Redeploy, Reboot and ScheduledEventsAdditionalPublishingTargets Scheduled Event related configurations for the virtual machine. </summary>
-        public ScheduledEventsPolicy ScheduledEventsPolicy { get; set; }
-
         /// <summary> Specifies the storage settings for the virtual machine disks. </summary>
-        public StorageProfile StorageProfile { get; set; }
-
-        /// <summary> Specifies the hardware profile for the virtual machine. </summary>
-        public HardwareProfile HardwareProfile { get; set; }
+        public BulkActionsVirtualMachineStorageProfile StorageProfile { get; set; }
 
         /// <summary> Specifies additional capabilities enabled or disabled on the virtual machine. </summary>
-        public AdditionalCapabilities AdditionalCapabilities { get; set; }
+        public BulkActionsAdditionalCapabilities AdditionalCapabilities { get; set; }
 
         /// <summary> Specifies the operating system settings used while creating the virtual machine. Some of the settings cannot be changed once VM is provisioned. </summary>
         public OSProfile OSProfile { get; set; }
@@ -85,10 +76,10 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         public NetworkProfile NetworkProfile { get; set; }
 
         /// <summary> Specifies the Security related profile settings for the virtual machine. </summary>
-        public SecurityProfile SecurityProfile { get; set; }
+        public BulkActionSecurityProfile SecurityProfile { get; set; }
 
         /// <summary> Specifies the boot diagnostic settings state. Minimum compute api-version: 2015-06-15. </summary>
-        internal DiagnosticsProfile DiagnosticsProfile { get; set; }
+        public DiagnosticsProfile DiagnosticsProfile { get; set; }
 
         /// <summary> Specifies that the image or disk that is being used was licensed on-premises. &lt;br&gt;&lt;br&gt; Possible values for Windows Server operating system are: &lt;br&gt;&lt;br&gt; Windows_Client &lt;br&gt;&lt;br&gt; Windows_Server &lt;br&gt;&lt;br&gt; Possible values for Linux Server operating system are: &lt;br&gt;&lt;br&gt; RHEL_BYOS (for RHEL) &lt;br&gt;&lt;br&gt; SLES_BYOS (for SUSE) &lt;br&gt;&lt;br&gt; For more information, see [Azure Hybrid Use Benefit for Windows Server](https://docs.microsoft.com/azure/virtual-machines/windows/hybrid-use-benefit-licensing) &lt;br&gt;&lt;br&gt; [Azure Hybrid Use Benefit for Linux Server](https://docs.microsoft.com/azure/virtual-machines/linux/azure-hybrid-benefit-linux) &lt;br&gt;&lt;br&gt; Minimum api-version: 2015-06-15. </summary>
         public string LicenseType { get; set; }
@@ -106,13 +97,13 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         internal CapacityReservationProfile CapacityReservation { get; set; }
 
         /// <summary> Specifies the gallery applications that should be made available to the VM. </summary>
-        internal ApplicationProfile ApplicationProfile { get; set; }
+        public ApplicationProfile ApplicationProfile { get; set; }
 
         /// <summary> Virtual Machine Extensions Array to be applied to the Virtual Machines. </summary>
         public IList<BulkActionVMExtension> VmExtensions { get; }
 
         /// <summary> Specifies the priority for the virtual machines. Mirrors the priority property on Microsoft.Compute/virtualMachines. </summary>
-        public PriorityType? Priority { get; set; }
+        public BulkActionsVirtualMachinePriorityType? Priority { get; set; }
 
         /// <summary> Specifies the billing related details of the Azure Spot virtual machines. Mirrors the billingProfile property on Microsoft.Compute/virtualMachines. Only applies when priority is Spot. </summary>
         internal BillingProfile BillingProfile { get; set; }
@@ -120,25 +111,8 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <summary> Specifies the eviction policy for the Azure Spot virtual machines. Both Deallocate and Delete are supported. Mirrors the evictionPolicy property on Microsoft.Compute/virtualMachines. Only applies when priority is Spot. </summary>
         public EvictionPolicy? EvictionPolicy { get; set; }
 
-        /// <summary> Boot Diagnostics is a debugging feature which allows you to view Console Output and Screenshot to diagnose VM status. <b>NOTE</b>: If storageUri is being specified then ensure that the storage account is in the same region and subscription as the VM. You can easily view the output of your console log. Azure also enables you to see a screenshot of the VM from the hypervisor. </summary>
-        public BootDiagnostics BootDiagnostics
-        {
-            get
-            {
-                return DiagnosticsProfile is null ? default : DiagnosticsProfile.BootDiagnostics;
-            }
-            set
-            {
-                if (DiagnosticsProfile is null)
-                {
-                    DiagnosticsProfile = new DiagnosticsProfile();
-                }
-                DiagnosticsProfile.BootDiagnostics = value;
-            }
-        }
-
         /// <summary> The Azure resource ID. </summary>
-        public string CapacityReservationGroupId
+        public ResourceIdentifier CapacityReservationGroupId
         {
             get
             {
@@ -151,19 +125,6 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     CapacityReservation = new CapacityReservationProfile();
                 }
                 CapacityReservation.CapacityReservationGroupId = value;
-            }
-        }
-
-        /// <summary> Specifies the gallery applications that should be made available to the VM. </summary>
-        public IList<VMGalleryApplication> GalleryApplications
-        {
-            get
-            {
-                if (ApplicationProfile is null)
-                {
-                    ApplicationProfile = new ApplicationProfile();
-                }
-                return ApplicationProfile.GalleryApplications;
             }
         }
 

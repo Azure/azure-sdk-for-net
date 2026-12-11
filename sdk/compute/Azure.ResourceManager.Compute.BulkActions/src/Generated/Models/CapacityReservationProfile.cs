@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Core;
 
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
@@ -34,7 +35,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         internal ComputeBulkActionsSubResourceInfo CapacityReservationGroup { get; set; }
 
         /// <summary> The Azure resource ID. </summary>
-        public string CapacityReservationGroupId
+        public ResourceIdentifier CapacityReservationGroupId
         {
             get
             {

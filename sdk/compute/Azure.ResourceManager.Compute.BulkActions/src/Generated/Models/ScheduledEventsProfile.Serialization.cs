@@ -74,16 +74,6 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             {
                 throw new FormatException($"The model {nameof(ScheduledEventsProfile)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(TerminateNotificationProfile))
-            {
-                writer.WritePropertyName("terminateNotificationProfile"u8);
-                writer.WriteObjectValue(TerminateNotificationProfile, options);
-            }
-            if (Optional.IsDefined(OSImageNotificationProfile))
-            {
-                writer.WritePropertyName("osImageNotificationProfile"u8);
-                writer.WriteObjectValue(OSImageNotificationProfile, options);
-            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -126,35 +116,15 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             {
                 return null;
             }
-            TerminateNotificationProfile terminateNotificationProfile = default;
-            OSImageNotificationProfile osImageNotificationProfile = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
-                if (prop.NameEquals("terminateNotificationProfile"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    terminateNotificationProfile = TerminateNotificationProfile.DeserializeTerminateNotificationProfile(prop.Value, options);
-                    continue;
-                }
-                if (prop.NameEquals("osImageNotificationProfile"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    osImageNotificationProfile = OSImageNotificationProfile.DeserializeOSImageNotificationProfile(prop.Value, options);
-                    continue;
-                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ScheduledEventsProfile(terminateNotificationProfile, osImageNotificationProfile, additionalBinaryDataProperties);
+            return new ScheduledEventsProfile(additionalBinaryDataProperties);
         }
     }
 }

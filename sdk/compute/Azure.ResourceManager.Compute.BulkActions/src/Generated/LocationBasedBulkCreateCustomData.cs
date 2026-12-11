@@ -35,17 +35,15 @@ namespace Azure.ResourceManager.Compute.BulkActions
         /// <param name="location"> The location name. </param>
         /// <param name="zones"> Zones in which the BulkCreateCustom is available. </param>
         /// <param name="extendedLocation"> The extended location of the virtual machines created by the BulkCreateCustom operation. </param>
-        /// <param name="placement"> The availability zone placement constraints applied to the virtual machines created by the BulkCreateCustom operation. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <param name="plan"> Details of the resource plan. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal LocationBasedBulkCreateCustomData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BulkCreateCustomProperties properties, AzureLocation location, IList<string> zones, ExtendedLocation extendedLocation, BulkActionsVirtualMachinePlacement placement, ManagedServiceIdentity identity, ArmPlan plan, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal LocationBasedBulkCreateCustomData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BulkCreateCustomProperties properties, AzureLocation location, IList<string> zones, ExtendedLocation extendedLocation, ManagedServiceIdentity identity, ArmPlan plan, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
         {
             Properties = properties;
             Location = location;
             Zones = zones;
             ExtendedLocation = extendedLocation;
-            Placement = placement;
             Identity = identity;
             Plan = plan;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -62,9 +60,6 @@ namespace Azure.ResourceManager.Compute.BulkActions
 
         /// <summary> The extended location of the virtual machines created by the BulkCreateCustom operation. </summary>
         public ExtendedLocation ExtendedLocation { get; set; }
-
-        /// <summary> The availability zone placement constraints applied to the virtual machines created by the BulkCreateCustom operation. </summary>
-        public BulkActionsVirtualMachinePlacement Placement { get; set; }
 
         /// <summary> The managed service identities assigned to this resource. </summary>
         public ManagedServiceIdentity Identity { get; set; }

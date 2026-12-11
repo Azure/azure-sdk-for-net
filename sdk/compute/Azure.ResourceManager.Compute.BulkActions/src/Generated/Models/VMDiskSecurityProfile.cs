@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Core;
 
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
@@ -25,7 +26,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <param name="securityEncryptionType"> Specifies the EncryptionType of the managed disk. It is set to DiskWithVMGuestState for encryption of the managed disk along with VMGuestState blob, VMGuestStateOnly for encryption of just the VMGuestState blob, and NonPersistedTPM for not persisting firmware state in the VMGuestState blob.. <b>Note:</b> It can be set for only Confidential VMs. </param>
         /// <param name="diskEncryptionSet"> Specifies the customer managed disk encryption set resource id for the managed disk that is used for Customer Managed Key encrypted ConfidentialVM OS Disk and VMGuest blob. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal VMDiskSecurityProfile(SecurityEncryptionType? securityEncryptionType, DiskEncryptionSetParametersContent diskEncryptionSet, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal VMDiskSecurityProfile(BulkActionsSecurityEncryptionType? securityEncryptionType, DiskEncryptionSetParametersContent diskEncryptionSet, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             SecurityEncryptionType = securityEncryptionType;
             DiskEncryptionSet = diskEncryptionSet;
@@ -33,13 +34,13 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         }
 
         /// <summary> Specifies the EncryptionType of the managed disk. It is set to DiskWithVMGuestState for encryption of the managed disk along with VMGuestState blob, VMGuestStateOnly for encryption of just the VMGuestState blob, and NonPersistedTPM for not persisting firmware state in the VMGuestState blob.. <b>Note:</b> It can be set for only Confidential VMs. </summary>
-        public SecurityEncryptionType? SecurityEncryptionType { get; set; }
+        public BulkActionsSecurityEncryptionType? SecurityEncryptionType { get; set; }
 
         /// <summary> Specifies the customer managed disk encryption set resource id for the managed disk that is used for Customer Managed Key encrypted ConfidentialVM OS Disk and VMGuest blob. </summary>
         internal DiskEncryptionSetParametersContent DiskEncryptionSet { get; set; }
 
         /// <summary> The Azure resource ID. </summary>
-        public string DiskEncryptionSetId
+        public ResourceIdentifier DiskEncryptionSetId
         {
             get
             {

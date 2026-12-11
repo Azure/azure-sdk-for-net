@@ -14,7 +14,7 @@ using Azure.ResourceManager.Compute.BulkActions;
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
     /// <summary> Contains the list of gallery applications that should be made available to the VM. </summary>
-    internal partial class ApplicationProfile : IJsonModel<ApplicationProfile>
+    public partial class ApplicationProfile : IJsonModel<ApplicationProfile>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
@@ -74,16 +74,6 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             {
                 throw new FormatException($"The model {nameof(ApplicationProfile)} does not support writing '{format}' format.");
             }
-            if (Optional.IsCollectionDefined(GalleryApplications))
-            {
-                writer.WritePropertyName("galleryApplications"u8);
-                writer.WriteStartArray();
-                foreach (VMGalleryApplication item in GalleryApplications)
-                {
-                    writer.WriteObjectValue(item, options);
-                }
-                writer.WriteEndArray();
-            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -126,30 +116,15 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             {
                 return null;
             }
-            IList<VMGalleryApplication> galleryApplications = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
-                if (prop.NameEquals("galleryApplications"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    List<VMGalleryApplication> array = new List<VMGalleryApplication>();
-                    foreach (var item in prop.Value.EnumerateArray())
-                    {
-                        array.Add(VMGalleryApplication.DeserializeVMGalleryApplication(item, options));
-                    }
-                    galleryApplications = array;
-                    continue;
-                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ApplicationProfile(galleryApplications ?? new ChangeTrackingList<VMGalleryApplication>(), additionalBinaryDataProperties);
+            return new ApplicationProfile(additionalBinaryDataProperties);
         }
     }
 }

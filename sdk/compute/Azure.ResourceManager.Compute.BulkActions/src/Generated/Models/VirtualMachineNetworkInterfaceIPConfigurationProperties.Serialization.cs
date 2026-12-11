@@ -8,8 +8,10 @@
 using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
+using System.Text;
 using System.Text.Json;
 using Azure.ResourceManager.Compute.BulkActions;
+using Azure.ResourceManager.Resources.Models;
 
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
@@ -89,18 +91,18 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 writer.WritePropertyName("publicIPAddressConfiguration"u8);
                 writer.WriteObjectValue(PublicIPAddressConfiguration, options);
             }
-            if (Optional.IsDefined(PrivateIPAddressVersion))
-            {
-                writer.WritePropertyName("privateIPAddressVersion"u8);
-                writer.WriteStringValue(PrivateIPAddressVersion.Value.ToString());
-            }
             if (Optional.IsCollectionDefined(ApplicationSecurityGroups))
             {
                 writer.WritePropertyName("applicationSecurityGroups"u8);
                 writer.WriteStartArray();
-                foreach (ComputeBulkActionsSubResourceInfo item in ApplicationSecurityGroups)
+                foreach (WritableSubResource item in ApplicationSecurityGroups)
                 {
-                    writer.WriteObjectValue(item, options);
+                    if (item == null)
+                    {
+                        writer.WriteNullValue();
+                        continue;
+                    }
+                    ((IJsonModel<WritableSubResource>)item).Write(writer, options);
                 }
                 writer.WriteEndArray();
             }
@@ -108,9 +110,14 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             {
                 writer.WritePropertyName("applicationGatewayBackendAddressPools"u8);
                 writer.WriteStartArray();
-                foreach (ComputeBulkActionsSubResourceInfo item in ApplicationGatewayBackendAddressPools)
+                foreach (WritableSubResource item in ApplicationGatewayBackendAddressPools)
                 {
-                    writer.WriteObjectValue(item, options);
+                    if (item == null)
+                    {
+                        writer.WriteNullValue();
+                        continue;
+                    }
+                    ((IJsonModel<WritableSubResource>)item).Write(writer, options);
                 }
                 writer.WriteEndArray();
             }
@@ -118,9 +125,14 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             {
                 writer.WritePropertyName("loadBalancerBackendAddressPools"u8);
                 writer.WriteStartArray();
-                foreach (ComputeBulkActionsSubResourceInfo item in LoadBalancerBackendAddressPools)
+                foreach (WritableSubResource item in LoadBalancerBackendAddressPools)
                 {
-                    writer.WriteObjectValue(item, options);
+                    if (item == null)
+                    {
+                        writer.WriteNullValue();
+                        continue;
+                    }
+                    ((IJsonModel<WritableSubResource>)item).Write(writer, options);
                 }
                 writer.WriteEndArray();
             }
@@ -168,11 +180,10 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             }
             ComputeBulkActionsSubResourceInfo subnet = default;
             bool? isPrimary = default;
-            VirtualMachinePublicIPAddressConfiguration publicIPAddressConfiguration = default;
-            IPVersion? privateIPAddressVersion = default;
-            IList<ComputeBulkActionsSubResourceInfo> applicationSecurityGroups = default;
-            IList<ComputeBulkActionsSubResourceInfo> applicationGatewayBackendAddressPools = default;
-            IList<ComputeBulkActionsSubResourceInfo> loadBalancerBackendAddressPools = default;
+            BulkActionsVirtualMachinePublicIPAddressConfiguration publicIPAddressConfiguration = default;
+            IList<WritableSubResource> applicationSecurityGroups = default;
+            IList<WritableSubResource> applicationGatewayBackendAddressPools = default;
+            IList<WritableSubResource> loadBalancerBackendAddressPools = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -200,16 +211,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     {
                         continue;
                     }
-                    publicIPAddressConfiguration = VirtualMachinePublicIPAddressConfiguration.DeserializeVirtualMachinePublicIPAddressConfiguration(prop.Value, options);
-                    continue;
-                }
-                if (prop.NameEquals("privateIPAddressVersion"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    privateIPAddressVersion = new IPVersion(prop.Value.GetString());
+                    publicIPAddressConfiguration = BulkActionsVirtualMachinePublicIPAddressConfiguration.DeserializeBulkActionsVirtualMachinePublicIPAddressConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("applicationSecurityGroups"u8))
@@ -218,10 +220,17 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     {
                         continue;
                     }
-                    List<ComputeBulkActionsSubResourceInfo> array = new List<ComputeBulkActionsSubResourceInfo>();
+                    List<WritableSubResource> array = new List<WritableSubResource>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ComputeBulkActionsSubResourceInfo.DeserializeComputeBulkActionsSubResourceInfo(item, options));
+                        if (item.ValueKind == JsonValueKind.Null)
+                        {
+                            array.Add(null);
+                        }
+                        else
+                        {
+                            array.Add(ModelReaderWriter.Read<WritableSubResource>(new BinaryData(Encoding.UTF8.GetBytes(item.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManagerComputeBulkActionsContext.Default));
+                        }
                     }
                     applicationSecurityGroups = array;
                     continue;
@@ -232,10 +241,17 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     {
                         continue;
                     }
-                    List<ComputeBulkActionsSubResourceInfo> array = new List<ComputeBulkActionsSubResourceInfo>();
+                    List<WritableSubResource> array = new List<WritableSubResource>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ComputeBulkActionsSubResourceInfo.DeserializeComputeBulkActionsSubResourceInfo(item, options));
+                        if (item.ValueKind == JsonValueKind.Null)
+                        {
+                            array.Add(null);
+                        }
+                        else
+                        {
+                            array.Add(ModelReaderWriter.Read<WritableSubResource>(new BinaryData(Encoding.UTF8.GetBytes(item.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManagerComputeBulkActionsContext.Default));
+                        }
                     }
                     applicationGatewayBackendAddressPools = array;
                     continue;
@@ -246,10 +262,17 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     {
                         continue;
                     }
-                    List<ComputeBulkActionsSubResourceInfo> array = new List<ComputeBulkActionsSubResourceInfo>();
+                    List<WritableSubResource> array = new List<WritableSubResource>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ComputeBulkActionsSubResourceInfo.DeserializeComputeBulkActionsSubResourceInfo(item, options));
+                        if (item.ValueKind == JsonValueKind.Null)
+                        {
+                            array.Add(null);
+                        }
+                        else
+                        {
+                            array.Add(ModelReaderWriter.Read<WritableSubResource>(new BinaryData(Encoding.UTF8.GetBytes(item.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManagerComputeBulkActionsContext.Default));
+                        }
                     }
                     loadBalancerBackendAddressPools = array;
                     continue;
@@ -263,10 +286,9 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 subnet,
                 isPrimary,
                 publicIPAddressConfiguration,
-                privateIPAddressVersion,
-                applicationSecurityGroups ?? new ChangeTrackingList<ComputeBulkActionsSubResourceInfo>(),
-                applicationGatewayBackendAddressPools ?? new ChangeTrackingList<ComputeBulkActionsSubResourceInfo>(),
-                loadBalancerBackendAddressPools ?? new ChangeTrackingList<ComputeBulkActionsSubResourceInfo>(),
+                applicationSecurityGroups ?? new ChangeTrackingList<WritableSubResource>(),
+                applicationGatewayBackendAddressPools ?? new ChangeTrackingList<WritableSubResource>(),
+                loadBalancerBackendAddressPools ?? new ChangeTrackingList<WritableSubResource>(),
                 additionalBinaryDataProperties);
         }
     }

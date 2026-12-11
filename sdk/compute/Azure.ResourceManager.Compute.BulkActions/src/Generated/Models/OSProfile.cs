@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.ResourceManager.Compute.BulkActions;
 
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
@@ -20,7 +19,6 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <summary> Initializes a new instance of <see cref="OSProfile"/>. </summary>
         public OSProfile()
         {
-            Secrets = new ChangeTrackingList<VaultSecretGroup>();
         }
 
         /// <summary> Initializes a new instance of <see cref="OSProfile"/>. </summary>
@@ -30,11 +28,10 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <param name="customData"> Specifies a base-64 encoded string of custom data. The base-64 encoded string is decoded to a binary array that is saved as a file on the Virtual Machine. The maximum length of the binary array is 65535 bytes. <b>Note: Do not pass any secrets or passwords in customData property.</b> This property cannot be updated after the VM is created. The property 'customData' is passed to the VM to be saved as a file, for more information see [Custom Data on Azure VMs](https://azure.microsoft.com/blog/custom-data-and-cloud-init-on-windows-azure/). For using cloud-init for your Linux VM, see [Using cloud-init to customize a Linux VM during creation](https://docs.microsoft.com/azure/virtual-machines/linux/using-cloud-init). </param>
         /// <param name="windowsConfiguration"> Specifies Windows operating system settings on the virtual machine. </param>
         /// <param name="linuxConfiguration"> Specifies the Linux operating system settings on the virtual machine. For a list of supported Linux distributions, see [Linux on Azure-Endorsed Distributions](https://docs.microsoft.com/azure/virtual-machines/linux/endorsed-distros). </param>
-        /// <param name="secrets"> Specifies set of certificates that should be installed onto the virtual machine. To install certificates on a virtual machine it is recommended to use the [Azure Key Vault virtual machine extension for Linux](https://docs.microsoft.com/azure/virtual-machines/extensions/key-vault-linux) or the [Azure Key Vault virtual machine extension for Windows](https://docs.microsoft.com/azure/virtual-machines/extensions/key-vault-windows). </param>
         /// <param name="allowExtensionOperations"> Specifies whether extension operations should be allowed on the virtual machine. This may only be set to False when no extensions are present on the virtual machine. </param>
         /// <param name="doesRequireGuestProvisionSignal"> Optional property which must either be set to True or omitted. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal OSProfile(string computerName, string adminUsername, string adminPassword, string customData, WindowsConfiguration windowsConfiguration, LinuxConfiguration linuxConfiguration, IList<VaultSecretGroup> secrets, bool? allowExtensionOperations, bool? doesRequireGuestProvisionSignal, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal OSProfile(string computerName, string adminUsername, string adminPassword, string customData, BulkActionWindowsConfiguration windowsConfiguration, BulkActionLinuxConfiguration linuxConfiguration, bool? allowExtensionOperations, bool? doesRequireGuestProvisionSignal, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ComputerName = computerName;
             AdminUsername = adminUsername;
@@ -42,7 +39,6 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             CustomData = customData;
             WindowsConfiguration = windowsConfiguration;
             LinuxConfiguration = linuxConfiguration;
-            Secrets = secrets;
             AllowExtensionOperations = allowExtensionOperations;
             DoesRequireGuestProvisionSignal = doesRequireGuestProvisionSignal;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -61,13 +57,10 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         public string CustomData { get; set; }
 
         /// <summary> Specifies Windows operating system settings on the virtual machine. </summary>
-        public WindowsConfiguration WindowsConfiguration { get; set; }
+        public BulkActionWindowsConfiguration WindowsConfiguration { get; set; }
 
         /// <summary> Specifies the Linux operating system settings on the virtual machine. For a list of supported Linux distributions, see [Linux on Azure-Endorsed Distributions](https://docs.microsoft.com/azure/virtual-machines/linux/endorsed-distros). </summary>
-        public LinuxConfiguration LinuxConfiguration { get; set; }
-
-        /// <summary> Specifies set of certificates that should be installed onto the virtual machine. To install certificates on a virtual machine it is recommended to use the [Azure Key Vault virtual machine extension for Linux](https://docs.microsoft.com/azure/virtual-machines/extensions/key-vault-linux) or the [Azure Key Vault virtual machine extension for Windows](https://docs.microsoft.com/azure/virtual-machines/extensions/key-vault-windows). </summary>
-        public IList<VaultSecretGroup> Secrets { get; }
+        public BulkActionLinuxConfiguration LinuxConfiguration { get; set; }
 
         /// <summary> Specifies whether extension operations should be allowed on the virtual machine. This may only be set to False when no extensions are present on the virtual machine. </summary>
         public bool? AllowExtensionOperations { get; set; }
