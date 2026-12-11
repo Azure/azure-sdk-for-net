@@ -13,6 +13,7 @@
 - Removed the four-parameter `AzureAIProjectsModelFactory.CodeBasedEvaluatorDefinition` and three-parameter `AzureAIProjectsModelFactory.MemoryStoreDefaultOptions` overloads. Use the remaining overloads, which accept the same arguments plus optional parameters. Recompile callers built against the removed overloads.
 
 ### Bugs Fixed
+- Fixed `Datasets.UploadFolder` and `UploadFolderAsync` losing the folder structure. Files are now uploaded under their path relative to the folder, so files with the same name in different subfolders no longer fail with `409 BlobAlreadyExists`, and the `FolderDataset` `DataUri` now points to the uploaded folder (the blob container) instead of the last uploaded file. ([#63904](https://github.com/Azure/azure-sdk-for-net/issues/63904))
 
 ### Other Changes
 
