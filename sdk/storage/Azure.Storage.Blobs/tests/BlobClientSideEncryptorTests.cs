@@ -77,10 +77,11 @@ namespace Azure.Storage.Blobs.Test
                 .ReturnsAsync((new MemoryStream(), expectedEncryptionData));
 
             var encryptor = new BlobClientSideEncryptor(mockEncryptor.Object);
+            string existingEncryptionDataKey = Constants.ClientSideEncryption.EncryptionDataKey.ToUpperInvariant();
             var existingMetadata = new Dictionary<string, string>
             {
                 { "existingKey", "existingValue" },
-                { Constants.ClientSideEncryption.EncryptionDataKey, "oldValue" }
+                { existingEncryptionDataKey, "oldValue" }
             };
 
             var (_, metadata) = await encryptor.ClientSideEncryptInternal(
@@ -91,8 +92,13 @@ namespace Azure.Storage.Blobs.Test
 
             Assert.AreEqual(2, metadata.Count);
             Assert.AreEqual("existingValue", metadata["existingKey"]);
-            Assert.AreNotEqual("oldValue", metadata[Constants.ClientSideEncryption.EncryptionDataKey]);
-            Assert.AreEqual("oldValue", existingMetadata[Constants.ClientSideEncryption.EncryptionDataKey]);
+            Assert.AreEqual(
+                EncryptionDataSerializer.Serialize(expectedEncryptionData),
+                metadata[Constants.ClientSideEncryption.EncryptionDataKey]);
+            Assert.AreEqual(metadata[Constants.ClientSideEncryption.EncryptionDataKey], metadata[existingEncryptionDataKey]);
+            Assert.AreEqual(2, existingMetadata.Count);
+            Assert.AreEqual("existingValue", existingMetadata["existingKey"]);
+            Assert.AreEqual("oldValue", existingMetadata[existingEncryptionDataKey]);
         }
 
         #endregion

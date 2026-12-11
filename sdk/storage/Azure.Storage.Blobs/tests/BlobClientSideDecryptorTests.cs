@@ -10,6 +10,7 @@ using Azure.Core.Cryptography;
 using Azure.Storage.Cryptography;
 using Azure.Storage.Cryptography.Models;
 using Moq;
+using Newtonsoft.Json.Linq;
 using NUnit.Framework;
 
 namespace Azure.Storage.Blobs.Test
@@ -17,6 +18,76 @@ namespace Azure.Storage.Blobs.Test
     [TestFixture]
     public class BlobClientSideDecryptorTests
     {
+        private const int V2RegionDataSize = Constants.ClientSideEncryption.V2.EncryptionRegionDataSize;
+        private const int V2RegionSize = V2RegionDataSize
+            + Constants.ClientSideEncryption.V2.NonceSize
+            + Constants.ClientSideEncryption.V2.TagSize;
+
+        #region GetAndValidateEncryptionDataOrDefault
+
+        [TestCase(true, nameof(EncryptionData.ContentEncryptionIV))]
+        [TestCase(false, nameof(EncryptionData.EncryptedRegionInfo))]
+        [TestCase(false, nameof(KeyEnvelope.EncryptedKey))]
+        public void GetAndValidateEncryptionDataOrDefault_MissingField_Throws(bool v1, string missingField)
+        {
+            var json = JObject.Parse(EncryptionDataSerializer.Serialize(CreateTestEncryptionData(v1)));
+            if (missingField == nameof(KeyEnvelope.EncryptedKey))
+            {
+                ((JObject)json[nameof(EncryptionData.WrappedContentKey)]).Remove(missingField);
+            }
+            else
+            {
+                json.Remove(missingField);
+            }
+
+            var metadata = new Dictionary<string, string>
+            {
+                { Constants.ClientSideEncryption.EncryptionDataKey, json.ToString() }
+            };
+
+            var exception = Assert.Throws<InvalidOperationException>(() =>
+                BlobClientSideDecryptor.GetAndValidateEncryptionDataOrDefault(metadata));
+
+            Assert.AreEqual($"Missing field \"{missingField}\" in encryption metadata", exception.Message);
+        }
+
+        #endregion
+
+        #region GetEncryptedBlobRange
+
+        [TestCase(true, 0, 32, 0, 32, 0)]
+        [TestCase(true, 5, 10, 0, 16, 0)]
+        [TestCase(true, 16, 16, 0, 32, 0)]
+        [TestCase(true, 20, 10, 0, 32, 0)]
+        [TestCase(true, 37, 12, 16, 48, 0)]
+        [TestCase(true, 0, null, 0, null, 0)]
+        [TestCase(true, 37, null, 16, null, 0)]
+        [TestCase(false, 0, 100, 0, V2RegionSize, 0)]
+        [TestCase(false, 0, V2RegionDataSize, 0, V2RegionSize, 0)]
+        [TestCase(false, V2RegionDataSize, 1, V2RegionSize, V2RegionSize, 1)]
+        [TestCase(false, V2RegionDataSize + 100, 50, V2RegionSize, V2RegionSize, 1)]
+        [TestCase(false, V2RegionDataSize - 1, 2, 0, 2 * V2RegionSize, 0)]
+        [TestCase(false, 0, null, 0, null, 0)]
+        [TestCase(false, V2RegionDataSize + 100, null, V2RegionSize, null, 1)]
+        public void GetEncryptedBlobRange_AlignsRange(
+            bool v1,
+            long offset,
+            long? length,
+            long expectedOffset,
+            long? expectedLength,
+            long expectedInitialRegion)
+        {
+            var result = BlobClientSideDecryptor.GetEncryptedBlobRange(
+                new HttpRange(offset, length),
+                CreateTestEncryptionData(v1));
+
+            Assert.AreEqual(expectedOffset, result.BlobRange.Offset);
+            Assert.AreEqual(expectedLength, result.BlobRange.Length);
+            Assert.AreEqual(expectedInitialRegion, result.InitialRegionIdx);
+        }
+
+        #endregion
+
         #region DecryptInternal
 
         [Test]
@@ -103,6 +174,37 @@ namespace Azure.Storage.Blobs.Test
         #endregion
 
         #region Helpers
+
+        private static EncryptionData CreateTestEncryptionData(bool v1)
+        {
+            return new EncryptionData
+            {
+                EncryptionMode = Constants.ClientSideEncryption.EncryptionMode,
+                EncryptionAgent = new EncryptionAgent
+                {
+#pragma warning disable CS0618 // obsolete
+                    EncryptionVersion = v1 ? ClientSideEncryptionVersionInternal.V1_0 : ClientSideEncryptionVersionInternal.V2_0,
+#pragma warning restore CS0618 // obsolete
+                    EncryptionAlgorithm = v1 ? ClientSideEncryptionAlgorithm.AesCbc256 : ClientSideEncryptionAlgorithm.AesGcm256,
+                },
+                WrappedContentKey = new KeyEnvelope
+                {
+                    KeyId = "keyId",
+                    EncryptedKey = new byte[] { 1, 2, 3 },
+                    Algorithm = "algo"
+                },
+                ContentEncryptionIV = v1 ? new byte[Constants.ClientSideEncryption.EncryptionBlockSize] : null,
+                EncryptedRegionInfo = v1 ? null : new EncryptedRegionInfo
+                {
+                    DataLength = V2RegionDataSize,
+                    NonceLength = Constants.ClientSideEncryption.V2.NonceSize
+                },
+                KeyWrappingMetadata = new Dictionary<string, string>
+                {
+                    { Constants.ClientSideEncryption.AgentMetadataKey, v1 ? "1.0" : "2.0" }
+                }
+            };
+        }
 
         private static ClientSideDecryptor CreateDecryptor()
         {
