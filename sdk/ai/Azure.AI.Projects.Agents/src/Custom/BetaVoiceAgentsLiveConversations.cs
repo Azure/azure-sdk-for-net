@@ -96,7 +96,7 @@ public partial class BetaVoiceAgentsLiveConversations
                     after: localCollectionOptions.AfterId,
                     before: localCollectionOptions.BeforeId,
                     options: localRequestOptions),
-            dataItemDeserializer: (e, o) => CustomSerializationHelpers.DeserializeProjectOpenAIType<ClientResult>(e, o),
+            pageDeserializer: InternalOpenAIPaginatedListResultOfT<ClientResult>.DeserializeRawPage,
             new InternalOpenAICollectionResultOptions(limit, order, after, before, filters: [agentName]),
             options);
     }
@@ -182,7 +182,7 @@ public partial class BetaVoiceAgentsLiveConversations
                     after: localCollectionOptions.AfterId,
                     before: localCollectionOptions.BeforeId,
                     options: localRequestOptions),
-            dataItemDeserializer: (e, o) => CustomSerializationHelpers.DeserializeProjectOpenAIType<ClientResult>(e, o),
+            pageDeserializer: InternalOpenAIPaginatedListResultOfT<ClientResult>.DeserializeRawPage,
             new InternalOpenAICollectionResultOptions(limit, order, after, before, filters: [agentName]),
             options);
     }
@@ -274,7 +274,7 @@ public partial class BetaVoiceAgentsLiveConversations
                     after: localCollectionOptions.AfterId,
                     before: localCollectionOptions.BeforeId,
                     options: localRequestOptions),
-            dataItemDeserializer: (e, o) => CustomSerializationHelpers.DeserializeProjectOpenAIType<ClientResult>(e, o),
+            pageDeserializer: InternalOpenAIPaginatedListResultOfT<ClientResult>.DeserializeRawPage,
             new InternalOpenAICollectionResultOptions(limit, order, after, before, filters: [agentName, conversationId]),
             options);
     }
@@ -365,7 +365,7 @@ public partial class BetaVoiceAgentsLiveConversations
                     after: localCollectionOptions.AfterId,
                     before: localCollectionOptions.BeforeId,
                     options: localRequestOptions),
-            dataItemDeserializer: (e, o) => CustomSerializationHelpers.DeserializeProjectOpenAIType<ClientResult>(e, o),
+            pageDeserializer: InternalOpenAIPaginatedListResultOfT<ClientResult>.DeserializeRawPage,
             new InternalOpenAICollectionResultOptions(limit, order?.ToString(), after, before, filters: [agentName, conversationId]),
             options);
     }

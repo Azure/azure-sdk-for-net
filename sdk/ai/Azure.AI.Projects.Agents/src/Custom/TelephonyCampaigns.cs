@@ -86,8 +86,8 @@ public partial class TelephonyCampaigns
                     before: localCollectionOptions.BeforeId,
                     status: localCollectionOptions.Filters.Count > 1 ? localCollectionOptions.Filters[1] : null,
                     options: localRequestOptions),
-            dataItemDeserializer: (e, o) => CustomSerializationHelpers.DeserializeProjectOpenAIType<ClientResult>(e, o),
-            new InternalOpenAICollectionResultOptions(limit, order, after, before, filters: [agentName, status?.ToString()]),
+            pageDeserializer: InternalOpenAIPaginatedListResultOfT<ClientResult>.DeserializeRawPage,
+            new InternalOpenAICollectionResultOptions(limit, order, after, before, filters: [agentName, status?.ToString()]) { UseBeforeAsContinuation = true },
             options);
     }
 
@@ -160,8 +160,8 @@ public partial class TelephonyCampaigns
                     before: localCollectionOptions.BeforeId,
                     status: localCollectionOptions.Filters.Count > 1 ? localCollectionOptions.Filters[1] : null,
                     options: localRequestOptions),
-            dataItemDeserializer: (e, o) => CustomSerializationHelpers.DeserializeProjectOpenAIType<ClientResult>(e, o),
-            new InternalOpenAICollectionResultOptions(limit, order, after, before, filters: [agentName, status?.ToString()]),
+            pageDeserializer: InternalOpenAIPaginatedListResultOfT<ClientResult>.DeserializeRawPage,
+            new InternalOpenAICollectionResultOptions(limit, order, after, before, filters: [agentName, status?.ToString()]) { UseBeforeAsContinuation = true },
             options);
     }
 
@@ -230,8 +230,8 @@ public partial class TelephonyCampaigns
                     after: localCollectionOptions.AfterId,
                     before: localCollectionOptions.BeforeId,
                     options: localRequestOptions),
-            dataItemDeserializer: (e, o) => CustomSerializationHelpers.DeserializeProjectOpenAIType<ClientResult>(e, o),
-            new InternalOpenAICollectionResultOptions(limit, order, after, before, filters: [agentName, campaignName]),
+            pageDeserializer: InternalOpenAIPaginatedListResultOfT<ClientResult>.DeserializeRawPage,
+            new InternalOpenAICollectionResultOptions(limit, order, after, before, filters: [agentName, campaignName]) { UseBeforeAsContinuation = true },
             options);
     }
 
@@ -301,7 +301,7 @@ public partial class TelephonyCampaigns
                     before: localCollectionOptions.BeforeId,
                     options: localRequestOptions),
             dataItemDeserializer: (e, o) => CustomSerializationHelpers.DeserializeProjectOpenAIType<TelephonyCampaignValidationError>(e, o),
-            new InternalOpenAICollectionResultOptions(limit, order, after, before, filters: [agentName, campaignName]),
+            new InternalOpenAICollectionResultOptions(limit, order, after, before, filters: [agentName, campaignName]) { UseBeforeAsContinuation = true },
             options);
     }
 }

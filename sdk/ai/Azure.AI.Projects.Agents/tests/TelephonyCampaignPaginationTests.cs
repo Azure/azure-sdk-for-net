@@ -52,13 +52,16 @@ public class TelephonyCampaignPaginationTests
         [Values(false, true)] bool isAsync,
         [Values(false, true)] bool errors,
         [Values(false, true)] bool backward,
-        [Values(false, true)] bool hasMore)
+        [Values(false, true)] bool hasMore,
+        [Values(false, true)] bool protocol)
     {
         string[] responses = hasMore
             ? [Page(errors, 1, true), Page(errors, 2, true, FirstCursor + "-2", LastCursor + "-2"), Page(errors, 3, false)]
             : [Page(errors, 1, false)];
         (TelephonyCampaigns client, MockPipelineTransport transport) = CreateClient(isAsync, responses);
         using CancellationTokenSource cancellation = new();
+        RequestOptions protocolOptions = protocol ? new() { CancellationToken = cancellation.Token } : null;
+        protocolOptions?.SetHeader("x-pagination-test", "retained");
         transport.OnSendingRequest = message => Assert.That(message.CancellationToken.CanBeCanceled, Is.True);
         List<ClientResult> pages = [];
         ContinuationToken firstToken;
@@ -66,7 +69,7 @@ public class TelephonyCampaignPaginationTests
 
         if (isAsync)
         {
-            AsyncCollectionResult collection = CreateAsyncCollection(client, errors, backward, cancellation.Token);
+            AsyncCollectionResult collection = CreateAsyncCollection(client, errors, backward, cancellation.Token, protocolOptions);
             await foreach (ClientResult page in collection.GetRawPagesAsync())
             {
                 pages.Add(page);
@@ -76,7 +79,7 @@ public class TelephonyCampaignPaginationTests
         }
         else
         {
-            CollectionResult collection = CreateCollection(client, errors, backward, cancellation.Token);
+            CollectionResult collection = CreateCollection(client, errors, backward, cancellation.Token, protocolOptions);
             pages.AddRange(collection.GetRawPages());
             firstToken = collection.GetContinuationToken(pages[0]);
             lastToken = collection.GetContinuationToken(pages[pages.Count - 1]);
@@ -114,6 +117,11 @@ public class TelephonyCampaignPaginationTests
                 if (!errors)
                 {
                     Assert.That(query["status"], Is.EqualTo("running"));
+                }
+                if (protocol)
+                {
+                    Assert.That(request.Headers.TryGetValue("x-pagination-test", out string header), Is.True);
+                    Assert.That(header, Is.EqualTo("retained"));
                 }
                 Assert.That(response.Status, Is.EqualTo(200));
                 Assert.That(response.Content.ToString(), Is.EqualTo(responses[i]));
@@ -224,19 +232,31 @@ public class TelephonyCampaignPaginationTests
         });
     }
 
-    private static CollectionResult CreateCollection(TelephonyCampaigns client, bool errors, bool backward, CancellationToken cancellationToken)
+    private static CollectionResult CreateCollection(TelephonyCampaigns client, bool errors, bool backward, CancellationToken cancellationToken, RequestOptions protocolOptions = null)
     {
         string after = backward ? null : InitialCursor;
         string before = backward ? InitialCursor : null;
+        if (protocolOptions != null)
+        {
+            return errors
+                ? client.GetValidationErrors("agent", "campaign", 7, after, before, "asc", protocolOptions)
+                : client.GetAll("agent", 7, "asc", after, before, TelephonyCampaignStatus.Running, protocolOptions);
+        }
         return errors
             ? client.GetValidationErrors("agent", "campaign", 7, after, before, AgentListOrder.Ascending, cancellationToken)
             : client.GetAll("agent", 7, AgentListOrder.Ascending, after, before, TelephonyCampaignStatus.Running, cancellationToken);
     }
 
-    private static AsyncCollectionResult CreateAsyncCollection(TelephonyCampaigns client, bool errors, bool backward, CancellationToken cancellationToken)
+    private static AsyncCollectionResult CreateAsyncCollection(TelephonyCampaigns client, bool errors, bool backward, CancellationToken cancellationToken, RequestOptions protocolOptions = null)
     {
         string after = backward ? null : InitialCursor;
         string before = backward ? InitialCursor : null;
+        if (protocolOptions != null)
+        {
+            return errors
+                ? client.GetValidationErrorsAsync("agent", "campaign", 7, after, before, "asc", protocolOptions)
+                : client.GetAllAsync("agent", 7, "asc", after, before, TelephonyCampaignStatus.Running, protocolOptions);
+        }
         return errors
             ? client.GetValidationErrorsAsync("agent", "campaign", 7, after, before, AgentListOrder.Ascending, cancellationToken)
             : client.GetAllAsync("agent", 7, AgentListOrder.Ascending, after, before, TelephonyCampaignStatus.Running, cancellationToken);

@@ -42,20 +42,27 @@ public class LiveAgentConversationProtocolTests
     public async Task HistoryPagingHonorsHasMoreAndPreservesFilters(
         [Values(false, true)] bool isAsync,
         [Values(false, true)] bool items,
-        [Values(false, true)] bool hasMore)
+        [Values(false, true)] bool hasMore,
+        [Values(false, true)] bool protocol)
     {
         string firstPage = Page(items, "first", hasMore);
         string lastPage = Page(items, "last", false);
         (AgentAdministrationClient administration, MockPipelineTransport transport) = CreateClient(isAsync, hasMore ? [firstPage, lastPage] : [firstPage]);
         BetaVoiceAgentsLiveConversations client = administration.GetBetaVoiceAgentEndpointLiveConversations();
+        RequestOptions options = new();
+        options.SetHeader("x-pagination-test", "retained");
         List<ClientResult> pages = [];
         ContinuationToken firstToken;
         ContinuationToken lastToken;
         if (isAsync)
         {
-            AsyncCollectionResult collection = items
-                ? client.GetLiveAgentConversationItemsAsync("agent", "conversation", 7, AgentListOrder.Ascending, "initial", "before")
-                : client.GetLiveAgentConversationsAsync("agent", 7, AgentListOrder.Ascending, "initial", "before");
+            AsyncCollectionResult collection = (items, protocol) switch
+            {
+                (true, true) => client.GetLiveAgentConversationItemsAsync("agent", "conversation", 7, "asc", "initial", "before", options),
+                (false, true) => client.GetLiveAgentConversationsAsync("agent", 7, "asc", "initial", "before", options),
+                (true, false) => client.GetLiveAgentConversationItemsAsync("agent", "conversation", 7, AgentListOrder.Ascending, "initial", "before"),
+                _ => client.GetLiveAgentConversationsAsync("agent", 7, AgentListOrder.Ascending, "initial", "before")
+            };
             await foreach (ClientResult page in collection.GetRawPagesAsync())
             {
                 pages.Add(page);
@@ -65,9 +72,13 @@ public class LiveAgentConversationProtocolTests
         }
         else
         {
-            CollectionResult collection = items
-                ? client.GetLiveAgentConversationItems("agent", "conversation", 7, AgentListOrder.Ascending, "initial", "before")
-                : client.GetLiveAgentConversations("agent", 7, AgentListOrder.Ascending, "initial", "before");
+            CollectionResult collection = (items, protocol) switch
+            {
+                (true, true) => client.GetLiveAgentConversationItems("agent", "conversation", 7, "asc", "initial", "before", options),
+                (false, true) => client.GetLiveAgentConversations("agent", 7, "asc", "initial", "before", options),
+                (true, false) => client.GetLiveAgentConversationItems("agent", "conversation", 7, AgentListOrder.Ascending, "initial", "before"),
+                _ => client.GetLiveAgentConversations("agent", 7, AgentListOrder.Ascending, "initial", "before")
+            };
             pages.AddRange(collection.GetRawPages());
             firstToken = collection.GetContinuationToken(pages[0]);
             lastToken = collection.GetContinuationToken(pages[pages.Count - 1]);
@@ -92,8 +103,57 @@ public class LiveAgentConversationProtocolTests
                 Assert.That(request.Uri.Query, Does.Contain("before=before"));
                 Assert.That(request.Uri.Query, Does.Contain(i == 0 ? "after=initial" : "after=first"));
                 Assert.That(request.Uri.Query, Does.Contain("api-version="));
+                Assert.That(pages[i].GetRawResponse().Content.ToString(), Is.EqualTo(i == 0 ? firstPage : lastPage));
+                if (protocol)
+                {
+                    Assert.That(request.Headers.TryGetValue("x-pagination-test", out string header), Is.True);
+                    Assert.That(header, Is.EqualTo("retained"));
+                }
             });
         }
+    }
+
+    [Test]
+    public async Task ProtocolEnumerationReturnsOneOriginalResponsePerPage(
+        [Values(false, true)] bool isAsync,
+        [Values(false, true)] bool requestFailed)
+    {
+        int status = requestFailed ? 404 : 200;
+        string body = requestFailed
+            ? "Not found"
+            : """{"data":[{"id":"first"},{"id":"last"}],"last_id":"last","has_more":false}""";
+        (AgentAdministrationClient administration, MockPipelineTransport transport) = CreateClient(
+            isAsync, new MockPipelineResponse(status).WithHeader("x-pagination-page", "original").WithContent(body));
+        BetaVoiceAgentsLiveConversations client = administration.GetBetaVoiceAgentEndpointLiveConversations();
+        RequestOptions options = new() { ErrorOptions = ClientErrorBehaviors.NoThrow };
+        List<ClientResult> pages = [];
+        ContinuationToken continuation;
+        if (isAsync)
+        {
+            AsyncCollectionResult<ClientResult> collection = client.GetLiveAgentConversationsAsync("agent", null, null, null, null, options);
+            await foreach (ClientResult page in collection)
+            {
+                pages.Add(page);
+            }
+            continuation = collection.GetContinuationToken(pages.Single());
+        }
+        else
+        {
+            CollectionResult<ClientResult> collection = client.GetLiveAgentConversations("agent", null, null, null, null, options);
+            pages.AddRange(collection);
+            continuation = collection.GetContinuationToken(pages.Single());
+        }
+
+        PipelineResponse response = pages.Single().GetRawResponse();
+        Assert.Multiple(() =>
+        {
+            Assert.That(response.Status, Is.EqualTo(status));
+            Assert.That(response.Content.ToString(), Is.EqualTo(body));
+            Assert.That(response.Headers.TryGetValue("x-pagination-page", out string header), Is.True);
+            Assert.That(header, Is.EqualTo("original"));
+            Assert.That(continuation, Is.Null);
+            Assert.That(transport.Requests, Has.Count.EqualTo(1));
+        });
     }
 
     [Test]
