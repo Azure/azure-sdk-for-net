@@ -47,12 +47,12 @@ namespace Azure.ResourceManager.Maintenance.Tests
                 var mockable = new MockableMaintenanceSubscriptionResource(client, resourceId);
                 if (async)
                 {
-                    await using var enumerator = mockable.GetAllAsync().GetAsyncEnumerator();
+                    await using var enumerator = mockable.GetMaintenanceGroupApplyUpdatesAsync().GetAsyncEnumerator();
                     Assert.That(await enumerator.MoveNextAsync(), Is.False);
                 }
                 else
                 {
-                    using var enumerator = mockable.GetAll().GetEnumerator();
+                    using var enumerator = mockable.GetMaintenanceGroupApplyUpdates().GetEnumerator();
                     Assert.That(enumerator.MoveNext(), Is.False);
                 }
             }
