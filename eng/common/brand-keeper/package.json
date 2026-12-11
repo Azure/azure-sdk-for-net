@@ -1,0 +1,11 @@
+{
+  "name": "brand-keeper-version-pin",
+  "private": true,
+  "description": "Pins @azure-tools/brand-keeper for Validate-All-Packages.ps1. Install with 'npm ci --prefix eng/common/brand-keeper'.",
+  "dependencies": {
+    "@azure-tools/brand-keeper": "0.1.0-dev.7174350"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}
