@@ -42,7 +42,7 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
                         Assert.That(userIds, Does.Contain(userId));
 
                         var memberRoomIds = new List<string>();
-                        await foreach (ChatUserRoom room in _client.GetRoomsForUserAsync(userId, maxPageSize: 1))
+                        await foreach (WebPubSubChatRoom room in _client.GetRoomsForUserAsync(userId, maxPageSize: 1))
                         {
                             memberRoomIds.Add(room.Id);
                         }
@@ -71,22 +71,22 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
             await _client.CreateOrReplaceRoomAsync(roomId, new WebPubSubChatRoom("Topics"));
             try
             {
-                ChatTopic created = await _client.CreateOrReplaceTopicAsync(
-                    roomId, "planning", new ChatTopic("Planning") { State = ChatTopicState.Normal },
+                WebPubSubChatTopic created = await _client.CreateOrReplaceTopicAsync(
+                    roomId, "planning", new WebPubSubChatTopic("Planning") { State = WebPubSubChatTopicState.Normal },
                     new MatchConditions { IfNoneMatch = ETag.All });
                 Assert.That(created.Id, Is.EqualTo("planning"));
                 Assert.That(created.ConversationId, Is.Not.Null.And.Not.Empty);
-                Assert.That(created.State, Is.EqualTo(ChatTopicState.Normal));
+                Assert.That(created.State, Is.EqualTo(WebPubSubChatTopicState.Normal));
 
                 await _client.CreateOrReplaceTopicAsync(
-                    roomId, "general", new ChatTopic("General") { State = ChatTopicState.Normal });
+                    roomId, "general", new WebPubSubChatTopic("General") { State = WebPubSubChatTopicState.Normal });
                 var topicIds = new List<string>();
                 int pageCount = 0;
-                await foreach (Page<ChatTopic> page in _client.GetTopicsAsync(roomId, maxPageSize: 1).AsPages())
+                await foreach (Page<WebPubSubChatTopic> page in _client.GetTopicsAsync(roomId, maxPageSize: 1).AsPages())
                 {
                     pageCount++;
                     Assert.That(page.Values.Count, Is.LessThanOrEqualTo(1));
-                    foreach (ChatTopic topic in page.Values)
+                    foreach (WebPubSubChatTopic topic in page.Values)
                     {
                         topicIds.Add(topic.Id);
                     }
@@ -94,18 +94,18 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
                 Assert.That(topicIds, Does.Contain("planning").And.Contain("general"));
                 Assert.That(pageCount, Is.GreaterThanOrEqualTo(2));
 
-                ChatTopic fetched = await _client.GetTopicAsync(roomId, "planning");
+                WebPubSubChatTopic fetched = await _client.GetTopicAsync(roomId, "planning");
                 Assert.That(fetched.Title, Is.EqualTo("Planning"));
                 Assert.That(fetched.ConversationId, Is.EqualTo(created.ConversationId));
 
-                ChatTopic archived = await _client.UpdateTopicAsync(
-                    roomId, "planning", new UpdateTopicOptions { Title = "Archived planning", State = ChatTopicState.Archived },
-                    new MatchConditions { IfMatch = fetched.Etag });
+                WebPubSubChatTopic archived = await _client.UpdateTopicAsync(
+                    roomId, "planning", new UpdateTopicOptions { Title = "Archived planning", State = WebPubSubChatTopicState.Archived },
+                    new MatchConditions { IfMatch = fetched.ETag });
                 Assert.That(archived.Title, Is.EqualTo("Archived planning"));
-                Assert.That(archived.State, Is.EqualTo(ChatTopicState.Archived));
+                Assert.That(archived.State, Is.EqualTo(WebPubSubChatTopicState.Archived));
 
                 Response deleted = await _client.DeleteTopicAsync(
-                    roomId, "planning", new MatchConditions { IfMatch = archived.Etag });
+                    roomId, "planning", new MatchConditions { IfMatch = archived.ETag });
                 Assert.That(deleted.Status, Is.EqualTo(204));
                 await _client.DeleteTopicAsync(roomId, "general");
             }

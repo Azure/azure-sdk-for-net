@@ -112,7 +112,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             WebPubSubChatUserKind kind = default;
             string id = default;
             string nickname = default;
-            ETag etag = default;
+            ETag eTag = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             string roleName = default;
             foreach (var prop in element.EnumerateObject())
@@ -134,7 +134,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                 }
                 if (prop.NameEquals("etag"u8))
                 {
-                    etag = new ETag(prop.Value.GetString());
+                    eTag = new ETag(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("roleName"u8))
@@ -151,7 +151,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                 kind,
                 id,
                 nickname,
-                etag,
+                eTag,
                 additionalBinaryDataProperties,
                 roleName);
         }

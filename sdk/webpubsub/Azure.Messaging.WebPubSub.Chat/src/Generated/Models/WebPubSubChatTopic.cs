@@ -12,21 +12,21 @@ using Azure;
 namespace Azure.Messaging.WebPubSub.Chat
 {
     /// <summary> Represents a chat topic in a room. </summary>
-    public partial class ChatTopic
+    public partial class WebPubSubChatTopic
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ChatTopic"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="WebPubSubChatTopic"/>. </summary>
         /// <param name="id"> Topic identifier unique within the room. </param>
         /// <param name="title"> Topic title. </param>
         /// <param name="createdOn"> Timestamp when the topic was created. </param>
         /// <param name="createdBy"> User who created the topic. </param>
         /// <param name="state"> Current lifecycle state of the topic. </param>
         /// <param name="conversationId"> Conversation associated with this topic. </param>
-        /// <param name="etag"> The entity tag for this resource. </param>
+        /// <param name="eTag"> The entity tag for this resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ChatTopic(string id, string title, DateTimeOffset createdOn, string createdBy, ChatTopicState state, string conversationId, ETag etag, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal WebPubSubChatTopic(string id, string title, DateTimeOffset createdOn, string createdBy, WebPubSubChatTopicState state, string conversationId, ETag eTag, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
             Title = title;
@@ -34,7 +34,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             CreatedBy = createdBy;
             State = state;
             ConversationId = conversationId;
-            Etag = etag;
+            ETag = eTag;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -54,6 +54,6 @@ namespace Azure.Messaging.WebPubSub.Chat
         public string ConversationId { get; }
 
         /// <summary> The entity tag for this resource. </summary>
-        public ETag Etag { get; }
+        public ETag ETag { get; }
     }
 }

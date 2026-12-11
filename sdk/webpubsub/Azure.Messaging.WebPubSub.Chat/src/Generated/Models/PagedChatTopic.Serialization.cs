@@ -88,7 +88,7 @@ namespace Azure.Messaging.WebPubSub.Chat
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (ChatTopic item in Value)
+            foreach (WebPubSubChatTopic item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -140,17 +140,17 @@ namespace Azure.Messaging.WebPubSub.Chat
             {
                 return null;
             }
-            IList<ChatTopic> value = default;
+            IList<WebPubSubChatTopic> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<ChatTopic> array = new List<ChatTopic>();
+                    List<WebPubSubChatTopic> array = new List<WebPubSubChatTopic>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ChatTopic.DeserializeChatTopic(item, options));
+                        array.Add(WebPubSubChatTopic.DeserializeWebPubSubChatTopic(item, options));
                     }
                     value = array;
                     continue;
@@ -169,7 +169,7 @@ namespace Azure.Messaging.WebPubSub.Chat
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new PagedChatTopic(value ?? new ChangeTrackingList<ChatTopic>(), nextLink, additionalBinaryDataProperties);
+            return new PagedChatTopic(value ?? new ChangeTrackingList<WebPubSubChatTopic>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

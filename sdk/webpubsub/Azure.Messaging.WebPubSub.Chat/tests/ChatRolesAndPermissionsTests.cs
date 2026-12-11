@@ -15,25 +15,25 @@ namespace Azure.Messaging.WebPubSub.Chat.Tests
         {
             var role = new WebPubSubChatRole(new[]
             {
-                ChatPermission.RoomPublishMessage,
-                ChatPermission.RoomHistory,
-                ChatPermission.RoomInvite,
+                WebPubSubChatPermission.RoomPublishMessage,
+                WebPubSubChatPermission.RoomHistory,
+                WebPubSubChatPermission.RoomInvite,
             });
 
             Assert.That(
                 role.Permissions,
                 Is.EquivalentTo(new[]
                 {
-                    ChatPermission.RoomPublishMessage,
-                    ChatPermission.RoomHistory,
-                    ChatPermission.RoomInvite,
+                    WebPubSubChatPermission.RoomPublishMessage,
+                    WebPubSubChatPermission.RoomHistory,
+                    WebPubSubChatPermission.RoomInvite,
                 }));
         }
 
         [Test]
         public void ChatRoleConstructor_NullPermissions_Throws()
         {
-            Assert.Throws<ArgumentNullException>(() => new WebPubSubChatRole((IEnumerable<ChatPermission>)null));
+            Assert.Throws<ArgumentNullException>(() => new WebPubSubChatRole((IEnumerable<WebPubSubChatPermission>)null));
         }
     }
 }

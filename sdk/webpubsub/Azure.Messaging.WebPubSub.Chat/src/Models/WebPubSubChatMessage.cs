@@ -20,7 +20,7 @@ namespace Azure.Messaging.WebPubSub.Chat
         /// <param name="createdBy"> User who created the message. </param>
         /// <param name="content"> Message content. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="createdBy"/> or <paramref name="content"/> is null. </exception>
-        public WebPubSubChatMessage(string createdBy, WebPubSubChatMessageContent content)
+        internal WebPubSubChatMessage(string createdBy, WebPubSubChatMessageContent content)
         {
             Argument.AssertNotNull(createdBy, nameof(createdBy));
             Argument.AssertNotNull(content, nameof(content));
@@ -28,5 +28,13 @@ namespace Azure.Messaging.WebPubSub.Chat
             CreatedBy = createdBy;
             Content = content;
         }
+
+        // WebPubSubChatMessage is output-only on the public API; message updates use UpdateMessageOptions.
+        /// <summary> User who created the message. </summary>
+        public string CreatedBy { get; }
+
+        // WebPubSubChatMessage is output-only on the public API; message updates use UpdateMessageOptions.
+        /// <summary> Message content. </summary>
+        public WebPubSubChatMessageContent Content { get; }
     }
 }

@@ -1,14 +1,19 @@
 # Release History
 
-## 1.0.0-beta.3 (Unreleased)
+## 1.0.0 (Unreleased)
 
 ### Features Added
 
+- First stable release of the Azure Web PubSub Chat client library for .NET, targeting service API version `2026-11-01` by default.
+
 ### Breaking Changes
 
-### Bugs Fixed
-
-### Other Changes
+- Removed preview service API versions `ServiceVersion.V2026_02_01_Preview` and `ServiceVersion.V2026_08_01_Preview` from `WebPubSubChatServiceClientOptions.ServiceVersion` in favor of `ServiceVersion.V2026_11_01`.
+- Renamed `ChatTopic` to `WebPubSubChatTopic`, `ChatTopicState` to `WebPubSubChatTopicState`, and `ChatPermission` to `WebPubSubChatPermission`.
+- Replaced `ChatUserRoom` with `WebPubSubChatRoom` as the item type returned by `GetRoomsForUser` and `GetRoomsForUserAsync`.
+- Renamed `WebPubSubChatRoom.DefaultConversation` to `DefaultConversationId`.
+- Renamed `Etag` to `ETag` across all models.
+- Made `WebPubSubChatMessage` output-only by removing its public constructor and property setters; use `UpdateMessageOptions` to update messages.
 
 ## 1.0.0-beta.2 (2026-11-25)
 
