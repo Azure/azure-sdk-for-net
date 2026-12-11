@@ -180,7 +180,7 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
         }
 
         // Restore the GA 1.4.0 visible parameter order with optional defaults; ModelFactoryVisitor moved privateEndpointId to the end
-        // and emitted the 1.4.0 signature only as a hidden overload without defaults. See https://github.com/Azure/azure-sdk-for-net/issues/57525.
+        // and emitted the 1.4.0 signature only as a hidden overload without defaults. See https://github.com/Azure/azure-sdk-for-net/issues/65616.
         /// <summary> Initializes a new instance of <see cref="ContainerRegistry.ContainerRegistryPrivateEndpointConnectionData"/>. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the private link resource. </param>
@@ -215,7 +215,7 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
         }
 
         // Restore the GA 1.4.0 visible parameter order with optional defaults; ModelFactoryVisitor moved identity to the end
-        // and emitted the 1.4.0 signature only as a hidden overload without defaults. See https://github.com/Azure/azure-sdk-for-net/issues/57525.
+        // and emitted the 1.4.0 signature only as a hidden overload without defaults. See https://github.com/Azure/azure-sdk-for-net/issues/65616.
         /// <summary> Initializes a new instance of <see cref="ContainerRegistry.ContainerRegistryCredentialSetData"/>. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
@@ -256,7 +256,7 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
         }
 
         // Restore the GA 1.4.0 visible parameter order with optional defaults; ModelFactoryVisitor moved activationStatus to the end
-        // and emitted the 1.4.0 signature only as a hidden overload without defaults. See https://github.com/Azure/azure-sdk-for-net/issues/57525.
+        // and emitted the 1.4.0 signature only as a hidden overload without defaults. See https://github.com/Azure/azure-sdk-for-net/issues/65616.
         /// <summary> Initializes a new instance of <see cref="ContainerRegistry.ConnectedRegistryData"/>. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>

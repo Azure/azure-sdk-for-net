@@ -7,6 +7,10 @@
 - Updated the default API version to `2026-11-01` for the stable release.
 - Added stable support for regional registry endpoints and IPv4/IPv6 dual-stack connectivity.
 
+### Bugs Fixed
+
+- Fixed `ConnectedRegistryData.Mode` so values assigned on request models are serialized to `properties.mode` and values returned by the service are deserialized into `Mode` (regressed in `1.5.0-beta.3` through `1.5.0-beta.5`).
+
 ### Other Changes
 
 - Removed preview-only archive, archive-version, import/export-pipeline, and pipeline-run APIs. Applications using these features must continue using `1.5.0-beta.5`.

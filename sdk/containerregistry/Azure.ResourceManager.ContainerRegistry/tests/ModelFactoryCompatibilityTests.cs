@@ -321,5 +321,19 @@ namespace Azure.ResourceManager.ContainerRegistry.Tests
             Assert.That(empty.StatusDetails, Is.Empty);
             Assert.That(empty.NotificationsList, Is.Empty);
         }
+
+        [Test]
+        public void ConnectedRegistryModeSerializesAndDeserializesWireField()
+        {
+            var options = new ModelReaderWriterOptions("W");
+            using var json = JsonDocument.Parse(ModelReaderWriter.Write(new ConnectedRegistryData { Mode = ConnectedRegistryMode.ReadOnly }, options));
+            Assert.That(json.RootElement.GetProperty("properties").GetProperty("mode").GetString(), Is.EqualTo("ReadOnly"));
+
+            var response = ModelReaderWriter.Read<ConnectedRegistryData>(BinaryData.FromString("{\"properties\":{\"mode\":\"ReadWrite\"}}"), options);
+            Assert.That(response.Mode, Is.EqualTo(ConnectedRegistryMode.ReadWrite));
+
+            var unset = new ConnectedRegistryData();
+            Assert.That(unset.Mode, Is.Null);
+        }
     }
 }
