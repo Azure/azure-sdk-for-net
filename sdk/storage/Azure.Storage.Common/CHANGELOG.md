@@ -8,7 +8,7 @@
 
 ### Bugs Fixed
 
-- Fixed CRC64 structured message encoding for content lengths above 16 MiB that are just above a multiple of the segment content length, which previously computed an incorrect segment count and encoded length. (#65601)
+- Fixed CRC64 uploads failing or sending an invalid request for certain large payload sizes. (#65601)
 
 
 ### Other Changes
