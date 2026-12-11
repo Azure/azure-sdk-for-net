@@ -31,18 +31,18 @@ The Azure Monitor health models data-plane client library lets .NET applications
 
 This library supports [.NET Standard 2.0](https://learn.microsoft.com/dotnet/standard/net-standard) and runtimes that implement it.
 
+The service is available in Azure public cloud only.
+
 See the [Azure SDK support policy](https://azure.github.io/azure-sdk/policies_support.html) for more details.
 
 ### Install the package
 
-Install the client library for .NET and Azure Identity with [NuGet](https://www.nuget.org/) once a preview is published:
+Install the client library for .NET and Azure Identity with [NuGet](https://www.nuget.org/):
 
 ```dotnetcli
 dotnet add package Azure.Monitor.CloudHealth --prerelease
 dotnet add package Azure.Identity
 ```
-
-The first preview of this package is not yet available on NuGet. To try the unreleased library, follow the repository's [build-from-source instructions](https://github.com/Azure/azure-sdk-for-net/blob/main/CONTRIBUTING.md) and add a project reference to `sdk/monitor/Azure.Monitor.CloudHealth/src/Azure.Monitor.CloudHealth.csproj` in your local checkout.
 
 ### Prerequisites
 
@@ -52,7 +52,17 @@ The first preview of this package is not yet available on NuGet. To try the unre
 
 ### Get the data-plane endpoint
 
-Retrieve your health model with the control-plane [Health Models - Get](https://learn.microsoft.com/rest/api/health-models/health-models/get) operation and use the data-plane URL returned by that response as the endpoint for this SDK. The endpoint URL will be exposed in the next control-plane API version; use a version that includes it.
+Retrieve your health model with the control-plane [Health Models - Get](https://learn.microsoft.com/rest/api/health-models/health-models/get) operation using API version `2026-12-01-preview`, and use the returned `properties.dataPlaneUri` as the endpoint for this SDK. Earlier control-plane API versions do not expose this property.
+
+For example, use the Azure CLI to retrieve the endpoint. Replace `<health-model-resource-id>` with the model's full ARM resource ID, beginning with `/subscriptions/`:
+
+```azurecli
+az rest --method get \
+  --url "https://management.azure.com<health-model-resource-id>?api-version=2026-12-01-preview" \
+  --query properties.dataPlaneUri --output tsv
+```
+
+This control-plane API version is for endpoint discovery and is separate from the data-plane API version used by this client.
 
 The data-plane URL looks like `https://contoso-1f33ba.eastus.data.cloudhealth.azure.com`. The hostname in the examples is illustrative; replace it with the URL returned for your health model.
 
@@ -78,7 +88,7 @@ var endpoint = new Uri("https://contoso-1f33ba.eastus.data.cloudhealth.azure.com
 var client = new CloudHealthDataPlaneClient(endpoint, new DefaultAzureCredential());
 ```
 
-For local development, sign in with the [Azure CLI](https://learn.microsoft.com/cli/azure/authenticate-azure-cli-interactively) using `az login`. `DefaultAzureCredential` can use that signed-in identity. Ensure the identity has the required data-plane permissions; subscription management permissions alone might not grant access. In Azure, prefer a managed identity with the appropriate permissions.
+Use an identity with the required data-plane permissions. For authentication options and configuration, see the [Azure Identity authentication guidance](https://learn.microsoft.com/dotnet/azure/sdk/authentication/).
 
 ## Key concepts
 
@@ -311,8 +321,10 @@ For more detailed instructions on how to enable logs, see [Azure SDK for .NET lo
 ## Next steps
 
 - Explore the [health models documentation](https://learn.microsoft.com/azure/azure-monitor/health-models/overview) for concepts and configuration.
-- Find the library's [source code](https://github.com/Azure/azure-sdk-for-net/tree/main/sdk/monitor/Azure.Monitor.CloudHealth/src). The NuGet package will be available after the first preview release.
+- Find the library's [source code](https://github.com/Azure/azure-sdk-for-net/tree/main/sdk/monitor/Azure.Monitor.CloudHealth/src).
 
 ## Contributing
 
 If you'd like to contribute to this library, please read the [contributing guide](https://github.com/Azure/azure-sdk-for-net/blob/main/CONTRIBUTING.md) to learn more about how to build and test the code.
+
+For package-specific live test instructions, see [Testing](CONTRIBUTING.md#testing).

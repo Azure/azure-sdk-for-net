@@ -13,6 +13,7 @@ using System.Threading.Tasks;
 using Azure.Core;
 using Azure.Core.Pipeline;
 using Azure.Core.TestFramework;
+using Azure.Core.Tests;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -40,6 +41,7 @@ namespace Azure.Monitor.CloudHealth.Tests
         [TestCase(true)]
         public async Task CanQueryHealthModel(bool isAsync)
         {
+            using var listener = new ClientDiagnosticListener(typeof(CloudHealthDataPlaneClient).Namespace, asyncLocal: true);
             var transport = new MockTransport(CreateResponse(
                 """{"rootEntityName":"root","healthModelExists":true,"healthModelState":"Healthy"}"""));
             CloudHealthDataPlaneClient client = CreateClient(transport);
@@ -48,6 +50,8 @@ namespace Azure.Monitor.CloudHealth.Tests
                 ? (await client.GetStatusAsync()).Value
                 : client.GetStatus().Value;
 
+            listener.AssertScope("CloudHealthDataPlaneClient.GetStatus",
+                new KeyValuePair<string, string>("az.namespace", "Microsoft.CloudHealth"));
             Assert.That(result.RootEntityName, Is.EqualTo("root"));
             Assert.That(result.HasHealthModel, Is.True);
             Assert.That(result.HealthModelState, Is.EqualTo(CloudHealthState.Healthy));
