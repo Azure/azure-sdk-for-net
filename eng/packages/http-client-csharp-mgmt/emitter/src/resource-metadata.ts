@@ -756,8 +756,11 @@ export function assignNonResourceMethodsToResources(
       methodsToRemove.add(method.methodId);
     } else if (method.resourceModelId) {
       // Prefix matching failed; try matching by resource model ID.
-      const match = resources.find(
-        (r) => r.resourceModelId === method.resourceModelId
+      const match = findResourceMatchByModelId(
+        resources,
+        method.resourceModelId,
+        method.operationPath,
+        method.methodId
       );
       if (match) {
         match.metadata.methods.push({
@@ -808,11 +811,54 @@ export function assignNonResourceMethodsToResources(
         nonResourceMethods.splice(i, 1);
       }
     }
+  }
+}
 
-    for (const resource of resources) {
-      sortResourceMethods(resource.metadata.methods);
+export function findResourceMatchByModelId(
+  resources: ArmResourceSchema[],
+  resourceModelId: string,
+  operationPath: RequestPath,
+  methodId: string
+): ArmResourceSchema | undefined {
+  const matches = resources.filter(
+    (r) => r.resourceModelId === resourceModelId
+  );
+  if (matches.length <= 1) {
+    return matches[0];
+  }
+
+  // 1. Prefer candidates with the same scope nesting (e.g. direct resource over nested extension).
+  const sameNestingMatches = matches.filter(
+    (r) =>
+      r.metadata.resourceIdPattern !== undefined &&
+      operationPath.hasSameScopeNesting(r.metadata.resourceIdPattern)
+  );
+  const candidates =
+    sameNestingMatches.length > 0 ? sameNestingMatches : matches;
+  if (candidates.length === 1) {
+    return candidates[0];
+  }
+
+  // 2. Prefer a candidate that already owns an operation from the same declaring interface.
+  const methodContainer = getMethodContainerId(methodId);
+  if (methodContainer !== undefined) {
+    const sameInterfaceMatch = candidates.find((r) =>
+      r.metadata.methods.some(
+        (m) => getMethodContainerId(m.methodId) === methodContainer
+      )
+    );
+    if (sameInterfaceMatch) {
+      return sameInterfaceMatch;
     }
   }
+
+  // 3. Deterministic fallback to the first candidate in resource order.
+  return candidates[0];
+}
+
+function getMethodContainerId(methodId: string): string | undefined {
+  const lastDot = methodId.lastIndexOf(".");
+  return lastDot > 0 ? methodId.slice(0, lastDot) : undefined;
 }
 
 function operationPathEndsWithResourceType(
@@ -1283,11 +1329,6 @@ function postProcessExpandedArmResources(
       continue;
     }
     filteredResources.push(resource);
-  }
-
-  // Re-sort methods in resources that may have received additional methods from filtered resources
-  for (const resource of filteredResources) {
-    sortResourceMethods(resource.metadata.methods);
   }
 
   // Step 8: Update scope from resource ID patterns
