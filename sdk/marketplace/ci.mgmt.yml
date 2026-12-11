@@ -8,6 +8,7 @@ trigger:
     - release/*
   paths:
     include:
+    - sdk/marketplace/Azure.ResourceManager.Marketplace.ProfessionalService
     - sdk/marketplace/Azure.ResourceManager.Marketplace.Reviews
     - sdk/marketplace/Azure.ResourceManager.Marketplace
 extends:
@@ -16,6 +17,8 @@ extends:
     ServiceDirectory: marketplace
     LimitForPullRequest: true
     Artifacts:
+    - name: Azure.ResourceManager.Marketplace.ProfessionalService
+      safeName: AzureResourceManagerMarketplaceProfessionalService
     - name: Azure.ResourceManager.Marketplace.Reviews
       safeName: AzureResourceManagerMarketplaceReviews
     - name: Azure.ResourceManager.Marketplace
