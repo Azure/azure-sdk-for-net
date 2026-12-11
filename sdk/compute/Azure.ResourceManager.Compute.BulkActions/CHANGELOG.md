@@ -24,6 +24,8 @@ The following changes affect preview APIs available in the `1.2.0-beta.*` releas
 - Removed the single-argument constructors and the `Resources` setters from `ExecuteStartContent`, `ExecuteDeallocateContent`, `ExecuteHibernateContent`, and `ExecuteDeleteContent`. Supply both `executionParameters` and `resources` when constructing these models.
 - Removed the `ResourcesWithContext` properties from the execute-content models and the `ResourceWithContext` and `ResourcesWithContext` models. Use `UserRequestResources` through the execute-content models' `Resources` property instead.
 - Updated the corresponding `ArmComputeBulkActionsModelFactory` methods to reflect the removed models and properties.
+- Renamed bulk-create enum types to use singular names and normalized storage-account, disk-controller, and security-encryption enum member casing.
+- Renamed `UefiSettings.IsVTpmEnabled` to `IsVirtualTpmEnabled` and bulk-create per-VM operation-status methods to `GetVirtualMachineOperationStatuses` and `GetVirtualMachineOperationStatusesAsync`.
 
 ### Other Changes
 

@@ -506,11 +506,8 @@ namespace Azure.ResourceManager.Compute.BulkActions
         /// <param name="location"> The location name. </param>
         /// <param name="asyncOperationId"> The async operation id. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static async Task<Response<OperationStatusResult>> GetAsyncOperationStatusAsync(this SubscriptionResource subscriptionResource, AzureLocation location, string asyncOperationId, CancellationToken cancellationToken = default)
+        internal static async Task<Response<OperationStatusResult>> GetAsyncOperationStatusAsync(this SubscriptionResource subscriptionResource, AzureLocation location, string asyncOperationId, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
-
             return await GetMockableComputeBulkActionsSubscriptionResource(subscriptionResource).GetAsyncOperationStatusAsync(location, asyncOperationId, cancellationToken).ConfigureAwait(false);
         }
 
@@ -525,11 +522,8 @@ namespace Azure.ResourceManager.Compute.BulkActions
         /// <param name="location"> The location name. </param>
         /// <param name="asyncOperationId"> The async operation id. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static Response<OperationStatusResult> GetAsyncOperationStatus(this SubscriptionResource subscriptionResource, AzureLocation location, string asyncOperationId, CancellationToken cancellationToken = default)
+        internal static Response<OperationStatusResult> GetAsyncOperationStatus(this SubscriptionResource subscriptionResource, AzureLocation location, string asyncOperationId, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
-
             return GetMockableComputeBulkActionsSubscriptionResource(subscriptionResource).GetAsyncOperationStatus(location, asyncOperationId, cancellationToken);
         }
 
@@ -544,11 +538,8 @@ namespace Azure.ResourceManager.Compute.BulkActions
         /// <param name="location"> The location name. </param>
         /// <param name="asyncOperationId"> The async operation id. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static async Task<Response<OperationStatusResult>> GetBulkCreateAsyncOperationStatusAsync(this SubscriptionResource subscriptionResource, AzureLocation location, string asyncOperationId, CancellationToken cancellationToken = default)
+        internal static async Task<Response<OperationStatusResult>> GetBulkCreateAsyncOperationStatusAsync(this SubscriptionResource subscriptionResource, AzureLocation location, string asyncOperationId, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
-
             return await GetMockableComputeBulkActionsSubscriptionResource(subscriptionResource).GetBulkCreateAsyncOperationStatusAsync(location, asyncOperationId, cancellationToken).ConfigureAwait(false);
         }
 
@@ -563,11 +554,8 @@ namespace Azure.ResourceManager.Compute.BulkActions
         /// <param name="location"> The location name. </param>
         /// <param name="asyncOperationId"> The async operation id. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static Response<OperationStatusResult> GetBulkCreateAsyncOperationStatus(this SubscriptionResource subscriptionResource, AzureLocation location, string asyncOperationId, CancellationToken cancellationToken = default)
+        internal static Response<OperationStatusResult> GetBulkCreateAsyncOperationStatus(this SubscriptionResource subscriptionResource, AzureLocation location, string asyncOperationId, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
-
             return GetMockableComputeBulkActionsSubscriptionResource(subscriptionResource).GetBulkCreateAsyncOperationStatus(location, asyncOperationId, cancellationToken);
         }
     }

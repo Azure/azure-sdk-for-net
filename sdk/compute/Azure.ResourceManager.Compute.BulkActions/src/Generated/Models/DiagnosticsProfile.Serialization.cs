@@ -14,7 +14,7 @@ using Azure.ResourceManager.Compute.BulkActions;
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
     /// <summary> Specifies the boot diagnostic settings state. Minimum compute api-version: 2015-06-15. </summary>
-    internal partial class DiagnosticsProfile : IJsonModel<DiagnosticsProfile>
+    public partial class DiagnosticsProfile : IJsonModel<DiagnosticsProfile>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
@@ -74,11 +74,6 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             {
                 throw new FormatException($"The model {nameof(DiagnosticsProfile)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(BootDiagnostics))
-            {
-                writer.WritePropertyName("bootDiagnostics"u8);
-                writer.WriteObjectValue(BootDiagnostics, options);
-            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -121,25 +116,15 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             {
                 return null;
             }
-            BootDiagnostics bootDiagnostics = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
-                if (prop.NameEquals("bootDiagnostics"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    bootDiagnostics = BootDiagnostics.DeserializeBootDiagnostics(prop.Value, options);
-                    continue;
-                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new DiagnosticsProfile(bootDiagnostics, additionalBinaryDataProperties);
+            return new DiagnosticsProfile(additionalBinaryDataProperties);
         }
     }
 }

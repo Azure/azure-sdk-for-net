@@ -78,7 +78,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             {
                 writer.WritePropertyName("listeners"u8);
                 writer.WriteStartArray();
-                foreach (WinRMListener item in Listeners)
+                foreach (BulkActionWinRMListener item in Listeners)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -126,7 +126,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             {
                 return null;
             }
-            IList<WinRMListener> listeners = default;
+            IList<BulkActionWinRMListener> listeners = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -136,10 +136,10 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     {
                         continue;
                     }
-                    List<WinRMListener> array = new List<WinRMListener>();
+                    List<BulkActionWinRMListener> array = new List<BulkActionWinRMListener>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(WinRMListener.DeserializeWinRMListener(item, options));
+                        array.Add(BulkActionWinRMListener.DeserializeBulkActionWinRMListener(item, options));
                     }
                     listeners = array;
                     continue;
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new WinRMConfiguration(listeners ?? new ChangeTrackingList<WinRMListener>(), additionalBinaryDataProperties);
+            return new WinRMConfiguration(listeners ?? new ChangeTrackingList<BulkActionWinRMListener>(), additionalBinaryDataProperties);
         }
     }
 }

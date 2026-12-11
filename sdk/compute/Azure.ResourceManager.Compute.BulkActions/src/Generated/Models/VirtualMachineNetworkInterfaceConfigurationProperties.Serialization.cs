@@ -84,11 +84,6 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 writer.WritePropertyName("primary"u8);
                 writer.WriteBooleanValue(IsPrimary.Value);
             }
-            if (Optional.IsDefined(DeleteOption))
-            {
-                writer.WritePropertyName("deleteOption"u8);
-                writer.WriteStringValue(DeleteOption.Value.ToString());
-            }
             if (Optional.IsDefined(EnableAcceleratedNetworking))
             {
                 writer.WritePropertyName("enableAcceleratedNetworking"u8);
@@ -121,7 +116,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             }
             writer.WritePropertyName("ipConfigurations"u8);
             writer.WriteStartArray();
-            foreach (VirtualMachineNetworkInterfaceIPConfiguration item in IPConfigurations)
+            foreach (BulkActionsVirtualMachineNetworkInterfaceIPConfiguration item in IPConfigurations)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -130,16 +125,6 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             {
                 writer.WritePropertyName("dscpConfiguration"u8);
                 writer.WriteObjectValue(DscpConfiguration, options);
-            }
-            if (Optional.IsDefined(AuxiliaryMode))
-            {
-                writer.WritePropertyName("auxiliaryMode"u8);
-                writer.WriteStringValue(AuxiliaryMode.Value.ToString());
-            }
-            if (Optional.IsDefined(AuxiliarySku))
-            {
-                writer.WritePropertyName("auxiliarySku"u8);
-                writer.WriteStringValue(AuxiliarySku.Value.ToString());
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -184,17 +169,14 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 return null;
             }
             bool? isPrimary = default;
-            DeleteConfig? deleteOption = default;
             bool? enableAcceleratedNetworking = default;
             bool? disableTcpStateTracking = default;
             bool? enableFpga = default;
             bool? enableIPForwarding = default;
             ComputeBulkActionsSubResourceInfo networkSecurityGroup = default;
             VirtualMachineNetworkInterfaceDnsSettingsConfiguration dnsSettings = default;
-            IList<VirtualMachineNetworkInterfaceIPConfiguration> ipConfigurations = default;
+            IList<BulkActionsVirtualMachineNetworkInterfaceIPConfiguration> ipConfigurations = default;
             ComputeBulkActionsSubResourceInfo dscpConfiguration = default;
-            NetworkInterfaceAuxiliaryMode? auxiliaryMode = default;
-            NetworkInterfaceAuxiliarySku? auxiliarySku = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -205,15 +187,6 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                         continue;
                     }
                     isPrimary = prop.Value.GetBoolean();
-                    continue;
-                }
-                if (prop.NameEquals("deleteOption"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    deleteOption = new DeleteConfig(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("enableAcceleratedNetworking"u8))
@@ -272,10 +245,10 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 }
                 if (prop.NameEquals("ipConfigurations"u8))
                 {
-                    List<VirtualMachineNetworkInterfaceIPConfiguration> array = new List<VirtualMachineNetworkInterfaceIPConfiguration>();
+                    List<BulkActionsVirtualMachineNetworkInterfaceIPConfiguration> array = new List<BulkActionsVirtualMachineNetworkInterfaceIPConfiguration>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(VirtualMachineNetworkInterfaceIPConfiguration.DeserializeVirtualMachineNetworkInterfaceIPConfiguration(item, options));
+                        array.Add(BulkActionsVirtualMachineNetworkInterfaceIPConfiguration.DeserializeBulkActionsVirtualMachineNetworkInterfaceIPConfiguration(item, options));
                     }
                     ipConfigurations = array;
                     continue;
@@ -289,24 +262,6 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     dscpConfiguration = ComputeBulkActionsSubResourceInfo.DeserializeComputeBulkActionsSubResourceInfo(prop.Value, options);
                     continue;
                 }
-                if (prop.NameEquals("auxiliaryMode"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    auxiliaryMode = new NetworkInterfaceAuxiliaryMode(prop.Value.GetString());
-                    continue;
-                }
-                if (prop.NameEquals("auxiliarySku"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    auxiliarySku = new NetworkInterfaceAuxiliarySku(prop.Value.GetString());
-                    continue;
-                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
@@ -314,17 +269,14 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             }
             return new VirtualMachineNetworkInterfaceConfigurationProperties(
                 isPrimary,
-                deleteOption,
                 enableAcceleratedNetworking,
                 disableTcpStateTracking,
                 enableFpga,
                 enableIPForwarding,
                 networkSecurityGroup,
                 dnsSettings,
-                ipConfigurations ?? new ChangeTrackingList<VirtualMachineNetworkInterfaceIPConfiguration>(),
+                ipConfigurations ?? new ChangeTrackingList<BulkActionsVirtualMachineNetworkInterfaceIPConfiguration>(),
                 dscpConfiguration,
-                auxiliaryMode,
-                auxiliarySku,
                 additionalBinaryDataProperties);
         }
     }

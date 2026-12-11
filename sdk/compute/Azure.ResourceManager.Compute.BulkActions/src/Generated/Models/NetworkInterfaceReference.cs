@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Core;
 
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
@@ -22,12 +23,29 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <param name="id"> The Azure resource ID. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="properties"> Describes a network interface reference properties. </param>
-        internal NetworkInterfaceReference(string id, IDictionary<string, BinaryData> additionalBinaryDataProperties, NetworkInterfaceReferenceProperties properties) : base(id, additionalBinaryDataProperties)
+        internal NetworkInterfaceReference(ResourceIdentifier id, IDictionary<string, BinaryData> additionalBinaryDataProperties, NetworkInterfaceReferenceProperties properties) : base(id, additionalBinaryDataProperties)
         {
             Properties = properties;
         }
 
         /// <summary> Describes a network interface reference properties. </summary>
-        public NetworkInterfaceReferenceProperties Properties { get; set; }
+        internal NetworkInterfaceReferenceProperties Properties { get; set; }
+
+        /// <summary> Specifies the primary network interface in case the virtual machine has more than 1 network interface. </summary>
+        public bool? IsPrimary
+        {
+            get
+            {
+                return Properties is null ? default : Properties.IsPrimary;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new NetworkInterfaceReferenceProperties();
+                }
+                Properties.IsPrimary = value;
+            }
+        }
     }
 }

@@ -126,7 +126,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             {
                 return null;
             }
-            SecurityEncryptionTypes? securityEncryptionType = default;
+            BulkActionsSecurityEncryptionType? securityEncryptionType = default;
             DiskEncryptionSetParametersContent diskEncryptionSet = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     {
                         continue;
                     }
-                    securityEncryptionType = new SecurityEncryptionTypes(prop.Value.GetString());
+                    securityEncryptionType = new BulkActionsSecurityEncryptionType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("diskEncryptionSet"u8))

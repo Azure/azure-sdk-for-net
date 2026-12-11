@@ -116,7 +116,7 @@ namespace Azure.ResourceManager.Compute.BulkActions
             return message;
         }
 
-        internal HttpMessage CreateVirtualMachinesGetOperationStatusRequest(Guid subscriptionId, string resourceGroupName, AzureLocation location, string name, RequestContext context)
+        internal HttpMessage CreateGetVirtualMachineOperationStatusesRequest(Guid subscriptionId, string resourceGroupName, AzureLocation location, string name, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.Compute.BulkActions
             return message;
         }
 
-        internal HttpMessage CreateNextVirtualMachinesGetOperationStatusRequest(Uri nextPage, Guid subscriptionId, string resourceGroupName, AzureLocation location, string name, RequestContext context)
+        internal HttpMessage CreateNextGetVirtualMachineOperationStatusesRequest(Uri nextPage, Guid subscriptionId, string resourceGroupName, AzureLocation location, string name, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             if (nextPage.IsAbsoluteUri)

@@ -36,10 +36,9 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <param name="settings"> JSON formatted public settings for the extension. </param>
         /// <param name="protectedSettings"> The extension can contain either protectedSettings or protectedSettingsFromKeyVault or no protected settings at all. </param>
         /// <param name="isSuppressFailures"> Indicates whether failures stemming from the extension will be suppressed (Operational failures such as not connecting to the VM will not be suppressed regardless of this value). The default is false. </param>
-        /// <param name="protectedSettingsFromKeyVault"> The extensions protected settings that are passed by reference, and consumed from key vault. </param>
         /// <param name="provisionAfterExtensions"> Collection of extension names after which this extension needs to be provisioned. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal BulkActionVMExtensionProperties(string forceUpdateTag, string publisher, string @type, string typeHandlerVersion, bool? isAutoUpgradeMinorVersion, bool? enableAutomaticUpgrade, IDictionary<string, BinaryData> settings, IDictionary<string, BinaryData> protectedSettings, bool? isSuppressFailures, KeyVaultSecretReference protectedSettingsFromKeyVault, IList<string> provisionAfterExtensions, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal BulkActionVMExtensionProperties(string forceUpdateTag, string publisher, string @type, string typeHandlerVersion, bool? isAutoUpgradeMinorVersion, bool? enableAutomaticUpgrade, IDictionary<string, BinaryData> settings, IDictionary<string, BinaryData> protectedSettings, bool? isSuppressFailures, IList<string> provisionAfterExtensions, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ForceUpdateTag = forceUpdateTag;
             Publisher = publisher;
@@ -50,7 +49,6 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             Settings = settings;
             ProtectedSettings = protectedSettings;
             IsSuppressFailures = isSuppressFailures;
-            ProtectedSettingsFromKeyVault = protectedSettingsFromKeyVault;
             ProvisionAfterExtensions = provisionAfterExtensions;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -131,9 +129,6 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
 
         /// <summary> Indicates whether failures stemming from the extension will be suppressed (Operational failures such as not connecting to the VM will not be suppressed regardless of this value). The default is false. </summary>
         public bool? IsSuppressFailures { get; set; }
-
-        /// <summary> The extensions protected settings that are passed by reference, and consumed from key vault. </summary>
-        public KeyVaultSecretReference ProtectedSettingsFromKeyVault { get; set; }
 
         /// <summary> Collection of extension names after which this extension needs to be provisioned. </summary>
         public IList<string> ProvisionAfterExtensions { get; }

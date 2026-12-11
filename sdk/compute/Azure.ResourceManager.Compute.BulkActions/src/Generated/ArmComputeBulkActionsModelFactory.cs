@@ -32,14 +32,14 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <summary> The execution settings for a bulk action. </summary>
         /// <param name="retryPolicy"> The retry settings for the bulk action. </param>
         /// <param name="shouldVerifyVmAgentHealth"> If true, Bulk Actions verifies the virtual machine guest agent health after a start operation. Setting this property to true for any other operation causes the request to fail. </param>
-        /// <param name="capacityRecommendationParameters"> Capacity recommendation parameters for the request. When provided on an executeStart request, the service computes placement recommendations only if the VM fails to start due to an allocation failure; the recommendations for the desired sizes and locations are then surfaced in the operation's capacityRecommendation response. </param>
+        /// <param name="capacityRecommendationSettings"> Capacity recommendation parameters for the request. When provided on an executeStart request, the service computes placement recommendations only if the VM fails to start due to an allocation failure; the recommendations for the desired sizes and locations are then surfaced in the operation's capacityRecommendation response. </param>
         /// <param name="additionalCreateParameters"> Additional configuration for Create. </param>
         /// <returns> A new <see cref="Models.BulkActionExecutionParameterDetail"/> instance for mocking. </returns>
-        public static BulkActionExecutionParameterDetail BulkActionExecutionParameterDetail(BulkOperationRetryPolicy retryPolicy = default, bool? shouldVerifyVmAgentHealth = default, BulkActionsCapacityRecommendationParametersContent capacityRecommendationParameters = default, IDictionary<string, BinaryData> additionalCreateParameters = default)
+        public static BulkActionExecutionParameterDetail BulkActionExecutionParameterDetail(BulkOperationRetryPolicy retryPolicy = default, bool? shouldVerifyVmAgentHealth = default, BulkActionCapacityRecommendationSettings capacityRecommendationSettings = default, IDictionary<string, BinaryData> additionalCreateParameters = default)
         {
             additionalCreateParameters ??= new ChangeTrackingDictionary<string, BinaryData>();
 
-            return new BulkActionExecutionParameterDetail(retryPolicy, shouldVerifyVmAgentHealth, capacityRecommendationParameters, additionalCreateParameters ?? new ChangeTrackingDictionary<string, BinaryData>(), default);
+            return new BulkActionExecutionParameterDetail(retryPolicy, shouldVerifyVmAgentHealth, capacityRecommendationSettings, additionalCreateParameters ?? new ChangeTrackingDictionary<string, BinaryData>(), default);
         }
 
         /// <summary> The retry settings for a bulk action. </summary>
@@ -56,13 +56,13 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <param name="desiredLocations"> The list of desired Azure regions to be considered for the capacity recommendation. </param>
         /// <param name="desiredSizes"> The list of desired VM sizes (SKUs) to be considered for the capacity recommendation. </param>
         /// <param name="isAvailabilityZoneEnabled"> Whether the capacity recommendation should be computed per availability zone. </param>
-        /// <returns> A new <see cref="Models.BulkActionsCapacityRecommendationParametersContent"/> instance for mocking. </returns>
-        public static BulkActionsCapacityRecommendationParametersContent BulkActionsCapacityRecommendationParametersContent(IEnumerable<string> desiredLocations = default, IEnumerable<string> desiredSizes = default, bool? isAvailabilityZoneEnabled = default)
+        /// <returns> A new <see cref="Models.BulkActionCapacityRecommendationSettings"/> instance for mocking. </returns>
+        public static BulkActionCapacityRecommendationSettings BulkActionCapacityRecommendationSettings(IEnumerable<AzureLocation> desiredLocations = default, IEnumerable<string> desiredSizes = default, bool? isAvailabilityZoneEnabled = default)
         {
-            desiredLocations ??= new ChangeTrackingList<string>();
+            desiredLocations ??= new ChangeTrackingList<AzureLocation>();
             desiredSizes ??= new ChangeTrackingList<string>();
 
-            return new BulkActionsCapacityRecommendationParametersContent((desiredLocations ?? new ChangeTrackingList<string>()).ToList(), (desiredSizes ?? new ChangeTrackingList<string>()).ToList(), isAvailabilityZoneEnabled, default);
+            return new BulkActionCapacityRecommendationSettings((desiredLocations ?? new ChangeTrackingList<AzureLocation>()).ToList(), (desiredSizes ?? new ChangeTrackingList<string>()).ToList(), isAvailabilityZoneEnabled, default);
         }
 
         /// <summary> The virtual machines targeted by a bulk action. </summary>
@@ -178,14 +178,14 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <param name="isSplitByAvailabilityZone"> Whether the response is split by availability zone. </param>
         /// <param name="placementScores"> The array of placement scores per SKU, region and zone. </param>
         /// <returns> A new <see cref="Models.CapacityRecommendationDetails"/> instance for mocking. </returns>
-        public static CapacityRecommendationDetails CapacityRecommendationDetails(IEnumerable<string> desiredLocations = default, DateTimeOffset? recommendationRequestedOn = default, IEnumerable<CapacityRecommendationSize> desiredSizes = default, bool? isSplitByAvailabilityZone = default, IEnumerable<CapacityRecommendationPlacementScore> placementScores = default)
+        public static CapacityRecommendationDetails CapacityRecommendationDetails(IEnumerable<AzureLocation> desiredLocations = default, DateTimeOffset? recommendationRequestedOn = default, IEnumerable<CapacityRecommendationSize> desiredSizes = default, bool? isSplitByAvailabilityZone = default, IEnumerable<CapacityRecommendationPlacementScore> placementScores = default)
         {
-            desiredLocations ??= new ChangeTrackingList<string>();
+            desiredLocations ??= new ChangeTrackingList<AzureLocation>();
             desiredSizes ??= new ChangeTrackingList<CapacityRecommendationSize>();
             placementScores ??= new ChangeTrackingList<CapacityRecommendationPlacementScore>();
 
             return new CapacityRecommendationDetails(
-                (desiredLocations ?? new ChangeTrackingList<string>()).ToList(),
+                (desiredLocations ?? new ChangeTrackingList<AzureLocation>()).ToList(),
                 recommendationRequestedOn,
                 (desiredSizes ?? new ChangeTrackingList<CapacityRecommendationSize>()).ToList(),
                 isSplitByAvailabilityZone,
@@ -208,7 +208,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <param name="score"> The placement score, eg High, Medium or Low. </param>
         /// <param name="isQuotaAvailable"> Whether quota is available for the SKU, region and zone combination. </param>
         /// <returns> A new <see cref="Models.CapacityRecommendationPlacementScore"/> instance for mocking. </returns>
-        public static CapacityRecommendationPlacementScore CapacityRecommendationPlacementScore(string sku = default, string region = default, string availabilityZone = default, string score = default, bool? isQuotaAvailable = default)
+        public static CapacityRecommendationPlacementScore CapacityRecommendationPlacementScore(string sku = default, AzureLocation? region = default, string availabilityZone = default, string score = default, bool? isQuotaAvailable = default)
         {
             return new CapacityRecommendationPlacementScore(
                 sku,
@@ -345,11 +345,10 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <param name="location"> The location name. </param>
         /// <param name="zones"> Zones in which the BulkCreateCustom is available. </param>
         /// <param name="extendedLocation"> The extended location of the virtual machines created by the BulkCreateCustom operation. </param>
-        /// <param name="placement"> The availability zone placement constraints applied to the virtual machines created by the BulkCreateCustom operation. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <param name="plan"> Details of the resource plan. </param>
         /// <returns> A new <see cref="BulkActions.LocationBasedBulkCreateCustomData"/> instance for mocking. </returns>
-        public static LocationBasedBulkCreateCustomData LocationBasedBulkCreateCustomData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BulkCreateCustomProperties properties = default, AzureLocation location = default, IEnumerable<string> zones = default, ExtendedLocation extendedLocation = default, BulkActionsVirtualMachinePlacement placement = default, ManagedServiceIdentity identity = default, ArmPlan plan = default)
+        public static LocationBasedBulkCreateCustomData LocationBasedBulkCreateCustomData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BulkCreateCustomProperties properties = default, AzureLocation location = default, IEnumerable<string> zones = default, ExtendedLocation extendedLocation = default, ManagedServiceIdentity identity = default, ArmPlan plan = default)
         {
             zones ??= new ChangeTrackingList<string>();
 
@@ -362,7 +361,6 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 location,
                 (zones ?? new ChangeTrackingList<string>()).ToList(),
                 extendedLocation,
-                placement,
                 identity,
                 plan,
                 default);
@@ -378,7 +376,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <param name="overridesProfile"> Per-VM overrides and the shared name prefix, specified when the operation is created. </param>
         /// <param name="executionParameters"> Extra parameters that control how the request is executed, including the retry policy. </param>
         /// <returns> A new <see cref="Models.BulkCreateCustomProperties"/> instance for mocking. </returns>
-        public static BulkCreateCustomProperties BulkCreateCustomProperties(DateTimeOffset? createdOn = default, BulkInstancesOperationProvisioningState? provisioningState = default, int capacity = default, CapacityType? capacityType = default, IEnumerable<BulkCreateCustomResolvedItem> resources = default, ComputeProfile computeProfile = default, BulkCreateCustomOverridesProfile overridesProfile = default, BulkActionExecutionParameterDetail executionParameters = default)
+        public static BulkCreateCustomProperties BulkCreateCustomProperties(DateTimeOffset? createdOn = default, BulkCreateProvisioningState? provisioningState = default, int capacity = default, CapacityType? capacityType = default, IEnumerable<BulkCreateCustomResolvedItem> resources = default, ComputeProfile computeProfile = default, BulkCreateCustomOverridesProfile overridesProfile = default, BulkActionExecutionParameterDetail executionParameters = default)
         {
             resources ??= new ChangeTrackingList<BulkCreateCustomResolvedItem>();
 
@@ -424,44 +422,40 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             return new ComputeProfile(virtualMachineProfile, (extensions ?? new ChangeTrackingList<BulkActionVMExtension>()).ToList(), computeApiVersion, default);
         }
 
-        /// <param name="scheduledEventsPolicy"> Specifies Redeploy, Reboot and ScheduledEventsAdditionalPublishingTargets Scheduled Event related configurations for the virtual machine. </param>
         /// <param name="storageProfile"> Specifies the storage settings for the virtual machine disks. </param>
-        /// <param name="hardwareProfile"> Specifies the hardware profile for the virtual machine. </param>
         /// <param name="additionalCapabilities"> Specifies additional capabilities enabled or disabled on the virtual machine. </param>
         /// <param name="osProfile"> Specifies the operating system settings used while creating the virtual machine. Some of the settings cannot be changed once VM is provisioned. </param>
         /// <param name="networkProfile"> Specifies the network interfaces of the virtual machine. </param>
         /// <param name="securityProfile"> Specifies the Security related profile settings for the virtual machine. </param>
-        /// <param name="bootDiagnostics"> Boot Diagnostics is a debugging feature which allows you to view Console Output and Screenshot to diagnose VM status. <b>NOTE</b>: If storageUri is being specified then ensure that the storage account is in the same region and subscription as the VM. You can easily view the output of your console log. Azure also enables you to see a screenshot of the VM from the hypervisor. </param>
+        /// <param name="diagnosticsProfile"> Specifies the boot diagnostic settings state. Minimum compute api-version: 2015-06-15. </param>
         /// <param name="licenseType"> Specifies that the image or disk that is being used was licensed on-premises. &lt;br&gt;&lt;br&gt; Possible values for Windows Server operating system are: &lt;br&gt;&lt;br&gt; Windows_Client &lt;br&gt;&lt;br&gt; Windows_Server &lt;br&gt;&lt;br&gt; Possible values for Linux Server operating system are: &lt;br&gt;&lt;br&gt; RHEL_BYOS (for RHEL) &lt;br&gt;&lt;br&gt; SLES_BYOS (for SUSE) &lt;br&gt;&lt;br&gt; For more information, see [Azure Hybrid Use Benefit for Windows Server](https://docs.microsoft.com/azure/virtual-machines/windows/hybrid-use-benefit-licensing) &lt;br&gt;&lt;br&gt; [Azure Hybrid Use Benefit for Linux Server](https://docs.microsoft.com/azure/virtual-machines/linux/azure-hybrid-benefit-linux) &lt;br&gt;&lt;br&gt; Minimum api-version: 2015-06-15. </param>
         /// <param name="extensionsTimeBudget"> Specifies the time alloted for all extensions to start. The time duration should be between 15 minutes and 120 minutes (inclusive) and should be specified in ISO 8601 format. The default value is 90 minutes (PT1H30M). Minimum compute api-version: 2020-06-01. </param>
         /// <param name="scheduledEventsProfile"> Specifies Scheduled Event related configurations. </param>
         /// <param name="userData"> UserData for the VM, which must be base-64 encoded. Customer should not pass any secrets in here. Minimum compute api-version: 2021-03-01. </param>
         /// <param name="capacityReservationGroupId"> The Azure resource ID. </param>
-        /// <param name="galleryApplications"> Specifies the gallery applications that should be made available to the VM. </param>
+        /// <param name="applicationProfile"> Specifies the gallery applications that should be made available to the VM. </param>
         /// <param name="vmExtensions"> Virtual Machine Extensions Array to be applied to the Virtual Machines. </param>
         /// <param name="priority"> Specifies the priority for the virtual machines. Mirrors the priority property on Microsoft.Compute/virtualMachines. </param>
         /// <param name="billingMaxPrice"> Specifies the maximum price, in US Dollars, you are willing to pay per hour for each Azure Spot virtual machine. This price is compared with the current Azure Spot price for the virtual machine size at create time, and the operation only succeeds if maxPrice is greater than the current Azure Spot price. It is also used to evict a virtual machine if the current Azure Spot price rises above it after creation. Possible values are any decimal value greater than zero, or -1 to indicate the default price is up-to on-demand and the virtual machine should not be evicted for price reasons. The default is -1 when not provided. </param>
         /// <param name="evictionPolicy"> Specifies the eviction policy for the Azure Spot virtual machines. Both Deallocate and Delete are supported. Mirrors the evictionPolicy property on Microsoft.Compute/virtualMachines. Only applies when priority is Spot. </param>
         /// <returns> A new <see cref="Models.BulkActionVMProperties"/> instance for mocking. </returns>
-        public static BulkActionVMProperties BulkActionVMProperties(ScheduledEventsPolicy scheduledEventsPolicy = default, StorageProfile storageProfile = default, HardwareProfile hardwareProfile = default, AdditionalCapabilities additionalCapabilities = default, OSProfile osProfile = default, NetworkProfile networkProfile = default, SecurityProfile securityProfile = default, BootDiagnostics bootDiagnostics = default, string licenseType = default, string extensionsTimeBudget = default, ScheduledEventsProfile scheduledEventsProfile = default, string userData = default, string capacityReservationGroupId = default, IEnumerable<VMGalleryApplication> galleryApplications = default, IEnumerable<BulkActionVMExtension> vmExtensions = default, PriorityType? priority = default, double? billingMaxPrice = default, EvictionPolicy? evictionPolicy = default)
+        public static BulkActionVMProperties BulkActionVMProperties(BulkActionsVirtualMachineStorageProfile storageProfile = default, BulkActionsAdditionalCapabilities additionalCapabilities = default, OSProfile osProfile = default, NetworkProfile networkProfile = default, BulkActionSecurityProfile securityProfile = default, DiagnosticsProfile diagnosticsProfile = default, string licenseType = default, string extensionsTimeBudget = default, ScheduledEventsProfile scheduledEventsProfile = default, string userData = default, ResourceIdentifier capacityReservationGroupId = default, ApplicationProfile applicationProfile = default, IEnumerable<BulkActionVMExtension> vmExtensions = default, BulkActionsVirtualMachinePriorityType? priority = default, double? billingMaxPrice = default, EvictionPolicy? evictionPolicy = default)
         {
             vmExtensions ??= new ChangeTrackingList<BulkActionVMExtension>();
 
             return new BulkActionVMProperties(
-                scheduledEventsPolicy,
                 storageProfile,
-                hardwareProfile,
                 additionalCapabilities,
                 osProfile,
                 networkProfile,
                 securityProfile,
-                bootDiagnostics is null ? default : new DiagnosticsProfile(bootDiagnostics, default),
+                diagnosticsProfile,
                 licenseType,
                 extensionsTimeBudget,
                 scheduledEventsProfile,
                 userData,
                 capacityReservationGroupId is null ? default : new CapacityReservationProfile(capacityReservationGroupId is null ? default : new ComputeBulkActionsSubResourceInfo(capacityReservationGroupId, default), default),
-                galleryApplications is null ? default : new ApplicationProfile((galleryApplications ?? new ChangeTrackingList<VMGalleryApplication>()).ToList(), default),
+                applicationProfile,
                 (vmExtensions ?? new ChangeTrackingList<BulkActionVMExtension>()).ToList(),
                 priority,
                 billingMaxPrice is null ? default : new BillingProfile(billingMaxPrice, default),
@@ -469,36 +463,17 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 default);
         }
 
-        /// <param name="userInitiatedRedeployAutomaticallyApprove"> Specifies Redeploy Scheduled Event related configurations. </param>
-        /// <param name="userInitiatedRebootAutomaticallyApprove"> Specifies Reboot Scheduled Event related configurations. </param>
-        /// <param name="scheduledEventsAdditionalPublishingTargetsEventGridAndResourceGraph"> The configuration parameters used while creating eventGridAndResourceGraph Scheduled Event setting. </param>
-        /// <param name="isAllInstancesDownAutomaticallyApproved"> Specifies if Scheduled Events should be auto-approved when all instances are down. Its default value is true. </param>
-        /// <returns> A new <see cref="Models.ScheduledEventsPolicy"/> instance for mocking. </returns>
-        public static ScheduledEventsPolicy ScheduledEventsPolicy(bool? userInitiatedRedeployAutomaticallyApprove = default, bool? userInitiatedRebootAutomaticallyApprove = default, EventGridAndResourceGraph scheduledEventsAdditionalPublishingTargetsEventGridAndResourceGraph = default, bool? isAllInstancesDownAutomaticallyApproved = default)
-        {
-            return new ScheduledEventsPolicy(userInitiatedRedeployAutomaticallyApprove is null ? default : new UserInitiatedRedeploy(userInitiatedRedeployAutomaticallyApprove, default), userInitiatedRebootAutomaticallyApprove is null ? default : new UserInitiatedReboot(userInitiatedRebootAutomaticallyApprove, default), scheduledEventsAdditionalPublishingTargetsEventGridAndResourceGraph is null ? default : new ScheduledEventsAdditionalPublishingTargets(scheduledEventsAdditionalPublishingTargetsEventGridAndResourceGraph, default), isAllInstancesDownAutomaticallyApproved is null ? default : new AllInstancesDown(isAllInstancesDownAutomaticallyApproved, default), default);
-        }
-
-        /// <summary> Specifies eventGridAndResourceGraph related Scheduled Event related configurations. </summary>
-        /// <param name="enable"> Specifies if event grid and resource graph is enabled for Scheduled event related configurations. </param>
-        /// <param name="scheduledEventsApiVersion"> Specifies the api-version to determine which Scheduled Events configuration schema version will be delivered. </param>
-        /// <returns> A new <see cref="Models.EventGridAndResourceGraph"/> instance for mocking. </returns>
-        public static EventGridAndResourceGraph EventGridAndResourceGraph(bool? enable = default, string scheduledEventsApiVersion = default)
-        {
-            return new EventGridAndResourceGraph(enable, scheduledEventsApiVersion, default);
-        }
-
         /// <summary> Specifies the storage settings for the virtual machine disks. </summary>
         /// <param name="imageReference"> Specifies information about the image to use. You can specify information about platform images, marketplace images, or virtual machine images. This element is required when you want to use a platform image, marketplace image, or virtual machine image, but is not used in other creation operations. </param>
         /// <param name="osDisk"> Specifies information about the operating system disk used by the virtual machine. For more information about disks, see [About disks and VHDs for Azure virtual machines](https://docs.microsoft.com/azure/virtual-machines/managed-disks-overview). </param>
         /// <param name="dataDisks"> Specifies the parameters that are used to add a data disk to a virtual machine. For more information about disks, see [About disks and VHDs for Azure virtual machines](https://docs.microsoft.com/azure/virtual-machines/managed-disks-overview). </param>
         /// <param name="diskControllerType"> Specifies the disk controller type configured for the VM. <b>Note:</b> This property will be set to the default disk controller type if not specified provided virtual machine is being created with 'hyperVGeneration' set to V2 based on the capabilities of the operating system disk and VM size from the the specified minimum api version. You need to deallocate the VM before updating its disk controller type unless you are updating the VM size in the VM configuration which implicitly deallocates and reallocates the VM. Minimum api-version: 2022-08-01. </param>
-        /// <returns> A new <see cref="Models.StorageProfile"/> instance for mocking. </returns>
-        public static StorageProfile StorageProfile(ImageReference imageReference = default, OSDisk osDisk = default, IEnumerable<DataDisk> dataDisks = default, DiskControllerTypes? diskControllerType = default)
+        /// <returns> A new <see cref="Models.BulkActionsVirtualMachineStorageProfile"/> instance for mocking. </returns>
+        public static BulkActionsVirtualMachineStorageProfile BulkActionsVirtualMachineStorageProfile(BulkActionImageReference imageReference = default, BulkActionVirtualMachineOSDisk osDisk = default, IEnumerable<BulkActionVirtualMachineDataDisk> dataDisks = default, BulkActionsDiskControllerType? diskControllerType = default)
         {
-            dataDisks ??= new ChangeTrackingList<DataDisk>();
+            dataDisks ??= new ChangeTrackingList<BulkActionVirtualMachineDataDisk>();
 
-            return new StorageProfile(imageReference, osDisk, (dataDisks ?? new ChangeTrackingList<DataDisk>()).ToList(), diskControllerType, default);
+            return new BulkActionsVirtualMachineStorageProfile(imageReference, osDisk, (dataDisks ?? new ChangeTrackingList<BulkActionVirtualMachineDataDisk>()).ToList(), diskControllerType, default);
         }
 
         /// <summary> Specifies information about the image to use. You can specify information about platform images, marketplace images, or virtual machine images. This element is required when you want to use a platform image, marketplace image, or virtual machine image, but is not used in other creation operations. NOTE: Image reference publisher and offer can only be set when you create the scale set. </summary>
@@ -509,10 +484,10 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <param name="version"> Specifies the version of the platform image or marketplace image used to create the virtual machine. The allowed formats are Major.Minor.Build or 'latest'. Major, Minor, and Build are decimal numbers. Specify 'latest' to use the latest version of an image available at deploy time. Even if you use 'latest', the VM image will not automatically update after deploy time even if a new version becomes available. Please do not use field 'version' for gallery image deployment, gallery image should always use 'id' field for deployment, to use 'latest' version of gallery image, just set '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/images/{imageName}' in the 'id' field without version input. </param>
         /// <param name="sharedGalleryImageId"> Specified the shared gallery image unique id for vm deployment. This can be fetched from shared gallery image GET call. </param>
         /// <param name="communityGalleryImageId"> Specified the community gallery image unique id for vm deployment. This can be fetched from community gallery image GET call. </param>
-        /// <returns> A new <see cref="Models.ImageReference"/> instance for mocking. </returns>
-        public static ImageReference ImageReference(string id = default, string publisher = default, string offer = default, string sku = default, string version = default, string sharedGalleryImageId = default, string communityGalleryImageId = default)
+        /// <returns> A new <see cref="Models.BulkActionImageReference"/> instance for mocking. </returns>
+        public static BulkActionImageReference BulkActionImageReference(ResourceIdentifier id = default, string publisher = default, string offer = default, string sku = default, string version = default, string sharedGalleryImageId = default, string communityGalleryImageId = default)
         {
-            return new ImageReference(
+            return new BulkActionImageReference(
                 id,
                 default,
                 publisher,
@@ -526,13 +501,12 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <summary> A reference to an Azure resource. </summary>
         /// <param name="id"> The Azure resource ID. </param>
         /// <returns> A new <see cref="Models.ComputeBulkActionsSubResourceInfo"/> instance for mocking. </returns>
-        public static ComputeBulkActionsSubResourceInfo ComputeBulkActionsSubResourceInfo(string id = default)
+        public static ComputeBulkActionsSubResourceInfo ComputeBulkActionsSubResourceInfo(ResourceIdentifier id = default)
         {
             return new ComputeBulkActionsSubResourceInfo(id, default);
         }
 
         /// <param name="osType"> This property allows you to specify the type of the OS that is included in the disk if creating a VM from user-image or a specialized VHD. Possible values are: Windows, Linux. </param>
-        /// <param name="encryptionSettings"> Specifies the encryption settings for the OS Disk. Minimum compute api-version: 2015-06-15. </param>
         /// <param name="name"> The disk name. </param>
         /// <param name="vhdUri"> Specifies the virtual hard disk's uri. </param>
         /// <param name="imageUri"> Specifies the virtual hard disk's uri. </param>
@@ -543,15 +517,14 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <param name="diskSizeGB"> Specifies the size of an empty data disk in gigabytes. This element can be used to overwrite the size of the disk in a virtual machine image. The property 'diskSizeGB' is the number of bytes x 1024^3 for the disk and the value cannot be larger than 1023. </param>
         /// <param name="managedDisk"> The managed disk parameters. </param>
         /// <param name="deleteOption"> Specifies whether OS Disk should be deleted or detached upon VM deletion. Possible values are: Delete, Detach. The default value is set to Detach. For an ephemeral OS Disk, the default value is set to Delete. The user cannot change the delete option for an ephemeral OS Disk. </param>
-        /// <returns> A new <see cref="Models.OSDisk"/> instance for mocking. </returns>
-        public static OSDisk OSDisk(OperatingSystemTypes? osType = default, DiskEncryptionSettings encryptionSettings = default, string name = default, string vhdUri = default, string imageUri = default, CachingTypes? caching = default, bool? isWriteAcceleratorEnabled = default, DiffDiskSettings diffDiskSettings = default, DiskCreateOptionTypes createOption = default, int? diskSizeGB = default, ManagedDiskParametersContent managedDisk = default, DiskDeleteOptionTypes? deleteOption = default)
+        /// <returns> A new <see cref="Models.BulkActionVirtualMachineOSDisk"/> instance for mocking. </returns>
+        public static BulkActionVirtualMachineOSDisk BulkActionVirtualMachineOSDisk(BulkActionsOperatingSystemType? osType = default, string name = default, Uri vhdUri = default, Uri imageUri = default, BulkActionsCachingType? caching = default, bool? isWriteAcceleratorEnabled = default, BulkActionsDiffDiskSettings diffDiskSettings = default, BulkActionsDiskCreateOptionType createOption = default, int? diskSizeGB = default, BulkActionVirtualMachineManagedDisk managedDisk = default, BulkActionsDiskDeleteOptionType? deleteOption = default)
         {
-            return new OSDisk(
+            return new BulkActionVirtualMachineOSDisk(
                 osType,
-                encryptionSettings,
                 name,
-                vhdUri is null ? default : new VirtualHardDisk(vhdUri, default),
-                imageUri is null ? default : new VirtualHardDisk(imageUri, default),
+                vhdUri is null ? default : new BulkActionsVirtualHardDisk(vhdUri, default),
+                imageUri is null ? default : new BulkActionsVirtualHardDisk(imageUri, default),
                 caching,
                 isWriteAcceleratorEnabled,
                 diffDiskSettings,
@@ -562,55 +535,29 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 default);
         }
 
-        /// <summary> Describes a Encryption Settings for a Disk. </summary>
-        /// <param name="diskEncryptionKey"> Specifies the location of the disk encryption key, which is a Key Vault Secret. </param>
-        /// <param name="keyEncryptionKey"> Specifies the location of the key encryption key in Key Vault. </param>
-        /// <param name="enabled"> Specifies whether disk encryption should be enabled on the virtual machine. </param>
-        /// <returns> A new <see cref="Models.DiskEncryptionSettings"/> instance for mocking. </returns>
-        public static DiskEncryptionSettings DiskEncryptionSettings(KeyVaultSecretReference diskEncryptionKey = default, KeyVaultKeyReference keyEncryptionKey = default, bool? enabled = default)
-        {
-            return new DiskEncryptionSettings(diskEncryptionKey, keyEncryptionKey, enabled, default);
-        }
-
-        /// <param name="secretUri"> The URL of the secret in Azure Key Vault. </param>
-        /// <param name="sourceVaultId"> The Azure resource ID. </param>
-        /// <returns> A new <see cref="Models.KeyVaultSecretReference"/> instance for mocking. </returns>
-        public static KeyVaultSecretReference KeyVaultSecretReference(string secretUri = default, string sourceVaultId = default)
-        {
-            return new KeyVaultSecretReference(secretUri, sourceVaultId is null ? default : new ComputeBulkActionsSubResourceInfo(sourceVaultId, default), default);
-        }
-
-        /// <param name="keyUri"> The URL referencing a key encryption key in Key Vault. </param>
-        /// <param name="sourceVaultId"> The Azure resource ID. </param>
-        /// <returns> A new <see cref="Models.KeyVaultKeyReference"/> instance for mocking. </returns>
-        public static KeyVaultKeyReference KeyVaultKeyReference(string keyUri = default, string sourceVaultId = default)
-        {
-            return new KeyVaultKeyReference(keyUri, sourceVaultId is null ? default : new ComputeBulkActionsSubResourceInfo(sourceVaultId, default), default);
-        }
-
         /// <summary> Describes the parameters of ephemeral disk settings that can be specified for operating system disk. Note: The ephemeral disk settings can only be specified for managed disk. </summary>
         /// <param name="option"> Specifies the ephemeral disk settings for operating system disk. </param>
         /// <param name="placement"> Specifies the ephemeral disk placement for operating system disk. Possible values are: CacheDisk, ResourceDisk, NvmeDisk. The defaulting behavior is: CacheDisk if one is configured for the VM size otherwise ResourceDisk or NvmeDisk is used. Minimum api-version for NvmeDisk: 2024-03-01. </param>
-        /// <returns> A new <see cref="Models.DiffDiskSettings"/> instance for mocking. </returns>
-        public static DiffDiskSettings DiffDiskSettings(DiffDiskConfig? option = default, DiffDiskPlacement? placement = default)
+        /// <returns> A new <see cref="Models.BulkActionsDiffDiskSettings"/> instance for mocking. </returns>
+        public static BulkActionsDiffDiskSettings BulkActionsDiffDiskSettings(BulkActionsDiffDiskOption? option = default, BulkActionsDiffDiskPlacement? placement = default)
         {
-            return new DiffDiskSettings(option, placement, default);
+            return new BulkActionsDiffDiskSettings(option, placement, default);
         }
 
         /// <param name="id"> The Azure resource ID. </param>
         /// <param name="storageAccountType"> Specifies the storage account type for the managed disk. NOTE: UltraSSD_LRS can only be used with data disks, it cannot be used with OS Disk. </param>
         /// <param name="diskEncryptionSetId"> The Azure resource ID. </param>
         /// <param name="securityProfile"> Specifies the security profile for the managed disk. </param>
-        /// <returns> A new <see cref="Models.ManagedDiskParametersContent"/> instance for mocking. </returns>
-        public static ManagedDiskParametersContent ManagedDiskParametersContent(string id = default, StorageAccountTypes? storageAccountType = default, string diskEncryptionSetId = default, VMDiskSecurityProfile securityProfile = default)
+        /// <returns> A new <see cref="Models.BulkActionVirtualMachineManagedDisk"/> instance for mocking. </returns>
+        public static BulkActionVirtualMachineManagedDisk BulkActionVirtualMachineManagedDisk(ResourceIdentifier id = default, BulkActionsStorageAccountType? storageAccountType = default, ResourceIdentifier diskEncryptionSetId = default, VMDiskSecurityProfile securityProfile = default)
         {
-            return new ManagedDiskParametersContent(id, default, storageAccountType, diskEncryptionSetId is null ? default : new DiskEncryptionSetParametersContent(diskEncryptionSetId, default), securityProfile);
+            return new BulkActionVirtualMachineManagedDisk(id, default, storageAccountType, diskEncryptionSetId is null ? default : new DiskEncryptionSetParametersContent(diskEncryptionSetId, default), securityProfile);
         }
 
         /// <param name="securityEncryptionType"> Specifies the EncryptionType of the managed disk. It is set to DiskWithVMGuestState for encryption of the managed disk along with VMGuestState blob, VMGuestStateOnly for encryption of just the VMGuestState blob, and NonPersistedTPM for not persisting firmware state in the VMGuestState blob.. <b>Note:</b> It can be set for only Confidential VMs. </param>
         /// <param name="diskEncryptionSetId"> The Azure resource ID. </param>
         /// <returns> A new <see cref="Models.VMDiskSecurityProfile"/> instance for mocking. </returns>
-        public static VMDiskSecurityProfile VMDiskSecurityProfile(SecurityEncryptionTypes? securityEncryptionType = default, string diskEncryptionSetId = default)
+        public static VMDiskSecurityProfile VMDiskSecurityProfile(BulkActionsSecurityEncryptionType? securityEncryptionType = default, ResourceIdentifier diskEncryptionSetId = default)
         {
             return new VMDiskSecurityProfile(securityEncryptionType, diskEncryptionSetId is null ? default : new DiskEncryptionSetParametersContent(diskEncryptionSetId, default), default);
         }
@@ -628,14 +575,14 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <param name="isToBeDetached"> Specifies whether the data disk is in process of detachment from the VirtualMachine/VirtualMachineScaleset. </param>
         /// <param name="detachOption"> Specifies the detach behavior to be used while detaching a disk or which is already in the process of detachment from the virtual machine. Supported values: ForceDetach. This feature is still in preview. To force-detach a data disk update toBeDetached to 'true' along with setting detachOption: 'ForceDetach'. </param>
         /// <param name="deleteOption"> Specifies whether data disk should be deleted or detached upon VM deletion. Possible values are: Delete, Detach. The default value is set to Detach. </param>
-        /// <returns> A new <see cref="Models.DataDisk"/> instance for mocking. </returns>
-        public static DataDisk DataDisk(int lun = default, string name = default, string vhdUri = default, string imageUri = default, CachingTypes? caching = default, bool? isWriteAcceleratorEnabled = default, DiskCreateOptionTypes createOption = default, int? diskSizeGB = default, ManagedDiskParametersContent managedDisk = default, string sourceResourceId = default, bool? isToBeDetached = default, DiskDetachOptionTypes? detachOption = default, DiskDeleteOptionTypes? deleteOption = default)
+        /// <returns> A new <see cref="Models.BulkActionVirtualMachineDataDisk"/> instance for mocking. </returns>
+        public static BulkActionVirtualMachineDataDisk BulkActionVirtualMachineDataDisk(int lun = default, string name = default, Uri vhdUri = default, Uri imageUri = default, BulkActionsCachingType? caching = default, bool? isWriteAcceleratorEnabled = default, BulkActionsDiskCreateOptionType createOption = default, int? diskSizeGB = default, BulkActionVirtualMachineManagedDisk managedDisk = default, ResourceIdentifier sourceResourceId = default, bool? isToBeDetached = default, BulkActionsDiskDetachOptionType? detachOption = default, BulkActionsDiskDeleteOptionType? deleteOption = default)
         {
-            return new DataDisk(
+            return new BulkActionVirtualMachineDataDisk(
                 lun,
                 name,
-                vhdUri is null ? default : new VirtualHardDisk(vhdUri, default),
-                imageUri is null ? default : new VirtualHardDisk(imageUri, default),
+                vhdUri is null ? default : new BulkActionsVirtualHardDisk(vhdUri, default),
+                imageUri is null ? default : new BulkActionsVirtualHardDisk(imageUri, default),
                 caching,
                 isWriteAcceleratorEnabled,
                 createOption,
@@ -648,31 +595,13 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 default);
         }
 
-        /// <summary> Specifies the hardware profile for the virtual machine. </summary>
-        /// <param name="vmSize"> Specifies the size of the virtual machine. The enum data type is currently deprecated and will be removed by December 23rd 2023. The recommended way to get the list of available sizes is using these APIs: [List all available virtual machine sizes in an availability set](https://docs.microsoft.com/rest/api/compute/availabilitysets/listavailablesizes), [List all available virtual machine sizes in a region]( https://docs.microsoft.com/rest/api/compute/resourceskus/list), [List all available virtual machine sizes for resizing](https://docs.microsoft.com/rest/api/compute/virtualmachines/listavailablesizes). For more information about virtual machine sizes, see [Sizes for virtual machines](https://docs.microsoft.com/azure/virtual-machines/sizes). The available VM sizes depend on region and availability set. </param>
-        /// <param name="vmSizeProperties"> Specifies the properties for customizing the size of the virtual machine. Minimum api-version: 2021-07-01. This feature is still in preview mode and is not supported for VirtualMachineScaleSet. Please follow the instructions in [VM Customization](https://aka.ms/vmcustomization) for more details. </param>
-        /// <returns> A new <see cref="Models.HardwareProfile"/> instance for mocking. </returns>
-        public static HardwareProfile HardwareProfile(string vmSize = default, VmSizeProperties vmSizeProperties = default)
-        {
-            return new HardwareProfile(vmSize, vmSizeProperties, default);
-        }
-
-        /// <summary> Specifies VM Size Property settings on the virtual machine. </summary>
-        /// <param name="vCpusAvailable"> Specifies the number of vCPUs available for the VM. When this property is not specified in the request body the default behavior is to set it to the value of vCPUs available for that VM size exposed in api response of [List all available virtual machine sizes in a region](https://docs.microsoft.com/en-us/rest/api/compute/resource-skus/list). </param>
-        /// <param name="vCpusPerCore"> Specifies the vCPU to physical core ratio. When this property is not specified in the request body the default behavior is set to the value of vCPUsPerCore for the VM Size exposed in api response of [List all available virtual machine sizes in a region](https://docs.microsoft.com/en-us/rest/api/compute/resource-skus/list). <b>Setting this property to 1 also means that hyper-threading is disabled.</b>. </param>
-        /// <returns> A new <see cref="Models.VmSizeProperties"/> instance for mocking. </returns>
-        public static VmSizeProperties VmSizeProperties(int? vCpusAvailable = default, int? vCpusPerCore = default)
-        {
-            return new VmSizeProperties(vCpusAvailable, vCpusPerCore, default);
-        }
-
         /// <summary> Enables or disables a capability on the virtual machine or virtual machine scale set. </summary>
         /// <param name="isUltraSsdEnabled"> The flag that enables or disables a capability to have one or more managed data disks with UltraSSD_LRS storage account type on the VM or VMSS. Managed disks with storage account type UltraSSD_LRS can be added to a virtual machine or virtual machine scale set only if this property is enabled. </param>
         /// <param name="isHibernationEnabled"> The flag that enables or disables hibernation capability on the VM. </param>
-        /// <returns> A new <see cref="Models.AdditionalCapabilities"/> instance for mocking. </returns>
-        public static AdditionalCapabilities AdditionalCapabilities(bool? isUltraSsdEnabled = default, bool? isHibernationEnabled = default)
+        /// <returns> A new <see cref="Models.BulkActionsAdditionalCapabilities"/> instance for mocking. </returns>
+        public static BulkActionsAdditionalCapabilities BulkActionsAdditionalCapabilities(bool? isUltraSsdEnabled = default, bool? isHibernationEnabled = default)
         {
-            return new AdditionalCapabilities(isUltraSsdEnabled, isHibernationEnabled, default);
+            return new BulkActionsAdditionalCapabilities(isUltraSsdEnabled, isHibernationEnabled, default);
         }
 
         /// <summary> Specifies the operating system settings for the virtual machine. Some of the settings cannot be changed once VM is provisioned. </summary>
@@ -682,14 +611,11 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <param name="customData"> Specifies a base-64 encoded string of custom data. The base-64 encoded string is decoded to a binary array that is saved as a file on the Virtual Machine. The maximum length of the binary array is 65535 bytes. <b>Note: Do not pass any secrets or passwords in customData property.</b> This property cannot be updated after the VM is created. The property 'customData' is passed to the VM to be saved as a file, for more information see [Custom Data on Azure VMs](https://azure.microsoft.com/blog/custom-data-and-cloud-init-on-windows-azure/). For using cloud-init for your Linux VM, see [Using cloud-init to customize a Linux VM during creation](https://docs.microsoft.com/azure/virtual-machines/linux/using-cloud-init). </param>
         /// <param name="windowsConfiguration"> Specifies Windows operating system settings on the virtual machine. </param>
         /// <param name="linuxConfiguration"> Specifies the Linux operating system settings on the virtual machine. For a list of supported Linux distributions, see [Linux on Azure-Endorsed Distributions](https://docs.microsoft.com/azure/virtual-machines/linux/endorsed-distros). </param>
-        /// <param name="secrets"> Specifies set of certificates that should be installed onto the virtual machine. To install certificates on a virtual machine it is recommended to use the [Azure Key Vault virtual machine extension for Linux](https://docs.microsoft.com/azure/virtual-machines/extensions/key-vault-linux) or the [Azure Key Vault virtual machine extension for Windows](https://docs.microsoft.com/azure/virtual-machines/extensions/key-vault-windows). </param>
         /// <param name="allowExtensionOperations"> Specifies whether extension operations should be allowed on the virtual machine. This may only be set to False when no extensions are present on the virtual machine. </param>
         /// <param name="doesRequireGuestProvisionSignal"> Optional property which must either be set to True or omitted. </param>
         /// <returns> A new <see cref="Models.OSProfile"/> instance for mocking. </returns>
-        public static OSProfile OSProfile(string computerName = default, string adminUsername = default, string adminPassword = default, string customData = default, WindowsConfiguration windowsConfiguration = default, LinuxConfiguration linuxConfiguration = default, IEnumerable<VaultSecretGroup> secrets = default, bool? allowExtensionOperations = default, bool? doesRequireGuestProvisionSignal = default)
+        public static OSProfile OSProfile(string computerName = default, string adminUsername = default, string adminPassword = default, string customData = default, BulkActionWindowsConfiguration windowsConfiguration = default, BulkActionLinuxConfiguration linuxConfiguration = default, bool? allowExtensionOperations = default, bool? doesRequireGuestProvisionSignal = default)
         {
-            secrets ??= new ChangeTrackingList<VaultSecretGroup>();
-
             return new OSProfile(
                 computerName,
                 adminUsername,
@@ -697,7 +623,6 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 customData,
                 windowsConfiguration,
                 linuxConfiguration,
-                (secrets ?? new ChangeTrackingList<VaultSecretGroup>()).ToList(),
                 allowExtensionOperations,
                 doesRequireGuestProvisionSignal,
                 default);
@@ -707,20 +632,18 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <param name="enableAutomaticUpdates"> Indicates whether Automatic Updates is enabled for the Windows virtual machine. Default value is true. For virtual machine scale sets, this property can be updated and updates will take effect on OS reprovisioning. </param>
         /// <param name="timeZone"> Specifies the time zone of the virtual machine. e.g. "Pacific Standard Time". Possible values can be [TimeZoneInfo.Id](https://docs.microsoft.com/dotnet/api/system.timezoneinfo.id?#System_TimeZoneInfo_Id) value from time zones returned by [TimeZoneInfo.GetSystemTimeZones](https://docs.microsoft.com/dotnet/api/system.timezoneinfo.getsystemtimezones). </param>
         /// <param name="additionalUnattendContent"> Specifies additional base-64 encoded XML formatted information that can be included in the Unattend.xml file, which is used by Windows Setup. </param>
-        /// <param name="patchSettings"> [Preview Feature] Specifies settings related to VM Guest Patching on Windows. </param>
         /// <param name="winRMListeners"> The list of Windows Remote Management listeners. </param>
-        /// <returns> A new <see cref="Models.WindowsConfiguration"/> instance for mocking. </returns>
-        public static WindowsConfiguration WindowsConfiguration(bool? isProvisionVMAgent = default, bool? enableAutomaticUpdates = default, string timeZone = default, IEnumerable<AdditionalUnattendContent> additionalUnattendContent = default, PatchSettings patchSettings = default, IEnumerable<WinRMListener> winRMListeners = default)
+        /// <returns> A new <see cref="Models.BulkActionWindowsConfiguration"/> instance for mocking. </returns>
+        public static BulkActionWindowsConfiguration BulkActionWindowsConfiguration(bool? isProvisionVMAgent = default, bool? enableAutomaticUpdates = default, string timeZone = default, IEnumerable<BulkActionsAdditionalUnattendContent> additionalUnattendContent = default, IEnumerable<BulkActionWinRMListener> winRMListeners = default)
         {
-            additionalUnattendContent ??= new ChangeTrackingList<AdditionalUnattendContent>();
+            additionalUnattendContent ??= new ChangeTrackingList<BulkActionsAdditionalUnattendContent>();
 
-            return new WindowsConfiguration(
+            return new BulkActionWindowsConfiguration(
                 isProvisionVMAgent,
                 enableAutomaticUpdates,
                 timeZone,
-                (additionalUnattendContent ?? new ChangeTrackingList<AdditionalUnattendContent>()).ToList(),
-                patchSettings,
-                winRMListeners is null ? default : new WinRMConfiguration((winRMListeners ?? new ChangeTrackingList<WinRMListener>()).ToList(), default),
+                (additionalUnattendContent ?? new ChangeTrackingList<BulkActionsAdditionalUnattendContent>()).ToList(),
+                winRMListeners is null ? default : new WinRMConfiguration((winRMListeners ?? new ChangeTrackingList<BulkActionWinRMListener>()).ToList(), default),
                 default);
         }
 
@@ -729,150 +652,72 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <param name="componentName"> The component name. Currently, the only allowable value is Microsoft-Windows-Shell-Setup. </param>
         /// <param name="settingName"> Specifies the name of the setting to which the content applies. Possible values are: FirstLogonCommands and AutoLogon. </param>
         /// <param name="content"> Specifies the XML formatted content that is added to the unattend.xml file for the specified path and component. The XML must be less than 4KB and must include the root element for the setting or feature that is being inserted. </param>
-        /// <returns> A new <see cref="Models.AdditionalUnattendContent"/> instance for mocking. </returns>
-        public static AdditionalUnattendContent AdditionalUnattendContent(AdditionalUnattendContentPassName? passName = default, AdditionalUnattendContentComponentName? componentName = default, SettingNames? settingName = default, string content = default)
+        /// <returns> A new <see cref="Models.BulkActionsAdditionalUnattendContent"/> instance for mocking. </returns>
+        public static BulkActionsAdditionalUnattendContent BulkActionsAdditionalUnattendContent(BulkActionsAdditionalUnattendContentPassName? passName = default, BulkActionsAdditionalUnattendContentComponentName? componentName = default, BulkActionsSettingName? settingName = default, string content = default)
         {
-            return new AdditionalUnattendContent(passName, componentName, settingName, content, default);
-        }
-
-        /// <summary> Specifies settings related to VM Guest Patching on Windows. </summary>
-        /// <param name="patchMode"> Specifies the mode of VM Guest Patching to IaaS virtual machine or virtual machines associated to virtual machine scale set with OrchestrationMode as Flexible.&lt;br /&gt;&lt;br /&gt; Possible values are:&lt;br /&gt;&lt;br /&gt; <b>Manual</b> - You  control the application of patches to a virtual machine. You do this by applying patches manually inside the VM. In this mode, automatic updates are disabled; the property WindowsConfiguration.enableAutomaticUpdates must be false&lt;br /&gt;&lt;br /&gt; <b>AutomaticByOS</b> - The virtual machine will automatically be updated by the OS. The property WindowsConfiguration.enableAutomaticUpdates must be true. &lt;br /&gt;&lt;br /&gt; <b>AutomaticByPlatform</b> - the virtual machine will automatically updated by the platform. The properties provisionVMAgent and WindowsConfiguration.enableAutomaticUpdates must be true. </param>
-        /// <param name="enableHotpatching"> Enables customers to patch their Azure VMs without requiring a reboot. For enableHotpatching, the 'provisionVMAgent' must be set to true and 'patchMode' must be set to 'AutomaticByPlatform'. </param>
-        /// <param name="assessmentMode"> Specifies the mode of VM Guest patch assessment for the IaaS virtual machine.&lt;br /&gt;&lt;br /&gt; Possible values are:&lt;br /&gt;&lt;br /&gt; <b>ImageDefault</b> - You control the timing of patch assessments on a virtual machine.&lt;br /&gt;&lt;br /&gt; <b>AutomaticByPlatform</b> - The platform will trigger periodic patch assessments. The property provisionVMAgent must be true. </param>
-        /// <param name="automaticByPlatformSettings"> Specifies additional settings for patch mode AutomaticByPlatform in VM Guest Patching on Windows. </param>
-        /// <returns> A new <see cref="Models.PatchSettings"/> instance for mocking. </returns>
-        public static PatchSettings PatchSettings(WindowsVMGuestPatchMode? patchMode = default, bool? enableHotpatching = default, WindowsPatchAssessmentMode? assessmentMode = default, WindowsVMGuestPatchAutomaticByPlatformSettings automaticByPlatformSettings = default)
-        {
-            return new PatchSettings(patchMode, enableHotpatching, assessmentMode, automaticByPlatformSettings, default);
-        }
-
-        /// <summary> Specifies additional settings to be applied when patch mode AutomaticByPlatform is selected in Windows patch settings. </summary>
-        /// <param name="rebootSetting"> Specifies the reboot setting for all AutomaticByPlatform patch installation operations. </param>
-        /// <param name="shouldBypassPlatformSafetyChecksOnUserSchedule"> Enables customer to schedule patching without accidental upgrades. </param>
-        /// <returns> A new <see cref="Models.WindowsVMGuestPatchAutomaticByPlatformSettings"/> instance for mocking. </returns>
-        public static WindowsVMGuestPatchAutomaticByPlatformSettings WindowsVMGuestPatchAutomaticByPlatformSettings(WindowsVMGuestPatchAutomaticByPlatformRebootSetting? rebootSetting = default, bool? shouldBypassPlatformSafetyChecksOnUserSchedule = default)
-        {
-            return new WindowsVMGuestPatchAutomaticByPlatformSettings(rebootSetting, shouldBypassPlatformSafetyChecksOnUserSchedule, default);
+            return new BulkActionsAdditionalUnattendContent(passName, componentName, settingName, content, default);
         }
 
         /// <summary> Describes Protocol and thumbprint of Windows Remote Management listener. </summary>
         /// <param name="protocol"> Specifies the protocol of WinRM listener. Possible values are: <b>http,</b> <b>https.</b>. </param>
         /// <param name="certificateUri"> This is the URL of a certificate that has been uploaded to Key Vault as a secret. For adding a secret to the Key Vault, see [Add a key or secret to the key vault](https://docs.microsoft.com/azure/key-vault/key-vault-get-started/#add). In this case, your certificate needs to be the Base64 encoding of the following JSON Object which is encoded in UTF-8: &lt;br&gt;&lt;br&gt; {&lt;br&gt;  "data":"&lt;Base64-encoded-certificate&gt;",&lt;br&gt;  "dataType":"pfx",&lt;br&gt;  "password":"&lt;pfx-file-password&gt;"&lt;br&gt;} &lt;br&gt; To install certificates on a virtual machine it is recommended to use the [Azure Key Vault virtual machine extension for Linux](https://docs.microsoft.com/azure/virtual-machines/extensions/key-vault-linux) or the [Azure Key Vault virtual machine extension for Windows](https://docs.microsoft.com/azure/virtual-machines/extensions/key-vault-windows). </param>
-        /// <returns> A new <see cref="Models.WinRMListener"/> instance for mocking. </returns>
-        public static WinRMListener WinRMListener(ProtocolTypes? protocol = default, string certificateUri = default)
+        /// <returns> A new <see cref="Models.BulkActionWinRMListener"/> instance for mocking. </returns>
+        public static BulkActionWinRMListener BulkActionWinRMListener(BulkActionsWinRMListenerProtocolType? protocol = default, Uri certificateUri = default)
         {
-            return new WinRMListener(protocol, certificateUri, default);
+            return new BulkActionWinRMListener(protocol, certificateUri, default);
         }
 
+        /// <summary> Specifies the Linux operating system settings on the virtual machine. For a list of supported Linux distributions, see [Linux on Azure-Endorsed Distributions](https://docs.microsoft.com/azure/virtual-machines/linux/endorsed-distros). </summary>
         /// <param name="disablePasswordAuthentication"> Specifies whether password authentication should be disabled. </param>
-        /// <param name="sshPublicKeys"> The list of SSH public keys used to authenticate with linux based VMs. </param>
+        /// <param name="ssh"> Specifies the ssh key configuration for a Linux OS. </param>
         /// <param name="isProvisionVMAgent"> Indicates whether virtual machine agent should be provisioned on the virtual machine. When this property is not specified in the request body, default behavior is to set it to true. This will ensure that VM Agent is installed on the VM so that extensions can be added to the VM later. </param>
-        /// <param name="patchSettings"> [Preview Feature] Specifies settings related to VM Guest Patching on Linux. </param>
         /// <param name="enableVMAgentPlatformUpdates"> Indicates whether VMAgent Platform Updates is enabled for the Linux virtual machine. Default value is false. </param>
-        /// <returns> A new <see cref="Models.LinuxConfiguration"/> instance for mocking. </returns>
-        public static LinuxConfiguration LinuxConfiguration(bool? disablePasswordAuthentication = default, IEnumerable<SshPublicKey> sshPublicKeys = default, bool? isProvisionVMAgent = default, LinuxPatchSettings patchSettings = default, bool? enableVMAgentPlatformUpdates = default)
+        /// <returns> A new <see cref="Models.BulkActionLinuxConfiguration"/> instance for mocking. </returns>
+        public static BulkActionLinuxConfiguration BulkActionLinuxConfiguration(bool? disablePasswordAuthentication = default, SshConfiguration ssh = default, bool? isProvisionVMAgent = default, bool? enableVMAgentPlatformUpdates = default)
         {
-            return new LinuxConfiguration(
-                disablePasswordAuthentication,
-                sshPublicKeys is null ? default : new SshConfiguration((sshPublicKeys ?? new ChangeTrackingList<SshPublicKey>()).ToList(), default),
-                isProvisionVMAgent,
-                patchSettings,
-                enableVMAgentPlatformUpdates,
-                default);
+            return new BulkActionLinuxConfiguration(disablePasswordAuthentication, ssh, isProvisionVMAgent, enableVMAgentPlatformUpdates, default);
         }
 
-        /// <summary> Contains information about SSH certificate public key and the path on the Linux VM where the public key is placed. </summary>
-        /// <param name="path"> Specifies the full path on the created VM where ssh public key is stored. If the file already exists, the specified key is appended to the file. Example: /home/user/.ssh/authorized_keys. </param>
-        /// <param name="keyData"> SSH public key certificate used to authenticate with the VM through ssh. The key needs to be at least 2048-bit and in ssh-rsa format. For creating ssh keys, see [Create SSH keys on Linux and Mac for Linux VMs in Azure]https://docs.microsoft.com/azure/virtual-machines/linux/create-ssh-keys-detailed). </param>
-        /// <returns> A new <see cref="Models.SshPublicKey"/> instance for mocking. </returns>
-        public static SshPublicKey SshPublicKey(string path = default, string keyData = default)
+        /// <summary> SSH configuration for Linux based VMs running on Azure. </summary>
+        /// <returns> A new <see cref="Models.SshConfiguration"/> instance for mocking. </returns>
+        public static SshConfiguration SshConfiguration()
         {
-            return new SshPublicKey(path, keyData, default);
-        }
-
-        /// <summary> Specifies settings related to VM Guest Patching on Linux. </summary>
-        /// <param name="patchMode"> Specifies the mode of VM Guest Patching to IaaS virtual machine or virtual machines associated to virtual machine scale set with OrchestrationMode as Flexible.&lt;br /&gt;&lt;br /&gt; Possible values are:&lt;br /&gt;&lt;br /&gt; <b>ImageDefault</b> - The virtual machine's default patching configuration is used. &lt;br /&gt;&lt;br /&gt; <b>AutomaticByPlatform</b> - The virtual machine will be automatically updated by the platform. The property provisionVMAgent must be true. </param>
-        /// <param name="assessmentMode"> Specifies the mode of VM Guest Patch Assessment for the IaaS virtual machine.&lt;br /&gt;&lt;br /&gt; Possible values are:&lt;br /&gt;&lt;br /&gt; <b>ImageDefault</b> - You control the timing of patch assessments on a virtual machine. &lt;br /&gt;&lt;br /&gt; <b>AutomaticByPlatform</b> - The platform will trigger periodic patch assessments. The property provisionVMAgent must be true. </param>
-        /// <param name="automaticByPlatformSettings"> Specifies additional settings for patch mode AutomaticByPlatform in VM Guest Patching on Linux. </param>
-        /// <returns> A new <see cref="Models.LinuxPatchSettings"/> instance for mocking. </returns>
-        public static LinuxPatchSettings LinuxPatchSettings(LinuxVMGuestPatchMode? patchMode = default, LinuxPatchAssessmentMode? assessmentMode = default, LinuxVMGuestPatchAutomaticByPlatformSettings automaticByPlatformSettings = default)
-        {
-            return new LinuxPatchSettings(patchMode, assessmentMode, automaticByPlatformSettings, default);
-        }
-
-        /// <summary> Specifies additional settings to be applied when patch mode AutomaticByPlatform is selected in Linux patch settings. </summary>
-        /// <param name="rebootSetting"> Specifies the reboot setting for all AutomaticByPlatform patch installation operations. </param>
-        /// <param name="shouldBypassPlatformSafetyChecksOnUserSchedule"> Enables customer to schedule patching without accidental upgrades. </param>
-        /// <returns> A new <see cref="Models.LinuxVMGuestPatchAutomaticByPlatformSettings"/> instance for mocking. </returns>
-        public static LinuxVMGuestPatchAutomaticByPlatformSettings LinuxVMGuestPatchAutomaticByPlatformSettings(LinuxVMGuestPatchAutomaticByPlatformRebootSetting? rebootSetting = default, bool? shouldBypassPlatformSafetyChecksOnUserSchedule = default)
-        {
-            return new LinuxVMGuestPatchAutomaticByPlatformSettings(rebootSetting, shouldBypassPlatformSafetyChecksOnUserSchedule, default);
-        }
-
-        /// <param name="sourceVaultId"> The Azure resource ID. </param>
-        /// <param name="vaultCertificates"> The list of key vault references in SourceVault which contain certificates. </param>
-        /// <returns> A new <see cref="Models.VaultSecretGroup"/> instance for mocking. </returns>
-        public static VaultSecretGroup VaultSecretGroup(string sourceVaultId = default, IEnumerable<VaultCertificate> vaultCertificates = default)
-        {
-            vaultCertificates ??= new ChangeTrackingList<VaultCertificate>();
-
-            return new VaultSecretGroup(sourceVaultId is null ? default : new ComputeBulkActionsSubResourceInfo(sourceVaultId, default), (vaultCertificates ?? new ChangeTrackingList<VaultCertificate>()).ToList(), default);
-        }
-
-        /// <summary> Describes a single certificate reference in a Key Vault, and where the certificate should reside on the VM. </summary>
-        /// <param name="certificateUri"> This is the URL of a certificate that has been uploaded to Key Vault as a secret. For adding a secret to the Key Vault, see [Add a key or secret to the key vault](https://docs.microsoft.com/azure/key-vault/key-vault-get-started/#add). In this case, your certificate needs to be It is the Base64 encoding of the following JSON Object which is encoded in UTF-8: &lt;br&gt;&lt;br&gt; {&lt;br&gt;  'data':'&lt;Base64-encoded-certificate&gt;',&lt;br&gt;  'dataType':'pfx',&lt;br&gt;  'password':'&lt;pfx-file-password&gt;'&lt;br&gt;} &lt;br&gt; To install certificates on a virtual machine it is recommended to use the [Azure Key Vault virtual machine extension for Linux](https://docs.microsoft.com/azure/virtual-machines/extensions/key-vault-linux) or the [Azure Key Vault virtual machine extension for Windows](https://docs.microsoft.com/azure/virtual-machines/extensions/key-vault-windows). </param>
-        /// <param name="certificateStore"> For Windows VMs, specifies the certificate store on the Virtual Machine to which the certificate should be added. The specified certificate store is implicitly in the LocalMachine account. For Linux VMs, the certificate file is placed under the /var/lib/waagent directory, with the file name &lt;UppercaseThumbprint&gt;.crt for the X509 certificate file and &lt;UppercaseThumbprint&gt;.prv for private key. Both of these files are .pem formatted. </param>
-        /// <returns> A new <see cref="Models.VaultCertificate"/> instance for mocking. </returns>
-        public static VaultCertificate VaultCertificate(string certificateUri = default, string certificateStore = default)
-        {
-            return new VaultCertificate(certificateUri, certificateStore, default);
+            return new SshConfiguration(default);
         }
 
         /// <summary> Specifies the network interfaces or the networking configuration of the virtual machine. </summary>
         /// <param name="networkInterfaces"> Specifies the list of resource Ids for the network interfaces associated with the virtual machine. </param>
-        /// <param name="networkApiVersion"> specifies the Microsoft.Network API version used when creating networking resources in the Network Interface Configurations. </param>
         /// <param name="networkInterfaceConfigurations"> Specifies the networking configurations that will be used to create the virtual machine networking resources. </param>
         /// <returns> A new <see cref="Models.NetworkProfile"/> instance for mocking. </returns>
-        public static NetworkProfile NetworkProfile(IEnumerable<NetworkInterfaceReference> networkInterfaces = default, NetworkApiVersion? networkApiVersion = default, IEnumerable<VirtualMachineNetworkInterfaceConfiguration> networkInterfaceConfigurations = default)
+        public static NetworkProfile NetworkProfile(IEnumerable<NetworkInterfaceReference> networkInterfaces = default, IEnumerable<BulkActionsVirtualMachineNetworkInterfaceConfiguration> networkInterfaceConfigurations = default)
         {
             networkInterfaces ??= new ChangeTrackingList<NetworkInterfaceReference>();
-            networkInterfaceConfigurations ??= new ChangeTrackingList<VirtualMachineNetworkInterfaceConfiguration>();
+            networkInterfaceConfigurations ??= new ChangeTrackingList<BulkActionsVirtualMachineNetworkInterfaceConfiguration>();
 
-            return new NetworkProfile((networkInterfaces ?? new ChangeTrackingList<NetworkInterfaceReference>()).ToList(), networkApiVersion, (networkInterfaceConfigurations ?? new ChangeTrackingList<VirtualMachineNetworkInterfaceConfiguration>()).ToList(), default);
+            return new NetworkProfile((networkInterfaces ?? new ChangeTrackingList<NetworkInterfaceReference>()).ToList(), (networkInterfaceConfigurations ?? new ChangeTrackingList<BulkActionsVirtualMachineNetworkInterfaceConfiguration>()).ToList(), default);
         }
 
-        /// <summary> Describes a network interface reference. </summary>
         /// <param name="id"> The Azure resource ID. </param>
-        /// <param name="properties"> Describes a network interface reference properties. </param>
-        /// <returns> A new <see cref="Models.NetworkInterfaceReference"/> instance for mocking. </returns>
-        public static NetworkInterfaceReference NetworkInterfaceReference(string id = default, NetworkInterfaceReferenceProperties properties = default)
-        {
-            return new NetworkInterfaceReference(id, default, properties);
-        }
-
-        /// <summary> Describes a network interface reference properties. </summary>
         /// <param name="isPrimary"> Specifies the primary network interface in case the virtual machine has more than 1 network interface. </param>
-        /// <param name="deleteOption"> Specify what happens to the network interface when the VM is deleted. </param>
-        /// <returns> A new <see cref="Models.NetworkInterfaceReferenceProperties"/> instance for mocking. </returns>
-        public static NetworkInterfaceReferenceProperties NetworkInterfaceReferenceProperties(bool? isPrimary = default, DeleteConfig? deleteOption = default)
+        /// <returns> A new <see cref="Models.NetworkInterfaceReference"/> instance for mocking. </returns>
+        public static NetworkInterfaceReference NetworkInterfaceReference(ResourceIdentifier id = default, bool? isPrimary = default)
         {
-            return new NetworkInterfaceReferenceProperties(isPrimary, deleteOption, default);
+            return new NetworkInterfaceReference(id, default, isPrimary is null ? default : new NetworkInterfaceReferenceProperties(isPrimary, default));
         }
 
         /// <summary> Describes a virtual machine network interface configurations. </summary>
         /// <param name="name"> The network interface configuration name. </param>
         /// <param name="properties"> Describes a virtual machine network profile's IP configuration. </param>
         /// <param name="tags"> Resource tags applied to the networkInterface address created by this NetworkInterfaceConfiguration. </param>
-        /// <returns> A new <see cref="Models.VirtualMachineNetworkInterfaceConfiguration"/> instance for mocking. </returns>
-        public static VirtualMachineNetworkInterfaceConfiguration VirtualMachineNetworkInterfaceConfiguration(string name = default, VirtualMachineNetworkInterfaceConfigurationProperties properties = default, IDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="Models.BulkActionsVirtualMachineNetworkInterfaceConfiguration"/> instance for mocking. </returns>
+        public static BulkActionsVirtualMachineNetworkInterfaceConfiguration BulkActionsVirtualMachineNetworkInterfaceConfiguration(string name = default, VirtualMachineNetworkInterfaceConfigurationProperties properties = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new VirtualMachineNetworkInterfaceConfiguration(name, properties, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+            return new BulkActionsVirtualMachineNetworkInterfaceConfiguration(name, properties, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <param name="isPrimary"> Specifies the primary network interface in case the virtual machine has more than 1 network interface. </param>
-        /// <param name="deleteOption"> Specify what happens to the network interface when the VM is deleted. </param>
         /// <param name="enableAcceleratedNetworking"> Specifies whether the network interface is accelerated networking-enabled. </param>
         /// <param name="disableTcpStateTracking"> Specifies whether the network interface is disabled for tcp state tracking. </param>
         /// <param name="enableFpga"> Specifies whether the network interface is FPGA networking-enabled. </param>
@@ -881,235 +726,116 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <param name="dnsServers"> List of DNS servers IP addresses. </param>
         /// <param name="ipConfigurations"> Specifies the IP configurations of the network interface. </param>
         /// <param name="dscpConfigurationId"> The Azure resource ID. </param>
-        /// <param name="auxiliaryMode"> Specifies whether the Auxiliary mode is enabled for the Network Interface resource. </param>
-        /// <param name="auxiliarySku"> Specifies whether the Auxiliary sku is enabled for the Network Interface resource. </param>
         /// <returns> A new <see cref="Models.VirtualMachineNetworkInterfaceConfigurationProperties"/> instance for mocking. </returns>
-        public static VirtualMachineNetworkInterfaceConfigurationProperties VirtualMachineNetworkInterfaceConfigurationProperties(bool? isPrimary = default, DeleteConfig? deleteOption = default, bool? enableAcceleratedNetworking = default, bool? disableTcpStateTracking = default, bool? enableFpga = default, bool? enableIPForwarding = default, string networkSecurityGroupId = default, IEnumerable<string> dnsServers = default, IEnumerable<VirtualMachineNetworkInterfaceIPConfiguration> ipConfigurations = default, string dscpConfigurationId = default, NetworkInterfaceAuxiliaryMode? auxiliaryMode = default, NetworkInterfaceAuxiliarySku? auxiliarySku = default)
+        public static VirtualMachineNetworkInterfaceConfigurationProperties VirtualMachineNetworkInterfaceConfigurationProperties(bool? isPrimary = default, bool? enableAcceleratedNetworking = default, bool? disableTcpStateTracking = default, bool? enableFpga = default, bool? enableIPForwarding = default, ResourceIdentifier networkSecurityGroupId = default, IEnumerable<string> dnsServers = default, IEnumerable<BulkActionsVirtualMachineNetworkInterfaceIPConfiguration> ipConfigurations = default, ResourceIdentifier dscpConfigurationId = default)
         {
-            ipConfigurations ??= new ChangeTrackingList<VirtualMachineNetworkInterfaceIPConfiguration>();
+            ipConfigurations ??= new ChangeTrackingList<BulkActionsVirtualMachineNetworkInterfaceIPConfiguration>();
 
             return new VirtualMachineNetworkInterfaceConfigurationProperties(
                 isPrimary,
-                deleteOption,
                 enableAcceleratedNetworking,
                 disableTcpStateTracking,
                 enableFpga,
                 enableIPForwarding,
                 networkSecurityGroupId is null ? default : new ComputeBulkActionsSubResourceInfo(networkSecurityGroupId, default),
                 dnsServers is null ? default : new VirtualMachineNetworkInterfaceDnsSettingsConfiguration((dnsServers ?? new ChangeTrackingList<string>()).ToList(), default),
-                (ipConfigurations ?? new ChangeTrackingList<VirtualMachineNetworkInterfaceIPConfiguration>()).ToList(),
+                (ipConfigurations ?? new ChangeTrackingList<BulkActionsVirtualMachineNetworkInterfaceIPConfiguration>()).ToList(),
                 dscpConfigurationId is null ? default : new ComputeBulkActionsSubResourceInfo(dscpConfigurationId, default),
-                auxiliaryMode,
-                auxiliarySku,
                 default);
         }
 
         /// <summary> Describes a virtual machine network profile's IP configuration. </summary>
         /// <param name="name"> The IP configuration name. </param>
         /// <param name="properties"> Describes a virtual machine network interface IP configuration properties. </param>
-        /// <returns> A new <see cref="Models.VirtualMachineNetworkInterfaceIPConfiguration"/> instance for mocking. </returns>
-        public static VirtualMachineNetworkInterfaceIPConfiguration VirtualMachineNetworkInterfaceIPConfiguration(string name = default, VirtualMachineNetworkInterfaceIPConfigurationProperties properties = default)
+        /// <returns> A new <see cref="Models.BulkActionsVirtualMachineNetworkInterfaceIPConfiguration"/> instance for mocking. </returns>
+        public static BulkActionsVirtualMachineNetworkInterfaceIPConfiguration BulkActionsVirtualMachineNetworkInterfaceIPConfiguration(string name = default, VirtualMachineNetworkInterfaceIPConfigurationProperties properties = default)
         {
-            return new VirtualMachineNetworkInterfaceIPConfiguration(name, properties, default);
+            return new BulkActionsVirtualMachineNetworkInterfaceIPConfiguration(name, properties, default);
         }
 
         /// <param name="subnetId"> The Azure resource ID. </param>
         /// <param name="isPrimary"> Specifies the primary network interface in case the virtual machine has more than 1 network interface. </param>
         /// <param name="publicIPAddressConfiguration"> The publicIPAddressConfiguration. </param>
-        /// <param name="privateIPAddressVersion"> Available from Api-Version 2017-03-30 onwards, it represents whether the specific ipconfiguration is IPv4 or IPv6. Default is taken as IPv4.  Possible values are: 'IPv4' and 'IPv6'. </param>
         /// <param name="applicationSecurityGroups"> Specifies an array of references to application security group. </param>
         /// <param name="applicationGatewayBackendAddressPools"> Specifies an array of references to backend address pools of application gateways. A virtual machine can reference backend address pools of multiple application gateways. Multiple virtual machines cannot use the same application gateway. </param>
         /// <param name="loadBalancerBackendAddressPools"> Specifies an array of references to backend address pools of load balancers. A virtual machine can reference backend address pools of one public and one internal load balancer. [Multiple virtual machines cannot use the same basic sku load balancer]. </param>
         /// <returns> A new <see cref="Models.VirtualMachineNetworkInterfaceIPConfigurationProperties"/> instance for mocking. </returns>
-        public static VirtualMachineNetworkInterfaceIPConfigurationProperties VirtualMachineNetworkInterfaceIPConfigurationProperties(string subnetId = default, bool? isPrimary = default, VirtualMachinePublicIPAddressConfiguration publicIPAddressConfiguration = default, IPVersions? privateIPAddressVersion = default, IEnumerable<ComputeBulkActionsSubResourceInfo> applicationSecurityGroups = default, IEnumerable<ComputeBulkActionsSubResourceInfo> applicationGatewayBackendAddressPools = default, IEnumerable<ComputeBulkActionsSubResourceInfo> loadBalancerBackendAddressPools = default)
+        public static VirtualMachineNetworkInterfaceIPConfigurationProperties VirtualMachineNetworkInterfaceIPConfigurationProperties(ResourceIdentifier subnetId = default, bool? isPrimary = default, BulkActionsVirtualMachinePublicIPAddressConfiguration publicIPAddressConfiguration = default, IEnumerable<WritableSubResource> applicationSecurityGroups = default, IEnumerable<WritableSubResource> applicationGatewayBackendAddressPools = default, IEnumerable<WritableSubResource> loadBalancerBackendAddressPools = default)
         {
-            applicationSecurityGroups ??= new ChangeTrackingList<ComputeBulkActionsSubResourceInfo>();
-            applicationGatewayBackendAddressPools ??= new ChangeTrackingList<ComputeBulkActionsSubResourceInfo>();
-            loadBalancerBackendAddressPools ??= new ChangeTrackingList<ComputeBulkActionsSubResourceInfo>();
+            applicationSecurityGroups ??= new ChangeTrackingList<WritableSubResource>();
+            applicationGatewayBackendAddressPools ??= new ChangeTrackingList<WritableSubResource>();
+            loadBalancerBackendAddressPools ??= new ChangeTrackingList<WritableSubResource>();
 
             return new VirtualMachineNetworkInterfaceIPConfigurationProperties(
                 subnetId is null ? default : new ComputeBulkActionsSubResourceInfo(subnetId, default),
                 isPrimary,
                 publicIPAddressConfiguration,
-                privateIPAddressVersion,
-                (applicationSecurityGroups ?? new ChangeTrackingList<ComputeBulkActionsSubResourceInfo>()).ToList(),
-                (applicationGatewayBackendAddressPools ?? new ChangeTrackingList<ComputeBulkActionsSubResourceInfo>()).ToList(),
-                (loadBalancerBackendAddressPools ?? new ChangeTrackingList<ComputeBulkActionsSubResourceInfo>()).ToList(),
+                (applicationSecurityGroups ?? new ChangeTrackingList<WritableSubResource>()).ToList(),
+                (applicationGatewayBackendAddressPools ?? new ChangeTrackingList<WritableSubResource>()).ToList(),
+                (loadBalancerBackendAddressPools ?? new ChangeTrackingList<WritableSubResource>()).ToList(),
                 default);
         }
 
         /// <summary> Describes a virtual machines IP Configuration's PublicIPAddress configuration. </summary>
         /// <param name="name"> The publicIP address configuration name. </param>
         /// <param name="properties"> Describes a virtual machines IP Configuration's PublicIPAddress configuration. </param>
-        /// <param name="sku"> Describes the public IP Sku. It can only be set with OrchestrationMode as Flexible. </param>
         /// <param name="tags"> Resource tags applied to the publicIP address created by this PublicIPAddressConfiguration. </param>
-        /// <returns> A new <see cref="Models.VirtualMachinePublicIPAddressConfiguration"/> instance for mocking. </returns>
-        public static VirtualMachinePublicIPAddressConfiguration VirtualMachinePublicIPAddressConfiguration(string name = default, VirtualMachinePublicIPAddressConfigurationProperties properties = default, PublicIPAddressSku sku = default, IDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="Models.BulkActionsVirtualMachinePublicIPAddressConfiguration"/> instance for mocking. </returns>
+        public static BulkActionsVirtualMachinePublicIPAddressConfiguration BulkActionsVirtualMachinePublicIPAddressConfiguration(string name = default, VirtualMachinePublicIPAddressConfigurationProperties properties = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new VirtualMachinePublicIPAddressConfiguration(name, properties, sku, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+            return new BulkActionsVirtualMachinePublicIPAddressConfiguration(name, properties, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <param name="idleTimeoutInMinutes"> The idle timeout of the public IP address. </param>
-        /// <param name="deleteOption"> Specify what happens to the public IP address when the VM is deleted. </param>
-        /// <param name="dnsSettings"> The dns settings to be applied on the publicIP addresses . </param>
         /// <param name="ipTags"> The list of IP tags associated with the public IP address. </param>
         /// <param name="publicIPPrefixId"> The Azure resource ID. </param>
-        /// <param name="publicIPAddressVersion"> Available from Api-Version 2019-07-01 onwards, it represents whether the specific ipconfiguration is IPv4 or IPv6. Default is taken as IPv4. Possible values are: 'IPv4' and 'IPv6'. </param>
-        /// <param name="publicIPAllocationMethod"> Specify the public IP allocation type. </param>
         /// <returns> A new <see cref="Models.VirtualMachinePublicIPAddressConfigurationProperties"/> instance for mocking. </returns>
-        public static VirtualMachinePublicIPAddressConfigurationProperties VirtualMachinePublicIPAddressConfigurationProperties(int? idleTimeoutInMinutes = default, DeleteConfig? deleteOption = default, VirtualMachinePublicIPAddressDnsSettingsConfiguration dnsSettings = default, IEnumerable<VirtualMachineIPTag> ipTags = default, string publicIPPrefixId = default, IPVersions? publicIPAddressVersion = default, PublicIPAllocationMethod? publicIPAllocationMethod = default)
+        public static VirtualMachinePublicIPAddressConfigurationProperties VirtualMachinePublicIPAddressConfigurationProperties(int? idleTimeoutInMinutes = default, IEnumerable<BulkActionsVirtualMachineIPTag> ipTags = default, ResourceIdentifier publicIPPrefixId = default)
         {
-            ipTags ??= new ChangeTrackingList<VirtualMachineIPTag>();
+            ipTags ??= new ChangeTrackingList<BulkActionsVirtualMachineIPTag>();
 
-            return new VirtualMachinePublicIPAddressConfigurationProperties(
-                idleTimeoutInMinutes,
-                deleteOption,
-                dnsSettings,
-                (ipTags ?? new ChangeTrackingList<VirtualMachineIPTag>()).ToList(),
-                publicIPPrefixId is null ? default : new ComputeBulkActionsSubResourceInfo(publicIPPrefixId, default),
-                publicIPAddressVersion,
-                publicIPAllocationMethod,
-                default);
-        }
-
-        /// <summary> Describes a virtual machines network configuration's DNS settings. </summary>
-        /// <param name="domainNameLabel"> The Domain name label prefix of the PublicIPAddress resources that will be created. The generated name label is the concatenation of the domain name label and vm network profile unique ID. </param>
-        /// <param name="domainNameLabelScope"> The Domain name label scope of the PublicIPAddress resources that will be created. The generated name label is the concatenation of the hashed domain name label with policy according to the domain name label scope and vm network profile unique ID. </param>
-        /// <returns> A new <see cref="Models.VirtualMachinePublicIPAddressDnsSettingsConfiguration"/> instance for mocking. </returns>
-        public static VirtualMachinePublicIPAddressDnsSettingsConfiguration VirtualMachinePublicIPAddressDnsSettingsConfiguration(string domainNameLabel = default, DomainNameLabelScopeTypes? domainNameLabelScope = default)
-        {
-            return new VirtualMachinePublicIPAddressDnsSettingsConfiguration(domainNameLabel, domainNameLabelScope, default);
+            return new VirtualMachinePublicIPAddressConfigurationProperties(idleTimeoutInMinutes, (ipTags ?? new ChangeTrackingList<BulkActionsVirtualMachineIPTag>()).ToList(), publicIPPrefixId is null ? default : new ComputeBulkActionsSubResourceInfo(publicIPPrefixId, default), default);
         }
 
         /// <summary> Contains the IP tag associated with the public IP address. </summary>
         /// <param name="ipTagType"> IP tag type. Example: FirstPartyUsage. </param>
         /// <param name="tag"> IP tag associated with the public IP. Example: SQL, Storage etc. </param>
-        /// <returns> A new <see cref="Models.VirtualMachineIPTag"/> instance for mocking. </returns>
-        public static VirtualMachineIPTag VirtualMachineIPTag(string ipTagType = default, string tag = default)
+        /// <returns> A new <see cref="Models.BulkActionsVirtualMachineIPTag"/> instance for mocking. </returns>
+        public static BulkActionsVirtualMachineIPTag BulkActionsVirtualMachineIPTag(string ipTagType = default, string tag = default)
         {
-            return new VirtualMachineIPTag(ipTagType, tag, default);
+            return new BulkActionsVirtualMachineIPTag(ipTagType, tag, default);
         }
 
-        /// <summary> Describes the public IP Sku. It can only be set with OrchestrationMode as Flexible. </summary>
-        /// <param name="name"> Specify public IP sku name. </param>
-        /// <param name="tier"> Specify public IP sku tier. </param>
-        /// <returns> A new <see cref="Models.PublicIPAddressSku"/> instance for mocking. </returns>
-        public static PublicIPAddressSku PublicIPAddressSku(PublicIPAddressSkuName? name = default, PublicIPAddressSkuTier? tier = default)
-        {
-            return new PublicIPAddressSku(name, tier, default);
-        }
-
-        /// <param name="uefiSettings"> Specifies the security settings like secure boot and vTPM used while creating the virtual machine. Minimum compute api-version: 2020-12-01. </param>
         /// <param name="isEncryptionAtHost"> This property can be used by user in the request to enable or disable the Host Encryption for the virtual machine or virtual machine scale set. This will enable the encryption for all the disks including Resource/Temp disk at host itself. The default behavior is: The Encryption at host will be disabled unless this property is set to true for the resource. </param>
         /// <param name="securityType"> Specifies the SecurityType of the virtual machine. It has to be set to any specified value to enable UefiSettings. The default behavior is: UefiSettings will not be enabled unless this property is set. </param>
         /// <param name="userAssignedIdentityResourceId"> Specifies ARM Resource ID of one of the user identities associated with the VM. </param>
-        /// <param name="proxyAgentSettings"> Specifies ProxyAgent settings while creating the virtual machine. Minimum compute api-version: 2023-09-01. </param>
-        /// <returns> A new <see cref="Models.SecurityProfile"/> instance for mocking. </returns>
-        public static SecurityProfile SecurityProfile(UefiSettings uefiSettings = default, bool? isEncryptionAtHost = default, SecurityTypes? securityType = default, string userAssignedIdentityResourceId = default, ProxyAgentSettings proxyAgentSettings = default)
+        /// <returns> A new <see cref="Models.BulkActionSecurityProfile"/> instance for mocking. </returns>
+        public static BulkActionSecurityProfile BulkActionSecurityProfile(bool? isEncryptionAtHost = default, BulkActionsSecurityType? securityType = default, ResourceIdentifier userAssignedIdentityResourceId = default)
         {
-            return new SecurityProfile(
-                uefiSettings,
-                isEncryptionAtHost,
-                securityType,
-                userAssignedIdentityResourceId is null ? default : new EncryptionIdentity(userAssignedIdentityResourceId, default),
-                proxyAgentSettings,
-                default);
+            return new BulkActionSecurityProfile(isEncryptionAtHost, securityType, userAssignedIdentityResourceId is null ? default : new EncryptionIdentity(userAssignedIdentityResourceId, default), default);
         }
 
-        /// <summary> Specifies the security settings like secure boot and vTPM used while creating the virtual machine. Minimum api-version: 2020-12-01. </summary>
-        /// <param name="isSecureBootEnabled"> Specifies whether secure boot should be enabled on the virtual machine. Minimum compute api-version: 2020-12-01. </param>
-        /// <param name="isVTpmEnabled"> Specifies whether vTPM should be enabled on the virtual machine. Minimum compute api-version: 2020-12-01. </param>
-        /// <returns> A new <see cref="Models.UefiSettings"/> instance for mocking. </returns>
-        public static UefiSettings UefiSettings(bool? isSecureBootEnabled = default, bool? isVTpmEnabled = default)
+        /// <summary> Specifies the boot diagnostic settings state. Minimum compute api-version: 2015-06-15. </summary>
+        /// <returns> A new <see cref="Models.DiagnosticsProfile"/> instance for mocking. </returns>
+        public static DiagnosticsProfile DiagnosticsProfile()
         {
-            return new UefiSettings(isSecureBootEnabled, isVTpmEnabled, default);
-        }
-
-        /// <summary> Specifies ProxyAgent settings for the virtual machine or virtual machine scale set. Minimum api-version: 2023-09-01. </summary>
-        /// <param name="enabled"> Specifies whether ProxyAgent feature should be enabled on the virtual machine or virtual machine scale set. </param>
-        /// <param name="mode"> Specifies the mode that ProxyAgent will execute on. Warning: this property has been deprecated, please specify 'mode' under particular hostendpoint setting. </param>
-        /// <param name="keyIncarnationId"> Increase the value of this property allows users to reset the key used for securing communication channel between guest and host. </param>
-        /// <param name="wireServer"> Specifies the Wire Server endpoint settings while creating the virtual machine or virtual machine scale set. Minimum api-version: 2024-03-01. </param>
-        /// <param name="imds"> Specifies the IMDS endpoint settings while creating the virtual machine or virtual machine scale set. Minimum api-version: 2024-03-01. </param>
-        /// <param name="shouldAddProxyAgentExtension"> Specify whether to implicitly install the ProxyAgent Extension. This option is currently applicable only for Linux Os. </param>
-        /// <returns> A new <see cref="Models.ProxyAgentSettings"/> instance for mocking. </returns>
-        public static ProxyAgentSettings ProxyAgentSettings(bool? enabled = default, ProxyAgentMode? mode = default, int? keyIncarnationId = default, HostEndpointSettings wireServer = default, HostEndpointSettings imds = default, bool? shouldAddProxyAgentExtension = default)
-        {
-            return new ProxyAgentSettings(
-                enabled,
-                mode,
-                keyIncarnationId,
-                wireServer,
-                imds,
-                shouldAddProxyAgentExtension,
-                default);
-        }
-
-        /// <summary> Specifies particular host endpoint settings. </summary>
-        /// <param name="mode"> Specifies the execution mode. In Audit mode, the system acts as if it is enforcing the access control policy, including emitting access denial entries in the logs but it does not actually deny any requests to host endpoints. In Enforce mode, the system will enforce the access control and it is the recommended mode of operation. </param>
-        /// <param name="inVMAccessControlProfileReferenceId"> Specifies the InVMAccessControlProfileVersion resource id in the format of /subscriptions/{SubscriptionId}/resourceGroups/{ResourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/inVMAccessControlProfiles/{profile}/versions/{version}. </param>
-        /// <returns> A new <see cref="Models.HostEndpointSettings"/> instance for mocking. </returns>
-        public static HostEndpointSettings HostEndpointSettings(ImdsAccessControlMode? mode = default, string inVMAccessControlProfileReferenceId = default)
-        {
-            return new HostEndpointSettings(mode, inVMAccessControlProfileReferenceId, default);
-        }
-
-        /// <summary> Boot Diagnostics is a debugging feature which allows you to view Console Output and Screenshot to diagnose VM status. You can easily view the output of your console log. Azure also enables you to see a screenshot of the VM from the hypervisor. </summary>
-        /// <param name="enabled"> Whether boot diagnostics should be enabled on the Virtual Machine. </param>
-        /// <param name="storageUri"> Uri of the storage account to use for placing the console output and screenshot. If storageUri is not specified while enabling boot diagnostics, managed storage will be used. </param>
-        /// <returns> A new <see cref="Models.BootDiagnostics"/> instance for mocking. </returns>
-        public static BootDiagnostics BootDiagnostics(bool? enabled = default, string storageUri = default)
-        {
-            return new BootDiagnostics(enabled, storageUri, default);
+            return new DiagnosticsProfile(default);
         }
 
         /// <summary> Profile for the scheduled events. </summary>
-        /// <param name="terminateNotificationProfile"> Specifies Terminate Scheduled Event related configurations. </param>
-        /// <param name="osImageNotificationProfile"> Specifies OS Image Scheduled Event related configurations. </param>
         /// <returns> A new <see cref="Models.ScheduledEventsProfile"/> instance for mocking. </returns>
-        public static ScheduledEventsProfile ScheduledEventsProfile(TerminateNotificationProfile terminateNotificationProfile = default, OSImageNotificationProfile osImageNotificationProfile = default)
+        public static ScheduledEventsProfile ScheduledEventsProfile()
         {
-            return new ScheduledEventsProfile(terminateNotificationProfile, osImageNotificationProfile, default);
+            return new ScheduledEventsProfile(default);
         }
 
-        /// <summary> Profile properties for the Terminate Scheduled event. </summary>
-        /// <param name="notBeforeTimeout"> Configurable length of time a Virtual Machine being deleted will have to potentially approve the Terminate Scheduled Event before the event is auto approved (timed out). The configuration must be specified in ISO 8601 format, the default value is 5 minutes (PT5M). </param>
-        /// <param name="enable"> Specifies whether the Terminate Scheduled event is enabled or disabled. </param>
-        /// <returns> A new <see cref="Models.TerminateNotificationProfile"/> instance for mocking. </returns>
-        public static TerminateNotificationProfile TerminateNotificationProfile(string notBeforeTimeout = default, bool? enable = default)
+        /// <summary> Contains the list of gallery applications that should be made available to the VM. </summary>
+        /// <returns> A new <see cref="Models.ApplicationProfile"/> instance for mocking. </returns>
+        public static ApplicationProfile ApplicationProfile()
         {
-            return new TerminateNotificationProfile(notBeforeTimeout, enable, default);
-        }
-
-        /// <summary> Profile for the OS Image Scheduled event. </summary>
-        /// <param name="notBeforeTimeout"> Length of time a Virtual Machine being reimaged or having its OS upgraded will have to potentially approve the OS Image Scheduled Event before the event is auto approved (timed out). The configuration is specified in ISO 8601 format, and the value must be 15 minutes (PT15M). </param>
-        /// <param name="enable"> Specifies whether the OS Image Scheduled event is enabled or disabled. </param>
-        /// <returns> A new <see cref="Models.OSImageNotificationProfile"/> instance for mocking. </returns>
-        public static OSImageNotificationProfile OSImageNotificationProfile(string notBeforeTimeout = default, bool? enable = default)
-        {
-            return new OSImageNotificationProfile(notBeforeTimeout, enable, default);
-        }
-
-        /// <summary> Specifies the required information to reference a compute gallery application version. </summary>
-        /// <param name="tags"> Optional, Specifies a passthrough value for more generic context. </param>
-        /// <param name="order"> Optional, Specifies the order in which the packages have to be installed. </param>
-        /// <param name="packageReferenceId"> Specifies the GalleryApplicationVersion resource id on the form of /subscriptions/{SubscriptionId}/resourceGroups/{ResourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/applications/{application}/versions/{version}. </param>
-        /// <param name="configurationReference"> Optional, Specifies the uri to an azure blob that will replace the default configuration for the package if provided. </param>
-        /// <param name="isTreatFailureAsDeploymentFailure"> Optional, If true, any failure for any operation in the VmApplication will fail the deployment. </param>
-        /// <param name="enableAutomaticUpgrade"> If set to true, when a new Gallery Application version is available in PIR/SIG, it will be automatically updated for the VM/VMSS. </param>
-        /// <returns> A new <see cref="Models.VMGalleryApplication"/> instance for mocking. </returns>
-        public static VMGalleryApplication VMGalleryApplication(string tags = default, int? order = default, string packageReferenceId = default, string configurationReference = default, bool? isTreatFailureAsDeploymentFailure = default, bool? enableAutomaticUpgrade = default)
-        {
-            return new VMGalleryApplication(
-                tags,
-                order,
-                packageReferenceId,
-                configurationReference,
-                isTreatFailureAsDeploymentFailure,
-                enableAutomaticUpgrade,
-                default);
+            return new ApplicationProfile(default);
         }
 
         /// <summary> Defines a virtual machine extension. </summary>
@@ -1131,10 +857,9 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <param name="settings"> JSON formatted public settings for the extension. </param>
         /// <param name="protectedSettings"> The extension can contain either protectedSettings or protectedSettingsFromKeyVault or no protected settings at all. </param>
         /// <param name="isSuppressFailures"> Indicates whether failures stemming from the extension will be suppressed (Operational failures such as not connecting to the VM will not be suppressed regardless of this value). The default is false. </param>
-        /// <param name="protectedSettingsFromKeyVault"> The extensions protected settings that are passed by reference, and consumed from key vault. </param>
         /// <param name="provisionAfterExtensions"> Collection of extension names after which this extension needs to be provisioned. </param>
         /// <returns> A new <see cref="Models.BulkActionVMExtensionProperties"/> instance for mocking. </returns>
-        public static BulkActionVMExtensionProperties BulkActionVMExtensionProperties(string forceUpdateTag = default, string publisher = default, string @type = default, string typeHandlerVersion = default, bool? isAutoUpgradeMinorVersion = default, bool? enableAutomaticUpgrade = default, IDictionary<string, BinaryData> settings = default, IDictionary<string, BinaryData> protectedSettings = default, bool? isSuppressFailures = default, KeyVaultSecretReference protectedSettingsFromKeyVault = default, IEnumerable<string> provisionAfterExtensions = default)
+        public static BulkActionVMExtensionProperties BulkActionVMExtensionProperties(string forceUpdateTag = default, string publisher = default, string @type = default, string typeHandlerVersion = default, bool? isAutoUpgradeMinorVersion = default, bool? enableAutomaticUpgrade = default, IDictionary<string, BinaryData> settings = default, IDictionary<string, BinaryData> protectedSettings = default, bool? isSuppressFailures = default, IEnumerable<string> provisionAfterExtensions = default)
         {
             settings ??= new ChangeTrackingDictionary<string, BinaryData>();
             protectedSettings ??= new ChangeTrackingDictionary<string, BinaryData>();
@@ -1150,7 +875,6 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 settings ?? new ChangeTrackingDictionary<string, BinaryData>(),
                 protectedSettings ?? new ChangeTrackingDictionary<string, BinaryData>(),
                 isSuppressFailures,
-                protectedSettingsFromKeyVault,
                 (provisionAfterExtensions ?? new ChangeTrackingList<string>()).ToList(),
                 default);
         }
@@ -1170,14 +894,13 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <param name="virtualMachineName"> ARM VM name for this VM. Optional; when omitted the name is generated from the prefix as {prefix}_{index}. </param>
         /// <param name="zone"> The availability zone this VM is created in. Overrides the operation-level zones for this VM only. A null value does not override, so the VM is placed using the operation-level zones; an empty value does override and deploys this VM as a regional (non-zonal) VM. </param>
         /// <param name="extendedLocation"> The extended location this VM is created in. Overrides the operation-level extendedLocation for this VM only; when omitted the VM inherits the operation-level extendedLocation. </param>
-        /// <param name="placement"> The placement constraints applied to this VM. Overrides the operation-level placement for this VM only; when omitted the VM inherits the operation-level placement. </param>
         /// <param name="virtualMachineProfile"> VM profile, the same shape as operation-level ComputeProfile.virtualMachineProfile. Overrides the operation-level VM profile. </param>
         /// <param name="tags"> Tags overriding the operation-level tags. </param>
         /// <param name="identity"> Identity overriding the operation-level identity. </param>
         /// <param name="plan"> Plan overriding the operation-level plan. </param>
         /// <param name="extensions"> Extensions. When non-empty they replace the operation-level extensions; when omitted the operation-level extensions are inherited. </param>
         /// <returns> A new <see cref="Models.BulkCreateCustomOverride"/> instance for mocking. </returns>
-        public static BulkCreateCustomOverride BulkCreateCustomOverride(string virtualMachineName = default, string zone = default, ExtendedLocation extendedLocation = default, BulkActionsVirtualMachinePlacement placement = default, BulkActionVMProperties virtualMachineProfile = default, IDictionary<string, string> tags = default, VirtualMachineIdentity identity = default, ArmPlan plan = default, IEnumerable<BulkActionVMExtension> extensions = default)
+        public static BulkCreateCustomOverride BulkCreateCustomOverride(string virtualMachineName = default, string zone = default, ExtendedLocation extendedLocation = default, BulkActionVMProperties virtualMachineProfile = default, IDictionary<string, string> tags = default, ManagedServiceIdentity identity = default, ArmPlan plan = default, IEnumerable<BulkActionVMExtension> extensions = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
             extensions ??= new ChangeTrackingList<BulkActionVMExtension>();
@@ -1186,48 +909,12 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 virtualMachineName,
                 zone,
                 extendedLocation,
-                placement,
                 virtualMachineProfile,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 identity,
                 plan,
                 (extensions ?? new ChangeTrackingList<BulkActionVMExtension>()).ToList(),
                 default);
-        }
-
-        /// <summary> The customer-defined constraints for virtual machine placement. </summary>
-        /// <param name="zonePlacementPolicy"> The policy used to select an availability zone. </param>
-        /// <param name="includeZones"> The availability zones that Bulk Actions can select. When omitted, Bulk Actions can consider any supported zone in the region. </param>
-        /// <param name="excludeZones"> The availability zones that Bulk Actions must not select. </param>
-        /// <returns> A new <see cref="Models.BulkActionsVirtualMachinePlacement"/> instance for mocking. </returns>
-        public static BulkActionsVirtualMachinePlacement BulkActionsVirtualMachinePlacement(ZonePlacementPolicyType? zonePlacementPolicy = default, IEnumerable<string> includeZones = default, IEnumerable<string> excludeZones = default)
-        {
-            includeZones ??= new ChangeTrackingList<string>();
-            excludeZones ??= new ChangeTrackingList<string>();
-
-            return new BulkActionsVirtualMachinePlacement(zonePlacementPolicy, (includeZones ?? new ChangeTrackingList<string>()).ToList(), (excludeZones ?? new ChangeTrackingList<string>()).ToList(), default);
-        }
-
-        /// <summary> Identity for the virtual machine. </summary>
-        /// <param name="principalId"> The principal id of virtual machine identity. This property will only be provided for a system assigned identity. </param>
-        /// <param name="tenantId"> The tenant id associated with the virtual machine. This property will only be provided for a system assigned identity. </param>
-        /// <param name="type"> The type of identity used for the virtual machine. The type 'SystemAssigned, UserAssigned' includes both an implicitly created identity and a set of user assigned identities. The type 'None' will remove any identities from the virtual machine. </param>
-        /// <param name="userAssignedIdentities"> The list of user identities associated with the Virtual Machine. The user identity dictionary key references will be ARM resource ids in the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}'. </param>
-        /// <returns> A new <see cref="Models.VirtualMachineIdentity"/> instance for mocking. </returns>
-        public static VirtualMachineIdentity VirtualMachineIdentity(string principalId = default, string tenantId = default, ComputeBulkActionsIdentityType? @type = default, IDictionary<string, UserAssignedIdentitiesValue> userAssignedIdentities = default)
-        {
-            userAssignedIdentities ??= new ChangeTrackingDictionary<string, UserAssignedIdentitiesValue>();
-
-            return new VirtualMachineIdentity(principalId, tenantId, @type, userAssignedIdentities ?? new ChangeTrackingDictionary<string, UserAssignedIdentitiesValue>(), default);
-        }
-
-        /// <summary> The UserAssignedIdentitiesValue. </summary>
-        /// <param name="principalId"> The principal id of user assigned identity. </param>
-        /// <param name="clientId"> The client id of user assigned identity. </param>
-        /// <returns> A new <see cref="Models.UserAssignedIdentitiesValue"/> instance for mocking. </returns>
-        public static UserAssignedIdentitiesValue UserAssignedIdentitiesValue(string principalId = default, string clientId = default)
-        {
-            return new UserAssignedIdentitiesValue(principalId, clientId, default);
         }
 
         /// <summary> Location based BulkCreate resource. The location is part of the resource path. </summary>
@@ -1239,11 +926,10 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <param name="location"> The location name. </param>
         /// <param name="zones"> Zones in which the BulkCreate is available. </param>
         /// <param name="extendedLocation"> The extended location of the virtual machines created by the BulkCreate operation. </param>
-        /// <param name="placement"> The availability zone placement constraints applied to the virtual machines created by the BulkCreate operation. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <param name="plan"> Details of the resource plan. </param>
         /// <returns> A new <see cref="BulkActions.LocationBasedBulkCreateData"/> instance for mocking. </returns>
-        public static LocationBasedBulkCreateData LocationBasedBulkCreateData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BulkCreateProperties properties = default, AzureLocation location = default, IEnumerable<string> zones = default, ExtendedLocation extendedLocation = default, BulkActionsVirtualMachinePlacement placement = default, ManagedServiceIdentity identity = default, ArmPlan plan = default)
+        public static LocationBasedBulkCreateData LocationBasedBulkCreateData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BulkCreateProperties properties = default, AzureLocation location = default, IEnumerable<string> zones = default, ExtendedLocation extendedLocation = default, ManagedServiceIdentity identity = default, ArmPlan plan = default)
         {
             zones ??= new ChangeTrackingList<string>();
 
@@ -1256,7 +942,6 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 location,
                 (zones ?? new ChangeTrackingList<string>()).ToList(),
                 extendedLocation,
-                placement,
                 identity,
                 plan,
                 default);
@@ -1270,7 +955,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <param name="computeProfile"> Compute Profile to configure the Virtual Machines. Applied uniformly to every virtual machine created by the operation. </param>
         /// <param name="executionParameters"> Extra parameters that control how the request is executed, including the retry policy. </param>
         /// <returns> A new <see cref="Models.BulkCreateProperties"/> instance for mocking. </returns>
-        public static BulkCreateProperties BulkCreateProperties(DateTimeOffset? createdOn = default, BulkInstancesOperationProvisioningState? provisioningState = default, int capacity = default, CapacityType? capacityType = default, ComputeProfile computeProfile = default, BulkActionExecutionParameterDetail executionParameters = default)
+        public static BulkCreateProperties BulkCreateProperties(DateTimeOffset? createdOn = default, BulkCreateProvisioningState? provisioningState = default, int capacity = default, CapacityType? capacityType = default, ComputeProfile computeProfile = default, BulkActionExecutionParameterDetail executionParameters = default)
         {
             return new BulkCreateProperties(
                 createdOn,

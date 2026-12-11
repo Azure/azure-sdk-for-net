@@ -14,7 +14,7 @@ using Azure.ResourceManager.Compute.BulkActions;
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
     /// <summary> SSH configuration for Linux based VMs running on Azure. </summary>
-    internal partial class SshConfiguration : IJsonModel<SshConfiguration>
+    public partial class SshConfiguration : IJsonModel<SshConfiguration>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
@@ -74,16 +74,6 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             {
                 throw new FormatException($"The model {nameof(SshConfiguration)} does not support writing '{format}' format.");
             }
-            if (Optional.IsCollectionDefined(PublicKeys))
-            {
-                writer.WritePropertyName("publicKeys"u8);
-                writer.WriteStartArray();
-                foreach (SshPublicKey item in PublicKeys)
-                {
-                    writer.WriteObjectValue(item, options);
-                }
-                writer.WriteEndArray();
-            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -126,30 +116,15 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             {
                 return null;
             }
-            IList<SshPublicKey> publicKeys = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
-                if (prop.NameEquals("publicKeys"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    List<SshPublicKey> array = new List<SshPublicKey>();
-                    foreach (var item in prop.Value.EnumerateArray())
-                    {
-                        array.Add(SshPublicKey.DeserializeSshPublicKey(item, options));
-                    }
-                    publicKeys = array;
-                    continue;
-                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new SshConfiguration(publicKeys ?? new ChangeTrackingList<SshPublicKey>(), additionalBinaryDataProperties);
+            return new SshConfiguration(additionalBinaryDataProperties);
         }
     }
 }

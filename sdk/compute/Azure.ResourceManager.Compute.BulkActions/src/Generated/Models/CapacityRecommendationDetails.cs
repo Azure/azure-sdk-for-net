@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Core;
 using Azure.ResourceManager.Compute.BulkActions;
 
 namespace Azure.ResourceManager.Compute.BulkActions.Models
@@ -20,7 +21,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <summary> Initializes a new instance of <see cref="CapacityRecommendationDetails"/>. </summary>
         internal CapacityRecommendationDetails()
         {
-            DesiredLocations = new ChangeTrackingList<string>();
+            DesiredLocations = new ChangeTrackingList<AzureLocation>();
             DesiredSizes = new ChangeTrackingList<CapacityRecommendationSize>();
             PlacementScores = new ChangeTrackingList<CapacityRecommendationPlacementScore>();
         }
@@ -32,7 +33,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <param name="isSplitByAvailabilityZone"> Whether the response is split by availability zone. </param>
         /// <param name="placementScores"> The array of placement scores per SKU, region and zone. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CapacityRecommendationDetails(IList<string> desiredLocations, DateTimeOffset? recommendationRequestedOn, IList<CapacityRecommendationSize> desiredSizes, bool? isSplitByAvailabilityZone, IList<CapacityRecommendationPlacementScore> placementScores, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CapacityRecommendationDetails(IList<AzureLocation> desiredLocations, DateTimeOffset? recommendationRequestedOn, IList<CapacityRecommendationSize> desiredSizes, bool? isSplitByAvailabilityZone, IList<CapacityRecommendationPlacementScore> placementScores, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             DesiredLocations = desiredLocations;
             RecommendationRequestedOn = recommendationRequestedOn;
@@ -43,7 +44,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         }
 
         /// <summary> The list of desired Azure regions from the request. </summary>
-        public IList<string> DesiredLocations { get; }
+        public IList<AzureLocation> DesiredLocations { get; }
 
         /// <summary> The UTC timestamp of when the recommendation was requested. </summary>
         public DateTimeOffset? RecommendationRequestedOn { get; }

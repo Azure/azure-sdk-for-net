@@ -161,7 +161,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 return null;
             }
             DateTimeOffset? createdOn = default;
-            BulkInstancesOperationProvisioningState? provisioningState = default;
+            BulkCreateProvisioningState? provisioningState = default;
             int capacity = default;
             CapacityType? capacityType = default;
             IReadOnlyList<BulkCreateCustomResolvedItem> resources = default;
@@ -186,7 +186,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     {
                         continue;
                     }
-                    provisioningState = new BulkInstancesOperationProvisioningState(prop.Value.GetString());
+                    provisioningState = new BulkCreateProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("capacity"u8))

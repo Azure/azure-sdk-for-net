@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
     /// <summary> Describes a network interface reference properties. </summary>
-    public partial class NetworkInterfaceReferenceProperties
+    internal partial class NetworkInterfaceReferenceProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
@@ -23,19 +23,14 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
 
         /// <summary> Initializes a new instance of <see cref="NetworkInterfaceReferenceProperties"/>. </summary>
         /// <param name="isPrimary"> Specifies the primary network interface in case the virtual machine has more than 1 network interface. </param>
-        /// <param name="deleteOption"> Specify what happens to the network interface when the VM is deleted. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal NetworkInterfaceReferenceProperties(bool? isPrimary, DeleteConfig? deleteOption, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal NetworkInterfaceReferenceProperties(bool? isPrimary, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             IsPrimary = isPrimary;
-            DeleteOption = deleteOption;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Specifies the primary network interface in case the virtual machine has more than 1 network interface. </summary>
         public bool? IsPrimary { get; set; }
-
-        /// <summary> Specify what happens to the network interface when the VM is deleted. </summary>
-        public DeleteConfig? DeleteOption { get; set; }
     }
 }

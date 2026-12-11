@@ -122,11 +122,6 @@ namespace Azure.ResourceManager.Compute.BulkActions
                 writer.WritePropertyName("extendedLocation"u8);
                 ((IJsonModel<ExtendedLocation>)ExtendedLocation).Write(writer, options);
             }
-            if (Optional.IsDefined(Placement))
-            {
-                writer.WritePropertyName("placement"u8);
-                writer.WriteObjectValue(Placement, options);
-            }
             if (Optional.IsDefined(Identity))
             {
                 writer.WritePropertyName("identity"u8);
@@ -187,7 +182,6 @@ namespace Azure.ResourceManager.Compute.BulkActions
             AzureLocation location = default;
             IList<string> zones = default;
             ExtendedLocation extendedLocation = default;
-            BulkActionsVirtualMachinePlacement placement = default;
             ManagedServiceIdentity identity = default;
             ArmPlan plan = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -264,15 +258,6 @@ namespace Azure.ResourceManager.Compute.BulkActions
                     extendedLocation = ModelReaderWriter.Read<ExtendedLocation>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManagerComputeBulkActionsContext.Default);
                     continue;
                 }
-                if (prop.NameEquals("placement"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    placement = BulkActionsVirtualMachinePlacement.DeserializeBulkActionsVirtualMachinePlacement(prop.Value, options);
-                    continue;
-                }
                 if (prop.NameEquals("identity"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
@@ -305,7 +290,6 @@ namespace Azure.ResourceManager.Compute.BulkActions
                 location,
                 zones ?? new ChangeTrackingList<string>(),
                 extendedLocation,
-                placement,
                 identity,
                 plan,
                 additionalBinaryDataProperties);

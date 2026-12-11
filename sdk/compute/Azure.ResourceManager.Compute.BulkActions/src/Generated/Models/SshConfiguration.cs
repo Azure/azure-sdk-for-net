@@ -7,12 +7,11 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.ResourceManager.Compute.BulkActions;
 
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
     /// <summary> SSH configuration for Linux based VMs running on Azure. </summary>
-    internal partial class SshConfiguration
+    public partial class SshConfiguration
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
@@ -20,19 +19,13 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <summary> Initializes a new instance of <see cref="SshConfiguration"/>. </summary>
         public SshConfiguration()
         {
-            PublicKeys = new ChangeTrackingList<SshPublicKey>();
         }
 
         /// <summary> Initializes a new instance of <see cref="SshConfiguration"/>. </summary>
-        /// <param name="publicKeys"> The list of SSH public keys used to authenticate with linux based VMs. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SshConfiguration(IList<SshPublicKey> publicKeys, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SshConfiguration(IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            PublicKeys = publicKeys;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
-
-        /// <summary> The list of SSH public keys used to authenticate with linux based VMs. </summary>
-        public IList<SshPublicKey> PublicKeys { get; } = new ChangeTrackingList<SshPublicKey>();
     }
 }

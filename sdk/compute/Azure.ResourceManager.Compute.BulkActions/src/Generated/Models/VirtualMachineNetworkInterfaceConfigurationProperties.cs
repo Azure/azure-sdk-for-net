@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Azure.Core;
 using Azure.ResourceManager.Compute.BulkActions;
 
 namespace Azure.ResourceManager.Compute.BulkActions.Models
@@ -21,7 +22,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <summary> Initializes a new instance of <see cref="VirtualMachineNetworkInterfaceConfigurationProperties"/>. </summary>
         /// <param name="ipConfigurations"> Specifies the IP configurations of the network interface. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="ipConfigurations"/> is null. </exception>
-        public VirtualMachineNetworkInterfaceConfigurationProperties(IEnumerable<VirtualMachineNetworkInterfaceIPConfiguration> ipConfigurations)
+        public VirtualMachineNetworkInterfaceConfigurationProperties(IEnumerable<BulkActionsVirtualMachineNetworkInterfaceIPConfiguration> ipConfigurations)
         {
             Argument.AssertNotNull(ipConfigurations, nameof(ipConfigurations));
 
@@ -30,7 +31,6 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
 
         /// <summary> Initializes a new instance of <see cref="VirtualMachineNetworkInterfaceConfigurationProperties"/>. </summary>
         /// <param name="isPrimary"> Specifies the primary network interface in case the virtual machine has more than 1 network interface. </param>
-        /// <param name="deleteOption"> Specify what happens to the network interface when the VM is deleted. </param>
         /// <param name="enableAcceleratedNetworking"> Specifies whether the network interface is accelerated networking-enabled. </param>
         /// <param name="disableTcpStateTracking"> Specifies whether the network interface is disabled for tcp state tracking. </param>
         /// <param name="enableFpga"> Specifies whether the network interface is FPGA networking-enabled. </param>
@@ -39,13 +39,10 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <param name="dnsSettings"> The dns settings to be applied on the network interfaces. </param>
         /// <param name="ipConfigurations"> Specifies the IP configurations of the network interface. </param>
         /// <param name="dscpConfiguration"> The DSCP configuration for the network interface. </param>
-        /// <param name="auxiliaryMode"> Specifies whether the Auxiliary mode is enabled for the Network Interface resource. </param>
-        /// <param name="auxiliarySku"> Specifies whether the Auxiliary sku is enabled for the Network Interface resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal VirtualMachineNetworkInterfaceConfigurationProperties(bool? isPrimary, DeleteConfig? deleteOption, bool? enableAcceleratedNetworking, bool? disableTcpStateTracking, bool? enableFpga, bool? enableIPForwarding, ComputeBulkActionsSubResourceInfo networkSecurityGroup, VirtualMachineNetworkInterfaceDnsSettingsConfiguration dnsSettings, IList<VirtualMachineNetworkInterfaceIPConfiguration> ipConfigurations, ComputeBulkActionsSubResourceInfo dscpConfiguration, NetworkInterfaceAuxiliaryMode? auxiliaryMode, NetworkInterfaceAuxiliarySku? auxiliarySku, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal VirtualMachineNetworkInterfaceConfigurationProperties(bool? isPrimary, bool? enableAcceleratedNetworking, bool? disableTcpStateTracking, bool? enableFpga, bool? enableIPForwarding, ComputeBulkActionsSubResourceInfo networkSecurityGroup, VirtualMachineNetworkInterfaceDnsSettingsConfiguration dnsSettings, IList<BulkActionsVirtualMachineNetworkInterfaceIPConfiguration> ipConfigurations, ComputeBulkActionsSubResourceInfo dscpConfiguration, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             IsPrimary = isPrimary;
-            DeleteOption = deleteOption;
             EnableAcceleratedNetworking = enableAcceleratedNetworking;
             DisableTcpStateTracking = disableTcpStateTracking;
             EnableFpga = enableFpga;
@@ -54,16 +51,11 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             DnsSettings = dnsSettings;
             IPConfigurations = ipConfigurations;
             DscpConfiguration = dscpConfiguration;
-            AuxiliaryMode = auxiliaryMode;
-            AuxiliarySku = auxiliarySku;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Specifies the primary network interface in case the virtual machine has more than 1 network interface. </summary>
         public bool? IsPrimary { get; set; }
-
-        /// <summary> Specify what happens to the network interface when the VM is deleted. </summary>
-        public DeleteConfig? DeleteOption { get; set; }
 
         /// <summary> Specifies whether the network interface is accelerated networking-enabled. </summary>
         public bool? EnableAcceleratedNetworking { get; set; }
@@ -84,19 +76,13 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         internal VirtualMachineNetworkInterfaceDnsSettingsConfiguration DnsSettings { get; set; }
 
         /// <summary> Specifies the IP configurations of the network interface. </summary>
-        public IList<VirtualMachineNetworkInterfaceIPConfiguration> IPConfigurations { get; }
+        public IList<BulkActionsVirtualMachineNetworkInterfaceIPConfiguration> IPConfigurations { get; }
 
         /// <summary> The DSCP configuration for the network interface. </summary>
         internal ComputeBulkActionsSubResourceInfo DscpConfiguration { get; set; }
 
-        /// <summary> Specifies whether the Auxiliary mode is enabled for the Network Interface resource. </summary>
-        public NetworkInterfaceAuxiliaryMode? AuxiliaryMode { get; set; }
-
-        /// <summary> Specifies whether the Auxiliary sku is enabled for the Network Interface resource. </summary>
-        public NetworkInterfaceAuxiliarySku? AuxiliarySku { get; set; }
-
         /// <summary> The Azure resource ID. </summary>
-        public string NetworkSecurityGroupId
+        public ResourceIdentifier NetworkSecurityGroupId
         {
             get
             {
@@ -126,7 +112,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         }
 
         /// <summary> The Azure resource ID. </summary>
-        public string DscpConfigurationId
+        public ResourceIdentifier DscpConfigurationId
         {
             get
             {

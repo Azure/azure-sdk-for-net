@@ -84,16 +84,11 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 }
                 writer.WriteEndArray();
             }
-            if (Optional.IsDefined(NetworkApiVersion))
-            {
-                writer.WritePropertyName("networkApiVersion"u8);
-                writer.WriteStringValue(NetworkApiVersion.Value.ToString());
-            }
             if (Optional.IsCollectionDefined(NetworkInterfaceConfigurations))
             {
                 writer.WritePropertyName("networkInterfaceConfigurations"u8);
                 writer.WriteStartArray();
-                foreach (VirtualMachineNetworkInterfaceConfiguration item in NetworkInterfaceConfigurations)
+                foreach (BulkActionsVirtualMachineNetworkInterfaceConfiguration item in NetworkInterfaceConfigurations)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -142,8 +137,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 return null;
             }
             IList<NetworkInterfaceReference> networkInterfaces = default;
-            NetworkApiVersion? networkApiVersion = default;
-            IList<VirtualMachineNetworkInterfaceConfiguration> networkInterfaceConfigurations = default;
+            IList<BulkActionsVirtualMachineNetworkInterfaceConfiguration> networkInterfaceConfigurations = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -161,25 +155,16 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     networkInterfaces = array;
                     continue;
                 }
-                if (prop.NameEquals("networkApiVersion"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    networkApiVersion = new NetworkApiVersion(prop.Value.GetString());
-                    continue;
-                }
                 if (prop.NameEquals("networkInterfaceConfigurations"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
                     {
                         continue;
                     }
-                    List<VirtualMachineNetworkInterfaceConfiguration> array = new List<VirtualMachineNetworkInterfaceConfiguration>();
+                    List<BulkActionsVirtualMachineNetworkInterfaceConfiguration> array = new List<BulkActionsVirtualMachineNetworkInterfaceConfiguration>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(VirtualMachineNetworkInterfaceConfiguration.DeserializeVirtualMachineNetworkInterfaceConfiguration(item, options));
+                        array.Add(BulkActionsVirtualMachineNetworkInterfaceConfiguration.DeserializeBulkActionsVirtualMachineNetworkInterfaceConfiguration(item, options));
                     }
                     networkInterfaceConfigurations = array;
                     continue;
@@ -189,7 +174,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new NetworkProfile(networkInterfaces ?? new ChangeTrackingList<NetworkInterfaceReference>(), networkApiVersion, networkInterfaceConfigurations ?? new ChangeTrackingList<VirtualMachineNetworkInterfaceConfiguration>(), additionalBinaryDataProperties);
+            return new NetworkProfile(networkInterfaces ?? new ChangeTrackingList<NetworkInterfaceReference>(), networkInterfaceConfigurations ?? new ChangeTrackingList<BulkActionsVirtualMachineNetworkInterfaceConfiguration>(), additionalBinaryDataProperties);
         }
     }
 }

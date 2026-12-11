@@ -22,20 +22,10 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="ScheduledEventsProfile"/>. </summary>
-        /// <param name="terminateNotificationProfile"> Specifies Terminate Scheduled Event related configurations. </param>
-        /// <param name="osImageNotificationProfile"> Specifies OS Image Scheduled Event related configurations. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ScheduledEventsProfile(TerminateNotificationProfile terminateNotificationProfile, OSImageNotificationProfile osImageNotificationProfile, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ScheduledEventsProfile(IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            TerminateNotificationProfile = terminateNotificationProfile;
-            OSImageNotificationProfile = osImageNotificationProfile;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
-
-        /// <summary> Specifies Terminate Scheduled Event related configurations. </summary>
-        public TerminateNotificationProfile TerminateNotificationProfile { get; set; }
-
-        /// <summary> Specifies OS Image Scheduled Event related configurations. </summary>
-        public OSImageNotificationProfile OSImageNotificationProfile { get; set; }
     }
 }

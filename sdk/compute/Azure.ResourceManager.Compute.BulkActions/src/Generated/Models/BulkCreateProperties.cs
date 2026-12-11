@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         /// <param name="computeProfile"> Compute Profile to configure the Virtual Machines. Applied uniformly to every virtual machine created by the operation. </param>
         /// <param name="executionParameters"> Extra parameters that control how the request is executed, including the retry policy. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal BulkCreateProperties(DateTimeOffset? createdOn, BulkInstancesOperationProvisioningState? provisioningState, int capacity, CapacityType? capacityType, ComputeProfile computeProfile, BulkActionExecutionParameterDetail executionParameters, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal BulkCreateProperties(DateTimeOffset? createdOn, BulkCreateProvisioningState? provisioningState, int capacity, CapacityType? capacityType, ComputeProfile computeProfile, BulkActionExecutionParameterDetail executionParameters, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             CreatedOn = createdOn;
             ProvisioningState = provisioningState;
@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
         public DateTimeOffset? CreatedOn { get; }
 
         /// <summary> The status of the last operation. </summary>
-        public BulkInstancesOperationProvisioningState? ProvisioningState { get; }
+        public BulkCreateProvisioningState? ProvisioningState { get; }
 
         /// <summary> Total capacity to achieve. It can be in terms of VMs or vCPUs. </summary>
         public int Capacity { get; set; }
