@@ -167,10 +167,10 @@
     <PackageVersion Include="Azure.Security.KeyVault.Certificates" Version="4.10.0" />
     <PackageVersion Include="Azure.Security.KeyVault.Keys" Version="4.10.0" />
     <PackageVersion Include="Azure.Security.KeyVault.Secrets" Version="4.12.0" />
-    <PackageVersion Include="Azure.Storage.Blobs" Version="12.26.0" />
-    <PackageVersion Include="Azure.Storage.Common" Version="12.25.0" />
-    <PackageVersion Include="Azure.Storage.Files.Shares" Version="12.24.0" />
-    <PackageVersion Include="Azure.Storage.Queues" Version="12.24.0" />
+    <PackageVersion Include="Azure.Storage.Blobs" Version="12.30.2" />
+    <PackageVersion Include="Azure.Storage.Common" Version="12.29.1" />
+    <PackageVersion Include="Azure.Storage.Files.Shares" Version="12.28.1" />
+    <PackageVersion Include="Azure.Storage.Queues" Version="12.28.2" />
 
     <!-- CDK -->
     <PackageVersion Include="Azure.Provisioning" Version="1.6.0" />
@@ -205,8 +205,8 @@
     <PackageVersion Include="System.Formats.Asn1" Version="10.0.10" />
     <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="10.0.10" />
     <PackageVersion Include="System.ServiceModel.Primitives" Version="6.2.0" />
-    <PackageVersion Update="Azure.Storage.Files.Shares" Version="12.21.0" />
-    <PackageVersion Update="Azure.Storage.Queues" Version="12.21.0" />
+    <PackageVersion Update="Azure.Storage.Files.Shares" Version="12.28.1" />
+    <PackageVersion Update="Azure.Storage.Queues" Version="12.28.2" />
   </ItemGroup>
 
   <ItemGroup Condition="'$(IsWcfLibrary)' == 'true'
