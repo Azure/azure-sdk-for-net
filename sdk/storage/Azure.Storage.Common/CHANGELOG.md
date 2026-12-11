@@ -8,6 +8,8 @@
 
 ### Bugs Fixed
 
+- Fixed an issue where challenge-based tenant discovery returned 'dstsv2' as the tenant for dSTS authorities, causing token requests to fail.
+
 ### Other Changes
 
 ## 12.30.0-beta.2 (2026-11-19)
