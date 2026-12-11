@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.RedHatOpenShiftHcp
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HcpOpenShiftClusterNodePoolData, HcpOpenShiftClusterNodePoolResource>(new HcpOpenShiftClusterNodePoolDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<HcpOpenShiftClusterNodePoolData, HcpOpenShiftClusterNodePoolResource>(new HcpOpenShiftClusterNodePools.GetByParentAsyncCollectionResultOfT(
                 _hcpOpenShiftClusterNodePoolsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.RedHatOpenShiftHcp
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HcpOpenShiftClusterNodePoolData, HcpOpenShiftClusterNodePoolResource>(new HcpOpenShiftClusterNodePoolDataCollectionResultOfT(
+            return new PageableWrapper<HcpOpenShiftClusterNodePoolData, HcpOpenShiftClusterNodePoolResource>(new HcpOpenShiftClusterNodePools.GetByParentCollectionResultOfT(
                 _hcpOpenShiftClusterNodePoolsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

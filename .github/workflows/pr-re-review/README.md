@@ -20,7 +20,8 @@ gh workflow run pr-re-review.lock.yml --repo Azure/azure-sdk-for-net --ref <bran
 ## What a replay changes
 
 - **Changed files:** the patches come from GitHub's comparison of `base_sha...head_sha`, which is the pull request's diff at that head. GitHub lists at most 300 files for a comparison, so a replay fails rather than review a partial list.
-- **Review history:** `history/` beside the patches holds the review threads, reviews, and conversation comments that were public at the cutoff. The prompt tells the agent to read them instead of the live pull request, and to read code only at the replayed commits.
+- **Review history:** `history/` beside the patches holds the review threads and reviews that were public at the cutoff, and `conversation-comments.json` holds the conversation comments from then. The prompt tells the agent to read them instead of the live pull request, and to read code only at the replayed commits.
+- **Conversation comments:** a live run gets `conversation-comments.json` too, because the MCP gateway's integrity filter blocks `issue_read get_comments` whenever one comment's author is below its `approved` level, and most pull requests have a comment from a bot it doesn't trust. Like the gateway, the file keeps the text only of comments by GitHub's own bots, owners, members, collaborators, and people with write access, and lists the others by author and link.
 - **Package pins:** `dependency-report.md` beside the patches comes from the replayed commits and the dev feed's metadata for the exact pinned versions, which doesn't change, so a replay gets the report a live run at that head would have, unless a pinned version reached the feed after the cutoff.
 - **Publishing:** nothing is published. A replay's safe outputs are staged, so `Process Safe Outputs` previews them instead of calling GitHub, and the live guard is skipped. `Evaluate the replayed re-review` records how the publication guard judged the run, and fails the job if the compiled workflow does not stage `Process Safe Outputs` for `workflow_dispatch`. Otherwise a replay ends green whatever its outcome, so read the outcome from the result.
 
@@ -91,8 +92,11 @@ and inline comments. Its findings may quote PR text, which Step 3 already reads;
 Step 2 still verifies every concern against current code.
 `azure-sdk-automation[bot]` remains deliberately untrusted.
 
-The agent records every item named by filtering notices from both `get_comments`
-and `get_reviews`, including successful responses, and reads all returned items.
+The agent reads `conversation-comments.json` first, preserving main's export-time
+integrity policy, and discloses every withheld comment's identifier and link.
+It calls `get_comments` only when that export is missing. The agent also records
+every item named by filtering notices from fallback `get_comments` calls and
+`get_reviews`, including successful responses, and reads all returned items.
 It keeps the page size unchanged, follows pagination metadata when available, and
 otherwise continues until a successful empty page without a filtering notice.
 Shortened filtered pages and integrity-only errors do not end pagination. The
@@ -107,15 +111,16 @@ Moving a branch out of a fork does not fix response-envelope classification eith
 After deploying a workflow runtime fix to the default branch, trigger a new run:
 rerunning an existing run uses its original workflow revision.
 Before merging a runtime upgrade, inspect a fresh live re-review's tool log and
-confirm `get_review_comments` and `get_comments` return readable history, including
-Copilot's prior reviews and inline comments. Compilation and local tests alone do
+confirm `get_review_comments` and `get_reviews` return readable history, including
+Copilot's prior reviews and inline comments, and that conversation comments are
+read from the export (or `get_comments` fallback). Compilation and local tests alone do
 not validate hosted gateway access. Check that any filtering notices from
 `get_comments` and `get_reviews` are disclosed in the submitted review.
 
 ## Limits
 
-- Thread resolution and outdated states, and the text of the pull request, comments, and reviews, are as they are now, not as they were at the cutoff. GitHub keeps no history for them.
+- Thread resolution and outdated states, the text of the pull request, comments, and reviews, and commenters' write access are as they are now, not as they were at the cutoff. GitHub keeps no history for them.
 - The contamination check recognizes the tool calls and shell forms agents use, including command substitutions and unquoted heredocs in a `safeoutputs` command, but it does not parse every shell construct, so a clean result is not proof.
-- Replays count toward the workflow's daily AI-credit limit, which live re-reviews share. A re-review uses about 55 credits for a small pull request and up to about 480 for a large one, of the 10,000 a day that `max-daily-ai-credits` sets in `pr-re-review.md`, so dispatch replays in small batches.
-- A re-review or replay whose read set is over 700,000 characters skips the agent and spends no AI credits. The `size_gate` job measures the read set with the exporter before the agent job starts. The limit, passed to `Invoke-PrReReviewSizeGate.ps1` by the workflow, is about the largest read set a replay has finished (#63806, 668,320 characters), so raise it only after replays of larger pull requests finish. A live oversized run fails and posts a PR conversation comment requesting manual review. Live runs with explicit incomplete agent output, a failed or skipped publication job, or unconfirmed publication also post a manual-review notification. For `completed_with_skips` or `completed_with_warnings`, the workflow checks current-attempt receipts for the review and the requested inline-comment paths and replies; skipped thread resolutions are tolerated. Missing or stale evidence is treated as unconfirmed. A run with skipped or unconfirmed publication fails even if output validation succeeded. Subsequent failures update the open notification rather than posting a new one; after a later successful live review marks it complete, another failure creates a new notification. On a partial retry, the workflow will not reuse an earlier attempt's review or size measurement to change a notification; rerun all jobs if needed. Replays never post notifications.
+- Replays count toward the workflow's daily AI-credit limit, which live re-reviews share. A re-review uses about 55 credits for a small pull request, about 380 to 460 for one of 1.4 to 2.1 million characters, and an estimated 1,000 to 1,300 near the size limit, of the 15,000 a day that `max-daily-ai-credits` sets in `pr-re-review.md`, so dispatch replays in small batches.
+- A re-review or replay whose read set is over 5,000,000 characters skips the agent and spends no AI credits. The `size_gate` job measures the read set with the exporter before the agent job starts. Each package's `api/*.cs` listing is exported only for its newest target framework whose listing the pull request doesn't remove, since the other frameworks' listings repeat the same public API; that cut generated management-plane read sets by about a quarter. The limit, passed to `Invoke-PrReReviewSizeGate.ps1` by the workflow, comes with a 60-minute agent timeout inside a 70-minute agent job, which leaves time to set up and upload results, and a 3,000-credit per-run budget (`max-ai-credits`). Replays at 1.38 and 2.12 million characters (#64745 and #65028) finished with full coverage in 7.3 and 6.5 minutes; the larger one compacted its context once and still read every patch. Nothing larger has been replayed, because a replay can't cover 300 or more changed files. A live oversized run posts a PR conversation comment requesting manual review and ends with a warning rather than a failure, because large generated pull requests are expected to exceed the limit. Live runs with explicit incomplete agent output, a failed or skipped publication job, or unconfirmed publication also post a manual-review notification. For `completed_with_skips` or `completed_with_warnings`, the workflow checks current-attempt receipts for the review and the requested inline-comment paths and replies. Missing or stale evidence is treated as unconfirmed. A run with skipped or unconfirmed publication fails even if output validation succeeded. Subsequent failures update the open notification rather than posting a new one; after a later successful live review marks it complete, another failure creates a new notification. On a partial retry, the workflow will not reuse an earlier attempt's review or size measurement to change a notification; rerun all jobs if needed. Replays never post notifications.
 - Keep the expected findings for a replay out of `.github`. The agent can read the `.github` checkout, and a replay that sees the answers measures nothing.

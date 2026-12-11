@@ -300,7 +300,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<CosmosDBForPostgreSqlClusterData, CosmosDBForPostgreSqlClusterResource>(new CosmosDBForPostgreSqlClusterDataAsyncCollectionResultOfT(_clustersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "CosmosDBForPostgreSqlClusterCollection.GetAll"), data => new CosmosDBForPostgreSqlClusterResource(Client, data));
+            return new AsyncPageableWrapper<CosmosDBForPostgreSqlClusterData, CosmosDBForPostgreSqlClusterResource>(new Clusters.GetByResourceGroupAsyncCollectionResultOfT(_clustersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "CosmosDBForPostgreSqlClusterCollection.GetAll"), data => new CosmosDBForPostgreSqlClusterResource(Client, data));
         }
 
         /// <summary>
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<CosmosDBForPostgreSqlClusterData, CosmosDBForPostgreSqlClusterResource>(new CosmosDBForPostgreSqlClusterDataCollectionResultOfT(_clustersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "CosmosDBForPostgreSqlClusterCollection.GetAll"), data => new CosmosDBForPostgreSqlClusterResource(Client, data));
+            return new PageableWrapper<CosmosDBForPostgreSqlClusterData, CosmosDBForPostgreSqlClusterResource>(new Clusters.GetByResourceGroupCollectionResultOfT(_clustersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "CosmosDBForPostgreSqlClusterCollection.GetAll"), data => new CosmosDBForPostgreSqlClusterResource(Client, data));
         }
 
         /// <summary>

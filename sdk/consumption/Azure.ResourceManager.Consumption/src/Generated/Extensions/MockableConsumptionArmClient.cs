@@ -367,7 +367,7 @@ namespace Azure.ResourceManager.Consumption.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ConsumptionUsageDetailAsyncCollectionResultOfT(
+            return new UsageDetails.GetConsumptionUsageDetailsAsyncCollectionResultOfT(
                 UsageDetailsRestClient,
                 scope.ToString(),
                 expand,
@@ -414,7 +414,7 @@ namespace Azure.ResourceManager.Consumption.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ConsumptionUsageDetailCollectionResultOfT(
+            return new UsageDetails.GetConsumptionUsageDetailsCollectionResultOfT(
                 UsageDetailsRestClient,
                 scope.ToString(),
                 expand,
@@ -458,7 +458,7 @@ namespace Azure.ResourceManager.Consumption.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ConsumptionMarketplaceAsyncCollectionResultOfT(
+            return new Marketplaces.GetConsumptionMarketPlacesAsyncCollectionResultOfT(
                 MarketplacesRestClient,
                 scope.ToString(),
                 filter,
@@ -500,7 +500,7 @@ namespace Azure.ResourceManager.Consumption.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ConsumptionMarketplaceCollectionResultOfT(
+            return new Marketplaces.GetConsumptionMarketPlacesCollectionResultOfT(
                 MarketplacesRestClient,
                 scope.ToString(),
                 filter,
@@ -933,7 +933,7 @@ namespace Azure.ResourceManager.Consumption.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ConsumptionReservationSummaryAsyncCollectionResultOfT(
+            return new ReservationsSummaries.GetByReservationOrderAsyncCollectionResultOfT(
                 ReservationsSummariesRestClient,
                 scope.Name,
                 grain.ToString(),
@@ -973,7 +973,7 @@ namespace Azure.ResourceManager.Consumption.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ConsumptionReservationSummaryCollectionResultOfT(
+            return new ReservationsSummaries.GetByReservationOrderCollectionResultOfT(
                 ReservationsSummariesRestClient,
                 scope.Name,
                 grain.ToString(),
@@ -1013,7 +1013,7 @@ namespace Azure.ResourceManager.Consumption.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ConsumptionReservationSummaryAsync0CollectionResultOfT(
+            return new ReservationsSummaries.GetByReservationOrderAndReservationAsyncCollectionResultOfT(
                 ReservationsSummariesRestClient,
                 scope.Parent.Name,
                 scope.Name,
@@ -1054,7 +1054,7 @@ namespace Azure.ResourceManager.Consumption.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ConsumptionReservationSummary0CollectionResultOfT(
+            return new ReservationsSummaries.GetByReservationOrderAndReservationCollectionResultOfT(
                 ReservationsSummariesRestClient,
                 scope.Parent.Name,
                 scope.Name,
@@ -1099,7 +1099,7 @@ namespace Azure.ResourceManager.Consumption.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ConsumptionReservationSummaryAsync1CollectionResultOfT(
+            return new ReservationsSummaries.GetAllAsyncCollectionResultOfT(
                 ReservationsSummariesRestClient,
                 scope.ToString(),
                 grain.ToString(),
@@ -1147,7 +1147,7 @@ namespace Azure.ResourceManager.Consumption.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ConsumptionReservationSummary1CollectionResultOfT(
+            return new ReservationsSummaries.GetAllCollectionResultOfT(
                 ReservationsSummariesRestClient,
                 scope.ToString(),
                 grain.ToString(),
@@ -1192,7 +1192,7 @@ namespace Azure.ResourceManager.Consumption.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ConsumptionReservationDetailAsyncCollectionResultOfT(ReservationsDetailsRestClient, scope.Name, filter, context, "MockableConsumptionArmClient.GetByReservationOrder");
+            return new ReservationsDetails.GetByReservationOrderAsyncCollectionResultOfT(ReservationsDetailsRestClient, scope.Name, filter, context, "MockableConsumptionArmClient.GetByReservationOrder");
         }
 
         /// <summary>
@@ -1227,7 +1227,7 @@ namespace Azure.ResourceManager.Consumption.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ConsumptionReservationDetailCollectionResultOfT(ReservationsDetailsRestClient, scope.Name, filter, context, "MockableConsumptionArmClient.GetByReservationOrder");
+            return new ReservationsDetails.GetByReservationOrderCollectionResultOfT(ReservationsDetailsRestClient, scope.Name, filter, context, "MockableConsumptionArmClient.GetByReservationOrder");
         }
 
         /// <summary>
@@ -1262,7 +1262,7 @@ namespace Azure.ResourceManager.Consumption.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ConsumptionReservationDetailAsync0CollectionResultOfT(
+            return new ReservationsDetails.GetByReservationOrderAndReservationAsyncCollectionResultOfT(
                 ReservationsDetailsRestClient,
                 scope.Parent.Name,
                 scope.Name,
@@ -1303,7 +1303,7 @@ namespace Azure.ResourceManager.Consumption.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ConsumptionReservationDetail0CollectionResultOfT(
+            return new ReservationsDetails.GetByReservationOrderAndReservationCollectionResultOfT(
                 ReservationsDetailsRestClient,
                 scope.Parent.Name,
                 scope.Name,
@@ -1346,7 +1346,7 @@ namespace Azure.ResourceManager.Consumption.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ConsumptionReservationDetailAsync1CollectionResultOfT(
+            return new ReservationsDetails.GetConsumptionReservationsDetailsAsyncCollectionResultOfT(
                 ReservationsDetailsRestClient,
                 scope.ToString(),
                 startDate,
@@ -1392,7 +1392,7 @@ namespace Azure.ResourceManager.Consumption.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ConsumptionReservationDetail1CollectionResultOfT(
+            return new ReservationsDetails.GetConsumptionReservationsDetailsCollectionResultOfT(
                 ReservationsDetailsRestClient,
                 scope.ToString(),
                 startDate,
@@ -1434,7 +1434,7 @@ namespace Azure.ResourceManager.Consumption.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ConsumptionReservationRecommendationAsyncCollectionResultOfT(ReservationRecommendationsRestClient, scope.ToString(), filter, context, "MockableConsumptionArmClient.GetConsumptionReservationRecommendations");
+            return new ReservationRecommendations.GetConsumptionReservationRecommendationsAsyncCollectionResultOfT(ReservationRecommendationsRestClient, scope.ToString(), filter, context, "MockableConsumptionArmClient.GetConsumptionReservationRecommendations");
         }
 
         /// <summary>
@@ -1467,7 +1467,7 @@ namespace Azure.ResourceManager.Consumption.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ConsumptionReservationRecommendationCollectionResultOfT(ReservationRecommendationsRestClient, scope.ToString(), filter, context, "MockableConsumptionArmClient.GetConsumptionReservationRecommendations");
+            return new ReservationRecommendations.GetConsumptionReservationRecommendationsCollectionResultOfT(ReservationRecommendationsRestClient, scope.ToString(), filter, context, "MockableConsumptionArmClient.GetConsumptionReservationRecommendations");
         }
 
         /// <summary>
@@ -1618,7 +1618,7 @@ namespace Azure.ResourceManager.Consumption.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ConsumptionReservationTransactionAsyncCollectionResultOfT(
+            return new ReservationTransactions.GetAllAsyncCollectionResultOfT(
                 ReservationTransactionsRestClient,
                 scope.Name,
                 filter,
@@ -1660,7 +1660,7 @@ namespace Azure.ResourceManager.Consumption.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ConsumptionReservationTransactionCollectionResultOfT(
+            return new ReservationTransactions.GetAllCollectionResultOfT(
                 ReservationTransactionsRestClient,
                 scope.Name,
                 filter,
@@ -1700,7 +1700,7 @@ namespace Azure.ResourceManager.Consumption.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ConsumptionModernReservationTransactionAsyncCollectionResultOfT(
+            return new ReservationTransactions.GetByBillingProfileAsyncCollectionResultOfT(
                 ReservationTransactionsRestClient,
                 scope.Parent.Name,
                 scope.Name,
@@ -1739,7 +1739,7 @@ namespace Azure.ResourceManager.Consumption.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ConsumptionModernReservationTransactionCollectionResultOfT(
+            return new ReservationTransactions.GetByBillingProfileCollectionResultOfT(
                 ReservationTransactionsRestClient,
                 scope.Parent.Name,
                 scope.Name,
@@ -1878,7 +1878,7 @@ namespace Azure.ResourceManager.Consumption.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ConsumptionEventSummaryAsyncCollectionResultOfT(
+            return new Events.GetByBillingProfileAsyncCollectionResultOfT(
                 EventsRestClient,
                 scope.Parent.Name,
                 scope.Name,
@@ -1922,7 +1922,7 @@ namespace Azure.ResourceManager.Consumption.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ConsumptionEventSummaryCollectionResultOfT(
+            return new Events.GetByBillingProfileCollectionResultOfT(
                 EventsRestClient,
                 scope.Parent.Name,
                 scope.Name,
@@ -1962,7 +1962,7 @@ namespace Azure.ResourceManager.Consumption.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ConsumptionEventSummaryAsync0CollectionResultOfT(EventsRestClient, scope.Name, filter, context, "MockableConsumptionArmClient.GetEvents");
+            return new Events.GetEventsAsyncCollectionResultOfT(EventsRestClient, scope.Name, filter, context, "MockableConsumptionArmClient.GetEvents");
         }
 
         /// <summary>
@@ -1995,7 +1995,7 @@ namespace Azure.ResourceManager.Consumption.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ConsumptionEventSummary0CollectionResultOfT(EventsRestClient, scope.Name, filter, context, "MockableConsumptionArmClient.GetEvents");
+            return new Events.GetEventsCollectionResultOfT(EventsRestClient, scope.Name, filter, context, "MockableConsumptionArmClient.GetEvents");
         }
 
         /// <summary>
@@ -2027,7 +2027,7 @@ namespace Azure.ResourceManager.Consumption.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ConsumptionLotSummaryAsyncCollectionResultOfT(LotsRestClient, scope.Parent.Name, scope.Name, context, "MockableConsumptionArmClient.GetByBillingProfile");
+            return new Lots.GetByBillingProfileAsyncCollectionResultOfT(LotsRestClient, scope.Parent.Name, scope.Name, context, "MockableConsumptionArmClient.GetByBillingProfile");
         }
 
         /// <summary>
@@ -2059,7 +2059,7 @@ namespace Azure.ResourceManager.Consumption.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ConsumptionLotSummaryCollectionResultOfT(LotsRestClient, scope.Parent.Name, scope.Name, context, "MockableConsumptionArmClient.GetByBillingProfile");
+            return new Lots.GetByBillingProfileCollectionResultOfT(LotsRestClient, scope.Parent.Name, scope.Name, context, "MockableConsumptionArmClient.GetByBillingProfile");
         }
 
         /// <summary>
@@ -2092,7 +2092,7 @@ namespace Azure.ResourceManager.Consumption.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ConsumptionLotSummaryAsync0CollectionResultOfT(LotsRestClient, scope.Name, filter, context, "MockableConsumptionArmClient.GetByBillingAccount");
+            return new Lots.GetByBillingAccountAsyncCollectionResultOfT(LotsRestClient, scope.Name, filter, context, "MockableConsumptionArmClient.GetByBillingAccount");
         }
 
         /// <summary>
@@ -2125,7 +2125,7 @@ namespace Azure.ResourceManager.Consumption.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ConsumptionLotSummary0CollectionResultOfT(LotsRestClient, scope.Name, filter, context, "MockableConsumptionArmClient.GetByBillingAccount");
+            return new Lots.GetByBillingAccountCollectionResultOfT(LotsRestClient, scope.Name, filter, context, "MockableConsumptionArmClient.GetByBillingAccount");
         }
 
         /// <summary>
@@ -2158,7 +2158,7 @@ namespace Azure.ResourceManager.Consumption.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ConsumptionLotSummaryAsync1CollectionResultOfT(
+            return new Lots.GetByCustomerAsyncCollectionResultOfT(
                 LotsRestClient,
                 scope.Parent.Name,
                 scope.Name,
@@ -2197,7 +2197,7 @@ namespace Azure.ResourceManager.Consumption.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ConsumptionLotSummary1CollectionResultOfT(
+            return new Lots.GetByCustomerCollectionResultOfT(
                 LotsRestClient,
                 scope.Parent.Name,
                 scope.Name,

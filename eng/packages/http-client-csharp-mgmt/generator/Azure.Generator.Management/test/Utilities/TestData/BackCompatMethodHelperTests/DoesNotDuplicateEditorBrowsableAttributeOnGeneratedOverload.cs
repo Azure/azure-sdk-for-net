@@ -22,7 +22,7 @@ namespace Samples
         [global::Azure.Core.ForwardsClientCallsAttribute]
         public virtual string Get(string ifMatch)
         {
-            return Get((ifMatch != null) ? new global::Azure.ETag(ifMatch) : ((global::Azure.ETag?)null));
+            return this.Get((ifMatch != null) ? new global::Azure.ETag(ifMatch) : ((global::Azure.ETag?)null));
         }
     }
 }

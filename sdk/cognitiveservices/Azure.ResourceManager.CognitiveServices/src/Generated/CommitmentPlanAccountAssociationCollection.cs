@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.CognitiveServices
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<CommitmentPlanAccountAssociationData, CommitmentPlanAccountAssociationResource>(new CommitmentPlanAccountAssociationDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<CommitmentPlanAccountAssociationData, CommitmentPlanAccountAssociationResource>(new CommitmentPlanAccountAssociations.GetAssociationsAsyncCollectionResultOfT(
                 _commitmentPlanAccountAssociationsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.CognitiveServices
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<CommitmentPlanAccountAssociationData, CommitmentPlanAccountAssociationResource>(new CommitmentPlanAccountAssociationDataCollectionResultOfT(
+            return new PageableWrapper<CommitmentPlanAccountAssociationData, CommitmentPlanAccountAssociationResource>(new CommitmentPlanAccountAssociations.GetAssociationsCollectionResultOfT(
                 _commitmentPlanAccountAssociationsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

@@ -97,7 +97,7 @@ function Get-PrReReviewHeadContent {
     param([Parameter(Mandatory)][string]$Repository, [Parameter(Mandatory)][string]$HeadSha, [Parameter(Mandatory)][string]$Path)
 
     $encodedPath = ($Path -split '/' | ForEach-Object { [uri]::EscapeDataString($_) }) -join '/'
-    $content = Invoke-PrReReviewGhApi -Raw -Arguments @('-H', 'Accept: application/vnd.github.raw+json', "repos/$Repository/contents/${encodedPath}?ref=$HeadSha")
+    $content = Invoke-PrReReviewGhApi -Raw -Arguments @('-H', 'Accept: application/vnd.github.raw', "repos/$Repository/contents/${encodedPath}?ref=$HeadSha")
     if ($null -eq $content -or $content.Contains([char]0)) {
         return $null
     }
@@ -133,6 +133,18 @@ function Get-PrReReviewLocalDiff {
     }
 }
 
+function Get-PrReReviewFrameworkRank {
+    param([Parameter(Mandatory)][string]$Framework)
+
+    # .NET 5 and later outrank .NET Standard, which outranks .NET Framework (net462, net472, net48).
+    if ($Framework -match '^net(\d+)\.(\d+)$') { return [version]::new(3, [int]$Matches[1], [int]$Matches[2], 0) }
+    if ($Framework -match '^netstandard(\d+)\.(\d+)$') { return [version]::new(2, [int]$Matches[1], [int]$Matches[2], 0) }
+    $digits = @($Framework.Substring(3).ToCharArray() | ForEach-Object { [int]"$_" }) + @(0, 0, 0)
+    return [version]::new(1, $digits[0], $digits[1], $digits[2])
+}
+
+$script:ApiListingPattern = '^(?<package>.+/api/[^/]+)\.(?<framework>net\d+\.\d+|netstandard\d+\.\d+|net\d{2,3})\.cs$'
+
 function Export-PrReReviewInput {
     param(
         [Parameter(Mandatory)][AllowEmptyCollection()][object[]]$Files,
@@ -155,6 +167,21 @@ function Export-PrReReviewInput {
 
     # Returned so the dependency report reads the same changes as the agent for files GitHub listed without a patch.
     $recovered = [hashtable]::new([StringComparer]::Ordinal)
+    # Each target framework's API listing repeats the package's public API, and generated packages carry several, so only
+    # the listing for the newest framework is exported. One that still exists wins over a removed one, so removing the
+    # newest framework's listing can't hide changes to the others.
+    $newestListings = @{}
+    foreach ($file in $Files) {
+        $listing = [regex]::Match([string]$file.filename, $script:ApiListingPattern)
+        if (!$listing.Success) { continue }
+        $rank = Get-PrReReviewFrameworkRank $listing.Groups['framework'].Value
+        $remains = [string]$file.status -cne 'removed'
+        $package = $listing.Groups['package'].Value
+        $current = $newestListings[$package]
+        if (!$current -or ($remains -and !$current.Remains) -or ($remains -eq $current.Remains -and $rank -gt $current.Rank)) {
+            $newestListings[$package] = @{ Path = [string]$file.filename; Rank = $rank; Remains = $remains }
+        }
+    }
     $total = $Files.Count
     $width = [Math]::Max(4, "$total".Length)
     $list = [System.Collections.Generic.List[object]]::new()
@@ -166,11 +193,14 @@ function Export-PrReReviewInput {
         $number = $i + 1
         $patchFile = "patches/$("$number".PadLeft($width, '0')).patch"
         $marker = [Convert]::ToHexString([Security.Cryptography.RandomNumberGenerator]::GetBytes(8)).ToLowerInvariant()
+        $listing = [regex]::Match([string]$file.filename, $script:ApiListingPattern)
+        $newest = if ($listing.Success) { $newestListings[$listing.Groups['package'].Value].Path } else { '' }
+        $olderListing = $newest -and $newest -cne [string]$file.filename
 
         # Zero line counts also describe binary changes, including binary renames. Only skip
         # the full-content fallback after confirming that the old and new blobs are identical.
         $unchangedRename = $false
-        if ($null -eq $file.patch -and $file.status -ceq 'renamed' -and $file.additions -eq 0 -and $file.deletions -eq 0) {
+        if (!$olderListing -and $null -eq $file.patch -and $file.status -ceq 'renamed' -and $file.additions -eq 0 -and $file.deletions -eq 0) {
             if (!$MergeBaseSha) { throw "GitHub returned no patch for '$($file.filename)', and the merge base is unavailable." }
             if (!$file.previous_filename) { throw "GitHub returned no patch or previous path for renamed file '$($file.filename)'." }
             $previousPath = ($file.previous_filename -split '/' | ForEach-Object { [uri]::EscapeDataString($_) }) -join '/'
@@ -178,7 +208,9 @@ function Export-PrReReviewInput {
             $unchangedRename = $file.sha -cmatch '^(?:[0-9a-f]{40}|[0-9a-f]{64})$' -and $previousMetadata.sha -ceq $file.sha
         }
 
-        $body = if ($null -ne $file.patch) {
+        $body = if ($olderListing) {
+            "Not exported: the same package's API listing $newest is exported instead, and its listings for other target frameworks repeat the same public API."
+        } elseif ($null -ne $file.patch) {
             [string]$file.patch
         } elseif ($file.status -ceq 'removed') {
             if (!$MergeBaseSha) { throw "GitHub returned no patch for removed file '$($file.filename)', and the merge base is unavailable." }
@@ -443,11 +475,6 @@ function Export-PrReReviewHistory {
             [ordered]@{ id = $review.id; user = [ordered]@{ login = $review.user.login }; state = $review.state; body = $review.body; submitted_at = $review.submitted_at; commit_id = $review.commit_id; html_url = $review.html_url }
         }
     })
-    $comments = @(foreach ($comment in (Get-PrReReviewPages "repos/$Repository/issues/$Number/comments?per_page=100")) {
-        if (Test-PrReReviewVisibleBy @($comment.created_at) $Cutoff) {
-            [ordered]@{ id = $comment.id; user = [ordered]@{ login = $comment.user.login }; body = $comment.body; created_at = $comment.created_at; html_url = $comment.html_url }
-        }
-    })
     $pullRequest = ConvertFrom-Json -DateKind String (Invoke-PrReReviewGhApi @("repos/$Repository/pulls/$Number"))
     $snapshot = [ordered]@{
         number = $Number
@@ -469,9 +496,55 @@ function Export-PrReReviewHistory {
     [IO.File]::WriteAllText((Join-Path $directory 'pull-request.json'), (ConvertTo-Json -InputObject $snapshot -Depth 5))
     [IO.File]::WriteAllText((Join-Path $directory 'review-threads.json'), (ConvertTo-Json -InputObject ([ordered]@{ totalCount = $threads.Count; pageInfo = [ordered]@{ hasNextPage = $false }; review_threads = $threads.ToArray() }) -Depth 10))
     [IO.File]::WriteAllText((Join-Path $directory 'reviews.json'), (ConvertTo-Json -InputObject $reviews -Depth 5))
-    [IO.File]::WriteAllText((Join-Path $directory 'issue-comments.json'), (ConvertTo-Json -InputObject $comments -Depth 5))
     # The replay guard checks re-raises against the first comment of each thread visible at the cutoff.
     return $firstComments.ToArray()
+}
+
+# GitHub's own bots, which the MCP gateway's integrity policy trusts whatever their author_association
+# (TRUSTED_FIRST_PARTY_BOTS in gh-aw-mcpg's github-guard).
+$script:TrustedBots = @('dependabot[bot]', 'github-actions[bot]', 'github-actions', 'app/github-actions', 'github-merge-queue[bot]', 'copilot', 'copilot-swe-agent[bot]', 'copilot-swe-agent', 'app/copilot-swe-agent')
+
+# The MCP gateway blocks a whole issue_read get_comments response when its integrity policy rejects one comment's author, and
+# most pull requests have a comment from a bot it doesn't trust, so the agent reads the conversation from this file instead.
+# Like the gateway, the file keeps the text only of comments by GitHub's own bots, owners, members, collaborators, and people
+# with write access.
+function Export-PrReReviewConversation {
+    param(
+        [Parameter(Mandatory)][string]$Repository,
+        [Parameter(Mandatory)][int]$Number,
+        [Parameter(Mandatory)][string]$InputDirectory,
+        [Nullable[DateTimeOffset]]$Cutoff
+    )
+
+    $permissions = @{}
+    $comments = [System.Collections.Generic.List[object]]::new()
+    $withheld = [System.Collections.Generic.List[object]]::new()
+    foreach ($comment in (Get-PrReReviewPages "repos/$Repository/issues/$Number/comments?per_page=100")) {
+        if ($Cutoff -and !(Test-PrReReviewVisibleBy @($comment.created_at) $Cutoff)) { continue }
+        $login = [string]$comment.user.login
+        $association = [string]$comment.author_association
+        $trusted = $script:TrustedBots -contains $login -or $association -in 'OWNER', 'MEMBER', 'COLLABORATOR'
+        if (!$trusted -and $login) {
+            if (!$permissions.ContainsKey($login)) {
+                $permissions[$login] = try {
+                    [string](ConvertFrom-Json (Invoke-PrReReviewGhApi @("repos/$Repository/collaborators/$([uri]::EscapeDataString($login))/permission"))).permission
+                } catch {
+                    ''
+                }
+            }
+            $trusted = $permissions[$login] -in 'admin', 'maintain', 'write'
+        }
+        $entry = [ordered]@{ id = $comment.id; author = $login; author_association = $association; created_at = $comment.created_at; html_url = $comment.html_url }
+        if ($trusted) {
+            $entry.body = [string]$comment.body
+            $comments.Add($entry)
+        } else {
+            $withheld.Add($entry)
+        }
+    }
+    [void][IO.Directory]::CreateDirectory($InputDirectory)
+    [IO.File]::WriteAllText((Join-Path $InputDirectory 'conversation-comments.json'), (ConvertTo-Json -Depth 5 -InputObject ([ordered]@{ comments = $comments.ToArray(); withheld = $withheld.ToArray() })))
+    return [pscustomobject]@{ Comments = $comments.Count; Withheld = $withheld.Count }
 }
 
 # The .NET SDK owners a re-review asks to weigh in on a concern that was dismissed twice. gh-aw escapes @mentions of anyone
@@ -887,4 +960,4 @@ function Export-PrReReviewDependencyReport {
     return $pins.Count
 }
 
-Export-ModuleMember -Function Invoke-PrReReviewGhApi, Get-PrReReviewPullRequestInput, Assert-PrReReviewCurrentState, Get-PrReReviewHeadContent, Export-PrReReviewInput, ConvertTo-PrReReviewReplayCutoff, Get-PrReReviewReplayInput, Export-PrReReviewHistory, Get-PrReReviewSdkOwners, Export-PrReReviewSdkOwners, Get-PrReReviewReadyGate, Export-PrReReviewDependencyReport
+Export-ModuleMember -Function Invoke-PrReReviewGhApi, Get-PrReReviewPullRequestInput, Assert-PrReReviewCurrentState, Get-PrReReviewHeadContent, Export-PrReReviewInput, ConvertTo-PrReReviewReplayCutoff, Get-PrReReviewReplayInput, Export-PrReReviewHistory, Export-PrReReviewConversation, Get-PrReReviewSdkOwners, Export-PrReReviewSdkOwners, Get-PrReReviewReadyGate, Export-PrReReviewDependencyReport

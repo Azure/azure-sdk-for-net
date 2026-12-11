@@ -152,7 +152,7 @@ public class BasicAppServiceTests
               }
             }
 
-            resource appInsights 'Microsoft.Insights/components@2020-02-02' = {
+            resource appInsights 'Microsoft.Insights/components@2025-01-23-preview' = {
               name: take('appInsights-${uniqueString(resourceGroup().id)}', 260)
               location: location
               kind: 'web'

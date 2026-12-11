@@ -385,7 +385,7 @@ Describe 'PR re-review manual-review notifications' {
     It 'rejects missing, invalid, ambiguous, or wrong-target publication receipts' -ForEach @(
         @{ Content = '' }
         @{ Content = '{invalid' }
-        @{ Content = '{"type":"resolve_pull_request_review_thread"}' }
+        @{ Content = '{"type":"reply_to_pull_request_review_comment"}' }
         @{ Content = '{"type":"submit_pull_request_review","repo":"other/repo","number":42,"id":1,"provider":"github","metadata":{"review_id":1,"review_state":"COMMENTED"}}' }
         @{ Content = '{"type":"submit_pull_request_review","repo":"Azure/azure-sdk-for-net","number":43,"id":1,"provider":"github","metadata":{"review_id":1,"review_state":"COMMENTED"}}' }
         @{ Content = '{"type":"submit_pull_request_review","repo":"Azure/azure-sdk-for-net","number":42,"id":1,"provider":"github","metadata":{"review_id":1,"review_state":"PENDING"}}' }
@@ -401,21 +401,6 @@ Describe 'PR re-review manual-review notifications' {
             $output = @{ items = @(@{ type = 'submit_pull_request_review' }, $item); errors = @() }
             (Invoke-PublicationAssessment @{ agentOutput = $output }).published | Should -BeNullOrEmpty
         }
-    }
-
-    It 'accepts published findings and replies alongside skipped thread resolutions' {
-        $output = @{ items = @(
-            @{ type = 'submit_pull_request_review' }
-            @{ type = 'create_pull_request_review_comment'; path = 'CHANGELOG.md' }
-            @{ type = 'reply_to_pull_request_review_comment'; comment_id = 1234 }
-            @{ type = 'resolve_pull_request_review_thread' }
-        ); errors = @() }
-        $content = @(
-            '{"type":"submit_pull_request_review","provider":"github","repo":"Azure/azure-sdk-for-net","number":42,"id":123,"metadata":{"review_id":123,"review_state":"COMMENTED"}}'
-            '{"type":"create_pull_request_review_comment","metadata":{"path":"CHANGELOG.md"}}'
-            '{"type":"reply_to_pull_request_review_comment","id":1234}'
-        ) -join "`n"
-        (Invoke-PublicationAssessment @{ agentOutput = $output; content = $content }).published | Should -Be 'true'
     }
 
     It 'rejects stale, ambiguous, unavailable, or incomplete attempt evidence' {
@@ -527,7 +512,7 @@ Describe 'PR re-review manual-review notifications' {
             $oversized = Get-NotificationJob 'notify_oversized_review' $text
             $oversized | Should -Match "github\.event_name != 'workflow_dispatch'.*needs\.size_gate\.outputs\.within_cap == 'false'"
             $oversized | Should -Match 'group: pr-re-review-notification-'
-            $oversized | Should -Match 'Fail oversized re-review[\s\S]*always\(\)[\s\S]*exit 1'
+            $oversized | Should -Match 'Warn about oversized re-review[\s\S]*always\(\)[\s\S]*::warning::'
             $oversized | Should -Not -Match 'needs\.detection'
 
             $update = Get-NotificationJob 'update_manual_review' $text
@@ -546,6 +531,18 @@ Describe 'PR re-review manual-review notifications' {
         (Get-NotificationScript 'update_manual_review' $script:Lock) | Should -BeExactly (Get-NotificationScript 'update_manual_review' $script:Source)
     }
 
+    # A size skip is expected for large generated pull requests, and the comment already asks for manual review, so failing
+    # the run on every push only made the re-review look broken.
+    It 'warns instead of failing the run when the size gate skips an oversized pull request' {
+        foreach ($text in @($script:Source, $script:Lock)) {
+            $job = Get-NotificationJob 'notify_oversized_review' $text
+            $step = [regex]::Match($job, '(?ms)- name: Warn about oversized re-review\s*$.*?(?=^\s*- name: |\z)').Value
+            $step | Should -Match "always\(\).*needs\.size_gate\.outputs\.within_cap == 'false'"
+            $step | Should -Match '::warning::'
+            $step | Should -Not -Match '\bexit\b'
+        }
+    }
+
     It 'does not expose a template URL as a literal Markdown link to the link checker' {
         foreach ($text in @($script:Source, $script:Lock)) {
             $text | Should -Not -Match ([regex]::Escape('[View workflow run](${url})'))
@@ -555,7 +552,7 @@ Describe 'PR re-review manual-review notifications' {
     It 'reports the same size limit the workflow passes to the helper' {
         foreach ($text in @($script:Source, $script:Lock)) {
             $gate = Get-NotificationJob 'size_gate' $text
-            $gate | Should -Match 'MAX_CHARACTERS: [''"]?700000'
+            $gate | Should -Match 'MAX_CHARACTERS: [''"]?5000000'
             $gate | Should -Match '& \$gate -MaxCharacters \(\[long\]\$env:MAX_CHARACTERS\)'
             $gate | Should -Match 'max_characters=\$env:MAX_CHARACTERS'
             $gate | Should -Match 'max_characters: ["'']?\$\{\{ steps\.measure\.outputs\.max_characters \}\}["'']?'

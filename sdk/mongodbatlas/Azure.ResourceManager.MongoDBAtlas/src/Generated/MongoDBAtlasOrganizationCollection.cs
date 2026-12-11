@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.MongoDBAtlas
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<MongoDBAtlasOrganizationData, MongoDBAtlasOrganizationResource>(new MongoDBAtlasOrganizationDataAsyncCollectionResultOfT(_organizationsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "MongoDBAtlasOrganizationCollection.GetAll"), data => new MongoDBAtlasOrganizationResource(Client, data));
+            return new AsyncPageableWrapper<MongoDBAtlasOrganizationData, MongoDBAtlasOrganizationResource>(new Organizations.GetByResourceGroupAsyncCollectionResultOfT(_organizationsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "MongoDBAtlasOrganizationCollection.GetAll"), data => new MongoDBAtlasOrganizationResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.MongoDBAtlas
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<MongoDBAtlasOrganizationData, MongoDBAtlasOrganizationResource>(new MongoDBAtlasOrganizationDataCollectionResultOfT(_organizationsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "MongoDBAtlasOrganizationCollection.GetAll"), data => new MongoDBAtlasOrganizationResource(Client, data));
+            return new PageableWrapper<MongoDBAtlasOrganizationData, MongoDBAtlasOrganizationResource>(new Organizations.GetByResourceGroupCollectionResultOfT(_organizationsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "MongoDBAtlasOrganizationCollection.GetAll"), data => new MongoDBAtlasOrganizationResource(Client, data));
         }
 
         /// <summary>

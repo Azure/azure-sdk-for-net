@@ -246,7 +246,6 @@ Describe 'Assert-PrReReviewOutput' {
     ) {
         $output = New-AgentOutput @(
             @{ type = 'reply_to_pull_request_review_comment'; comment_id = 1; body = 'Fixed in abc1234.' }
-            @{ type = 'resolve_pull_request_review_thread'; thread_id = 'PRRT_1' }
             @{ type = $Type; reason = 'Ran out of time after 40 of 64 threads.' }
         )
         { Assert-PrReReviewOutput $output } | Should -Not -Throw
@@ -254,7 +253,7 @@ Describe 'Assert-PrReReviewOutput' {
 
     It 'rejects output with <Label>' -ForEach @(
         @{ Label = 'only a noop'; Types = @('noop') }
-        @{ Label = 'only replies and resolutions'; Types = @('reply_to_pull_request_review_comment', 'resolve_pull_request_review_thread') }
+        @{ Label = 'only replies'; Types = @('reply_to_pull_request_review_comment') }
         @{ Label = 'only inline review comments'; Types = @('create_pull_request_review_comment') }
         @{ Label = 'no items'; Types = @() }
         @{ Label = 'two reviews'; Types = @('submit_pull_request_review', 'submit_pull_request_review') }
@@ -263,11 +262,10 @@ Describe 'Assert-PrReReviewOutput' {
         { Assert-PrReReviewOutput (New-AgentOutput $items) } | Should -Throw -ExpectedMessage '*exactly one submit_pull_request_review*'
     }
 
-    It 'accepts a complete review alongside inline comments and thread actions' {
+    It 'accepts a complete review alongside inline comments and thread replies' {
         $output = New-AgentOutput @(
             @{ type = 'create_pull_request_review_comment'; path = 'src/Client.cs'; line = 10; body = 'Finding.' }
             @{ type = 'reply_to_pull_request_review_comment'; comment_id = 1; body = 'Fixed in abc1234.' }
-            @{ type = 'resolve_pull_request_review_thread'; thread_id = 'PRRT_1' }
             (New-Review "Re-review of head abc1234.`n`n$script:Complete")
         )
         { Assert-PrReReviewOutput $output } | Should -Not -Throw
@@ -966,6 +964,18 @@ Describe 'Compiled re-review size gate' {
         $needs | Should -Contain '      - size_gate'
     }
 
+    It 'gives the agent job time to set up and upload beyond the agentic step''s limit' {
+        $jobMinutes = [regex]::Match((Get-CompiledJob 'agent') -join "`n", '(?m)^    timeout-minutes: (\d+)$').Groups[1].Value
+        $steps = Get-CompiledSteps 'agent'
+        $step = @($steps | Where-Object Name -ceq 'Execute GitHub Copilot CLI')
+        $step.Count | Should -Be 1
+        $stepMinutes = Get-StepProperty $step[0] 'timeout-minutes'
+        $jobMinutes | Should -Not -BeNullOrEmpty
+        $stepMinutes | Should -Not -BeNullOrEmpty
+        # Setup before the agentic step takes about 2 minutes, and the uploads after it under 1.
+        [int]$jobMinutes | Should -BeGreaterOrEqual ([int]$stepMinutes + 5)
+    }
+
     It 'measures the pull request the agent job exports, with the trusted helpers and read-only access' {
         $checkout = Get-GateStep 'Checkout trusted re-review helpers'
         Get-StepProperty $checkout 'uses' | Should -BeExactly 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1'
@@ -1060,9 +1070,11 @@ Describe 'Re-review prompt' {
         $step1 = [regex]::Match($script:PromptBody, '(?ms)^## Step 1\b.*?(?=^## |\z)').Value
         $step1 | Should -Match 'Inspect every `get_comments` and `get_reviews` response.*including successful responses'
         $step1 | Should -Match 'record every item identifier named by each notice'
+        $step1 | Should -Match "Record every withheld comment's identifier and link"
         $step1 | Should -Match 'not missing review-thread history from `get_review_comments`, other tool errors, or unread changed files'
         $script:Step4 | Should -Match 'except integrity-filtered `get_comments` and `get_reviews` items disclosed'
         $script:Step4 | Should -Match 'Every item identifier named by `\[Filtered\] \.\.\. removed` notices'
+        $script:Step4 | Should -Match 'Every withheld comment identifier and link from `conversation-comments\.json`'
         $script:Step4 | Should -Match 'unread items'' concerns were not verified'
         $script:Step4 | Should -Match 'Step 3 read every changed file''s `readFiles` in full and reviewed it'
     }
@@ -1077,6 +1089,19 @@ Describe 'Re-review prompt' {
         $script:Step4 | Should -Match 'integrity-blocked requests without identifiers'
     }
 
+    It 'gives the agent no tool to resolve review threads, because its token cannot resolve them' {
+        $script:Frontmatter | Should -Not -Match '(?m)^\s*resolve-pull-request-review-thread:'
+        $script:PromptBody | Should -Not -Match 'resolve_pull_request_review_thread'
+        [IO.File]::ReadAllText((Join-Path $script:GuardDirectory '..' 'pr-re-review.lock.yml')) | Should -Not -Match 'resolve_pull_request_review_thread'
+    }
+
+    It 'asks the author to resolve a thread it confirms is fixed, without repeating itself' {
+        $step2 = [regex]::Match($script:PromptBody, '(?ms)^## Step 2\b.*?(?=^## |\z)').Value
+        $step2 | Should -Match "(?i)\bask the pull request's author to resolve the thread\b"
+        $step2 | Should -Match "(?i)\byou can't resolve threads\b"
+        $step2 | Should -Match "(?i)\balready confirmed it\b.*\bdon't reply again\b"
+    }
+
     It 'points the agent at the patches the export step writes instead of get_files' {
         $steps = Get-CompiledSteps 'agent'
         $export = @($steps | Where-Object Name -ceq 'Export changed-file patches for the re-review')
@@ -1084,6 +1109,15 @@ Describe 'Re-review prompt' {
         $directory = (Get-StepMapping $export[0] 'env')['REVIEW_INPUT_DIR']
         $script:PromptBody.Contains("$directory/", [StringComparison]::Ordinal) | Should -BeTrue
         $script:PromptBody | Should -Not -Match '\bget_files\b'
+    }
+
+    # issue_read get_comments is blocked whenever the integrity filter rejects one comment's author, so the export step reads them.
+    It 'reads the conversation comments the export step writes, with issue_read only as a fallback without them' {
+        $step1 = [regex]::Match($script:PromptBody, '(?ms)^## Step 1\b.*?(?=^## |\z)').Value
+        $step1 | Should -Match '`conversation-comments\.json`'
+        $step1 | Should -Match '(?i)\bif (?:it|the file|`conversation-comments\.json`) is missing\b[^\n]*\bissue_read\b'
+        $script:PromptBody | Should -Not -Match 'issue-comments\.json'
+        $script:Step4 | Should -Not -Match '(?i)page of conversation comments'
     }
 
     It 'instructs the agent to recover spilled parts in a single successful tool result' {

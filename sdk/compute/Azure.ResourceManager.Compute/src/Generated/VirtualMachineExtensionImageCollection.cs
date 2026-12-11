@@ -192,7 +192,7 @@ namespace Azure.ResourceManager.Compute
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<VirtualMachineExtensionImageData, VirtualMachineExtensionImageResource>(new VirtualMachineExtensionImageCollectionGetAllAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<VirtualMachineExtensionImageData, VirtualMachineExtensionImageResource>(new VirtualMachineExtensionImages.GetTypesAsyncCollectionResultOfT(
                 _virtualMachineExtensionImagesRestClient,
                 Id.SubscriptionId,
                 _location,
@@ -226,7 +226,7 @@ namespace Azure.ResourceManager.Compute
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<VirtualMachineExtensionImageData, VirtualMachineExtensionImageResource>(new VirtualMachineExtensionImageCollectionGetAllCollectionResultOfT(
+            return new PageableWrapper<VirtualMachineExtensionImageData, VirtualMachineExtensionImageResource>(new VirtualMachineExtensionImages.GetTypesCollectionResultOfT(
                 _virtualMachineExtensionImagesRestClient,
                 Id.SubscriptionId,
                 _location,
@@ -269,7 +269,7 @@ namespace Azure.ResourceManager.Compute
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<VirtualMachineExtensionImageData, VirtualMachineExtensionImageResource>(new VirtualMachineExtensionImageCollectionGetAllAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<VirtualMachineExtensionImageData, VirtualMachineExtensionImageResource>(new VirtualMachineExtensionImages.GetVersionsAsyncCollectionResultOfT(
                 _virtualMachineExtensionImagesRestClient,
                 Id.SubscriptionId,
                 _location,
@@ -317,7 +317,7 @@ namespace Azure.ResourceManager.Compute
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<VirtualMachineExtensionImageData, VirtualMachineExtensionImageResource>(new VirtualMachineExtensionImageCollectionGetAll0CollectionResultOfT(
+            return new PageableWrapper<VirtualMachineExtensionImageData, VirtualMachineExtensionImageResource>(new VirtualMachineExtensionImages.GetVersionsCollectionResultOfT(
                 _virtualMachineExtensionImagesRestClient,
                 Id.SubscriptionId,
                 _location,

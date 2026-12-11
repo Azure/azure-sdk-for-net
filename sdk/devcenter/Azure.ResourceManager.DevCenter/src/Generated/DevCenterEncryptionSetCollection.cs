@@ -294,7 +294,7 @@ namespace Azure.ResourceManager.DevCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DevCenterEncryptionSetData, DevCenterEncryptionSetResource>(new DevCenterEncryptionSetDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DevCenterEncryptionSetData, DevCenterEncryptionSetResource>(new EncryptionSets.GetAllAsyncCollectionResultOfT(
                 _encryptionSetsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -330,7 +330,7 @@ namespace Azure.ResourceManager.DevCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DevCenterEncryptionSetData, DevCenterEncryptionSetResource>(new DevCenterEncryptionSetDataCollectionResultOfT(
+            return new PageableWrapper<DevCenterEncryptionSetData, DevCenterEncryptionSetResource>(new EncryptionSets.GetAllCollectionResultOfT(
                 _encryptionSetsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

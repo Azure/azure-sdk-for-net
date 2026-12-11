@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.CognitiveServices
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ArcDeploymentData, ArcDeploymentResource>(new ArcDeploymentDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ArcDeploymentData, ArcDeploymentResource>(new ArcDeployments.GetAllAsyncCollectionResultOfT(
                 _arcDeploymentsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.CognitiveServices
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ArcDeploymentData, ArcDeploymentResource>(new ArcDeploymentDataCollectionResultOfT(
+            return new PageableWrapper<ArcDeploymentData, ArcDeploymentResource>(new ArcDeployments.GetAllCollectionResultOfT(
                 _arcDeploymentsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

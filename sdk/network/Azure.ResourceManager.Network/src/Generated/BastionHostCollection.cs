@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<BastionHostData, BastionHostResource>(new BastionHostDataAsyncCollectionResultOfT(_bastionHostsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "BastionHostCollection.GetAll"), data => new BastionHostResource(Client, data));
+            return new AsyncPageableWrapper<BastionHostData, BastionHostResource>(new BastionHosts.GetByResourceGroupAsyncCollectionResultOfT(_bastionHostsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "BastionHostCollection.GetAll"), data => new BastionHostResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<BastionHostData, BastionHostResource>(new BastionHostDataCollectionResultOfT(_bastionHostsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "BastionHostCollection.GetAll"), data => new BastionHostResource(Client, data));
+            return new PageableWrapper<BastionHostData, BastionHostResource>(new BastionHosts.GetByResourceGroupCollectionResultOfT(_bastionHostsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "BastionHostCollection.GetAll"), data => new BastionHostResource(Client, data));
         }
 
         /// <summary>

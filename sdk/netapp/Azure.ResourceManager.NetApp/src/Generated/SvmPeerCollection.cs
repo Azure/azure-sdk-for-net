@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.NetApp
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SvmPeerData, SvmPeerResource>(new SvmPeerDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SvmPeerData, SvmPeerResource>(new SvmPeers.GetByParentAsyncCollectionResultOfT(
                 _svmPeersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -212,7 +212,7 @@ namespace Azure.ResourceManager.NetApp
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SvmPeerData, SvmPeerResource>(new SvmPeerDataCollectionResultOfT(
+            return new PageableWrapper<SvmPeerData, SvmPeerResource>(new SvmPeers.GetByParentCollectionResultOfT(
                 _svmPeersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

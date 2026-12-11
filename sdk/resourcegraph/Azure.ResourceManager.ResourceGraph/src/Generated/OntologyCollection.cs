@@ -291,7 +291,7 @@ namespace Azure.ResourceManager.ResourceGraph
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<OntologyData, OntologyResource>(new OntologyDataAsyncCollectionResultOfT(_ontologiesRestClient, Guid.Parse(Id.SubscriptionId), Id.Name, context, "OntologyCollection.GetAll"), data => new OntologyResource(Client, data));
+            return new AsyncPageableWrapper<OntologyData, OntologyResource>(new Ontologies.GetByOfferingAsyncCollectionResultOfT(_ontologiesRestClient, Guid.Parse(Id.SubscriptionId), Id.Name, context, "OntologyCollection.GetAll"), data => new OntologyResource(Client, data));
         }
 
         /// <summary>
@@ -319,7 +319,7 @@ namespace Azure.ResourceManager.ResourceGraph
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<OntologyData, OntologyResource>(new OntologyDataCollectionResultOfT(_ontologiesRestClient, Guid.Parse(Id.SubscriptionId), Id.Name, context, "OntologyCollection.GetAll"), data => new OntologyResource(Client, data));
+            return new PageableWrapper<OntologyData, OntologyResource>(new Ontologies.GetByOfferingCollectionResultOfT(_ontologiesRestClient, Guid.Parse(Id.SubscriptionId), Id.Name, context, "OntologyCollection.GetAll"), data => new OntologyResource(Client, data));
         }
 
         /// <summary>

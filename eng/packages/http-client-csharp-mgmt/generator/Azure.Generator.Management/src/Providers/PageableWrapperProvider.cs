@@ -1,7 +1,6 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
-using Microsoft.TypeSpec.Generator.Expressions;
 using Microsoft.TypeSpec.Generator.Primitives;
 using Microsoft.TypeSpec.Generator.Providers;
 using Microsoft.TypeSpec.Generator.Statements;
@@ -136,7 +135,7 @@ namespace Azure.Generator.Management.Providers
             if (_isAsync && !isIterator)
             {
                 return new MethodProvider(signature,
-                    Return(new InvokeMethodExpression(null, "AsPagesAsync", [continuationTokenParam, pageSizeHintParam, Default])), this);
+                    Return(This.Invoke("AsPagesAsync", [continuationTokenParam, pageSizeHintParam, Default])), this);
             }
 
             // Build the method body using foreach and yield return pattern
