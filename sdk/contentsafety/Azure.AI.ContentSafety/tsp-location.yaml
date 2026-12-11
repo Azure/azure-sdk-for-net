@@ -1,5 +1,5 @@
-directory: specification/cognitiveservices/ContentSafety
-commit: e7d422ec1d105f2871caca4940636098ef6ab580
+directory: specification/cognitiveservices/data-plane/ContentSafety
+commit: 13b5418b7d235281b1179517d1fd2e65132d0c73
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 

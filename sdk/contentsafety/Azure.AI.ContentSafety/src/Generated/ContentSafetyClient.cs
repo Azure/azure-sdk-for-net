@@ -451,7 +451,11 @@ namespace Azure.AI.ContentSafety
         }
 
         /// <summary>
-        /// [Protocol Method] A synchronous API that evaluates input, output, a proposed tool call, or a completed tool result against an applicable Agent Control Specification policy and returns the enforced content and policy verdict.
+        /// [Protocol Method] Evaluate one Agent Hooks 0.1 context. Supply either policyId or a project target and the exact selected Guardrail tuple, never both.
+        /// Project evaluation includes any administrator policies bound to the target or its ancestors; an administrator binding is not required.
+        /// HTTP 200 means evaluation completed, not that the action is allowed. The host validates the envelope and the request binding in extensions.aacs.receipt before enforcing verdict.
+        /// Only the host can apply a transform, obtain approval, or release an action. Identity fields in the context do not grant access.
+        /// Each request and response is limited to 1,048,576 bytes of decoded UTF-8 JSON and a container depth of 64 including the root. Duplicate object members and over-limit messages are invalid.
         /// <list type="bullet">
         /// <item>
         /// <description> This <see href="https://aka.ms/azsdk/net/protocol-methods">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios. </description>
@@ -459,11 +463,16 @@ namespace Azure.AI.ContentSafety
         /// </list>
         /// </summary>
         /// <param name="content"> The content to send as the body of the request. </param>
+        /// <param name="targetResourceId"> Resource ID of the governed Foundry project under the authenticated serving account. Supply it with selectedPolicyId, selectedPolicyRevision and selectedPolicySemanticDigest; omit it when using policyId. </param>
+        /// <param name="policyId"> Policy name or full policy resource ID for evaluation against the serving account. Supply it alone, without any project selectors. </param>
+        /// <param name="selectedPolicyId"> Full resource ID of the Guardrail selected by the Foundry agent version. Required with targetResourceId for the Foundry-project profile. selectedPolicyRevision and selectedPolicySemanticDigest are required. The exact tuple must match the policy admitted for the agent operation; missing, stale, mismatched or deleted revisions fail closed and never follow mutable policy content. </param>
+        /// <param name="selectedPolicyRevision"> Exact revision of the selected Guardrail. Preserve the revision verbatim, including quoting when it is an ETag. Required with selectedPolicyId. </param>
+        /// <param name="selectedPolicySemanticDigest"> SHA-256 digest of the admitted selected Guardrail semantic closure. Required exactly when selectedPolicyId is present and verified with selectedPolicyRevision before evaluation. </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        public virtual Response UnifiedModerate(RequestContent content, RequestContext context = null)
+        public virtual Response UnifiedModerate(RequestContent content, string targetResourceId = default, string policyId = default, string selectedPolicyId = default, string selectedPolicyRevision = default, string selectedPolicySemanticDigest = default, RequestContext context = null)
         {
             using DiagnosticScope scope = ClientDiagnostics.CreateScope("ContentSafetyClient.UnifiedModerate");
             scope.Start();
@@ -471,7 +480,7 @@ namespace Azure.AI.ContentSafety
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUnifiedModerateRequest(content, context);
+                using HttpMessage message = CreateUnifiedModerateRequest(content, targetResourceId, policyId, selectedPolicyId, selectedPolicyRevision, selectedPolicySemanticDigest, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -482,7 +491,11 @@ namespace Azure.AI.ContentSafety
         }
 
         /// <summary>
-        /// [Protocol Method] A synchronous API that evaluates input, output, a proposed tool call, or a completed tool result against an applicable Agent Control Specification policy and returns the enforced content and policy verdict.
+        /// [Protocol Method] Evaluate one Agent Hooks 0.1 context. Supply either policyId or a project target and the exact selected Guardrail tuple, never both.
+        /// Project evaluation includes any administrator policies bound to the target or its ancestors; an administrator binding is not required.
+        /// HTTP 200 means evaluation completed, not that the action is allowed. The host validates the envelope and the request binding in extensions.aacs.receipt before enforcing verdict.
+        /// Only the host can apply a transform, obtain approval, or release an action. Identity fields in the context do not grant access.
+        /// Each request and response is limited to 1,048,576 bytes of decoded UTF-8 JSON and a container depth of 64 including the root. Duplicate object members and over-limit messages are invalid.
         /// <list type="bullet">
         /// <item>
         /// <description> This <see href="https://aka.ms/azsdk/net/protocol-methods">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios. </description>
@@ -490,11 +503,16 @@ namespace Azure.AI.ContentSafety
         /// </list>
         /// </summary>
         /// <param name="content"> The content to send as the body of the request. </param>
+        /// <param name="targetResourceId"> Resource ID of the governed Foundry project under the authenticated serving account. Supply it with selectedPolicyId, selectedPolicyRevision and selectedPolicySemanticDigest; omit it when using policyId. </param>
+        /// <param name="policyId"> Policy name or full policy resource ID for evaluation against the serving account. Supply it alone, without any project selectors. </param>
+        /// <param name="selectedPolicyId"> Full resource ID of the Guardrail selected by the Foundry agent version. Required with targetResourceId for the Foundry-project profile. selectedPolicyRevision and selectedPolicySemanticDigest are required. The exact tuple must match the policy admitted for the agent operation; missing, stale, mismatched or deleted revisions fail closed and never follow mutable policy content. </param>
+        /// <param name="selectedPolicyRevision"> Exact revision of the selected Guardrail. Preserve the revision verbatim, including quoting when it is an ETag. Required with selectedPolicyId. </param>
+        /// <param name="selectedPolicySemanticDigest"> SHA-256 digest of the admitted selected Guardrail semantic closure. Required exactly when selectedPolicyId is present and verified with selectedPolicyRevision before evaluation. </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        public virtual async Task<Response> UnifiedModerateAsync(RequestContent content, RequestContext context = null)
+        public virtual async Task<Response> UnifiedModerateAsync(RequestContent content, string targetResourceId = default, string policyId = default, string selectedPolicyId = default, string selectedPolicyRevision = default, string selectedPolicySemanticDigest = default, RequestContext context = null)
         {
             using DiagnosticScope scope = ClientDiagnostics.CreateScope("ContentSafetyClient.UnifiedModerate");
             scope.Start();
@@ -502,7 +520,7 @@ namespace Azure.AI.ContentSafety
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUnifiedModerateRequest(content, context);
+                using HttpMessage message = CreateUnifiedModerateRequest(content, targetResourceId, policyId, selectedPolicyId, selectedPolicyRevision, selectedPolicySemanticDigest, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -512,30 +530,52 @@ namespace Azure.AI.ContentSafety
             }
         }
 
-        /// <summary> A synchronous API that evaluates input, output, a proposed tool call, or a completed tool result against an applicable Agent Control Specification policy and returns the enforced content and policy verdict. </summary>
-        /// <param name="options"> The unified moderation request. </param>
+        /// <summary>
+        /// Evaluate one Agent Hooks 0.1 context. Supply either policyId or a project target and the exact selected Guardrail tuple, never both.
+        /// Project evaluation includes any administrator policies bound to the target or its ancestors; an administrator binding is not required.
+        /// HTTP 200 means evaluation completed, not that the action is allowed. The host validates the envelope and the request binding in extensions.aacs.receipt before enforcing verdict.
+        /// Only the host can apply a transform, obtain approval, or release an action. Identity fields in the context do not grant access.
+        /// Each request and response is limited to 1,048,576 bytes of decoded UTF-8 JSON and a container depth of 64 including the root. Duplicate object members and over-limit messages are invalid.
+        /// </summary>
+        /// <param name="options"> Canonical Agent Hooks context with native JSON point payloads. Azure AI Content Safety (AACS) classifier role metadata, when needed by a non-Hooks caller, belongs in extensions.aacs.role. </param>
+        /// <param name="targetResourceId"> Resource ID of the governed Foundry project under the authenticated serving account. Supply it with selectedPolicyId, selectedPolicyRevision and selectedPolicySemanticDigest; omit it when using policyId. </param>
+        /// <param name="policyId"> Policy name or full policy resource ID for evaluation against the serving account. Supply it alone, without any project selectors. </param>
+        /// <param name="selectedPolicyId"> Full resource ID of the Guardrail selected by the Foundry agent version. Required with targetResourceId for the Foundry-project profile. selectedPolicyRevision and selectedPolicySemanticDigest are required. The exact tuple must match the policy admitted for the agent operation; missing, stale, mismatched or deleted revisions fail closed and never follow mutable policy content. </param>
+        /// <param name="selectedPolicyRevision"> Exact revision of the selected Guardrail. Preserve the revision verbatim, including quoting when it is an ETag. Required with selectedPolicyId. </param>
+        /// <param name="selectedPolicySemanticDigest"> SHA-256 digest of the admitted selected Guardrail semantic closure. Required exactly when selectedPolicyId is present and verified with selectedPolicyRevision before evaluation. </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="options"/> is null. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Response<UnifiedModerateResult> UnifiedModerate(UnifiedModerateConfig options, CancellationToken cancellationToken = default)
+        public virtual Response<AgentEvaluationResult> UnifiedModerate(AgentContext options, string targetResourceId = default, string policyId = default, string selectedPolicyId = default, string selectedPolicyRevision = default, string selectedPolicySemanticDigest = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = UnifiedModerate(options, cancellationToken.ToRequestContext());
-            return Response.FromValue((UnifiedModerateResult)result, result);
+            Response result = UnifiedModerate(options, targetResourceId, policyId, selectedPolicyId, selectedPolicyRevision, selectedPolicySemanticDigest, cancellationToken.ToRequestContext());
+            return Response.FromValue((AgentEvaluationResult)result, result);
         }
 
-        /// <summary> A synchronous API that evaluates input, output, a proposed tool call, or a completed tool result against an applicable Agent Control Specification policy and returns the enforced content and policy verdict. </summary>
-        /// <param name="options"> The unified moderation request. </param>
+        /// <summary>
+        /// Evaluate one Agent Hooks 0.1 context. Supply either policyId or a project target and the exact selected Guardrail tuple, never both.
+        /// Project evaluation includes any administrator policies bound to the target or its ancestors; an administrator binding is not required.
+        /// HTTP 200 means evaluation completed, not that the action is allowed. The host validates the envelope and the request binding in extensions.aacs.receipt before enforcing verdict.
+        /// Only the host can apply a transform, obtain approval, or release an action. Identity fields in the context do not grant access.
+        /// Each request and response is limited to 1,048,576 bytes of decoded UTF-8 JSON and a container depth of 64 including the root. Duplicate object members and over-limit messages are invalid.
+        /// </summary>
+        /// <param name="options"> Canonical Agent Hooks context with native JSON point payloads. Azure AI Content Safety (AACS) classifier role metadata, when needed by a non-Hooks caller, belongs in extensions.aacs.role. </param>
+        /// <param name="targetResourceId"> Resource ID of the governed Foundry project under the authenticated serving account. Supply it with selectedPolicyId, selectedPolicyRevision and selectedPolicySemanticDigest; omit it when using policyId. </param>
+        /// <param name="policyId"> Policy name or full policy resource ID for evaluation against the serving account. Supply it alone, without any project selectors. </param>
+        /// <param name="selectedPolicyId"> Full resource ID of the Guardrail selected by the Foundry agent version. Required with targetResourceId for the Foundry-project profile. selectedPolicyRevision and selectedPolicySemanticDigest are required. The exact tuple must match the policy admitted for the agent operation; missing, stale, mismatched or deleted revisions fail closed and never follow mutable policy content. </param>
+        /// <param name="selectedPolicyRevision"> Exact revision of the selected Guardrail. Preserve the revision verbatim, including quoting when it is an ETag. Required with selectedPolicyId. </param>
+        /// <param name="selectedPolicySemanticDigest"> SHA-256 digest of the admitted selected Guardrail semantic closure. Required exactly when selectedPolicyId is present and verified with selectedPolicyRevision before evaluation. </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="options"/> is null. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual async Task<Response<UnifiedModerateResult>> UnifiedModerateAsync(UnifiedModerateConfig options, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AgentEvaluationResult>> UnifiedModerateAsync(AgentContext options, string targetResourceId = default, string policyId = default, string selectedPolicyId = default, string selectedPolicyRevision = default, string selectedPolicySemanticDigest = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(options, nameof(options));
 
-            Response result = await UnifiedModerateAsync(options, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((UnifiedModerateResult)result, result);
+            Response result = await UnifiedModerateAsync(options, targetResourceId, policyId, selectedPolicyId, selectedPolicyRevision, selectedPolicySemanticDigest, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue((AgentEvaluationResult)result, result);
         }
     }
 }

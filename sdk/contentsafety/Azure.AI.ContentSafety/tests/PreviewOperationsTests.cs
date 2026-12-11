@@ -20,65 +20,37 @@ namespace Azure.AI.ContentSafety.Tests
 
         [TestCase(false)]
         [TestCase(true)]
-        public async Task UnifiedModerateSerializesRequestAndDeserializesResult(bool isAsync)
+        public async Task AnalyzeTextSerializesIncludeCategoryDescriptionsAndReadsDescription(bool isAsync)
         {
             var transport = new MockTransport(JsonResponse(200, """
                 {
-                  "verdict": "blocked",
-                  "reason": "policy_violation",
-                  "acsVerdict": {
-                    "decision": "deny",
-                    "warnings": ["Review the submitted content."],
-                    "harmResults": {
-                      "Violence": {
-                        "blocked": true,
-                        "detected": true,
-                        "severity": "high"
-                      }
+                  "categoriesAnalysis": [
+                    {
+                      "category": "Hate",
+                      "severity": 2,
+                      "description": "Hate category description."
                     }
-                  }
+                  ]
                 }
                 """));
             var client = new ContentSafetyClient(Endpoint, Credential, CreateOptions(transport));
-            var options = new UnifiedModerateConfig(UnifiedModerateSource.PostToolCall, "{\"temperature\":72}")
-            {
-                PolicyId = "policy-1",
-                ToolName = "get_weather",
-                ToolCallId = "call-1",
-                ToolArguments = "{\"city\":\"Seattle\"}",
-                ToolResultIsError = false,
-                ToolDurationMs = 25
-            };
+            var options = new AnalyzeTextOptions("some text") { IncludeCategoryDescriptions = true };
 
-            Response<UnifiedModerateResult> response = isAsync
-                ? await client.UnifiedModerateAsync(options)
-                : client.UnifiedModerate(options);
+            Response<AnalyzeTextResult> response = isAsync
+                ? await client.AnalyzeTextAsync(options)
+                : client.AnalyzeText(options);
 
-            Assert.Multiple(() =>
-            {
-                Assert.That(response.Value.Verdict, Is.EqualTo(UnifiedModerateVerdict.Blocked));
-                Assert.That(response.Value.Reason, Is.EqualTo("policy_violation"));
-                Assert.That(response.Value.AcsVerdict.Decision, Is.EqualTo(AcsDecision.Deny));
-                Assert.That(response.Value.AcsVerdict.HarmResults["Violence"].Severity, Is.EqualTo("high"));
-            });
-
+            Assert.That(response.Value.CategoriesAnalysis[0].Description, Is.EqualTo("Hate category description."));
             MockRequest request = transport.SingleRequest;
-            AssertRequest(request, RequestMethod.Post, "/contentsafety/content:unifiedModerate");
-            JsonElement body = RequestBody(request);
-            Assert.Multiple(() =>
-            {
-                Assert.That(body.GetProperty("policyId").GetString(), Is.EqualTo("policy-1"));
-                Assert.That(body.GetProperty("source").GetString(), Is.EqualTo("post_tool_call"));
-                Assert.That(body.GetProperty("toolResultIsError").GetBoolean(), Is.False);
-                Assert.That(body.GetProperty("toolDurationMs").GetDouble(), Is.EqualTo(25));
-            });
+            AssertRequest(request, RequestMethod.Post, "/contentsafety/text:analyze");
+            Assert.That(RequestBody(request).GetProperty("includeCategoryDescriptions").GetBoolean(), Is.True);
         }
 
         [TestCase(false)]
         [TestCase(true)]
         public async Task ContentProvenancePollsToCompletion(bool isAsync)
         {
-            const string operationUrl = "https://example.cognitiveservices.azure.com/contentsafety/provenance/operations/operation-1?api-version=2026-09-01-preview";
+            const string operationUrl = "https://example.cognitiveservices.azure.com/contentsafety/provenance/operations/operation-1?api-version=2027-02-01-preview";
             MockResponse initialResponse = JsonResponse(202, "{}")
                 .AddHeader("Operation-Location", operationUrl)
                 .AddHeader("Retry-After", "0");
@@ -166,7 +138,7 @@ namespace Azure.AI.ContentSafety.Tests
 
         private static ContentSafetyClientOptions CreateOptions(MockTransport transport)
         {
-            return new ContentSafetyClientOptions(ContentSafetyClientOptions.ServiceVersion.V2026_09_01_Preview)
+            return new ContentSafetyClientOptions(ContentSafetyClientOptions.ServiceVersion.V2027_02_01_Preview)
             {
                 Transport = transport
             };
@@ -184,7 +156,7 @@ namespace Azure.AI.ContentSafety.Tests
             {
                 Assert.That(request.Method, Is.EqualTo(method));
                 Assert.That(uri.AbsolutePath, Is.EqualTo(path));
-                Assert.That(uri.Query, Does.Contain("api-version=2026-09-01-preview"));
+                Assert.That(uri.Query, Does.Contain("api-version=2027-02-01-preview"));
             });
         }
 

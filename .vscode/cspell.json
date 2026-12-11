@@ -273,6 +273,12 @@
       ]
     },
     {
+      "filename": "**/sdk/contentsafety/**/*.cs",
+      "words": [
+        "aacs"
+      ]
+    },
+    {
       "filename": "**/sdk/avs/**/*.cs",
       "words": [
         "dhcps",

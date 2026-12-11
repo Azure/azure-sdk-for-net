@@ -26,11 +26,13 @@ namespace Azure.AI.ContentSafety
         /// <summary> Initializes a new instance of <see cref="TextCategoriesAnalysis"/>. </summary>
         /// <param name="category"> The text analysis category. </param>
         /// <param name="severity"> The value increases with the severity of the input content. The value of this field is determined by the output type specified in the request. The output type could be ‘FourSeverityLevels’ or ‘EightSeverity Levels’, and the output value can be 0, 2, 4, 6 or 0, 1, 2, 3, 4, 5, 6, or 7. </param>
+        /// <param name="description"> A description of the category. Returned only when includeCategoryDescriptions is set to true in the request. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal TextCategoriesAnalysis(TextCategory category, int? severity, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal TextCategoriesAnalysis(TextCategory category, int? severity, string description, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Category = category;
             Severity = severity;
+            Description = description;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -39,5 +41,8 @@ namespace Azure.AI.ContentSafety
 
         /// <summary> The value increases with the severity of the input content. The value of this field is determined by the output type specified in the request. The output type could be ‘FourSeverityLevels’ or ‘EightSeverity Levels’, and the output value can be 0, 2, 4, 6 or 0, 1, 2, 3, 4, 5, 6, or 7. </summary>
         public int? Severity { get; }
+
+        /// <summary> A description of the category. Returned only when includeCategoryDescriptions is set to true in the request. </summary>
+        public string Description { get; }
     }
 }

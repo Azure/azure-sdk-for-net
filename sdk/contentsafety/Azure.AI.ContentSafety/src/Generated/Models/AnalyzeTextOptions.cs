@@ -34,14 +34,16 @@ namespace Azure.AI.ContentSafety
         /// <param name="blocklistNames"> The names of blocklists. </param>
         /// <param name="haltOnBlocklistHit"> When set to true, further analyses of harmful content will not be performed in cases where blocklists are hit. When set to false, all analyses of harmful content will be performed, whether or not blocklists are hit. </param>
         /// <param name="outputType"> This refers to the type of text analysis output. If no value is assigned, the default value will be "FourSeverityLevels". </param>
+        /// <param name="includeCategoryDescriptions"> When set to true, each category analysis result can include a description of the category. When omitted or set to false, descriptions are not returned. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AnalyzeTextOptions(string text, IList<TextCategory> categories, IList<string> blocklistNames, bool? haltOnBlocklistHit, AnalyzeTextOutputType? outputType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AnalyzeTextOptions(string text, IList<TextCategory> categories, IList<string> blocklistNames, bool? haltOnBlocklistHit, AnalyzeTextOutputType? outputType, bool? includeCategoryDescriptions, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Text = text;
             Categories = categories;
             BlocklistNames = blocklistNames;
             HaltOnBlocklistHit = haltOnBlocklistHit;
             OutputType = outputType;
+            IncludeCategoryDescriptions = includeCategoryDescriptions;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -59,5 +61,8 @@ namespace Azure.AI.ContentSafety
 
         /// <summary> This refers to the type of text analysis output. If no value is assigned, the default value will be "FourSeverityLevels". </summary>
         public AnalyzeTextOutputType? OutputType { get; set; }
+
+        /// <summary> When set to true, each category analysis result can include a description of the category. When omitted or set to false, descriptions are not returned. </summary>
+        public bool? IncludeCategoryDescriptions { get; set; }
     }
 }
