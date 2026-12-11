@@ -130,7 +130,7 @@ internal static class SerializationConstructorCallHelper
         var inString = false;
         for (var i = 0; i < code.Length; i++)
         {
-            if (code[i] == '"' && (i == 0 || code[i - 1] != '\\'))
+            if (code[i] == '"' && !IsEscapedQuote(code, i))
             {
                 inString = !inString;
                 continue;
@@ -151,6 +151,17 @@ internal static class SerializationConstructorCallHelper
         }
 
         return false;
+    }
+
+    private static bool IsEscapedQuote(string code, int quoteIndex)
+    {
+        var backslashCount = 0;
+        for (var i = quoteIndex - 1; i >= 0 && code[i] == '\\'; i--)
+        {
+            backslashCount++;
+        }
+
+        return (backslashCount & 1) == 1;
     }
 
     private static bool IsIdentifierChar(char c) => char.IsLetterOrDigit(c) || c == '_';

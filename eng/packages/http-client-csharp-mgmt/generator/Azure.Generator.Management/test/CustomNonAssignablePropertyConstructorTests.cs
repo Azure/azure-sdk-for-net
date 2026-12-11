@@ -417,5 +417,139 @@ namespace Azure.Generator.Mgmt.Tests
             Assert.That(resourceDataModel.FullConstructor.Signature.Parameters.Select(p => p.Name), Does.Not.Contain("organizationName"));
             Assert.That(generatedModel, Does.Not.Contain("OrganizationName = organizationName"));
         }
+
+        [Test]
+        public void ShadowingCustomGetterOnlyProperty_RetainsFrameworkBaseConstructorParameter()
+        {
+            var trackedResource = CreateTrackedResourceInputModel();
+            var inputModel = InputFactory.Model(
+                "ShadowingResourceData",
+                properties:
+                [
+                    InputFactory.Property("properties", InputPrimitiveType.String),
+                ],
+                baseModel: trackedResource,
+                usage: InputModelTypeUsage.Input | InputModelTypeUsage.Output | InputModelTypeUsage.Json);
+
+            var customSource = """
+                namespace Samples.Models
+                {
+                    public partial class ShadowingResourceData
+                    {
+                        public new string Name => base.Name;
+                    }
+                }
+                """;
+
+            var plugin = ManagementMockHelpers.LoadMockPlugin(
+                inputModels: () => [trackedResource, inputModel],
+                customizationSources: [customSource]);
+
+            var model = plugin.Object.TypeFactory.CreateModel(inputModel);
+            Assert.That(model, Is.Not.Null);
+
+            var generatedModel = plugin.Object.GetWriter(model!).Write().Content;
+            var fullCtorParams = model!.FullConstructor.Signature.Parameters.Select(p => p.Name).ToArray();
+
+            Assert.That(fullCtorParams, Does.Contain("name"),
+                $"Generated model:\n{generatedModel}");
+            Assert.That(generatedModel, Does.Contain(": base(id, name, @type, systemData, location, tags)"));
+        }
+
+        [Test]
+        public void DiscriminatedBaseWithComputedGetterDiscriminator_RemovesLiteralFromDerivedBaseInitializer()
+        {
+            var discriminator = InputFactory.Property("kind", InputPrimitiveType.String, isDiscriminator: true, isRequired: true);
+            var derivedModel = InputFactory.Model(
+                "DerivedPolyDevice",
+                properties:
+                [
+                    InputFactory.Property("extra", InputPrimitiveType.String),
+                ],
+                discriminatedKind: "TypeA",
+                usage: InputModelTypeUsage.Input | InputModelTypeUsage.Output | InputModelTypeUsage.Json);
+
+            var baseModel = new InputModelType(
+                "BasePolyDevice",
+                "Samples.Models",
+                "Samples.Models.BasePolyDevice",
+                "public",
+                null,
+                null,
+                "Base discriminated device",
+                InputModelTypeUsage.Input | InputModelTypeUsage.Output | InputModelTypeUsage.Json,
+                [discriminator],
+                null,
+                [],
+                null,
+                discriminator,
+                new Dictionary<string, InputModelType> { ["TypeA"] = derivedModel },
+                null,
+                false,
+                new InputSerializationOptions(),
+                false);
+
+            var customSource = """
+                namespace Samples.Models
+                {
+                    public partial class BasePolyDevice
+                    {
+                        public string Kind => "TypeA";
+                    }
+                }
+                """;
+
+            var plugin = ManagementMockHelpers.LoadMockPlugin(
+                inputModels: () => [baseModel, derivedModel],
+                customizationSources: [customSource]);
+
+            var baseProvider = plugin.Object.TypeFactory.CreateModel(baseModel);
+            var derivedProvider = plugin.Object.TypeFactory.CreateModel(derivedModel);
+            Assert.That(baseProvider, Is.Not.Null);
+            Assert.That(derivedProvider, Is.Not.Null);
+
+            var baseCode = plugin.Object.GetWriter(baseProvider!).Write().Content;
+            var derivedCode = plugin.Object.GetWriter(derivedProvider!).Write().Content;
+
+            Assert.That(baseCode, Does.Not.Contain("Kind = kind"));
+            Assert.That(derivedCode, Does.Not.Contain(": base(\"TypeA\")"),
+                $"Base:\n{baseCode}\nDerived:\n{derivedCode}");
+        }
+
+        [Test]
+        public void ExcludedJsonAliasWithTrailingBackslashWireName_RetainsReferencedLocalInDeserializer()
+        {
+            var inputModel = InputFactory.Model(
+                "BackslashWireItem",
+                properties:
+                [
+                    InputFactory.Property("name", InputPrimitiveType.String, isReadOnly: true),
+                    InputFactory.Property("aliasName", InputPrimitiveType.String, isReadOnly: true, isHttpMetadata: false, wireName: @"alias\"),
+                ],
+                usage: InputModelTypeUsage.Input | InputModelTypeUsage.Output | InputModelTypeUsage.Json);
+
+            var customSource = """
+                namespace Samples.Models
+                {
+                    public partial class BackslashWireItem
+                    {
+                        public string AliasName => Name;
+                    }
+                }
+                """;
+
+            var plugin = ManagementMockHelpers.LoadMockPlugin(
+                inputModels: () => [inputModel],
+                customizationSources: [customSource]);
+
+            var model = plugin.Object.TypeFactory.CreateModel(inputModel);
+            Assert.That(model, Is.Not.Null);
+
+            var generatedSerialization = plugin.Object.GetWriter(model!.SerializationProviders[0]).Write().Content;
+
+            Assert.That(generatedSerialization, Does.Contain("string aliasName = default;"),
+                $"Generated serialization:\n{generatedSerialization}");
+            Assert.That(generatedSerialization, Does.Contain("return new global::Samples.Models.BackslashWireItem(name, additionalBinaryDataProperties);"));
+        }
     }
 }

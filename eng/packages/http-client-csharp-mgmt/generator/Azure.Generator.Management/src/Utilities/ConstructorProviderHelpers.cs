@@ -13,6 +13,7 @@ using Microsoft.TypeSpec.Generator.Statements;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 
 namespace Azure.Generator.Management.Utilities
 {
@@ -158,6 +159,13 @@ namespace Azure.Generator.Management.Utilities
                 enclosingType);
         }
 
+        private sealed record ConstructorExclusionInfo(
+            ConstructorProvider Constructor,
+            IReadOnlyList<ParameterProvider> OriginalParameters,
+            HashSet<int> RemovedIndices);
+
+        private static readonly ConditionalWeakTable<ModelProvider, List<ConstructorExclusionInfo>> _constructorExclusions = new();
+
         /// <summary>
         /// Excludes custom getter-only non-auto properties (such as computed aliases like
         /// <c>public string OrganizationName => Name;</c>) from generated constructors so the
@@ -168,29 +176,50 @@ namespace Azure.Generator.Management.Utilities
             ConstructorProvider[] constructors)
         {
             var ownExcluded = GetOwnNonAssignableCustomProperties(model);
-            var inheritedExcluded = GetInheritedNonAssignableCustomProperties(model);
-            if (ownExcluded.Count == 0 && inheritedExcluded.Count == 0)
+            var excludedByOwner = BuildExcludedPropertiesByOwner(model, ownExcluded);
+            if (excludedByOwner.Count == 0)
             {
+                _constructorExclusions.Remove(model);
                 return constructors;
             }
 
-            var allExcluded = new HashSet<string>(ownExcluded, StringComparer.Ordinal);
-            allExcluded.UnionWith(inheritedExcluded);
-
-            var fullConstructor = model.FullConstructor;
-            var fullConstructorUpdated = false;
-            foreach (var constructor in constructors)
+            if (model.BaseModelProvider is { } baseModel
+                && baseModel is not SystemObjectModelProvider
+                && HasNonAssignableCustomProperties(baseModel))
             {
-                UpdateConstructorForExcludedProperties(constructor, ownExcluded, allExcluded);
-                if (ReferenceEquals(constructor, fullConstructor))
-                {
-                    fullConstructorUpdated = true;
-                }
+                _ = baseModel.Constructors;
             }
 
-            if (!fullConstructorUpdated)
+            var fullConstructor = model.FullConstructor;
+            var allConstructors = constructors.Contains(fullConstructor)
+                ? constructors
+                : [.. constructors, fullConstructor];
+
+            var ownExclusions = new List<ConstructorExclusionInfo>(allConstructors.Length);
+            foreach (var constructor in allConstructors)
             {
-                UpdateConstructorForExcludedProperties(fullConstructor, ownExcluded, allExcluded);
+                var originalParameters = constructor.Signature.Parameters;
+                var removedIndices = new HashSet<int>();
+                for (var i = 0; i < originalParameters.Count; i++)
+                {
+                    if (IsExcludedParameter(originalParameters[i], excludedByOwner))
+                    {
+                        removedIndices.Add(i);
+                    }
+                }
+                ownExclusions.Add(new ConstructorExclusionInfo(constructor, originalParameters, removedIndices));
+            }
+            _constructorExclusions.AddOrUpdate(model, ownExclusions);
+
+            List<ConstructorExclusionInfo>? baseExclusions = null;
+            if (model.BaseModelProvider is { } targetBase && targetBase is not SystemObjectModelProvider)
+            {
+                _constructorExclusions.TryGetValue(targetBase, out baseExclusions);
+            }
+
+            foreach (var info in ownExclusions)
+            {
+                UpdateConstructorForExcludedProperties(info, ownExcluded, ownExclusions, baseExclusions);
             }
 
             return DeduplicateConstructors(model, constructors);
@@ -237,6 +266,11 @@ namespace Azure.Generator.Management.Utilities
         {
             for (var current = model; current is not null; current = current.BaseModelProvider)
             {
+                if (current is SystemObjectModelProvider)
+                {
+                    continue;
+                }
+
                 if (GetOwnNonAssignableCustomProperties(current).Count > 0)
                 {
                     return true;
@@ -245,15 +279,47 @@ namespace Azure.Generator.Management.Utilities
             return false;
         }
 
-        private static HashSet<string> GetInheritedNonAssignableCustomProperties(ModelProvider model)
+        private static Dictionary<TypeProvider, HashSet<string>> BuildExcludedPropertiesByOwner(
+            ModelProvider model,
+            HashSet<string> ownExcluded)
         {
-            var inherited = new HashSet<string>(StringComparer.Ordinal);
+            var excludedByOwner = new Dictionary<TypeProvider, HashSet<string>>();
+            if (model is not SystemObjectModelProvider && ownExcluded.Count > 0)
+            {
+                excludedByOwner[model] = ownExcluded;
+                if (model.CustomCodeView is { } customView)
+                {
+                    excludedByOwner[customView] = ownExcluded;
+                }
+            }
+
             for (var current = model.BaseModelProvider; current is not null; current = current.BaseModelProvider)
             {
-                inherited.UnionWith(GetOwnNonAssignableCustomProperties(current));
+                if (current is SystemObjectModelProvider)
+                {
+                    continue;
+                }
+
+                var currentExcluded = GetOwnNonAssignableCustomProperties(current);
+                if (currentExcluded.Count > 0)
+                {
+                    excludedByOwner[current] = currentExcluded;
+                    if (current.CustomCodeView is { } customView)
+                    {
+                        excludedByOwner[customView] = currentExcluded;
+                    }
+                }
             }
-            return inherited;
+
+            return excludedByOwner;
         }
+
+        private static bool IsExcludedParameter(
+            ParameterProvider parameter,
+            Dictionary<TypeProvider, HashSet<string>> excludedByOwner)
+            => parameter.Property is { } property
+                && excludedByOwner.TryGetValue(property.EnclosingType, out var excludedNames)
+                && excludedNames.Contains(property.Name);
 
         private static HashSet<string> GetOwnNonAssignableCustomProperties(ModelProvider model)
         {
@@ -328,18 +394,21 @@ namespace Azure.Generator.Management.Utilities
         }
 
         private static void UpdateConstructorForExcludedProperties(
-            ConstructorProvider constructor,
+            ConstructorExclusionInfo info,
             HashSet<string> ownExcluded,
-            HashSet<string> allExcluded)
+            List<ConstructorExclusionInfo> ownExclusions,
+            List<ConstructorExclusionInfo>? baseExclusions)
         {
+            var constructor = info.Constructor;
             var signature = constructor.Signature;
             var removedParameters = new HashSet<ParameterProvider>();
             var removedParameterNames = new HashSet<string>(StringComparer.Ordinal);
             var keptParameters = new List<ParameterProvider>(signature.Parameters.Count);
 
-            foreach (var parameter in signature.Parameters)
+            for (var i = 0; i < signature.Parameters.Count; i++)
             {
-                if (parameter.Property is { } property && allExcluded.Contains(property.Name))
+                var parameter = signature.Parameters[i];
+                if (info.RemovedIndices.Contains(i))
                 {
                     removedParameters.Add(parameter);
                     removedParameterNames.Add(parameter.Name);
@@ -352,24 +421,37 @@ namespace Azure.Generator.Management.Utilities
 
             var updatedInitializer = signature.Initializer;
             var initializerChanged = false;
-            if (updatedInitializer is not null && removedParameters.Count > 0)
+            if (updatedInitializer is not null)
             {
-                var keptArguments = new List<ValueExpression>(updatedInitializer.Arguments.Count);
-                foreach (var argument in updatedInitializer.Arguments)
-                {
-                    if (ReferencesAnyRemovedParameter(argument, removedParameters, removedParameterNames))
-                    {
-                        initializerChanged = true;
-                    }
-                    else
-                    {
-                        keptArguments.Add(argument);
-                    }
-                }
+                var targetExclusions = updatedInitializer.IsBase ? baseExclusions : ownExclusions;
+                var targetRemovedIndices = FindTargetInitializerRemovedIndices(
+                    updatedInitializer,
+                    targetExclusions,
+                    constructor,
+                    removedParameters,
+                    removedParameterNames);
 
-                if (initializerChanged)
+                if (removedParameters.Count > 0 || targetRemovedIndices is { Count: > 0 })
                 {
-                    updatedInitializer = new ConstructorInitializer(updatedInitializer.IsBase, keptArguments);
+                    var keptArguments = new List<ValueExpression>(updatedInitializer.Arguments.Count);
+                    for (var i = 0; i < updatedInitializer.Arguments.Count; i++)
+                    {
+                        var argument = updatedInitializer.Arguments[i];
+                        if ((targetRemovedIndices is not null && targetRemovedIndices.Contains(i))
+                            || ReferencesAnyRemovedParameter(argument, removedParameters, removedParameterNames))
+                        {
+                            initializerChanged = true;
+                        }
+                        else
+                        {
+                            keptArguments.Add(argument);
+                        }
+                    }
+
+                    if (initializerChanged)
+                    {
+                        updatedInitializer = new ConstructorInitializer(updatedInitializer.IsBase, keptArguments);
+                    }
                 }
             }
 
@@ -410,6 +492,58 @@ namespace Azure.Generator.Management.Utilities
                 signature.Attributes,
                 updatedInitializer);
             constructor.Update(bodyStatements: updatedBody, signature: updatedSignature);
+        }
+
+        private static HashSet<int>? FindTargetInitializerRemovedIndices(
+            ConstructorInitializer initializer,
+            List<ConstructorExclusionInfo>? targetExclusions,
+            ConstructorProvider currentConstructor,
+            HashSet<ParameterProvider> removedParameters,
+            HashSet<string> removedParameterNames)
+        {
+            if (targetExclusions is null || initializer.Arguments.Count == 0)
+            {
+                return null;
+            }
+
+            var candidates = targetExclusions
+                .Where(candidate => (initializer.IsBase || !ReferenceEquals(candidate.Constructor, currentConstructor))
+                    && candidate.OriginalParameters.Count == initializer.Arguments.Count
+                    && candidate.RemovedIndices.Count > 0)
+                .ToArray();
+
+            if (candidates.Length == 0)
+            {
+                return null;
+            }
+
+            if (candidates.Length == 1)
+            {
+                return candidates[0].RemovedIndices;
+            }
+
+            // If multiple target constructors share the same arity, prefer one whose removed positions
+            // align with any removed variable arguments in the initializer.
+            foreach (var candidate in candidates)
+            {
+                var allAligned = true;
+                for (var i = 0; i < initializer.Arguments.Count; i++)
+                {
+                    if (ReferencesAnyRemovedParameter(initializer.Arguments[i], removedParameters, removedParameterNames)
+                        && !candidate.RemovedIndices.Contains(i))
+                    {
+                        allAligned = false;
+                        break;
+                    }
+                }
+
+                if (allAligned)
+                {
+                    return candidate.RemovedIndices;
+                }
+            }
+
+            return candidates[0].RemovedIndices;
         }
 
         private static bool IsExcludedPropertyAssignment(MethodBodyStatement statement, HashSet<string> ownExcluded)
