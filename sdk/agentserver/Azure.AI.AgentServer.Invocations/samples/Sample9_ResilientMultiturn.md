@@ -14,7 +14,7 @@ This sample demonstrates a **multi-turn conversational agent** backed by a durab
 ## Prerequisites
 
 ```dotnetcli
-dotnet add package Azure.AI.AgentServer.Invocations --prerelease
+dotnet add package Azure.AI.AgentServer.Invocations
 ```
 
 ## The durable, steerable producer task

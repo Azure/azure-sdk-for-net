@@ -291,7 +291,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ApiManagementCacheData, ApiManagementCacheResource>(new ApiManagementCacheDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ApiManagementCacheData, ApiManagementCacheResource>(new Cache.GetByServiceAsyncCollectionResultOfT(
                 _cacheRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -329,7 +329,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ApiManagementCacheData, ApiManagementCacheResource>(new ApiManagementCacheDataCollectionResultOfT(
+            return new PageableWrapper<ApiManagementCacheData, ApiManagementCacheResource>(new Cache.GetByServiceCollectionResultOfT(
                 _cacheRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

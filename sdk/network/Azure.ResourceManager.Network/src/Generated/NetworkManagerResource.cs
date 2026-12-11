@@ -436,7 +436,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new ActiveConnectivityConfigurationAsyncCollectionResultOfT(
+            return new NetworkManagers.GetActiveConnectivityConfigurationsAsyncCollectionResultOfT(
                 _networkManagersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -481,7 +481,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new ActiveConnectivityConfigurationCollectionResultOfT(
+            return new NetworkManagers.GetActiveConnectivityConfigurationsCollectionResultOfT(
                 _networkManagersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -526,7 +526,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new ActiveBaseSecurityAdminRuleAsyncCollectionResultOfT(
+            return new NetworkManagers.GetActiveSecurityAdminRulesAsyncCollectionResultOfT(
                 _networkManagersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -571,7 +571,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new ActiveBaseSecurityAdminRuleCollectionResultOfT(
+            return new NetworkManagers.GetActiveSecurityAdminRulesCollectionResultOfT(
                 _networkManagersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -616,7 +616,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new NetworkManagerDeploymentStatusAsyncCollectionResultOfT(
+            return new NetworkManagerDeploymentStatus.GetNetworkManagerDeploymentStatusAsyncCollectionResultOfT(
                 _networkManagerDeploymentStatusRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -661,7 +661,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new NetworkManagerDeploymentStatusCollectionResultOfT(
+            return new NetworkManagerDeploymentStatus.GetNetworkManagerDeploymentStatusCollectionResultOfT(
                 _networkManagerDeploymentStatusRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

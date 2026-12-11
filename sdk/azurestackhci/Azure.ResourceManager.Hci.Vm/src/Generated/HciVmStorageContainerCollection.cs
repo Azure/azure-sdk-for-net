@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Hci.Vm
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HciVmStorageContainerData, HciVmStorageContainerResource>(new HciVmStorageContainerDataAsyncCollectionResultOfT(_storageContainersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "HciVmStorageContainerCollection.GetAll"), data => new HciVmStorageContainerResource(Client, data));
+            return new AsyncPageableWrapper<HciVmStorageContainerData, HciVmStorageContainerResource>(new StorageContainers.GetByResourceGroupAsyncCollectionResultOfT(_storageContainersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "HciVmStorageContainerCollection.GetAll"), data => new HciVmStorageContainerResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.Hci.Vm
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HciVmStorageContainerData, HciVmStorageContainerResource>(new HciVmStorageContainerDataCollectionResultOfT(_storageContainersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "HciVmStorageContainerCollection.GetAll"), data => new HciVmStorageContainerResource(Client, data));
+            return new PageableWrapper<HciVmStorageContainerData, HciVmStorageContainerResource>(new StorageContainers.GetByResourceGroupCollectionResultOfT(_storageContainersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "HciVmStorageContainerCollection.GetAll"), data => new HciVmStorageContainerResource(Client, data));
         }
 
         /// <summary>

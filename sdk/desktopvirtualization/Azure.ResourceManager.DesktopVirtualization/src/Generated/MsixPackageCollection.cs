@@ -290,7 +290,7 @@ namespace Azure.ResourceManager.DesktopVirtualization
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<MsixPackageData, MsixPackageResource>(new MsixPackageDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<MsixPackageData, MsixPackageResource>(new MSIXPackages.GetAllAsyncCollectionResultOfT(
                 _msixPackagesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -330,7 +330,7 @@ namespace Azure.ResourceManager.DesktopVirtualization
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<MsixPackageData, MsixPackageResource>(new MsixPackageDataCollectionResultOfT(
+            return new PageableWrapper<MsixPackageData, MsixPackageResource>(new MSIXPackages.GetAllCollectionResultOfT(
                 _msixPackagesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

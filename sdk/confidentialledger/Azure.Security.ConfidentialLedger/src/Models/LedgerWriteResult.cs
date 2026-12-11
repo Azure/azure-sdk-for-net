@@ -17,7 +17,7 @@ namespace Azure.Security.ConfidentialLedger.Models
         {
             LedgerWriteResult result = (LedgerWriteResult)response;
             response.Headers.TryGetValue(ConfidentialLedgerConstants.TransactionIdHeaderName, out string transactionId);
-            return result.With(transactionId ?? result.TransactionId, result.CollectionId, result.State);
+            return result.With(transactionId ?? result.TransactionId, result.CollectionId);
         }
 
         /// <summary>
@@ -41,7 +41,7 @@ namespace Azure.Security.ConfidentialLedger.Models
             }
         }
 
-        internal LedgerWriteResult With(string transactionId, string collectionId, TransactionState state) =>
-            new LedgerWriteResult(transactionId, collectionId, Receipt, state, ApplicationClaims, _additionalBinaryDataProperties);
+        internal LedgerWriteResult With(string transactionId, string collectionId) =>
+            new LedgerWriteResult(transactionId, collectionId, _additionalBinaryDataProperties);
     }
 }

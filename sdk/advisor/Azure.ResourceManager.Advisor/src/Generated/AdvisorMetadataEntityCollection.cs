@@ -178,7 +178,7 @@ namespace Azure.ResourceManager.Advisor
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AdvisorMetadataEntityData, AdvisorMetadataEntityResource>(new AdvisorMetadataEntityDataAsyncCollectionResultOfT(_metadataEntitiesRestClient, context, "AdvisorMetadataEntityCollection.GetAll"), data => new AdvisorMetadataEntityResource(Client, data));
+            return new AsyncPageableWrapper<AdvisorMetadataEntityData, AdvisorMetadataEntityResource>(new MetadataEntities.GetAllAsyncCollectionResultOfT(_metadataEntitiesRestClient, context, "AdvisorMetadataEntityCollection.GetAll"), data => new AdvisorMetadataEntityResource(Client, data));
         }
 
         /// <summary>
@@ -206,7 +206,7 @@ namespace Azure.ResourceManager.Advisor
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AdvisorMetadataEntityData, AdvisorMetadataEntityResource>(new AdvisorMetadataEntityDataCollectionResultOfT(_metadataEntitiesRestClient, context, "AdvisorMetadataEntityCollection.GetAll"), data => new AdvisorMetadataEntityResource(Client, data));
+            return new PageableWrapper<AdvisorMetadataEntityData, AdvisorMetadataEntityResource>(new MetadataEntities.GetAllCollectionResultOfT(_metadataEntitiesRestClient, context, "AdvisorMetadataEntityCollection.GetAll"), data => new AdvisorMetadataEntityResource(Client, data));
         }
 
         /// <summary>

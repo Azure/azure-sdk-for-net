@@ -105,7 +105,7 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<CreditData, CreditResource>(new CreditDataAsync0CollectionResultOfT(CreditsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableBillingBenefitsSubscriptionResource.GetCredits"), data => new CreditResource(Client, data));
+            return new AsyncPageableWrapper<CreditData, CreditResource>(new Credits.GetBySubscriptionAsyncCollectionResultOfT(CreditsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableBillingBenefitsSubscriptionResource.GetCredits"), data => new CreditResource(Client, data));
         }
 
         /// <summary>
@@ -133,7 +133,7 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<CreditData, CreditResource>(new CreditData0CollectionResultOfT(CreditsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableBillingBenefitsSubscriptionResource.GetCredits"), data => new CreditResource(Client, data));
+            return new PageableWrapper<CreditData, CreditResource>(new Credits.GetBySubscriptionCollectionResultOfT(CreditsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableBillingBenefitsSubscriptionResource.GetCredits"), data => new CreditResource(Client, data));
         }
 
         /// <summary>
@@ -161,7 +161,7 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ConditionalCreditData, ConditionalCreditResource>(new ConditionalCreditDataAsync0CollectionResultOfT(ConditionalCreditsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableBillingBenefitsSubscriptionResource.GetConditionalCredits"), data => new ConditionalCreditResource(Client, data));
+            return new AsyncPageableWrapper<ConditionalCreditData, ConditionalCreditResource>(new ConditionalCredits.GetBySubscriptionAsyncCollectionResultOfT(ConditionalCreditsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableBillingBenefitsSubscriptionResource.GetConditionalCredits"), data => new ConditionalCreditResource(Client, data));
         }
 
         /// <summary>
@@ -189,7 +189,7 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ConditionalCreditData, ConditionalCreditResource>(new ConditionalCreditData0CollectionResultOfT(ConditionalCreditsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableBillingBenefitsSubscriptionResource.GetConditionalCredits"), data => new ConditionalCreditResource(Client, data));
+            return new PageableWrapper<ConditionalCreditData, ConditionalCreditResource>(new ConditionalCredits.GetBySubscriptionCollectionResultOfT(ConditionalCreditsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableBillingBenefitsSubscriptionResource.GetConditionalCredits"), data => new ConditionalCreditResource(Client, data));
         }
 
         /// <summary>
@@ -217,7 +217,7 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<MaccData, MaccResource>(new MaccDataAsync0CollectionResultOfT(MaccsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableBillingBenefitsSubscriptionResource.GetMaccs"), data => new MaccResource(Client, data));
+            return new AsyncPageableWrapper<MaccData, MaccResource>(new Maccs.GetBySubscriptionAsyncCollectionResultOfT(MaccsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableBillingBenefitsSubscriptionResource.GetMaccs"), data => new MaccResource(Client, data));
         }
 
         /// <summary>
@@ -245,7 +245,7 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<MaccData, MaccResource>(new MaccData0CollectionResultOfT(MaccsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableBillingBenefitsSubscriptionResource.GetMaccs"), data => new MaccResource(Client, data));
+            return new PageableWrapper<MaccData, MaccResource>(new Maccs.GetBySubscriptionCollectionResultOfT(MaccsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableBillingBenefitsSubscriptionResource.GetMaccs"), data => new MaccResource(Client, data));
         }
 
         /// <summary>
@@ -273,7 +273,7 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DiscountData, DiscountResource>(new DiscountDataAsync0CollectionResultOfT(DiscountsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableBillingBenefitsSubscriptionResource.GetDiscounts"), data => new DiscountResource(Client, data));
+            return new AsyncPageableWrapper<DiscountData, DiscountResource>(new Discounts.SubscriptionListAsyncCollectionResultOfT(DiscountsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableBillingBenefitsSubscriptionResource.GetDiscounts"), data => new DiscountResource(Client, data));
         }
 
         /// <summary>
@@ -301,7 +301,7 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DiscountData, DiscountResource>(new DiscountData0CollectionResultOfT(DiscountsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableBillingBenefitsSubscriptionResource.GetDiscounts"), data => new DiscountResource(Client, data));
+            return new PageableWrapper<DiscountData, DiscountResource>(new Discounts.SubscriptionListCollectionResultOfT(DiscountsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableBillingBenefitsSubscriptionResource.GetDiscounts"), data => new DiscountResource(Client, data));
         }
 
         /// <summary>
@@ -329,7 +329,7 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<FreeServicesData, FreeServicesResource>(new FreeServicesDataAsync0CollectionResultOfT(FreeServicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableBillingBenefitsSubscriptionResource.GetFreeServices"), data => new FreeServicesResource(Client, data));
+            return new AsyncPageableWrapper<FreeServicesData, FreeServicesResource>(new FreeServices.GetBySubscriptionAsyncCollectionResultOfT(FreeServicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableBillingBenefitsSubscriptionResource.GetFreeServices"), data => new FreeServicesResource(Client, data));
         }
 
         /// <summary>
@@ -357,7 +357,7 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<FreeServicesData, FreeServicesResource>(new FreeServicesData0CollectionResultOfT(FreeServicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableBillingBenefitsSubscriptionResource.GetFreeServices"), data => new FreeServicesResource(Client, data));
+            return new PageableWrapper<FreeServicesData, FreeServicesResource>(new FreeServices.GetBySubscriptionCollectionResultOfT(FreeServicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableBillingBenefitsSubscriptionResource.GetFreeServices"), data => new FreeServicesResource(Client, data));
         }
     }
 }

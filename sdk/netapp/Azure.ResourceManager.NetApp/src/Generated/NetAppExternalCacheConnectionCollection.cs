@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.NetApp
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetAppExternalCacheConnectionData, NetAppExternalCacheConnectionResource>(new NetAppExternalCacheConnectionDataAsyncCollectionResultOfT(_externalCacheConnectionsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "NetAppExternalCacheConnectionCollection.GetAll"), data => new NetAppExternalCacheConnectionResource(Client, data));
+            return new AsyncPageableWrapper<NetAppExternalCacheConnectionData, NetAppExternalCacheConnectionResource>(new ExternalCacheConnections.GetByResourceGroupAsyncCollectionResultOfT(_externalCacheConnectionsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "NetAppExternalCacheConnectionCollection.GetAll"), data => new NetAppExternalCacheConnectionResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.NetApp
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetAppExternalCacheConnectionData, NetAppExternalCacheConnectionResource>(new NetAppExternalCacheConnectionDataCollectionResultOfT(_externalCacheConnectionsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "NetAppExternalCacheConnectionCollection.GetAll"), data => new NetAppExternalCacheConnectionResource(Client, data));
+            return new PageableWrapper<NetAppExternalCacheConnectionData, NetAppExternalCacheConnectionResource>(new ExternalCacheConnections.GetByResourceGroupCollectionResultOfT(_externalCacheConnectionsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "NetAppExternalCacheConnectionCollection.GetAll"), data => new NetAppExternalCacheConnectionResource(Client, data));
         }
 
         /// <summary>

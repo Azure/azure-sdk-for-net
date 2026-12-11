@@ -653,7 +653,7 @@ namespace Azure.ResourceManager.NetApp
             {
                 CancellationToken = cancellationToken
             };
-            return new NetAppVolumeGroupResultAsyncCollectionResultOfT(
+            return new VolumeGroups.GetVolumeGroupsAsyncCollectionResultOfT(
                 _volumeGroupsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -691,7 +691,7 @@ namespace Azure.ResourceManager.NetApp
             {
                 CancellationToken = cancellationToken
             };
-            return new NetAppVolumeGroupResultCollectionResultOfT(
+            return new VolumeGroups.GetVolumeGroupsCollectionResultOfT(
                 _volumeGroupsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.ContainerService
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ContainerServicePrivateEndpointConnectionData, ContainerServicePrivateEndpointConnectionResource>(new ContainerServicePrivateEndpointConnectionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ContainerServicePrivateEndpointConnectionData, ContainerServicePrivateEndpointConnectionResource>(new PrivateEndpointConnections.GetAllAsyncCollectionResultOfT(
                 _privateEndpointConnectionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.ContainerService
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ContainerServicePrivateEndpointConnectionData, ContainerServicePrivateEndpointConnectionResource>(new ContainerServicePrivateEndpointConnectionDataCollectionResultOfT(
+            return new PageableWrapper<ContainerServicePrivateEndpointConnectionData, ContainerServicePrivateEndpointConnectionResource>(new PrivateEndpointConnections.GetAllCollectionResultOfT(
                 _privateEndpointConnectionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -291,7 +291,7 @@ namespace Azure.ResourceManager.AppContainers
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ContainerAppCertificateData, ContainerAppConnectedEnvironmentCertificateResource>(new ContainerAppCertificateDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ContainerAppCertificateData, ContainerAppConnectedEnvironmentCertificateResource>(new ConnectedEnvironmentsCertificates.GetAllAsyncCollectionResultOfT(
                 _connectedEnvironmentsCertificatesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -325,7 +325,7 @@ namespace Azure.ResourceManager.AppContainers
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ContainerAppCertificateData, ContainerAppConnectedEnvironmentCertificateResource>(new ContainerAppCertificateDataCollectionResultOfT(
+            return new PageableWrapper<ContainerAppCertificateData, ContainerAppConnectedEnvironmentCertificateResource>(new ConnectedEnvironmentsCertificates.GetAllCollectionResultOfT(
                 _connectedEnvironmentsCertificatesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

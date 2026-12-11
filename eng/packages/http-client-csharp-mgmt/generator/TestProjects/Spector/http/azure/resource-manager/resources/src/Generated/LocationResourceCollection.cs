@@ -291,7 +291,7 @@ namespace Azure.ResourceManager.Resources
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<LocationResourceData, LocationResource>(new LocationResourceDataAsyncCollectionResultOfT(_locationResourcesRestClient, Guid.Parse(Id.SubscriptionId), _location, context, "LocationResourceCollection.GetAll"), data => new LocationResource(Client, data));
+            return new AsyncPageableWrapper<LocationResourceData, LocationResource>(new LocationResources.GetByLocationAsyncCollectionResultOfT(_locationResourcesRestClient, Guid.Parse(Id.SubscriptionId), _location, context, "LocationResourceCollection.GetAll"), data => new LocationResource(Client, data));
         }
 
         /// <summary>
@@ -319,7 +319,7 @@ namespace Azure.ResourceManager.Resources
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<LocationResourceData, LocationResource>(new LocationResourceDataCollectionResultOfT(_locationResourcesRestClient, Guid.Parse(Id.SubscriptionId), _location, context, "LocationResourceCollection.GetAll"), data => new LocationResource(Client, data));
+            return new PageableWrapper<LocationResourceData, LocationResource>(new LocationResources.GetByLocationCollectionResultOfT(_locationResourcesRestClient, Guid.Parse(Id.SubscriptionId), _location, context, "LocationResourceCollection.GetAll"), data => new LocationResource(Client, data));
         }
 
         /// <summary>

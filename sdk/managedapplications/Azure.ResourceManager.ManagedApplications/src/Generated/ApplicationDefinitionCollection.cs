@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.ManagedApplications
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ApplicationDefinitionData, ApplicationDefinitionResource>(new ApplicationDefinitionDataAsyncCollectionResultOfT(_applicationDefinitionsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "ApplicationDefinitionCollection.GetAll"), data => new ApplicationDefinitionResource(Client, data));
+            return new AsyncPageableWrapper<ApplicationDefinitionData, ApplicationDefinitionResource>(new ApplicationDefinitions.GetByResourceGroupAsyncCollectionResultOfT(_applicationDefinitionsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "ApplicationDefinitionCollection.GetAll"), data => new ApplicationDefinitionResource(Client, data));
         }
 
         /// <summary>
@@ -315,7 +315,7 @@ namespace Azure.ResourceManager.ManagedApplications
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ApplicationDefinitionData, ApplicationDefinitionResource>(new ApplicationDefinitionDataCollectionResultOfT(_applicationDefinitionsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "ApplicationDefinitionCollection.GetAll"), data => new ApplicationDefinitionResource(Client, data));
+            return new PageableWrapper<ApplicationDefinitionData, ApplicationDefinitionResource>(new ApplicationDefinitions.GetByResourceGroupCollectionResultOfT(_applicationDefinitionsRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "ApplicationDefinitionCollection.GetAll"), data => new ApplicationDefinitionResource(Client, data));
         }
 
         /// <summary>

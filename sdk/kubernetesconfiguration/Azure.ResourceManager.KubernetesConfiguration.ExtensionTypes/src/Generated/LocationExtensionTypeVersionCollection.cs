@@ -181,7 +181,7 @@ namespace Azure.ResourceManager.KubernetesConfiguration.ExtensionTypes
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<KubernetesConfigurationExtensionTypeVersionForReleaseTrainData, LocationExtensionTypeVersionResource>(new KubernetesConfigurationExtensionTypeVersionForReleaseTrainDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<KubernetesConfigurationExtensionTypeVersionForReleaseTrainData, LocationExtensionTypeVersionResource>(new ExtensionTypeInterface.GetVersionsAsyncCollectionResultOfT(
                 _extensionTypeInterfaceRestClient,
                 Id.SubscriptionId,
                 Id.Parent.Name,
@@ -223,7 +223,7 @@ namespace Azure.ResourceManager.KubernetesConfiguration.ExtensionTypes
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<KubernetesConfigurationExtensionTypeVersionForReleaseTrainData, LocationExtensionTypeVersionResource>(new KubernetesConfigurationExtensionTypeVersionForReleaseTrainDataCollectionResultOfT(
+            return new PageableWrapper<KubernetesConfigurationExtensionTypeVersionForReleaseTrainData, LocationExtensionTypeVersionResource>(new ExtensionTypeInterface.GetVersionsCollectionResultOfT(
                 _extensionTypeInterfaceRestClient,
                 Id.SubscriptionId,
                 Id.Parent.Name,

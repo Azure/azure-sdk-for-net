@@ -184,7 +184,7 @@ namespace Azure.ResourceManager.OracleDatabase
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<OracleFlexComponentData, OracleFlexComponentResource>(new OracleFlexComponentDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<OracleFlexComponentData, OracleFlexComponentResource>(new FlexComponents.GetByParentAsyncCollectionResultOfT(
                 _flexComponentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 _location,
@@ -219,7 +219,7 @@ namespace Azure.ResourceManager.OracleDatabase
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<OracleFlexComponentData, OracleFlexComponentResource>(new OracleFlexComponentDataCollectionResultOfT(
+            return new PageableWrapper<OracleFlexComponentData, OracleFlexComponentResource>(new FlexComponents.GetByParentCollectionResultOfT(
                 _flexComponentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 _location,

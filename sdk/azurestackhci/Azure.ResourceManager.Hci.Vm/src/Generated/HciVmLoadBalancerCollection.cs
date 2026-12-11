@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Hci.Vm
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HciVmLoadBalancerData, HciVmLoadBalancerResource>(new HciVmLoadBalancerDataAsyncCollectionResultOfT(_loadBalancersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "HciVmLoadBalancerCollection.GetAll"), data => new HciVmLoadBalancerResource(Client, data));
+            return new AsyncPageableWrapper<HciVmLoadBalancerData, HciVmLoadBalancerResource>(new LoadBalancers.GetByResourceGroupAsyncCollectionResultOfT(_loadBalancersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "HciVmLoadBalancerCollection.GetAll"), data => new HciVmLoadBalancerResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.Hci.Vm
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HciVmLoadBalancerData, HciVmLoadBalancerResource>(new HciVmLoadBalancerDataCollectionResultOfT(_loadBalancersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "HciVmLoadBalancerCollection.GetAll"), data => new HciVmLoadBalancerResource(Client, data));
+            return new PageableWrapper<HciVmLoadBalancerData, HciVmLoadBalancerResource>(new LoadBalancers.GetByResourceGroupCollectionResultOfT(_loadBalancersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "HciVmLoadBalancerCollection.GetAll"), data => new HciVmLoadBalancerResource(Client, data));
         }
 
         /// <summary>

@@ -16,6 +16,7 @@ namespace Azure.ResourceManager.Compute.Models
         public bool? DisablePasswordAuthentication { get => IsPasswordAuthenticationDisabled; set => IsPasswordAuthenticationDisabled = value; }
         /// <summary>
         /// Indicates whether VMAgent Platform Updates is enabled for the Linux virtual machine. Default value is false.
+        /// This property is planned for deprecation and is managed by the platform. Customers cannot modify it through the API.
         /// </summary>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public bool? EnableVmAgentPlatformUpdates { get => IsVmAgentPlatformUpdatesEnabled; set => IsVmAgentPlatformUpdatesEnabled = value; }

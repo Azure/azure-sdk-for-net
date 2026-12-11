@@ -26,7 +26,7 @@ namespace Azure.ResourceManager.Maintenance.Mocking
         {
             RequestContext context = new RequestContext { CancellationToken = cancellationToken };
             return new AsyncPageableWrapper<MaintenanceApplyUpdateData, MaintenanceApplyUpdateResource>(
-                new MaintenanceApplyUpdateGetAllAsyncCollectionResultOfT(MaintenanceApplyUpdateRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableMaintenanceSubscriptionResource.GetMaintenanceApplyUpdates"),
+                new MaintenanceApplyUpdate.GetAllAsyncCollectionResultOfT(MaintenanceApplyUpdateRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableMaintenanceSubscriptionResource.GetMaintenanceApplyUpdates"),
                 data => new MaintenanceApplyUpdateResource(Client, data));
         }
 
@@ -36,7 +36,7 @@ namespace Azure.ResourceManager.Maintenance.Mocking
         {
             RequestContext context = new RequestContext { CancellationToken = cancellationToken };
             return new PageableWrapper<MaintenanceApplyUpdateData, MaintenanceApplyUpdateResource>(
-                new MaintenanceApplyUpdateGetAllCollectionResultOfT(MaintenanceApplyUpdateRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableMaintenanceSubscriptionResource.GetMaintenanceApplyUpdates"),
+                new MaintenanceApplyUpdate.GetAllCollectionResultOfT(MaintenanceApplyUpdateRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableMaintenanceSubscriptionResource.GetMaintenanceApplyUpdates"),
                 data => new MaintenanceApplyUpdateResource(Client, data));
         }
     }

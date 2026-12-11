@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SqlServerDatabaseRestorePointData, SqlServerDatabaseRestorePointResource>(new SqlServerDatabaseRestorePointDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SqlServerDatabaseRestorePointData, SqlServerDatabaseRestorePointResource>(new RestorePoints.GetByDatabaseAsyncCollectionResultOfT(
                 _restorePointsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -212,7 +212,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SqlServerDatabaseRestorePointData, SqlServerDatabaseRestorePointResource>(new SqlServerDatabaseRestorePointDataCollectionResultOfT(
+            return new PageableWrapper<SqlServerDatabaseRestorePointData, SqlServerDatabaseRestorePointResource>(new RestorePoints.GetByDatabaseCollectionResultOfT(
                 _restorePointsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

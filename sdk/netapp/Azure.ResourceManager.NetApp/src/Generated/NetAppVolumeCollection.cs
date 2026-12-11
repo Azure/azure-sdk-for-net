@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.NetApp
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetAppVolumeData, NetAppVolumeResource>(new NetAppVolumeDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<NetAppVolumeData, NetAppVolumeResource>(new Volumes.GetAllAsyncCollectionResultOfT(
                 _volumesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.NetApp
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetAppVolumeData, NetAppVolumeResource>(new NetAppVolumeDataCollectionResultOfT(
+            return new PageableWrapper<NetAppVolumeData, NetAppVolumeResource>(new Volumes.GetAllCollectionResultOfT(
                 _volumesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

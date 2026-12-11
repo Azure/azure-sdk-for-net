@@ -291,7 +291,7 @@ namespace Azure.ResourceManager.DesktopVirtualization
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SessionHostData, SessionHostResource>(new SessionHostDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SessionHostData, SessionHostResource>(new SessionHosts.GetAllAsyncCollectionResultOfT(
                 _sessionHostsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -333,7 +333,7 @@ namespace Azure.ResourceManager.DesktopVirtualization
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SessionHostData, SessionHostResource>(new SessionHostDataCollectionResultOfT(
+            return new PageableWrapper<SessionHostData, SessionHostResource>(new SessionHosts.GetAllCollectionResultOfT(
                 _sessionHostsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -69,7 +69,7 @@ namespace Azure.ResourceManager.ElasticSan.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ElasticSanData, ElasticSanResource>(new ElasticSanDataAsync0CollectionResultOfT(ElasticSansRestClient, Id.SubscriptionId, context, "MockableElasticSanSubscriptionResource.GetElasticSans"), data => new ElasticSanResource(Client, data));
+            return new AsyncPageableWrapper<ElasticSanData, ElasticSanResource>(new ElasticSans.GetBySubscriptionAsyncCollectionResultOfT(ElasticSansRestClient, Id.SubscriptionId, context, "MockableElasticSanSubscriptionResource.GetElasticSans"), data => new ElasticSanResource(Client, data));
         }
 
         /// <summary>
@@ -97,7 +97,7 @@ namespace Azure.ResourceManager.ElasticSan.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ElasticSanData, ElasticSanResource>(new ElasticSanData0CollectionResultOfT(ElasticSansRestClient, Id.SubscriptionId, context, "MockableElasticSanSubscriptionResource.GetElasticSans"), data => new ElasticSanResource(Client, data));
+            return new PageableWrapper<ElasticSanData, ElasticSanResource>(new ElasticSans.GetBySubscriptionCollectionResultOfT(ElasticSansRestClient, Id.SubscriptionId, context, "MockableElasticSanSubscriptionResource.GetElasticSans"), data => new ElasticSanResource(Client, data));
         }
 
         /// <summary>
@@ -126,7 +126,7 @@ namespace Azure.ResourceManager.ElasticSan.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ElasticSanSkuInformationAsyncCollectionResultOfT(SkusRestClient, Id.SubscriptionId, filter, context, "MockableElasticSanSubscriptionResource.GetSkus");
+            return new Skus.GetSkusAsyncCollectionResultOfT(SkusRestClient, Id.SubscriptionId, filter, context, "MockableElasticSanSubscriptionResource.GetSkus");
         }
 
         /// <summary>
@@ -155,7 +155,7 @@ namespace Azure.ResourceManager.ElasticSan.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ElasticSanSkuInformationCollectionResultOfT(SkusRestClient, Id.SubscriptionId, filter, context, "MockableElasticSanSubscriptionResource.GetSkus");
+            return new Skus.GetSkusCollectionResultOfT(SkusRestClient, Id.SubscriptionId, filter, context, "MockableElasticSanSubscriptionResource.GetSkus");
         }
     }
 }

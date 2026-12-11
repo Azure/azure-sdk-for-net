@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AppServicePlanData, AppServicePlanResource>(new AppServicePlanDataAsync0CollectionResultOfT(_appServicePlansRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "AppServicePlanCollection.GetAll"), data => new AppServicePlanResource(Client, data));
+            return new AsyncPageableWrapper<AppServicePlanData, AppServicePlanResource>(new AppServicePlans.GetByResourceGroupAsyncCollectionResultOfT(_appServicePlansRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "AppServicePlanCollection.GetAll"), data => new AppServicePlanResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AppServicePlanData, AppServicePlanResource>(new AppServicePlanData0CollectionResultOfT(_appServicePlansRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "AppServicePlanCollection.GetAll"), data => new AppServicePlanResource(Client, data));
+            return new PageableWrapper<AppServicePlanData, AppServicePlanResource>(new AppServicePlans.GetByResourceGroupCollectionResultOfT(_appServicePlansRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "AppServicePlanCollection.GetAll"), data => new AppServicePlanResource(Client, data));
         }
 
         /// <summary>

@@ -180,7 +180,7 @@ namespace Azure.ResourceManager.DesktopVirtualization
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<VirtualDesktopData, VirtualDesktopResource>(new VirtualDesktopDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<VirtualDesktopData, VirtualDesktopResource>(new Desktops.GetAllAsyncCollectionResultOfT(
                 _desktopsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -220,7 +220,7 @@ namespace Azure.ResourceManager.DesktopVirtualization
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<VirtualDesktopData, VirtualDesktopResource>(new VirtualDesktopDataCollectionResultOfT(
+            return new PageableWrapper<VirtualDesktopData, VirtualDesktopResource>(new Desktops.GetAllCollectionResultOfT(
                 _desktopsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

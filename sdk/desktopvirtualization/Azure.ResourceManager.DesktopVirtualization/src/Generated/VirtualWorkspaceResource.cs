@@ -426,7 +426,7 @@ namespace Azure.ResourceManager.DesktopVirtualization
             {
                 CancellationToken = cancellationToken
             };
-            return new DesktopVirtualizationPrivateLinkResourceDataAsync0CollectionResultOfT(
+            return new PrivateLinkResourcesByWorkspace.GetPrivateLinkResourcesAsyncCollectionResultOfT(
                 _privateLinkResourcesByWorkspaceRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -470,7 +470,7 @@ namespace Azure.ResourceManager.DesktopVirtualization
             {
                 CancellationToken = cancellationToken
             };
-            return new DesktopVirtualizationPrivateLinkResourceData0CollectionResultOfT(
+            return new PrivateLinkResourcesByWorkspace.GetPrivateLinkResourcesCollectionResultOfT(
                 _privateLinkResourcesByWorkspaceRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

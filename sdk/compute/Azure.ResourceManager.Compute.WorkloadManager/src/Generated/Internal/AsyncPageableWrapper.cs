@@ -33,6 +33,15 @@ namespace Azure.ResourceManager.Compute.WorkloadManager
         /// <summary> Converts the pages from AsyncPageable to Page. </summary>
         /// <param name="continuationToken"> A continuation token from a previous response. </param>
         /// <param name="pageSizeHint"> An optional hint to specify the desired size of each page. </param>
+        /// <returns> An enumerable of pages containing converted items of type U. </returns>
+        public override IAsyncEnumerable<Page<U>> AsPages(string continuationToken, int? pageSizeHint)
+        {
+            return AsPagesAsync(continuationToken, pageSizeHint, default);
+        }
+
+        /// <summary> Converts the pages from AsyncPageable to Page. </summary>
+        /// <param name="continuationToken"> A continuation token from a previous response. </param>
+        /// <param name="pageSizeHint"> An optional hint to specify the desired size of each page. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> An enumerable of pages containing converted items of type U. </returns>
         private async IAsyncEnumerable<Page<U>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)

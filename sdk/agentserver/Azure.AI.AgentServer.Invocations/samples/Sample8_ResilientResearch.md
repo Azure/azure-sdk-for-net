@@ -24,7 +24,7 @@ already started, Core waits for the producer to wind down before closing its str
 ## Prerequisites
 
 ```dotnetcli
-dotnet add package Azure.AI.AgentServer.Invocations --prerelease
+dotnet add package Azure.AI.AgentServer.Invocations
 dotnet add package OpenAI
 ```
 

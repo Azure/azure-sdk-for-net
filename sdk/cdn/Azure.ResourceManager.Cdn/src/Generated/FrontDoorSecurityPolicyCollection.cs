@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Cdn
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<FrontDoorSecurityPolicyData, FrontDoorSecurityPolicyResource>(new FrontDoorSecurityPolicyDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<FrontDoorSecurityPolicyData, FrontDoorSecurityPolicyResource>(new SecurityPolicies.GetByProfileAsyncCollectionResultOfT(
                 _securityPoliciesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Cdn
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<FrontDoorSecurityPolicyData, FrontDoorSecurityPolicyResource>(new FrontDoorSecurityPolicyDataCollectionResultOfT(
+            return new PageableWrapper<FrontDoorSecurityPolicyData, FrontDoorSecurityPolicyResource>(new SecurityPolicies.GetByProfileCollectionResultOfT(
                 _securityPoliciesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
