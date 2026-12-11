@@ -4392,7 +4392,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="compatibility"> Environment requirements or compatibility notes for the skill. </param>
         /// <param name="metadata"> Arbitrary key-value metadata for additional properties. </param>
         /// <returns> A new <see cref="Agents.SkillInlineContent"/> instance for mocking. </returns>
-        public static SkillInlineContent SkillInlineContent(string description = default, string instructions = default, string license = default, string compatibility = default, IDictionary<string, string> metadata = default)
+        public static SkillInlineContent SkillInlineContent(string description, string instructions, string license, string compatibility, IDictionary<string, string> metadata)
         {
             metadata ??= new ChangeTrackingDictionary<string, string>();
 
