@@ -211,7 +211,7 @@ namespace Azure.Generator.Visitors
                 eTagParameters.TryGetValue(headerName, out var parameter))
             {
                 // RequestHeaders.Add(string, ETag) formats the value using the ETag header format ("H").
-                ValueExpression eTagValue = parameter.Type.IsNullable ? parameter.Property("Value") : parameter;
+                ValueExpression eTagValue = parameter.Type.IsNullable ? parameter.Property(nameof(Nullable<ETag>.Value)) : parameter;
                 addHeaderStatement = variableExpression.As<Request>().AddHeaderValue(headerName, eTagValue);
                 return true;
             }
