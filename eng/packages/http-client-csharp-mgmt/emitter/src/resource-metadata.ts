@@ -756,11 +756,8 @@ export function assignNonResourceMethodsToResources(
       methodsToRemove.add(method.methodId);
     } else if (method.resourceModelId) {
       // Prefix matching failed; try matching by resource model ID.
-      const match = findResourceMatchByModelId(
-        resources,
-        method.resourceModelId,
-        method.operationPath,
-        method.methodId
+      const match = resources.find(
+        (r) => r.resourceModelId === method.resourceModelId
       );
       if (match) {
         match.metadata.methods.push({
@@ -812,53 +809,6 @@ export function assignNonResourceMethodsToResources(
       }
     }
   }
-}
-
-export function findResourceMatchByModelId(
-  resources: ArmResourceSchema[],
-  resourceModelId: string,
-  operationPath: RequestPath,
-  methodId: string
-): ArmResourceSchema | undefined {
-  const matches = resources.filter(
-    (r) => r.resourceModelId === resourceModelId
-  );
-  if (matches.length <= 1) {
-    return matches[0];
-  }
-
-  // 1. Prefer candidates with the same scope nesting (e.g. direct resource over nested extension).
-  const sameNestingMatches = matches.filter(
-    (r) =>
-      r.metadata.resourceIdPattern !== undefined &&
-      operationPath.hasSameScopeNesting(r.metadata.resourceIdPattern)
-  );
-  const candidates =
-    sameNestingMatches.length > 0 ? sameNestingMatches : matches;
-  if (candidates.length === 1) {
-    return candidates[0];
-  }
-
-  // 2. Prefer a candidate that already owns an operation from the same declaring interface.
-  const methodContainer = getMethodContainerId(methodId);
-  if (methodContainer !== undefined) {
-    const sameInterfaceMatch = candidates.find((r) =>
-      r.metadata.methods.some(
-        (m) => getMethodContainerId(m.methodId) === methodContainer
-      )
-    );
-    if (sameInterfaceMatch) {
-      return sameInterfaceMatch;
-    }
-  }
-
-  // 3. Deterministic fallback to the first candidate in resource order.
-  return candidates[0];
-}
-
-function getMethodContainerId(methodId: string): string | undefined {
-  const lastDot = methodId.lastIndexOf(".");
-  return lastDot > 0 ? methodId.slice(0, lastDot) : undefined;
 }
 
 function operationPathEndsWithResourceType(
@@ -1274,14 +1224,7 @@ function postProcessExpandedArmResources(
     }
   }
 
-  // Step 6: Sort methods in all valid resources for deterministic ordering
-  // This is necessary because methods may have been merged from incomplete resources
-  // and list operations may have been processed
-  for (const resource of validResources) {
-    sortResourceMethods(resource.metadata.methods);
-  }
-
-  // Step 7: Filter out resources without Get/Read operations (non-singleton resources only)
+  // Step 6: Filter out resources without Get/Read operations (non-singleton resources only)
   // Singleton resources can exist without Get operations
   const filteredResources: ValidArmResourceSchema[] = [];
   for (const resource of validResources) {
@@ -1331,7 +1274,7 @@ function postProcessExpandedArmResources(
     filteredResources.push(resource);
   }
 
-  // Step 8: Update scope from resource ID patterns
+  // Step 7: Update scope from resource ID patterns
   // At this point all resources in filteredResources have a valid resourceIdPattern
   for (const resource of filteredResources) {
     const scopePath = resource.metadata.resourceIdPattern.scopePath;

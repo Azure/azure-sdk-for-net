@@ -56,7 +56,6 @@ import {
   expandArmResources,
   postProcessArmResources,
   assignNonResourceMethodsToResources,
-  findResourceMatchByModelId,
   sortResourceMethods,
   resolveResourceApiVersions,
   extractRbacRoles,
@@ -281,9 +280,7 @@ export function resolveArmResources(
     }
   );
 
-  // Add provider operations: attach unmatched @armResourceList operations directly to
-  // their matching resource (avoiding a round-trip through nonResourceMethods), and add
-  // remaining provider operations as non-resource methods.
+  // Add provider operations as non-resource methods
   if (provider.providerOperations) {
     for (const operation of provider.providerOperations) {
       // Get method ID from the operation
@@ -297,47 +294,11 @@ export function resolveArmResources(
       }
 
       const opPath = new RequestPath(operation.path);
-      const scope = buildScopeInfoFromPath(opPath);
-
-      if (operation.kind === "list") {
-        const responseModelId = pagingResponseItemModelId(
-          methodMap.get(methodId)
-        );
-        if (
-          responseModelId !== undefined &&
-          resourceModelIds.has(responseModelId)
-        ) {
-          const match = findResourceMatchByModelId(
-            filteredResources,
-            responseModelId,
-            opPath,
-            methodId
-          );
-          if (match) {
-            const parentScopeMatch = findLongestPrefixMatch(
-              opPath,
-              filteredResources,
-              (r) => r.metadata.resourceIdPattern
-            );
-            if (parentScopeMatch?.metadata.resourceIdPattern) {
-              scope.scopeIdPattern = parentScopeMatch.metadata.resourceIdPattern;
-            }
-            match.metadata.methods.push({
-              methodId,
-              kind: ResourceOperationKind.List,
-              operationPath: opPath,
-              scope
-            });
-            continue;
-          }
-        }
-      }
-
       nonResourceMethods.push({
         methodId,
         operationPath: opPath,
         // TODO: this is also temporary because resolveArmResources does not have the scope of a provider operation
-        scope
+        scope: buildScopeInfoFromPath(opPath)
       });
     }
   }
