@@ -32,7 +32,12 @@ export interface NpmPrefixOptions {
   prefix?: string;
 }
 
-export type ExecNpmOptions = ExecOptions & NpmPrefixOptions;
+export interface NpmUserConfigOptions {
+  /** Path to the npm user config file (.npmrc). */
+  userConfig?: string;
+}
+
+export type ExecNpmOptions = ExecOptions & NpmPrefixOptions & NpmUserConfigOptions;
 
 export interface ExecResult {
   stdout: string;
@@ -98,7 +103,7 @@ export async function execFile(
  * @throws {ExecError}
  */
 export async function execNpm(args: string[], options: ExecNpmOptions = {}): Promise<ExecResult> {
-  const { prefix } = options;
+  const { prefix, userConfig } = options;
 
   // Exclude platform-specific code from coverage
   /* v8 ignore start */
@@ -125,8 +130,9 @@ export async function execNpm(args: string[], options: ExecNpmOptions = {}): Pro
   /* v8 ignore stop */
 
   const prefixArgs = prefix ? ["--prefix", prefix] : [];
+  const userConfigArgs = userConfig ? ["--userconfig", userConfig] : [];
 
-  return await execFile(file, [...defaultArgs, ...prefixArgs, ...args], options);
+  return await execFile(file, [...defaultArgs, ...prefixArgs, ...userConfigArgs, ...args], options);
 }
 
 /**
