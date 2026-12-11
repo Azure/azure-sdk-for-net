@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 
 using System;
+using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
@@ -16,6 +17,9 @@ namespace Azure.Core
     public abstract class ClientOptions
     {
         private HttpPipelineTransport _transport;
+        // Each entry adds one proxy to a ModelReaderWriterOptions instance. The delegate is created by AddProxy<T>,
+        // where the model type is known, so TryCreateModelReaderWriterOptions can add the proxies without it.
+        private List<Action<ModelReaderWriterOptions>>? _modelProxies;
         internal bool IsCustomTransportSet { get; private set; }
 
         /// <summary>
@@ -54,6 +58,10 @@ namespace Azure.Core
                 RetryPolicy = clientOptions.RetryPolicy;
                 Diagnostics = diagnostics ?? new DiagnosticsOptions(clientOptions.Diagnostics);
                 _transport = clientOptions.Transport;
+                if (clientOptions._modelProxies is { Count: > 0 } modelProxies)
+                {
+                    _modelProxies = new(modelProxies);
+                }
                 if (clientOptions.Policies != null)
                 {
                     Policies = new(clientOptions.Policies);
@@ -135,6 +143,64 @@ namespace Azure.Core
         /// it is the implementer's responsibility to update the <see cref="HttpMessage.ProcessingContext"/> values.
         /// </summary>
         public HttpPipelinePolicy? RetryPolicy { get; set; }
+
+        /// <summary>
+        /// Adds a proxy that reads and writes models of type <typeparamref name="T"/>, and the types derived from it,
+        /// for clients constructed with these options.
+        /// </summary>
+        /// <remarks>
+        /// A client applies these proxies to the <see cref="ModelReaderWriterOptions"/> it uses to read and write models
+        /// by calling <see cref="TryCreateModelReaderWriterOptions(string, out ModelReaderWriterOptions?)"/> when it's
+        /// constructed; clients that don't call it, such as clients generated before it was added, ignore the proxies. See
+        /// <see cref="ModelReaderWriterOptions.AddProxy{T}(PersistableModelProxy{T})"/> for how proxies are matched to models.
+        /// Add proxies before constructing a client with these options; clients that were already constructed don't use
+        /// proxies added afterward. Proxies added to <see cref="Default"/> are copied into options created afterward, like
+        /// policies, except options created from an <see cref="IConfigurationSection"/>, which don't copy <see cref="Default"/>.
+        /// </remarks>
+        /// <typeparam name="T">The model type the proxy handles.</typeparam>
+        /// <param name="proxy">The proxy to add.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="proxy"/> is null.</exception>
+        [Experimental("SCME0007")]
+        public void AddProxy<T>(PersistableModelProxy<T> proxy)
+        {
+            Argument.AssertNotNull(proxy, nameof(proxy));
+
+            (_modelProxies ??= new()).Add(options => options.AddProxy(proxy));
+        }
+
+        /// <summary>
+        /// Creates the <see cref="ModelReaderWriterOptions"/> a client uses to read and write models, with the proxies
+        /// added to these options.
+        /// </summary>
+        /// <remarks>
+        /// Clients call this method once, when they're constructed, and use the returned options for every operation.
+        /// It returns <c>false</c> when no proxies were added, so a client without proxies can keep using shared options.
+        /// Each call returns a new instance with the proxies in the order they were added; proxies added to these options
+        /// afterward don't affect it.
+        /// </remarks>
+        /// <param name="format">The format of the new options. Generated clients pass <c>"W"</c>, the wire format.</param>
+        /// <param name="options">When this method returns <c>true</c>, the new options; otherwise, <c>null</c>.</param>
+        /// <returns><c>true</c> if proxies were added to these options; otherwise, <c>false</c>.</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="format"/> is null.</exception>
+        [Experimental("SCME0007")]
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public bool TryCreateModelReaderWriterOptions(string format, [NotNullWhen(true)] out ModelReaderWriterOptions? options)
+        {
+            Argument.AssertNotNull(format, nameof(format));
+
+            if (_modelProxies is not { Count: > 0 })
+            {
+                options = null;
+                return false;
+            }
+
+            options = new ModelReaderWriterOptions(format);
+            foreach (Action<ModelReaderWriterOptions> addProxy in _modelProxies)
+            {
+                addProxy(options);
+            }
+            return true;
+        }
 
         /// <summary>
         /// Adds an <see cref="HttpPipeline"/> policy into the client pipeline. The position of policy in the pipeline is controlled by the <paramref name="position"/> parameter.
