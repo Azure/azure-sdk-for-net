@@ -1,5 +1,5 @@
 directory: specification/cloudhealth/data-plane/CloudHealth
-commit: fa06e2af4f58983b56fcafb486e902eb36601b8d
+commit: cad140bbc531936a476f4f4283eb7ae2c2f5c504
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 
