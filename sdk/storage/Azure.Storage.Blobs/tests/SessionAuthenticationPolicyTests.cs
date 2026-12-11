@@ -145,7 +145,7 @@ namespace Azure.Storage.Blobs.Tests
 
         /// <summary>
         /// A <see cref="TokenCredential"/> stub returning a fixed, non-expiring token.
-        /// The provider's <see cref="MockTransport"/> intercepts all traffic, so the
+        /// The cache's <see cref="MockTransport"/> intercepts all traffic, so the
         /// credential is never exercised against a real identity endpoint.
         /// </summary>
         private sealed class StaticTokenCredential : TokenCredential
@@ -161,12 +161,12 @@ namespace Azure.Storage.Blobs.Tests
         }
 
         /// <summary>
-        /// Creates a <see cref="ContainerSessionProvider"/> whose internal
+        /// Creates a <see cref="TokenCredentialSessionCache"/> whose internal
         /// session-minting client is backed by a <see cref="MockTransport"/>.
         /// The returned transport observes only CreateSession traffic, so tests can
         /// assert exactly how many sessions were minted.
         /// </summary>
-        private static (ContainerSessionProvider Provider, MockTransport CreateSessionTransport) CreateProvider(
+        private static (TokenCredentialSessionCache Cache, MockTransport CreateSessionTransport) CreateCache(
             params MockResponse[] createSessionResponses)
         {
             var transport = new MockTransport(createSessionResponses);
@@ -176,32 +176,32 @@ namespace Azure.Storage.Blobs.Tests
             };
             options.Retry.MaxRetries = 0;
 
-            var provider = new ContainerSessionProvider(
+            var cache = new TokenCredentialSessionCache(
                 ServiceUri,
                 new StaticTokenCredential(),
                 options);
 
-            return (provider, transport);
+            return (cache, transport);
         }
 
         private static SessionAuthenticationPolicy CreateSessionPolicy(
             Mock<HttpPipelinePolicy> mockBearer,
             SessionOptions sessionOptions,
             params MockResponse[] createSessionResponses)
-            => CreateSessionPolicy(mockBearer, sessionOptions, CreateProvider(createSessionResponses).Provider);
+            => CreateSessionPolicy(mockBearer, sessionOptions, CreateCache(createSessionResponses).Cache);
 
         /// <summary>
-        /// Builds a policy over an existing <see cref="SessionProvider"/>. Use when a
-        /// single provider must be shared across multiple policies (i.e. multiple clients).
+        /// Builds a policy over an existing <see cref="SessionCache"/>. Use when a
+        /// single cache must be shared across multiple policies (i.e. multiple clients).
         /// </summary>
         private static SessionAuthenticationPolicy CreateSessionPolicy(
             Mock<HttpPipelinePolicy> mockBearer,
             SessionOptions sessionOptions,
-            SessionProvider sessionProvider)
+            SessionCache sessionCache)
             => new SessionAuthenticationPolicy(
                 BlobUri,
                 mockBearer.Object,
-                sessionProvider,
+                sessionCache,
                 sessionOptions);
 
         private async Task<(HttpMessage Message, MockTransport OuterTransport)> SendBlobGetAsync(
@@ -250,18 +250,18 @@ namespace Azure.Storage.Blobs.Tests
             Assert.Throws<ArgumentNullException>(() => new SessionAuthenticationPolicy(
                 endpoint: BlobUri,
                 fallbackAuthPolicy: null,
-                sessionProvider: CreateProvider().Provider,
+                sessionCache: CreateCache().Cache,
                 sessionOptions: EnabledOptions));
         }
 
         [Test]
-        public void Ctor_NullSessionProvider_Throws()
+        public void Ctor_NullSessionCache_Throws()
         {
             var mockBearer = CreateMockBearerPolicy();
             Assert.Throws<ArgumentNullException>(() => new SessionAuthenticationPolicy(
                 endpoint: BlobUri,
                 fallbackAuthPolicy: mockBearer.Object,
-                sessionProvider: null,
+                sessionCache: null,
                 sessionOptions: EnabledOptions));
         }
 
@@ -272,7 +272,7 @@ namespace Azure.Storage.Blobs.Tests
             Assert.Throws<ArgumentNullException>(() => new SessionAuthenticationPolicy(
                 endpoint: null,
                 fallbackAuthPolicy: mockBearer.Object,
-                sessionProvider: CreateProvider().Provider,
+                sessionCache: CreateCache().Cache,
                 sessionOptions: EnabledOptions));
         }
 
@@ -283,7 +283,7 @@ namespace Azure.Storage.Blobs.Tests
             Assert.DoesNotThrow(() => new SessionAuthenticationPolicy(
                 BlobUri,
                 mockBearer.Object,
-                CreateProvider().Provider,
+                CreateCache().Cache,
                 sessionOptions: null));
         }
 
@@ -295,7 +295,7 @@ namespace Azure.Storage.Blobs.Tests
             Assert.DoesNotThrow(() => new SessionAuthenticationPolicy(
                 BlobUri,
                 mockBearer.Object,
-                CreateProvider().Provider,
+                CreateCache().Cache,
                 new SessionOptions
                 {
                     SessionMode = SessionMode.Enabled,
@@ -310,7 +310,7 @@ namespace Azure.Storage.Blobs.Tests
             Assert.DoesNotThrow(() => new SessionAuthenticationPolicy(
                 new Uri($"https://127.0.0.1:10000/{AccountName}/{ContainerName}/{BlobName}"),
                 mockBearer.Object,
-                CreateProvider().Provider,
+                CreateCache().Cache,
                 new SessionOptions
                 {
                     SessionMode = SessionMode.Enabled,
@@ -327,7 +327,7 @@ namespace Azure.Storage.Blobs.Tests
             Assert.Throws<InvalidOperationException>(() => new SessionAuthenticationPolicy(
                 new Uri("https://127.0.0.1:10000/"),
                 mockBearer.Object,
-                CreateProvider().Provider,
+                CreateCache().Cache,
                 new SessionOptions
                 {
                     SessionMode = SessionMode.Enabled,
@@ -344,7 +344,7 @@ namespace Azure.Storage.Blobs.Tests
             Assert.DoesNotThrow(() => new SessionAuthenticationPolicy(
                 new Uri("https://127.0.0.1:10000/"),
                 mockBearer.Object,
-                CreateProvider().Provider,
+                CreateCache().Cache,
                 new SessionOptions
                 {
                     SessionMode = SessionMode.Auto,
@@ -359,7 +359,7 @@ namespace Azure.Storage.Blobs.Tests
             Assert.DoesNotThrow(() => new SessionAuthenticationPolicy(
                 BlobUri,
                 mockBearer.Object,
-                CreateProvider().Provider,
+                CreateCache().Cache,
                 EnabledOptions));
         }
 
@@ -423,10 +423,10 @@ namespace Azure.Storage.Blobs.Tests
         public async Task ServiceLevelUri_DelegatesToBearer()
         {
             var mockBearer = CreateMockBearerPolicy();
-            var policy = CreateSessionPolicy(
-                mockBearer,
-                EnabledOptions,
-                CreateSessionMockResponse());
+
+            // No CreateSession responses queued: any acquisition attempt would throw.
+            var (cache, createSessionTransport) = CreateCache();
+            var policy = CreateSessionPolicy(mockBearer, EnabledOptions, cache);
 
             await SendBlobGetAsync(
                 policy,
@@ -435,16 +435,18 @@ namespace Azure.Storage.Blobs.Tests
                 new MockResponse(200));
 
             VerifyBearerPolicyInvoked(mockBearer, Times.Once());
+            Assert.AreEqual(0, createSessionTransport.Requests.Count,
+                "Service-level requests must not reach the session cache.");
         }
 
         [Test]
         public async Task ContainerLevelUri_NoBlobName_DelegatesToBearer()
         {
             var mockBearer = CreateMockBearerPolicy();
-            var policy = CreateSessionPolicy(
-                mockBearer,
-                EnabledOptions,
-                CreateSessionMockResponse());
+
+            // No CreateSession responses queued: any acquisition attempt would throw.
+            var (cache, createSessionTransport) = CreateCache();
+            var policy = CreateSessionPolicy(mockBearer, EnabledOptions, cache);
 
             await SendBlobGetAsync(
                 policy,
@@ -453,20 +455,25 @@ namespace Azure.Storage.Blobs.Tests
                 new MockResponse(200));
 
             VerifyBearerPolicyInvoked(mockBearer, Times.Once());
+            Assert.AreEqual(0, createSessionTransport.Requests.Count,
+                "Container-level requests must not reach the session cache.");
         }
 
         [TestCase("comp=metadata")]
         [TestCase("comp=tags")]
         [TestCase("comp=blocklist")]
+        [TestCase("COMP=metadata")]
+        [TestCase("restype=container")]
+        [TestCase("RESTYPE=container")]
         [TestCase("snapshot=2023-01-01T00:00:00.0000000Z&comp=metadata")]
         [TestCase("comp=metadata&timeout=30")]
-        public async Task CompQueryParameter_DelegatesToBearer(string query)
+        public async Task CompOrResTypeQueryParameter_DelegatesToBearer(string query)
         {
             var mockBearer = CreateMockBearerPolicy();
-            var policy = CreateSessionPolicy(
-                mockBearer,
-                EnabledOptions,
-                CreateSessionMockResponse());
+
+            // No CreateSession responses queued: any acquisition attempt would throw.
+            var (cache, createSessionTransport) = CreateCache();
+            var policy = CreateSessionPolicy(mockBearer, EnabledOptions, cache);
 
             var uriWithComp = new Uri($"https://{AccountName}.blob.core.windows.net/{ContainerName}/{BlobName}?{query}");
 
@@ -477,6 +484,59 @@ namespace Azure.Storage.Blobs.Tests
                 new MockResponse(200));
 
             VerifyBearerPolicyInvoked(mockBearer, Times.Once());
+            Assert.AreEqual(0, createSessionTransport.Requests.Count,
+                "Requests with comp or restype must not reach the session cache.");
+        }
+
+        [Test]
+        public async Task NonGetRequests_DoNotAcquireSession()
+        {
+            var mockBearer = CreateMockBearerPolicy();
+
+            // No CreateSession responses queued: any acquisition attempt would throw.
+            var (cache, createSessionTransport) = CreateCache();
+            var policy = CreateSessionPolicy(mockBearer, EnabledOptions, cache);
+
+            RequestMethod[] methods = { RequestMethod.Head, RequestMethod.Put, RequestMethod.Post, RequestMethod.Delete };
+            foreach (RequestMethod method in methods)
+            {
+                await SendBlobGetAsync(
+                    policy,
+                    BlobUri,
+                    method,
+                    new MockResponse(200));
+            }
+
+            VerifyBearerPolicyInvoked(mockBearer, Times.Exactly(methods.Length));
+            Assert.AreEqual(0, createSessionTransport.Requests.Count,
+                "Non-GET requests must not reach the session cache.");
+        }
+
+        [Test]
+        public async Task IneligibleRequest_ThenEligible_SameContainer_UsesSession()
+        {
+            var mockBearer = CreateMockBearerPolicy();
+            var (cache, createSessionTransport) = CreateCache(CreateSessionMockResponse());
+            var policy = CreateSessionPolicy(mockBearer, EnabledOptions, cache);
+
+            var listBlobsUri = new Uri($"https://{AccountName}.blob.core.windows.net/{ContainerName}?restype=container&comp=list");
+            await SendBlobGetAsync(
+                policy,
+                listBlobsUri,
+                RequestMethod.Get,
+                new MockResponse(200));
+
+            var (_, outerTransport) = await SendBlobGetAsync(
+                policy,
+                BlobUri,
+                RequestMethod.Get,
+                CreateBlobGetResponse(200));
+
+            VerifyBearerPolicyInvoked(mockBearer, Times.Once());
+            Assert.IsTrue(
+                outerTransport.Requests[0].Headers.TryGetValue("Authorization", out string authHeader));
+            Assert.That(authHeader, Does.StartWith("Session "));
+            Assert.AreEqual(1, createSessionTransport.Requests.Count);
         }
         #endregion
 
@@ -693,7 +753,7 @@ namespace Azure.Storage.Blobs.Tests
             var policy = new SessionAuthenticationPolicy(
                 unparseableUri,
                 mockBearer.Object,
-                CreateProvider(CreateSessionMockResponse()).Provider,
+                CreateCache(CreateSessionMockResponse()).Cache,
                 new SessionOptions { SessionMode = SessionMode.Auto });
 
             var (message, outerTransport) = await SendBlobGetAsync(
@@ -721,7 +781,7 @@ namespace Azure.Storage.Blobs.Tests
             Assert.Throws<InvalidOperationException>(() => new SessionAuthenticationPolicy(
                 unparseableUri,
                 mockBearer.Object,
-                CreateProvider().Provider,
+                CreateCache().Cache,
                 new SessionOptions { SessionMode = SessionMode.Enabled }));
 
             EventWrittenEventArgs sessionEvent = listener.SingleEventById(
@@ -744,7 +804,7 @@ namespace Azure.Storage.Blobs.Tests
             _ = new SessionAuthenticationPolicy(
                 BlobUri,
                 mockBearer.Object,
-                CreateProvider().Provider,
+                CreateCache().Cache,
                 new SessionOptions { SessionMode = SessionMode.Enabled });
 
             Assert.IsFalse(
@@ -765,7 +825,7 @@ namespace Azure.Storage.Blobs.Tests
             _ = new SessionAuthenticationPolicy(
                 unparseableUri,
                 mockBearer.Object,
-                CreateProvider().Provider,
+                CreateCache().Cache,
                 new SessionOptions { SessionMode = SessionMode.Disabled });
 
             Assert.IsFalse(
@@ -786,7 +846,7 @@ namespace Azure.Storage.Blobs.Tests
             Assert.Throws<InvalidOperationException>(() => new SessionAuthenticationPolicy(
                 unparseableUri,
                 mockBearer.Object,
-                CreateProvider().Provider,
+                CreateCache().Cache,
                 new SessionOptions { SessionMode = SessionMode.Enabled }));
 
             Assert.IsTrue(
@@ -809,7 +869,7 @@ namespace Azure.Storage.Blobs.Tests
             Assert.Throws<InvalidOperationException>(() => new SessionAuthenticationPolicy(
                 unparseableUri,
                 mockBearer.Object,
-                CreateProvider().Provider,
+                CreateCache().Cache,
                 new SessionOptions { SessionMode = SessionMode.Enabled }));
 
             EventWrittenEventArgs sessionEvent = listener.SingleEventById(
@@ -950,9 +1010,9 @@ namespace Azure.Storage.Blobs.Tests
             // Only one CreateSession response queued. If a second acquisition were
             // attempted within the cooldown window, the inner MockTransport would
             // throw, failing the test.
-            var (provider, createSessionTransport) = CreateProvider(
+            var (cache, createSessionTransport) = CreateCache(
                 CreateSessionErrorResponse(statusCode, errorCode));
-            var policy = CreateSessionPolicy(mockBearer, EnabledOptions, provider);
+            var policy = CreateSessionPolicy(mockBearer, EnabledOptions, cache);
 
             for (int i = 0; i < requestCount; i++)
             {
@@ -981,10 +1041,10 @@ namespace Azure.Storage.Blobs.Tests
             //   2. containerB's first acquire succeeds with tokenB.
             // If containerA's cooldown weren't per-container, a re-acquire on A would
             // steal containerB's queued response and break this test.
-            var (provider, createSessionTransport) = CreateProvider(
+            var (cache, createSessionTransport) = CreateCache(
                 CreateSessionErrorResponse(500, "InternalError"),
                 CreateSessionMockResponse(sessionToken: "tokenB"));
-            var policy = CreateSessionPolicy(mockBearer, EnabledOptions, provider);
+            var policy = CreateSessionPolicy(mockBearer, EnabledOptions, cache);
 
             var containerAUri = new Uri($"https://{AccountName}.blob.core.windows.net/containerA/{BlobName}");
             var containerBUri = new Uri($"https://{AccountName}.blob.core.windows.net/containerB/{BlobName}");
@@ -1029,9 +1089,9 @@ namespace Azure.Storage.Blobs.Tests
 
             // Only one CreateSession response queued. A second acquisition would
             // underrun the inner transport and throw, failing the test.
-            var (provider, createSessionTransport) = CreateProvider(
+            var (cache, createSessionTransport) = CreateCache(
                 CreateSessionErrorResponse(503, "ServerBusy"));
-            var policy = CreateSessionPolicy(mockBearer, EnabledOptions, provider);
+            var policy = CreateSessionPolicy(mockBearer, EnabledOptions, cache);
 
             var outerResponses = new ConcurrentQueue<MockResponse>();
             for (int i = 0; i < parallelism; i++)
@@ -1075,8 +1135,8 @@ namespace Azure.Storage.Blobs.Tests
             TimeSpan cooldown = TimeSpan.FromMinutes(5);
 
             DateTimeOffset before = DateTimeOffset.UtcNow;
-            SessionProvider.SessionTokenInfo sentinel =
-                SessionProvider.SessionTokenInfo.CreateFallbackToBearer(cooldown);
+            SessionCache.SessionTokenInfo sentinel =
+                SessionCache.SessionTokenInfo.CreateFallbackToBearer(cooldown);
             DateTimeOffset after = DateTimeOffset.UtcNow;
 
             Assert.IsTrue(sentinel.IsFallbackToBearer, "Sentinel must signal fallback to bearer.");
@@ -1142,10 +1202,10 @@ namespace Azure.Storage.Blobs.Tests
             const string freshToken = "fresh-token";
 
             var mockBearer = CreateMockBearerPolicy();
-            var (provider, createSessionTransport) = CreateProvider(
+            var (cache, createSessionTransport) = CreateCache(
                 CreateSessionMockResponse(sessionToken: staleToken),
                 CreateSessionMockResponse(sessionToken: freshToken));
-            var policy = CreateSessionPolicy(mockBearer, EnabledOptions, provider);
+            var policy = CreateSessionPolicy(mockBearer, EnabledOptions, cache);
 
             // First request signs with the stale token and gets a 401, which must
             // invalidate the cached session. The Authorization header is captured as
@@ -1233,11 +1293,11 @@ namespace Azure.Storage.Blobs.Tests
             //   1. containerA initial session
             //   2. containerB initial session
             //   3. containerA re-acquired session on the request following the 401
-            var (provider, createSessionTransport) = CreateProvider(
+            var (cache, createSessionTransport) = CreateCache(
                 CreateSessionMockResponse(sessionToken: "tokenA-original"),
                 CreateSessionMockResponse(sessionToken: "tokenB-original"),
                 CreateSessionMockResponse(sessionToken: "tokenA-refreshed"));
-            var policy = CreateSessionPolicy(mockBearer, EnabledOptions, provider);
+            var policy = CreateSessionPolicy(mockBearer, EnabledOptions, cache);
 
             var containerAUri = new Uri($"https://{AccountName}.blob.core.windows.net/containerA/{BlobName}");
             var containerBUri = new Uri($"https://{AccountName}.blob.core.windows.net/containerB/{BlobName}");
@@ -1552,39 +1612,39 @@ namespace Azure.Storage.Blobs.Tests
         }
         #endregion
 
-        #region Shared SessionProvider Across Clients
-        // A SessionProvider owns its own session-minting BlobServiceClient, built from
+        #region Shared SessionCache Across Clients
+        // A SessionCache owns its own session-minting BlobServiceClient, built from
         // the arguments given to its constructor. It is therefore independent of the
         // lifetime and pipeline of any client that consumes it. These tests share a
-        // single provider across multiple policies (each policy standing in for an
+        // single cache across multiple policies (each policy standing in for an
         // independently constructed client) and assert that the session cache is shared
         // and survives.
 
         [Test]
-        public async Task SharedProvider_AfterClientDropped_CacheSurvives()
+        public async Task SharedCache_AfterClientDropped_CacheSurvives()
         {
             var mockBearer = CreateMockBearerPolicy();
 
             // Only one CreateSession response: the surviving client must reuse the
             // cache warmed by the dropped one.
-            var (provider, createSessionTransport) = CreateProvider(
+            var (cache, createSessionTransport) = CreateCache(
                 CreateSessionMockResponse(sessionToken: "persistent-token"));
 
             // Warm the cache using a policy scoped to a helper method, then drop it.
             // Azure SDK clients are not IDisposable, so "disposing" a client means
             // releasing the last reference to it.
-            WeakReference weakRef = await WarmCacheWithTransientClientAsync(provider, mockBearer);
+            WeakReference weakRef = await WarmCacheWithTransientClientAsync(cache, mockBearer);
 
             GC.Collect();
             GC.WaitForPendingFinalizers();
             GC.Collect();
 
-            // Collection is not what keeps the cache alive (the provider is
+            // Collection is not what keeps the cache alive (the cache is
             // independently rooted), so this is informational rather than load-bearing.
             TestContext.WriteLine($"Transient client collected: {!weakRef.IsAlive}");
 
-            // A brand new client over the same provider must reuse the cached session.
-            var survivingPolicy = CreateSessionPolicy(mockBearer, EnabledOptions, provider);
+            // A brand new client over the same cache must reuse the cached session.
+            var survivingPolicy = CreateSessionPolicy(mockBearer, EnabledOptions, cache);
             var (_, transport) = await SendBlobGetAsync(
                 survivingPolicy,
                 BlobUri,
@@ -1600,15 +1660,15 @@ namespace Azure.Storage.Blobs.Tests
         }
 
         /// <summary>
-        /// Warms <paramref name="provider"/>'s cache using a policy that goes out of
+        /// Warms <paramref name="cache"/> using a policy that goes out of
         /// scope when this method returns, leaving only a <see cref="WeakReference"/>.
         /// </summary>
         [MethodImpl(MethodImplOptions.NoInlining)]
         private async Task<WeakReference> WarmCacheWithTransientClientAsync(
-            SessionProvider provider,
+            SessionCache cache,
             Mock<HttpPipelinePolicy> mockBearer)
         {
-            var transientPolicy = CreateSessionPolicy(mockBearer, EnabledOptions, provider);
+            var transientPolicy = CreateSessionPolicy(mockBearer, EnabledOptions, cache);
 
             var (_, transport) = await SendBlobGetAsync(
                 transientPolicy,
@@ -1624,15 +1684,15 @@ namespace Azure.Storage.Blobs.Tests
         }
 
         [Test]
-        public async Task SharedProvider_401OnOneClient_InvalidatesForAllClients()
+        public async Task SharedCache_401OnOneClient_InvalidatesForAllClients()
         {
             var mockBearer = CreateMockBearerPolicy();
-            var (provider, createSessionTransport) = CreateProvider(
+            var (cache, createSessionTransport) = CreateCache(
                 CreateSessionMockResponse(sessionToken: "token-original"),
                 CreateSessionMockResponse(sessionToken: "token-refreshed"));
 
             // Client A warms the cache.
-            var policyA = CreateSessionPolicy(mockBearer, EnabledOptions, provider);
+            var policyA = CreateSessionPolicy(mockBearer, EnabledOptions, cache);
             var (_, transportA1) = await SendBlobGetAsync(
                 policyA, BlobUri, RequestMethod.Get, CreateBlobGetResponse(200));
             Assert.IsTrue(transportA1.Requests[0].Headers.TryGetValue("Authorization", out string authA1));
@@ -1646,18 +1706,18 @@ namespace Azure.Storage.Blobs.Tests
 
             // Client B — a different client — must observe the invalidation and mint
             // a fresh session rather than reusing the revoked token.
-            var policyB = CreateSessionPolicy(mockBearer, EnabledOptions, provider);
+            var policyB = CreateSessionPolicy(mockBearer, EnabledOptions, cache);
             var (_, transportB) = await SendBlobGetAsync(
                 policyB, BlobUri, RequestMethod.Get, CreateBlobGetResponse(200));
 
             Assert.IsTrue(transportB.Requests[0].Headers.TryGetValue("Authorization", out string authB));
             Assert.IsTrue(authB.StartsWith("Session token-refreshed:"),
-                $"Invalidation must be visible across clients sharing a provider, got: {authB}");
+                $"Invalidation must be visible across clients sharing a cache, got: {authB}");
             Assert.AreEqual(2, createSessionTransport.Requests.Count);
         }
 
         [Test]
-        public async Task SharedProvider_ConcurrentClients_AcquireSessionOnce()
+        public async Task SharedCache_ConcurrentClients_AcquireSessionOnce()
         {
             const int policyCount = 5;
             const int requestsPerPolicy = 10;
@@ -1667,8 +1727,8 @@ namespace Azure.Storage.Blobs.Tests
 
             // One queued CreateSession response across every concurrent caller on
             // every policy: guards the ConcurrentDictionary + AutoRefreshingCache
-            // coalescing under the shared-provider topology.
-            var (provider, createSessionTransport) = CreateProvider(
+            // coalescing under the shared-cache topology.
+            var (cache, createSessionTransport) = CreateCache(
                 CreateSessionMockResponse(sessionToken: "shared-token"));
 
             var outerResponses = new ConcurrentQueue<MockResponse>();
@@ -1679,12 +1739,12 @@ namespace Azure.Storage.Blobs.Tests
             var capturedAuthHeaders = new ConcurrentQueue<string>();
             var outerTransport = CreateConcurrentOuterTransport(outerResponses, capturedAuthHeaders);
 
-            // Each policy is an independently constructed client sharing one provider,
+            // Each policy is an independently constructed client sharing one cache,
             // and each gets its own pipeline over a common transport.
             var pipelines = new HttpPipeline[policyCount];
             for (int i = 0; i < policyCount; i++)
             {
-                var policy = CreateSessionPolicy(mockBearer, EnabledOptions, provider);
+                var policy = CreateSessionPolicy(mockBearer, EnabledOptions, cache);
                 pipelines[i] = new HttpPipeline(outerTransport, new HttpPipelinePolicy[] { policy });
             }
 
@@ -1709,7 +1769,7 @@ namespace Azure.Storage.Blobs.Tests
             await Task.WhenAll(tasks);
 
             Assert.AreEqual(1, createSessionTransport.Requests.Count,
-                "Concurrent clients sharing a provider should coalesce into one CreateSession.");
+                "Concurrent clients sharing a cache should coalesce into one CreateSession.");
             Assert.AreEqual(totalRequests, capturedAuthHeaders.Count);
             foreach (string auth in capturedAuthHeaders)
             {
@@ -1721,7 +1781,7 @@ namespace Azure.Storage.Blobs.Tests
         }
         #endregion
 
-        #region SessionOptions.SessionProvider Wiring
+        #region SessionOptions.SessionCache Wiring
         private static MockResponse CreateBlobDownloadResponse()
         {
             var response = new MockResponse(200);
@@ -1732,11 +1792,11 @@ namespace Azure.Storage.Blobs.Tests
         }
 
         /// <summary>
-        /// Builds client options wired to <paramref name="provider"/> and to a
+        /// Builds client options wired to <paramref name="cache"/> and to a
         /// data-plane transport that serves a single blob download.
         /// </summary>
         private static (BlobClientOptions Options, MockTransport DataTransport) CreateWiredClientOptions(
-            SessionProvider provider)
+            SessionCache cache)
         {
             var dataTransport = new MockTransport(CreateBlobDownloadResponse());
             var options = new BlobClientOptions
@@ -1746,7 +1806,7 @@ namespace Azure.Storage.Blobs.Tests
                 {
                     SessionMode = SessionMode.Enabled,
                     AccountName = AccountName,
-                    SessionProvider = provider,
+                    SessionCache = cache,
                 },
             };
             options.Retry.MaxRetries = 0;
@@ -1772,49 +1832,49 @@ namespace Azure.Storage.Blobs.Tests
                 dataTransport.Requests[0].Headers.TryGetValue("Authorization", out string auth),
                 "Data-plane request should carry an Authorization header.");
             Assert.IsTrue(auth.StartsWith($"Session {expectedToken}:", StringComparison.Ordinal),
-                $"Expected session auth using the supplied provider's token, got: {auth}");
+                $"Expected session auth using the supplied cache's token, got: {auth}");
         }
 
         [Test]
-        public void Clone_PreservesSessionProvider()
+        public void Clone_PreservesSessionCache()
         {
-            var (provider, _) = CreateProvider();
+            var (cache, _) = CreateCache();
             var options = new SessionOptions
             {
                 SessionMode = SessionMode.Enabled,
                 AccountName = AccountName,
-                SessionProvider = provider,
+                SessionCache = cache,
             };
 
             // The policy defensively clones SessionOptions; if Clone dropped the
-            // provider, every client would silently fall back to its own cache.
+            // cache, every client would silently fall back to its own cache.
             SessionOptions clone = options.Clone();
 
-            Assert.AreSame(provider, clone.SessionProvider,
-                "Clone must carry the customer-supplied provider through to the policy.");
+            Assert.AreSame(cache, clone.SessionCache,
+                "Clone must carry the customer-supplied cache through to the policy.");
             Assert.AreEqual(SessionMode.Enabled, clone.SessionMode);
             Assert.AreEqual(AccountName, clone.AccountName);
         }
 
         [Test]
-        public async Task BlobClient_UsesSuppliedSessionProvider()
+        public async Task BlobClient_UsesSuppliedSessionCache()
         {
-            var (provider, createSessionTransport) = CreateProvider(CreateSessionMockResponse());
-            var (options, dataTransport) = CreateWiredClientOptions(provider);
+            var (cache, createSessionTransport) = CreateCache(CreateSessionMockResponse());
+            var (options, dataTransport) = CreateWiredClientOptions(cache);
 
             var client = new BlobClient(BlobUri, new StaticTokenCredential(), options);
             await DownloadAsync(client);
 
             Assert.AreEqual(1, createSessionTransport.Requests.Count,
-                "CreateSession should have been issued by the supplied provider's own transport.");
+                "CreateSession should have been issued by the supplied cache's own transport.");
             AssertSignedWithSession(dataTransport, SessionToken);
         }
 
         [Test]
-        public async Task BlobContainerClient_UsesSuppliedSessionProvider()
+        public async Task BlobContainerClient_UsesSuppliedSessionCache()
         {
-            var (provider, createSessionTransport) = CreateProvider(CreateSessionMockResponse());
-            var (options, dataTransport) = CreateWiredClientOptions(provider);
+            var (cache, createSessionTransport) = CreateCache(CreateSessionMockResponse());
+            var (options, dataTransport) = CreateWiredClientOptions(cache);
 
             var containerClient = new BlobContainerClient(ContainerUri, new StaticTokenCredential(), options);
             BlobClient client = containerClient.GetBlobClient(BlobName);
@@ -1825,10 +1885,10 @@ namespace Azure.Storage.Blobs.Tests
         }
 
         [Test]
-        public async Task BlobServiceClient_UsesSuppliedSessionProvider()
+        public async Task BlobServiceClient_UsesSuppliedSessionCache()
         {
-            var (provider, createSessionTransport) = CreateProvider(CreateSessionMockResponse());
-            var (options, dataTransport) = CreateWiredClientOptions(provider);
+            var (cache, createSessionTransport) = CreateCache(CreateSessionMockResponse());
+            var (options, dataTransport) = CreateWiredClientOptions(cache);
 
             var serviceClient = new BlobServiceClient(ServiceUri, new StaticTokenCredential(), options);
             BlobClient client = serviceClient
@@ -1841,37 +1901,37 @@ namespace Azure.Storage.Blobs.Tests
         }
 
         /// <summary>
-        /// The end-to-end expression of the scenario the provider abstraction exists
-        /// for: two clients constructed entirely independently, sharing one provider,
+        /// The end-to-end expression of the scenario the cache abstraction exists
+        /// for: two clients constructed entirely independently, sharing one cache,
         /// must mint only a single session for the same container.
         /// </summary>
         [Test]
-        public async Task SharedProvider_AcrossIndependentClients_AcquiresSessionOnce()
+        public async Task SharedCache_AcrossIndependentClients_AcquiresSessionOnce()
         {
             // A single queued CreateSession response: a second acquisition would
-            // underrun the provider transport and throw.
-            var (provider, createSessionTransport) = CreateProvider(CreateSessionMockResponse());
+            // underrun the cache transport and throw.
+            var (cache, createSessionTransport) = CreateCache(CreateSessionMockResponse());
 
-            var (optionsA, dataTransportA) = CreateWiredClientOptions(provider);
+            var (optionsA, dataTransportA) = CreateWiredClientOptions(cache);
             var clientA = new BlobClient(BlobUri, new StaticTokenCredential(), optionsA);
             await DownloadAsync(clientA);
 
             // Client B is built from scratch — separate options, separate pipeline,
-            // separate transport — sharing only the provider.
-            var (optionsB, dataTransportB) = CreateWiredClientOptions(provider);
+            // separate transport — sharing only the cache.
+            var (optionsB, dataTransportB) = CreateWiredClientOptions(cache);
             var clientB = new BlobClient(BlobUri, new StaticTokenCredential(), optionsB);
             await DownloadAsync(clientB);
 
             Assert.AreEqual(1, createSessionTransport.Requests.Count,
-                "Independent clients sharing a provider must reuse a single cached session.");
+                "Independent clients sharing a cache must reuse a single cached session.");
             AssertSignedWithSession(dataTransportA, SessionToken);
             AssertSignedWithSession(dataTransportB, SessionToken);
         }
 
         [Test]
-        public async Task NoSuppliedProvider_ClientsDoNotShareCache()
+        public async Task NoSuppliedCache_ClientsDoNotShareCache()
         {
-            // Each client creates its own client-scoped provider, so each must mint
+            // Each client creates its own client-scoped cache, so each must mint
             // its own session. Both clients point at their own CreateSession transport
             // via their own options; a shared cache would leave one unused.
             var transportA = new MockTransport(CreateSessionMockResponse(), CreateBlobDownloadResponse());
@@ -1904,9 +1964,9 @@ namespace Azure.Storage.Blobs.Tests
             // Each transport saw both a CreateSession and a download, proving neither
             // client benefited from the other's cache.
             Assert.AreEqual(2, transportA.Requests.Count,
-                "Client A should have minted its own session when no provider was supplied.");
+                "Client A should have minted its own session when no cache was supplied.");
             Assert.AreEqual(2, transportB.Requests.Count,
-                "Client B should have minted its own session when no provider was supplied.");
+                "Client B should have minted its own session when no cache was supplied.");
         }
         #endregion
 

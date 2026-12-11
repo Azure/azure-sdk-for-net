@@ -23,7 +23,7 @@ namespace Azure.Storage.Blobs
     internal class SessionAuthenticationPolicy : HttpPipelinePolicy
     {
         private readonly HttpPipelinePolicy _fallbackAuthPolicy;
-        private readonly SessionProvider _sessionProvider;
+        private readonly SessionCache _sessionCache;
         private readonly SessionOptions _sessionOptions;
         private readonly string _accountName;
 
@@ -38,8 +38,8 @@ namespace Azure.Storage.Blobs
         /// <param name="fallbackAuthPolicy">
         /// The bearer token policy used when session authentication is not applicable.
         /// </param>
-        /// <param name="sessionProvider">
-        /// The provider used to acquire and cache session tokens.
+        /// <param name="sessionCache">
+        /// The cache used to acquire and store session tokens.
         /// </param>
         /// <param name="sessionOptions">
         /// Options controlling session authentication behavior.
@@ -54,12 +54,12 @@ namespace Azure.Storage.Blobs
         public SessionAuthenticationPolicy(
             Uri endpoint,
             HttpPipelinePolicy fallbackAuthPolicy,
-            SessionProvider sessionProvider,
+            SessionCache sessionCache,
             SessionOptions sessionOptions)
         {
             _ = endpoint ?? throw Errors.ArgumentNull(nameof(endpoint));
             _fallbackAuthPolicy = fallbackAuthPolicy ?? throw Errors.ArgumentNull(nameof(fallbackAuthPolicy));
-            _sessionProvider = sessionProvider ?? throw Errors.ArgumentNull(nameof(sessionProvider));
+            _sessionCache = sessionCache ?? throw Errors.ArgumentNull(nameof(sessionCache));
             _sessionOptions = sessionOptions?.Clone() ?? new SessionOptions();
             _accountName = _sessionOptions.AccountName;
             if (string.IsNullOrEmpty(_accountName))
@@ -99,7 +99,7 @@ namespace Azure.Storage.Blobs
             AuthState state = AnalyzeRequest(message);
 
             // 2. Attempt request with session authentication (if eligible).
-            SessionProvider.SessionTokenInfo sentWith = default;
+            SessionCache.SessionTokenInfo sentWith = default;
             if (state == AuthState.UseSessionToken)
             {
                 (state, sentWith) = await TryAcquireSignAndSendAsync(message, pipeline, async).ConfigureAwait(false);
@@ -126,14 +126,15 @@ namespace Azure.Storage.Blobs
         }
 
         /// <summary>
-        /// Analyzes the request to determine whether a session token or bearer token should be used.
+        /// Analyzes the request to determine whether it is eligible for session authentication.
         /// When <see cref="SessionMode.Disabled"/>, or when the storage account name could not be
-        /// determined when this policy was created, all requests fall back to bearer token. Otherwise
-        /// eligibility is delegated to <see cref="SessionProvider.IsRequestEligible"/>.
+        /// determined when this policy was created, all requests fall back to bearer token.
+        /// Otherwise only blob-level GET requests without a <c>comp</c> or <c>restype</c> query
+        /// parameter are eligible.
         /// </summary>
         /// <returns>
-        /// <see cref="AuthState.UseSessionToken"/> if the request is eligible for session-token
-        /// authentication; <see cref="AuthState.UseBearerToken"/> otherwise.
+        /// <see cref="AuthState.UseSessionToken"/> if a session should be requested from the
+        /// cache; <see cref="AuthState.UseBearerToken"/> otherwise.
         /// </returns>
         private AuthState AnalyzeRequest(HttpMessage message)
         {
@@ -144,16 +145,41 @@ namespace Azure.Storage.Blobs
                 return AuthState.UseBearerToken;
             }
 
-            return _sessionProvider.IsRequestEligible(message)
-                ? AuthState.UseSessionToken
-                : AuthState.UseBearerToken;
+            // Only GET requests are eligible for session tokens.
+            if (message.Request.Method != RequestMethod.Get)
+            {
+                return AuthState.UseBearerToken;
+            }
+
+            BlobUriBuilder uriBuilder = new BlobUriBuilder(message.Request.Uri.ToUri());
+
+            // Service-level or container-level request (no container or blob in path).
+            if (string.IsNullOrEmpty(uriBuilder.BlobContainerName) ||
+                string.IsNullOrEmpty(uriBuilder.BlobName))
+            {
+                return AuthState.UseBearerToken;
+            }
+
+            // Request with a "comp" or "restype" query parameter.
+            if (!string.IsNullOrEmpty(uriBuilder.Query))
+            {
+                UriQueryParamsCollection query = new UriQueryParamsCollection(uriBuilder.Query);
+                if (query.ContainsKey(Constants.UriQueryParameters.Comp) ||
+                    query.ContainsKey(Constants.UriQueryParameters.ResType))
+                {
+                    return AuthState.UseBearerToken;
+                }
+            }
+
+            return AuthState.UseSessionToken;
         }
 
         /// <summary>
         /// Acquires a session token from the cache, signs the request, and sends
-        /// it through the pipeline. If session acquisition fails with a service
-        /// error, returns <see cref="AuthState.UseBearerToken"/> so the caller can
-        /// re-issue the request via the bearer token policy.
+        /// it through the pipeline. If the cache signals fallback to bearer (session
+        /// acquisition is in a fallback cooldown), returns
+        /// <see cref="AuthState.UseBearerToken"/> so the caller can issue the request
+        /// via the bearer token policy.
         /// </summary>
         /// <returns>
         /// A tuple containing the resulting <see cref="AuthState"/> and, when the
@@ -161,12 +187,14 @@ namespace Azure.Storage.Blobs
         /// session token that was used to sign the request.
         /// The token is default when the state is <see cref="AuthState.UseBearerToken"/>.
         /// </returns>
-        private async ValueTask<(AuthState State, SessionProvider.SessionTokenInfo SentWith)> TryAcquireSignAndSendAsync(
+        private async ValueTask<(AuthState State, SessionCache.SessionTokenInfo SentWith)> TryAcquireSignAndSendAsync(
             HttpMessage message,
             ReadOnlyMemory<HttpPipelinePolicy> pipeline,
             bool async)
         {
-            SessionProvider.SessionTokenInfo sessionInfo = await _sessionProvider.GetSessionAsync(message, async).ConfigureAwait(false);
+            SessionCache.SessionTokenInfo sessionInfo = await _sessionCache
+                .GetSessionAsync(CreateSessionContext(message), async, message.CancellationToken)
+                .ConfigureAwait(false);
             if (sessionInfo.IsFallbackToBearer)
             {
                 return (AuthState.UseBearerToken, default);
@@ -194,7 +222,7 @@ namespace Azure.Storage.Blobs
         /// <see cref="AuthState.SentWithSession"/> to return the response as-is;
         /// <see cref="AuthState.UseBearerToken"/> to fall back to bearer auth.
         /// </returns>
-        private AuthState HandleSessionResponse(HttpMessage message, SessionProvider.SessionTokenInfo sentWith)
+        private AuthState HandleSessionResponse(HttpMessage message, SessionCache.SessionTokenInfo sentWith)
         {
             int statusCode = message.Response.Status;
 
@@ -210,7 +238,7 @@ namespace Azure.Storage.Blobs
 
                 // Only clear the cache if it still holds the token we just used.
                 // The next request will re-acquire a fresh session.
-                _sessionProvider.InvalidateSession(message, sentWith);
+                _sessionCache.InvalidateSession(CreateSessionContext(message), sentWith);
 
                 // Signal to fall back to bearer token for this request.
                 return AuthState.UseBearerToken;
@@ -220,11 +248,18 @@ namespace Azure.Storage.Blobs
         }
 
         /// <summary>
+        /// Builds the <see cref="SessionContext"/> describing the resource targeted by
+        /// <paramref name="message"/>.
+        /// </summary>
+        private static SessionContext CreateSessionContext(HttpMessage message)
+            => new SessionContext { Uri = message.Request.Uri.ToUri() };
+
+        /// <summary>
         /// Signs the request using the same Shared Key protocol as
         /// <see cref="StorageSharedKeyPipelinePolicy"/>, then sets the
         /// Authorization header with the Session scheme.
         /// </summary>
-        private void SignRequestAndSetAuthHeader(HttpMessage message, SessionProvider.SessionTokenInfo sessionInfo)
+        private void SignRequestAndSetAuthHeader(HttpMessage message, SessionCache.SessionTokenInfo sessionInfo)
         {
             var credential = new StorageSharedKeyCredential(_accountName, sessionInfo.SessionKey);
             var sharedKeyPolicy = new StorageSharedKeyPipelinePolicy(credential);

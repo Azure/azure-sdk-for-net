@@ -400,12 +400,12 @@ namespace Azure.Storage.Blobs.Specialized
             // Token-credential path
             if (tokenCredential != null)
             {
-                SessionProvider sessionProvider = options.SessionOptions?.SessionProvider
-                    ?? new ContainerSessionProvider(blobUri, tokenCredential, options);
+                SessionCache sessionCache = options.SessionOptions?.SessionCache
+                    ?? new TokenCredentialSessionCache(blobUri, tokenCredential, options);
                 authentication = new SessionAuthenticationPolicy(
                     endpoint: blobUri,
                     fallbackAuthPolicy: authentication,
-                    sessionProvider: sessionProvider,
+                    sessionCache: sessionCache,
                     sessionOptions: options.SessionOptions);
             }
 

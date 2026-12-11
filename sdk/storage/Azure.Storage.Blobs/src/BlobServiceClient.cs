@@ -373,12 +373,12 @@ namespace Azure.Storage.Blobs
 
             if (tokenCredential != null)
             {
-                SessionProvider sessionProvider = options.SessionOptions?.SessionProvider
-                    ?? new ContainerSessionProvider(serviceUri, tokenCredential, options);
+                SessionCache sessionCache = options.SessionOptions?.SessionCache
+                    ?? new TokenCredentialSessionCache(serviceUri, tokenCredential, options);
                 authentication = new SessionAuthenticationPolicy(
                     endpoint: serviceUri,
                     fallbackAuthPolicy: authentication,
-                    sessionProvider: sessionProvider,
+                    sessionCache: sessionCache,
                     sessionOptions: options.SessionOptions);
             }
 
@@ -585,31 +585,31 @@ namespace Azure.Storage.Blobs
         protected static HttpPipelinePolicy CreateSessionAuthenticationPolicy(
             Uri endpoint,
             HttpPipelinePolicy fallbackAuthPolicy,
-            SessionProvider sessionProvider,
+            SessionCache sessionCache,
             SessionOptions sessionOptions)
         {
             return new SessionAuthenticationPolicy(
                 endpoint,
                 fallbackAuthPolicy,
-                sessionProvider,
+                sessionCache,
                 sessionOptions);
         }
 
         /// <summary>
-        /// Creates a <see cref="SessionProvider"/> that mints sessions over the supplied
+        /// Creates a <see cref="SessionCache"/> that acquires sessions over the supplied
         /// pipeline, so policies, transport, and retry settings configured by the caller
         /// apply to Create Session requests.
         /// </summary>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        protected static SessionProvider CreateContainerSessionProvider(
+        protected static SessionCache CreateTokenCredentialSessionCache(
             Uri endpoint,
             BlobClientOptions options,
             HttpPipelinePolicy authentication,
             HttpPipeline pipeline,
             TokenCredential tokenCredential)
         {
-            Uri serviceUri = ContainerSessionProvider.GetServiceEndpoint(endpoint);
-            return new ContainerSessionProvider(
+            Uri serviceUri = TokenCredentialSessionCache.GetServiceEndpoint(endpoint);
+            return new TokenCredentialSessionCache(
                 () => CreateClient(
                     serviceUri,
                     options,
