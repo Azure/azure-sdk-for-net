@@ -16,11 +16,14 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
         /// <summary> Initializes a new instance of <see cref="UnknownRuntimeBindingProperties"/>. </summary>
         /// <param name="provisioningState"> The provisioning state of the runtime binding. </param>
         /// <param name="providerResourceId"> The provider resource created or referenced by the binding. </param>
+        /// <param name="state"> Runtime readiness, independent of the most recent write operation. </param>
+        /// <param name="ownership"> The ownership of the provider resource. </param>
+        /// <param name="message"> Actionable detail when the binding is not ready. </param>
         /// <param name="provisioningMode"> Indicates whether Workload Manager owns or references the runtime. </param>
         /// <param name="identityProfile"> The runtime identity configuration for a managed runtime. </param>
         /// <param name="networkProfile"> The runtime network configuration for a managed runtime. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownRuntimeBindingProperties(WorkloadManagerProvisioningState? provisioningState, ResourceIdentifier providerResourceId, RuntimeBindingProvisioningMode provisioningMode, RuntimeIdentityProfile identityProfile, RuntimeNetworkProfile networkProfile, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(provisioningState, providerResourceId, provisioningMode != default ? provisioningMode : "unknown", identityProfile, networkProfile, additionalBinaryDataProperties)
+        internal UnknownRuntimeBindingProperties(WorkloadManagerProvisioningState? provisioningState, ResourceIdentifier providerResourceId, RuntimeState? state, RuntimeOwnership? ownership, string message, RuntimeBindingProvisioningMode provisioningMode, RuntimeIdentityProfile identityProfile, RuntimeNetworkProfile networkProfile, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(provisioningState, providerResourceId, state, ownership, message, provisioningMode != default ? provisioningMode : "unknown", identityProfile, networkProfile, additionalBinaryDataProperties)
         {
         }
     }

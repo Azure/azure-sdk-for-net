@@ -11,7 +11,7 @@ Azure.AI.AgentServer.Invocations is a .NET library for building ASP.NET Core ser
 Install the library for .NET with [NuGet](https://www.nuget.org/):
 
 ```dotnetcli
-dotnet add package Azure.AI.AgentServer.Invocations --prerelease
+dotnet add package Azure.AI.AgentServer.Invocations
 ```
 
 ### Prerequisites
@@ -81,8 +81,6 @@ When you need to add services, configure middleware, or compose multiple protoco
 - [Tier 1 hosting customization](https://github.com/Azure/azure-sdk-for-net/tree/main/sdk/agentserver/Azure.AI.AgentServer.Invocations/samples/Sample5_Tier1HostingCustomize.md)
 - [Tier 2 builder](https://github.com/Azure/azure-sdk-for-net/tree/main/sdk/agentserver/Azure.AI.AgentServer.Invocations/samples/Sample6_Tier2HostingBuilder.md)
 - [Tier 3 self-hosting](https://github.com/Azure/azure-sdk-for-net/tree/main/sdk/agentserver/Azure.AI.AgentServer.Invocations/samples/Sample7_Tier3SelfHosting.md)
-
-`InvocationsServerOptions` can be configured via the `AddInvocationsServer(options => { ... })` delegate on any tier. See the [Tier 3 self-hosting](https://github.com/Azure/azure-sdk-for-net/tree/main/sdk/agentserver/Azure.AI.AgentServer.Invocations/samples/Sample7_Tier3SelfHosting.md) sample for a complete example.
 
 ### Handler lifetime
 
@@ -180,7 +178,7 @@ CE-declaring agent version. Local library tests do not establish deployment read
 
 Caller interruptions use `user.barge_in`, `VoiceUserBargeInEvent`, and `OnUserBargeInAsync`. Voice Live senders must use the same event contract. Generic raw WebSocket handlers and application-owned cancellation/history are unchanged.
 
-The typed Voice relay is experimental and may change or be removed. To use any of its APIs, suppress the `AAAS001` warning:
+The typed Voice relay is experimental and may change or be removed. Its `AAAS001` diagnostic is a compile-time error unless suppressed:
 
 ```C#
 #pragma warning disable AAAS001
@@ -195,7 +193,7 @@ public class VoiceEchoHandler : VoiceHandler
         CancellationToken cancellationToken) => start.ProtocolVersion == "1.0"
             ? session.SendAsync(new VoiceSessionReadyMessage(), cancellationToken)
             : session.SendAsync(
-                new VoiceSessionRejectedMessage("protocol_mismatch", retriable: false),
+                new VoiceSessionRejectedMessage("protocol_mismatch", isRetriable: false),
                 cancellationToken);
 
     protected override async Task OnUserMessageAsync(

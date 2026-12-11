@@ -296,7 +296,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SampleData, SampleDataResource>(new SampleDataAsyncCollectionResultOfT(_sampleDatasRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "SampleDataCollection.GetAll"), data => new SampleDataResource(Client, data));
+            return new AsyncPageableWrapper<SampleData, SampleDataResource>(new SampleDatas.GetAllAsyncCollectionResultOfT(_sampleDatasRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "SampleDataCollection.GetAll"), data => new SampleDataResource(Client, data));
         }
 
         /// <summary>
@@ -324,7 +324,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SampleData, SampleDataResource>(new SampleDataCollectionResultOfT(_sampleDatasRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "SampleDataCollection.GetAll"), data => new SampleDataResource(Client, data));
+            return new PageableWrapper<SampleData, SampleDataResource>(new SampleDatas.GetAllCollectionResultOfT(_sampleDatasRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "SampleDataCollection.GetAll"), data => new SampleDataResource(Client, data));
         }
 
         /// <summary>

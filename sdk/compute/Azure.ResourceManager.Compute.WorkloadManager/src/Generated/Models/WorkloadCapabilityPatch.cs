@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.ResourceManager.Compute.WorkloadManager;
 
 namespace Azure.ResourceManager.Compute.WorkloadManager.Models
 {
@@ -20,41 +19,18 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
         /// <summary> Initializes a new instance of <see cref="WorkloadCapabilityPatch"/>. </summary>
         public WorkloadCapabilityPatch()
         {
-            Tags = new ChangeTrackingDictionary<string, string>();
         }
 
         /// <summary> Initializes a new instance of <see cref="WorkloadCapabilityPatch"/>. </summary>
-        /// <param name="tags"> Resource tags. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal WorkloadCapabilityPatch(IDictionary<string, string> tags, CapabilityUpdateProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal WorkloadCapabilityPatch(CapabilityUpdateProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            Tags = tags;
             Properties = properties;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Resource tags. </summary>
-        public IDictionary<string, string> Tags { get; }
-
         /// <summary> The resource-specific properties for this resource. </summary>
-        internal CapabilityUpdateProperties Properties { get; set; }
-
-        /// <summary> The version selection policy for the capability. </summary>
-        public WorkloadCapabilityVersionPolicy? CapabilityUpdateVersionPolicy
-        {
-            get
-            {
-                return Properties is null ? default : Properties.VersionPolicy;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new CapabilityUpdateProperties();
-                }
-                Properties.VersionPolicy = value;
-            }
-        }
+        public CapabilityUpdateProperties Properties { get; set; }
     }
 }

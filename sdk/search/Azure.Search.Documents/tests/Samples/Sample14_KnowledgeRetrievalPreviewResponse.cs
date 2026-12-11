@@ -9,6 +9,8 @@ using System.Threading;
 using System.Threading.Tasks;
 using Azure.Core.TestFramework;
 #region Snippet:Azure_Search_Tests_Samples_Sample14_RetrievePreview_Namespaces
+using Azure.Identity;
+using Azure.Core;
 using Azure.Search.Documents.Indexes;
 using Azure.Search.Documents.Indexes.Models;
 using Azure.Search.Documents.KnowledgeBases;
@@ -18,7 +20,7 @@ using NUnit.Framework;
 
 namespace Azure.Search.Documents.Tests.Samples
 {
-    [ServiceVersion(Min = SearchClientOptions.ServiceVersion.V2026_08_01_Preview)]
+    [ServiceVersion(Min = SearchClientOptions.ServiceVersion.V2026_11_01_Preview)]
     public partial class KnowledgeRetrievalPreviewResponse : SearchTestBase
     {
         public KnowledgeRetrievalPreviewResponse(bool async, SearchClientOptions.ServiceVersion serviceVersion)
@@ -27,20 +29,20 @@ namespace Azure.Search.Documents.Tests.Samples
         }
 
         [Test]
-        [PlaybackOnly("Running it in the playback mode, eliminating the need for pipelines to create OpenAI resources.")]
         public async Task RetrieveWithPreviewResponseFeatures()
         {
             await using SearchResources resources = await SearchResources.CreateWithKnowledgeBaseAsync(this);
 
             Environment.SetEnvironmentVariable("SEARCH_ENDPOINT", resources.Endpoint.ToString());
-            Environment.SetEnvironmentVariable("SEARCH_API_KEY", resources.PrimaryApiKey);
             Environment.SetEnvironmentVariable("KNOWLEDGE_BASE_NAME", resources.KnowledgeBaseName);
 
             #region Snippet:Azure_Search_Tests_Samples_Sample14_RetrievePreview_WithActivity
-            // Get the service endpoint and API key from the environment
+            // Get the service endpoint and authenticate with Microsoft Entra ID
             Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
-            AzureKeyCredential credential = new AzureKeyCredential(
-                Environment.GetEnvironmentVariable("SEARCH_API_KEY"));
+            TokenCredential credential = new DefaultAzureCredential();
+#if !SNIPPET
+            credential = TestEnvironment.Credential;
+#endif
             string knowledgeBaseName = Environment.GetEnvironmentVariable("KNOWLEDGE_BASE_NAME");
 
             // Create a KnowledgeBaseRetrievalClient
@@ -84,7 +86,12 @@ namespace Azure.Search.Documents.Tests.Samples
             {
                 Console.WriteLine($"Activity ID: {activity.Id}, Elapsed: {activity.ElapsedMs}ms");
 
-                if (activity is KnowledgeBaseModelQueryPlanningActivityRecord queryPlanning)
+                if (activity is KnowledgeBaseSearchIndexActivityRecord searchIndex)
+                {
+                    Console.WriteLine($"  Knowledge source: {searchIndex.KnowledgeSourceName}");
+                    Console.WriteLine($"  Relevant documents: {searchIndex.Count}");
+                }
+                else if (activity is KnowledgeBaseModelQueryPlanningActivityRecord queryPlanning)
                 {
                     Console.WriteLine($"  Query Planning - Model: {queryPlanning.Model?.ModelName}");
                     Console.WriteLine($"  Input tokens: {queryPlanning.InputTokens}, Output tokens: {queryPlanning.OutputTokens}");
@@ -124,24 +131,29 @@ namespace Azure.Search.Documents.Tests.Samples
             #endregion Snippet:Azure_Search_Tests_Samples_Sample14_RetrievePreview_WithActivity
 
             Assert.IsNotNull(retrievalResponse);
-            Assert.IsNotNull(retrievalResponse.Response);
+            Assert.That(retrievalResponse.Response.SelectMany(message => message.Content)
+                .OfType<KnowledgeBaseMessageTextContent>().Select(content => content.Text), Has.Some.Not.Empty);
+            Assert.That(retrievalResponse.Activity, Is.Not.Empty);
+            Assert.That(retrievalResponse.Activity.OfType<KnowledgeBaseSearchIndexActivityRecord>(), Is.Not.Empty);
         }
 
         [Test]
-        [PlaybackOnly("Running it in the playback mode, eliminating the need for pipelines to create OpenAI resources.")]
         public async Task RetrieveWithExtractiveDataMode()
         {
             await using SearchResources resources = await SearchResources.CreateWithKnowledgeBaseAsync(this);
 
             Environment.SetEnvironmentVariable("SEARCH_ENDPOINT", resources.Endpoint.ToString());
-            Environment.SetEnvironmentVariable("SEARCH_API_KEY", resources.PrimaryApiKey);
             Environment.SetEnvironmentVariable("KNOWLEDGE_BASE_NAME", resources.KnowledgeBaseName);
+            Environment.SetEnvironmentVariable("KNOWLEDGE_SOURCE_NAME", resources.KnowledgeSourceName);
 
             #region Snippet:Azure_Search_Tests_Samples_Sample14_RetrievePreview_ExtractiveData
             Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
-            AzureKeyCredential credential = new AzureKeyCredential(
-                Environment.GetEnvironmentVariable("SEARCH_API_KEY"));
+            TokenCredential credential = new DefaultAzureCredential();
+#if !SNIPPET
+            credential = TestEnvironment.Credential;
+#endif
             string knowledgeBaseName = Environment.GetEnvironmentVariable("KNOWLEDGE_BASE_NAME");
+            string knowledgeSourceName = Environment.GetEnvironmentVariable("KNOWLEDGE_SOURCE_NAME");
 
             KnowledgeBaseRetrievalClient retrievalClient = new KnowledgeBaseRetrievalClient(
                 endpoint, knowledgeBaseName, credential);
@@ -158,6 +170,11 @@ namespace Azure.Search.Documents.Tests.Samples
                 OutputMode = KnowledgeRetrievalOutputMode.ExtractiveData
             };
             request.Intents.Add(new KnowledgeRetrievalSemanticIntent("Find budget hotels"));
+            request.KnowledgeSourceParams.Add(new SearchIndexKnowledgeSourceParams(knowledgeSourceName)
+            {
+                IncludeReferences = true,
+                IncludeReferenceSourceData = true
+            });
 
             Response<KnowledgeBaseRetrievalResponse> response = await retrievalClient.RetrieveAsync(request);
             KnowledgeBaseRetrievalResponse retrievalResponse = response.Value;
@@ -186,16 +203,16 @@ namespace Azure.Search.Documents.Tests.Samples
             #endregion Snippet:Azure_Search_Tests_Samples_Sample14_RetrievePreview_ExtractiveData
 
             Assert.IsNotNull(retrievalResponse);
+            Assert.That(retrievalResponse.References.Count, Is.InRange(1, 3));
+            Assert.That(retrievalResponse.References.Select(reference => reference.SourceData.Count), Has.Some.GreaterThan(0));
         }
 
         [Test]
-        [PlaybackOnly("Running it in the playback mode, eliminating the need for pipelines to create OpenAI resources.")]
         public async Task OverridePerSourceRetrievalBehavior()
         {
             await using SearchResources resources = await SearchResources.CreateWithKnowledgeBaseAsync(this);
 
             Environment.SetEnvironmentVariable("SEARCH_ENDPOINT", resources.Endpoint.ToString());
-            Environment.SetEnvironmentVariable("SEARCH_API_KEY", resources.PrimaryApiKey);
             Environment.SetEnvironmentVariable("KNOWLEDGE_BASE_NAME", resources.KnowledgeBaseName);
             Environment.SetEnvironmentVariable("KNOWLEDGE_SOURCE_NAME", resources.KnowledgeSourceName);
             Environment.SetEnvironmentVariable("SEARCH_INDEX", resources.IndexName);
@@ -206,8 +223,10 @@ namespace Azure.Search.Documents.Tests.Samples
             {
                 #region Snippet:Azure_Search_Tests_Samples_Sample14_RetrievePreview_SourceOverrides
                 Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
-                AzureKeyCredential credential = new AzureKeyCredential(
-                    Environment.GetEnvironmentVariable("SEARCH_API_KEY"));
+                TokenCredential credential = new DefaultAzureCredential();
+#if !SNIPPET
+                credential = TestEnvironment.Credential;
+#endif
                 string knowledgeBaseName = Environment.GetEnvironmentVariable("KNOWLEDGE_BASE_NAME");
                 string knowledgeSourceName = Environment.GetEnvironmentVariable("KNOWLEDGE_SOURCE_NAME");
                 string indexName = Environment.GetEnvironmentVariable("SEARCH_INDEX");
@@ -355,13 +374,14 @@ namespace Azure.Search.Documents.Tests.Samples
         public async Task ReadSearchOwnedCitationUrls()
         {
             Environment.SetEnvironmentVariable("SEARCH_ENDPOINT", "https://fake-search.search.windows.net");
-            Environment.SetEnvironmentVariable("SEARCH_API_KEY", "fake-api-key");
             Environment.SetEnvironmentVariable("KNOWLEDGE_BASE_NAME", "fake-knowledge-base");
 
             #region Snippet:Azure_Search_Tests_Samples_Sample14_RetrievePreview_CitationUrls
             Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
-            AzureKeyCredential credential = new AzureKeyCredential(
-                Environment.GetEnvironmentVariable("SEARCH_API_KEY"));
+            TokenCredential credential = new DefaultAzureCredential();
+#if !SNIPPET
+            credential = TestEnvironment.Credential;
+#endif
             string knowledgeBaseName = Environment.GetEnvironmentVariable("KNOWLEDGE_BASE_NAME");
 
             KnowledgeBaseRetrievalClient retrievalClient = new KnowledgeBaseRetrievalClient(

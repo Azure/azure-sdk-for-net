@@ -437,7 +437,7 @@ namespace Azure.ResourceManager.EventGrid
             {
                 CancellationToken = cancellationToken
             };
-            return new DeliveryAttributeMappingAsync0CollectionResultOfT(_eventSubscriptionsRestClient, Id.Parent.ToString(), Id.Name, context, "EventSubscriptionResource.GetDeliveryAttributes");
+            return new EventSubscriptions.GetDeliveryAttributesAsyncCollectionResultOfT(_eventSubscriptionsRestClient, Id.Parent.ToString(), Id.Name, context, "EventSubscriptionResource.GetDeliveryAttributes");
         }
 
         /// <summary>
@@ -469,7 +469,7 @@ namespace Azure.ResourceManager.EventGrid
             {
                 CancellationToken = cancellationToken
             };
-            return new DeliveryAttributeMapping0CollectionResultOfT(_eventSubscriptionsRestClient, Id.Parent.ToString(), Id.Name, context, "EventSubscriptionResource.GetDeliveryAttributes");
+            return new EventSubscriptions.GetDeliveryAttributesCollectionResultOfT(_eventSubscriptionsRestClient, Id.Parent.ToString(), Id.Name, context, "EventSubscriptionResource.GetDeliveryAttributes");
         }
 
         /// <summary>

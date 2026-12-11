@@ -29,6 +29,8 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
         private NetworkInterfaces _networkInterfacesRestClient;
         private ClientDiagnostics _networkSecurityGroupsClientDiagnostics;
         private NetworkSecurityGroups _networkSecurityGroupsRestClient;
+        private ClientDiagnostics _snapshotsClientDiagnostics;
+        private Snapshots _snapshotsRestClient;
         private ClientDiagnostics _storageContainersClientDiagnostics;
         private StorageContainers _storageContainersRestClient;
         private ClientDiagnostics _virtualHardDisksClientDiagnostics;
@@ -56,47 +58,51 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
 
         private ClientDiagnostics GalleryImagesClientDiagnostics => _galleryImagesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Hci.Vm.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private GalleryImages GalleryImagesRestClient => _galleryImagesRestClient ??= new GalleryImages(GalleryImagesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.AzureStackHCI/galleryImages", out string apiVersion) ? apiVersion : "2025-09-01-preview");
+        private GalleryImages GalleryImagesRestClient => _galleryImagesRestClient ??= new GalleryImages(GalleryImagesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.AzureStackHCI/galleryImages", out string apiVersion) ? apiVersion : "2026-07-01-preview");
 
         private ClientDiagnostics LogicalNetworksClientDiagnostics => _logicalNetworksClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Hci.Vm.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private LogicalNetworks LogicalNetworksRestClient => _logicalNetworksRestClient ??= new LogicalNetworks(LogicalNetworksClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.AzureStackHCI/logicalNetworks", out string apiVersion0) ? apiVersion0 : "2025-09-01-preview");
+        private LogicalNetworks LogicalNetworksRestClient => _logicalNetworksRestClient ??= new LogicalNetworks(LogicalNetworksClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.AzureStackHCI/logicalNetworks", out string apiVersion0) ? apiVersion0 : "2026-07-01-preview");
 
         private ClientDiagnostics MarketplaceGalleryImagesClientDiagnostics => _marketplaceGalleryImagesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Hci.Vm.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private MarketplaceGalleryImages MarketplaceGalleryImagesRestClient => _marketplaceGalleryImagesRestClient ??= new MarketplaceGalleryImages(MarketplaceGalleryImagesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.AzureStackHCI/marketplaceGalleryImages", out string apiVersion1) ? apiVersion1 : "2025-09-01-preview");
+        private MarketplaceGalleryImages MarketplaceGalleryImagesRestClient => _marketplaceGalleryImagesRestClient ??= new MarketplaceGalleryImages(MarketplaceGalleryImagesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.AzureStackHCI/marketplaceGalleryImages", out string apiVersion1) ? apiVersion1 : "2026-07-01-preview");
 
         private ClientDiagnostics NetworkInterfacesClientDiagnostics => _networkInterfacesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Hci.Vm.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private NetworkInterfaces NetworkInterfacesRestClient => _networkInterfacesRestClient ??= new NetworkInterfaces(NetworkInterfacesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.AzureStackHCI/networkInterfaces", out string apiVersion2) ? apiVersion2 : "2025-09-01-preview");
+        private NetworkInterfaces NetworkInterfacesRestClient => _networkInterfacesRestClient ??= new NetworkInterfaces(NetworkInterfacesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.AzureStackHCI/networkInterfaces", out string apiVersion2) ? apiVersion2 : "2026-07-01-preview");
 
         private ClientDiagnostics NetworkSecurityGroupsClientDiagnostics => _networkSecurityGroupsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Hci.Vm.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private NetworkSecurityGroups NetworkSecurityGroupsRestClient => _networkSecurityGroupsRestClient ??= new NetworkSecurityGroups(NetworkSecurityGroupsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.AzureStackHCI/networkSecurityGroups", out string apiVersion3) ? apiVersion3 : "2025-09-01-preview");
+        private NetworkSecurityGroups NetworkSecurityGroupsRestClient => _networkSecurityGroupsRestClient ??= new NetworkSecurityGroups(NetworkSecurityGroupsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.AzureStackHCI/networkSecurityGroups", out string apiVersion3) ? apiVersion3 : "2026-07-01-preview");
+
+        private ClientDiagnostics SnapshotsClientDiagnostics => _snapshotsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Hci.Vm.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
+
+        private Snapshots SnapshotsRestClient => _snapshotsRestClient ??= new Snapshots(SnapshotsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.AzureStackHCI/snapshots", out string apiVersion4) ? apiVersion4 : "2026-07-01-preview");
 
         private ClientDiagnostics StorageContainersClientDiagnostics => _storageContainersClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Hci.Vm.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private StorageContainers StorageContainersRestClient => _storageContainersRestClient ??= new StorageContainers(StorageContainersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.AzureStackHCI/storageContainers", out string apiVersion4) ? apiVersion4 : "2025-09-01-preview");
+        private StorageContainers StorageContainersRestClient => _storageContainersRestClient ??= new StorageContainers(StorageContainersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.AzureStackHCI/storageContainers", out string apiVersion5) ? apiVersion5 : "2026-07-01-preview");
 
         private ClientDiagnostics VirtualHardDisksClientDiagnostics => _virtualHardDisksClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Hci.Vm.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private VirtualHardDisks VirtualHardDisksRestClient => _virtualHardDisksRestClient ??= new VirtualHardDisks(VirtualHardDisksClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.AzureStackHCI/virtualHardDisks", out string apiVersion5) ? apiVersion5 : "2025-09-01-preview");
+        private VirtualHardDisks VirtualHardDisksRestClient => _virtualHardDisksRestClient ??= new VirtualHardDisks(VirtualHardDisksClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.AzureStackHCI/virtualHardDisks", out string apiVersion6) ? apiVersion6 : "2026-07-01-preview");
 
         private ClientDiagnostics VirtualNetworksClientDiagnostics => _virtualNetworksClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Hci.Vm.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private VirtualNetworks VirtualNetworksRestClient => _virtualNetworksRestClient ??= new VirtualNetworks(VirtualNetworksClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.AzureStackHCI/virtualNetworks", out string apiVersion6) ? apiVersion6 : "2025-09-01-preview");
+        private VirtualNetworks VirtualNetworksRestClient => _virtualNetworksRestClient ??= new VirtualNetworks(VirtualNetworksClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.AzureStackHCI/virtualNetworks", out string apiVersion7) ? apiVersion7 : "2026-07-01-preview");
 
         private ClientDiagnostics PublicIPAddressesClientDiagnostics => _publicIPAddressesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Hci.Vm.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private PublicIPAddresses PublicIPAddressesRestClient => _publicIPAddressesRestClient ??= new PublicIPAddresses(PublicIPAddressesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.AzureStackHCI/publicIPAddresses", out string apiVersion7) ? apiVersion7 : "2025-09-01-preview");
+        private PublicIPAddresses PublicIPAddressesRestClient => _publicIPAddressesRestClient ??= new PublicIPAddresses(PublicIPAddressesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.AzureStackHCI/publicIPAddresses", out string apiVersion8) ? apiVersion8 : "2026-07-01-preview");
 
         private ClientDiagnostics NatGatewaysClientDiagnostics => _natGatewaysClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Hci.Vm.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private NatGateways NatGatewaysRestClient => _natGatewaysRestClient ??= new NatGateways(NatGatewaysClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.AzureStackHCI/natGateways", out string apiVersion8) ? apiVersion8 : "2025-09-01-preview");
+        private NatGateways NatGatewaysRestClient => _natGatewaysRestClient ??= new NatGateways(NatGatewaysClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.AzureStackHCI/natGateways", out string apiVersion9) ? apiVersion9 : "2026-07-01-preview");
 
         private ClientDiagnostics LoadBalancersClientDiagnostics => _loadBalancersClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Hci.Vm.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private LoadBalancers LoadBalancersRestClient => _loadBalancersRestClient ??= new LoadBalancers(LoadBalancersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.AzureStackHCI/loadBalancers", out string apiVersion9) ? apiVersion9 : "2025-09-01-preview");
+        private LoadBalancers LoadBalancersRestClient => _loadBalancersRestClient ??= new LoadBalancers(LoadBalancersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.AzureStackHCI/loadBalancers", out string apiVersion10) ? apiVersion10 : "2026-07-01-preview");
 
         /// <summary>
         /// Lists all of the gallery images in the specified subscription. Use the nextLink property in the response to get the next page of gallery images.
@@ -111,7 +117,7 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-09-01-preview. </description>
+        /// <description> 2026-07-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -123,7 +129,7 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HciVmGalleryImageData, HciVmGalleryImageResource>(new HciVmGalleryImageDataAsync0CollectionResultOfT(GalleryImagesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmGalleryImages"), data => new HciVmGalleryImageResource(Client, data));
+            return new AsyncPageableWrapper<HciVmGalleryImageData, HciVmGalleryImageResource>(new GalleryImages.GetAllAsyncCollectionResultOfT(GalleryImagesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmGalleryImages"), data => new HciVmGalleryImageResource(Client, data));
         }
 
         /// <summary>
@@ -139,7 +145,7 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-09-01-preview. </description>
+        /// <description> 2026-07-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -151,7 +157,7 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HciVmGalleryImageData, HciVmGalleryImageResource>(new HciVmGalleryImageData0CollectionResultOfT(GalleryImagesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmGalleryImages"), data => new HciVmGalleryImageResource(Client, data));
+            return new PageableWrapper<HciVmGalleryImageData, HciVmGalleryImageResource>(new GalleryImages.GetAllCollectionResultOfT(GalleryImagesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmGalleryImages"), data => new HciVmGalleryImageResource(Client, data));
         }
 
         /// <summary>
@@ -167,7 +173,7 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-09-01-preview. </description>
+        /// <description> 2026-07-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -179,7 +185,7 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HciVmLogicalNetworkData, HciVmLogicalNetworkResource>(new HciVmLogicalNetworkDataAsync0CollectionResultOfT(LogicalNetworksRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmLogicalNetworks"), data => new HciVmLogicalNetworkResource(Client, data));
+            return new AsyncPageableWrapper<HciVmLogicalNetworkData, HciVmLogicalNetworkResource>(new LogicalNetworks.GetAllAsyncCollectionResultOfT(LogicalNetworksRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmLogicalNetworks"), data => new HciVmLogicalNetworkResource(Client, data));
         }
 
         /// <summary>
@@ -195,7 +201,7 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-09-01-preview. </description>
+        /// <description> 2026-07-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -207,7 +213,7 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HciVmLogicalNetworkData, HciVmLogicalNetworkResource>(new HciVmLogicalNetworkData0CollectionResultOfT(LogicalNetworksRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmLogicalNetworks"), data => new HciVmLogicalNetworkResource(Client, data));
+            return new PageableWrapper<HciVmLogicalNetworkData, HciVmLogicalNetworkResource>(new LogicalNetworks.GetAllCollectionResultOfT(LogicalNetworksRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmLogicalNetworks"), data => new HciVmLogicalNetworkResource(Client, data));
         }
 
         /// <summary>
@@ -223,7 +229,7 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-09-01-preview. </description>
+        /// <description> 2026-07-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -235,7 +241,7 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HciVmMarketplaceGalleryImageData, HciVmMarketplaceGalleryImageResource>(new HciVmMarketplaceGalleryImageDataAsync0CollectionResultOfT(MarketplaceGalleryImagesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmMarketplaceGalleryImages"), data => new HciVmMarketplaceGalleryImageResource(Client, data));
+            return new AsyncPageableWrapper<HciVmMarketplaceGalleryImageData, HciVmMarketplaceGalleryImageResource>(new MarketplaceGalleryImages.GetAllAsyncCollectionResultOfT(MarketplaceGalleryImagesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmMarketplaceGalleryImages"), data => new HciVmMarketplaceGalleryImageResource(Client, data));
         }
 
         /// <summary>
@@ -251,7 +257,7 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-09-01-preview. </description>
+        /// <description> 2026-07-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -263,7 +269,7 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HciVmMarketplaceGalleryImageData, HciVmMarketplaceGalleryImageResource>(new HciVmMarketplaceGalleryImageData0CollectionResultOfT(MarketplaceGalleryImagesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmMarketplaceGalleryImages"), data => new HciVmMarketplaceGalleryImageResource(Client, data));
+            return new PageableWrapper<HciVmMarketplaceGalleryImageData, HciVmMarketplaceGalleryImageResource>(new MarketplaceGalleryImages.GetAllCollectionResultOfT(MarketplaceGalleryImagesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmMarketplaceGalleryImages"), data => new HciVmMarketplaceGalleryImageResource(Client, data));
         }
 
         /// <summary>
@@ -279,7 +285,7 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-09-01-preview. </description>
+        /// <description> 2026-07-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -291,7 +297,7 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HciVmNetworkInterfaceData, HciVmNetworkInterfaceResource>(new HciVmNetworkInterfaceDataAsync0CollectionResultOfT(NetworkInterfacesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmNetworkInterfaces"), data => new HciVmNetworkInterfaceResource(Client, data));
+            return new AsyncPageableWrapper<HciVmNetworkInterfaceData, HciVmNetworkInterfaceResource>(new NetworkInterfaces.GetAllAsyncCollectionResultOfT(NetworkInterfacesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmNetworkInterfaces"), data => new HciVmNetworkInterfaceResource(Client, data));
         }
 
         /// <summary>
@@ -307,7 +313,7 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-09-01-preview. </description>
+        /// <description> 2026-07-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -319,7 +325,7 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HciVmNetworkInterfaceData, HciVmNetworkInterfaceResource>(new HciVmNetworkInterfaceData0CollectionResultOfT(NetworkInterfacesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmNetworkInterfaces"), data => new HciVmNetworkInterfaceResource(Client, data));
+            return new PageableWrapper<HciVmNetworkInterfaceData, HciVmNetworkInterfaceResource>(new NetworkInterfaces.GetAllCollectionResultOfT(NetworkInterfacesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmNetworkInterfaces"), data => new HciVmNetworkInterfaceResource(Client, data));
         }
 
         /// <summary>
@@ -335,7 +341,7 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-09-01-preview. </description>
+        /// <description> 2026-07-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -347,7 +353,7 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HciVmNetworkSecurityGroupData, HciVmNetworkSecurityGroupResource>(new HciVmNetworkSecurityGroupDataAsync0CollectionResultOfT(NetworkSecurityGroupsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmNetworkSecurityGroups"), data => new HciVmNetworkSecurityGroupResource(Client, data));
+            return new AsyncPageableWrapper<HciVmNetworkSecurityGroupData, HciVmNetworkSecurityGroupResource>(new NetworkSecurityGroups.GetAllAsyncCollectionResultOfT(NetworkSecurityGroupsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmNetworkSecurityGroups"), data => new HciVmNetworkSecurityGroupResource(Client, data));
         }
 
         /// <summary>
@@ -363,7 +369,7 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-09-01-preview. </description>
+        /// <description> 2026-07-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -375,7 +381,63 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HciVmNetworkSecurityGroupData, HciVmNetworkSecurityGroupResource>(new HciVmNetworkSecurityGroupData0CollectionResultOfT(NetworkSecurityGroupsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmNetworkSecurityGroups"), data => new HciVmNetworkSecurityGroupResource(Client, data));
+            return new PageableWrapper<HciVmNetworkSecurityGroupData, HciVmNetworkSecurityGroupResource>(new NetworkSecurityGroups.GetAllCollectionResultOfT(NetworkSecurityGroupsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmNetworkSecurityGroups"), data => new HciVmNetworkSecurityGroupResource(Client, data));
+        }
+
+        /// <summary>
+        /// Lists all of the snapshots in the specified subscription. Use the nextLink property in the response to get the next page of snapshots.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.AzureStackHCI/snapshots. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> Snapshots_ListAll. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-07-01-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns> A collection of <see cref="HciVmSnapshotResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<HciVmSnapshotResource> GetHciVmSnapshotsAsync(CancellationToken cancellationToken = default)
+        {
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new AsyncPageableWrapper<HciVmSnapshotData, HciVmSnapshotResource>(new Snapshots.GetAllAsyncCollectionResultOfT(SnapshotsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmSnapshots"), data => new HciVmSnapshotResource(Client, data));
+        }
+
+        /// <summary>
+        /// Lists all of the snapshots in the specified subscription. Use the nextLink property in the response to get the next page of snapshots.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.AzureStackHCI/snapshots. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> Snapshots_ListAll. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-07-01-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns> A collection of <see cref="HciVmSnapshotResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<HciVmSnapshotResource> GetHciVmSnapshots(CancellationToken cancellationToken = default)
+        {
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new PageableWrapper<HciVmSnapshotData, HciVmSnapshotResource>(new Snapshots.GetAllCollectionResultOfT(SnapshotsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmSnapshots"), data => new HciVmSnapshotResource(Client, data));
         }
 
         /// <summary>
@@ -391,7 +453,7 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-09-01-preview. </description>
+        /// <description> 2026-07-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -403,7 +465,7 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HciVmStorageContainerData, HciVmStorageContainerResource>(new HciVmStorageContainerDataAsync0CollectionResultOfT(StorageContainersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmStorageContainers"), data => new HciVmStorageContainerResource(Client, data));
+            return new AsyncPageableWrapper<HciVmStorageContainerData, HciVmStorageContainerResource>(new StorageContainers.GetAllAsyncCollectionResultOfT(StorageContainersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmStorageContainers"), data => new HciVmStorageContainerResource(Client, data));
         }
 
         /// <summary>
@@ -419,7 +481,7 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-09-01-preview. </description>
+        /// <description> 2026-07-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -431,7 +493,7 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HciVmStorageContainerData, HciVmStorageContainerResource>(new HciVmStorageContainerData0CollectionResultOfT(StorageContainersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmStorageContainers"), data => new HciVmStorageContainerResource(Client, data));
+            return new PageableWrapper<HciVmStorageContainerData, HciVmStorageContainerResource>(new StorageContainers.GetAllCollectionResultOfT(StorageContainersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmStorageContainers"), data => new HciVmStorageContainerResource(Client, data));
         }
 
         /// <summary>
@@ -447,7 +509,7 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-09-01-preview. </description>
+        /// <description> 2026-07-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -459,7 +521,7 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HciVmVirtualHardDiskData, HciVmVirtualHardDiskResource>(new HciVmVirtualHardDiskDataAsync0CollectionResultOfT(VirtualHardDisksRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmVirtualHardDisks"), data => new HciVmVirtualHardDiskResource(Client, data));
+            return new AsyncPageableWrapper<HciVmVirtualHardDiskData, HciVmVirtualHardDiskResource>(new VirtualHardDisks.GetAllAsyncCollectionResultOfT(VirtualHardDisksRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmVirtualHardDisks"), data => new HciVmVirtualHardDiskResource(Client, data));
         }
 
         /// <summary>
@@ -475,7 +537,7 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-09-01-preview. </description>
+        /// <description> 2026-07-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -487,7 +549,7 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HciVmVirtualHardDiskData, HciVmVirtualHardDiskResource>(new HciVmVirtualHardDiskData0CollectionResultOfT(VirtualHardDisksRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmVirtualHardDisks"), data => new HciVmVirtualHardDiskResource(Client, data));
+            return new PageableWrapper<HciVmVirtualHardDiskData, HciVmVirtualHardDiskResource>(new VirtualHardDisks.GetAllCollectionResultOfT(VirtualHardDisksRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmVirtualHardDisks"), data => new HciVmVirtualHardDiskResource(Client, data));
         }
 
         /// <summary>
@@ -503,7 +565,7 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-09-01-preview. </description>
+        /// <description> 2026-07-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -515,7 +577,7 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HciVmVirtualNetworkData, HciVmVirtualNetworkResource>(new HciVmVirtualNetworkDataAsync0CollectionResultOfT(VirtualNetworksRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmVirtualNetworks"), data => new HciVmVirtualNetworkResource(Client, data));
+            return new AsyncPageableWrapper<HciVmVirtualNetworkData, HciVmVirtualNetworkResource>(new VirtualNetworks.GetAllAsyncCollectionResultOfT(VirtualNetworksRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmVirtualNetworks"), data => new HciVmVirtualNetworkResource(Client, data));
         }
 
         /// <summary>
@@ -531,7 +593,7 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-09-01-preview. </description>
+        /// <description> 2026-07-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -543,7 +605,7 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HciVmVirtualNetworkData, HciVmVirtualNetworkResource>(new HciVmVirtualNetworkData0CollectionResultOfT(VirtualNetworksRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmVirtualNetworks"), data => new HciVmVirtualNetworkResource(Client, data));
+            return new PageableWrapper<HciVmVirtualNetworkData, HciVmVirtualNetworkResource>(new VirtualNetworks.GetAllCollectionResultOfT(VirtualNetworksRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmVirtualNetworks"), data => new HciVmVirtualNetworkResource(Client, data));
         }
 
         /// <summary>
@@ -559,7 +621,7 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-09-01-preview. </description>
+        /// <description> 2026-07-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -571,7 +633,7 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HciVmPublicIPAddressData, HciVmPublicIPAddressResource>(new HciVmPublicIPAddressDataAsync0CollectionResultOfT(PublicIPAddressesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmPublicIPAddresses"), data => new HciVmPublicIPAddressResource(Client, data));
+            return new AsyncPageableWrapper<HciVmPublicIPAddressData, HciVmPublicIPAddressResource>(new PublicIPAddresses.GetAllAsyncCollectionResultOfT(PublicIPAddressesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmPublicIPAddresses"), data => new HciVmPublicIPAddressResource(Client, data));
         }
 
         /// <summary>
@@ -587,7 +649,7 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-09-01-preview. </description>
+        /// <description> 2026-07-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -599,7 +661,7 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HciVmPublicIPAddressData, HciVmPublicIPAddressResource>(new HciVmPublicIPAddressData0CollectionResultOfT(PublicIPAddressesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmPublicIPAddresses"), data => new HciVmPublicIPAddressResource(Client, data));
+            return new PageableWrapper<HciVmPublicIPAddressData, HciVmPublicIPAddressResource>(new PublicIPAddresses.GetAllCollectionResultOfT(PublicIPAddressesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmPublicIPAddresses"), data => new HciVmPublicIPAddressResource(Client, data));
         }
 
         /// <summary>
@@ -615,7 +677,7 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-09-01-preview. </description>
+        /// <description> 2026-07-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -627,7 +689,7 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HciVmNatGatewayData, HciVmNatGatewayResource>(new HciVmNatGatewayDataAsync0CollectionResultOfT(NatGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmNatGateways"), data => new HciVmNatGatewayResource(Client, data));
+            return new AsyncPageableWrapper<HciVmNatGatewayData, HciVmNatGatewayResource>(new NatGateways.GetAllAsyncCollectionResultOfT(NatGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmNatGateways"), data => new HciVmNatGatewayResource(Client, data));
         }
 
         /// <summary>
@@ -643,7 +705,7 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-09-01-preview. </description>
+        /// <description> 2026-07-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -655,7 +717,7 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HciVmNatGatewayData, HciVmNatGatewayResource>(new HciVmNatGatewayData0CollectionResultOfT(NatGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmNatGateways"), data => new HciVmNatGatewayResource(Client, data));
+            return new PageableWrapper<HciVmNatGatewayData, HciVmNatGatewayResource>(new NatGateways.GetAllCollectionResultOfT(NatGatewaysRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmNatGateways"), data => new HciVmNatGatewayResource(Client, data));
         }
 
         /// <summary>
@@ -671,7 +733,7 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-09-01-preview. </description>
+        /// <description> 2026-07-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -683,7 +745,7 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HciVmLoadBalancerData, HciVmLoadBalancerResource>(new HciVmLoadBalancerDataAsync0CollectionResultOfT(LoadBalancersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmLoadBalancers"), data => new HciVmLoadBalancerResource(Client, data));
+            return new AsyncPageableWrapper<HciVmLoadBalancerData, HciVmLoadBalancerResource>(new LoadBalancers.GetAllAsyncCollectionResultOfT(LoadBalancersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmLoadBalancers"), data => new HciVmLoadBalancerResource(Client, data));
         }
 
         /// <summary>
@@ -699,7 +761,7 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2025-09-01-preview. </description>
+        /// <description> 2026-07-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -711,7 +773,7 @@ namespace Azure.ResourceManager.Hci.Vm.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HciVmLoadBalancerData, HciVmLoadBalancerResource>(new HciVmLoadBalancerData0CollectionResultOfT(LoadBalancersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmLoadBalancers"), data => new HciVmLoadBalancerResource(Client, data));
+            return new PageableWrapper<HciVmLoadBalancerData, HciVmLoadBalancerResource>(new LoadBalancers.GetAllCollectionResultOfT(LoadBalancersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableHciVmSubscriptionResource.GetHciVmLoadBalancers"), data => new HciVmLoadBalancerResource(Client, data));
         }
     }
 }

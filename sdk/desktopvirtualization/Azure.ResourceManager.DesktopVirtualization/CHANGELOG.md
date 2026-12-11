@@ -1,14 +1,19 @@
 # Release History
 
-## 1.4.0-beta.2 (Unreleased)
+## 1.4.0-beta.2 (2026-12-10)
 
 ### Features Added
 
-### Breaking Changes
-
-### Bugs Fixed
+- Upgraded API version to `2026-09-01-preview`.
+- Added `ShouldPutShortcutOnDesktop` to `VirtualApplicationData` and `VirtualApplicationPatch` for configuring remote-application desktop shortcuts.
+- Added `DesktopVirtualizationDiffDiskPlacement.NvmeDisk` for NVMe ephemeral OS disk placement.
+- Added continuation-token support to `GetRegistrationTokens` and `GetSingleSessionHostRegistrationTokens`, including their asynchronous counterparts.
 
 ### Other Changes
+
+- Replaced the preview `DesktopVirtualizationDiffDiskPlacement.ResourceDisk` value with `TempDisk`, matching the service's updated wire value.
+- Changed the preview `vmPath` parameter on `SessionHostCollection.GetAll` and `GetAllAsync` from `string` to `ResourceIdentifier`.
+- Explicitly assigning `null` to `HostPoolPatch.Identity`, scaling schedule `CreateDelete`, or the capacity properties of `DesktopVirtualizationCreateDeleteProperties` now serializes JSON null instead of omitting the property. Unassigned properties remain omitted.
 
 ## 1.4.0-beta.1 (2026-04-09)
 

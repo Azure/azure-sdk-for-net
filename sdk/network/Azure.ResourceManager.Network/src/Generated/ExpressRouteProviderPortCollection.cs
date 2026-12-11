@@ -43,9 +43,9 @@ namespace Azure.ResourceManager.Network
         {
             TryGetApiVersion(ExpressRouteProviderPortResource.ResourceType, out string expressRouteProviderPortApiVersion);
             _expressRouteProviderPortsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Network", ExpressRouteProviderPortResource.ResourceType.Namespace, Diagnostics);
-            _expressRouteProviderPortsRestClient = new ExpressRouteProviderPorts(_expressRouteProviderPortsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, expressRouteProviderPortApiVersion ?? "2026-03-01");
+            _expressRouteProviderPortsRestClient = new ExpressRouteProviderPorts(_expressRouteProviderPortsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, expressRouteProviderPortApiVersion ?? "2026-05-01");
             _expressRouteProviderPortsLocationClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Network", ExpressRouteProviderPortResource.ResourceType.Namespace, Diagnostics);
-            _expressRouteProviderPortsLocationRestClient = new ExpressRouteProviderPortsLocation(_expressRouteProviderPortsLocationClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, expressRouteProviderPortApiVersion ?? "2026-03-01");
+            _expressRouteProviderPortsLocationRestClient = new ExpressRouteProviderPortsLocation(_expressRouteProviderPortsLocationClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, expressRouteProviderPortApiVersion ?? "2026-05-01");
             ValidateResourceId(id);
         }
 
@@ -72,7 +72,7 @@ namespace Azure.ResourceManager.Network
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-03-01. </description>
+        /// <description> 2026-05-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.Network
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-03-01. </description>
+        /// <description> 2026-05-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.Network
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-03-01. </description>
+        /// <description> 2026-05-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -183,7 +183,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ExpressRouteProviderPortData, ExpressRouteProviderPortResource>(new ExpressRouteProviderPortDataAsyncCollectionResultOfT(_expressRouteProviderPortsLocationRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "ExpressRouteProviderPortCollection.GetAll"), data => new ExpressRouteProviderPortResource(Client, data));
+            return new AsyncPageableWrapper<ExpressRouteProviderPortData, ExpressRouteProviderPortResource>(new ExpressRouteProviderPortsLocation.GetExpressRouteProviderPortsAsyncCollectionResultOfT(_expressRouteProviderPortsLocationRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "ExpressRouteProviderPortCollection.GetAll"), data => new ExpressRouteProviderPortResource(Client, data));
         }
 
         /// <summary>
@@ -199,7 +199,7 @@ namespace Azure.ResourceManager.Network
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-03-01. </description>
+        /// <description> 2026-05-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -212,7 +212,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ExpressRouteProviderPortData, ExpressRouteProviderPortResource>(new ExpressRouteProviderPortDataCollectionResultOfT(_expressRouteProviderPortsLocationRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "ExpressRouteProviderPortCollection.GetAll"), data => new ExpressRouteProviderPortResource(Client, data));
+            return new PageableWrapper<ExpressRouteProviderPortData, ExpressRouteProviderPortResource>(new ExpressRouteProviderPortsLocation.GetExpressRouteProviderPortsCollectionResultOfT(_expressRouteProviderPortsLocationRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "ExpressRouteProviderPortCollection.GetAll"), data => new ExpressRouteProviderPortResource(Client, data));
         }
 
         /// <summary>
@@ -228,7 +228,7 @@ namespace Azure.ResourceManager.Network
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-03-01. </description>
+        /// <description> 2026-05-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -285,7 +285,7 @@ namespace Azure.ResourceManager.Network
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-03-01. </description>
+        /// <description> 2026-05-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -342,7 +342,7 @@ namespace Azure.ResourceManager.Network
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-03-01. </description>
+        /// <description> 2026-05-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -403,7 +403,7 @@ namespace Azure.ResourceManager.Network
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-03-01. </description>
+        /// <description> 2026-05-01. </description>
         /// </item>
         /// </list>
         /// </summary>

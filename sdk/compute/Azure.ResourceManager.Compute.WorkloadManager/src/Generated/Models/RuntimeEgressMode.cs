@@ -15,6 +15,8 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
     public readonly partial struct RuntimeEgressMode : IEquatable<RuntimeEgressMode>
     {
         private readonly string _value;
+        /// <summary> Workload Manager supplies and manages the egress configuration. </summary>
+        private const string ServiceManagedValue = "ServiceManaged";
         /// <summary> The customer supplies and manages the egress configuration. </summary>
         private const string CustomerManagedValue = "CustomerManaged";
 
@@ -27,6 +29,9 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
 
             _value = value;
         }
+
+        /// <summary> Workload Manager supplies and manages the egress configuration. </summary>
+        public static RuntimeEgressMode ServiceManaged { get; } = new RuntimeEgressMode(ServiceManagedValue);
 
         /// <summary> The customer supplies and manages the egress configuration. </summary>
         public static RuntimeEgressMode CustomerManaged { get; } = new RuntimeEgressMode(CustomerManagedValue);
@@ -47,7 +52,7 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
 
         /// <summary> Converts a string to a <see cref="RuntimeEgressMode"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator RuntimeEgressMode?(string value) => value == null ? null : new RuntimeEgressMode(value);
+        public static implicit operator RuntimeEgressMode?(string value) => value == null ? (RuntimeEgressMode?)null : new RuntimeEgressMode(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

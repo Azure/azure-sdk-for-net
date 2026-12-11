@@ -21,6 +21,20 @@ namespace Azure.Search.Documents.Tests
         {
         }
 
+        public override Task StartTestRecordingAsync()
+        {
+            // Only this legacy snapshot predates the current preview; keep other version matching strict.
+            if (Mode == RecordedTestMode.Playback && TestContext.CurrentContext.Test.MethodName == nameof(RoundtripAllSkills))
+            {
+                IgnoredQueryParameters.Add("api-version");
+            }
+            else
+            {
+                IgnoredQueryParameters.Remove("api-version");
+            }
+            return base.StartTestRecordingAsync();
+        }
+
         [Test]
         public void Constructor()
         {
@@ -85,35 +99,49 @@ namespace Azure.Search.Documents.Tests
                 dataSource.Name,
                 resources.IndexName);
 
-            await serviceClient.CreateIndexerAsync(indexer);
+            try
+            {
+                await serviceClient.CreateIndexerAsync(indexer);
 
-            // Wait till the indexer is done.
-            await WaitForIndexingAsync(serviceClient, indexer.Name);
+                // Wait till the indexer is done.
+                await WaitForIndexingAsync(serviceClient, indexer.Name);
 
-            // Remove this workaround once the service issue is fixed: https://github.com/Azure/azure-sdk-for-net/issues/39104#issuecomment-1749469582
-            // Tracking issue: https://msdata.visualstudio.com/Azure%20Search/_workitems/edit/2737454
-            SearchIndexer actualIndexer = await serviceClient.GetIndexerAsync(indexer.Name);
+                // Remove this workaround once the service issue is fixed: https://github.com/Azure/azure-sdk-for-net/issues/39104#issuecomment-1749469582
+                // Tracking issue: https://msdata.visualstudio.com/Azure%20Search/_workitems/edit/2737454
+                SearchIndexer actualIndexer = await serviceClient.GetIndexerAsync(indexer.Name);
 
-            // Update the indexer.
-            actualIndexer.Description = "Updated description";
-            await serviceClient.CreateOrUpdateIndexerAsync(
-                actualIndexer,
-                onlyIfUnchanged: true,
-                CancellationToken.None);
+                // Update the indexer.
+                actualIndexer.Description = "Updated description";
+                await serviceClient.CreateOrUpdateIndexerAsync(
+                    actualIndexer,
+                    onlyIfUnchanged: true,
+                    CancellationToken.None);
 
-            // Run the indexer.
-            await serviceClient.RunIndexerAsync(
-                indexer.Name);
+                // Run the indexer.
+                await serviceClient.RunIndexerAsync(
+                    indexer.Name);
 
-            await WaitForIndexingAsync(serviceClient, actualIndexer.Name);
+                await WaitForIndexingAsync(serviceClient, actualIndexer.Name);
 
-            // Query the index.
-            SearchClient client = resources.GetSearchClient();
+                // Query the index.
+                SearchClient client = resources.GetSearchClient();
 
-            long count = await client.GetDocumentCountAsync();
+                long count = await client.GetDocumentCountAsync();
 
-            // This should be equal, but sometimes reports double despite logs showing no shared resources.
-            Assert.That(count, Is.GreaterThanOrEqualTo(SearchResources.TestDocuments.Length));
+                // This should be equal, but sometimes reports double despite logs showing no shared resources.
+                Assert.That(count, Is.GreaterThanOrEqualTo(SearchResources.TestDocuments.Length));
+            }
+            finally
+            {
+                try
+                {
+                    await serviceClient.DeleteIndexerAsync(indexer.Name, CancellationToken.None);
+                }
+                finally
+                {
+                    await serviceClient.DeleteDataSourceConnectionAsync(dataSource.Name, CancellationToken.None);
+                }
+            }
         }
 
         [Test]
@@ -660,8 +688,8 @@ namespace Azure.Search.Documents.Tests
 
                     Type _ when t == typeof(TextTranslationSkill) => new TextTranslationSkill(inputs, outputs, TextTranslationSkillLanguage.En),
                     Type _ when t == typeof(WebApiSkill) => new WebApiSkill(inputs, outputs, "https://microsoft.com"),
-                    Type _ when t == typeof(AzureOpenAIEmbeddingSkill) => new AzureOpenAIEmbeddingSkill(inputs, outputs) { ResourceUri = new Uri(TestEnvironment.OpenAIEndpoint), ApiKey = TestEnvironment.OpenAIKey, DeploymentName = "text-embedding-3-large", ModelName = "text-embedding-3-large" },
-                    Type _ when t == typeof(ChatCompletionSkill) => new ChatCompletionSkill(inputs, outputs, new Uri(TestEnvironment.OpenAIEndpoint)) { ApiKey = TestEnvironment.OpenAIKey },
+                    Type _ when t == typeof(AzureOpenAIEmbeddingSkill) => new AzureOpenAIEmbeddingSkill(inputs, outputs) { ResourceUri = new Uri(TestEnvironment.OpenAIEndpoint), DeploymentName = "text-embedding-3-large", ModelName = "text-embedding-3-large" },
+                    Type _ when t == typeof(ChatCompletionSkill) => new ChatCompletionSkill(inputs, outputs, new Uri(TestEnvironment.OpenAIEndpoint)),
                     Type _ when t == typeof(VisionVectorizeSkill) => new VisionVectorizeSkill(inputs, outputs, "2024-02-01"),
                     Type _ when t == typeof(AzureMachineLearningSkill) => new AzureMachineLearningSkill(inputs, outputs) { ScoringUri = new Uri("https://microsoft.com") },
                     _ => (SearchIndexerSkill)Activator.CreateInstance(t, new object[] { inputs, outputs }),

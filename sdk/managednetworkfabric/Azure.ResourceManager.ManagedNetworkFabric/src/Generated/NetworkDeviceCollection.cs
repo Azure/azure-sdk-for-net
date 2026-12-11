@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkDeviceData, NetworkDeviceResource>(new NetworkDeviceDataAsyncCollectionResultOfT(_networkDevicesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "NetworkDeviceCollection.GetAll"), data => new NetworkDeviceResource(Client, data));
+            return new AsyncPageableWrapper<NetworkDeviceData, NetworkDeviceResource>(new NetworkDevices.GetByResourceGroupAsyncCollectionResultOfT(_networkDevicesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "NetworkDeviceCollection.GetAll"), data => new NetworkDeviceResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkDeviceData, NetworkDeviceResource>(new NetworkDeviceDataCollectionResultOfT(_networkDevicesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "NetworkDeviceCollection.GetAll"), data => new NetworkDeviceResource(Client, data));
+            return new PageableWrapper<NetworkDeviceData, NetworkDeviceResource>(new NetworkDevices.GetByResourceGroupCollectionResultOfT(_networkDevicesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "NetworkDeviceCollection.GetAll"), data => new NetworkDeviceResource(Client, data));
         }
 
         /// <summary>

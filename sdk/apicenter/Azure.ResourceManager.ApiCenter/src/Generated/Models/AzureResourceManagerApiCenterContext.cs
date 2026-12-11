@@ -31,6 +31,7 @@ namespace Azure.ResourceManager.ApiCenter
     [ModelReaderWriterBuildable(typeof(ApiCenterDeploymentData))]
     [ModelReaderWriterBuildable(typeof(ApiCenterDeploymentProperties))]
     [ModelReaderWriterBuildable(typeof(ApiCenterDeploymentResource))]
+    [ModelReaderWriterBuildable(typeof(ApiCenterDeploymentServer))]
     [ModelReaderWriterBuildable(typeof(ApiCenterEnvironmentData))]
     [ModelReaderWriterBuildable(typeof(ApiCenterEnvironmentProperties))]
     [ModelReaderWriterBuildable(typeof(ApiCenterEnvironmentResource))]
@@ -61,7 +62,9 @@ namespace Azure.ResourceManager.ApiCenter
     [ModelReaderWriterBuildable(typeof(ManagedServiceIdentity))]
     [ModelReaderWriterBuildable(typeof(MetadataSchemaExportContent))]
     [ModelReaderWriterBuildable(typeof(MetadataSchemaExportResult))]
+    [ModelReaderWriterBuildable(typeof(ServiceUpdateProperties))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
+    [ModelReaderWriterBuildable(typeof(TermsOfService))]
     [ModelReaderWriterBuildable(typeof(UserAssignedIdentity))]
     public partial class AzureResourceManagerApiCenterContext : ModelReaderWriterContext
     {

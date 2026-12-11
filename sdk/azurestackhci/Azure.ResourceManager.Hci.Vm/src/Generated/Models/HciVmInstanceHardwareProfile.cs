@@ -27,15 +27,15 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         /// <param name="vmSize"> Enum of VM Sizes. </param>
         /// <param name="processors"> number of processors for the virtual machine instance. </param>
         /// <param name="memoryInMB"> RAM in MB for the virtual machine instance. </param>
-        /// <param name="dynamicMemoryConfig"> Dynamic memory config. </param>
+        /// <param name="dynamicMemoryConfiguration"> Dynamic memory config. </param>
         /// <param name="virtualMachineGPUs"> virtualMachineGPUs - list of gpus to be attached to the virtual machine instance. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal HciVmInstanceHardwareProfile(HciVmSize? vmSize, int? processors, long? memoryInMB, HciVmInstanceHardwareProfileDynamicMemoryConfiguration dynamicMemoryConfig, IList<HciVmInstanceHardwareProfileGpuConfiguration> virtualMachineGPUs, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal HciVmInstanceHardwareProfile(HciVmSize? vmSize, int? processors, long? memoryInMB, HciVmInstanceHardwareProfileDynamicMemoryConfiguration dynamicMemoryConfiguration, IList<HciVmInstanceHardwareProfileGpuConfiguration> virtualMachineGPUs, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             VmSize = vmSize;
             Processors = processors;
             MemoryInMB = memoryInMB;
-            DynamicMemoryConfig = dynamicMemoryConfig;
+            DynamicMemoryConfiguration = dynamicMemoryConfiguration;
             VirtualMachineGPUs = virtualMachineGPUs;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -50,7 +50,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
         public long? MemoryInMB { get; set; }
 
         /// <summary> Dynamic memory config. </summary>
-        public HciVmInstanceHardwareProfileDynamicMemoryConfiguration DynamicMemoryConfig { get; set; }
+        public HciVmInstanceHardwareProfileDynamicMemoryConfiguration DynamicMemoryConfiguration { get; set; }
 
         /// <summary> virtualMachineGPUs - list of gpus to be attached to the virtual machine instance. </summary>
         public IList<HciVmInstanceHardwareProfileGpuConfiguration> VirtualMachineGPUs { get; }

@@ -14,7 +14,7 @@ using Azure.ResourceManager.Compute.WorkloadManager;
 namespace Azure.ResourceManager.Compute.WorkloadManager.Models
 {
     /// <summary> The updatable properties of the Capability. </summary>
-    internal partial class CapabilityUpdateProperties : IJsonModel<CapabilityUpdateProperties>
+    public partial class CapabilityUpdateProperties : IJsonModel<CapabilityUpdateProperties>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
@@ -79,6 +79,16 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
                 writer.WritePropertyName("versionPolicy"u8);
                 writer.WriteStringValue(VersionPolicy.Value.ToString());
             }
+            if (Optional.IsCollectionDefined(Settings))
+            {
+                writer.WritePropertyName("settings"u8);
+                writer.WriteStartArray();
+                foreach (WorkloadCapabilitySetting item in Settings)
+                {
+                    writer.WriteObjectValue(item, options);
+                }
+                writer.WriteEndArray();
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -122,6 +132,7 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
                 return null;
             }
             WorkloadCapabilityVersionPolicy? versionPolicy = default;
+            IList<WorkloadCapabilitySetting> settings = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -134,12 +145,26 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
                     versionPolicy = new WorkloadCapabilityVersionPolicy(prop.Value.GetString());
                     continue;
                 }
+                if (prop.NameEquals("settings"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    List<WorkloadCapabilitySetting> array = new List<WorkloadCapabilitySetting>();
+                    foreach (var item in prop.Value.EnumerateArray())
+                    {
+                        array.Add(WorkloadCapabilitySetting.DeserializeWorkloadCapabilitySetting(item, options));
+                    }
+                    settings = array;
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new CapabilityUpdateProperties(versionPolicy, additionalBinaryDataProperties);
+            return new CapabilityUpdateProperties(versionPolicy, settings ?? new ChangeTrackingList<WorkloadCapabilitySetting>(), additionalBinaryDataProperties);
         }
     }
 }

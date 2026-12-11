@@ -14,7 +14,7 @@ using Azure.ResourceManager.Compute.WorkloadManager;
 namespace Azure.ResourceManager.Compute.WorkloadManager.Models
 {
     /// <summary> Properties of a workload space. </summary>
-    internal partial class WorkloadSpaceProperties : IJsonModel<WorkloadSpaceProperties>
+    public partial class WorkloadSpaceProperties : IJsonModel<WorkloadSpaceProperties>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
@@ -79,6 +79,16 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
                 writer.WritePropertyName("provisioningState"u8);
                 writer.WriteStringValue(ProvisioningState.Value.ToString());
             }
+            if (options.Format != "W" && Optional.IsDefined(State))
+            {
+                writer.WritePropertyName("state"u8);
+                writer.WriteStringValue(State.Value.ToString());
+            }
+            if (options.Format != "W" && Optional.IsDefined(OperationStatus))
+            {
+                writer.WritePropertyName("operationStatus"u8);
+                writer.WriteObjectValue(OperationStatus, options);
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -122,6 +132,8 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
                 return null;
             }
             WorkloadManagerProvisioningState? provisioningState = default;
+            WorkloadSpaceState? state = default;
+            WorkloadSpaceAggregateOperationStatus operationStatus = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -134,12 +146,30 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
                     provisioningState = new WorkloadManagerProvisioningState(prop.Value.GetString());
                     continue;
                 }
+                if (prop.NameEquals("state"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    state = new WorkloadSpaceState(prop.Value.GetString());
+                    continue;
+                }
+                if (prop.NameEquals("operationStatus"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    operationStatus = WorkloadSpaceAggregateOperationStatus.DeserializeWorkloadSpaceAggregateOperationStatus(prop.Value, options);
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new WorkloadSpaceProperties(provisioningState, additionalBinaryDataProperties);
+            return new WorkloadSpaceProperties(provisioningState, state, operationStatus, additionalBinaryDataProperties);
         }
     }
 }

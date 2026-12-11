@@ -1,14 +1,39 @@
 # Release History
 
-## 2.0.0-beta.7 (Unreleased)
+## 2.0.0 (2026-12-03)
+
+This is the first stable release since `1.3.0`. It targets the `2026-02-23` service API version by default and includes the features and fixes from the `1.4.1-beta.*` and `2.0.0-beta.*` releases, except for the preview-only functionality listed under "Breaking Changes".
 
 ### Features Added
 
+- Added `ConfidentialLedgerClientOptions.ServiceVersion.V2026_02_23`, which is the default service version for both `ConfidentialLedgerClientOptions()` and configuration-based construction.
+- Added strongly typed convenience overloads for service operations, including typed `PostLedgerEntry`/`PostLedgerEntryAsync` overloads that accept a `LedgerEntry` and return `Operation<LedgerWriteResult>` with `TransactionId` and `CollectionId` populated on completion. The protocol methods remain available.
+- Added typed merge-patch overloads `CreateOrUpdateUser(string, LedgerUser)`, `CreateOrUpdateLedgerUser(string, LedgerUserMultipleRoles)`, `UpdateRuntimeOptionsStable(JsRuntimeOptions)` and `UpdateUserDefinedRoleStable(UserDefinedRoles)`, each with an async counterpart.
+- Added `ConfidentialLedgerCertificateClient.GetLedgerIdentityInformation`/`GetLedgerIdentityInformationAsync`, returning the `LedgerIdentityInformation` model.
+- Added user-defined functions, ledger entry tags, and listing of users and roles.
+- Added opt-in support for the Azure Confidential Ledger Gateway via `ConfidentialLedgerClientOptions.UseLedgerGateway`, along with `GetOperationStatus`/`GetOperationStatusAsync` and `RehydratePostLedgerEntryOperation`.
+- Added read failover for `GetLedgerEntry` and `GetCurrentLedgerEntry` (and their async counterparts), configured through `ConfidentialLedgerClientOptions.Failover` and `ConfidentialLedgerClientOptions.FailoverNetworkTimeout`.
+- Added `ConfidentialLedgerClientOptions.EnableArchivedCollectionFallback` (default `false`) to let `GetCurrentLedgerEntry` fall back to a historical query for archived collections.
+- Added `ConfidentialLedgerRedirectPolicy`, which follows HTTP 307/308 redirects within the ledger's trust boundary while preserving the `Authorization` header, and caches the primary node for writes.
+- Added experimental configuration and host-builder integration through `ConfidentialLedgerClientSettings` and `ConfidentialLedgerClientHostExtensions`. These APIs are marked `[Experimental("SCME0002")]` and may change in future releases.
+
 ### Breaking Changes
+
+- `ConfidentialLedgerClientOptions.VerifyConnection` now defaults to `true`, so the ledger's TLS certificate is verified unless verification is explicitly disabled.
+- Renamed and moved `Azure.Security.ConfidentialLedger.Models.SecurityConfidentialLedgerModelFactory` to `Azure.Security.ConfidentialLedger.ConfidentialLedgerModelFactory`.
+- Renamed several generated model and enum types to follow Azure SDK for .NET naming guidelines: `Bundle` → `LedgerBundle`, `Constitution` → `LedgerConstitution`, `Metadata` → `LedgerEndpointMetadata`, `Mode` → `LedgerEndpointMode`, `Role` → `LedgerRole`, `Collection` → `LedgerCollectionInfo`, and `UserDefinedFunctionExecutionResponse` → `UserDefinedFunctionExecution`.
+- Compared to `2.0.0-beta.7`, removed functionality that depends on the `2026-07-31-preview` service API version, because stable packages target only stable service API versions: `ServiceVersion.V2026_07_31_Preview`, the `waitForCommit` parameter of `PostLedgerEntry`/`CreateLedgerEntry` (and their async counterparts), and `LedgerWriteResult.State`, `LedgerWriteResult.Receipt` and `LedgerWriteResult.ApplicationClaims`. Use `WaitUntil.Completed` to wait for a write to be committed, and `GetReceipt` to retrieve its receipt. Applications that require these preview features should continue to use the `2.0.0-beta.*` packages.
 
 ### Bugs Fixed
 
+- Fixed `LedgerWriteResult.TransactionId` always being `null` when it is returned from the typed `CreateLedgerEntry`/`CreateLedgerEntryAsync` methods. It is now populated from the `x-ms-ccf-transaction-id` response header.
+- Fixed long-lived clients failing TLS validation after a ledger's service identity certificate changes; the client now refreshes the pinned certificate from the Identity Service when validation fails.
+- Fixed retryable transport exceptions being swallowed for operations that are not eligible for failover.
+- `PostLedgerEntryOperation` now tolerates transient `406 NotAcceptable` and a bounded number of `404 NotFound` status responses while a transaction is replicated, and `GetRawResponse()` returns the initial submit response before the first poll.
+
 ### Other Changes
+
+- Updated the README and samples to use the typed model methods instead of parsing JSON responses.
 
 ## 2.0.0-beta.6 (2026-10-15)
 

@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.SecurityCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SecuritySubAssessmentData, SecuritySubAssessmentResource>(new SecuritySubAssessmentDataAsyncCollectionResultOfT(_subAssessmentsRestClient, Id.Parent.ToString(), Id.Name, context, "SecuritySubAssessmentCollection.GetAll"), data => new SecuritySubAssessmentResource(Client, data));
+            return new AsyncPageableWrapper<SecuritySubAssessmentData, SecuritySubAssessmentResource>(new SubAssessments.ListAsyncCollectionResultOfT(_subAssessmentsRestClient, Id.Parent.ToString(), Id.Name, context, "SecuritySubAssessmentCollection.GetAll"), data => new SecuritySubAssessmentResource(Client, data));
         }
 
         /// <summary>
@@ -205,7 +205,7 @@ namespace Azure.ResourceManager.SecurityCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SecuritySubAssessmentData, SecuritySubAssessmentResource>(new SecuritySubAssessmentDataCollectionResultOfT(_subAssessmentsRestClient, Id.Parent.ToString(), Id.Name, context, "SecuritySubAssessmentCollection.GetAll"), data => new SecuritySubAssessmentResource(Client, data));
+            return new PageableWrapper<SecuritySubAssessmentData, SecuritySubAssessmentResource>(new SubAssessments.ListCollectionResultOfT(_subAssessmentsRestClient, Id.Parent.ToString(), Id.Name, context, "SecuritySubAssessmentCollection.GetAll"), data => new SecuritySubAssessmentResource(Client, data));
         }
 
         /// <summary>
