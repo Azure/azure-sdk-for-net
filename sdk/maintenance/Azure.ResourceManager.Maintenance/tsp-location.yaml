@@ -1,5 +1,5 @@
 directory: specification/maintenance/resource-manager/Microsoft.Maintenance/Maintenance
-commit: bca20722821a93da09f5ee812ea1eef365616c17
+commit: ea855b3ab2d0e6c0783367550bc3cf6db50e27fe
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 
