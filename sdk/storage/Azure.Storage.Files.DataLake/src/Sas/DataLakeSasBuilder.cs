@@ -209,12 +209,14 @@ namespace Azure.Storage.Sas
         /// <summary>
         /// Optional. Custom Request Headers to include in the SAS. Any usage of the SAS must
         /// include these headers and values in the request.
+        /// Only supported for User Delegation SAS.
         /// </summary>
         public Dictionary<string, string> RequestHeaders { get; set; }
 
         /// <summary>
         /// Optional. Custom Request Query Parameters to include in the SAS. Any usage of the SAS must
         /// include these query parameters and values in the request.
+        /// Only supported for User Delegation SAS.
         /// </summary>
         public Dictionary<string, string> RequestQueryParameters { get; set; }
 
@@ -398,6 +400,15 @@ namespace Azure.Storage.Sas
         public DataLakeSasQueryParameters ToSasQueryParameters(StorageSharedKeyCredential sharedKeyCredential, out string stringToSign)
         {
             sharedKeyCredential = sharedKeyCredential ?? throw Errors.ArgumentNull(nameof(sharedKeyCredential));
+
+            if (RequestHeaders?.Count > 0)
+            {
+                throw Errors.SasParameterRequiresUserDelegation(nameof(DataLakeSasBuilder), nameof(RequestHeaders));
+            }
+            if (RequestQueryParameters?.Count > 0)
+            {
+                throw Errors.SasParameterRequiresUserDelegation(nameof(DataLakeSasBuilder), nameof(RequestQueryParameters));
+            }
 
             EnsureState();
 
