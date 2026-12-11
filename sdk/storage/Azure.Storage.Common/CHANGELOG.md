@@ -8,6 +8,9 @@
 
 ### Bugs Fixed
 
+- Fixed CRC64 structured message encoding for content lengths above 16 MiB that are just above a multiple of the segment content length, which previously computed an incorrect segment count and encoded length. (#65601)
+
+
 ### Other Changes
 
 ## 12.30.0-beta.2 (2026-11-19)
@@ -351,3 +354,4 @@ excellent developer experience.  It was created following the Azure SDK Design
 Guidelines for .NET at https://azuresdkspecs.z5.web.core.windows.net/DotNetSpec.html.
 
 For more information, please visit: https://aka.ms/azure-sdk-preview1-net.
+- Fixed CRC64 structured message encoding for content lengths above 16 MiB that are just above a multiple of the segment content length, which previously computed an incorrect 
