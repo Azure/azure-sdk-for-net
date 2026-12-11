@@ -56,6 +56,8 @@ import {
   expandArmResources,
   postProcessArmResources,
   assignNonResourceMethodsToResources,
+  findResourceMatchByModelId,
+  sortResourceMethods,
   resolveResourceApiVersions,
   extractRbacRoles,
   extractNameConstraintOverrides,
@@ -279,8 +281,11 @@ export function resolveArmResources(
     }
   );
 
-  // Add provider operations as non-resource methods
+  // Add provider operations: attach unmatched @armResourceList operations directly to
+  // their matching resource (avoiding a round-trip through nonResourceMethods), and add
+  // remaining provider operations as non-resource methods.
   if (provider.providerOperations) {
+    const resourcesWithNewLists = new Set<ArmResourceSchema>();
     for (const operation of provider.providerOperations) {
       // Get method ID from the operation
       const methodId = getMethodIdFromOperation(
@@ -293,11 +298,8 @@ export function resolveArmResources(
       }
 
       const opPath = new RequestPath(operation.path);
-      // TARM's resolveArmResources places unmatched @armResourceList operations
-      // (such as subscription-level Extension.ListByTarget for an extension ProxyResource)
-      // in providerOperations with kind === "list". Preserve their resourceModelId so
-      // assignNonResourceMethodsToResources can associate them with the matching resource.
-      let resourceModelId: string | undefined;
+      const scope = buildScopeInfoFromPath(opPath);
+
       if (operation.kind === "list") {
         const responseModelId = pagingResponseItemModelId(
           methodMap.get(methodId)
@@ -306,16 +308,43 @@ export function resolveArmResources(
           responseModelId !== undefined &&
           resourceModelIds.has(responseModelId)
         ) {
-          resourceModelId = responseModelId;
+          const match = findResourceMatchByModelId(
+            filteredResources,
+            responseModelId,
+            opPath,
+            methodId
+          );
+          if (match) {
+            const parentScopeMatch = findLongestPrefixMatch(
+              opPath,
+              filteredResources,
+              (r) => r.metadata.resourceIdPattern
+            );
+            if (parentScopeMatch?.metadata.resourceIdPattern) {
+              scope.scopeIdPattern = parentScopeMatch.metadata.resourceIdPattern;
+            }
+            match.metadata.methods.push({
+              methodId,
+              kind: ResourceOperationKind.List,
+              operationPath: opPath,
+              scope
+            });
+            resourcesWithNewLists.add(match);
+            continue;
+          }
         }
       }
+
       nonResourceMethods.push({
         methodId,
         operationPath: opPath,
         // TODO: this is also temporary because resolveArmResources does not have the scope of a provider operation
-        scope: buildScopeInfoFromPath(opPath),
-        ...(resourceModelId !== undefined ? { resourceModelId } : {})
+        scope
       });
+    }
+
+    for (const resource of resourcesWithNewLists) {
+      sortResourceMethods(resource.metadata.methods);
     }
   }
 

@@ -756,7 +756,12 @@ export function assignNonResourceMethodsToResources(
       methodsToRemove.add(method.methodId);
     } else if (method.resourceModelId) {
       // Prefix matching failed; try matching by resource model ID.
-      const match = findResourceMatchByModelId(resources, method);
+      const match = findResourceMatchByModelId(
+        resources,
+        method.resourceModelId,
+        method.operationPath,
+        method.methodId
+      );
       if (match) {
         match.metadata.methods.push({
           methodId: method.methodId,
@@ -813,12 +818,14 @@ export function assignNonResourceMethodsToResources(
   }
 }
 
-function findResourceMatchByModelId(
+export function findResourceMatchByModelId(
   resources: ArmResourceSchema[],
-  method: NonResourceMethod
+  resourceModelId: string,
+  operationPath: RequestPath,
+  methodId: string
 ): ArmResourceSchema | undefined {
   const matches = resources.filter(
-    (r) => r.resourceModelId === method.resourceModelId
+    (r) => r.resourceModelId === resourceModelId
   );
   if (matches.length <= 1) {
     return matches[0];
@@ -828,7 +835,7 @@ function findResourceMatchByModelId(
   const sameNestingMatches = matches.filter(
     (r) =>
       r.metadata.resourceIdPattern !== undefined &&
-      method.operationPath.hasSameScopeNesting(r.metadata.resourceIdPattern)
+      operationPath.hasSameScopeNesting(r.metadata.resourceIdPattern)
   );
   const candidates =
     sameNestingMatches.length > 0 ? sameNestingMatches : matches;
@@ -837,7 +844,7 @@ function findResourceMatchByModelId(
   }
 
   // 2. Prefer a candidate that already owns an operation from the same declaring interface.
-  const methodContainer = getMethodContainerId(method.methodId);
+  const methodContainer = getMethodContainerId(methodId);
   if (methodContainer !== undefined) {
     const sameInterfaceMatch = candidates.find((r) =>
       r.metadata.methods.some(
