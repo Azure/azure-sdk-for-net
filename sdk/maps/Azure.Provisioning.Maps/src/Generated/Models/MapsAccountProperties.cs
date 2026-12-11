@@ -16,7 +16,7 @@ namespace Azure.Provisioning.Maps
     {
         private BicepValue<Guid> _uniqueId;
         private BicepValue<bool> _disableLocalAuth;
-        private BicepValue<string> _provisioningState;
+        private BicepValue<ResourceProvisioningState> _provisioningState;
         private BicepList<MapsLinkedResource> _linkedResources;
         private MapsCorsRules _cors;
         private MapsEncryption _encryption;
@@ -55,7 +55,7 @@ namespace Azure.Provisioning.Maps
         }
 
         /// <summary> Gets the ProvisioningState. </summary>
-        public BicepValue<string> ProvisioningState
+        public BicepValue<ResourceProvisioningState> ProvisioningState
         {
             get
             {
@@ -172,7 +172,7 @@ namespace Azure.Provisioning.Maps
             base.DefineProvisionableProperties();
             _uniqueId = DefineProperty<Guid>(nameof(UniqueId), new string[] { "uniqueId" }, isOutput: true);
             _disableLocalAuth = DefineProperty<bool>(nameof(DisableLocalAuth), new string[] { "disableLocalAuth" });
-            _provisioningState = DefineProperty<string>(nameof(ProvisioningState), new string[] { "provisioningState" }, isOutput: true);
+            _provisioningState = DefineProperty<ResourceProvisioningState>(nameof(ProvisioningState), new string[] { "provisioningState" }, isOutput: true);
             _linkedResources = DefineListProperty<MapsLinkedResource>(nameof(LinkedResources), new string[] { "linkedResources" });
             _cors = DefineModelProperty<MapsCorsRules>(nameof(Cors), new string[] { "cors" });
             _encryption = DefineModelProperty<MapsEncryption>(nameof(Encryption), new string[] { "encryption" });
