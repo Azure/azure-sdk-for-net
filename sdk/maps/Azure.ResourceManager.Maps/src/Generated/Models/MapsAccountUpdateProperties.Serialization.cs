@@ -87,7 +87,7 @@ namespace Azure.ResourceManager.Maps.Models
             if (options.Format != "W" && Optional.IsDefined(ProvisioningState))
             {
                 writer.WritePropertyName("provisioningState"u8);
-                writer.WriteStringValue(ProvisioningState.Value.ToString());
+                writer.WriteStringValue(ProvisioningState);
             }
             if (Optional.IsCollectionDefined(LinkedResources))
             {
@@ -178,7 +178,7 @@ namespace Azure.ResourceManager.Maps.Models
             }
             Guid? uniqueId = default;
             bool? disableLocalAuth = default;
-            ResourceProvisioningState? provisioningState = default;
+            string provisioningState = default;
             IList<MapsLinkedResource> linkedResources = default;
             MapsCorsRules cors = default;
             MapsEncryption encryption = default;
@@ -208,11 +208,7 @@ namespace Azure.ResourceManager.Maps.Models
                 }
                 if (prop.NameEquals("provisioningState"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    provisioningState = new ResourceProvisioningState(prop.Value.GetString());
+                    provisioningState = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("linkedResources"u8))

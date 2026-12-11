@@ -83,7 +83,7 @@ namespace Azure.ResourceManager.Maps.Models
         }
 
         /// <summary> The provisioning state of the Maps account resource, Account updates can only be performed on terminal states. Terminal states: `Succeeded` and `Failed`. </summary>
-        public ResourceProvisioningState? ProvisioningState
+        public string ProvisioningState
         {
             get
             {

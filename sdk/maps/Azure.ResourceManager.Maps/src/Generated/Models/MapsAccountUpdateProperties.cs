@@ -36,7 +36,7 @@ namespace Azure.ResourceManager.Maps.Models
         /// <param name="privateEndpointConnections"> List of private endpoint connections associated with the Maps Account. </param>
         /// <param name="publicNetworkAccess"> Property to specify whether the Maps Account will accept traffic from public internet. If set to 'disabled' all traffic except private endpoint traffic and that that originates from trusted services will be blocked. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MapsAccountUpdateProperties(Guid? uniqueId, bool? disableLocalAuth, ResourceProvisioningState? provisioningState, IList<MapsLinkedResource> linkedResources, MapsCorsRules cors, MapsEncryption encryption, IList<MapsLocationItem> locations, IReadOnlyList<MapsPrivateEndpointConnectionData> privateEndpointConnections, MapsPublicNetworkAccess? publicNetworkAccess, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal MapsAccountUpdateProperties(Guid? uniqueId, bool? disableLocalAuth, string provisioningState, IList<MapsLinkedResource> linkedResources, MapsCorsRules cors, MapsEncryption encryption, IList<MapsLocationItem> locations, IReadOnlyList<MapsPrivateEndpointConnectionData> privateEndpointConnections, MapsPublicNetworkAccess? publicNetworkAccess, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             UniqueId = uniqueId;
             DisableLocalAuth = disableLocalAuth;
@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.Maps.Models
         public bool? DisableLocalAuth { get; set; }
 
         /// <summary> The provisioning state of the Maps account resource, Account updates can only be performed on terminal states. Terminal states: `Succeeded` and `Failed`. </summary>
-        public ResourceProvisioningState? ProvisioningState { get; }
+        public string ProvisioningState { get; }
 
         /// <summary> The array of associated resources to the Maps account. Linked resource in the array cannot individually update, you must update all linked resources in the array together. These resources may be used on operations on the Azure Maps REST API. Access is controlled by the Maps Account Managed Identity(s) permissions to those resource(s). </summary>
         public IList<MapsLinkedResource> LinkedResources { get; } = new ChangeTrackingList<MapsLinkedResource>();

@@ -186,7 +186,7 @@ namespace Azure.ResourceManager.Maps.Models
         /// <param name="publicNetworkAccess"> Property to specify whether the Maps Account will accept traffic from public internet. If set to 'disabled' all traffic except private endpoint traffic and that that originates from trusted services will be blocked. </param>
         /// <param name="corsRules"> The list of CORS rules. You can include up to five CorsRule elements in the request. </param>
         /// <returns> A new <see cref="Models.MapsAccountPatch"/> instance for mocking. </returns>
-        public static MapsAccountPatch MapsAccountPatch(IDictionary<string, string> tags = default, MapsAccountKind? kind = default, MapsSku sku = default, ManagedServiceIdentity identity = default, Guid? uniqueId = default, bool? disableLocalAuth = default, ResourceProvisioningState? provisioningState = default, IEnumerable<MapsLinkedResource> linkedResources = default, MapsEncryption encryption = default, IEnumerable<MapsLocationItem> locations = default, IEnumerable<MapsPrivateEndpointConnectionData> privateEndpointConnections = default, MapsPublicNetworkAccess? publicNetworkAccess = default, IEnumerable<MapsCorsRule> corsRules = default)
+        public static MapsAccountPatch MapsAccountPatch(IDictionary<string, string> tags = default, MapsAccountKind? kind = default, MapsSku sku = default, ManagedServiceIdentity identity = default, Guid? uniqueId = default, bool? disableLocalAuth = default, string provisioningState = default, IEnumerable<MapsLinkedResource> linkedResources = default, MapsEncryption encryption = default, IEnumerable<MapsLocationItem> locations = default, IEnumerable<MapsPrivateEndpointConnectionData> privateEndpointConnections = default, MapsPublicNetworkAccess? publicNetworkAccess = default, IEnumerable<MapsCorsRule> corsRules = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -303,64 +303,6 @@ namespace Azure.ResourceManager.Maps.Models
                 sku,
                 kind,
                 identity,
-                default);
-        }
-
-        /// <summary> Additional Maps account properties. </summary>
-        /// <param name="uniqueId"> A unique identifier for the Maps Account. </param>
-        /// <param name="disableLocalAuth"> Allows toggle functionality on Azure Policy to disable Azure Maps local authentication support. This will disable Shared Keys and Shared Access Signature Token authentication from any usage. </param>
-        /// <param name="provisioningState"> The provisioning state of the Maps account resource, Account updates can only be performed on terminal states. Terminal states: `Succeeded` and `Failed`. </param>
-        /// <param name="linkedResources"> The array of associated resources to the Maps account. Linked resource in the array cannot individually update, you must update all linked resources in the array together. These resources may be used on operations on the Azure Maps REST API. Access is controlled by the Maps Account Managed Identity(s) permissions to those resource(s). </param>
-        /// <param name="corsRulesValue"></param>
-        /// <param name="encryption"> All encryption configuration for a resource. </param>
-        /// <returns> A new <see cref="Models.MapsAccountProperties"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MapsAccountProperties MapsAccountProperties(Guid? uniqueId, bool? disableLocalAuth, string provisioningState, IEnumerable<MapsLinkedResource> linkedResources, IEnumerable<MapsCorsRule> corsRulesValue, MapsEncryption encryption)
-        {
-            return new MapsAccountProperties(
-                uniqueId,
-                disableLocalAuth,
-                provisioningState,
-                (linkedResources ?? new ChangeTrackingList<MapsLinkedResource>()).ToList(),
-                default,
-                encryption,
-                default,
-                default,
-                default,
-                default);
-        }
-
-        /// <summary> Parameters used to update an existing Maps Account. </summary>
-        /// <param name="tags"> Gets or sets a list of key value pairs that describe the resource. These tags can be used in viewing and grouping this resource across resource groups. </param>
-        /// <param name="kind"> Get or Set Kind property. </param>
-        /// <param name="sku"> The SKU of this account. </param>
-        /// <param name="identity"> Managed service identity (system assigned and/or user assigned identities). </param>
-        /// <param name="uniqueId"> A unique identifier for the Maps Account. </param>
-        /// <param name="disableLocalAuth"> Allows toggle functionality on Azure Policy to disable Azure Maps local authentication support. This will disable Shared Keys and Shared Access Signature Token authentication from any usage. </param>
-        /// <param name="provisioningState"></param>
-        /// <param name="linkedResources"> The array of associated resources to the Maps account. Linked resource in the array cannot individually update, you must update all linked resources in the array together. These resources may be used on operations on the Azure Maps REST API. Access is controlled by the Maps Account Managed Identity(s) permissions to those resource(s). </param>
-        /// <param name="corsRulesValue"></param>
-        /// <param name="encryption"> All encryption configuration for a resource. </param>
-        /// <returns> A new <see cref="Models.MapsAccountPatch"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MapsAccountPatch MapsAccountPatch(IDictionary<string, string> tags, MapsAccountKind? kind, MapsSku sku, ManagedServiceIdentity identity, Guid? uniqueId, bool? disableLocalAuth, string provisioningState, IEnumerable<MapsLinkedResource> linkedResources, IEnumerable<MapsCorsRule> corsRulesValue, MapsEncryption encryption)
-        {
-            return new MapsAccountPatch(
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                kind,
-                sku,
-                identity,
-                uniqueId is null && disableLocalAuth is null && linkedResources is null && encryption is null ? default : new MapsAccountUpdateProperties(
-                    uniqueId,
-                    disableLocalAuth,
-                    default,
-                    (linkedResources ?? new ChangeTrackingList<MapsLinkedResource>()).ToList(),
-                    default,
-                    encryption,
-                    default,
-                    default,
-                    default,
-                    default),
                 default);
         }
     }

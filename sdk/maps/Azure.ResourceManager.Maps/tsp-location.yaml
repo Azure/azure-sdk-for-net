@@ -1,5 +1,5 @@
 directory: specification/maps/resource-manager/Microsoft.Maps/Maps
-commit: ecd4fa98b78511dac587d6f368ec7b1048c8124e
+commit: 309c30aea28e32e8b6b070dd59ad6614930845f4
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 
