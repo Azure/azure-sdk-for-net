@@ -2,7 +2,7 @@ name: GitHub Event Processor
 
 on:
   issues:
-    types: [edited, labeled, opened, reopened, unlabeled]
+    types: [edited, labeled, reopened, unlabeled]
   # issue_comment is used for both issues and pull_requests
   # github.event.issue.pull_request will be non-null on pull request comments
   issue_comment:
