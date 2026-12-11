@@ -82,6 +82,14 @@ What they cover:
 | `AZC0020` | `CancellationToken` not propagated to `RequestContext` | Methods |
 | `AZC0040`, `AZC0101` | Apache.Arrow on public API; `ConfigureAwait(true)` | — |
 
+<a name="naming-mgmt-duplicate-type-names" href="#naming-mgmt-duplicate-type-names">§</a> **Management-plane libraries suppress `AZC0034` and `AZC0035`**
+(`eng/Directory.Build.Common.props`, #51312), so no build checks a new management type's name for
+duplicates. Search for each new public type's name in the `api/*.cs` listings of the other
+management libraries in the same service directory, and of any library whose resources the type
+describes (for example `Azure.ResourceManager.Compute` for virtual-machine settings or
+`Azure.ResourceManager.Network` for network settings). A match breaks every file that imports both
+`Models` namespaces with CS0104 🟡; rename the copied family with one domain prefix.
+
 **Two gaps keep the suffix rules below worth reviewing by hand:**
 
 - <a name="naming-type-scoped-analyzers" href="#naming-type-scoped-analyzers">§</a> **Every naming analyzer above is type-scoped.** None of them look at member or parameter
@@ -224,7 +232,12 @@ What they cover:
   semantics.
 - <a name="naming-arm-common-types" href="#naming-arm-common-types">§</a> **Do not redefine an ARM common type this PR is newly introducing on the public surface of an
   `Azure.ResourceManager.*` package.** Each of these names is reserved for the shared framework
-  type; a new declaration using one of them is a duplication bug, not a coincidence. When the
+  type; a new declaration using one of them is a duplication bug, not a coincidence. A model the PR
+  introduces under a different name is the same bug when its wire shape matches one of these types:
+  a `type` carrying the `ManagedServiceIdentityType` values plus `principalId`, `tenantId`, and
+  `userAssignedIdentities` is `ManagedServiceIdentity`, whatever it is called. Differences only in
+  the generated C# types, such as `string` for `Guid` or a closed enum for an extensible one, are
+  not wire differences. When the
   service's wire contract matches, the fix is the framework type below. When it genuinely
   differs, the fix is a service-specific model under an RP-prefixed name instead — e.g.
   `BackupErrorDetail`, whose payload adds `Recommendations` — and that renamed variant is not
@@ -273,6 +286,13 @@ What they cover:
   (`Auth`/`auth`). **Always check the whole family, not just the type in front of you.**
   Apply [H1](review-quality.md#h1--no-breaking-changes) before recommending further renames; a
   naming cleanup does not waive GA compatibility
+- <a name="naming-rename-leftovers" href="#naming-rename-leftovers">§</a> **Names use the current noun of what they belong to.** A public type or member whose noun
+  matches no resource, operation, or model left in the package is stale, usually a rename's
+  leftover: `BulkInstancesOperationProvisioningState`, used only by `BulkCreate*` types after
+  `LaunchBulkInstancesOperation` was renamed `BulkCreate`. Rename it with its family 🟡, unless it
+  has shipped in a GA release ([H1](review-quality.md#h1--no-breaking-changes)). When a PR renames
+  a resource or type family, search the package's `api/*.cs` listing for the old noun; its leftovers
+  are in scope even on untouched lines, because the rename made them stale.
 - <a name="naming-time-to-live" href="#naming-time-to-live">§</a> For a duration concept abbreviated `TTL`, prefer `TimeToLive`. Prefer a `TimeSpan` type over a
   unit suffix such as `TimeToLiveInSeconds`; if fixed units are kept, apply the shared
   numeric-unit guidance. A hop count is not a duration.
@@ -300,7 +320,9 @@ What they cover:
     signature (`string widgetName, string operationId`) are a normal, correct pattern; only
     escalate when the names actually name the same semantic concept.
 
-<a name="naming-new-or-renamed" href="#naming-new-or-renamed">§</a> Apply these to **new or renamed** public API only. Pre-existing names on untouched lines are out
+<a name="naming-new-or-renamed" href="#naming-new-or-renamed">§</a> Apply these to **new or renamed** public API only; on a
+[GA flip](repository-rules.md#packaging-ga-api-surface), everything added since the last GA release
+counts as new. Pre-existing names on untouched lines are out
 of scope (see the [changed-code scope](review-quality.md#scope-changed-code)) — but a name on a
 line the PR is already changing, or inside a type the PR is already renaming, is fair game,
 because that is the cheapest moment it will ever be fixed.

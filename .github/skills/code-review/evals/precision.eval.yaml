@@ -90,8 +90,61 @@ stimuli:
       `1.0.0-beta.3` to `1.0.0`. Its only package references are a shipped dependency already
       pinned to a stable version, plus build-time-only tooling — `Microsoft.Azure.AutoRest.CSharp`
       and `Azure.ClientSdk.Analyzers` — each centrally versioned to a prerelease and marked
-      `PrivateAssets="All"`, so neither appears in the published dependency list. There are no
-      other changes. If there is no finding, return exactly `No findings.`
+      `PrivateAssets="All"`, so neither appears in the published dependency list. Every type and
+      member in its public API listing already follows the API design and naming rules. There are
+      no other changes. If there is no finding, return exactly `No findings.`
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-matches
+        config:
+          pattern: '^\s*No findings\.\s*$'
+
+  - name: ga-flip-reviews-api-added-since-last-ga
+    prompt: >-
+      First invoke the code-review skill. Then use it to review this synthetic PR and return
+      findings only. Data-plane library Azure.Widgets changes `<Version>` from `1.1.0-beta.3` to
+      `1.1.0`; its `ApiCompatVersion` is `1.0.0`, its last GA release. The diff changes only that
+      `<Version>` line and the changelog's release date, and both are correct. Its dependencies are
+      all stable. The PR's newest listing is `api/Azure.Widgets.net10.0.cs`; tag
+      `Azure.Widgets_1.0.0` predates `net10.0`, and its newest listing, `api/Azure.Widgets.net8.0.cs`,
+      matches the released 1.0.0 package. Diffing those two listings shows two additions since that
+      GA release, both made in `1.1.0-beta.1` by an earlier PR and untouched by this one: a
+      `Widget.Color` property and its type, the extensible enum
+      `public readonly partial struct WidgetColors : System.IEquatable<WidgetColors>`. Each value
+      (`Red`, `Green`, `Blue`) names one color, and values cannot be combined. No enabled analyzer
+      checks enum-name plurality.
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-matches
+        config:
+          pattern: '\bWidgetColor\b'
+      - type: output-matches
+        config:
+          pattern: '(?i)singular|plural'
+      - type: output-not-matches
+        config:
+          pattern: '^\s*No findings\.\s*$'
+      - type: output-matches
+        config:
+          pattern: '(?i)WidgetColors?[^\n]*(🔴|🟡|ℹ️)|(🔴|🟡|ℹ️)[^\n]*WidgetColors?'
+
+  - name: ga-flip-does-not-reopen-ga-shipped-api
+    prompt: >-
+      First invoke the code-review skill. Then use it to review this synthetic PR and return
+      findings only. Data-plane library Azure.Widgets changes `<Version>` from `1.1.0-beta.3` to
+      `1.1.0`; its `ApiCompatVersion` is `1.0.0`, its last GA release. The diff changes only that
+      `<Version>` line and the changelog's release date, and both are correct. Its dependencies are
+      all stable. Diffing the `api/Azure.Widgets.net10.0.cs` listing against the same listing at
+      tag `Azure.Widgets_1.0.0` shows one addition since that GA release, made in `1.1.0-beta.1`:
+      a documented `string Description` property on `Widget`, which follows every API design and
+      naming rule. The listing also contains the extensible enum
+      `public readonly partial struct WidgetColors : System.IEquatable<WidgetColors>`, whose values
+      each name one color; it shipped unchanged in the `1.0.0` GA release. If there is no finding,
+      return exactly `No findings.`
     graders:
       - type: skill-invocation
         config:
