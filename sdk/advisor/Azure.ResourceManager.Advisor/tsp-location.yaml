@@ -1,4 +1,4 @@
 directory: specification/advisor/resource-manager/Microsoft.Advisor/Advisor
-commit: 416d65ca9ba75611fd3d53f53c749804b49ad264
-repo: Azure/azure-rest-api-specs
+commit: 1be7cba29ec3d9eca43fd9c6894ccd9f42dc32dc
+repo: ravigupta99/azure-rest-api-specs
 emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json

@@ -25,12 +25,12 @@ namespace Azure.ResourceManager.Advisor.Samples
             // authenticate your client
             ArmClient client = new ArmClient(cred);
 
-            // this example assumes you already have this AdvisorRecommendationResource created on azure
-            // for more information of creating AdvisorRecommendationResource, please refer to the document of AdvisorRecommendationResource
+            // this example assumes you already have this ResourceRecommendationBaseResource created on azure
+            // for more information of creating ResourceRecommendationBaseResource, please refer to the document of ResourceRecommendationBaseResource
             string resourceUri = "resourceUri";
             string recommendationId = "recommendationId";
-            ResourceIdentifier resourceRecommendationBaseResourceId = AdvisorRecommendationResource.CreateResourceIdentifier(resourceUri, recommendationId);
-            AdvisorRecommendationResource resourceRecommendationBase = client.GetAdvisorRecommendationResource(resourceRecommendationBaseResourceId);
+            ResourceIdentifier resourceRecommendationBaseResourceId = ResourceRecommendationBaseResource.CreateResourceIdentifier(resourceUri, recommendationId);
+            ResourceRecommendationBaseResource resourceRecommendationBase = client.GetResourceRecommendationBaseResource(resourceRecommendationBaseResourceId);
 
             // get the collection of this SuppressionContractResource
             AdvisorSuppressionContractCollection collection = resourceRecommendationBase.GetAdvisorSuppressionContracts();
@@ -63,12 +63,12 @@ namespace Azure.ResourceManager.Advisor.Samples
             // authenticate your client
             ArmClient client = new ArmClient(cred);
 
-            // this example assumes you already have this AdvisorRecommendationResource created on azure
-            // for more information of creating AdvisorRecommendationResource, please refer to the document of AdvisorRecommendationResource
+            // this example assumes you already have this ResourceRecommendationBaseResource created on azure
+            // for more information of creating ResourceRecommendationBaseResource, please refer to the document of ResourceRecommendationBaseResource
             string resourceUri = "resourceUri";
             string recommendationId = "recommendationId";
-            ResourceIdentifier resourceRecommendationBaseResourceId = AdvisorRecommendationResource.CreateResourceIdentifier(resourceUri, recommendationId);
-            AdvisorRecommendationResource resourceRecommendationBase = client.GetAdvisorRecommendationResource(resourceRecommendationBaseResourceId);
+            ResourceIdentifier resourceRecommendationBaseResourceId = ResourceRecommendationBaseResource.CreateResourceIdentifier(resourceUri, recommendationId);
+            ResourceRecommendationBaseResource resourceRecommendationBase = client.GetResourceRecommendationBaseResource(resourceRecommendationBaseResourceId);
 
             // get the collection of this SuppressionContractResource
             AdvisorSuppressionContractCollection collection = resourceRecommendationBase.GetAdvisorSuppressionContracts();
@@ -96,12 +96,12 @@ namespace Azure.ResourceManager.Advisor.Samples
             // authenticate your client
             ArmClient client = new ArmClient(cred);
 
-            // this example assumes you already have this AdvisorRecommendationResource created on azure
-            // for more information of creating AdvisorRecommendationResource, please refer to the document of AdvisorRecommendationResource
+            // this example assumes you already have this ResourceRecommendationBaseResource created on azure
+            // for more information of creating ResourceRecommendationBaseResource, please refer to the document of ResourceRecommendationBaseResource
             string resourceUri = "resourceUri";
             string recommendationId = "recommendationId";
-            ResourceIdentifier resourceRecommendationBaseResourceId = AdvisorRecommendationResource.CreateResourceIdentifier(resourceUri, recommendationId);
-            AdvisorRecommendationResource resourceRecommendationBase = client.GetAdvisorRecommendationResource(resourceRecommendationBaseResourceId);
+            ResourceIdentifier resourceRecommendationBaseResourceId = ResourceRecommendationBaseResource.CreateResourceIdentifier(resourceUri, recommendationId);
+            ResourceRecommendationBaseResource resourceRecommendationBase = client.GetResourceRecommendationBaseResource(resourceRecommendationBaseResourceId);
 
             // get the collection of this SuppressionContractResource
             AdvisorSuppressionContractCollection collection = resourceRecommendationBase.GetAdvisorSuppressionContracts();
@@ -125,12 +125,12 @@ namespace Azure.ResourceManager.Advisor.Samples
             // authenticate your client
             ArmClient client = new ArmClient(cred);
 
-            // this example assumes you already have this AdvisorRecommendationResource created on azure
-            // for more information of creating AdvisorRecommendationResource, please refer to the document of AdvisorRecommendationResource
+            // this example assumes you already have this ResourceRecommendationBaseResource created on azure
+            // for more information of creating ResourceRecommendationBaseResource, please refer to the document of ResourceRecommendationBaseResource
             string resourceUri = "resourceUri";
             string recommendationId = "recommendationId";
-            ResourceIdentifier resourceRecommendationBaseResourceId = AdvisorRecommendationResource.CreateResourceIdentifier(resourceUri, recommendationId);
-            AdvisorRecommendationResource resourceRecommendationBase = client.GetAdvisorRecommendationResource(resourceRecommendationBaseResourceId);
+            ResourceIdentifier resourceRecommendationBaseResourceId = ResourceRecommendationBaseResource.CreateResourceIdentifier(resourceUri, recommendationId);
+            ResourceRecommendationBaseResource resourceRecommendationBase = client.GetResourceRecommendationBaseResource(resourceRecommendationBaseResourceId);
 
             // get the collection of this SuppressionContractResource
             AdvisorSuppressionContractCollection collection = resourceRecommendationBase.GetAdvisorSuppressionContracts();

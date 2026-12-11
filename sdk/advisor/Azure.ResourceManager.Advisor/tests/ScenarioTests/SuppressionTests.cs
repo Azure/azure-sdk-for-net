@@ -1,4 +1,4 @@
-﻿// Copyright (c) Microsoft Corporation. All rights reserved.
+// Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
 using System;
@@ -24,11 +24,11 @@ namespace Azure.ResourceManager.Advisor.Tests
         public async Task SuppressionsTest()
         {
             // get recommendations, we should get a non-empty list
-            var collection = Client.GetAdvisorRecommendations(DefaultSubscription.Id);
+            var collection = Client.GetResourceRecommendationBases(DefaultSubscription.Id);
             var recs = await collection.GetAllAsync().ToEnumerableAsync();
             Assert.GreaterOrEqual(recs.Count, 1);
 
-            AdvisorRecommendationResource recommendation = null;
+            ResourceRecommendationBaseResource recommendation = null;
 
             // standard properties must all be populated
             foreach (var rec in recs)

@@ -25,15 +25,15 @@ namespace Azure.ResourceManager.Advisor.Samples
             // authenticate your client
             ArmClient client = new ArmClient(cred);
 
-            // this example assumes you already have this AdvisorRecommendationResource created on azure
-            // for more information of creating AdvisorRecommendationResource, please refer to the document of AdvisorRecommendationResource
+            // this example assumes you already have this ResourceRecommendationBaseResource created on azure
+            // for more information of creating ResourceRecommendationBaseResource, please refer to the document of ResourceRecommendationBaseResource
             string resourceUri = "resourceUri";
             string recommendationId = "recommendationId";
-            ResourceIdentifier resourceRecommendationBaseResourceId = AdvisorRecommendationResource.CreateResourceIdentifier(resourceUri, recommendationId);
-            AdvisorRecommendationResource resourceRecommendationBase = client.GetAdvisorRecommendationResource(resourceRecommendationBaseResourceId);
+            ResourceIdentifier resourceRecommendationBaseResourceId = ResourceRecommendationBaseResource.CreateResourceIdentifier(resourceUri, recommendationId);
+            ResourceRecommendationBaseResource resourceRecommendationBase = client.GetResourceRecommendationBaseResource(resourceRecommendationBaseResourceId);
 
             // invoke the operation
-            AdvisorRecommendationResource result = await resourceRecommendationBase.GetAsync();
+            ResourceRecommendationBaseResource result = await resourceRecommendationBase.GetAsync();
 
             // the variable result is a resource, you could call other operations on this instance as well
             // but just for demo, we get its data from this resource instance

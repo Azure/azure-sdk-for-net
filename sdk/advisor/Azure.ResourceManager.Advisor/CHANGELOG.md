@@ -1,10 +1,15 @@
 # Release History
 
-## 1.0.0-beta.7 (Unreleased)
+## 1.1.0-beta.1 (Unreleased)
 
 ### Features Added
 
+- Updated the library to the Advisor service API version `2026-08-01-preview`.
+
 ### Breaking Changes
+
+- The generated surface now follows API version `2026-08-01-preview`. The triage types (`AdvisorTriageResource`, `AdvisorTriageRecommendationResource` and related collections and data models) are no longer available.
+- `AdvisorRecommendationResource` and `AdvisorRecommendationCollection` were replaced by `ResourceRecommendationBaseResource` and `ResourceRecommendationBaseCollection` (`GetAdvisorRecommendations` became `GetResourceRecommendationBases`).
 
 ### Bugs Fixed
 

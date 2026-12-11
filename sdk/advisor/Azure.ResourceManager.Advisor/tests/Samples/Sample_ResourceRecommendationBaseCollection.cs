@@ -25,13 +25,13 @@ namespace Azure.ResourceManager.Advisor.Samples
             // authenticate your client
             ArmClient client = new ArmClient(cred);
 
-            // get the collection of this AdvisorRecommendationResource
+            // get the collection of this ResourceRecommendationBaseResource
             string resourceUri = "resourceUri";
-            AdvisorRecommendationCollection collection = client.GetAdvisorRecommendations(new ResourceIdentifier(resourceUri));
+            ResourceRecommendationBaseCollection collection = client.GetResourceRecommendationBases(new ResourceIdentifier(resourceUri));
 
             // invoke the operation
             string recommendationId = "recommendationId";
-            AdvisorRecommendationResource result = await collection.GetAsync(recommendationId);
+            ResourceRecommendationBaseResource result = await collection.GetAsync(recommendationId);
 
             // the variable result is a resource, you could call other operations on this instance as well
             // but just for demo, we get its data from this resource instance
@@ -52,14 +52,14 @@ namespace Azure.ResourceManager.Advisor.Samples
             // authenticate your client
             ArmClient client = new ArmClient(cred);
 
-            // get the collection of this AdvisorRecommendationResource
+            // get the collection of this ResourceRecommendationBaseResource
             string subscriptionId = "subscriptionId";
             string scope = $"/subscriptions/{subscriptionId}";
-            AdvisorRecommendationCollection collection = client.GetAdvisorRecommendations(new ResourceIdentifier(scope));
+            ResourceRecommendationBaseCollection collection = client.GetResourceRecommendationBases(new ResourceIdentifier(scope));
 
             // invoke the operation and iterate over the result
             int? top = 10;
-            await foreach (AdvisorRecommendationResource item in collection.GetAllAsync(top: top))
+            await foreach (ResourceRecommendationBaseResource item in collection.GetAllAsync(top: top))
             {
                 // the variable item is a resource, you could call other operations on this instance as well
                 // but just for demo, we get its data from this resource instance
@@ -83,9 +83,9 @@ namespace Azure.ResourceManager.Advisor.Samples
             // authenticate your client
             ArmClient client = new ArmClient(cred);
 
-            // get the collection of this AdvisorRecommendationResource
+            // get the collection of this ResourceRecommendationBaseResource
             string resourceUri = "resourceUri";
-            AdvisorRecommendationCollection collection = client.GetAdvisorRecommendations(new ResourceIdentifier(resourceUri));
+            ResourceRecommendationBaseCollection collection = client.GetResourceRecommendationBases(new ResourceIdentifier(resourceUri));
 
             // invoke the operation
             string recommendationId = "recommendationId";
@@ -106,14 +106,14 @@ namespace Azure.ResourceManager.Advisor.Samples
             // authenticate your client
             ArmClient client = new ArmClient(cred);
 
-            // get the collection of this AdvisorRecommendationResource
+            // get the collection of this ResourceRecommendationBaseResource
             string resourceUri = "resourceUri";
-            AdvisorRecommendationCollection collection = client.GetAdvisorRecommendations(new ResourceIdentifier(resourceUri));
+            ResourceRecommendationBaseCollection collection = client.GetResourceRecommendationBases(new ResourceIdentifier(resourceUri));
 
             // invoke the operation
             string recommendationId = "recommendationId";
-            NullableResponse<AdvisorRecommendationResource> response = await collection.GetIfExistsAsync(recommendationId);
-            AdvisorRecommendationResource result = response.HasValue ? response.Value : null;
+            NullableResponse<ResourceRecommendationBaseResource> response = await collection.GetIfExistsAsync(recommendationId);
+            ResourceRecommendationBaseResource result = response.HasValue ? response.Value : null;
 
             if (result == null)
             {
