@@ -41,6 +41,6 @@ namespace Azure.AI.Agents.Persistent
         }
 
         /// <summary> The type of authentication, must be anonymous/connection/managed_identity. </summary>
-        internal OpenApiAuthType Type { get; set; }
+        public OpenApiAuthType Type { get; internal set; }
     }
 }

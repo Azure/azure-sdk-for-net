@@ -36,6 +36,6 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
         }
 
         /// <summary> The type of the message. </summary>
-        internal KnowledgeBaseMessageContentType Type { get; set; }
+        public KnowledgeBaseMessageContentType Type { get; internal set; }
     }
 }

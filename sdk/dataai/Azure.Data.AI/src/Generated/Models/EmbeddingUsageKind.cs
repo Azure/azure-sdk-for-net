@@ -11,7 +11,7 @@ using System.ComponentModel;
 namespace Azure.Data.AI
 {
     /// <summary> The implementation that reported embedding usage. </summary>
-    internal readonly partial struct EmbeddingUsageKind : IEquatable<EmbeddingUsageKind>
+    public readonly partial struct EmbeddingUsageKind : IEquatable<EmbeddingUsageKind>
     {
         private readonly string _value;
         /// <summary> Usage from a multimodal embedding model. </summary>

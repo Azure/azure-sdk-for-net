@@ -8,7 +8,7 @@ using System.ComponentModel;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> Target configuration types supported by optimization jobs. </summary>
-    internal readonly partial struct AgentOptimizationTargetConfigurationType : IEquatable<AgentOptimizationTargetConfigurationType>
+    public readonly partial struct AgentOptimizationTargetConfigurationType : IEquatable<AgentOptimizationTargetConfigurationType>
     {
         private readonly string _value;
         /// <summary> A registered Foundry agent. </summary>

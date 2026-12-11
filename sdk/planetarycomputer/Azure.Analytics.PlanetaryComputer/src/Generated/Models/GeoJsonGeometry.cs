@@ -42,7 +42,7 @@ namespace Azure.Analytics.PlanetaryComputer
         }
 
         /// <summary> Discriminator property for GeoJsonGeometry. </summary>
-        internal GeometryKind Type { get; set; }
+        public GeometryKind Type { get; internal set; }
 
         /// <summary> Optional bounding box of the geometry. </summary>
         public IList<float> BoundingBox { get; }

@@ -63,7 +63,7 @@ namespace Azure.Developer.LoadTesting
         public string Description { get; set; }
 
         /// <summary> The type of the trigger. </summary>
-        internal TriggerType Kind { get; set; }
+        public TriggerType Kind { get; internal set; }
 
         /// <summary> The current state of the trigger. </summary>
         public TriggerState? State { get; set; }

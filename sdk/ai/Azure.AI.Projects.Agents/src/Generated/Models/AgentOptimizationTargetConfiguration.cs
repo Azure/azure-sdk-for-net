@@ -33,6 +33,6 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <summary> Target configuration type. Additional types may be added in future API versions. </summary>
-        internal AgentOptimizationTargetConfigurationType Type { get; set; }
+        public AgentOptimizationTargetConfigurationType Type { get; internal set; }
     }
 }

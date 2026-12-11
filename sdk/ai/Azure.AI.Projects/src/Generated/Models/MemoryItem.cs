@@ -63,6 +63,6 @@ namespace Azure.AI.Projects.Memory
         public string Content { get; }
 
         /// <summary> The kind of the memory item. </summary>
-        internal MemoryItemKind Kind { get; set; }
+        public MemoryItemKind Kind { get; internal set; }
     }
 }

@@ -36,6 +36,6 @@ namespace Azure.Search.Documents.Indexes.Models
         }
 
         /// <summary> The kind of authentication to use. </summary>
-        internal McpServerAuthenticationKind Kind { get; set; }
+        public McpServerAuthenticationKind Kind { get; internal set; }
     }
 }

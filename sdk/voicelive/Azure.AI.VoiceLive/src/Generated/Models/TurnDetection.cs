@@ -35,7 +35,7 @@ namespace Azure.AI.VoiceLive
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Gets or sets the Type. </summary>
-        internal TurnDetectionType Type { get; set; }
+        /// <summary> Gets the Type. </summary>
+        public TurnDetectionType Type { get; internal set; }
     }
 }

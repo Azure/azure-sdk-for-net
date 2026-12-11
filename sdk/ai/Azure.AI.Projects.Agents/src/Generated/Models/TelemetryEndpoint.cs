@@ -40,7 +40,7 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <summary> The telemetry export endpoint kind. </summary>
-        internal TelemetryEndpointKind Kind { get; set; }
+        public TelemetryEndpointKind Kind { get; internal set; }
 
         /// <summary> Data types to export to this endpoint. Use an empty array to export no data. </summary>
         public IList<ExportedDataTypes> ExportedDataTypes { get; }

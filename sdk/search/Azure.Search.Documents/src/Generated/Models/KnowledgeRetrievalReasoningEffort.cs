@@ -36,6 +36,6 @@ namespace Azure.Search.Documents.KnowledgeBases.Models
         }
 
         /// <summary> The kind of reasoning effort. </summary>
-        internal KnowledgeRetrievalReasoningEffortKind Kind { get; set; }
+        public KnowledgeRetrievalReasoningEffortKind Kind { get; internal set; }
     }
 }

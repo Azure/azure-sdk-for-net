@@ -36,6 +36,6 @@ namespace Azure.AI.Language.Text
         }
 
         /// <summary> The kind of task result. </summary>
-        internal AnalyzeTextResultsKind Kind { get; set; }
+        public AnalyzeTextResultsKind Kind { get; internal set; }
     }
 }

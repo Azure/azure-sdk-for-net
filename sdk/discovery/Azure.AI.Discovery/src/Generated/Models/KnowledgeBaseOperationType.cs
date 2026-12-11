@@ -11,7 +11,7 @@ using System.ComponentModel;
 namespace Azure.AI.Discovery
 {
     /// <summary> Status indicating the KnowledgeBase operation. </summary>
-    internal readonly partial struct KnowledgeBaseOperationType : IEquatable<KnowledgeBaseOperationType>
+    public readonly partial struct KnowledgeBaseOperationType : IEquatable<KnowledgeBaseOperationType>
     {
         private readonly string _value;
         /// <summary> An indexing operation. </summary>

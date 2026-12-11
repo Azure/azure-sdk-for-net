@@ -32,7 +32,7 @@ namespace Azure.AI.Projects.Agents
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Gets or sets the Type. </summary>
-        internal ContainerSkillType Type { get; set; }
+        /// <summary> Gets the Type. </summary>
+        public ContainerSkillType Type { get; internal set; }
     }
 }

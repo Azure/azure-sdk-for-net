@@ -35,6 +35,6 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <summary> The destination type. </summary>
-        internal VoiceAgentPostCallDestinationType Type { get; set; }
+        public VoiceAgentPostCallDestinationType Type { get; internal set; }
     }
 }

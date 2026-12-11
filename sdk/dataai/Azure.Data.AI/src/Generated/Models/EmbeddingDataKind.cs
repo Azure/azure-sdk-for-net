@@ -11,7 +11,7 @@ using System.ComponentModel;
 namespace Azure.Data.AI
 {
     /// <summary> The implementation of an embedding result item. </summary>
-    internal readonly partial struct EmbeddingDataKind : IEquatable<EmbeddingDataKind>
+    public readonly partial struct EmbeddingDataKind : IEquatable<EmbeddingDataKind>
     {
         private readonly string _value;
         /// <summary> One dense vector from a multimodal model. </summary>

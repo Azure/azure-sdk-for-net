@@ -56,7 +56,7 @@ namespace Azure.AI.ContentUnderstanding
         }
 
         /// <summary> Figure kind. </summary>
-        internal DocumentFigureKind Kind { get; set; }
+        public DocumentFigureKind Kind { get; internal set; }
 
         /// <summary> Figure identifier. </summary>
         public string Id { get; }

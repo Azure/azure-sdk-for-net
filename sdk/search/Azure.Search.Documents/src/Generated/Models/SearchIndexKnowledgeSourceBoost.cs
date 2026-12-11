@@ -38,7 +38,7 @@ namespace Azure.Search.Documents.Indexes.Models
         }
 
         /// <summary> The kind of boost hint. </summary>
-        internal SearchIndexKnowledgeSourceBoostKind Kind { get; set; }
+        public SearchIndexKnowledgeSourceBoostKind Kind { get; internal set; }
 
         /// <summary> Natural-language instructions that explain when and how to apply the boost. </summary>
         public string BoostInstructions { get; set; }

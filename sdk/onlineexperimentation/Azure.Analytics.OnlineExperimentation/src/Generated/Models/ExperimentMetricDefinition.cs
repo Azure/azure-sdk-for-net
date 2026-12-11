@@ -36,6 +36,6 @@ namespace Azure.Analytics.OnlineExperimentation
         }
 
         /// <summary> Discriminator property for ExperimentMetricDefinition. </summary>
-        internal ExperimentMetricType Type { get; set; }
+        public ExperimentMetricType Type { get; internal set; }
     }
 }

@@ -36,6 +36,6 @@ namespace Azure.Communication.Messages
         }
 
         /// <summary> The type discriminator describing a message type. </summary>
-        internal CommunicationMessageKind Kind { get; set; }
+        public CommunicationMessageKind Kind { get; internal set; }
     }
 }

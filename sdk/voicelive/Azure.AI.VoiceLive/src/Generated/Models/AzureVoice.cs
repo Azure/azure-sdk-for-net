@@ -36,6 +36,6 @@ namespace Azure.AI.VoiceLive
         }
 
         /// <summary> The type of the Azure voice. </summary>
-        internal AzureVoiceType Type { get; set; }
+        public AzureVoiceType Type { get; internal set; }
     }
 }

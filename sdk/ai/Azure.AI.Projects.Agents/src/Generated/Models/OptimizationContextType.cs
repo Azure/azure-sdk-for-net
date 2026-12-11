@@ -8,7 +8,7 @@ using System.ComponentModel;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> Type of context supplied to an optimization workflow. </summary>
-    internal readonly partial struct OptimizationContextType : IEquatable<OptimizationContextType>
+    public readonly partial struct OptimizationContextType : IEquatable<OptimizationContextType>
     {
         private readonly string _value;
         /// <summary> Natural-language guidance that steers the desired optimization. </summary>

@@ -50,7 +50,7 @@ namespace Azure.Analytics.PlanetaryComputer
         }
 
         /// <summary> Discriminator property for StacItemOrStacItemCollection. </summary>
-        internal StacModelKind Kind { get; set; }
+        public StacModelKind Kind { get; internal set; }
 
         /// <summary> Stac Version. </summary>
         public string StacVersion { get; set; }

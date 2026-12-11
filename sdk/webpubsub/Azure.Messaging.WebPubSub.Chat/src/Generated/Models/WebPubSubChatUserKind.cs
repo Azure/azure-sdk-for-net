@@ -11,7 +11,7 @@ using System.ComponentModel;
 namespace Azure.Messaging.WebPubSub.Chat
 {
     /// <summary> Discriminator for the kind of chat user. </summary>
-    internal readonly partial struct WebPubSubChatUserKind : IEquatable<WebPubSubChatUserKind>
+    public readonly partial struct WebPubSubChatUserKind : IEquatable<WebPubSubChatUserKind>
     {
         private readonly string _value;
         /// <summary> A human end-user. </summary>

@@ -35,7 +35,7 @@ namespace Azure.AI.VoiceLive
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Gets or sets the Model. </summary>
-        internal EouDetectionModel Model { get; set; }
+        /// <summary> Gets the Model. </summary>
+        public EouDetectionModel Model { get; internal set; }
     }
 }

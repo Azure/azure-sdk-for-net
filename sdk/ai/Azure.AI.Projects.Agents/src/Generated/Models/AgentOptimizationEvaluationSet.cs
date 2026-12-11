@@ -33,6 +33,6 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <summary> Logical format of the evaluation set rows. </summary>
-        internal AgentOptimizationEvaluationSetType Type { get; set; }
+        public AgentOptimizationEvaluationSetType Type { get; internal set; }
     }
 }

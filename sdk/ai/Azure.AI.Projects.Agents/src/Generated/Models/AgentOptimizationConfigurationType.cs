@@ -8,7 +8,7 @@ using System.ComponentModel;
 namespace Azure.AI.Projects.Agents
 {
     /// <summary> Optimization job configuration types. </summary>
-    internal readonly partial struct AgentOptimizationConfigurationType : IEquatable<AgentOptimizationConfigurationType>
+    public readonly partial struct AgentOptimizationConfigurationType : IEquatable<AgentOptimizationConfigurationType>
     {
         private readonly string _value;
         /// <summary> Comparative agent optimization. </summary>

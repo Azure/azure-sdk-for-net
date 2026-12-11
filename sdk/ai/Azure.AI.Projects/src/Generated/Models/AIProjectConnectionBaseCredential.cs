@@ -31,6 +31,6 @@ namespace Azure.AI.Projects
         }
 
         /// <summary> The type of credential used by the connection. </summary>
-        internal CredentialType Type { get; set; }
+        public CredentialType Type { get; internal set; }
     }
 }

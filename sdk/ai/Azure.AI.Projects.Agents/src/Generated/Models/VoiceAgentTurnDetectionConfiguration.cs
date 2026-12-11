@@ -37,7 +37,7 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <summary> The turn-detection strategy. </summary>
-        internal VoiceAgentTurnDetectionType Type { get; set; }
+        public VoiceAgentTurnDetectionType Type { get; internal set; }
 
         /// <summary> Whether the input audio buffer is truncated automatically when speech stops. </summary>
         public bool? AutoTruncate { get; set; }

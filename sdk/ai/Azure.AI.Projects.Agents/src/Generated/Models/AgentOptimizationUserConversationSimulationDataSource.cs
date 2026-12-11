@@ -33,6 +33,6 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <summary> User-conversation-simulation source type. Additional types may be added in future API versions. </summary>
-        internal AgentOptimizationDataSourceType Type { get; set; }
+        public AgentOptimizationDataSourceType Type { get; internal set; }
     }
 }

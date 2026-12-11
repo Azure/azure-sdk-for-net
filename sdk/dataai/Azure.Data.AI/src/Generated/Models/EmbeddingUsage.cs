@@ -40,7 +40,7 @@ namespace Azure.Data.AI
         }
 
         /// <summary> The embedding implementation that reported this usage. </summary>
-        internal EmbeddingUsageKind Kind { get; set; }
+        public EmbeddingUsageKind Kind { get; internal set; }
 
         /// <summary> The number of input tokens. </summary>
         public long? PromptTokens { get; }

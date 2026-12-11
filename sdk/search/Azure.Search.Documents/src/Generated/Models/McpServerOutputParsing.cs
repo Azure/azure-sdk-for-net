@@ -36,6 +36,6 @@ namespace Azure.Search.Documents.Indexes.Models
         }
 
         /// <summary> The kind of output parsing to apply. </summary>
-        internal McpServerOutputParsingKind Kind { get; set; }
+        public McpServerOutputParsingKind Kind { get; internal set; }
     }
 }

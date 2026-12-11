@@ -46,6 +46,6 @@ namespace Azure.Analytics.PlanetaryComputer
         public DateTimeOffset? CreatedOn { get; }
 
         /// <summary> Discriminator for the ingestion source. </summary>
-        internal IngestionSourceKind Kind { get; set; }
+        public IngestionSourceKind Kind { get; internal set; }
     }
 }

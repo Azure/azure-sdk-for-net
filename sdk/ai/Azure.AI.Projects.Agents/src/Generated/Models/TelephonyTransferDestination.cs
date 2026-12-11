@@ -35,6 +35,6 @@ namespace Azure.AI.Projects.Agents
         }
 
         /// <summary> The telephony transfer destination type. </summary>
-        internal TelephonyTransferDestinationKind Kind { get; set; }
+        public TelephonyTransferDestinationKind Kind { get; internal set; }
     }
 }

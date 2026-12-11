@@ -56,7 +56,7 @@ namespace Azure.AI.Projects.Agents
         public string Id { get; }
 
         /// <summary> The telephony provider. </summary>
-        internal TelephonyProvider Provider { get; set; }
+        public TelephonyProvider Provider { get; internal set; }
 
         /// <summary> The Foundry connection name for the telephony provider. </summary>
         public string ConnectionName { get; }

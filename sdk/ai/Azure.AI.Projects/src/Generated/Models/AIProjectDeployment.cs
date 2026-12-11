@@ -35,7 +35,7 @@ namespace Azure.AI.Projects
         }
 
         /// <summary> The type of the deployment. </summary>
-        internal AIProjectDeploymentType Type { get; set; }
+        public AIProjectDeploymentType Type { get; internal set; }
 
         /// <summary> Name of the deployment. </summary>
         public string Name { get; }
