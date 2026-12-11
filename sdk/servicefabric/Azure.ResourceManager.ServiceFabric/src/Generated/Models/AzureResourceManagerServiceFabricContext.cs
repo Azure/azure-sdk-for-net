@@ -18,6 +18,11 @@ namespace Azure.ResourceManager.ServiceFabric
     [ModelReaderWriterBuildable(typeof(ApplicationDeltaHealthPolicy))]
     [ModelReaderWriterBuildable(typeof(ApplicationHealthPolicy))]
     [ModelReaderWriterBuildable(typeof(ApplicationMetricDescription))]
+    [ModelReaderWriterBuildable(typeof(ApplicationResourceProperties))]
+    [ModelReaderWriterBuildable(typeof(ApplicationResourceUpdateProperties))]
+    [ModelReaderWriterBuildable(typeof(ApplicationTypeResourceProperties))]
+    [ModelReaderWriterBuildable(typeof(ApplicationTypeVersionResourceProperties))]
+    [ModelReaderWriterBuildable(typeof(ApplicationTypeVersionsCleanupPolicy))]
     [ModelReaderWriterBuildable(typeof(ApplicationUpgradePolicy))]
     [ModelReaderWriterBuildable(typeof(ApplicationUserAssignedIdentity))]
     [ModelReaderWriterBuildable(typeof(ArmApplicationHealthPolicy))]
@@ -33,6 +38,8 @@ namespace Azure.ResourceManager.ServiceFabric
     [ModelReaderWriterBuildable(typeof(ClusterNodeTypeDescription))]
     [ModelReaderWriterBuildable(typeof(ClusterNotification))]
     [ModelReaderWriterBuildable(typeof(ClusterNotificationTarget))]
+    [ModelReaderWriterBuildable(typeof(ClusterProperties))]
+    [ModelReaderWriterBuildable(typeof(ClusterPropertiesUpdateParameters))]
     [ModelReaderWriterBuildable(typeof(ClusterServerCertificateCommonName))]
     [ModelReaderWriterBuildable(typeof(ClusterServerCertificateCommonNames))]
     [ModelReaderWriterBuildable(typeof(ClusterUpgradeDeltaHealthPolicy))]
@@ -77,6 +84,7 @@ namespace Azure.ResourceManager.ServiceFabric
     [ModelReaderWriterBuildable(typeof(UpgradableVersionPathResult))]
     [ModelReaderWriterBuildable(typeof(UpgradableVersionsDescription))]
     [ModelReaderWriterBuildable(typeof(UserAssignedIdentity))]
+    [ModelReaderWriterBuildable(typeof(VMSize))]
     public partial class AzureResourceManagerServiceFabricContext : ModelReaderWriterContext
     {
     }

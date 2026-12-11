@@ -83,7 +83,7 @@ namespace Azure.ResourceManager.Quantum.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<QuantumWorkspaceData, QuantumWorkspaceResource>(new QuantumWorkspaceDataAsync0CollectionResultOfT(WorkspacesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableQuantumSubscriptionResource.GetQuantumWorkspaces"), data => new QuantumWorkspaceResource(Client, data));
+            return new AsyncPageableWrapper<QuantumWorkspaceData, QuantumWorkspaceResource>(new Workspaces.GetBySubscriptionAsyncCollectionResultOfT(WorkspacesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableQuantumSubscriptionResource.GetQuantumWorkspaces"), data => new QuantumWorkspaceResource(Client, data));
         }
 
         /// <summary>
@@ -111,7 +111,7 @@ namespace Azure.ResourceManager.Quantum.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<QuantumWorkspaceData, QuantumWorkspaceResource>(new QuantumWorkspaceData0CollectionResultOfT(WorkspacesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableQuantumSubscriptionResource.GetQuantumWorkspaces"), data => new QuantumWorkspaceResource(Client, data));
+            return new PageableWrapper<QuantumWorkspaceData, QuantumWorkspaceResource>(new Workspaces.GetBySubscriptionCollectionResultOfT(WorkspacesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableQuantumSubscriptionResource.GetQuantumWorkspaces"), data => new QuantumWorkspaceResource(Client, data));
         }
 
         /// <summary>
@@ -239,7 +239,7 @@ namespace Azure.ResourceManager.Quantum.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new QuantumProviderOfferAsyncCollectionResultOfT(
+            return new Offerings.GetProviderOfferingsAsyncCollectionResultOfT(
                 OfferingsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 locationName,
@@ -275,7 +275,7 @@ namespace Azure.ResourceManager.Quantum.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new QuantumProviderOfferCollectionResultOfT(
+            return new Offerings.GetProviderOfferingsCollectionResultOfT(
                 OfferingsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 locationName,
@@ -309,7 +309,7 @@ namespace Azure.ResourceManager.Quantum.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new QuantumSuiteOfferAsyncCollectionResultOfT(SuiteOffersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableQuantumSubscriptionResource.GetSuiteOffer");
+            return new SuiteOffers.GetSuiteOfferAsyncCollectionResultOfT(SuiteOffersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableQuantumSubscriptionResource.GetSuiteOffer");
         }
 
         /// <summary>
@@ -337,7 +337,7 @@ namespace Azure.ResourceManager.Quantum.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new QuantumSuiteOfferCollectionResultOfT(SuiteOffersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableQuantumSubscriptionResource.GetSuiteOffer");
+            return new SuiteOffers.GetSuiteOfferCollectionResultOfT(SuiteOffersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableQuantumSubscriptionResource.GetSuiteOffer");
         }
     }
 }

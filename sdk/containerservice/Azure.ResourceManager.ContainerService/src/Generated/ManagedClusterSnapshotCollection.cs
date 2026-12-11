@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.ContainerService
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ManagedClusterSnapshotData, ManagedClusterSnapshotResource>(new ManagedClusterSnapshotDataAsyncCollectionResultOfT(_managedClusterSnapshotsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ManagedClusterSnapshotCollection.GetAll"), data => new ManagedClusterSnapshotResource(Client, data));
+            return new AsyncPageableWrapper<ManagedClusterSnapshotData, ManagedClusterSnapshotResource>(new ManagedClusterSnapshots.GetByResourceGroupAsyncCollectionResultOfT(_managedClusterSnapshotsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ManagedClusterSnapshotCollection.GetAll"), data => new ManagedClusterSnapshotResource(Client, data));
         }
 
         /// <summary>
@@ -315,7 +315,7 @@ namespace Azure.ResourceManager.ContainerService
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ManagedClusterSnapshotData, ManagedClusterSnapshotResource>(new ManagedClusterSnapshotDataCollectionResultOfT(_managedClusterSnapshotsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ManagedClusterSnapshotCollection.GetAll"), data => new ManagedClusterSnapshotResource(Client, data));
+            return new PageableWrapper<ManagedClusterSnapshotData, ManagedClusterSnapshotResource>(new ManagedClusterSnapshots.GetByResourceGroupCollectionResultOfT(_managedClusterSnapshotsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "ManagedClusterSnapshotCollection.GetAll"), data => new ManagedClusterSnapshotResource(Client, data));
         }
 
         /// <summary>

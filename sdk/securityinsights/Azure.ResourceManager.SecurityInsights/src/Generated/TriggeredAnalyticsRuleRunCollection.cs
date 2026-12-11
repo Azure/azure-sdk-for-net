@@ -181,7 +181,7 @@ namespace Azure.ResourceManager.SecurityInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<TriggeredAnalyticsRuleRunData, TriggeredAnalyticsRuleRunResource>(new TriggeredAnalyticsRuleRunDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<TriggeredAnalyticsRuleRunData, TriggeredAnalyticsRuleRunResource>(new GetTriggeredAnalyticsRuleRuns.GetAllAsyncCollectionResultOfT(
                 _getTriggeredAnalyticsRuleRunsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -215,7 +215,7 @@ namespace Azure.ResourceManager.SecurityInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<TriggeredAnalyticsRuleRunData, TriggeredAnalyticsRuleRunResource>(new TriggeredAnalyticsRuleRunDataCollectionResultOfT(
+            return new PageableWrapper<TriggeredAnalyticsRuleRunData, TriggeredAnalyticsRuleRunResource>(new GetTriggeredAnalyticsRuleRuns.GetAllCollectionResultOfT(
                 _getTriggeredAnalyticsRuleRunsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

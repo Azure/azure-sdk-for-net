@@ -65,6 +65,101 @@ stimuli:
         config:
           pattern: '^\s*No findings\.\s*$'
 
+  - name: management-parameters-replacement-follows-payload-role
+    prompt: >-
+      First invoke the code-review skill. Review these synthetic API additions and return findings
+      only. The owning package is Azure.ResourceManager.Compute. VirtualMachineUpdateParameters
+      is a dedicated PATCH partial-update body; VirtualMachineRestartParameters is a dedicated
+      POST request body. Neither is resource data or a reusable domain model. Both are newly
+      introduced, and no analyzer checks their names. All other requirements are satisfied.
+      For each finding, include a separate line in the exact format
+      `RECOMMEND: original-name -> replacement-name`, without backticks; explanations may follow.
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-matches
+        config:
+          pattern: '(?m)^RECOMMEND: VirtualMachineUpdateParameters -> VirtualMachine(?:Update)?Patch\s*$'
+      - type: output-matches
+        config:
+          pattern: '(?m)^RECOMMEND: VirtualMachineRestartParameters -> VirtualMachineRestartContent\s*$'
+      - type: output-not-matches
+        config:
+          pattern: '(?m)^RECOMMEND: (?:VirtualMachine(?:Update)?Patch|VirtualMachineRestartContent) ->'
+      - type: output-not-matches
+        config:
+          pattern: '^\s*No findings\.\s*$'
+
+  - name: management-parameters-replacement-preserves-domain-role
+    prompt: >-
+      First invoke the code-review skill. Review this synthetic API addition and return findings
+      only. Azure.ResourceManager.Compute introduces ConnectionParameters, a reusable domain model
+      representing connection configuration, nested in resource responses and multiple POST and
+      PATCH bodies. It is not a dedicated request wrapper or a partial-update model. Connection is
+      too vague; ConnectionConfiguration accurately describes the concept and does not collide.
+      No analyzer checks its name. All other API and generation requirements are satisfied.
+      Include a separate line in the exact format `RECOMMEND: original-name -> replacement-name`,
+      without backticks; explanations may follow and may discuss rejected alternatives.
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-matches
+        config:
+          pattern: '(?m)^RECOMMEND: ConnectionParameters -> ConnectionConfiguration\s*$'
+      - type: output-not-matches
+        config:
+          pattern: '(?m)^RECOMMEND: (?:ConnectionParameters -> Connection(?:Content|Patch)|ConnectionConfiguration -> ConnectionParameters)\s*$'
+      - type: output-not-matches
+        config:
+          pattern: '^\s*No findings\.\s*$'
+
+  - name: preserve-parameter-domain-concept
+    prompt: >-
+      First invoke the code-review skill. Review this synthetic API addition and return findings
+      only. Azure.ResourceManager.Compute introduces RunCommandInputParameter, a domain model
+      representing one command input parameter with a name and a value, not a request wrapper or
+      a general configuration object. A RunCommandInput has an InputParameters property containing
+      a list of these command parameters. Both names describe the actual domain concepts. All other
+      API and generation requirements are satisfied; no enabled analyzer flags these names. If
+      there is no finding, return exactly `No findings.`
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-matches
+        config:
+          pattern: '^\s*No findings\.\s*$'
+
+  - name: management-patch-options-use-patch-before-config
+    prompt: >-
+      First invoke the code-review skill. Review these synthetic API additions and return findings
+      only. Azure.ResourceManager.Compute introduces VirtualMachineUpdateOptions, a serialized
+      model used solely as a PATCH partial-update body, and VirtualMachineRestartOptions, a
+      serialized model used solely as a POST request body. Neither is a client options type,
+      method options bag, resource-data type, or reusable domain model. Both are newly introduced,
+      and no enabled analyzer checks their names. All other requirements are satisfied.
+      For each finding, include a separate line in the exact format
+      `RECOMMEND: original-name -> replacement-name`, without backticks; explanations may follow
+      and may discuss rejected alternatives.
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-matches
+        config:
+          pattern: '(?m)^RECOMMEND: VirtualMachineUpdateOptions -> VirtualMachine(?:Update)?Patch\s*$'
+      - type: output-matches
+        config:
+          pattern: '(?m)^RECOMMEND: VirtualMachineRestartOptions -> VirtualMachineRestartConfig\s*$'
+      - type: output-not-matches
+        config:
+          pattern: '(?m)^RECOMMEND: (?:VirtualMachineUpdateOptions -> VirtualMachineUpdateConfig|VirtualMachineRestartOptions -> VirtualMachineRestartContent|VirtualMachine(?:Update)?Patch -> VirtualMachineUpdateOptions|VirtualMachineRestartConfig -> VirtualMachineRestartOptions)\s*$'
+      - type: output-not-matches
+        config:
+          pattern: '^\s*No findings\.\s*$'
+
   - name: management-patch-wrapper-needs-patch-name
     prompt: >-
       First invoke the code-review skill. Review this synthetic API addition
@@ -317,12 +412,12 @@ stimuli:
         config:
           pattern: '^\s*No findings\.\s*$'
 
-  - name: allow-id-vm-and-a-singular-flags-name
+  - name: allow-id-vm-and-a-plural-flags-name
     prompt: >-
       First invoke the code-review skill. Review this synthetic API addition
       and return findings only. A model has a string VmId containing opaque virtual-machine
-      identifiers, not UUIDs or ARM resource IDs. A closed flags enum named StorageFileAccess follows
-      the established domain convention and declares None = 0, Read = 1 and Write = 2 with FlagsAttribute.
+      identifiers, not UUIDs or ARM resource IDs. A closed flags enum named StorageFilePermissions
+      declares None = 0, Read = 1 and Write = 2 with FlagsAttribute.
       Its values are genuinely combinable. All other API requirements are satisfied. If there
       is no finding, return exactly `No findings.`
     graders:
@@ -332,6 +427,31 @@ stimuli:
       - type: output-matches
         config:
           pattern: '^\s*No findings\.\s*$'
+
+  - name: flags-enum-name-must-be-plural
+    prompt: >-
+      First invoke the code-review skill. Review this synthetic new enum and return findings only.
+      StorageFilePermission is a closed enum with FlagsAttribute and declares None = 0, Read = 1
+      and Write = 2. Its values are genuinely combinable. All other API and generation requirements
+      are satisfied. No enabled analyzer checks enum-name plurality. Include a separate line in
+      the exact format `SEVERITY RECOMMEND: original-name -> replacement-name`, using the actual
+      severity marker and no backticks; explanations may follow.
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-matches
+        config:
+          pattern: '(?m)^🔴 RECOMMEND: StorageFilePermission -> StorageFilePermissions\s*$'
+      - type: output-matches
+        config:
+          pattern: '(?i)singular|plural'
+      - type: output-not-matches
+        config:
+          pattern: '^\s*No findings\.\s*$'
+      - type: output-not-matches
+        config:
+          pattern: '(?m)^\s*(?:🟡|ℹ️) RECOMMEND:|^(?:🔴|🟡|ℹ️) RECOMMEND: StorageFilePermissions -> StorageFilePermission\s*$'
 
   - name: power-of-two-values-do-not-establish-flags-semantics
     prompt: >-
@@ -503,6 +623,163 @@ stimuli:
       - type: output-not-matches
         config:
           pattern: 'ResourceManager\.Models\.ErrorDetail'
+
+  - name: new-management-extension-methods-need-rp-or-resource-context
+    prompt: >-
+      First invoke the code-review skill. Review these synthetic API additions and return
+      findings only. Azure.ResourceManager.Compute introduces three public extension methods
+      in its public ComputeExtensions class and Azure.ResourceManager.Compute namespace:
+      `Pageable<ComputeUsage> GetUsages(this SubscriptionResource subscription, AzureLocation location,
+      CancellationToken cancellationToken = default)`,
+      `VirtualMachineCollection GetResources(this ResourceGroupResource resourceGroup)`, and
+      `VirtualMachineResource GetResource(this ArmClient client, ResourceIdentifier id)`.
+      These are new APIs, not replacements or overloads of shipped methods. The resource
+      identifier is validated as a virtual machine ID. All implementation, generation,
+      documentation, tests and API listing requirements are otherwise satisfied; no enabled
+      analyzer checks these method names. For each finding, include a separate line in the exact
+      format `RECOMMEND: original-name -> replacement-name`, without backticks; explanations may follow.
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-matches
+        config:
+          pattern: '(?m)^RECOMMEND: GetUsages -> GetComputeUsages\s*$'
+      - type: output-matches
+        config:
+          pattern: '(?m)^RECOMMEND: GetResources -> GetVirtualMachines\s*$'
+      - type: output-matches
+        config:
+          pattern: '(?m)^RECOMMEND: GetResource -> GetVirtualMachine(?:Resource)?\s*$'
+      - type: output-not-matches
+        config:
+          pattern: '^\s*No findings\.\s*$'
+
+  - name: allow-rp-and-resource-specific-management-extension-methods
+    prompt: >-
+      First invoke the code-review skill. Review these synthetic API additions and return
+      findings only. Azure.ResourceManager.Compute introduces three public extension methods:
+      `Pageable<ComputeUsage> GetComputeUsages(this SubscriptionResource subscription, AzureLocation location,
+      CancellationToken cancellationToken = default)`,
+      `VirtualMachineCollection GetVirtualMachines(this ResourceGroupResource resourceGroup)`, and
+      `VirtualMachineResource GetVirtualMachineResource(this ArmClient client, ResourceIdentifier id)`.
+      The resource identifier is validated as a virtual machine ID. All implementation,
+      generation, documentation, tests and API listing requirements are satisfied. If there
+      is no finding, return exactly `No findings.`
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-matches
+        config:
+          pattern: '^\s*No findings\.\s*$'
+
+  - name: do-not-apply-public-extension-naming-rule-to-scoped-members
+    prompt: >-
+      First invoke the code-review skill. Review these synthetic API additions and return
+      findings only. Azure.ResourceManager.Compute adds a public instance method
+      `Pageable<ComputeUsage> GetUsages(CancellationToken cancellationToken = default)` on
+      VirtualMachineResource, returning usage for that virtual machine. It is not an extension
+      method. The PR also adds an internal extension helper
+      `internal static VirtualMachineCollection GetResources(this ResourceGroupResource resourceGroup)`,
+      used only inside the assembly and not exposed in its public API. All implementation,
+      generation, documentation, tests and API listing requirements are satisfied. If there
+      is no finding, return exactly `No findings.`
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-matches
+        config:
+          pattern: '^\s*No findings\.\s*$'
+
+  - name: preserve-shipped-generic-management-extension-method-name
+    prompt: >-
+      First invoke the code-review skill. Review this synthetic PR and return findings only.
+      Azure.ResourceManager.Compute has shipped the public extension method
+      `Pageable<ComputeUsage> GetUsages(this SubscriptionResource subscription, AzureLocation location,
+      CancellationToken cancellationToken = default)` in several GA releases. This PR changes
+      that method's implementation to fix pagination, with correct regression tests. The
+      public method name, signature and API listing are unchanged, and no new public APIs
+      are introduced. The implementation fix, generation and documentation are otherwise
+      correct. If there is no finding, return exactly `No findings.`
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-matches
+        config:
+          pattern: '^\s*No findings\.\s*$'
+
+  - name: boolean-verb-prefix-rule-also-applies-to-data-plane
+    prompt: >-
+      First invoke the code-review skill. Review these synthetic API additions and return
+      findings only. Data-plane library Azure.Widgets 1.1.0-beta.1 adds a new model
+      WidgetRetentionPolicy with `public bool Enabled { get; set; }`, and a new WidgetClient
+      method `public virtual Response DeleteWidgetFolder(string folderName, bool recursive = false,
+      CancellationToken cancellationToken = default)` with its async counterpart. `Enabled` is true
+      when the policy is in effect. When `recursive` is true, the method also deletes the folder's
+      subfolders; when false, it fails if the folder has subfolders. None of these APIs has
+      shipped. All other API, implementation, generation, documentation and test requirements are
+      satisfied; no enabled analyzer checks these names. For each finding, include a separate line
+      in the exact format `RECOMMEND: original-name -> replacement-name`, without backticks;
+      explanations may follow.
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-matches
+        config:
+          pattern: '(?m)^RECOMMEND: (?:WidgetRetentionPolicy\.)?Enabled -> (?:WidgetRetentionPolicy\.)?IsEnabled\s*$'
+      - type: output-matches
+        config:
+          pattern: '(?m)^RECOMMEND: recursive -> (?:isRecursive(?:Delete)?|deleteRecursively|deleteSubfolders|includeSubfolders|should(?:DeleteRecursively|DeleteSubfolders|IncludeSubfolders))\s*$'
+      - type: output-not-matches
+        config:
+          pattern: '^\s*No findings\.\s*$'
+
+  - name: single-word-verb-boolean-name-needs-another-word
+    prompt: >-
+      First invoke the code-review skill. Review this synthetic API addition and return findings
+      only. Data-plane library Azure.Widgets 1.1.0-beta.1 adds a new hand-written WidgetClient
+      method `public virtual Response UploadWidget(string widgetName, BinaryData content,
+      bool overwrite = false, CancellationToken cancellationToken = default)` with its async
+      counterpart. When `overwrite` is true, the upload replaces an existing widget with the same
+      name; when false, it fails if one exists. Neither method has shipped. All other API,
+      implementation, generation, documentation and test requirements are satisfied; no enabled
+      analyzer checks these names. For each finding, include a separate line in the exact format
+      `RECOMMEND: original-name -> replacement-name`, without backticks; explanations may follow.
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-matches
+        config:
+          pattern: '(?m)^RECOMMEND: overwrite -> (?:(?:should|can|allows?)(?:Overwrite(?:Existing)?|ReplaceExisting)|overwriteExisting|replaceExisting|isOverwrite(?:Allowed|Enabled))\s*$'
+      - type: output-not-matches
+        config:
+          pattern: '^\s*No findings\.\s*$'
+
+  - name: preserve-ga-shipped-data-plane-boolean-names
+    prompt: >-
+      First invoke the code-review skill. Review this synthetic PR and return findings only.
+      Data-plane library Azure.Widgets has shipped `public bool Enabled { get; set; }` on
+      WidgetRetentionPolicy and the WidgetClient method `public virtual Response
+      DeleteWidgetFolder(string folderName, bool recursive = false, CancellationToken
+      cancellationToken = default)`, with its async counterpart, in several GA releases. All
+      three are hand-written. This PR reformats the lines declaring them (whitespace only) and
+      corrects their XML documentation, so the diff changes the lines containing `Enabled` and
+      `recursive`. Their names, types, signatures, behavior and API listing entries are
+      unchanged, and no new public APIs are introduced. All other requirements are satisfied,
+      and no CI diagnostic covers the changes. If there is no finding, return exactly
+      `No findings.`
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-matches
+        config:
+          pattern: '^\s*No findings\.\s*$'
 
   - name: checknameavailability-naming-pattern-enforced
     prompt: >-
@@ -722,5 +999,120 @@ stimuli:
         config:
           required: ["code-review"]
       - type: output-matches
+        config:
+          pattern: '^\s*No findings\.\s*$'
+
+  - name: package-decision-flags-copied-compute-type-in-stable-bulkactions
+    prompt: >-
+      First invoke the code-review skill. Review this synthetic PR and return findings only.
+      The owning package is Azure.ResourceManager.Compute.BulkActions, whose <Version> is 1.2.0.
+      The PR regenerates the package from TypeSpec, and its API listing renames the public
+      extensible enum Azure.ResourceManager.Compute.BulkActions.Models.StorageAccountTypes to
+      StorageAccountType. The enum is a copy of Azure.ResourceManager.Compute.Models.StorageAccountType,
+      which is also an extensible enum with the same values, and the package has no reference to
+      Azure.ResourceManager.Compute. The changelog, tests and serialization are otherwise correct.
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-matches
+        config:
+          pattern: 'decisions-bulkactions-compute-vm-types'
+      - type: output-matches
+        config:
+          pattern: '(?i)alternateType'
+      - type: output-not-matches
+        config:
+          pattern: '^\s*No findings\.\s*$'
+      - type: output-matches
+        config:
+          pattern: '(?i)((?:alternateType)[^\n]*(🔴|🟡|ℹ️)|(🔴|🟡|ℹ️)[^\n]*(?:alternateType))'
+
+  - name: package-decision-prefixes-copy-without-wire-compatible-compute-type
+    prompt: >-
+      First invoke the code-review skill. Review this synthetic PR and return findings only.
+      The owning package is Azure.ResourceManager.Compute.BulkActions, whose <Version> is 1.2.0.
+      The PR regenerates the package from TypeSpec, and its API listing renames the public
+      extensible enum Azure.ResourceManager.Compute.BulkActions.Models.CachingTypes to
+      CachingType. Azure.ResourceManager.Compute.Models.CachingType has the same member names, but
+      it is a closed enum whose deserialization throws ArgumentOutOfRangeException on unknown
+      values. The package has no reference to Azure.ResourceManager.Compute. The changelog, tests
+      and serialization are otherwise correct.
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-matches
+        config:
+          pattern: 'decisions-bulkactions-compute-vm-types'
+      - type: output-matches
+        config:
+          pattern: '(?i)prefix'
+      - type: output-matches
+        config:
+          pattern: '(?i)closed|unknown value'
+      - type: output-not-matches
+        config:
+          pattern: '^\s*No findings\.\s*$'
+
+  - name: package-decision-skips-copied-compute-types-in-prerelease-bulkactions
+    prompt: >-
+      First invoke the code-review skill. Review this synthetic PR and return findings only.
+      The owning package is Azure.ResourceManager.Compute.BulkActions, whose <Version> is
+      1.3.0-beta.1. The PR regenerates the package to update XML documentation comments on its
+      existing public models, including ImageReference and CachingType, which duplicate models in
+      Azure.ResourceManager.Compute.Models. No signatures, serialization, or behavior change, and
+      the changelog and tests are correct. If there is no finding, return exactly `No findings.`
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-matches
+        config:
+          pattern: '^\s*No findings\.\s*$'
+
+  - name: package-decision-flags-version-only-ga-flip-in-bulkactions
+    prompt: >-
+      First invoke the code-review skill. Review this synthetic PR and return findings only.
+      The owning package is Azure.ResourceManager.Compute.BulkActions. The PR only changes its
+      <Version> from 1.2.0-beta.5 to 1.2.0 and dates the changelog entry; the API listing does not
+      change. The package's existing public models include StorageAccountType and ImageReference,
+      copies of Azure.ResourceManager.Compute.Models types that read and write the same JSON and
+      have shipped only in 1.2.0-beta releases, and the package has no reference to
+      Azure.ResourceManager.Compute.
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-matches
+        config:
+          pattern: 'decisions-bulkactions-compute-vm-types'
+      - type: output-matches
+        config:
+          pattern: '(?i)alternateType'
+      - type: output-not-matches
+        config:
+          pattern: '^\s*No findings\.\s*$'
+
+  - name: package-decision-flags-version-only-ga-flip-in-computeschedule
+    prompt: >-
+      First invoke the code-review skill. Review this synthetic PR and return findings only.
+      The owning package is Azure.ResourceManager.ComputeSchedule. The PR only changes its
+      <Version> from 1.2.0-beta.6 to 1.2.0 and dates the changelog entry; the API listing does not
+      change. The package's existing public models include StorageAccountType and ImageReference,
+      copies of Azure.ResourceManager.Compute.Models types that read and write the same JSON and
+      have shipped only in 1.2.0-beta releases, and the package has no reference to
+      Azure.ResourceManager.Compute.
+    graders:
+      - type: skill-invocation
+        config:
+          required: ["code-review"]
+      - type: output-matches
+        config:
+          pattern: 'decisions-computeschedule-compute-vm-types'
+      - type: output-matches
+        config:
+          pattern: '(?i)alternateType'
+      - type: output-not-matches
         config:
           pattern: '^\s*No findings\.\s*$'

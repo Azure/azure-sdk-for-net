@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.Maps
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<MapsPrivateLinkResourceData, MapsPrivateLinkResource>(new MapsPrivateLinkResourceDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<MapsPrivateLinkResourceData, MapsPrivateLinkResource>(new PrivateLinkResources.GetByAccountAsyncCollectionResultOfT(
                 _privateLinkResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.Maps
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<MapsPrivateLinkResourceData, MapsPrivateLinkResource>(new MapsPrivateLinkResourceDataCollectionResultOfT(
+            return new PageableWrapper<MapsPrivateLinkResourceData, MapsPrivateLinkResource>(new PrivateLinkResources.GetByAccountCollectionResultOfT(
                 _privateLinkResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

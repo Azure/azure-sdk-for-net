@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.BotService
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<BotServiceNetworkSecurityPerimeterConfigurationData, BotServiceNetworkSecurityPerimeterConfigurationResource>(new BotServiceNetworkSecurityPerimeterConfigurationDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<BotServiceNetworkSecurityPerimeterConfigurationData, BotServiceNetworkSecurityPerimeterConfigurationResource>(new NetworkSecurityPerimeterConfigurations.GetAllAsyncCollectionResultOfT(
                 _networkSecurityPerimeterConfigurationsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.BotService
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<BotServiceNetworkSecurityPerimeterConfigurationData, BotServiceNetworkSecurityPerimeterConfigurationResource>(new BotServiceNetworkSecurityPerimeterConfigurationDataCollectionResultOfT(
+            return new PageableWrapper<BotServiceNetworkSecurityPerimeterConfigurationData, BotServiceNetworkSecurityPerimeterConfigurationResource>(new NetworkSecurityPerimeterConfigurations.GetAllCollectionResultOfT(
                 _networkSecurityPerimeterConfigurationsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

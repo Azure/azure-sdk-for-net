@@ -16,7 +16,7 @@ namespace Azure.AI.Projects.Agents
         /// <summary> Initializes a new instance of <see cref="AzureFunctionDefinitionFunction"/>. </summary>
         /// <param name="name"> The name of the function to be called. </param>
         /// <param name="parameters"> The parameters the functions accepts, described as a JSON Schema object. </param>
-        internal AzureFunctionDefinitionFunction(string name, BinaryData parameters)
+        internal AzureFunctionDefinitionFunction(string name, IDictionary<string, BinaryData> parameters)
         {
             Name = name;
             Parameters = parameters;
@@ -27,7 +27,7 @@ namespace Azure.AI.Projects.Agents
         /// <param name="description"> A description of what the function does, used by the model to choose when and how to call the function. </param>
         /// <param name="parameters"> The parameters the functions accepts, described as a JSON Schema object. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AzureFunctionDefinitionFunction(string name, string description, BinaryData parameters, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AzureFunctionDefinitionFunction(string name, string description, IDictionary<string, BinaryData> parameters, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Name = name;
             Description = description;
@@ -67,6 +67,6 @@ namespace Azure.AI.Projects.Agents
         /// </list>
         /// </para>
         /// </summary>
-        public BinaryData Parameters { get; }
+        public IDictionary<string, BinaryData> Parameters { get; }
     }
 }
