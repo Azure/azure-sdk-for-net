@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.Text.Json;
 using Azure.Core;
 using Azure.ResourceManager.ContainerRegistry.Models;
+using Azure.ResourceManager.Models;
 using NUnit.Framework;
 
 namespace Azure.ResourceManager.ContainerRegistry.Tests
@@ -44,15 +45,24 @@ namespace Azure.ResourceManager.ContainerRegistry.Tests
         }
 
         [Test]
-        public void CurrentImportSourceFactoryStillUsesRegistryUri()
+        public void LegacyImportSourceFactoryRetainsOptionalArguments()
         {
-            var uri = new Uri("https://mcr.microsoft.com/");
-            var source = ArmContainerRegistryModelFactory.ContainerRegistryImportSource(registryUri: uri);
+            var named = ArmContainerRegistryModelFactory.ContainerRegistryImportSource(
+                registryAddress: "mcr.microsoft.com",
+                sourceImage: "library/hello-world:latest");
+            var empty = ArmContainerRegistryModelFactory.ContainerRegistryImportSource();
+            var uriAddress = ArmContainerRegistryModelFactory.ContainerRegistryImportSource(registryAddress: "https://mcr.microsoft.com/");
 
-#pragma warning disable CS0618 // The URI property remains the current generated representation.
-            Assert.That(source.RegistryUri, Is.EqualTo(uri));
+            Assert.That(named.ResourceId, Is.Null);
+            Assert.That(named.RegistryAddress, Is.EqualTo("mcr.microsoft.com"));
+            Assert.That(named.Credentials, Is.Null);
+            Assert.That(named.SourceImage, Is.EqualTo("library/hello-world:latest"));
+            Assert.That(empty.RegistryAddress, Is.Null);
+            Assert.That(empty.SourceImage, Is.Null);
+#pragma warning disable CS0618 // The URI property remains the underlying wire representation.
+            Assert.That(uriAddress.RegistryUri, Is.EqualTo(new Uri("https://mcr.microsoft.com/")));
 #pragma warning restore CS0618
-            Assert.That(source.RegistryAddress, Is.EqualTo(uri.OriginalString));
+            Assert.That(uriAddress.RegistryAddress, Is.EqualTo("https://mcr.microsoft.com/"));
         }
 
         [TestCase("ResourceGroupReuse")]
@@ -207,6 +217,109 @@ namespace Azure.ResourceManager.ContainerRegistry.Tests
             Assert.That(content.Status, Is.EqualTo(ContainerRegistryWebhookStatus.Enabled));
             Assert.That(content.Scope, Is.EqualTo("repository:*"));
             Assert.That(content.Actions, Is.EqualTo(actions));
+        }
+
+        [Test]
+        public void LegacyPrivateEndpointConnectionFactoryRetainsPositionalAndNamedOptionalArguments()
+        {
+            var id = new ResourceIdentifier("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg/providers/Microsoft.ContainerRegistry/registries/reg/privateEndpointConnections/pe");
+            var privateEndpointId = new ResourceIdentifier("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg/providers/Microsoft.Network/privateEndpoints/pe");
+            var connectionState = ArmContainerRegistryModelFactory.ContainerRegistryPrivateLinkServiceConnectionState(
+                ContainerRegistryPrivateLinkServiceConnectionStatus.Approved, "approved");
+
+            var positional = ArmContainerRegistryModelFactory.ContainerRegistryPrivateEndpointConnectionData(
+                id, "pe", default, null, privateEndpointId);
+            var named = ArmContainerRegistryModelFactory.ContainerRegistryPrivateEndpointConnectionData(
+                privateEndpointId: privateEndpointId,
+                connectionState: connectionState,
+                provisioningState: ContainerRegistryProvisioningState.Succeeded);
+            var empty = ArmContainerRegistryModelFactory.ContainerRegistryPrivateEndpointConnectionData();
+
+            Assert.That(positional.Id, Is.EqualTo(id));
+            Assert.That(positional.Name, Is.EqualTo("pe"));
+            Assert.That(positional.PrivateEndpointId, Is.EqualTo(privateEndpointId));
+            Assert.That(positional.ConnectionState, Is.Null);
+            Assert.That(positional.ProvisioningState, Is.Null);
+            Assert.That(named.PrivateEndpointId, Is.EqualTo(privateEndpointId));
+            Assert.That(named.ConnectionState, Is.SameAs(connectionState));
+            Assert.That(named.ProvisioningState, Is.EqualTo(ContainerRegistryProvisioningState.Succeeded));
+            Assert.That(empty.PrivateEndpointId, Is.Null);
+        }
+
+        [Test]
+        public void LegacyCredentialSetFactoryRetainsPositionalAndNamedOptionalArguments()
+        {
+            var id = new ResourceIdentifier("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg/providers/Microsoft.ContainerRegistry/registries/reg/credentialSets/cs");
+            var identity = new ManagedServiceIdentity(ManagedServiceIdentityType.SystemAssigned);
+            var credential = ArmContainerRegistryModelFactory.ContainerRegistryAuthCredential(ContainerRegistryCredentialName.Credential1);
+            var createdOn = new DateTimeOffset(2026, 1, 1, 0, 0, 0, TimeSpan.Zero);
+
+            var positional = ArmContainerRegistryModelFactory.ContainerRegistryCredentialSetData(
+                id, "cs", default, null, identity);
+            var named = ArmContainerRegistryModelFactory.ContainerRegistryCredentialSetData(
+                identity: identity,
+                loginServer: "docker.io",
+                authCredentials: new[] { credential },
+                createdOn: createdOn,
+                provisioningState: ContainerRegistryProvisioningState.Succeeded);
+            var empty = ArmContainerRegistryModelFactory.ContainerRegistryCredentialSetData();
+
+            Assert.That(positional.Id, Is.EqualTo(id));
+            Assert.That(positional.Name, Is.EqualTo("cs"));
+            Assert.That(positional.Identity, Is.SameAs(identity));
+            Assert.That(positional.LoginServer, Is.Null);
+            Assert.That(positional.AuthCredentials, Is.Empty);
+            Assert.That(named.Identity, Is.SameAs(identity));
+            Assert.That(named.LoginServer, Is.EqualTo("docker.io"));
+            Assert.That(named.AuthCredentials, Is.EqualTo(new[] { credential }));
+            Assert.That(named.CreatedOn, Is.EqualTo(createdOn));
+            Assert.That(named.ProvisioningState, Is.EqualTo(ContainerRegistryProvisioningState.Succeeded));
+            Assert.That(empty.Identity, Is.Null);
+            Assert.That(empty.AuthCredentials, Is.Empty);
+        }
+
+        [Test]
+        public void LegacyConnectedRegistryFactoryRetainsPositionalAndNamedOptionalArguments()
+        {
+            var id = new ResourceIdentifier("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg/providers/Microsoft.ContainerRegistry/registries/reg/connectedRegistries/cr");
+            var lastActivityOn = new DateTimeOffset(2026, 1, 1, 0, 0, 0, TimeSpan.Zero);
+            var parent = ArmContainerRegistryModelFactory.ConnectedRegistryParent(id: id);
+
+            var positional = ArmContainerRegistryModelFactory.ConnectedRegistryData(
+                id,
+                "cr",
+                default,
+                null,
+                ContainerRegistryProvisioningState.Succeeded,
+                ConnectedRegistryMode.ReadWrite,
+                "1.0",
+                ConnectedRegistryConnectionState.Online,
+                lastActivityOn,
+                ConnectedRegistryActivationStatus.Active);
+            var named = ArmContainerRegistryModelFactory.ConnectedRegistryData(
+                activationStatus: ConnectedRegistryActivationStatus.Inactive,
+                parent: parent,
+                notificationsList: new[] { "repo:tag" });
+            var empty = ArmContainerRegistryModelFactory.ConnectedRegistryData();
+
+            Assert.That(positional.Id, Is.EqualTo(id));
+            Assert.That(positional.Name, Is.EqualTo("cr"));
+            Assert.That(positional.ProvisioningState, Is.EqualTo(ContainerRegistryProvisioningState.Succeeded));
+            Assert.That(positional.Mode, Is.EqualTo(ConnectedRegistryMode.ReadWrite));
+            Assert.That(positional.Version, Is.EqualTo("1.0"));
+            Assert.That(positional.ConnectionState, Is.EqualTo(ConnectedRegistryConnectionState.Online));
+            Assert.That(positional.LastActivityOn, Is.EqualTo(lastActivityOn));
+            Assert.That(positional.ActivationStatus, Is.EqualTo(ConnectedRegistryActivationStatus.Active));
+            Assert.That(positional.Parent, Is.Null);
+            Assert.That(named.Mode, Is.Null);
+            Assert.That(named.ActivationStatus, Is.EqualTo(ConnectedRegistryActivationStatus.Inactive));
+            Assert.That(named.Parent, Is.SameAs(parent));
+            Assert.That(named.NotificationsList, Is.EqualTo(new[] { "repo:tag" }));
+            Assert.That(empty.Mode, Is.Null);
+            Assert.That(empty.ActivationStatus, Is.Null);
+            Assert.That(empty.ClientTokenIds, Is.Empty);
+            Assert.That(empty.StatusDetails, Is.Empty);
+            Assert.That(empty.NotificationsList, Is.Empty);
         }
     }
 }

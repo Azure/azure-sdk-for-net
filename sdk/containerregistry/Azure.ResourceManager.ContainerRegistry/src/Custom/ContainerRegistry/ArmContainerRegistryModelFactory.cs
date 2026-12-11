@@ -15,6 +15,10 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
 {
     [CodeGenSuppress(nameof(ContainerRegistryNameAvailableResult), typeof(bool?), typeof(string), typeof(string), typeof(string))]
     [CodeGenSuppress(nameof(ContainerRegistryWebhookCreateOrUpdateContent), typeof(IDictionary<string, string>), typeof(AzureLocation), typeof(Uri), typeof(IDictionary<string, string>), typeof(ContainerRegistryWebhookStatus?), typeof(string), typeof(IEnumerable<ContainerRegistryWebhookAction>))]
+    [CodeGenSuppress(nameof(ContainerRegistryPrivateEndpointConnectionData), typeof(ResourceIdentifier), typeof(string), typeof(ResourceType), typeof(SystemData), typeof(ContainerRegistryPrivateLinkServiceConnectionState), typeof(ContainerRegistryProvisioningState?), typeof(ResourceIdentifier))]
+    [CodeGenSuppress(nameof(ContainerRegistryCredentialSetData), typeof(ResourceIdentifier), typeof(string), typeof(ResourceType), typeof(SystemData), typeof(string), typeof(IEnumerable<ContainerRegistryAuthCredential>), typeof(DateTimeOffset?), typeof(ContainerRegistryProvisioningState?), typeof(ManagedServiceIdentity))]
+    [CodeGenSuppress(nameof(ConnectedRegistryData), typeof(ResourceIdentifier), typeof(string), typeof(ResourceType), typeof(SystemData), typeof(ContainerRegistryProvisioningState?), typeof(ConnectedRegistryMode?), typeof(string), typeof(ConnectedRegistryConnectionState?), typeof(DateTimeOffset?), typeof(ConnectedRegistryParent), typeof(IEnumerable<ResourceIdentifier>), typeof(ConnectedRegistryLoginServer), typeof(ConnectedRegistryLogging), typeof(IEnumerable<ConnectedRegistryStatusDetail>), typeof(IEnumerable<string>), typeof(GarbageCollectionProperties), typeof(ConnectedRegistryActivationStatus?))]
+    [CodeGenSuppress(nameof(ContainerRegistryImportSource), typeof(ResourceIdentifier), typeof(Uri), typeof(ContainerRegistryImportSourceCredentials), typeof(string))]
     public static partial class ArmContainerRegistryModelFactory
     {
         // Retain the GA 1.4.0 optional call shape without advertising fields absent from the current GA specification.
@@ -175,14 +179,160 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
                 null);
         }
 
+        // Restore the GA 1.4.0 visible parameter order with optional defaults; ModelFactoryVisitor moved privateEndpointId to the end
+        // and emitted the 1.4.0 signature only as a hidden overload without defaults. See https://github.com/Azure/azure-sdk-for-net/issues/57525.
+        /// <summary> Initializes a new instance of <see cref="ContainerRegistry.ContainerRegistryPrivateEndpointConnectionData"/>. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the private link resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="privateEndpointId"> This is private endpoint resource created with Microsoft.Network resource provider. </param>
+        /// <param name="connectionState"> A collection of information about the state of the connection between service consumer and provider. </param>
+        /// <param name="provisioningState"> The provisioning state of private endpoint connection resource. </param>
+        /// <returns> A new <see cref="ContainerRegistry.ContainerRegistryPrivateEndpointConnectionData"/> instance for mocking. </returns>
+        public static ContainerRegistryPrivateEndpointConnectionData ContainerRegistryPrivateEndpointConnectionData(
+            ResourceIdentifier id = default,
+            string name = default,
+            ResourceType resourceType = default,
+            SystemData systemData = default,
+            ResourceIdentifier privateEndpointId = default,
+            ContainerRegistryPrivateLinkServiceConnectionState connectionState = default,
+            ContainerRegistryProvisioningState? provisioningState = default)
+        {
+            return new ContainerRegistryPrivateEndpointConnectionData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                privateEndpointId is null && connectionState is null && provisioningState is null
+                    ? default
+                    : new PrivateEndpointConnectionProperties(
+                        privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default),
+                        connectionState,
+                        provisioningState,
+                        default),
+                default);
+        }
+
+        // Restore the GA 1.4.0 visible parameter order with optional defaults; ModelFactoryVisitor moved identity to the end
+        // and emitted the 1.4.0 signature only as a hidden overload without defaults. See https://github.com/Azure/azure-sdk-for-net/issues/57525.
+        /// <summary> Initializes a new instance of <see cref="ContainerRegistry.ContainerRegistryCredentialSetData"/>. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="identity"> Identities associated with the resource. This is used to access the KeyVault secrets. </param>
+        /// <param name="loginServer"> The credentials are stored for this upstream or login server. </param>
+        /// <param name="authCredentials"> List of authentication credentials stored for an upstream. Usually consists of a primary and an optional secondary credential. </param>
+        /// <param name="createdOn"> The creation date of credential store resource. </param>
+        /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <returns> A new <see cref="ContainerRegistry.ContainerRegistryCredentialSetData"/> instance for mocking. </returns>
+        public static ContainerRegistryCredentialSetData ContainerRegistryCredentialSetData(
+            ResourceIdentifier id = default,
+            string name = default,
+            ResourceType resourceType = default,
+            SystemData systemData = default,
+            ManagedServiceIdentity identity = default,
+            string loginServer = default,
+            IEnumerable<ContainerRegistryAuthCredential> authCredentials = default,
+            DateTimeOffset? createdOn = default,
+            ContainerRegistryProvisioningState? provisioningState = default)
+        {
+            return new ContainerRegistryCredentialSetData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                loginServer is null && authCredentials is null && createdOn is null && provisioningState is null
+                    ? default
+                    : new CredentialSetProperties(
+                        loginServer,
+                        (authCredentials ?? new ChangeTrackingList<ContainerRegistryAuthCredential>()).ToList(),
+                        createdOn,
+                        provisioningState,
+                        default),
+                identity,
+                default);
+        }
+
+        // Restore the GA 1.4.0 visible parameter order with optional defaults; ModelFactoryVisitor moved activationStatus to the end
+        // and emitted the 1.4.0 signature only as a hidden overload without defaults. See https://github.com/Azure/azure-sdk-for-net/issues/57525.
+        /// <summary> Initializes a new instance of <see cref="ContainerRegistry.ConnectedRegistryData"/>. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="provisioningState"> Provisioning state of the resource. </param>
+        /// <param name="mode"> The mode of the connected registry resource that indicates the permissions of the registry. </param>
+        /// <param name="version"> The current version of ACR runtime on the connected registry. </param>
+        /// <param name="connectionState"> The current connection state of the connected registry. </param>
+        /// <param name="lastActivityOn"> The last activity time of the connected registry. </param>
+        /// <param name="activationStatus"> The activation status of the connected registry. </param>
+        /// <param name="parent"> The parent of the connected registry. </param>
+        /// <param name="clientTokenIds"> The list of the ACR token resource IDs used to authenticate clients to the connected registry. </param>
+        /// <param name="loginServer"> The login server properties of the connected registry. </param>
+        /// <param name="logging"> The logging properties of the connected registry. </param>
+        /// <param name="statusDetails"> The list of current statuses of the connected registry. </param>
+        /// <param name="notificationsList"> The list of notifications subscription information for the connected registry. </param>
+        /// <param name="garbageCollection"> The garbage collection properties of the connected registry. </param>
+        /// <returns> A new <see cref="ContainerRegistry.ConnectedRegistryData"/> instance for mocking. </returns>
+        public static ConnectedRegistryData ConnectedRegistryData(
+            ResourceIdentifier id = default,
+            string name = default,
+            ResourceType resourceType = default,
+            SystemData systemData = default,
+            ContainerRegistryProvisioningState? provisioningState = default,
+            ConnectedRegistryMode? mode = default,
+            string version = default,
+            ConnectedRegistryConnectionState? connectionState = default,
+            DateTimeOffset? lastActivityOn = default,
+            ConnectedRegistryActivationStatus? activationStatus = default,
+            ConnectedRegistryParent parent = default,
+            IEnumerable<ResourceIdentifier> clientTokenIds = default,
+            ConnectedRegistryLoginServer loginServer = default,
+            ConnectedRegistryLogging logging = default,
+            IEnumerable<ConnectedRegistryStatusDetail> statusDetails = default,
+            IEnumerable<string> notificationsList = default,
+            GarbageCollectionProperties garbageCollection = default)
+        {
+            return new ConnectedRegistryData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                provisioningState is null && mode is null && version is null && connectionState is null && lastActivityOn is null && activationStatus is null && parent is null && clientTokenIds is null && loginServer is null && logging is null && statusDetails is null && notificationsList is null && garbageCollection is null
+                    ? default
+                    : new ConnectedRegistryProperties(
+                        provisioningState,
+                        mode.GetValueOrDefault(),
+                        version,
+                        connectionState,
+                        lastActivityOn,
+                        activationStatus is null ? default : new ActivationProperties(activationStatus, default),
+                        parent,
+                        (clientTokenIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
+                        loginServer,
+                        logging,
+                        (statusDetails ?? new ChangeTrackingList<ConnectedRegistryStatusDetail>()).ToList(),
+                        (notificationsList ?? new ChangeTrackingList<string>()).ToList(),
+                        garbageCollection,
+                        default),
+                default);
+        }
+
+        // Restore the GA 1.4.0 visible string registryAddress signature with optional defaults and suppress the generated
+        // Uri registryUri overload (RegistryUri is [Obsolete] in favor of RegistryAddress, and keeping both would be ambiguous).
         /// <summary> Initializes a new instance of <see cref="Models.ContainerRegistryImportSource"/>. </summary>
         /// <param name="resourceId"> The resource identifier of the source Azure Container Registry. </param>
         /// <param name="registryAddress"> The address of the source registry (e.g. 'mcr.microsoft.com'). </param>
         /// <param name="credentials"> Credentials used when importing from a registry URI. </param>
         /// <param name="sourceImage"> The repository, tag, or manifest digest of the source image. </param>
         /// <returns> A new <see cref="Models.ContainerRegistryImportSource"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static ContainerRegistryImportSource ContainerRegistryImportSource(ResourceIdentifier resourceId, string registryAddress, ContainerRegistryImportSourceCredentials credentials, string sourceImage)
+        public static ContainerRegistryImportSource ContainerRegistryImportSource(
+            ResourceIdentifier resourceId = default,
+            string registryAddress = default,
+            ContainerRegistryImportSourceCredentials credentials = default,
+            string sourceImage = default)
         {
             // The generated compatibility overload discarded registryAddress.
             return new ContainerRegistryImportSource(resourceId, registryUri: null, credentials, sourceImage, additionalBinaryDataProperties: null)

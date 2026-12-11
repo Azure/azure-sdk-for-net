@@ -123,25 +123,6 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the private link resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="connectionState"> A collection of information about the state of the connection between service consumer and provider. </param>
-        /// <param name="provisioningState"> The provisioning state of private endpoint connection resource. </param>
-        /// <param name="privateEndpointId"> This is private endpoint resource created with Microsoft.Network resource provider. </param>
-        /// <returns> A new <see cref="ContainerRegistry.ContainerRegistryPrivateEndpointConnectionData"/> instance for mocking. </returns>
-        public static ContainerRegistryPrivateEndpointConnectionData ContainerRegistryPrivateEndpointConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ContainerRegistryPrivateLinkServiceConnectionState connectionState = default, ContainerRegistryProvisioningState? provisioningState = default, ResourceIdentifier privateEndpointId = default)
-        {
-            return new ContainerRegistryPrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                privateEndpointId is null && connectionState is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, provisioningState, default),
-                default);
-        }
-
         /// <summary> The state of a private link service connection. </summary>
         /// <param name="status"> The private link service connection status. </param>
         /// <param name="description"> The description for connection status. For example if connection is rejected it can indicate reason for rejection. </param>
@@ -209,22 +190,6 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
             untaggedTargetRepositories ??= new ChangeTrackingList<string>();
 
             return new ContainerRegistryImportImageContent(source, (targetTags ?? new ChangeTrackingList<string>()).ToList(), (untaggedTargetRepositories ?? new ChangeTrackingList<string>()).ToList(), mode, default);
-        }
-
-        /// <summary> The ContainerRegistryImportSource. </summary>
-        /// <param name="resourceId"> The resource identifier of the source Azure Container Registry. </param>
-        /// <param name="registryUri"> The address of the source registry (e.g. 'mcr.microsoft.com'). </param>
-        /// <param name="credentials"> Credentials used when importing from a registry uri. </param>
-        /// <param name="sourceImage">
-        /// Repository name of the source image.
-        /// Specify an image by repository ('hello-world'). This will use the 'latest' tag.
-        /// Specify an image by tag ('hello-world:latest').
-        /// Specify an image by sha256-based manifest digest ('hello-world@sha256:abc123').
-        /// </param>
-        /// <returns> A new <see cref="Models.ContainerRegistryImportSource"/> instance for mocking. </returns>
-        public static ContainerRegistryImportSource ContainerRegistryImportSource(ResourceIdentifier resourceId = default, Uri registryUri = default, ContainerRegistryImportSourceCredentials credentials = default, string sourceImage = default)
-        {
-            return new ContainerRegistryImportSource(resourceId, registryUri, credentials, sourceImage, default);
         }
 
         /// <summary> The ContainerRegistryImportSourceCredentials. </summary>
@@ -363,31 +328,6 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
             return new ContainerRegistryCacheRulePatch(credentialSetResourceId is null ? default : new CacheRuleUpdateProperties(credentialSetResourceId, default), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the private link resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="loginServer"> The credentials are stored for this upstream or login server. </param>
-        /// <param name="authCredentials">
-        /// List of authentication credentials stored for an upstream.
-        /// Usually consists of a primary and an optional secondary credential.
-        /// </param>
-        /// <param name="createdOn"> The creation date of credential store resource. </param>
-        /// <param name="provisioningState"> Provisioning state of the resource. </param>
-        /// <param name="identity"> Identities associated with the resource. This is used to access the KeyVault secrets. </param>
-        /// <returns> A new <see cref="ContainerRegistry.ContainerRegistryCredentialSetData"/> instance for mocking. </returns>
-        public static ContainerRegistryCredentialSetData ContainerRegistryCredentialSetData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string loginServer = default, IEnumerable<ContainerRegistryAuthCredential> authCredentials = default, DateTimeOffset? createdOn = default, ContainerRegistryProvisioningState? provisioningState = default, ManagedServiceIdentity identity = default)
-        {
-            return new ContainerRegistryCredentialSetData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                loginServer is null && authCredentials is null && createdOn is null && provisioningState is null ? default : new CredentialSetProperties(loginServer, (authCredentials ?? new ChangeTrackingList<ContainerRegistryAuthCredential>()).ToList(), createdOn, provisioningState, default),
-                identity,
-                default);
-        }
-
         /// <summary> Authentication credential stored for an upstream. </summary>
         /// <param name="name"> The name of the credential. </param>
         /// <param name="usernameSecretIdentifier"> KeyVault Secret URI for accessing the username. </param>
@@ -418,49 +358,6 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
         public static ContainerRegistryCredentialSetPatch ContainerRegistryCredentialSetPatch(IEnumerable<ContainerRegistryAuthCredential> authCredentials = default, ManagedServiceIdentity identity = default)
         {
             return new ContainerRegistryCredentialSetPatch(authCredentials is null ? default : new CredentialSetUpdateProperties((authCredentials ?? new ChangeTrackingList<ContainerRegistryAuthCredential>()).ToList(), default), identity, default);
-        }
-
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the private link resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="provisioningState"> Provisioning state of the resource. </param>
-        /// <param name="mode"> The mode of the connected registry resource that indicates the permissions of the registry. </param>
-        /// <param name="version"> The current version of ACR runtime on the connected registry. </param>
-        /// <param name="connectionState"> The current connection state of the connected registry. </param>
-        /// <param name="lastActivityOn"> The last activity time of the connected registry. </param>
-        /// <param name="parent"> The parent of the connected registry. </param>
-        /// <param name="clientTokenIds"> The list of the ACR token resource IDs used to authenticate clients to the connected registry. </param>
-        /// <param name="loginServer"> The login server properties of the connected registry. </param>
-        /// <param name="logging"> The logging properties of the connected registry. </param>
-        /// <param name="statusDetails"> The list of current statuses of the connected registry. </param>
-        /// <param name="notificationsList"> The list of notifications subscription information for the connected registry. </param>
-        /// <param name="garbageCollection"> The garbage collection properties of the connected registry. </param>
-        /// <param name="activationStatus"> The activation status of the connected registry. </param>
-        /// <returns> A new <see cref="ContainerRegistry.ConnectedRegistryData"/> instance for mocking. </returns>
-        public static ConnectedRegistryData ConnectedRegistryData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ContainerRegistryProvisioningState? provisioningState = default, ConnectedRegistryMode? mode = default, string version = default, ConnectedRegistryConnectionState? connectionState = default, DateTimeOffset? lastActivityOn = default, ConnectedRegistryParent parent = default, IEnumerable<ResourceIdentifier> clientTokenIds = default, ConnectedRegistryLoginServer loginServer = default, ConnectedRegistryLogging logging = default, IEnumerable<ConnectedRegistryStatusDetail> statusDetails = default, IEnumerable<string> notificationsList = default, GarbageCollectionProperties garbageCollection = default, ConnectedRegistryActivationStatus? activationStatus = default)
-        {
-            return new ConnectedRegistryData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && mode is null && version is null && connectionState is null && lastActivityOn is null && activationStatus is null && parent is null && clientTokenIds is null && loginServer is null && logging is null && statusDetails is null && notificationsList is null && garbageCollection is null ? default : new ConnectedRegistryProperties(
-                    provisioningState,
-                    mode.GetValueOrDefault(),
-                    version,
-                    connectionState,
-                    lastActivityOn,
-                    activationStatus is null ? default : new ActivationProperties(activationStatus, default),
-                    parent,
-                    (clientTokenIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
-                    loginServer,
-                    logging,
-                    (statusDetails ?? new ChangeTrackingList<ConnectedRegistryStatusDetail>()).ToList(),
-                    (notificationsList ?? new ChangeTrackingList<string>()).ToList(),
-                    garbageCollection,
-                    default),
-                default);
         }
 
         /// <summary> The properties of the connected registry parent. </summary>
@@ -971,99 +868,6 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
                     autoGeneratedDomainNameLabelScope,
                     default),
                 sku,
-                identity,
-                default);
-        }
-
-        /// <summary> An object that represents a private endpoint connection for a container registry. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the private link resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="privateEndpointId"> This is private endpoint resource created with Microsoft.Network resource provider. </param>
-        /// <param name="connectionState"> A collection of information about the state of the connection between service consumer and provider. </param>
-        /// <param name="provisioningState"> The provisioning state of private endpoint connection resource. </param>
-        /// <returns> A new <see cref="ContainerRegistry.ContainerRegistryPrivateEndpointConnectionData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static ContainerRegistryPrivateEndpointConnectionData ContainerRegistryPrivateEndpointConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceIdentifier privateEndpointId, ContainerRegistryPrivateLinkServiceConnectionState connectionState, ContainerRegistryProvisioningState? provisioningState)
-        {
-            return new ContainerRegistryPrivateEndpointConnectionData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                privateEndpointId is null && connectionState is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties(privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, provisioningState, default),
-                default);
-        }
-
-        /// <summary> An object that represents a connected registry for a container registry. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the private link resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="provisioningState"> Provisioning state of the resource. </param>
-        /// <param name="mode"> The mode of the connected registry resource that indicates the permissions of the registry. </param>
-        /// <param name="version"> The current version of ACR runtime on the connected registry. </param>
-        /// <param name="connectionState"> The current connection state of the connected registry. </param>
-        /// <param name="lastActivityOn"> The last activity time of the connected registry. </param>
-        /// <param name="activationStatus"> The activation status of the connected registry. </param>
-        /// <param name="parent"> The parent of the connected registry. </param>
-        /// <param name="clientTokenIds"> The list of the ACR token resource IDs used to authenticate clients to the connected registry. </param>
-        /// <param name="loginServer"> The login server properties of the connected registry. </param>
-        /// <param name="logging"> The logging properties of the connected registry. </param>
-        /// <param name="statusDetails"> The list of current statuses of the connected registry. </param>
-        /// <param name="notificationsList"> The list of notifications subscription information for the connected registry. </param>
-        /// <param name="garbageCollection"> The garbage collection properties of the connected registry. </param>
-        /// <returns> A new <see cref="ContainerRegistry.ConnectedRegistryData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static ConnectedRegistryData ConnectedRegistryData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ContainerRegistryProvisioningState? provisioningState, ConnectedRegistryMode? mode, string version, ConnectedRegistryConnectionState? connectionState, DateTimeOffset? lastActivityOn, ConnectedRegistryActivationStatus? activationStatus, ConnectedRegistryParent parent, IEnumerable<ResourceIdentifier> clientTokenIds, ConnectedRegistryLoginServer loginServer, ConnectedRegistryLogging logging, IEnumerable<ConnectedRegistryStatusDetail> statusDetails, IEnumerable<string> notificationsList, GarbageCollectionProperties garbageCollection)
-        {
-            return new ConnectedRegistryData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                provisioningState is null && mode is null && version is null && connectionState is null && lastActivityOn is null && activationStatus is null && parent is null && clientTokenIds is null && loginServer is null && logging is null && statusDetails is null && notificationsList is null && garbageCollection is null ? default : new ConnectedRegistryProperties(
-                    provisioningState,
-                    mode.GetValueOrDefault(),
-                    version,
-                    connectionState,
-                    lastActivityOn,
-                    activationStatus is null ? default : new ActivationProperties(activationStatus, default),
-                    parent,
-                    (clientTokenIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
-                    loginServer,
-                    logging,
-                    (statusDetails ?? new ChangeTrackingList<ConnectedRegistryStatusDetail>()).ToList(),
-                    (notificationsList ?? new ChangeTrackingList<string>()).ToList(),
-                    garbageCollection,
-                    default),
-                default);
-        }
-
-        /// <summary> An object that represents a credential set resource for a container registry. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the private link resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="identity"> Identities associated with the resource. This is used to access the KeyVault secrets. </param>
-        /// <param name="loginServer"> The credentials are stored for this upstream or login server. </param>
-        /// <param name="authCredentials">
-        /// List of authentication credentials stored for an upstream.
-        /// Usually consists of a primary and an optional secondary credential.
-        /// </param>
-        /// <param name="createdOn"> The creation date of credential store resource. </param>
-        /// <param name="provisioningState"> Provisioning state of the resource. </param>
-        /// <returns> A new <see cref="ContainerRegistry.ContainerRegistryCredentialSetData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static ContainerRegistryCredentialSetData ContainerRegistryCredentialSetData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ManagedServiceIdentity identity, string loginServer, IEnumerable<ContainerRegistryAuthCredential> authCredentials, DateTimeOffset? createdOn, ContainerRegistryProvisioningState? provisioningState)
-        {
-            return new ContainerRegistryCredentialSetData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                loginServer is null && authCredentials is null && createdOn is null && provisioningState is null ? default : new CredentialSetProperties(loginServer, (authCredentials ?? new ChangeTrackingList<ContainerRegistryAuthCredential>()).ToList(), createdOn, provisioningState, default),
                 identity,
                 default);
         }
