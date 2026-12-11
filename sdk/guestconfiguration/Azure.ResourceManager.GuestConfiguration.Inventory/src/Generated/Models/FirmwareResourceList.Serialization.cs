@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (FirmwareResourceData item in Value)
+                foreach (GuestConfigurationInventoryFirmwareData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
             {
                 return null;
             }
-            IList<FirmwareResourceData> value = default;
+            IList<GuestConfigurationInventoryFirmwareData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -150,10 +150,10 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
                     {
                         continue;
                     }
-                    List<FirmwareResourceData> array = new List<FirmwareResourceData>();
+                    List<GuestConfigurationInventoryFirmwareData> array = new List<GuestConfigurationInventoryFirmwareData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(FirmwareResourceData.DeserializeFirmwareResourceData(item, options));
+                        array.Add(GuestConfigurationInventoryFirmwareData.DeserializeGuestConfigurationInventoryFirmwareData(item, options));
                     }
                     value = array;
                     continue;
@@ -172,7 +172,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new FirmwareResourceList(value ?? new ChangeTrackingList<FirmwareResourceData>(), nextLink, additionalBinaryDataProperties);
+            return new FirmwareResourceList(value ?? new ChangeTrackingList<GuestConfigurationInventoryFirmwareData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

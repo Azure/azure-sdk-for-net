@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (GroupData item in Value)
+                foreach (GuestConfigurationInventoryGroupData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
             {
                 return null;
             }
-            IList<GroupData> value = default;
+            IList<GuestConfigurationInventoryGroupData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -150,10 +150,10 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
                     {
                         continue;
                     }
-                    List<GroupData> array = new List<GroupData>();
+                    List<GuestConfigurationInventoryGroupData> array = new List<GuestConfigurationInventoryGroupData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(GroupData.DeserializeGroupData(item, options));
+                        array.Add(GuestConfigurationInventoryGroupData.DeserializeGuestConfigurationInventoryGroupData(item, options));
                     }
                     value = array;
                     continue;
@@ -172,7 +172,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new GroupList(value ?? new ChangeTrackingList<GroupData>(), nextLink, additionalBinaryDataProperties);
+            return new GroupList(value ?? new ChangeTrackingList<GuestConfigurationInventoryGroupData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

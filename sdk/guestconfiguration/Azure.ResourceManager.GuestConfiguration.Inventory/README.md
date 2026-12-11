@@ -1,6 +1,6 @@
-# Azure.ResourceManager.GuestConfiguration.Inventory management client library for .NET
+# Microsoft Azure Guest Configuration Inventory management client library for .NET
 
-This library supports managing Microsoft Azure resources.
+This library supports managing Microsoft Azure Guest Configuration Inventory resources (applications, certificates, device information, firmware, groups, services, users, and Windows roles) for Azure Virtual Machines and Azure Arc-enabled servers.
 
 This library follows the [new Azure SDK guidelines](https://azure.github.io/azure-sdk/general_introduction.html), and provides many core capabilities:
 
@@ -14,7 +14,7 @@ This library follows the [new Azure SDK guidelines](https://azure.github.io/azur
 
 ### Install the package
 
-Install the Azure.ResourceManager.GuestConfiguration.Inventory management library for .NET with [NuGet](https://www.nuget.org/):
+Install the Microsoft Azure Guest Configuration Inventory management library for .NET with [NuGet](https://www.nuget.org/):
 
 ```dotnetcli
 dotnet add package Azure.ResourceManager.GuestConfiguration.Inventory --prerelease

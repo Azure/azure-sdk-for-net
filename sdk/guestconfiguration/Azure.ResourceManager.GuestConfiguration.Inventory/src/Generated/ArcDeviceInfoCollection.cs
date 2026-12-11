@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 };
                 HttpMessage message = _arcDeviceInfosRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, deviceInfoName, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<DeviceInfoData> response = Response.FromValue(DeviceInfoData.FromResponse(result), result);
+                Response<GuestConfigurationInventoryDeviceInfoData> response = Response.FromValue(GuestConfigurationInventoryDeviceInfoData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -138,7 +138,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 };
                 HttpMessage message = _arcDeviceInfosRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, deviceInfoName, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<DeviceInfoData> response = Response.FromValue(DeviceInfoData.FromResponse(result), result);
+                Response<GuestConfigurationInventoryDeviceInfoData> response = Response.FromValue(GuestConfigurationInventoryDeviceInfoData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DeviceInfoData, ArcDeviceInfoResource>(new DeviceInfoDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<GuestConfigurationInventoryDeviceInfoData, ArcDeviceInfoResource>(new GuestConfigurationInventoryDeviceInfoDataAsync0CollectionResultOfT(
                 _arcDeviceInfosRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DeviceInfoData, ArcDeviceInfoResource>(new DeviceInfoData0CollectionResultOfT(
+            return new PageableWrapper<GuestConfigurationInventoryDeviceInfoData, ArcDeviceInfoResource>(new GuestConfigurationInventoryDeviceInfoData0CollectionResultOfT(
                 _arcDeviceInfosRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -256,14 +256,14 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 HttpMessage message = _arcDeviceInfosRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, deviceInfoName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<DeviceInfoData> response = default;
+                Response<GuestConfigurationInventoryDeviceInfoData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(DeviceInfoData.FromResponse(result), result);
+                        response = Response.FromValue(GuestConfigurationInventoryDeviceInfoData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((DeviceInfoData)null, result);
+                        response = Response.FromValue((GuestConfigurationInventoryDeviceInfoData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -313,14 +313,14 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 HttpMessage message = _arcDeviceInfosRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, deviceInfoName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<DeviceInfoData> response = default;
+                Response<GuestConfigurationInventoryDeviceInfoData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(DeviceInfoData.FromResponse(result), result);
+                        response = Response.FromValue(GuestConfigurationInventoryDeviceInfoData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((DeviceInfoData)null, result);
+                        response = Response.FromValue((GuestConfigurationInventoryDeviceInfoData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -370,14 +370,14 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 HttpMessage message = _arcDeviceInfosRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, deviceInfoName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<DeviceInfoData> response = default;
+                Response<GuestConfigurationInventoryDeviceInfoData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(DeviceInfoData.FromResponse(result), result);
+                        response = Response.FromValue(GuestConfigurationInventoryDeviceInfoData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((DeviceInfoData)null, result);
+                        response = Response.FromValue((GuestConfigurationInventoryDeviceInfoData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -431,14 +431,14 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 HttpMessage message = _arcDeviceInfosRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, deviceInfoName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<DeviceInfoData> response = default;
+                Response<GuestConfigurationInventoryDeviceInfoData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(DeviceInfoData.FromResponse(result), result);
+                        response = Response.FromValue(GuestConfigurationInventoryDeviceInfoData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((DeviceInfoData)null, result);
+                        response = Response.FromValue((GuestConfigurationInventoryDeviceInfoData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);

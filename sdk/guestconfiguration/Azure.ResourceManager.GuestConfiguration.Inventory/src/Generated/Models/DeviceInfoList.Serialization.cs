@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (DeviceInfoData item in Value)
+                foreach (GuestConfigurationInventoryDeviceInfoData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
             {
                 return null;
             }
-            IList<DeviceInfoData> value = default;
+            IList<GuestConfigurationInventoryDeviceInfoData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -150,10 +150,10 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
                     {
                         continue;
                     }
-                    List<DeviceInfoData> array = new List<DeviceInfoData>();
+                    List<GuestConfigurationInventoryDeviceInfoData> array = new List<GuestConfigurationInventoryDeviceInfoData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DeviceInfoData.DeserializeDeviceInfoData(item, options));
+                        array.Add(GuestConfigurationInventoryDeviceInfoData.DeserializeGuestConfigurationInventoryDeviceInfoData(item, options));
                     }
                     value = array;
                     continue;
@@ -172,7 +172,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new DeviceInfoList(value ?? new ChangeTrackingList<DeviceInfoData>(), nextLink, additionalBinaryDataProperties);
+            return new DeviceInfoList(value ?? new ChangeTrackingList<GuestConfigurationInventoryDeviceInfoData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

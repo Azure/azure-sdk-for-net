@@ -346,12 +346,12 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Mocking
             return new VmFirmwareResource(Client, id);
         }
 
-        /// <summary> Gets a collection of <see cref="VmFirmwareResourceCollection"/> objects within the specified scope. </summary>
+        /// <summary> Gets a collection of <see cref="VmFirmwareCollection"/> objects within the specified scope. </summary>
         /// <param name="scope"> The scope of the resource collection to get. </param>
         /// <returns> Returns a collection of <see cref="VmFirmwareResource"/> objects. </returns>
-        public virtual VmFirmwareResourceCollection GetVmFirmwareResources(ResourceIdentifier scope)
+        public virtual VmFirmwareCollection GetVmFirmwares(ResourceIdentifier scope)
         {
-            return new VmFirmwareResourceCollection(Client, scope);
+            return new VmFirmwareCollection(Client, scope);
         }
 
         /// <summary> Get a specific firmware inventory item for a virtual machine. </summary>
@@ -361,11 +361,11 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="firmwareResourceName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="firmwareResourceName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<VmFirmwareResource> GetVmFirmwareResource(ResourceIdentifier scope, string firmwareResourceName, CancellationToken cancellationToken = default)
+        public virtual Response<VmFirmwareResource> GetVmFirmware(ResourceIdentifier scope, string firmwareResourceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(firmwareResourceName, nameof(firmwareResourceName));
 
-            return GetVmFirmwareResources(scope).Get(firmwareResourceName, cancellationToken);
+            return GetVmFirmwares(scope).Get(firmwareResourceName, cancellationToken);
         }
 
         /// <summary> Get a specific firmware inventory item for a virtual machine. </summary>
@@ -375,11 +375,11 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="firmwareResourceName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="firmwareResourceName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<VmFirmwareResource>> GetVmFirmwareResourceAsync(ResourceIdentifier scope, string firmwareResourceName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<VmFirmwareResource>> GetVmFirmwareAsync(ResourceIdentifier scope, string firmwareResourceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(firmwareResourceName, nameof(firmwareResourceName));
 
-            return await GetVmFirmwareResources(scope).GetAsync(firmwareResourceName, cancellationToken).ConfigureAwait(false);
+            return await GetVmFirmwares(scope).GetAsync(firmwareResourceName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Gets an object representing a <see cref="ArcApplicationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -698,12 +698,12 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Mocking
             return new ArcFirmwareResource(Client, id);
         }
 
-        /// <summary> Gets a collection of <see cref="ArcFirmwareResourceCollection"/> objects within the specified scope. </summary>
+        /// <summary> Gets a collection of <see cref="ArcFirmwareCollection"/> objects within the specified scope. </summary>
         /// <param name="scope"> The scope of the resource collection to get. </param>
         /// <returns> Returns a collection of <see cref="ArcFirmwareResource"/> objects. </returns>
-        public virtual ArcFirmwareResourceCollection GetArcFirmwareResources(ResourceIdentifier scope)
+        public virtual ArcFirmwareCollection GetArcFirmwares(ResourceIdentifier scope)
         {
-            return new ArcFirmwareResourceCollection(Client, scope);
+            return new ArcFirmwareCollection(Client, scope);
         }
 
         /// <summary> Get a specific firmware inventory item for an Arc machine. </summary>
@@ -713,11 +713,11 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="firmwareResourceName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="firmwareResourceName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<ArcFirmwareResource> GetArcFirmwareResource(ResourceIdentifier scope, string firmwareResourceName, CancellationToken cancellationToken = default)
+        public virtual Response<ArcFirmwareResource> GetArcFirmware(ResourceIdentifier scope, string firmwareResourceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(firmwareResourceName, nameof(firmwareResourceName));
 
-            return GetArcFirmwareResources(scope).Get(firmwareResourceName, cancellationToken);
+            return GetArcFirmwares(scope).Get(firmwareResourceName, cancellationToken);
         }
 
         /// <summary> Get a specific firmware inventory item for an Arc machine. </summary>
@@ -727,11 +727,11 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="firmwareResourceName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="firmwareResourceName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<ArcFirmwareResource>> GetArcFirmwareResourceAsync(ResourceIdentifier scope, string firmwareResourceName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ArcFirmwareResource>> GetArcFirmwareAsync(ResourceIdentifier scope, string firmwareResourceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(firmwareResourceName, nameof(firmwareResourceName));
 
-            return await GetArcFirmwareResources(scope).GetAsync(firmwareResourceName, cancellationToken).ConfigureAwait(false);
+            return await GetArcFirmwares(scope).GetAsync(firmwareResourceName, cancellationToken).ConfigureAwait(false);
         }
     }
 }

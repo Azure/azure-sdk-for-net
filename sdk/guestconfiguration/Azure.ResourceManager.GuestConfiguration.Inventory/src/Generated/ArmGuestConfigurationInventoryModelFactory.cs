@@ -24,10 +24,10 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="Inventory.ApplicationData"/> instance for mocking. </returns>
-        public static ApplicationData ApplicationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ApplicationProperties properties = default)
+        /// <returns> A new <see cref="Inventory.GuestConfigurationInventoryApplicationData"/> instance for mocking. </returns>
+        public static GuestConfigurationInventoryApplicationData GuestConfigurationInventoryApplicationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, GuestConfigurationInventoryApplicationProperties properties = default)
         {
-            return new ApplicationData(
+            return new GuestConfigurationInventoryApplicationData(
                 id,
                 name,
                 resourceType,
@@ -52,10 +52,10 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
         /// <param name="packageSource"> Source from which the application package was installed. </param>
         /// <param name="uri"> URL associated with the installed application. </param>
         /// <param name="uninstallString"> Registry-derived command to remove the application. </param>
-        /// <returns> A new <see cref="Models.ApplicationProperties"/> instance for mocking. </returns>
-        public static ApplicationProperties ApplicationProperties(DateTimeOffset? lastObservedOn = default, string version = default, string publisher = default, string architecture = default, string applicationType = default, string displayName = default, string productCode = default, string packageCode = default, string description = default, DateTimeOffset? installOn = default, string installLocation = default, string installSource = default, string packageSource = default, Uri uri = default, string uninstallString = default)
+        /// <returns> A new <see cref="Models.GuestConfigurationInventoryApplicationProperties"/> instance for mocking. </returns>
+        public static GuestConfigurationInventoryApplicationProperties GuestConfigurationInventoryApplicationProperties(DateTimeOffset? lastObservedOn = default, string version = default, string publisher = default, string architecture = default, string applicationType = default, string displayName = default, string productCode = default, string packageCode = default, string description = default, DateTimeOffset? installOn = default, string installLocation = default, string installSource = default, string packageSource = default, Uri uri = default, string uninstallString = default)
         {
-            return new ApplicationProperties(
+            return new GuestConfigurationInventoryApplicationProperties(
                 lastObservedOn,
                 version,
                 publisher,
@@ -80,10 +80,10 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="Inventory.CertificateData"/> instance for mocking. </returns>
-        public static CertificateData CertificateData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CertificateProperties properties = default)
+        /// <returns> A new <see cref="Inventory.GuestConfigurationInventoryCertificateData"/> instance for mocking. </returns>
+        public static GuestConfigurationInventoryCertificateData GuestConfigurationInventoryCertificateData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, GuestConfigurationInventoryCertificateProperties properties = default)
         {
-            return new CertificateData(
+            return new GuestConfigurationInventoryCertificateData(
                 id,
                 name,
                 resourceType,
@@ -96,8 +96,8 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
         /// <param name="lastObservedOn"> The date and time when the inventory item was last observed on the machine. </param>
         /// <param name="subject"> Subject distinguished name of the certificate. </param>
         /// <param name="issuer"> Distinguished name of the certificate authority that issued the certificate. </param>
-        /// <param name="notBefore"> Start date of the certificate validity period. </param>
-        /// <param name="notAfter"> Expiration date of the certificate. </param>
+        /// <param name="notBeforeOn"> Start date of the certificate validity period. </param>
+        /// <param name="notAfterOn"> Expiration date of the certificate. </param>
         /// <param name="thumbprint"> SHA-1 hash of the certificate (legacy thumbprint). </param>
         /// <param name="serialNumber"> Serial number assigned to the certificate by its issuer. </param>
         /// <param name="hasPrivateKey"> Whether the certificate has an associated private key. </param>
@@ -106,19 +106,19 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
         /// <param name="keyUsage"> Key usage flags defining permitted cryptographic operations. </param>
         /// <param name="eku"> Extended key usage purposes (Server Auth, Client Auth, Code Signing, etc.). </param>
         /// <param name="san"> Subject alternative names (SANs) from the certificate. </param>
-        /// <returns> A new <see cref="Models.CertificateProperties"/> instance for mocking. </returns>
-        public static CertificateProperties CertificateProperties(DateTimeOffset? lastObservedOn = default, string subject = default, string issuer = default, DateTimeOffset? notBefore = default, DateTimeOffset? notAfter = default, string thumbprint = default, string serialNumber = default, bool? hasPrivateKey = default, string keyAlgorithm = default, int? keySize = default, IEnumerable<string> keyUsage = default, IEnumerable<string> eku = default, IEnumerable<string> san = default)
+        /// <returns> A new <see cref="Models.GuestConfigurationInventoryCertificateProperties"/> instance for mocking. </returns>
+        public static GuestConfigurationInventoryCertificateProperties GuestConfigurationInventoryCertificateProperties(DateTimeOffset? lastObservedOn = default, string subject = default, string issuer = default, DateTimeOffset? notBeforeOn = default, DateTimeOffset? notAfterOn = default, string thumbprint = default, string serialNumber = default, bool? hasPrivateKey = default, string keyAlgorithm = default, int? keySize = default, IEnumerable<string> keyUsage = default, IEnumerable<string> eku = default, IEnumerable<string> san = default)
         {
             keyUsage ??= new ChangeTrackingList<string>();
             eku ??= new ChangeTrackingList<string>();
             san ??= new ChangeTrackingList<string>();
 
-            return new CertificateProperties(
+            return new GuestConfigurationInventoryCertificateProperties(
                 lastObservedOn,
                 subject,
                 issuer,
-                notBefore,
-                notAfter,
+                notBeforeOn,
+                notAfterOn,
                 thumbprint,
                 serialNumber,
                 hasPrivateKey,
@@ -181,10 +181,10 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="Inventory.UserData"/> instance for mocking. </returns>
-        public static UserData UserData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, UserProperties properties = default)
+        /// <returns> A new <see cref="Inventory.GuestConfigurationInventoryUserData"/> instance for mocking. </returns>
+        public static GuestConfigurationInventoryUserData GuestConfigurationInventoryUserData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, GuestConfigurationInventoryUserProperties properties = default)
         {
-            return new UserData(
+            return new GuestConfigurationInventoryUserData(
                 id,
                 name,
                 resourceType,
@@ -199,31 +199,31 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
         /// <param name="description"> Free-text description of the account's purpose. </param>
         /// <param name="sid"> The Security Identifier — unique, immutable ID. </param>
         /// <param name="domain"> The domain or machine name the account belongs to. </param>
-        /// <param name="enabled"> Whether the account is currently active and can log in. </param>
-        /// <param name="lockout"> Whether the account is currently locked out. </param>
-        /// <param name="userPasswordChangePermission"> Whether the user is allowed to change their own password. </param>
-        /// <param name="passwordExpires"> Whether the account's password has an expiration date set. </param>
-        /// <param name="passwordExpiresInUTC"> Password expiration time in UTC. </param>
-        /// <param name="passwordLastSet"> The date and time when the password was last changed. </param>
-        /// <param name="passwordRequired"> Whether a password is required to log in. </param>
-        /// <param name="accountExpires"> The date when the entire account expires. </param>
-        /// <returns> A new <see cref="Models.UserProperties"/> instance for mocking. </returns>
-        public static UserProperties UserProperties(DateTimeOffset? lastObservedOn = default, string fullName = default, string description = default, string sid = default, string domain = default, bool? enabled = default, bool? lockout = default, bool? userPasswordChangePermission = default, bool? passwordExpires = default, DateTimeOffset? passwordExpiresInUTC = default, DateTimeOffset? passwordLastSet = default, bool? passwordRequired = default, DateTimeOffset? accountExpires = default)
+        /// <param name="isEnabled"> Whether the account is currently active and can log in. </param>
+        /// <param name="isLockedOut"> Whether the account is currently locked out. </param>
+        /// <param name="canChangePassword"> Whether the user is allowed to change their own password. </param>
+        /// <param name="doesPasswordExpire"> Whether the account's password has an expiration date set. </param>
+        /// <param name="passwordExpiresOn"> Password expiration time in UTC. </param>
+        /// <param name="passwordLastSetOn"> The date and time when the password was last changed. </param>
+        /// <param name="isPasswordRequired"> Whether a password is required to log in. </param>
+        /// <param name="accountExpiresOn"> The date when the entire account expires. </param>
+        /// <returns> A new <see cref="Models.GuestConfigurationInventoryUserProperties"/> instance for mocking. </returns>
+        public static GuestConfigurationInventoryUserProperties GuestConfigurationInventoryUserProperties(DateTimeOffset? lastObservedOn = default, string fullName = default, string description = default, string sid = default, string domain = default, bool? isEnabled = default, bool? isLockedOut = default, bool? canChangePassword = default, bool? doesPasswordExpire = default, DateTimeOffset? passwordExpiresOn = default, DateTimeOffset? passwordLastSetOn = default, bool? isPasswordRequired = default, DateTimeOffset? accountExpiresOn = default)
         {
-            return new UserProperties(
+            return new GuestConfigurationInventoryUserProperties(
                 lastObservedOn,
                 fullName,
                 description,
                 sid,
                 domain,
-                enabled,
-                lockout,
-                userPasswordChangePermission,
-                passwordExpires,
-                passwordExpiresInUTC,
-                passwordLastSet,
-                passwordRequired,
-                accountExpires,
+                isEnabled,
+                isLockedOut,
+                canChangePassword,
+                doesPasswordExpire,
+                passwordExpiresOn,
+                passwordLastSetOn,
+                isPasswordRequired,
+                accountExpiresOn,
                 default);
         }
 
@@ -233,10 +233,10 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="Inventory.ServiceData"/> instance for mocking. </returns>
-        public static ServiceData ServiceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ServiceProperties properties = default)
+        /// <returns> A new <see cref="Inventory.GuestConfigurationInventoryServiceData"/> instance for mocking. </returns>
+        public static GuestConfigurationInventoryServiceData GuestConfigurationInventoryServiceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, GuestConfigurationInventoryServiceProperties properties = default)
         {
-            return new ServiceData(
+            return new GuestConfigurationInventoryServiceData(
                 id,
                 name,
                 resourceType,
@@ -256,18 +256,18 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
         /// <param name="startType"> How the service is configured to launch (Auto, Manual, Disabled). </param>
         /// <param name="pathName"> Fully qualified path to the service binary. </param>
         /// <param name="userName"> The account name under which the service runs. </param>
-        /// <param name="acceptPause"> Whether the service can be paused and resumed. </param>
-        /// <param name="acceptStop"> Whether the service can be stopped. </param>
-        /// <param name="delayedAutoStart"> Whether automatic startup is delayed. </param>
-        /// <param name="started"> Whether the service has started. </param>
+        /// <param name="canPause"> Whether the service can be paused and resumed. </param>
+        /// <param name="canStop"> Whether the service can be stopped. </param>
+        /// <param name="isAutoStartDelayed"> Whether automatic startup is delayed. </param>
+        /// <param name="isStarted"> Whether the service has started. </param>
         /// <param name="exitCode"> The exit code from the last service termination. </param>
         /// <param name="errorControl"> Severity of the error if this service fails to start during startup. </param>
         /// <param name="checkPoint"> The checkpoint value from the last service state update. </param>
-        /// <param name="desktopInteract"> Whether the service can interact with the desktop. </param>
-        /// <returns> A new <see cref="Models.ServiceProperties"/> instance for mocking. </returns>
-        public static ServiceProperties ServiceProperties(DateTimeOffset? lastObservedOn = default, string displayName = default, string serviceType = default, string description = default, string status = default, string state = default, int? processId = default, string startType = default, string pathName = default, string userName = default, bool? acceptPause = default, bool? acceptStop = default, bool? delayedAutoStart = default, bool? started = default, int? exitCode = default, string errorControl = default, int? checkPoint = default, bool? desktopInteract = default)
+        /// <param name="canInteractWithDesktop"> Whether the service can interact with the desktop. </param>
+        /// <returns> A new <see cref="Models.GuestConfigurationInventoryServiceProperties"/> instance for mocking. </returns>
+        public static GuestConfigurationInventoryServiceProperties GuestConfigurationInventoryServiceProperties(DateTimeOffset? lastObservedOn = default, string displayName = default, string serviceType = default, string description = default, string status = default, string state = default, int? processId = default, string startType = default, string pathName = default, string userName = default, bool? canPause = default, bool? canStop = default, bool? isAutoStartDelayed = default, bool? isStarted = default, int? exitCode = default, string errorControl = default, int? checkPoint = default, bool? canInteractWithDesktop = default)
         {
-            return new ServiceProperties(
+            return new GuestConfigurationInventoryServiceProperties(
                 lastObservedOn,
                 displayName,
                 serviceType,
@@ -278,14 +278,14 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
                 startType,
                 pathName,
                 userName,
-                acceptPause,
-                acceptStop,
-                delayedAutoStart,
-                started,
+                canPause,
+                canStop,
+                isAutoStartDelayed,
+                isStarted,
                 exitCode,
                 errorControl,
                 checkPoint,
-                desktopInteract,
+                canInteractWithDesktop,
                 default);
         }
 
@@ -295,10 +295,10 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="Inventory.GroupData"/> instance for mocking. </returns>
-        public static GroupData GroupData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, GroupProperties properties = default)
+        /// <returns> A new <see cref="Inventory.GuestConfigurationInventoryGroupData"/> instance for mocking. </returns>
+        public static GuestConfigurationInventoryGroupData GuestConfigurationInventoryGroupData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, GuestConfigurationInventoryGroupProperties properties = default)
         {
-            return new GroupData(
+            return new GuestConfigurationInventoryGroupData(
                 id,
                 name,
                 resourceType,
@@ -310,18 +310,18 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
         /// <summary> Properties of a group inventory item. </summary>
         /// <param name="lastObservedOn"> The date and time when the inventory item was last observed on the machine. </param>
         /// <param name="groupId"> Unique identifier for the group. </param>
-        /// <param name="localAccount"> Whether this group is a local account. </param>
+        /// <param name="isLocalAccount"> Whether this group is a local account. </param>
         /// <param name="comment"> Free-text comment describing the group's purpose. </param>
         /// <param name="members"> List of user accounts and/or nested groups that are members of this group. </param>
-        /// <returns> A new <see cref="Models.GroupProperties"/> instance for mocking. </returns>
-        public static GroupProperties GroupProperties(DateTimeOffset? lastObservedOn = default, string groupId = default, bool? localAccount = default, string comment = default, IEnumerable<string> members = default)
+        /// <returns> A new <see cref="Models.GuestConfigurationInventoryGroupProperties"/> instance for mocking. </returns>
+        public static GuestConfigurationInventoryGroupProperties GuestConfigurationInventoryGroupProperties(DateTimeOffset? lastObservedOn = default, string groupId = default, bool? isLocalAccount = default, string comment = default, IEnumerable<string> members = default)
         {
             members ??= new ChangeTrackingList<string>();
 
-            return new GroupProperties(
+            return new GuestConfigurationInventoryGroupProperties(
                 lastObservedOn,
                 groupId,
-                localAccount,
+                isLocalAccount,
                 comment,
                 (members ?? new ChangeTrackingList<string>()).ToList(),
                 default);
@@ -333,10 +333,10 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="Inventory.DeviceInfoData"/> instance for mocking. </returns>
-        public static DeviceInfoData DeviceInfoData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DeviceInfoProperties properties = default)
+        /// <returns> A new <see cref="Inventory.GuestConfigurationInventoryDeviceInfoData"/> instance for mocking. </returns>
+        public static GuestConfigurationInventoryDeviceInfoData GuestConfigurationInventoryDeviceInfoData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, GuestConfigurationInventoryDeviceInfoProperties properties = default)
         {
-            return new DeviceInfoData(
+            return new GuestConfigurationInventoryDeviceInfoData(
                 id,
                 name,
                 resourceType,
@@ -351,10 +351,10 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
         /// <param name="biosReleaseOn"> The BIOS release date reported by the system. </param>
         /// <param name="systemManufacturer"> The system manufacturer name. </param>
         /// <param name="systemProductName"> The system product name. </param>
-        /// <returns> A new <see cref="Models.DeviceInfoProperties"/> instance for mocking. </returns>
-        public static DeviceInfoProperties DeviceInfoProperties(DateTimeOffset? lastObservedOn = default, string biosVersion = default, DateTimeOffset? biosReleaseOn = default, string systemManufacturer = default, string systemProductName = default)
+        /// <returns> A new <see cref="Models.GuestConfigurationInventoryDeviceInfoProperties"/> instance for mocking. </returns>
+        public static GuestConfigurationInventoryDeviceInfoProperties GuestConfigurationInventoryDeviceInfoProperties(DateTimeOffset? lastObservedOn = default, string biosVersion = default, DateTimeOffset? biosReleaseOn = default, string systemManufacturer = default, string systemProductName = default)
         {
-            return new DeviceInfoProperties(
+            return new GuestConfigurationInventoryDeviceInfoProperties(
                 lastObservedOn,
                 biosVersion,
                 biosReleaseOn,
@@ -369,10 +369,10 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="Inventory.FirmwareResourceData"/> instance for mocking. </returns>
-        public static FirmwareResourceData FirmwareResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, FirmwareResourceProperties properties = default)
+        /// <returns> A new <see cref="Inventory.GuestConfigurationInventoryFirmwareData"/> instance for mocking. </returns>
+        public static GuestConfigurationInventoryFirmwareData GuestConfigurationInventoryFirmwareData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, GuestConfigurationInventoryFirmwareProperties properties = default)
         {
-            return new FirmwareResourceData(
+            return new GuestConfigurationInventoryFirmwareData(
                 id,
                 name,
                 resourceType,
@@ -384,12 +384,12 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
         /// <summary> Properties of a firmware inventory item. </summary>
         /// <param name="lastObservedOn"> The date and time when the inventory item was last observed on the machine. </param>
         /// <param name="firmwareClasses"> The list of firmware class identifiers (typically GUIDs). </param>
-        /// <returns> A new <see cref="Models.FirmwareResourceProperties"/> instance for mocking. </returns>
-        public static FirmwareResourceProperties FirmwareResourceProperties(DateTimeOffset? lastObservedOn = default, IEnumerable<string> firmwareClasses = default)
+        /// <returns> A new <see cref="Models.GuestConfigurationInventoryFirmwareProperties"/> instance for mocking. </returns>
+        public static GuestConfigurationInventoryFirmwareProperties GuestConfigurationInventoryFirmwareProperties(DateTimeOffset? lastObservedOn = default, IEnumerable<string> firmwareClasses = default)
         {
             firmwareClasses ??= new ChangeTrackingList<string>();
 
-            return new FirmwareResourceProperties(lastObservedOn, (firmwareClasses ?? new ChangeTrackingList<string>()).ToList(), default);
+            return new GuestConfigurationInventoryFirmwareProperties(lastObservedOn, (firmwareClasses ?? new ChangeTrackingList<string>()).ToList(), default);
         }
     }
 }

@@ -20,14 +20,14 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
         /// <summary> Initializes a new instance of <see cref="ServiceList"/>. </summary>
         internal ServiceList()
         {
-            Value = new ChangeTrackingList<ServiceData>();
+            Value = new ChangeTrackingList<GuestConfigurationInventoryServiceData>();
         }
 
         /// <summary> Initializes a new instance of <see cref="ServiceList"/>. </summary>
         /// <param name="value"> List of service inventory items. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ServiceList(IList<ServiceData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ServiceList(IList<GuestConfigurationInventoryServiceData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -36,7 +36,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
 
         /// <summary> List of service inventory items. </summary>
         [WirePath("value")]
-        public IList<ServiceData> Value { get; }
+        public IList<GuestConfigurationInventoryServiceData> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         [WirePath("nextLink")]

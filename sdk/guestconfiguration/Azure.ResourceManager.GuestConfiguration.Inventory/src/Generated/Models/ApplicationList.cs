@@ -20,14 +20,14 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
         /// <summary> Initializes a new instance of <see cref="ApplicationList"/>. </summary>
         internal ApplicationList()
         {
-            Value = new ChangeTrackingList<ApplicationData>();
+            Value = new ChangeTrackingList<GuestConfigurationInventoryApplicationData>();
         }
 
         /// <summary> Initializes a new instance of <see cref="ApplicationList"/>. </summary>
         /// <param name="value"> List of application inventory items. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ApplicationList(IList<ApplicationData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ApplicationList(IList<GuestConfigurationInventoryApplicationData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -36,7 +36,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
 
         /// <summary> List of application inventory items. </summary>
         [WirePath("value")]
-        public IList<ApplicationData> Value { get; }
+        public IList<GuestConfigurationInventoryApplicationData> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         [WirePath("nextLink")]

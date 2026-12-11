@@ -12,28 +12,28 @@ using System.Text.Json;
 namespace Azure.ResourceManager.GuestConfiguration.Inventory
 {
     /// <summary></summary>
-    public partial class VmDeviceInfoResource : IJsonModel<DeviceInfoData>
+    public partial class VmDeviceInfoResource : IJsonModel<GuestConfigurationInventoryDeviceInfoData>
     {
-        private static IJsonModel<DeviceInfoData> s_dataDeserializationInstance;
+        private static IJsonModel<GuestConfigurationInventoryDeviceInfoData> s_dataDeserializationInstance;
 
-        private static IJsonModel<DeviceInfoData> DataDeserializationInstance => s_dataDeserializationInstance ??= new DeviceInfoData();
+        private static IJsonModel<GuestConfigurationInventoryDeviceInfoData> DataDeserializationInstance => s_dataDeserializationInstance ??= new GuestConfigurationInventoryDeviceInfoData();
 
         /// <param name="writer"> The writer to serialize the model to. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<DeviceInfoData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<DeviceInfoData>)Data).Write(writer, options);
+        void IJsonModel<GuestConfigurationInventoryDeviceInfoData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<GuestConfigurationInventoryDeviceInfoData>)Data).Write(writer, options);
 
         /// <param name="reader"> The reader for deserializing the model. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        DeviceInfoData IJsonModel<DeviceInfoData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
+        GuestConfigurationInventoryDeviceInfoData IJsonModel<GuestConfigurationInventoryDeviceInfoData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<DeviceInfoData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<DeviceInfoData>(Data, options, AzureResourceManagerGuestConfigurationInventoryContext.Default);
+        BinaryData IPersistableModel<GuestConfigurationInventoryDeviceInfoData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<GuestConfigurationInventoryDeviceInfoData>(Data, options, AzureResourceManagerGuestConfigurationInventoryContext.Default);
 
         /// <param name="data"> The binary data to be processed. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        DeviceInfoData IPersistableModel<DeviceInfoData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<DeviceInfoData>(data, options, AzureResourceManagerGuestConfigurationInventoryContext.Default);
+        GuestConfigurationInventoryDeviceInfoData IPersistableModel<GuestConfigurationInventoryDeviceInfoData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<GuestConfigurationInventoryDeviceInfoData>(data, options, AzureResourceManagerGuestConfigurationInventoryContext.Default);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<DeviceInfoData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
+        string IPersistableModel<GuestConfigurationInventoryDeviceInfoData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
     }
 }

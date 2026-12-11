@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 };
                 HttpMessage message = _arcUsersRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, userName, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<UserData> response = Response.FromValue(UserData.FromResponse(result), result);
+                Response<GuestConfigurationInventoryUserData> response = Response.FromValue(GuestConfigurationInventoryUserData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -138,7 +138,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 };
                 HttpMessage message = _arcUsersRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, userName, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<UserData> response = Response.FromValue(UserData.FromResponse(result), result);
+                Response<GuestConfigurationInventoryUserData> response = Response.FromValue(GuestConfigurationInventoryUserData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<UserData, ArcUserResource>(new UserDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<GuestConfigurationInventoryUserData, ArcUserResource>(new GuestConfigurationInventoryUserDataAsync0CollectionResultOfT(
                 _arcUsersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<UserData, ArcUserResource>(new UserData0CollectionResultOfT(
+            return new PageableWrapper<GuestConfigurationInventoryUserData, ArcUserResource>(new GuestConfigurationInventoryUserData0CollectionResultOfT(
                 _arcUsersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -256,14 +256,14 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 HttpMessage message = _arcUsersRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, userName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<UserData> response = default;
+                Response<GuestConfigurationInventoryUserData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(UserData.FromResponse(result), result);
+                        response = Response.FromValue(GuestConfigurationInventoryUserData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((UserData)null, result);
+                        response = Response.FromValue((GuestConfigurationInventoryUserData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -313,14 +313,14 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 HttpMessage message = _arcUsersRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, userName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<UserData> response = default;
+                Response<GuestConfigurationInventoryUserData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(UserData.FromResponse(result), result);
+                        response = Response.FromValue(GuestConfigurationInventoryUserData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((UserData)null, result);
+                        response = Response.FromValue((GuestConfigurationInventoryUserData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -370,14 +370,14 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 HttpMessage message = _arcUsersRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, userName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<UserData> response = default;
+                Response<GuestConfigurationInventoryUserData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(UserData.FromResponse(result), result);
+                        response = Response.FromValue(GuestConfigurationInventoryUserData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((UserData)null, result);
+                        response = Response.FromValue((GuestConfigurationInventoryUserData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -431,14 +431,14 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 HttpMessage message = _arcUsersRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, userName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<UserData> response = default;
+                Response<GuestConfigurationInventoryUserData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(UserData.FromResponse(result), result);
+                        response = Response.FromValue(GuestConfigurationInventoryUserData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((UserData)null, result);
+                        response = Response.FromValue((GuestConfigurationInventoryUserData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);

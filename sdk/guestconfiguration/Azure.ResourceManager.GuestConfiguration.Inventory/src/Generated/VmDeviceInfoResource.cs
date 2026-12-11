@@ -25,7 +25,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
     {
         private readonly ClientDiagnostics _vmDeviceInfosClientDiagnostics;
         private readonly VmDeviceInfos _vmDeviceInfosRestClient;
-        private readonly DeviceInfoData _data;
+        private readonly GuestConfigurationInventoryDeviceInfoData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.GuestConfiguration/deviceInfos";
 
@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         /// <summary> Initializes a new instance of <see cref="VmDeviceInfoResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="data"> The resource that is the target of operations. </param>
-        internal VmDeviceInfoResource(ArmClient client, DeviceInfoData data) : this(client, data.Id)
+        internal VmDeviceInfoResource(ArmClient client, GuestConfigurationInventoryDeviceInfoData data) : this(client, data.Id)
         {
             HasData = true;
             _data = data;
@@ -58,7 +58,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         public virtual bool HasData { get; }
 
         /// <summary> Gets the data representing this Feature. </summary>
-        public virtual DeviceInfoData Data
+        public virtual GuestConfigurationInventoryDeviceInfoData Data
         {
             get
             {
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 };
                 HttpMessage message = _vmDeviceInfosRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<DeviceInfoData> response = Response.FromValue(DeviceInfoData.FromResponse(result), result);
+                Response<GuestConfigurationInventoryDeviceInfoData> response = Response.FromValue(GuestConfigurationInventoryDeviceInfoData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -173,7 +173,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 };
                 HttpMessage message = _vmDeviceInfosRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<DeviceInfoData> response = Response.FromValue(DeviceInfoData.FromResponse(result), result);
+                Response<GuestConfigurationInventoryDeviceInfoData> response = Response.FromValue(GuestConfigurationInventoryDeviceInfoData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());

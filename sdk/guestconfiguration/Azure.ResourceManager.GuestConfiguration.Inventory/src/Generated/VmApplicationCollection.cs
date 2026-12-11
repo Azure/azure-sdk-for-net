@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 };
                 HttpMessage message = _vmApplicationsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, applicationName, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<ApplicationData> response = Response.FromValue(ApplicationData.FromResponse(result), result);
+                Response<GuestConfigurationInventoryApplicationData> response = Response.FromValue(GuestConfigurationInventoryApplicationData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -138,7 +138,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 };
                 HttpMessage message = _vmApplicationsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, applicationName, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<ApplicationData> response = Response.FromValue(ApplicationData.FromResponse(result), result);
+                Response<GuestConfigurationInventoryApplicationData> response = Response.FromValue(GuestConfigurationInventoryApplicationData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ApplicationData, VmApplicationResource>(new ApplicationDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<GuestConfigurationInventoryApplicationData, VmApplicationResource>(new GuestConfigurationInventoryApplicationDataAsyncCollectionResultOfT(
                 _vmApplicationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ApplicationData, VmApplicationResource>(new ApplicationDataCollectionResultOfT(
+            return new PageableWrapper<GuestConfigurationInventoryApplicationData, VmApplicationResource>(new GuestConfigurationInventoryApplicationDataCollectionResultOfT(
                 _vmApplicationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -256,14 +256,14 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 HttpMessage message = _vmApplicationsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, applicationName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<ApplicationData> response = default;
+                Response<GuestConfigurationInventoryApplicationData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(ApplicationData.FromResponse(result), result);
+                        response = Response.FromValue(GuestConfigurationInventoryApplicationData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((ApplicationData)null, result);
+                        response = Response.FromValue((GuestConfigurationInventoryApplicationData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -313,14 +313,14 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 HttpMessage message = _vmApplicationsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, applicationName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<ApplicationData> response = default;
+                Response<GuestConfigurationInventoryApplicationData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(ApplicationData.FromResponse(result), result);
+                        response = Response.FromValue(GuestConfigurationInventoryApplicationData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((ApplicationData)null, result);
+                        response = Response.FromValue((GuestConfigurationInventoryApplicationData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -370,14 +370,14 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 HttpMessage message = _vmApplicationsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, applicationName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<ApplicationData> response = default;
+                Response<GuestConfigurationInventoryApplicationData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(ApplicationData.FromResponse(result), result);
+                        response = Response.FromValue(GuestConfigurationInventoryApplicationData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((ApplicationData)null, result);
+                        response = Response.FromValue((GuestConfigurationInventoryApplicationData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -431,14 +431,14 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 HttpMessage message = _vmApplicationsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, applicationName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<ApplicationData> response = default;
+                Response<GuestConfigurationInventoryApplicationData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(ApplicationData.FromResponse(result), result);
+                        response = Response.FromValue(GuestConfigurationInventoryApplicationData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((ApplicationData)null, result);
+                        response = Response.FromValue((GuestConfigurationInventoryApplicationData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);

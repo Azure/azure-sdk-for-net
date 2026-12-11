@@ -25,7 +25,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
     {
         private readonly ClientDiagnostics _vmUsersClientDiagnostics;
         private readonly VmUsers _vmUsersRestClient;
-        private readonly UserData _data;
+        private readonly GuestConfigurationInventoryUserData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.GuestConfiguration/users";
 
@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         /// <summary> Initializes a new instance of <see cref="VmUserResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="data"> The resource that is the target of operations. </param>
-        internal VmUserResource(ArmClient client, UserData data) : this(client, data.Id)
+        internal VmUserResource(ArmClient client, GuestConfigurationInventoryUserData data) : this(client, data.Id)
         {
             HasData = true;
             _data = data;
@@ -58,7 +58,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         public virtual bool HasData { get; }
 
         /// <summary> Gets the data representing this Feature. </summary>
-        public virtual UserData Data
+        public virtual GuestConfigurationInventoryUserData Data
         {
             get
             {
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 };
                 HttpMessage message = _vmUsersRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<UserData> response = Response.FromValue(UserData.FromResponse(result), result);
+                Response<GuestConfigurationInventoryUserData> response = Response.FromValue(GuestConfigurationInventoryUserData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -173,7 +173,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 };
                 HttpMessage message = _vmUsersRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<UserData> response = Response.FromValue(UserData.FromResponse(result), result);
+                Response<GuestConfigurationInventoryUserData> response = Response.FromValue(GuestConfigurationInventoryUserData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());

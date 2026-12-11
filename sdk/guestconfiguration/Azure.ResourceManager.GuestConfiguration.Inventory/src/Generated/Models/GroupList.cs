@@ -20,14 +20,14 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
         /// <summary> Initializes a new instance of <see cref="GroupList"/>. </summary>
         internal GroupList()
         {
-            Value = new ChangeTrackingList<GroupData>();
+            Value = new ChangeTrackingList<GuestConfigurationInventoryGroupData>();
         }
 
         /// <summary> Initializes a new instance of <see cref="GroupList"/>. </summary>
         /// <param name="value"> List of group inventory items. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal GroupList(IList<GroupData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal GroupList(IList<GuestConfigurationInventoryGroupData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -36,7 +36,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
 
         /// <summary> List of group inventory items. </summary>
         [WirePath("value")]
-        public IList<GroupData> Value { get; }
+        public IList<GuestConfigurationInventoryGroupData> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         [WirePath("nextLink")]

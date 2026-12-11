@@ -12,28 +12,28 @@ using System.Text.Json;
 namespace Azure.ResourceManager.GuestConfiguration.Inventory
 {
     /// <summary></summary>
-    public partial class ArcServiceResource : IJsonModel<ServiceData>
+    public partial class ArcServiceResource : IJsonModel<GuestConfigurationInventoryServiceData>
     {
-        private static IJsonModel<ServiceData> s_dataDeserializationInstance;
+        private static IJsonModel<GuestConfigurationInventoryServiceData> s_dataDeserializationInstance;
 
-        private static IJsonModel<ServiceData> DataDeserializationInstance => s_dataDeserializationInstance ??= new ServiceData();
+        private static IJsonModel<GuestConfigurationInventoryServiceData> DataDeserializationInstance => s_dataDeserializationInstance ??= new GuestConfigurationInventoryServiceData();
 
         /// <param name="writer"> The writer to serialize the model to. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<ServiceData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<ServiceData>)Data).Write(writer, options);
+        void IJsonModel<GuestConfigurationInventoryServiceData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<GuestConfigurationInventoryServiceData>)Data).Write(writer, options);
 
         /// <param name="reader"> The reader for deserializing the model. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ServiceData IJsonModel<ServiceData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
+        GuestConfigurationInventoryServiceData IJsonModel<GuestConfigurationInventoryServiceData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ServiceData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<ServiceData>(Data, options, AzureResourceManagerGuestConfigurationInventoryContext.Default);
+        BinaryData IPersistableModel<GuestConfigurationInventoryServiceData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<GuestConfigurationInventoryServiceData>(Data, options, AzureResourceManagerGuestConfigurationInventoryContext.Default);
 
         /// <param name="data"> The binary data to be processed. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ServiceData IPersistableModel<ServiceData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<ServiceData>(data, options, AzureResourceManagerGuestConfigurationInventoryContext.Default);
+        GuestConfigurationInventoryServiceData IPersistableModel<GuestConfigurationInventoryServiceData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<GuestConfigurationInventoryServiceData>(data, options, AzureResourceManagerGuestConfigurationInventoryContext.Default);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<ServiceData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
+        string IPersistableModel<GuestConfigurationInventoryServiceData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
     }
 }

@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (ApplicationData item in Value)
+                foreach (GuestConfigurationInventoryApplicationData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
             {
                 return null;
             }
-            IList<ApplicationData> value = default;
+            IList<GuestConfigurationInventoryApplicationData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -150,10 +150,10 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
                     {
                         continue;
                     }
-                    List<ApplicationData> array = new List<ApplicationData>();
+                    List<GuestConfigurationInventoryApplicationData> array = new List<GuestConfigurationInventoryApplicationData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ApplicationData.DeserializeApplicationData(item, options));
+                        array.Add(GuestConfigurationInventoryApplicationData.DeserializeGuestConfigurationInventoryApplicationData(item, options));
                     }
                     value = array;
                     continue;
@@ -172,7 +172,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ApplicationList(value ?? new ChangeTrackingList<ApplicationData>(), nextLink, additionalBinaryDataProperties);
+            return new ApplicationList(value ?? new ChangeTrackingList<GuestConfigurationInventoryApplicationData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

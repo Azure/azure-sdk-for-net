@@ -17,15 +17,15 @@ using Azure.ResourceManager;
 namespace Azure.ResourceManager.GuestConfiguration.Inventory
 {
     /// <summary>
-    /// A class representing a VmFirmwareResource along with the instance operations that can be performed on it.
+    /// A class representing a VmFirmware along with the instance operations that can be performed on it.
     /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="VmFirmwareResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
-    /// Otherwise you can get one from its parent resource <see cref="ArmResource"/> using the GetVmFirmwareResources method.
+    /// Otherwise you can get one from its parent resource <see cref="ArmResource"/> using the GetVmFirmwares method.
     /// </summary>
     public partial class VmFirmwareResource : ArmResource
     {
-        private readonly ClientDiagnostics _vmFirmwareResourcesClientDiagnostics;
-        private readonly VmFirmwareResources _vmFirmwareResourcesRestClient;
-        private readonly FirmwareResourceData _data;
+        private readonly ClientDiagnostics _vmFirmwaresClientDiagnostics;
+        private readonly VmFirmwares _vmFirmwaresRestClient;
+        private readonly GuestConfigurationInventoryFirmwareData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.GuestConfiguration/firmwareResources";
 
@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         /// <summary> Initializes a new instance of <see cref="VmFirmwareResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="data"> The resource that is the target of operations. </param>
-        internal VmFirmwareResource(ArmClient client, FirmwareResourceData data) : this(client, data.Id)
+        internal VmFirmwareResource(ArmClient client, GuestConfigurationInventoryFirmwareData data) : this(client, data.Id)
         {
             HasData = true;
             _data = data;
@@ -48,9 +48,9 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
         internal VmFirmwareResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            TryGetApiVersion(ResourceType, out string vmFirmwareResourceApiVersion);
-            _vmFirmwareResourcesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.GuestConfiguration.Inventory", ResourceType.Namespace, Diagnostics);
-            _vmFirmwareResourcesRestClient = new VmFirmwareResources(_vmFirmwareResourcesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, vmFirmwareResourceApiVersion ?? "2026-03-19-preview");
+            TryGetApiVersion(ResourceType, out string vmFirmwareApiVersion);
+            _vmFirmwaresClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.GuestConfiguration.Inventory", ResourceType.Namespace, Diagnostics);
+            _vmFirmwaresRestClient = new VmFirmwares(_vmFirmwaresClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, vmFirmwareApiVersion ?? "2026-03-19-preview");
             ValidateResourceId(id);
         }
 
@@ -58,7 +58,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         public virtual bool HasData { get; }
 
         /// <summary> Gets the data representing this Feature. </summary>
-        public virtual FirmwareResourceData Data
+        public virtual GuestConfigurationInventoryFirmwareData Data
         {
             get
             {
@@ -115,7 +115,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual async Task<Response<VmFirmwareResource>> GetAsync(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _vmFirmwareResourcesClientDiagnostics.CreateScope("VmFirmwareResource.Get");
+            using DiagnosticScope scope = _vmFirmwaresClientDiagnostics.CreateScope("VmFirmwareResource.Get");
             scope.Start();
             try
             {
@@ -123,9 +123,9 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _vmFirmwareResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
+                HttpMessage message = _vmFirmwaresRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<FirmwareResourceData> response = Response.FromValue(FirmwareResourceData.FromResponse(result), result);
+                Response<GuestConfigurationInventoryFirmwareData> response = Response.FromValue(GuestConfigurationInventoryFirmwareData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -163,7 +163,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual Response<VmFirmwareResource> Get(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _vmFirmwareResourcesClientDiagnostics.CreateScope("VmFirmwareResource.Get");
+            using DiagnosticScope scope = _vmFirmwaresClientDiagnostics.CreateScope("VmFirmwareResource.Get");
             scope.Start();
             try
             {
@@ -171,9 +171,9 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _vmFirmwareResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
+                HttpMessage message = _vmFirmwaresRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<FirmwareResourceData> response = Response.FromValue(FirmwareResourceData.FromResponse(result), result);
+                Response<GuestConfigurationInventoryFirmwareData> response = Response.FromValue(GuestConfigurationInventoryFirmwareData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());

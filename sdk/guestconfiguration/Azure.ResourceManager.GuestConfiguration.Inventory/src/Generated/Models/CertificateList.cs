@@ -20,14 +20,14 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
         /// <summary> Initializes a new instance of <see cref="CertificateList"/>. </summary>
         internal CertificateList()
         {
-            Value = new ChangeTrackingList<CertificateData>();
+            Value = new ChangeTrackingList<GuestConfigurationInventoryCertificateData>();
         }
 
         /// <summary> Initializes a new instance of <see cref="CertificateList"/>. </summary>
         /// <param name="value"> List of certificate inventory items. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CertificateList(IList<CertificateData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CertificateList(IList<GuestConfigurationInventoryCertificateData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -36,7 +36,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
 
         /// <summary> List of certificate inventory items. </summary>
         [WirePath("value")]
-        public IList<CertificateData> Value { get; }
+        public IList<GuestConfigurationInventoryCertificateData> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         [WirePath("nextLink")]

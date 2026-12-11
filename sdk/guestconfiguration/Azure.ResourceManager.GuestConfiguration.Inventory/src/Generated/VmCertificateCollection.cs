@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 };
                 HttpMessage message = _vmCertificatesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, certificateName, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<CertificateData> response = Response.FromValue(CertificateData.FromResponse(result), result);
+                Response<GuestConfigurationInventoryCertificateData> response = Response.FromValue(GuestConfigurationInventoryCertificateData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -138,7 +138,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 };
                 HttpMessage message = _vmCertificatesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, certificateName, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<CertificateData> response = Response.FromValue(CertificateData.FromResponse(result), result);
+                Response<GuestConfigurationInventoryCertificateData> response = Response.FromValue(GuestConfigurationInventoryCertificateData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<CertificateData, VmCertificateResource>(new CertificateDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<GuestConfigurationInventoryCertificateData, VmCertificateResource>(new GuestConfigurationInventoryCertificateDataAsyncCollectionResultOfT(
                 _vmCertificatesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<CertificateData, VmCertificateResource>(new CertificateDataCollectionResultOfT(
+            return new PageableWrapper<GuestConfigurationInventoryCertificateData, VmCertificateResource>(new GuestConfigurationInventoryCertificateDataCollectionResultOfT(
                 _vmCertificatesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -256,14 +256,14 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 HttpMessage message = _vmCertificatesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, certificateName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<CertificateData> response = default;
+                Response<GuestConfigurationInventoryCertificateData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(CertificateData.FromResponse(result), result);
+                        response = Response.FromValue(GuestConfigurationInventoryCertificateData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((CertificateData)null, result);
+                        response = Response.FromValue((GuestConfigurationInventoryCertificateData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -313,14 +313,14 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 HttpMessage message = _vmCertificatesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, certificateName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<CertificateData> response = default;
+                Response<GuestConfigurationInventoryCertificateData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(CertificateData.FromResponse(result), result);
+                        response = Response.FromValue(GuestConfigurationInventoryCertificateData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((CertificateData)null, result);
+                        response = Response.FromValue((GuestConfigurationInventoryCertificateData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -370,14 +370,14 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 HttpMessage message = _vmCertificatesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, certificateName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<CertificateData> response = default;
+                Response<GuestConfigurationInventoryCertificateData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(CertificateData.FromResponse(result), result);
+                        response = Response.FromValue(GuestConfigurationInventoryCertificateData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((CertificateData)null, result);
+                        response = Response.FromValue((GuestConfigurationInventoryCertificateData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -431,14 +431,14 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 HttpMessage message = _vmCertificatesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, certificateName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<CertificateData> response = default;
+                Response<GuestConfigurationInventoryCertificateData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(CertificateData.FromResponse(result), result);
+                        response = Response.FromValue(GuestConfigurationInventoryCertificateData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((CertificateData)null, result);
+                        response = Response.FromValue((GuestConfigurationInventoryCertificateData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);

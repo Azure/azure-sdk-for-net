@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (CertificateData item in Value)
+                foreach (GuestConfigurationInventoryCertificateData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
             {
                 return null;
             }
-            IList<CertificateData> value = default;
+            IList<GuestConfigurationInventoryCertificateData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -150,10 +150,10 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
                     {
                         continue;
                     }
-                    List<CertificateData> array = new List<CertificateData>();
+                    List<GuestConfigurationInventoryCertificateData> array = new List<GuestConfigurationInventoryCertificateData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(CertificateData.DeserializeCertificateData(item, options));
+                        array.Add(GuestConfigurationInventoryCertificateData.DeserializeGuestConfigurationInventoryCertificateData(item, options));
                     }
                     value = array;
                     continue;
@@ -172,7 +172,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new CertificateList(value ?? new ChangeTrackingList<CertificateData>(), nextLink, additionalBinaryDataProperties);
+            return new CertificateList(value ?? new ChangeTrackingList<GuestConfigurationInventoryCertificateData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

@@ -20,14 +20,14 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
         /// <summary> Initializes a new instance of <see cref="FirmwareResourceList"/>. </summary>
         internal FirmwareResourceList()
         {
-            Value = new ChangeTrackingList<FirmwareResourceData>();
+            Value = new ChangeTrackingList<GuestConfigurationInventoryFirmwareData>();
         }
 
         /// <summary> Initializes a new instance of <see cref="FirmwareResourceList"/>. </summary>
         /// <param name="value"> List of firmware inventory items. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal FirmwareResourceList(IList<FirmwareResourceData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal FirmwareResourceList(IList<GuestConfigurationInventoryFirmwareData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -36,7 +36,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
 
         /// <summary> List of firmware inventory items. </summary>
         [WirePath("value")]
-        public IList<FirmwareResourceData> Value { get; }
+        public IList<GuestConfigurationInventoryFirmwareData> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         [WirePath("nextLink")]

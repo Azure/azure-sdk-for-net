@@ -1,9 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Description>The Azure.ResourceManager.GuestConfiguration.Inventory client library provides access to Azure services from .NET applications, with support for authentication, retries, and diagnostics.</Description>
-    <AssemblyTitle>SDK Code Generation Azure.ResourceManager.GuestConfiguration.Inventory</AssemblyTitle>
+    <Description>Microsoft Azure Resource Manager client SDK for Azure Guest Configuration Inventory (resource provider Microsoft.GuestConfiguration).</Description>
+    <AssemblyTitle>Microsoft Azure Resource Manager Guest Configuration Inventory client library</AssemblyTitle>
     <Version>1.0.0-beta.1</Version>
-    <PackageTags>Azure.ResourceManager.GuestConfiguration.Inventory</PackageTags>
+    <PackageTags>azure;management;arm;resource manager;guestconfiguration;inventory</PackageTags>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
 

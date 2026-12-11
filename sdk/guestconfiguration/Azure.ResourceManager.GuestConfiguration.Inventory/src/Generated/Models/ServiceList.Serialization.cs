@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (ServiceData item in Value)
+                foreach (GuestConfigurationInventoryServiceData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
             {
                 return null;
             }
-            IList<ServiceData> value = default;
+            IList<GuestConfigurationInventoryServiceData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -150,10 +150,10 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
                     {
                         continue;
                     }
-                    List<ServiceData> array = new List<ServiceData>();
+                    List<GuestConfigurationInventoryServiceData> array = new List<GuestConfigurationInventoryServiceData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ServiceData.DeserializeServiceData(item, options));
+                        array.Add(GuestConfigurationInventoryServiceData.DeserializeGuestConfigurationInventoryServiceData(item, options));
                     }
                     value = array;
                     continue;
@@ -172,7 +172,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ServiceList(value ?? new ChangeTrackingList<ServiceData>(), nextLink, additionalBinaryDataProperties);
+            return new ServiceList(value ?? new ChangeTrackingList<GuestConfigurationInventoryServiceData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

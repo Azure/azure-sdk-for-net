@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (UserData item in Value)
+                foreach (GuestConfigurationInventoryUserData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
             {
                 return null;
             }
-            IList<UserData> value = default;
+            IList<GuestConfigurationInventoryUserData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -150,10 +150,10 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
                     {
                         continue;
                     }
-                    List<UserData> array = new List<UserData>();
+                    List<GuestConfigurationInventoryUserData> array = new List<GuestConfigurationInventoryUserData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(UserData.DeserializeUserData(item, options));
+                        array.Add(GuestConfigurationInventoryUserData.DeserializeGuestConfigurationInventoryUserData(item, options));
                     }
                     value = array;
                     continue;
@@ -172,7 +172,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new UserList(value ?? new ChangeTrackingList<UserData>(), nextLink, additionalBinaryDataProperties);
+            return new UserList(value ?? new ChangeTrackingList<GuestConfigurationInventoryUserData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

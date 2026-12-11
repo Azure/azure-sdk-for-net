@@ -575,28 +575,28 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         }
 
         /// <summary>
-        /// Gets a collection of <see cref="VmFirmwareResourceCollection"/> objects within the specified scope.
+        /// Gets a collection of <see cref="VmFirmwareCollection"/> objects within the specified scope.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableGuestConfigurationInventoryArmClient.GetVmFirmwareResources(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableGuestConfigurationInventoryArmClient.GetVmFirmwares(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="scope"> The scope of the resource collection to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         /// <returns> Returns a collection of <see cref="VmFirmwareResource"/> objects. </returns>
-        public static VmFirmwareResourceCollection GetVmFirmwareResources(this ArmClient client, ResourceIdentifier scope)
+        public static VmFirmwareCollection GetVmFirmwares(this ArmClient client, ResourceIdentifier scope)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableGuestConfigurationInventoryArmClient(client).GetVmFirmwareResources(scope);
+            return GetMockableGuestConfigurationInventoryArmClient(client).GetVmFirmwares(scope);
         }
 
         /// <summary>
         /// Get a specific firmware inventory item for a virtual machine.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableGuestConfigurationInventoryArmClient.GetVmFirmwareResource(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableGuestConfigurationInventoryArmClient.GetVmFirmware(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -605,18 +605,18 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         [ForwardsClientCalls]
-        public static Response<VmFirmwareResource> GetVmFirmwareResource(this ArmClient client, ResourceIdentifier scope, string firmwareResourceName, CancellationToken cancellationToken = default)
+        public static Response<VmFirmwareResource> GetVmFirmware(this ArmClient client, ResourceIdentifier scope, string firmwareResourceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableGuestConfigurationInventoryArmClient(client).GetVmFirmwareResource(scope, firmwareResourceName, cancellationToken);
+            return GetMockableGuestConfigurationInventoryArmClient(client).GetVmFirmware(scope, firmwareResourceName, cancellationToken);
         }
 
         /// <summary>
         /// Get a specific firmware inventory item for a virtual machine.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableGuestConfigurationInventoryArmClient.GetVmFirmwareResourceAsync(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableGuestConfigurationInventoryArmClient.GetVmFirmwareAsync(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -625,11 +625,11 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<VmFirmwareResource>> GetVmFirmwareResourceAsync(this ArmClient client, ResourceIdentifier scope, string firmwareResourceName, CancellationToken cancellationToken = default)
+        public static async Task<Response<VmFirmwareResource>> GetVmFirmwareAsync(this ArmClient client, ResourceIdentifier scope, string firmwareResourceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return await GetMockableGuestConfigurationInventoryArmClient(client).GetVmFirmwareResourceAsync(scope, firmwareResourceName, cancellationToken).ConfigureAwait(false);
+            return await GetMockableGuestConfigurationInventoryArmClient(client).GetVmFirmwareAsync(scope, firmwareResourceName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1183,28 +1183,28 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         }
 
         /// <summary>
-        /// Gets a collection of <see cref="ArcFirmwareResourceCollection"/> objects within the specified scope.
+        /// Gets a collection of <see cref="ArcFirmwareCollection"/> objects within the specified scope.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableGuestConfigurationInventoryArmClient.GetArcFirmwareResources(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableGuestConfigurationInventoryArmClient.GetArcFirmwares(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="scope"> The scope of the resource collection to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         /// <returns> Returns a collection of <see cref="ArcFirmwareResource"/> objects. </returns>
-        public static ArcFirmwareResourceCollection GetArcFirmwareResources(this ArmClient client, ResourceIdentifier scope)
+        public static ArcFirmwareCollection GetArcFirmwares(this ArmClient client, ResourceIdentifier scope)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableGuestConfigurationInventoryArmClient(client).GetArcFirmwareResources(scope);
+            return GetMockableGuestConfigurationInventoryArmClient(client).GetArcFirmwares(scope);
         }
 
         /// <summary>
         /// Get a specific firmware inventory item for an Arc machine.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableGuestConfigurationInventoryArmClient.GetArcFirmwareResource(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableGuestConfigurationInventoryArmClient.GetArcFirmware(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -1213,18 +1213,18 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         [ForwardsClientCalls]
-        public static Response<ArcFirmwareResource> GetArcFirmwareResource(this ArmClient client, ResourceIdentifier scope, string firmwareResourceName, CancellationToken cancellationToken = default)
+        public static Response<ArcFirmwareResource> GetArcFirmware(this ArmClient client, ResourceIdentifier scope, string firmwareResourceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableGuestConfigurationInventoryArmClient(client).GetArcFirmwareResource(scope, firmwareResourceName, cancellationToken);
+            return GetMockableGuestConfigurationInventoryArmClient(client).GetArcFirmware(scope, firmwareResourceName, cancellationToken);
         }
 
         /// <summary>
         /// Get a specific firmware inventory item for an Arc machine.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableGuestConfigurationInventoryArmClient.GetArcFirmwareResourceAsync(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableGuestConfigurationInventoryArmClient.GetArcFirmwareAsync(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -1233,11 +1233,11 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<ArcFirmwareResource>> GetArcFirmwareResourceAsync(this ArmClient client, ResourceIdentifier scope, string firmwareResourceName, CancellationToken cancellationToken = default)
+        public static async Task<Response<ArcFirmwareResource>> GetArcFirmwareAsync(this ArmClient client, ResourceIdentifier scope, string firmwareResourceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return await GetMockableGuestConfigurationInventoryArmClient(client).GetArcFirmwareResourceAsync(scope, firmwareResourceName, cancellationToken).ConfigureAwait(false);
+            return await GetMockableGuestConfigurationInventoryArmClient(client).GetArcFirmwareAsync(scope, firmwareResourceName, cancellationToken).ConfigureAwait(false);
         }
     }
 }

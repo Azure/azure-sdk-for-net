@@ -17,15 +17,15 @@ using Azure.ResourceManager;
 namespace Azure.ResourceManager.GuestConfiguration.Inventory
 {
     /// <summary>
-    /// A class representing a ArcFirmwareResource along with the instance operations that can be performed on it.
+    /// A class representing a ArcFirmware along with the instance operations that can be performed on it.
     /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="ArcFirmwareResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
-    /// Otherwise you can get one from its parent resource <see cref="ArmResource"/> using the GetArcFirmwareResources method.
+    /// Otherwise you can get one from its parent resource <see cref="ArmResource"/> using the GetArcFirmwares method.
     /// </summary>
     public partial class ArcFirmwareResource : ArmResource
     {
-        private readonly ClientDiagnostics _arcFirmwareResourcesClientDiagnostics;
-        private readonly ArcFirmwareResources _arcFirmwareResourcesRestClient;
-        private readonly FirmwareResourceData _data;
+        private readonly ClientDiagnostics _arcFirmwaresClientDiagnostics;
+        private readonly ArcFirmwares _arcFirmwaresRestClient;
+        private readonly GuestConfigurationInventoryFirmwareData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.GuestConfiguration/firmwareResources";
 
@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         /// <summary> Initializes a new instance of <see cref="ArcFirmwareResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="data"> The resource that is the target of operations. </param>
-        internal ArcFirmwareResource(ArmClient client, FirmwareResourceData data) : this(client, data.Id)
+        internal ArcFirmwareResource(ArmClient client, GuestConfigurationInventoryFirmwareData data) : this(client, data.Id)
         {
             HasData = true;
             _data = data;
@@ -48,9 +48,9 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
         internal ArcFirmwareResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            TryGetApiVersion(ResourceType, out string arcFirmwareResourceApiVersion);
-            _arcFirmwareResourcesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.GuestConfiguration.Inventory", ResourceType.Namespace, Diagnostics);
-            _arcFirmwareResourcesRestClient = new ArcFirmwareResources(_arcFirmwareResourcesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, arcFirmwareResourceApiVersion ?? "2026-03-19-preview");
+            TryGetApiVersion(ResourceType, out string arcFirmwareApiVersion);
+            _arcFirmwaresClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.GuestConfiguration.Inventory", ResourceType.Namespace, Diagnostics);
+            _arcFirmwaresRestClient = new ArcFirmwares(_arcFirmwaresClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, arcFirmwareApiVersion ?? "2026-03-19-preview");
             ValidateResourceId(id);
         }
 
@@ -58,7 +58,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         public virtual bool HasData { get; }
 
         /// <summary> Gets the data representing this Feature. </summary>
-        public virtual FirmwareResourceData Data
+        public virtual GuestConfigurationInventoryFirmwareData Data
         {
             get
             {
@@ -115,7 +115,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual async Task<Response<ArcFirmwareResource>> GetAsync(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _arcFirmwareResourcesClientDiagnostics.CreateScope("ArcFirmwareResource.Get");
+            using DiagnosticScope scope = _arcFirmwaresClientDiagnostics.CreateScope("ArcFirmwareResource.Get");
             scope.Start();
             try
             {
@@ -123,9 +123,9 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _arcFirmwareResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
+                HttpMessage message = _arcFirmwaresRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<FirmwareResourceData> response = Response.FromValue(FirmwareResourceData.FromResponse(result), result);
+                Response<GuestConfigurationInventoryFirmwareData> response = Response.FromValue(GuestConfigurationInventoryFirmwareData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -163,7 +163,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual Response<ArcFirmwareResource> Get(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _arcFirmwareResourcesClientDiagnostics.CreateScope("ArcFirmwareResource.Get");
+            using DiagnosticScope scope = _arcFirmwaresClientDiagnostics.CreateScope("ArcFirmwareResource.Get");
             scope.Start();
             try
             {
@@ -171,9 +171,9 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _arcFirmwareResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
+                HttpMessage message = _arcFirmwaresRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<FirmwareResourceData> response = Response.FromValue(FirmwareResourceData.FromResponse(result), result);
+                Response<GuestConfigurationInventoryFirmwareData> response = Response.FromValue(GuestConfigurationInventoryFirmwareData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());

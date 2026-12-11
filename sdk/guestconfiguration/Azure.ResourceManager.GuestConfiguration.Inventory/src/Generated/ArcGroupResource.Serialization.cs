@@ -12,28 +12,28 @@ using System.Text.Json;
 namespace Azure.ResourceManager.GuestConfiguration.Inventory
 {
     /// <summary></summary>
-    public partial class ArcGroupResource : IJsonModel<GroupData>
+    public partial class ArcGroupResource : IJsonModel<GuestConfigurationInventoryGroupData>
     {
-        private static IJsonModel<GroupData> s_dataDeserializationInstance;
+        private static IJsonModel<GuestConfigurationInventoryGroupData> s_dataDeserializationInstance;
 
-        private static IJsonModel<GroupData> DataDeserializationInstance => s_dataDeserializationInstance ??= new GroupData();
+        private static IJsonModel<GuestConfigurationInventoryGroupData> DataDeserializationInstance => s_dataDeserializationInstance ??= new GuestConfigurationInventoryGroupData();
 
         /// <param name="writer"> The writer to serialize the model to. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<GroupData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<GroupData>)Data).Write(writer, options);
+        void IJsonModel<GuestConfigurationInventoryGroupData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<GuestConfigurationInventoryGroupData>)Data).Write(writer, options);
 
         /// <param name="reader"> The reader for deserializing the model. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        GroupData IJsonModel<GroupData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
+        GuestConfigurationInventoryGroupData IJsonModel<GuestConfigurationInventoryGroupData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<GroupData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<GroupData>(Data, options, AzureResourceManagerGuestConfigurationInventoryContext.Default);
+        BinaryData IPersistableModel<GuestConfigurationInventoryGroupData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<GuestConfigurationInventoryGroupData>(Data, options, AzureResourceManagerGuestConfigurationInventoryContext.Default);
 
         /// <param name="data"> The binary data to be processed. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        GroupData IPersistableModel<GroupData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<GroupData>(data, options, AzureResourceManagerGuestConfigurationInventoryContext.Default);
+        GuestConfigurationInventoryGroupData IPersistableModel<GuestConfigurationInventoryGroupData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<GuestConfigurationInventoryGroupData>(data, options, AzureResourceManagerGuestConfigurationInventoryContext.Default);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<GroupData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
+        string IPersistableModel<GuestConfigurationInventoryGroupData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
     }
 }
