@@ -33,7 +33,7 @@ namespace Azure.Provisioning.Maps
         public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
         public static partial class ResourceVersions
         {
-            public static readonly string V2025_10_01_PREVIEW;
+            public static readonly string V2026_12_01;
         }
     }
     public enum MapsAccountKind
@@ -49,7 +49,7 @@ namespace Azure.Provisioning.Maps
         public Azure.Provisioning.BicepList<Azure.Provisioning.Maps.MapsLinkedResource> LinkedResources { get { throw null; } set { } }
         public Azure.Provisioning.BicepList<Azure.Provisioning.Maps.MapsLocationItem> Locations { get { throw null; } set { } }
         public Azure.Provisioning.BicepList<Azure.Provisioning.Maps.MapsPrivateEndpointConnection> PrivateEndpointConnections { get { throw null; } }
-        public Azure.Provisioning.BicepValue<string> ProvisioningState { get { throw null; } }
+        public Azure.Provisioning.BicepValue<Azure.Provisioning.Maps.ResourceProvisioningState> ProvisioningState { get { throw null; } }
         public Azure.Provisioning.BicepValue<Azure.Provisioning.Maps.MapsPublicNetworkAccess> PublicNetworkAccess { get { throw null; } set { } }
         public Azure.Provisioning.BicepValue<System.Guid> UniqueId { get { throw null; } }
         protected override void DefineProvisionableProperties() { }
@@ -58,33 +58,6 @@ namespace Azure.Provisioning.Maps
     {
         public MapsCorsRule() { }
         public Azure.Provisioning.BicepList<string> AllowedOrigins { get { throw null; } set { } }
-        protected override void DefineProvisionableProperties() { }
-    }
-    public partial class MapsCreator : Azure.Provisioning.Primitives.ProvisionableResource
-    {
-        public MapsCreator(string bicepIdentifier, string resourceVersion = null) : base (default(string), default(Azure.Core.ResourceType), default(string)) { }
-        public Azure.Provisioning.BicepValue<Azure.Core.ResourceIdentifier> Id { get { throw null; } }
-        public Azure.Provisioning.BicepValue<Azure.Core.AzureLocation> Location { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<string> Name { get { throw null; } set { } }
-        public Azure.Provisioning.Maps.MapsAccount Parent { get { throw null; } set { } }
-        public Azure.Provisioning.Maps.MapsCreatorProperties Properties { get { throw null; } set { } }
-        public Azure.Provisioning.Resources.SystemData SystemData { get { throw null; } }
-        public Azure.Provisioning.BicepDictionary<string> Tags { get { throw null; } set { } }
-        protected override void DefineProvisionableProperties() { }
-        public static Azure.Provisioning.Maps.MapsCreator FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
-        public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
-        public static partial class ResourceVersions
-        {
-            public static readonly string V2025_10_01_PREVIEW;
-        }
-    }
-    public partial class MapsCreatorProperties : Azure.Provisioning.Primitives.ProvisionableConstruct
-    {
-        public MapsCreatorProperties() { }
-        public Azure.Provisioning.BicepValue<int> ConsumedStorageUnitSizeInBytes { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<string> ProvisioningState { get { throw null; } }
-        public Azure.Provisioning.BicepValue<int> StorageUnits { get { throw null; } set { } }
-        public Azure.Provisioning.BicepValue<int> TotalStorageUnitSizeInBytes { get { throw null; } set { } }
         protected override void DefineProvisionableProperties() { }
     }
     public partial class MapsEncryption : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -138,7 +111,7 @@ namespace Azure.Provisioning.Maps
         public static Azure.Provisioning.Maps.MapsPrivateEndpointConnection FromExisting(string bicepIdentifier, string resourceVersion = null) { throw null; }
         public static partial class ResourceVersions
         {
-            public static readonly string V2025_10_01_PREVIEW;
+            public static readonly string V2026_12_01;
         }
     }
     public enum MapsPrivateEndpointConnectionProvisioningState
@@ -169,7 +142,7 @@ namespace Azure.Provisioning.Maps
         public override Azure.Provisioning.Primitives.ResourceNameRequirements GetResourceNameRequirements() { throw null; }
         public static partial class ResourceVersions
         {
-            public static readonly string V2025_10_01_PREVIEW;
+            public static readonly string V2026_12_01;
         }
     }
     public partial class MapsPrivateLinkServiceConnectionState : Azure.Provisioning.Primitives.ProvisionableConstruct
@@ -197,5 +170,11 @@ namespace Azure.Provisioning.Maps
     public enum MapsSkuName
     {
         G2 = 0,
+    }
+    public enum ResourceProvisioningState
+    {
+        Succeeded = 0,
+        Failed = 1,
+        Canceled = 2,
     }
 }
