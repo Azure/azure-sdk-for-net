@@ -56,6 +56,8 @@ import {
   expandArmResources,
   postProcessArmResources,
   assignNonResourceMethodsToResources,
+  findResourceMatchByModelId,
+  sortResourceMethods,
   resolveResourceApiVersions,
   extractRbacRoles,
   extractNameConstraintOverrides,
@@ -279,7 +281,9 @@ export function resolveArmResources(
     }
   );
 
-  // Add provider operations as non-resource methods
+  // Add provider operations: attach unmatched @armResourceList operations directly to
+  // their matching resource (avoiding a round-trip through nonResourceMethods), and add
+  // remaining provider operations as non-resource methods.
   if (provider.providerOperations) {
     for (const operation of provider.providerOperations) {
       // Get method ID from the operation
@@ -293,11 +297,47 @@ export function resolveArmResources(
       }
 
       const opPath = new RequestPath(operation.path);
+      const scope = buildScopeInfoFromPath(opPath);
+
+      if (operation.kind === "list") {
+        const responseModelId = pagingResponseItemModelId(
+          methodMap.get(methodId)
+        );
+        if (
+          responseModelId !== undefined &&
+          resourceModelIds.has(responseModelId)
+        ) {
+          const match = findResourceMatchByModelId(
+            filteredResources,
+            responseModelId,
+            opPath,
+            methodId
+          );
+          if (match) {
+            const parentScopeMatch = findLongestPrefixMatch(
+              opPath,
+              filteredResources,
+              (r) => r.metadata.resourceIdPattern
+            );
+            if (parentScopeMatch?.metadata.resourceIdPattern) {
+              scope.scopeIdPattern = parentScopeMatch.metadata.resourceIdPattern;
+            }
+            match.metadata.methods.push({
+              methodId,
+              kind: ResourceOperationKind.List,
+              operationPath: opPath,
+              scope
+            });
+            continue;
+          }
+        }
+      }
+
       nonResourceMethods.push({
         methodId,
         operationPath: opPath,
         // TODO: this is also temporary because resolveArmResources does not have the scope of a provider operation
-        scope: buildScopeInfoFromPath(opPath)
+        scope
       });
     }
   }
@@ -347,9 +387,10 @@ export function resolveArmResources(
   // move it into that resource as an Action (longest prefix wins).
   assignNonResourceMethodsToResources(filteredResources, nonResourceMethods);
 
-  // Compute per-resource API versions after all post-processing is complete,
-  // so that merged/moved methods are reflected in the final version set.
+  // Finalize per-resource method ordering and API versions after all post-processing
+  // and method assignments are complete.
   for (const resource of filteredResources) {
+    sortResourceMethods(resource.metadata.methods);
     resource.metadata.apiVersions = resolveResourceApiVersions(
       resource.metadata.methods,
       methodMap
