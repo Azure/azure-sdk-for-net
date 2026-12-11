@@ -463,7 +463,7 @@ namespace Azure.Generator.Visitors
                 }
             }
 
-            var matchConditionParamNames = new HashSet<string>(matchConditionParams.Select(p => p.Name));
+            var matchConditionParamNames = new HashSet<string>(matchConditionParams.Select(p => ((VariableExpression)p).Declaration.RequestedName));
             foreach (var statement in method.BodyStatements)
             {
                 var updatedStatement = UpdateMethodInvocationStatement(
