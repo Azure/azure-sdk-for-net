@@ -506,6 +506,7 @@ namespace Azure.Generator.Tests.Visitors
             _ = visitor.VisitCreateRequest(serviceMethod, restClient, restClient.Methods.First());
             var output = new TypeProviderWriter(restClient).Write().Content;
 
+            Assert.AreEqual(Helpers.GetExpectedFromFile(requiredHeader), output);
             StringAssert.Contains($"request.Headers.Add(\"{requiredHeader}\", {requiredHeader.ToVariableName()});", output);
             StringAssert.Contains($"requestConditions?.{optionalProperty} != null", output);
             StringAssert.Contains($"request.Headers.Add(\"{optionalHeader}\", requestConditions.{optionalProperty}.Value);", output);
@@ -547,6 +548,7 @@ namespace Azure.Generator.Tests.Visitors
             _ = visitor.VisitCreateRequest(serviceMethod, restClient, restClient.Methods.First());
             var output = new TypeProviderWriter(restClient).Write().Content;
 
+            Assert.AreEqual(Helpers.GetExpectedFromFile(), output);
             StringAssert.Contains("\"If-Modified-Since\"", output);
             StringAssert.Contains("request.Headers.Add(\"If-Match\", requestConditions.IfMatch.Value);", output);
             StringAssert.Contains("request.Headers.Add(\"If-None-Match\", requestConditions.IfNoneMatch.Value);", output);
@@ -581,6 +583,7 @@ namespace Azure.Generator.Tests.Visitors
             _ = visitor.VisitCreateRequest(serviceMethod, restClient, restClient.Methods.First());
             var output = new TypeProviderWriter(restClient).Write().Content;
 
+            Assert.AreEqual(Helpers.GetExpectedFromFile(), output);
             StringAssert.Contains("request.Headers.Add(requestConditions, \"R\");", output);
         }
 
