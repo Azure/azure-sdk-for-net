@@ -25,13 +25,13 @@ namespace Azure.ResourceManager.Maps.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="MapsAccountPatch"/>. </summary>
-        /// <param name="tags"> Gets or sets a list of key value pairs that describe the resource. These tags can be used in viewing and grouping this resource (across resource groups). A maximum of 15 tags can be provided for a resource. Each tag must have a key no greater than 128 characters and value no greater than 256 characters. </param>
+        /// <param name="tags"> Gets or sets a list of key value pairs that describe the resource. These tags can be used in viewing and grouping this resource across resource groups. </param>
         /// <param name="kind"> Get or Set Kind property. </param>
         /// <param name="sku"> The SKU of this account. </param>
         /// <param name="identity"> Managed service identity (system assigned and/or user assigned identities). </param>
         /// <param name="properties"> The map account properties. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MapsAccountPatch(IDictionary<string, string> tags, MapsAccountKind? kind, MapsSku sku, ManagedServiceIdentity identity, MapsAccountProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal MapsAccountPatch(IDictionary<string, string> tags, MapsAccountKind? kind, MapsSku sku, ManagedServiceIdentity identity, MapsAccountUpdateProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Tags = tags;
             Kind = kind;
@@ -41,7 +41,7 @@ namespace Azure.ResourceManager.Maps.Models
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Gets or sets a list of key value pairs that describe the resource. These tags can be used in viewing and grouping this resource (across resource groups). A maximum of 15 tags can be provided for a resource. Each tag must have a key no greater than 128 characters and value no greater than 256 characters. </summary>
+        /// <summary> Gets or sets a list of key value pairs that describe the resource. These tags can be used in viewing and grouping this resource across resource groups. </summary>
         public IDictionary<string, string> Tags { get; }
 
         /// <summary> Get or Set Kind property. </summary>
@@ -54,7 +54,7 @@ namespace Azure.ResourceManager.Maps.Models
         public ManagedServiceIdentity Identity { get; set; }
 
         /// <summary> The map account properties. </summary>
-        internal MapsAccountProperties Properties { get; set; }
+        internal MapsAccountUpdateProperties Properties { get; set; }
 
         /// <summary> A unique identifier for the Maps Account. </summary>
         public Guid? UniqueId
@@ -76,7 +76,7 @@ namespace Azure.ResourceManager.Maps.Models
             {
                 if (Properties is null)
                 {
-                    Properties = new MapsAccountProperties();
+                    Properties = new MapsAccountUpdateProperties();
                 }
                 Properties.DisableLocalAuth = value;
             }
@@ -98,7 +98,7 @@ namespace Azure.ResourceManager.Maps.Models
             {
                 if (Properties is null)
                 {
-                    Properties = new MapsAccountProperties();
+                    Properties = new MapsAccountUpdateProperties();
                 }
                 return Properties.LinkedResources;
             }
@@ -115,7 +115,7 @@ namespace Azure.ResourceManager.Maps.Models
             {
                 if (Properties is null)
                 {
-                    Properties = new MapsAccountProperties();
+                    Properties = new MapsAccountUpdateProperties();
                 }
                 Properties.Encryption = value;
             }
@@ -128,7 +128,7 @@ namespace Azure.ResourceManager.Maps.Models
             {
                 if (Properties is null)
                 {
-                    Properties = new MapsAccountProperties();
+                    Properties = new MapsAccountUpdateProperties();
                 }
                 return Properties.Locations;
             }
@@ -141,7 +141,7 @@ namespace Azure.ResourceManager.Maps.Models
             {
                 if (Properties is null)
                 {
-                    Properties = new MapsAccountProperties();
+                    Properties = new MapsAccountUpdateProperties();
                 }
                 return Properties.PrivateEndpointConnections;
             }
@@ -158,7 +158,7 @@ namespace Azure.ResourceManager.Maps.Models
             {
                 if (Properties is null)
                 {
-                    Properties = new MapsAccountProperties();
+                    Properties = new MapsAccountUpdateProperties();
                 }
                 Properties.PublicNetworkAccess = value;
             }
@@ -171,7 +171,7 @@ namespace Azure.ResourceManager.Maps.Models
             {
                 if (Properties is null)
                 {
-                    Properties = new MapsAccountProperties();
+                    Properties = new MapsAccountUpdateProperties();
                 }
                 return Properties.CorsRules;
             }

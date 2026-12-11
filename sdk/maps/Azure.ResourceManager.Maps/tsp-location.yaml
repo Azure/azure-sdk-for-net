@@ -1,4 +1,6 @@
 directory: specification/maps/resource-manager/Microsoft.Maps/Maps
-commit: 6db9dbf7fe748364dd1f386a3737c6f6b1828e45
+commit: 309c30aea28e32e8b6b070dd59ad6614930845f4
 repo: Azure/azure-rest-api-specs
+additionalDirectories: 
+
 emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json

@@ -169,7 +169,7 @@ namespace Azure.ResourceManager.Maps.Models
             MapsAccountKind? kind = default;
             MapsSku sku = default;
             ManagedServiceIdentity identity = default;
-            MapsAccountProperties properties = default;
+            MapsAccountUpdateProperties properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -227,7 +227,7 @@ namespace Azure.ResourceManager.Maps.Models
                     {
                         continue;
                     }
-                    properties = MapsAccountProperties.DeserializeMapsAccountProperties(prop.Value, options);
+                    properties = MapsAccountUpdateProperties.DeserializeMapsAccountUpdateProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

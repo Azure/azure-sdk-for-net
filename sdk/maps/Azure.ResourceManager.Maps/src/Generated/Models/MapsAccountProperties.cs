@@ -60,7 +60,7 @@ namespace Azure.ResourceManager.Maps.Models
         public string ProvisioningState { get; }
 
         /// <summary> The array of associated resources to the Maps account. Linked resource in the array cannot individually update, you must update all linked resources in the array together. These resources may be used on operations on the Azure Maps REST API. Access is controlled by the Maps Account Managed Identity(s) permissions to those resource(s). </summary>
-        public IList<MapsLinkedResource> LinkedResources { get; } = new ChangeTrackingList<MapsLinkedResource>();
+        public IList<MapsLinkedResource> LinkedResources { get; }
 
         /// <summary> Specifies CORS rules for the Blob service. You can include up to five CorsRule elements in the request. If no CorsRule elements are included in the request body, all CORS rules will be deleted, and CORS will be disabled for the Blob service. </summary>
         internal MapsCorsRules Cors { get; set; }
@@ -69,10 +69,10 @@ namespace Azure.ResourceManager.Maps.Models
         public MapsEncryption Encryption { get; set; }
 
         /// <summary> List of additional data processing regions for the Maps Account, which may result in requests being processed in another geography. Some features or results may be restricted to specific regions. By default, Maps REST APIs process requests according to the account location or the [geographic scope](https://learn.microsoft.com/azure/azure-maps/geographic-scope). </summary>
-        public IList<MapsLocationItem> Locations { get; } = new ChangeTrackingList<MapsLocationItem>();
+        public IList<MapsLocationItem> Locations { get; }
 
         /// <summary> List of private endpoint connections associated with the Maps Account. </summary>
-        public IReadOnlyList<MapsPrivateEndpointConnectionData> PrivateEndpointConnections { get; } = new ChangeTrackingList<MapsPrivateEndpointConnectionData>();
+        public IReadOnlyList<MapsPrivateEndpointConnectionData> PrivateEndpointConnections { get; }
 
         /// <summary> Property to specify whether the Maps Account will accept traffic from public internet. If set to 'disabled' all traffic except private endpoint traffic and that that originates from trusted services will be blocked. </summary>
         public MapsPublicNetworkAccess? PublicNetworkAccess { get; set; }

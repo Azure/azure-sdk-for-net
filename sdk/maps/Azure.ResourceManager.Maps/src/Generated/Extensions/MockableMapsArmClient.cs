@@ -34,14 +34,6 @@ namespace Azure.ResourceManager.Maps.Mocking
             return new MapsAccountResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="MapsCreatorResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="MapsCreatorResource"/> object. </returns>
-        public virtual MapsCreatorResource GetMapsCreatorResource(ResourceIdentifier id)
-        {
-            return new MapsCreatorResource(Client, id);
-        }
-
         /// <summary> Gets an object representing a <see cref="MapsPrivateLinkResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <returns> Returns a <see cref="MapsPrivateLinkResource"/> object. </returns>
