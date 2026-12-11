@@ -16,6 +16,8 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using NUnit.Framework;
 
+#pragma warning disable AAAS001 // The typed Voice relay is experimental.
+
 #pragma warning disable AAAS005 // Test experimental invocation attribution.
 
 namespace Azure.AI.AgentServer.Invocations.Tests.Voice;
@@ -95,7 +97,7 @@ public class VoiceRelayEndToEndTests
             Assert.That(ready.RootElement.GetProperty("type").GetString(), Is.EqualTo("session.ready"));
             Assert.That(handler.Session!.InvocationContext.SessionId, Is.Not.Empty);
             Assert.That(handler.Start.ProtocolVersion, Is.EqualTo("1.0"));
-            Assert.That(handler.Start.Reconnect, Is.False);
+            Assert.That(handler.Start.IsReconnect, Is.False);
         });
 
         await webSocket.CloseOutputAsync(WebSocketCloseStatus.NormalClosure, "done", CancellationToken.None);
