@@ -21,6 +21,7 @@ namespace Azure.Provisioning.OperationalInsights
         private BicepValue<bool> _isLocalAuthDisabled;
         private BicepValue<bool> _isUnifiedSentinelBillingOnly;
         private BicepList<string> _associations;
+        private BicepValue<bool> _isDataAuthorizationMode;
 
         /// <summary> Creates a new OperationalInsightsWorkspaceFeatures. </summary>
         public OperationalInsightsWorkspaceFeatures()
@@ -122,6 +123,21 @@ namespace Azure.Provisioning.OperationalInsights
             }
         }
 
+        /// <summary> Gets or sets the IsDataAuthorizationMode. </summary>
+        public BicepValue<bool> IsDataAuthorizationMode
+        {
+            get
+            {
+                Initialize();
+                return _isDataAuthorizationMode;
+            }
+            set
+            {
+                Initialize();
+                _isDataAuthorizationMode.Assign(value);
+            }
+        }
+
         /// <summary> Define all the provisionable properties for OperationalInsightsWorkspaceFeatures. </summary>
         protected override void DefineProvisionableProperties()
         {
@@ -133,6 +149,7 @@ namespace Azure.Provisioning.OperationalInsights
             _isLocalAuthDisabled = DefineProperty<bool>(nameof(IsLocalAuthDisabled), new string[] { "disableLocalAuth" });
             _isUnifiedSentinelBillingOnly = DefineProperty<bool>(nameof(IsUnifiedSentinelBillingOnly), new string[] { "unifiedSentinelBillingOnly" }, isOutput: true);
             _associations = DefineListProperty<string>(nameof(Associations), new string[] { "associations" }, isOutput: true);
+            _isDataAuthorizationMode = DefineProperty<bool>(nameof(IsDataAuthorizationMode), new string[] { "dataAuthorizationMode" });
             DefineAdditionalProperties();
         }
 
