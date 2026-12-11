@@ -51,7 +51,7 @@ namespace Azure.ResourceManager.ContainerInstance.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-01-preview. </description>
+        /// <description> 2026-07-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -80,7 +80,7 @@ namespace Azure.ResourceManager.ContainerInstance.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-01-preview. </description>
+        /// <description> 2026-07-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -116,7 +116,7 @@ namespace Azure.ResourceManager.ContainerInstance.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-01-preview. </description>
+        /// <description> 2026-07-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -145,7 +145,7 @@ namespace Azure.ResourceManager.ContainerInstance.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-01-preview. </description>
+        /// <description> 2026-07-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -181,7 +181,7 @@ namespace Azure.ResourceManager.ContainerInstance.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-01-preview. </description>
+        /// <description> 2026-07-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -210,7 +210,7 @@ namespace Azure.ResourceManager.ContainerInstance.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-01-preview. </description>
+        /// <description> 2026-07-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -226,134 +226,69 @@ namespace Azure.ResourceManager.ContainerInstance.Mocking
             return GetContainerGroupProfiles().Get(containerGroupProfileName, cancellationToken);
         }
 
-        /// <summary> Gets a collection of AiAgentsGroups in the <see cref="ResourceGroupResource"/>. </summary>
-        /// <returns> An object representing collection of AiAgentsGroups and their operations over a AiAgentsGroupResource. </returns>
-        public virtual AiAgentsGroupCollection GetAiAgentsGroups()
+        /// <summary> Gets a collection of ContainerGroupSandboxes in the <see cref="ResourceGroupResource"/>. </summary>
+        /// <returns> An object representing collection of ContainerGroupSandboxes and their operations over a ContainerGroupSandboxResource. </returns>
+        public virtual ContainerGroupSandboxCollection GetContainerGroupSandboxes()
         {
-            return GetCachedClient(client => new AiAgentsGroupCollection(client, Id));
+            return GetCachedClient(client => new ContainerGroupSandboxCollection(client, Id));
         }
 
         /// <summary>
-        /// Get an AiAgentsGroup
+        /// Get a SandboxGroup
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/aiAgentsGroups/{aiAgentsGroupName}. </description>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/sandboxGroups/{sandboxGroupName}. </description>
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> AiAgentsGroups_Get. </description>
+        /// <description> SandboxGroups_Get. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-01-preview. </description>
+        /// <description> 2026-07-01. </description>
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="aiAgentsGroupName"> The name of the AiAgentsGroup. </param>
+        /// <param name="sandboxGroupName"> The name of the SandboxGroup. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="aiAgentsGroupName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="aiAgentsGroupName"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="ArgumentNullException"> <paramref name="sandboxGroupName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="sandboxGroupName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<AiAgentsGroupResource>> GetAiAgentsGroupAsync(string aiAgentsGroupName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ContainerGroupSandboxResource>> GetContainerGroupSandboxAsync(string sandboxGroupName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(aiAgentsGroupName, nameof(aiAgentsGroupName));
+            Argument.AssertNotNullOrEmpty(sandboxGroupName, nameof(sandboxGroupName));
 
-            return await GetAiAgentsGroups().GetAsync(aiAgentsGroupName, cancellationToken).ConfigureAwait(false);
+            return await GetContainerGroupSandboxes().GetAsync(sandboxGroupName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
-        /// Get an AiAgentsGroup
+        /// Get a SandboxGroup
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/aiAgentsGroups/{aiAgentsGroupName}. </description>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/sandboxGroups/{sandboxGroupName}. </description>
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> AiAgentsGroups_Get. </description>
+        /// <description> SandboxGroups_Get. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-01-preview. </description>
+        /// <description> 2026-07-01. </description>
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="aiAgentsGroupName"> The name of the AiAgentsGroup. </param>
+        /// <param name="sandboxGroupName"> The name of the SandboxGroup. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="aiAgentsGroupName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="aiAgentsGroupName"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="ArgumentNullException"> <paramref name="sandboxGroupName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="sandboxGroupName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<AiAgentsGroupResource> GetAiAgentsGroup(string aiAgentsGroupName, CancellationToken cancellationToken = default)
+        public virtual Response<ContainerGroupSandboxResource> GetContainerGroupSandbox(string sandboxGroupName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(aiAgentsGroupName, nameof(aiAgentsGroupName));
+            Argument.AssertNotNullOrEmpty(sandboxGroupName, nameof(sandboxGroupName));
 
-            return GetAiAgentsGroups().Get(aiAgentsGroupName, cancellationToken);
-        }
-
-        /// <summary> Gets a collection of ManagedVirtualNodePools in the <see cref="ResourceGroupResource"/>. </summary>
-        /// <returns> An object representing collection of ManagedVirtualNodePools and their operations over a ManagedVirtualNodePoolResource. </returns>
-        public virtual ManagedVirtualNodePoolCollection GetManagedVirtualNodePools()
-        {
-            return GetCachedClient(client => new ManagedVirtualNodePoolCollection(client, Id));
-        }
-
-        /// <summary>
-        /// Get the properties of the specified managed virtual node pool.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/managedVirtualNodePools/{managedVirtualNodePoolName}. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> ManagedVirtualNodePools_Get. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2026-09-01-preview. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="managedVirtualNodePoolName"> The name of the managed virtual node pool. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="managedVirtualNodePoolName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="managedVirtualNodePoolName"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual async Task<Response<ManagedVirtualNodePoolResource>> GetManagedVirtualNodePoolAsync(string managedVirtualNodePoolName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(managedVirtualNodePoolName, nameof(managedVirtualNodePoolName));
-
-            return await GetManagedVirtualNodePools().GetAsync(managedVirtualNodePoolName, cancellationToken).ConfigureAwait(false);
-        }
-
-        /// <summary>
-        /// Get the properties of the specified managed virtual node pool.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/managedVirtualNodePools/{managedVirtualNodePoolName}. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> ManagedVirtualNodePools_Get. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2026-09-01-preview. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="managedVirtualNodePoolName"> The name of the managed virtual node pool. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="managedVirtualNodePoolName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="managedVirtualNodePoolName"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual Response<ManagedVirtualNodePoolResource> GetManagedVirtualNodePool(string managedVirtualNodePoolName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(managedVirtualNodePoolName, nameof(managedVirtualNodePoolName));
-
-            return GetManagedVirtualNodePools().Get(managedVirtualNodePoolName, cancellationToken);
+            return GetContainerGroupSandboxes().Get(sandboxGroupName, cancellationToken);
         }
     }
 }

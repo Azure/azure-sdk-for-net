@@ -98,10 +98,10 @@ namespace Azure.ResourceManager.ContainerInstance.Models
                 writer.WritePropertyName("storageAccountKeyReference"u8);
                 writer.WriteStringValue(StorageAccountKeyReference);
             }
-            if (Optional.IsDefined(UserManagedIdentityClientId))
+            if (Optional.IsDefined(UserAssignedIdentityClientId))
             {
                 writer.WritePropertyName("userManagedIdentityClientId"u8);
-                writer.WriteStringValue(UserManagedIdentityClientId);
+                writer.WriteStringValue(UserAssignedIdentityClientId);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -150,7 +150,7 @@ namespace Azure.ResourceManager.ContainerInstance.Models
             string storageAccountName = default;
             string storageAccountKey = default;
             string storageAccountKeyReference = default;
-            string userManagedIdentityClientId = default;
+            string userAssignedIdentityClientId = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -185,7 +185,7 @@ namespace Azure.ResourceManager.ContainerInstance.Models
                 }
                 if (prop.NameEquals("userManagedIdentityClientId"u8))
                 {
-                    userManagedIdentityClientId = prop.Value.GetString();
+                    userAssignedIdentityClientId = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")
@@ -199,7 +199,7 @@ namespace Azure.ResourceManager.ContainerInstance.Models
                 storageAccountName,
                 storageAccountKey,
                 storageAccountKeyReference,
-                userManagedIdentityClientId,
+                userAssignedIdentityClientId,
                 additionalBinaryDataProperties);
         }
     }

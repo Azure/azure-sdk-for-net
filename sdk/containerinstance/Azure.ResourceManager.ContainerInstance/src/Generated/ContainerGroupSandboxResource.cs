@@ -21,39 +21,39 @@ using Azure.ResourceManager.Resources.Models;
 namespace Azure.ResourceManager.ContainerInstance
 {
     /// <summary>
-    /// A class representing a AiAgentsGroup along with the instance operations that can be performed on it.
-    /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="AiAgentsGroupResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
-    /// Otherwise you can get one from its parent resource <see cref="ResourceGroupResource"/> using the GetAiAgentsGroups method.
+    /// A class representing a ContainerGroupSandbox along with the instance operations that can be performed on it.
+    /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="ContainerGroupSandboxResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
+    /// Otherwise you can get one from its parent resource <see cref="ResourceGroupResource"/> using the GetContainerGroupSandboxes method.
     /// </summary>
-    public partial class AiAgentsGroupResource : ArmResource
+    public partial class ContainerGroupSandboxResource : ArmResource
     {
-        private readonly ClientDiagnostics _aiAgentsGroupsClientDiagnostics;
-        private readonly AiAgentsGroups _aiAgentsGroupsRestClient;
-        private readonly AiAgentsGroupData _data;
+        private readonly ClientDiagnostics _sandboxGroupsClientDiagnostics;
+        private readonly SandboxGroups _sandboxGroupsRestClient;
+        private readonly ContainerGroupSandboxData _data;
         /// <summary> Gets the resource type for the operations. </summary>
-        public static readonly ResourceType ResourceType = "Microsoft.ContainerInstance/aiAgentsGroups";
+        public static readonly ResourceType ResourceType = "Microsoft.ContainerInstance/sandboxGroups";
 
-        /// <summary> Initializes a new instance of AiAgentsGroupResource for mocking. </summary>
-        protected AiAgentsGroupResource()
+        /// <summary> Initializes a new instance of ContainerGroupSandboxResource for mocking. </summary>
+        protected ContainerGroupSandboxResource()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="AiAgentsGroupResource"/> class. </summary>
+        /// <summary> Initializes a new instance of <see cref="ContainerGroupSandboxResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="data"> The resource that is the target of operations. </param>
-        internal AiAgentsGroupResource(ArmClient client, AiAgentsGroupData data) : this(client, data.Id)
+        internal ContainerGroupSandboxResource(ArmClient client, ContainerGroupSandboxData data) : this(client, data.Id)
         {
             HasData = true;
             _data = data;
         }
 
-        /// <summary> Initializes a new instance of <see cref="AiAgentsGroupResource"/> class. </summary>
+        /// <summary> Initializes a new instance of <see cref="ContainerGroupSandboxResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
-        internal AiAgentsGroupResource(ArmClient client, ResourceIdentifier id) : base(client, id)
+        internal ContainerGroupSandboxResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            _aiAgentsGroupsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.ContainerInstance", ResourceType.Namespace, Diagnostics);
-            _aiAgentsGroupsRestClient = new AiAgentsGroups(_aiAgentsGroupsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.ContainerInstance/aiAgentsGroups", out string aiAgentsGroupsApiVersionOverride) ? aiAgentsGroupsApiVersionOverride : "2026-09-01-preview");
+            _sandboxGroupsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.ContainerInstance", ResourceType.Namespace, Diagnostics);
+            _sandboxGroupsRestClient = new SandboxGroups(_sandboxGroupsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.ContainerInstance/sandboxGroups", out string sandboxGroupsApiVersionOverride) ? sandboxGroupsApiVersionOverride : "2026-07-01");
             ValidateResourceId(id);
         }
 
@@ -61,7 +61,7 @@ namespace Azure.ResourceManager.ContainerInstance
         public virtual bool HasData { get; }
 
         /// <summary> Gets the data representing this Feature. </summary>
-        public virtual AiAgentsGroupData Data
+        public virtual ContainerGroupSandboxData Data
         {
             get
             {
@@ -76,10 +76,10 @@ namespace Azure.ResourceManager.ContainerInstance
         /// <summary> Generate the resource identifier for this resource. </summary>
         /// <param name="subscriptionId"> The subscriptionId. </param>
         /// <param name="resourceGroupName"> The resourceGroupName. </param>
-        /// <param name="aiAgentsGroupName"> The aiAgentsGroupName. </param>
-        public static ResourceIdentifier CreateResourceIdentifier(string subscriptionId, string resourceGroupName, string aiAgentsGroupName)
+        /// <param name="sandboxGroupName"> The sandboxGroupName. </param>
+        public static ResourceIdentifier CreateResourceIdentifier(string subscriptionId, string resourceGroupName, string sandboxGroupName)
         {
-            string resourceId = $"/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/aiAgentsGroups/{aiAgentsGroupName}";
+            string resourceId = $"/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/sandboxGroups/{sandboxGroupName}";
             return new ResourceIdentifier(resourceId);
         }
 
@@ -94,30 +94,30 @@ namespace Azure.ResourceManager.ContainerInstance
         }
 
         /// <summary>
-        /// Get an AiAgentsGroup
+        /// Get a SandboxGroup
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/aiAgentsGroups/{aiAgentsGroupName}. </description>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/sandboxGroups/{sandboxGroupName}. </description>
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> AiAgentsGroups_Get. </description>
+        /// <description> SandboxGroups_Get. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-01-preview. </description>
+        /// <description> 2026-07-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="AiAgentsGroupResource"/>. </description>
+        /// <description> <see cref="ContainerGroupSandboxResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<Response<AiAgentsGroupResource>> GetAsync(CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ContainerGroupSandboxResource>> GetAsync(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _aiAgentsGroupsClientDiagnostics.CreateScope("AiAgentsGroupResource.Get");
+            using DiagnosticScope scope = _sandboxGroupsClientDiagnostics.CreateScope("ContainerGroupSandboxResource.Get");
             scope.Start();
             try
             {
@@ -125,14 +125,14 @@ namespace Azure.ResourceManager.ContainerInstance
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _aiAgentsGroupsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
+                HttpMessage message = _sandboxGroupsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<AiAgentsGroupData> response = Response.FromValue(AiAgentsGroupData.FromResponse(result), result);
+                Response<ContainerGroupSandboxData> response = Response.FromValue(ContainerGroupSandboxData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new AiAgentsGroupResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new ContainerGroupSandboxResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -142,30 +142,30 @@ namespace Azure.ResourceManager.ContainerInstance
         }
 
         /// <summary>
-        /// Get an AiAgentsGroup
+        /// Get a SandboxGroup
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/aiAgentsGroups/{aiAgentsGroupName}. </description>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/sandboxGroups/{sandboxGroupName}. </description>
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> AiAgentsGroups_Get. </description>
+        /// <description> SandboxGroups_Get. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-01-preview. </description>
+        /// <description> 2026-07-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="AiAgentsGroupResource"/>. </description>
+        /// <description> <see cref="ContainerGroupSandboxResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual Response<AiAgentsGroupResource> Get(CancellationToken cancellationToken = default)
+        public virtual Response<ContainerGroupSandboxResource> Get(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _aiAgentsGroupsClientDiagnostics.CreateScope("AiAgentsGroupResource.Get");
+            using DiagnosticScope scope = _sandboxGroupsClientDiagnostics.CreateScope("ContainerGroupSandboxResource.Get");
             scope.Start();
             try
             {
@@ -173,14 +173,14 @@ namespace Azure.ResourceManager.ContainerInstance
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _aiAgentsGroupsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
+                HttpMessage message = _sandboxGroupsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<AiAgentsGroupData> response = Response.FromValue(AiAgentsGroupData.FromResponse(result), result);
+                Response<ContainerGroupSandboxData> response = Response.FromValue(ContainerGroupSandboxData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new AiAgentsGroupResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new ContainerGroupSandboxResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -190,23 +190,23 @@ namespace Azure.ResourceManager.ContainerInstance
         }
 
         /// <summary>
-        /// Update an AiAgentsGroup
+        /// Update a SandboxGroup
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/aiAgentsGroups/{aiAgentsGroupName}. </description>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/sandboxGroups/{sandboxGroupName}. </description>
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> AiAgentsGroups_Update. </description>
+        /// <description> SandboxGroups_Update. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-01-preview. </description>
+        /// <description> 2026-07-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="AiAgentsGroupResource"/>. </description>
+        /// <description> <see cref="ContainerGroupSandboxResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -214,11 +214,11 @@ namespace Azure.ResourceManager.ContainerInstance
         /// <param name="patch"> The resource properties to be updated. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="patch"/> is null. </exception>
-        public virtual async Task<ArmOperation<AiAgentsGroupResource>> UpdateAsync(WaitUntil waitUntil, AiAgentsGroupPatch patch, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<ContainerGroupSandboxResource>> UpdateAsync(WaitUntil waitUntil, ContainerSandboxGroupPatch patch, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(patch, nameof(patch));
 
-            using DiagnosticScope scope = _aiAgentsGroupsClientDiagnostics.CreateScope("AiAgentsGroupResource.Update");
+            using DiagnosticScope scope = _sandboxGroupsClientDiagnostics.CreateScope("ContainerGroupSandboxResource.Update");
             scope.Start();
             try
             {
@@ -226,11 +226,11 @@ namespace Azure.ResourceManager.ContainerInstance
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _aiAgentsGroupsRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, AiAgentsGroupPatch.ToRequestContent(patch), context);
+                HttpMessage message = _sandboxGroupsRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, ContainerSandboxGroupPatch.ToRequestContent(patch), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                ContainerInstanceArmOperation<AiAgentsGroupResource> operation = new ContainerInstanceArmOperation<AiAgentsGroupResource>(
-                    new AiAgentsGroupResourceOperationSource(Client),
-                    _aiAgentsGroupsClientDiagnostics,
+                ContainerInstanceArmOperation<ContainerGroupSandboxResource> operation = new ContainerInstanceArmOperation<ContainerGroupSandboxResource>(
+                    new ContainerGroupSandboxResourceOperationSource(Client),
+                    _sandboxGroupsClientDiagnostics,
                     Pipeline,
                     message.Request,
                     response,
@@ -249,23 +249,23 @@ namespace Azure.ResourceManager.ContainerInstance
         }
 
         /// <summary>
-        /// Update an AiAgentsGroup
+        /// Update a SandboxGroup
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/aiAgentsGroups/{aiAgentsGroupName}. </description>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/sandboxGroups/{sandboxGroupName}. </description>
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> AiAgentsGroups_Update. </description>
+        /// <description> SandboxGroups_Update. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-01-preview. </description>
+        /// <description> 2026-07-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="AiAgentsGroupResource"/>. </description>
+        /// <description> <see cref="ContainerGroupSandboxResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -273,11 +273,11 @@ namespace Azure.ResourceManager.ContainerInstance
         /// <param name="patch"> The resource properties to be updated. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="patch"/> is null. </exception>
-        public virtual ArmOperation<AiAgentsGroupResource> Update(WaitUntil waitUntil, AiAgentsGroupPatch patch, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<ContainerGroupSandboxResource> Update(WaitUntil waitUntil, ContainerSandboxGroupPatch patch, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(patch, nameof(patch));
 
-            using DiagnosticScope scope = _aiAgentsGroupsClientDiagnostics.CreateScope("AiAgentsGroupResource.Update");
+            using DiagnosticScope scope = _sandboxGroupsClientDiagnostics.CreateScope("ContainerGroupSandboxResource.Update");
             scope.Start();
             try
             {
@@ -285,11 +285,11 @@ namespace Azure.ResourceManager.ContainerInstance
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _aiAgentsGroupsRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, AiAgentsGroupPatch.ToRequestContent(patch), context);
+                HttpMessage message = _sandboxGroupsRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, ContainerSandboxGroupPatch.ToRequestContent(patch), context);
                 Response response = Pipeline.ProcessMessage(message, context);
-                ContainerInstanceArmOperation<AiAgentsGroupResource> operation = new ContainerInstanceArmOperation<AiAgentsGroupResource>(
-                    new AiAgentsGroupResourceOperationSource(Client),
-                    _aiAgentsGroupsClientDiagnostics,
+                ContainerInstanceArmOperation<ContainerGroupSandboxResource> operation = new ContainerInstanceArmOperation<ContainerGroupSandboxResource>(
+                    new ContainerGroupSandboxResourceOperationSource(Client),
+                    _sandboxGroupsClientDiagnostics,
                     Pipeline,
                     message.Request,
                     response,
@@ -308,23 +308,23 @@ namespace Azure.ResourceManager.ContainerInstance
         }
 
         /// <summary>
-        /// Delete an AiAgentsGroup
+        /// Delete a SandboxGroup
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/aiAgentsGroups/{aiAgentsGroupName}. </description>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/sandboxGroups/{sandboxGroupName}. </description>
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> AiAgentsGroups_Delete. </description>
+        /// <description> SandboxGroups_Delete. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-01-preview. </description>
+        /// <description> 2026-07-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="AiAgentsGroupResource"/>. </description>
+        /// <description> <see cref="ContainerGroupSandboxResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -332,7 +332,7 @@ namespace Azure.ResourceManager.ContainerInstance
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual async Task<ArmOperation> DeleteAsync(WaitUntil waitUntil, CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _aiAgentsGroupsClientDiagnostics.CreateScope("AiAgentsGroupResource.Delete");
+            using DiagnosticScope scope = _sandboxGroupsClientDiagnostics.CreateScope("ContainerGroupSandboxResource.Delete");
             scope.Start();
             try
             {
@@ -340,9 +340,9 @@ namespace Azure.ResourceManager.ContainerInstance
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _aiAgentsGroupsRestClient.CreateDeleteRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
+                HttpMessage message = _sandboxGroupsRestClient.CreateDeleteRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                ContainerInstanceArmOperation operation = new ContainerInstanceArmOperation(_aiAgentsGroupsClientDiagnostics, Pipeline, message.Request, response, OperationFinalStateVia.Location);
+                ContainerInstanceArmOperation operation = new ContainerInstanceArmOperation(_sandboxGroupsClientDiagnostics, Pipeline, message.Request, response, OperationFinalStateVia.Location);
                 if (waitUntil == WaitUntil.Completed)
                 {
                     await operation.WaitForCompletionResponseAsync(cancellationToken).ConfigureAwait(false);
@@ -357,23 +357,23 @@ namespace Azure.ResourceManager.ContainerInstance
         }
 
         /// <summary>
-        /// Delete an AiAgentsGroup
+        /// Delete a SandboxGroup
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/aiAgentsGroups/{aiAgentsGroupName}. </description>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/sandboxGroups/{sandboxGroupName}. </description>
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> AiAgentsGroups_Delete. </description>
+        /// <description> SandboxGroups_Delete. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-01-preview. </description>
+        /// <description> 2026-07-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="AiAgentsGroupResource"/>. </description>
+        /// <description> <see cref="ContainerGroupSandboxResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -381,7 +381,7 @@ namespace Azure.ResourceManager.ContainerInstance
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual ArmOperation Delete(WaitUntil waitUntil, CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _aiAgentsGroupsClientDiagnostics.CreateScope("AiAgentsGroupResource.Delete");
+            using DiagnosticScope scope = _sandboxGroupsClientDiagnostics.CreateScope("ContainerGroupSandboxResource.Delete");
             scope.Start();
             try
             {
@@ -389,9 +389,9 @@ namespace Azure.ResourceManager.ContainerInstance
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _aiAgentsGroupsRestClient.CreateDeleteRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
+                HttpMessage message = _sandboxGroupsRestClient.CreateDeleteRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                 Response response = Pipeline.ProcessMessage(message, context);
-                ContainerInstanceArmOperation operation = new ContainerInstanceArmOperation(_aiAgentsGroupsClientDiagnostics, Pipeline, message.Request, response, OperationFinalStateVia.Location);
+                ContainerInstanceArmOperation operation = new ContainerInstanceArmOperation(_sandboxGroupsClientDiagnostics, Pipeline, message.Request, response, OperationFinalStateVia.Location);
                 if (waitUntil == WaitUntil.Completed)
                 {
                     operation.WaitForCompletionResponse(cancellationToken);
@@ -406,30 +406,30 @@ namespace Azure.ResourceManager.ContainerInstance
         }
 
         /// <summary>
-        /// Get an access token and endpoint for connecting to the AiAgentsGroup.
+        /// Get an access token and endpoint for connecting to the SandboxGroup.
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/aiAgentsGroups/{aiAgentsGroupName}/connect. </description>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/sandboxGroups/{sandboxGroupName}/connect. </description>
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> AiAgentsGroups_Connect. </description>
+        /// <description> SandboxGroups_Connect. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-01-preview. </description>
+        /// <description> 2026-07-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="AiAgentsGroupResource"/>. </description>
+        /// <description> <see cref="ContainerGroupSandboxResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<Response<AiAgentsGroupAccessToken>> ConnectAsync(CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ContainerSandboxGroupAccessToken>> ConnectAsync(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _aiAgentsGroupsClientDiagnostics.CreateScope("AiAgentsGroupResource.Connect");
+            using DiagnosticScope scope = _sandboxGroupsClientDiagnostics.CreateScope("ContainerGroupSandboxResource.Connect");
             scope.Start();
             try
             {
@@ -437,9 +437,9 @@ namespace Azure.ResourceManager.ContainerInstance
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _aiAgentsGroupsRestClient.CreateConnectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
+                HttpMessage message = _sandboxGroupsRestClient.CreateConnectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<AiAgentsGroupAccessToken> response = Response.FromValue(AiAgentsGroupAccessToken.FromResponse(result), result);
+                Response<ContainerSandboxGroupAccessToken> response = Response.FromValue(ContainerSandboxGroupAccessToken.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -454,30 +454,30 @@ namespace Azure.ResourceManager.ContainerInstance
         }
 
         /// <summary>
-        /// Get an access token and endpoint for connecting to the AiAgentsGroup.
+        /// Get an access token and endpoint for connecting to the SandboxGroup.
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/aiAgentsGroups/{aiAgentsGroupName}/connect. </description>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/sandboxGroups/{sandboxGroupName}/connect. </description>
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> AiAgentsGroups_Connect. </description>
+        /// <description> SandboxGroups_Connect. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-09-01-preview. </description>
+        /// <description> 2026-07-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="AiAgentsGroupResource"/>. </description>
+        /// <description> <see cref="ContainerGroupSandboxResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual Response<AiAgentsGroupAccessToken> Connect(CancellationToken cancellationToken = default)
+        public virtual Response<ContainerSandboxGroupAccessToken> Connect(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _aiAgentsGroupsClientDiagnostics.CreateScope("AiAgentsGroupResource.Connect");
+            using DiagnosticScope scope = _sandboxGroupsClientDiagnostics.CreateScope("ContainerGroupSandboxResource.Connect");
             scope.Start();
             try
             {
@@ -485,9 +485,9 @@ namespace Azure.ResourceManager.ContainerInstance
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _aiAgentsGroupsRestClient.CreateConnectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
+                HttpMessage message = _sandboxGroupsRestClient.CreateConnectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<AiAgentsGroupAccessToken> response = Response.FromValue(AiAgentsGroupAccessToken.FromResponse(result), result);
+                Response<ContainerSandboxGroupAccessToken> response = Response.FromValue(ContainerSandboxGroupAccessToken.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -506,12 +506,12 @@ namespace Azure.ResourceManager.ContainerInstance
         /// <param name="value"> The value for the tag. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="key"/> or <paramref name="value"/> is null. </exception>
-        public virtual async Task<Response<AiAgentsGroupResource>> AddTagAsync(string key, string value, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ContainerGroupSandboxResource>> AddTagAsync(string key, string value, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(key, nameof(key));
             Argument.AssertNotNull(value, nameof(value));
 
-            using DiagnosticScope scope = _aiAgentsGroupsClientDiagnostics.CreateScope("AiAgentsGroupResource.AddTag");
+            using DiagnosticScope scope = _sandboxGroupsClientDiagnostics.CreateScope("ContainerGroupSandboxResource.AddTag");
             scope.Start();
             try
             {
@@ -524,21 +524,21 @@ namespace Azure.ResourceManager.ContainerInstance
                     {
                         CancellationToken = cancellationToken
                     };
-                    HttpMessage message = _aiAgentsGroupsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
+                    HttpMessage message = _sandboxGroupsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                     Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                    Response<AiAgentsGroupData> response = Response.FromValue(AiAgentsGroupData.FromResponse(result), result);
-                    return Response.FromValue(new AiAgentsGroupResource(Client, response.Value), response.GetRawResponse());
+                    Response<ContainerGroupSandboxData> response = Response.FromValue(ContainerGroupSandboxData.FromResponse(result), result);
+                    return Response.FromValue(new ContainerGroupSandboxResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    AiAgentsGroupData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
-                    AiAgentsGroupPatch patch = new AiAgentsGroupPatch();
+                    ContainerGroupSandboxData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
+                    ContainerSandboxGroupPatch patch = new ContainerSandboxGroupPatch();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
                     }
                     patch.Tags[key] = value;
-                    ArmOperation<AiAgentsGroupResource> result = await UpdateAsync(WaitUntil.Completed, patch, cancellationToken: cancellationToken).ConfigureAwait(false);
+                    ArmOperation<ContainerGroupSandboxResource> result = await UpdateAsync(WaitUntil.Completed, patch, cancellationToken: cancellationToken).ConfigureAwait(false);
                     return Response.FromValue(result.Value, result.GetRawResponse());
                 }
             }
@@ -554,12 +554,12 @@ namespace Azure.ResourceManager.ContainerInstance
         /// <param name="value"> The value for the tag. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="key"/> or <paramref name="value"/> is null. </exception>
-        public virtual Response<AiAgentsGroupResource> AddTag(string key, string value, CancellationToken cancellationToken = default)
+        public virtual Response<ContainerGroupSandboxResource> AddTag(string key, string value, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(key, nameof(key));
             Argument.AssertNotNull(value, nameof(value));
 
-            using DiagnosticScope scope = _aiAgentsGroupsClientDiagnostics.CreateScope("AiAgentsGroupResource.AddTag");
+            using DiagnosticScope scope = _sandboxGroupsClientDiagnostics.CreateScope("ContainerGroupSandboxResource.AddTag");
             scope.Start();
             try
             {
@@ -572,21 +572,21 @@ namespace Azure.ResourceManager.ContainerInstance
                     {
                         CancellationToken = cancellationToken
                     };
-                    HttpMessage message = _aiAgentsGroupsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
+                    HttpMessage message = _sandboxGroupsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                     Response result = Pipeline.ProcessMessage(message, context);
-                    Response<AiAgentsGroupData> response = Response.FromValue(AiAgentsGroupData.FromResponse(result), result);
-                    return Response.FromValue(new AiAgentsGroupResource(Client, response.Value), response.GetRawResponse());
+                    Response<ContainerGroupSandboxData> response = Response.FromValue(ContainerGroupSandboxData.FromResponse(result), result);
+                    return Response.FromValue(new ContainerGroupSandboxResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    AiAgentsGroupData current = Get(cancellationToken: cancellationToken).Value.Data;
-                    AiAgentsGroupPatch patch = new AiAgentsGroupPatch();
+                    ContainerGroupSandboxData current = Get(cancellationToken: cancellationToken).Value.Data;
+                    ContainerSandboxGroupPatch patch = new ContainerSandboxGroupPatch();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
                     }
                     patch.Tags[key] = value;
-                    ArmOperation<AiAgentsGroupResource> result = Update(WaitUntil.Completed, patch, cancellationToken: cancellationToken);
+                    ArmOperation<ContainerGroupSandboxResource> result = Update(WaitUntil.Completed, patch, cancellationToken: cancellationToken);
                     return Response.FromValue(result.Value, result.GetRawResponse());
                 }
             }
@@ -601,11 +601,11 @@ namespace Azure.ResourceManager.ContainerInstance
         /// <param name="tags"> The tags to set on the resource. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tags"/> is null. </exception>
-        public virtual async Task<Response<AiAgentsGroupResource>> SetTagsAsync(IDictionary<string, string> tags, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ContainerGroupSandboxResource>> SetTagsAsync(IDictionary<string, string> tags, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tags, nameof(tags));
 
-            using DiagnosticScope scope = _aiAgentsGroupsClientDiagnostics.CreateScope("AiAgentsGroupResource.SetTags");
+            using DiagnosticScope scope = _sandboxGroupsClientDiagnostics.CreateScope("ContainerGroupSandboxResource.SetTags");
             scope.Start();
             try
             {
@@ -618,17 +618,17 @@ namespace Azure.ResourceManager.ContainerInstance
                     {
                         CancellationToken = cancellationToken
                     };
-                    HttpMessage message = _aiAgentsGroupsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
+                    HttpMessage message = _sandboxGroupsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                     Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                    Response<AiAgentsGroupData> response = Response.FromValue(AiAgentsGroupData.FromResponse(result), result);
-                    return Response.FromValue(new AiAgentsGroupResource(Client, response.Value), response.GetRawResponse());
+                    Response<ContainerGroupSandboxData> response = Response.FromValue(ContainerGroupSandboxData.FromResponse(result), result);
+                    return Response.FromValue(new ContainerGroupSandboxResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    AiAgentsGroupData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
-                    AiAgentsGroupPatch patch = new AiAgentsGroupPatch();
+                    ContainerGroupSandboxData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
+                    ContainerSandboxGroupPatch patch = new ContainerSandboxGroupPatch();
                     patch.Tags.ReplaceWith(tags);
-                    ArmOperation<AiAgentsGroupResource> result = await UpdateAsync(WaitUntil.Completed, patch, cancellationToken: cancellationToken).ConfigureAwait(false);
+                    ArmOperation<ContainerGroupSandboxResource> result = await UpdateAsync(WaitUntil.Completed, patch, cancellationToken: cancellationToken).ConfigureAwait(false);
                     return Response.FromValue(result.Value, result.GetRawResponse());
                 }
             }
@@ -643,11 +643,11 @@ namespace Azure.ResourceManager.ContainerInstance
         /// <param name="tags"> The tags to set on the resource. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tags"/> is null. </exception>
-        public virtual Response<AiAgentsGroupResource> SetTags(IDictionary<string, string> tags, CancellationToken cancellationToken = default)
+        public virtual Response<ContainerGroupSandboxResource> SetTags(IDictionary<string, string> tags, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tags, nameof(tags));
 
-            using DiagnosticScope scope = _aiAgentsGroupsClientDiagnostics.CreateScope("AiAgentsGroupResource.SetTags");
+            using DiagnosticScope scope = _sandboxGroupsClientDiagnostics.CreateScope("ContainerGroupSandboxResource.SetTags");
             scope.Start();
             try
             {
@@ -660,17 +660,17 @@ namespace Azure.ResourceManager.ContainerInstance
                     {
                         CancellationToken = cancellationToken
                     };
-                    HttpMessage message = _aiAgentsGroupsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
+                    HttpMessage message = _sandboxGroupsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                     Response result = Pipeline.ProcessMessage(message, context);
-                    Response<AiAgentsGroupData> response = Response.FromValue(AiAgentsGroupData.FromResponse(result), result);
-                    return Response.FromValue(new AiAgentsGroupResource(Client, response.Value), response.GetRawResponse());
+                    Response<ContainerGroupSandboxData> response = Response.FromValue(ContainerGroupSandboxData.FromResponse(result), result);
+                    return Response.FromValue(new ContainerGroupSandboxResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    AiAgentsGroupData current = Get(cancellationToken: cancellationToken).Value.Data;
-                    AiAgentsGroupPatch patch = new AiAgentsGroupPatch();
+                    ContainerGroupSandboxData current = Get(cancellationToken: cancellationToken).Value.Data;
+                    ContainerSandboxGroupPatch patch = new ContainerSandboxGroupPatch();
                     patch.Tags.ReplaceWith(tags);
-                    ArmOperation<AiAgentsGroupResource> result = Update(WaitUntil.Completed, patch, cancellationToken: cancellationToken);
+                    ArmOperation<ContainerGroupSandboxResource> result = Update(WaitUntil.Completed, patch, cancellationToken: cancellationToken);
                     return Response.FromValue(result.Value, result.GetRawResponse());
                 }
             }
@@ -685,11 +685,11 @@ namespace Azure.ResourceManager.ContainerInstance
         /// <param name="key"> The key for the tag. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="key"/> is null. </exception>
-        public virtual async Task<Response<AiAgentsGroupResource>> RemoveTagAsync(string key, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ContainerGroupSandboxResource>> RemoveTagAsync(string key, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(key, nameof(key));
 
-            using DiagnosticScope scope = _aiAgentsGroupsClientDiagnostics.CreateScope("AiAgentsGroupResource.RemoveTag");
+            using DiagnosticScope scope = _sandboxGroupsClientDiagnostics.CreateScope("ContainerGroupSandboxResource.RemoveTag");
             scope.Start();
             try
             {
@@ -702,21 +702,21 @@ namespace Azure.ResourceManager.ContainerInstance
                     {
                         CancellationToken = cancellationToken
                     };
-                    HttpMessage message = _aiAgentsGroupsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
+                    HttpMessage message = _sandboxGroupsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                     Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                    Response<AiAgentsGroupData> response = Response.FromValue(AiAgentsGroupData.FromResponse(result), result);
-                    return Response.FromValue(new AiAgentsGroupResource(Client, response.Value), response.GetRawResponse());
+                    Response<ContainerGroupSandboxData> response = Response.FromValue(ContainerGroupSandboxData.FromResponse(result), result);
+                    return Response.FromValue(new ContainerGroupSandboxResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    AiAgentsGroupData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
-                    AiAgentsGroupPatch patch = new AiAgentsGroupPatch();
+                    ContainerGroupSandboxData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
+                    ContainerSandboxGroupPatch patch = new ContainerSandboxGroupPatch();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
                     }
                     patch.Tags.Remove(key);
-                    ArmOperation<AiAgentsGroupResource> result = await UpdateAsync(WaitUntil.Completed, patch, cancellationToken: cancellationToken).ConfigureAwait(false);
+                    ArmOperation<ContainerGroupSandboxResource> result = await UpdateAsync(WaitUntil.Completed, patch, cancellationToken: cancellationToken).ConfigureAwait(false);
                     return Response.FromValue(result.Value, result.GetRawResponse());
                 }
             }
@@ -731,11 +731,11 @@ namespace Azure.ResourceManager.ContainerInstance
         /// <param name="key"> The key for the tag. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="key"/> is null. </exception>
-        public virtual Response<AiAgentsGroupResource> RemoveTag(string key, CancellationToken cancellationToken = default)
+        public virtual Response<ContainerGroupSandboxResource> RemoveTag(string key, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(key, nameof(key));
 
-            using DiagnosticScope scope = _aiAgentsGroupsClientDiagnostics.CreateScope("AiAgentsGroupResource.RemoveTag");
+            using DiagnosticScope scope = _sandboxGroupsClientDiagnostics.CreateScope("ContainerGroupSandboxResource.RemoveTag");
             scope.Start();
             try
             {
@@ -748,21 +748,21 @@ namespace Azure.ResourceManager.ContainerInstance
                     {
                         CancellationToken = cancellationToken
                     };
-                    HttpMessage message = _aiAgentsGroupsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
+                    HttpMessage message = _sandboxGroupsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                     Response result = Pipeline.ProcessMessage(message, context);
-                    Response<AiAgentsGroupData> response = Response.FromValue(AiAgentsGroupData.FromResponse(result), result);
-                    return Response.FromValue(new AiAgentsGroupResource(Client, response.Value), response.GetRawResponse());
+                    Response<ContainerGroupSandboxData> response = Response.FromValue(ContainerGroupSandboxData.FromResponse(result), result);
+                    return Response.FromValue(new ContainerGroupSandboxResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    AiAgentsGroupData current = Get(cancellationToken: cancellationToken).Value.Data;
-                    AiAgentsGroupPatch patch = new AiAgentsGroupPatch();
+                    ContainerGroupSandboxData current = Get(cancellationToken: cancellationToken).Value.Data;
+                    ContainerSandboxGroupPatch patch = new ContainerSandboxGroupPatch();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
                     }
                     patch.Tags.Remove(key);
-                    ArmOperation<AiAgentsGroupResource> result = Update(WaitUntil.Completed, patch, cancellationToken: cancellationToken);
+                    ArmOperation<ContainerGroupSandboxResource> result = Update(WaitUntil.Completed, patch, cancellationToken: cancellationToken);
                     return Response.FromValue(result.Value, result.GetRawResponse());
                 }
             }

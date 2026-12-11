@@ -14,52 +14,52 @@ using Azure.ResourceManager.ContainerInstance;
 
 namespace Azure.ResourceManager.ContainerInstance.Models
 {
-    /// <summary> Properties of an AiAgentsGroup. </summary>
-    public partial class AiAgentsGroupProperties : IJsonModel<AiAgentsGroupProperties>
+    /// <summary> Properties of a SandboxGroup. </summary>
+    public partial class ContainerGroupSandboxProperties : IJsonModel<ContainerGroupSandboxProperties>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual AiAgentsGroupProperties PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual ContainerGroupSandboxProperties PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AiAgentsGroupProperties>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ContainerGroupSandboxProperties>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeAiAgentsGroupProperties(document.RootElement, options);
+                        return DeserializeContainerGroupSandboxProperties(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(AiAgentsGroupProperties)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ContainerGroupSandboxProperties)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AiAgentsGroupProperties>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ContainerGroupSandboxProperties>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerContainerInstanceContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(AiAgentsGroupProperties)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ContainerGroupSandboxProperties)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<AiAgentsGroupProperties>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ContainerGroupSandboxProperties>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AiAgentsGroupProperties IPersistableModel<AiAgentsGroupProperties>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ContainerGroupSandboxProperties IPersistableModel<ContainerGroupSandboxProperties>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<AiAgentsGroupProperties>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<ContainerGroupSandboxProperties>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<AiAgentsGroupProperties>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<ContainerGroupSandboxProperties>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -70,10 +70,10 @@ namespace Azure.ResourceManager.ContainerInstance.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AiAgentsGroupProperties>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ContainerGroupSandboxProperties>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(AiAgentsGroupProperties)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(ContainerGroupSandboxProperties)} does not support writing '{format}' format.");
             }
             if (options.Format != "W" && Optional.IsDefined(ProvisioningState))
             {
@@ -109,31 +109,31 @@ namespace Azure.ResourceManager.ContainerInstance.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AiAgentsGroupProperties IJsonModel<AiAgentsGroupProperties>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ContainerGroupSandboxProperties IJsonModel<ContainerGroupSandboxProperties>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual AiAgentsGroupProperties JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual ContainerGroupSandboxProperties JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AiAgentsGroupProperties>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ContainerGroupSandboxProperties>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(AiAgentsGroupProperties)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(ContainerGroupSandboxProperties)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeAiAgentsGroupProperties(document.RootElement, options);
+            return DeserializeContainerGroupSandboxProperties(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static AiAgentsGroupProperties DeserializeAiAgentsGroupProperties(JsonElement element, ModelReaderWriterOptions options)
+        internal static ContainerGroupSandboxProperties DeserializeContainerGroupSandboxProperties(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
-            AiAgentsGroupProvisioningState? provisioningState = default;
-            AiAgentsGroupNetworkProfile networkProfile = default;
+            ContainerGroupSandboxProvisioningState? provisioningState = default;
+            SandboxGroupNetworkProfile networkProfile = default;
             ResourceIdentifier managementResourceGroupId = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -144,7 +144,7 @@ namespace Azure.ResourceManager.ContainerInstance.Models
                     {
                         continue;
                     }
-                    provisioningState = new AiAgentsGroupProvisioningState(prop.Value.GetString());
+                    provisioningState = new ContainerGroupSandboxProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("networkProfile"u8))
@@ -153,7 +153,7 @@ namespace Azure.ResourceManager.ContainerInstance.Models
                     {
                         continue;
                     }
-                    networkProfile = AiAgentsGroupNetworkProfile.DeserializeAiAgentsGroupNetworkProfile(prop.Value, options);
+                    networkProfile = SandboxGroupNetworkProfile.DeserializeSandboxGroupNetworkProfile(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("managementResourceGroupId"u8))
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.ContainerInstance.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AiAgentsGroupProperties(provisioningState, networkProfile, managementResourceGroupId, additionalBinaryDataProperties);
+            return new ContainerGroupSandboxProperties(provisioningState, networkProfile, managementResourceGroupId, additionalBinaryDataProperties);
         }
     }
 }

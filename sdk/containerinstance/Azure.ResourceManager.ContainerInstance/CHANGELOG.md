@@ -1,14 +1,10 @@
 # Release History
 
-## 1.5.0-beta.1 (Unreleased)
-
-### Features Added
-
-### Breaking Changes
+## 1.5.0 (2026-12-11)
 
 ### Bugs Fixed
 
-### Other Changes
+- Fixed JSON wire serialization of `ContainerInstanceAzureFileVolume.UserAssignedIdentityClientId` to use `"userManagedIdentityClientId"` per the `2026-07-01` API specification while keeping the `UserAssignedIdentityClientId` public property name backward-compatible.
 
 ## 1.4.0 (2026-09-04)
 

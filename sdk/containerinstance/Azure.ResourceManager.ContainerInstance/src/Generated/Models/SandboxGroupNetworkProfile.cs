@@ -11,28 +11,28 @@ using Azure.ResourceManager.ContainerInstance;
 
 namespace Azure.ResourceManager.ContainerInstance.Models
 {
-    /// <summary> The network profile for an AiAgentsGroup. </summary>
-    internal partial class AiAgentsGroupNetworkProfile
+    /// <summary> The network profile for a SandboxGroup. </summary>
+    internal partial class SandboxGroupNetworkProfile
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AiAgentsGroupNetworkProfile"/>. </summary>
-        public AiAgentsGroupNetworkProfile()
+        /// <summary> Initializes a new instance of <see cref="SandboxGroupNetworkProfile"/>. </summary>
+        public SandboxGroupNetworkProfile()
         {
             Subnets = new ChangeTrackingList<ContainerSandboxGroupSubnetReference>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="AiAgentsGroupNetworkProfile"/>. </summary>
-        /// <param name="subnets"> The list of subnets associated with the AiAgentsGroup. </param>
+        /// <summary> Initializes a new instance of <see cref="SandboxGroupNetworkProfile"/>. </summary>
+        /// <param name="subnets"> The list of subnets associated with the SandboxGroup. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AiAgentsGroupNetworkProfile(IList<ContainerSandboxGroupSubnetReference> subnets, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SandboxGroupNetworkProfile(IList<ContainerSandboxGroupSubnetReference> subnets, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Subnets = subnets;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> The list of subnets associated with the AiAgentsGroup. </summary>
+        /// <summary> The list of subnets associated with the SandboxGroup. </summary>
         public IList<ContainerSandboxGroupSubnetReference> Subnets { get; } = new ChangeTrackingList<ContainerSandboxGroupSubnetReference>();
     }
 }

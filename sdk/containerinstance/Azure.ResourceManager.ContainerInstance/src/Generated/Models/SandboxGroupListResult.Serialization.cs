@@ -14,64 +14,64 @@ using Azure.ResourceManager.ContainerInstance;
 
 namespace Azure.ResourceManager.ContainerInstance.Models
 {
-    /// <summary> The response of a AiAgentsGroup list operation. </summary>
-    internal partial class AiAgentsGroupListResult : IJsonModel<AiAgentsGroupListResult>
+    /// <summary> The response of a SandboxGroup list operation. </summary>
+    internal partial class SandboxGroupListResult : IJsonModel<SandboxGroupListResult>
     {
-        /// <summary> Initializes a new instance of <see cref="AiAgentsGroupListResult"/> for deserialization. </summary>
-        internal AiAgentsGroupListResult()
+        /// <summary> Initializes a new instance of <see cref="SandboxGroupListResult"/> for deserialization. </summary>
+        internal SandboxGroupListResult()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual AiAgentsGroupListResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual SandboxGroupListResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AiAgentsGroupListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<SandboxGroupListResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeAiAgentsGroupListResult(document.RootElement, options);
+                        return DeserializeSandboxGroupListResult(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(AiAgentsGroupListResult)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(SandboxGroupListResult)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AiAgentsGroupListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<SandboxGroupListResult>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerContainerInstanceContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(AiAgentsGroupListResult)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(SandboxGroupListResult)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<AiAgentsGroupListResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<SandboxGroupListResult>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AiAgentsGroupListResult IPersistableModel<AiAgentsGroupListResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        SandboxGroupListResult IPersistableModel<SandboxGroupListResult>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<AiAgentsGroupListResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<SandboxGroupListResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="AiAgentsGroupListResult"/> from. </param>
-        internal static AiAgentsGroupListResult FromResponse(Response response)
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="SandboxGroupListResult"/> from. </param>
+        internal static SandboxGroupListResult FromResponse(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeAiAgentsGroupListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeserializeSandboxGroupListResult(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<AiAgentsGroupListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<SandboxGroupListResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -82,14 +82,14 @@ namespace Azure.ResourceManager.ContainerInstance.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AiAgentsGroupListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<SandboxGroupListResult>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(AiAgentsGroupListResult)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(SandboxGroupListResult)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (AiAgentsGroupData item in Value)
+            foreach (ContainerGroupSandboxData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -118,40 +118,40 @@ namespace Azure.ResourceManager.ContainerInstance.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AiAgentsGroupListResult IJsonModel<AiAgentsGroupListResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        SandboxGroupListResult IJsonModel<SandboxGroupListResult>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual AiAgentsGroupListResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual SandboxGroupListResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AiAgentsGroupListResult>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<SandboxGroupListResult>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(AiAgentsGroupListResult)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(SandboxGroupListResult)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeAiAgentsGroupListResult(document.RootElement, options);
+            return DeserializeSandboxGroupListResult(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static AiAgentsGroupListResult DeserializeAiAgentsGroupListResult(JsonElement element, ModelReaderWriterOptions options)
+        internal static SandboxGroupListResult DeserializeSandboxGroupListResult(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
-            IList<AiAgentsGroupData> value = default;
+            IList<ContainerGroupSandboxData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<AiAgentsGroupData> array = new List<AiAgentsGroupData>();
+                    List<ContainerGroupSandboxData> array = new List<ContainerGroupSandboxData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AiAgentsGroupData.DeserializeAiAgentsGroupData(item, options));
+                        array.Add(ContainerGroupSandboxData.DeserializeContainerGroupSandboxData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.ContainerInstance.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AiAgentsGroupListResult(value ?? new ChangeTrackingList<AiAgentsGroupData>(), nextLink, additionalBinaryDataProperties);
+            return new SandboxGroupListResult(value ?? new ChangeTrackingList<ContainerGroupSandboxData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

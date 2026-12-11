@@ -15,13 +15,13 @@ using Azure.ResourceManager;
 namespace Azure.ResourceManager.ContainerInstance
 {
     /// <summary></summary>
-    internal partial class AiAgentsGroupResourceOperationSource : IOperationSource<AiAgentsGroupResource>
+    internal partial class ContainerGroupSandboxResourceOperationSource : IOperationSource<ContainerGroupSandboxResource>
     {
         private readonly ArmClient _client;
 
         /// <summary></summary>
         /// <param name="client"></param>
-        internal AiAgentsGroupResourceOperationSource(ArmClient client)
+        internal ContainerGroupSandboxResourceOperationSource(ArmClient client)
         {
             _client = client;
         }
@@ -29,21 +29,21 @@ namespace Azure.ResourceManager.ContainerInstance
         /// <param name="response"> The response from the service. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns></returns>
-        AiAgentsGroupResource IOperationSource<AiAgentsGroupResource>.CreateResult(Response response, CancellationToken cancellationToken)
+        ContainerGroupSandboxResource IOperationSource<ContainerGroupSandboxResource>.CreateResult(Response response, CancellationToken cancellationToken)
         {
             using JsonDocument document = JsonDocument.Parse(response.ContentStream);
-            AiAgentsGroupData data = AiAgentsGroupData.DeserializeAiAgentsGroupData(document.RootElement, ModelSerializationExtensions.WireOptions);
-            return new AiAgentsGroupResource(_client, data);
+            ContainerGroupSandboxData data = ContainerGroupSandboxData.DeserializeContainerGroupSandboxData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return new ContainerGroupSandboxResource(_client, data);
         }
 
         /// <param name="response"> The response from the service. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns></returns>
-        async ValueTask<AiAgentsGroupResource> IOperationSource<AiAgentsGroupResource>.CreateResultAsync(Response response, CancellationToken cancellationToken)
+        async ValueTask<ContainerGroupSandboxResource> IOperationSource<ContainerGroupSandboxResource>.CreateResultAsync(Response response, CancellationToken cancellationToken)
         {
             using JsonDocument document = await JsonDocument.ParseAsync(response.ContentStream, default, cancellationToken).ConfigureAwait(false);
-            AiAgentsGroupData data = AiAgentsGroupData.DeserializeAiAgentsGroupData(document.RootElement, ModelSerializationExtensions.WireOptions);
-            return new AiAgentsGroupResource(_client, data);
+            ContainerGroupSandboxData data = ContainerGroupSandboxData.DeserializeContainerGroupSandboxData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return new ContainerGroupSandboxResource(_client, data);
         }
     }
 }
