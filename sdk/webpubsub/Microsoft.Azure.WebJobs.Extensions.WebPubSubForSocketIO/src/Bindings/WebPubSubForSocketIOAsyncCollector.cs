@@ -204,7 +204,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.WebPubSubForSocketIO
                             break;
                         }
                     }
-                 default:
+                default:
                     throw new ArgumentException($"Not supported WebPubSubOperation: {item.GetType().Name}.");
             }
         }

@@ -13,7 +13,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.WebPubSubForSocketIO.Trigger.Model
     /// Response for connect event.
     /// </summary>
     [DataContract]
-    public class SocketIOMessageResponse: SocketIOEventHandlerResponse
+    public class SocketIOMessageResponse : SocketIOEventHandlerResponse
     {
         /// <summary>
         /// The response for the event.
@@ -31,7 +31,7 @@ namespace Microsoft.Azure.WebJobs.Extensions.WebPubSubForSocketIO.Trigger.Model
         /// Construct an successful response with response data.
         /// </summary>
         /// <param name="parameters">response data</param>
-        public SocketIOMessageResponse(IList<object> parameters): this(HttpStatusCode.OK, parameters)
+        public SocketIOMessageResponse(IList<object> parameters) : this(HttpStatusCode.OK, parameters)
         {
         }
 
