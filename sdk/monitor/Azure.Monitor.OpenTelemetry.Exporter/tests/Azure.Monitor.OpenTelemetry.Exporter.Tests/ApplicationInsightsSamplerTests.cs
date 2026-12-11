@@ -46,10 +46,26 @@ public class ApplicationInsightsSamplerTests
         Assert.Equal(SamplingDecision.RecordAndSample, oneSampler.ShouldSample(testParams2).Decision);
 
         // Verify sample ratio: 0.5.
-        // This is below the sample score for testId2, but strict enough to drop testId1
+        // Both lowercase trace IDs have sample scores above 0.5.
         ApplicationInsightsSampler ratioSampler = new ApplicationInsightsSampler(samplingRatio: 0.5F);
         Assert.Equal(SamplingDecision.RecordOnly, ratioSampler.ShouldSample(testParams1).Decision);
-        Assert.Equal(SamplingDecision.RecordAndSample, ratioSampler.ShouldSample(testParams2).Decision);
+        Assert.Equal(SamplingDecision.RecordOnly, ratioSampler.ShouldSample(testParams2).Decision);
+    }
+
+    [Theory]
+    [InlineData("4bf92f3577b34da6a3ce929d0e0e4736", SamplingDecision.RecordAndSample)]
+    [InlineData("d2ca5af420cf4fce9004d8d414c62432", SamplingDecision.RecordOnly)]
+    public void SamplesUsingOpenTelemetryTraceId(string traceId, SamplingDecision expectedDecision)
+    {
+        var parameters = new SamplingParameters(
+            default,
+            ActivityTraceId.CreateFromString(traceId.AsSpan()),
+            "TestActivity",
+            ActivityKind.Internal);
+
+        var result = new ApplicationInsightsSampler(samplingRatio: 0.5F).ShouldSample(parameters);
+
+        Assert.Equal(expectedDecision, result.Decision);
     }
 
     [Fact]
@@ -82,8 +98,8 @@ public class ApplicationInsightsSamplerTests
     [Fact]
     public void SampledInSpanCarriesSampleRateWhenRatioIsBelowOne()
     {
-        // hex string: 0f1f2f3f4f5f6f7f8f9fafbfcfdfefff, whose score is below 0.5
-        var traceId = ActivityTraceId.CreateFromString("0f1f2f3f4f5f6f7f8f9fafbfcfdfefff".AsSpan());
+        // The lowercase trace ID's score is below 0.5.
+        var traceId = ActivityTraceId.CreateFromString("4bf92f3577b34da6a3ce929d0e0e4736".AsSpan());
         var parameters = new SamplingParameters(default, traceId, "TestActivity", ActivityKind.Internal);
 
         var result = new ApplicationInsightsSampler(samplingRatio: 0.5F).ShouldSample(parameters);

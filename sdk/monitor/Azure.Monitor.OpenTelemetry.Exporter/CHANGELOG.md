@@ -8,6 +8,7 @@
 
 ### Bugs Fixed
 
+- Fixed fixed-rate and rate-limited sampling to hash the lowercase trace ID supplied by OpenTelemetry instead of converting it to uppercase. This changes which traces are retained at partial sampling rates without changing the configured sampling ratio or rate limit.
 - Fixed the envelope `sampleRate` (shown as `itemCount` in Application Insights) for sampled telemetry. ([#59110](https://github.com/Azure/azure-sdk-for-net/issues/59110))
   - Requests, dependencies, and exceptions recorded on spans now use the `microsoft.sample_rate` value stamped on each span by the sampler, instead of always deriving it from `SamplingRatio`. Previously, with rate-limited sampling (`TracesPerSecond`), `itemCount` was always 1. If `SamplingRatio` was also set, `itemCount` came from `SamplingRatio` even though rate-limited sampling was in effect.
   - The fixed-rate sampler now also stamps `microsoft.sample_rate` on the spans it keeps when `SamplingRatio` is below 1. The reported value is unchanged, except that ratios below 0.5% are now reported unrounded instead of as 0.
