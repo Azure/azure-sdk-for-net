@@ -1,7 +1,18 @@
-# Shared GitHub App authentication for Vally executors and prompt judges.
+# Shared GitHub App authentication for Copilot SDK tools (Vally executors, prompt judges and
+# brand-keeper). Sets the secret variable COPILOT_GITHUB_TOKEN.
+parameters:
+  - name: Condition
+    type: string
+    default: succeeded()
+  - name: ContinueOnError
+    type: boolean
+    default: false
+
 steps:
   - template: /eng/common/pipelines/templates/steps/login-to-github.yml
     parameters:
+      Condition: ${{ parameters.Condition }}
+      ContinueOnError: ${{ parameters.ContinueOnError }}
       VariableNamePrefix: COPILOT_GITHUB_TOKEN
       TokenRequest:
         repositories:
