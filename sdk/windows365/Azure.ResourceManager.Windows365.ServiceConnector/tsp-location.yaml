@@ -1,0 +1,6 @@
+directory: specification/windows365/resource-manager/Microsoft.Windows365/Windows365
+commit: 099365577bdc006b02e1b11d75ab9a7c477eb2f0
+repo: Azure/azure-rest-api-specs
+additionalDirectories: 
+
+emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json
