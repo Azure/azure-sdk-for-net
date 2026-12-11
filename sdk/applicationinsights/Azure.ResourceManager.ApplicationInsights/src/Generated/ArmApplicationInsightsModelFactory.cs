@@ -244,12 +244,12 @@ namespace Azure.ResourceManager.ApplicationInsights.Models
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                priority is null && author is null && templateData is null && galleries is null ? default : new WorkbookTemplateProperties(
+                priority is null && author is null && templateData is null && galleries is null && localizedGalleries is null ? default : new WorkbookTemplateProperties(
                     priority,
                     author,
                     templateData,
                     (galleries ?? new ChangeTrackingList<WorkbookTemplateGallery>()).ToList(),
-                    default,
+                    localizedGalleries ?? new ChangeTrackingDictionary<string, IList<WorkbookTemplateLocalizedGallery>>(),
                     default),
                 default);
         }

@@ -71,7 +71,7 @@ namespace Azure.ResourceManager.ArcData.Models
                 basicLoginInformation,
                 lastUploadedOn,
                 provisioningState,
-                default,
+                activeDirectoryInformationKeytab is null ? default : new ActiveDirectoryInformation(activeDirectoryInformationKeytab is null ? default : new KeytabInformation(activeDirectoryInformationKeytab, default), default),
                 licenseType,
                 clusterId,
                 extensionId,

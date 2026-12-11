@@ -1259,11 +1259,11 @@ namespace Azure.ResourceManager.ApiManagement.Models
                 name,
                 resourceType,
                 systemData,
-                displayName is null && description is null && isBuiltIn is null && externalId is null ? default : new GroupContractProperties(
+                displayName is null && description is null && isBuiltIn is null && groupType is null && externalId is null ? default : new GroupContractProperties(
                     displayName,
                     description,
                     isBuiltIn,
-                    default,
+                    groupType,
                     externalId,
                     default),
                 default);
@@ -3732,13 +3732,13 @@ namespace Azure.ResourceManager.ApiManagement.Models
                 name,
                 resourceType,
                 systemData,
-                hostname is null && certificateId is null && isClientCertificateRequired is null ? default : new GatewayHostnameConfigurationContractProperties(
+                hostname is null && certificateId is null && isClientCertificateRequired is null && isTls10Enabled is null && isTls11Enabled is null && isHttp20Enabled is null ? default : new GatewayHostnameConfigurationContractProperties(
                     hostname,
                     certificateId,
                     isClientCertificateRequired,
-                    default,
-                    default,
-                    default,
+                    isTls10Enabled,
+                    isTls11Enabled,
+                    isHttp20Enabled,
                     default),
                 default);
         }
