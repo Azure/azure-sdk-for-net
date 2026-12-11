@@ -1,4 +1,4 @@
-﻿// Copyright (c) Microsoft Corporation. All rights reserved.
+// Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
 using System.ClientModel.Primitives;
@@ -57,6 +57,97 @@ internal class ModelReaderWriterSamples
             }";
         OutputModel? model = JsonSerializer.Deserialize<OutputModel>(json, options);
         #endregion
+    }
+
+    public void Write_Proxy()
+    {
+        #region Snippet:Readme_Write_Proxy
+        InputModel model = new InputModel();
+
+        ModelReaderWriterOptions options = new ModelReaderWriterOptions("W");
+        options.AddProxy(new InputModelProxy());
+
+        BinaryData data = ModelReaderWriter.Write(model, options);
+        #endregion
+    }
+
+    public void Read_Proxy()
+    {
+        #region Snippet:Readme_Read_Proxy
+        string json = @"{
+              ""x"": 1,
+              ""y"": 2,
+              ""z"": 3
+            }";
+
+        ModelReaderWriterOptions options = new ModelReaderWriterOptions("W");
+        options.AddProxy(new OutputModelProxy());
+
+        OutputModel? model = ModelReaderWriter.Read<OutputModel>(BinaryData.FromString(json), options);
+        #endregion
+    }
+
+    public void Read_Proxy_Chain()
+    {
+        #region Snippet:Readme_Proxy_Chain
+        string json = @"{
+              ""x"": 1,
+              ""y"": 2,
+              ""z"": 3
+            }";
+        ModelReaderWriterOptions options = new ModelReaderWriterOptions("W");
+
+        // Higher-priority proxy added first — consulted first in the chain
+        options.AddProxy(new OutputModelProxyOverride());
+
+        // Base library adds a fallback proxy
+        options.AddProxy(new OutputModelProxy());
+
+        OutputModel? model = ModelReaderWriter.Read<OutputModel>(BinaryData.FromString(json), options);
+        #endregion
+    }
+
+    #region Snippet:Readme_Read_Proxy_ClassStub
+    public class OutputModelProxy : PersistableModelProxy<OutputModel>
+    #endregion
+    {
+        public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override OutputModel Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        {
+            throw new NotImplementedException();
+        }
+    }
+
+    public class OutputModelProxyOverride : PersistableModelProxy<OutputModel>
+    {
+        public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override OutputModel Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        {
+            throw new NotImplementedException();
+        }
+    }
+
+    #region Snippet:Readme_Write_Proxy_ClassStub
+    public class InputModelProxy : PersistableModelProxy<InputModel>
+    #endregion
+    {
+        public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override InputModel Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        {
+            throw new NotImplementedException();
+        }
     }
 
     public void ModelReaderWriterContext_Usage()
@@ -120,7 +211,156 @@ internal class ModelReaderWriterSamples
         }
     }
 
-    private class OutputModel : IJsonModel<OutputModel>
+    public void ClientOptions_AddProxy()
+    {
+        #region Snippet:Readme_ClientOptions_AddProxy
+        var clientOptions = new ClientPipelineOptions();
+        clientOptions.AddProxy(new OutputModelProxy());
+        // Pass clientOptions to the generated client constructor.
+        #endregion
+    }
+
+    #region Snippet:Readme_ClientOptions_TryCreate
+    public class ModelProxyClient
+    {
+        private static readonly ModelReaderWriterOptions s_wireOptions = new("W");
+        private readonly ModelReaderWriterOptions _modelReaderWriterOptions;
+
+        public ModelProxyClient(ClientPipelineOptions options)
+        {
+            // Created once per client and used for every operation. Clients without proxies share s_wireOptions.
+            _modelReaderWriterOptions = options.TryCreateModelReaderWriterOptions("W", out ModelReaderWriterOptions? mrwOptions)
+                ? mrwOptions
+                : s_wireOptions;
+        }
+
+        public BinaryData Write(OutputModel model) => ModelReaderWriter.Write(model, _modelReaderWriterOptions);
+    }
+    #endregion
+
+    public void Conditional_Proxy_WithExplicitContext()
+    {
+        BaseModel model = new DerivedModel();
+        #region Snippet:Readme_Proxy_Explicit_Context
+        var options = new ModelReaderWriterOptions("J");
+        options.AddProxy(new DerivedModelProxy());
+        BinaryData data = ModelReaderWriter.Write(model, options, MyProjectContext.Default);
+        #endregion
+    }
+
+    internal class BaseModel : IPersistableModel<BaseModel>
+    {
+        BaseModel IPersistableModel<BaseModel>.Create(BinaryData data, ModelReaderWriterOptions options)
+        {
+            throw new NotImplementedException();
+        }
+
+        string IPersistableModel<BaseModel>.GetFormatFromOptions(ModelReaderWriterOptions options)
+        {
+            throw new NotImplementedException();
+        }
+
+        BinaryData IPersistableModel<BaseModel>.Write(ModelReaderWriterOptions options)
+        {
+            throw new NotImplementedException();
+        }
+    }
+
+    internal class DerivedModel : BaseModel
+    {
+    }
+
+    #region Snippet:Readme_Conditional_Proxy
+    public class DerivedModelProxy : PersistableModelProxy<BaseModel>
+    {
+        // Only handle if the JSON contains "kind": "derived"
+        public override bool CanHandle(Utf8JsonReader reader, ModelReaderWriterOptions options)
+        {
+            using var doc = JsonDocument.ParseValue(ref reader);
+            return doc.RootElement.TryGetProperty("kind", out var kind)
+                && kind.GetString() == "derived";
+        }
+
+        public override bool CanHandle(BaseModel model, ModelReaderWriterOptions options) => model is DerivedModel;
+
+        public override BaseModel Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        {
+            using var doc = JsonDocument.ParseValue(ref reader);
+            return new DerivedModel();
+        }
+
+        public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        {
+            // options.ProxiedModel is the original DerivedModel being written.
+            writer.WriteStartObject();
+            writer.WriteString("kind", "derived");
+            writer.WriteEndObject();
+        }
+    }
+    #endregion
+
+    internal class Node : IJsonModel<Node>
+    {
+        public string Name { get; set; } = "";
+
+        public Node? Child { get; set; }
+
+        Node IJsonModel<Node>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        {
+            throw new NotImplementedException();
+        }
+
+        void IJsonModel<Node>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        {
+            throw new NotImplementedException();
+        }
+
+        Node IPersistableModel<Node>.Create(BinaryData data, ModelReaderWriterOptions options)
+        {
+            throw new NotImplementedException();
+        }
+
+        string IPersistableModel<Node>.GetFormatFromOptions(ModelReaderWriterOptions options)
+        {
+            throw new NotImplementedException();
+        }
+
+        BinaryData IPersistableModel<Node>.Write(ModelReaderWriterOptions options)
+        {
+            throw new NotImplementedException();
+        }
+    }
+
+    public class NodeProxy : PersistableModelProxy<Node>
+    {
+        #region Snippet:Readme_Nested_Proxy_Write
+        public override void Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        {
+            Node parent = (Node)options.ProxiedModel!;
+
+            writer.WriteStartObject();
+            writer.WritePropertyName("child");
+            if (parent.Child is null)
+            {
+                writer.WriteNullValue();
+            }
+            else
+            {
+                options.ResolveProxy((IJsonModel<Node>)parent.Child).Write(writer, options);
+            }
+
+            writer.WriteString("name", parent.Name);
+            writer.WriteEndObject();
+        }
+        #endregion
+
+        public override Node Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        {
+            throw new NotImplementedException();
+        }
+    }
+
+    internal class OutputModel : IJsonModel<OutputModel>
     {
         OutputModel IJsonModel<OutputModel>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
@@ -148,7 +388,7 @@ internal class ModelReaderWriterSamples
         }
     }
 
-    private class InputModel : IJsonModel<InputModel>
+    internal class InputModel : IJsonModel<InputModel>
     {
         void IJsonModel<InputModel>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {

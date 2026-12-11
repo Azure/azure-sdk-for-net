@@ -274,9 +274,13 @@ namespace System.ClientModel.Primitives
         public System.ClientModel.Primitives.PipelinePolicy? RetryPolicy { get { throw null; } set { } }
         public System.ClientModel.Primitives.PipelineTransport? Transport { get { throw null; } set { } }
         public void AddPolicy(System.ClientModel.Primitives.PipelinePolicy policy, System.ClientModel.Primitives.PipelinePosition position) { }
+        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("SCME0007")]
+        public void AddProxy<T>(System.ClientModel.Primitives.PersistableModelProxy<T> proxy) { }
         protected void AssertNotFrozen() { }
         public virtual System.ClientModel.Primitives.ClientPipelineOptions Clone() { throw null; }
         public virtual void Freeze() { }
+        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("SCME0007")]
+        public bool TryCreateModelReaderWriterOptions(string format, [System.Diagnostics.CodeAnalysis.NotNullWhenAttribute(true)] out System.ClientModel.Primitives.ModelReaderWriterOptions? options) { throw null; }
     }
     public partial class ClientRetryPolicy : System.ClientModel.Primitives.PipelinePolicy
     {
@@ -563,7 +567,15 @@ namespace System.ClientModel.Primitives
         public ModelReaderWriterOptions(string format) { }
         public string Format { get { throw null; } }
         public static System.ClientModel.Primitives.ModelReaderWriterOptions Json { get { throw null; } }
+        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("SCME0007")]
+        public object? ProxiedModel { get { throw null; } }
         public static System.ClientModel.Primitives.ModelReaderWriterOptions Xml { get { throw null; } }
+        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("SCME0007")]
+        public void AddProxy<T>(System.ClientModel.Primitives.PersistableModelProxy<T> proxy) { }
+        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("SCME0007")]
+        public System.ClientModel.Primitives.IJsonModel<T> ResolveProxy<T>(System.ClientModel.Primitives.IJsonModel<T> model) { throw null; }
+        [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("SCME0007")]
+        public System.ClientModel.Primitives.IPersistableModel<T> ResolveProxy<T>(System.ClientModel.Primitives.IPersistableModel<T> model) { throw null; }
     }
     public abstract partial class ModelReaderWriterTypeBuilder
     {
@@ -594,6 +606,19 @@ namespace System.ClientModel.Primitives
         public PersistableModelProxyAttribute([System.Diagnostics.CodeAnalysis.DynamicallyAccessedMembersAttribute(System.Diagnostics.CodeAnalysis.DynamicallyAccessedMemberTypes.NonPublicConstructors | System.Diagnostics.CodeAnalysis.DynamicallyAccessedMemberTypes.PublicConstructors)] System.Type proxyType) { }
         [System.Diagnostics.CodeAnalysis.DynamicallyAccessedMembersAttribute(System.Diagnostics.CodeAnalysis.DynamicallyAccessedMemberTypes.NonPublicConstructors | System.Diagnostics.CodeAnalysis.DynamicallyAccessedMemberTypes.PublicConstructors)]
         public System.Type ProxyType { get { throw null; } }
+    }
+    [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("SCME0007")]
+    public abstract partial class PersistableModelProxy<T> : System.ClientModel.Primitives.IJsonModel<T>, System.ClientModel.Primitives.IPersistableModel<T>
+    {
+        protected PersistableModelProxy() { }
+        public virtual bool CanHandle(System.ReadOnlyMemory<byte> data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        public virtual bool CanHandle(System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        public virtual bool CanHandle(T model, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        public virtual T Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        public abstract T Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options);
+        public virtual string GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        public virtual System.BinaryData Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        public abstract void Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options);
     }
     public partial class PipelineMessage : System.IDisposable
     {

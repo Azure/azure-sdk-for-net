@@ -92,7 +92,8 @@ public class JsonModelConverter : JsonConverter<IJsonModel<object>>
         {
             throw new InvalidOperationException($"Either {typeToConvert.ToFriendlyName()} or the PersistableModelProxyAttribute defined needs to implement IJsonModel.");
         }
-        var result = iJsonModel.Create(ref reader, _options);
+
+        var result = _options.ReadWithProxies(typeToConvert, iJsonModel, ref reader);
         return (IJsonModel<object>?)result;
     }
 
@@ -101,6 +102,8 @@ public class JsonModelConverter : JsonConverter<IJsonModel<object>>
     public override void Write(Utf8JsonWriter writer, IJsonModel<object> value, JsonSerializerOptions options)
 #pragma warning restore AZC0014 // Avoid using banned types in public API
     {
-        value.Write(writer, _options);
+#pragma warning disable SCME0007 // Type is for evaluation purposes only and is subject to change or removal in future updates.
+        _options.ResolveProxy(value).Write(writer, _options);
+#pragma warning restore SCME0007 // Type is for evaluation purposes only and is subject to change or removal in future updates.
     }
 }
