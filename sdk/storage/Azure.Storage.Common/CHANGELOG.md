@@ -354,4 +354,4 @@ excellent developer experience.  It was created following the Azure SDK Design
 Guidelines for .NET at https://azuresdkspecs.z5.web.core.windows.net/DotNetSpec.html.
 
 For more information, please visit: https://aka.ms/azure-sdk-preview1-net.
-- Fixed CRC64 structured message encoding for content lengths above 16 MiB that are just above a multiple of the segment content length, which previously computed an incorrect
+- Fixed CRC64 structured message encoding for content lengths above 16 MiB that are just above a multiple of the segment content length, which previously computed an incorrec
