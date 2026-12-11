@@ -9,32 +9,32 @@ using Azure.AI.Projects;
 
 namespace Azure.Core
 {
-    /// <summary> Paged collection of DatasetVersion items. </summary>
-    internal partial class PagedDatasetVersion
+    /// <summary> Paged collection of Index items. </summary>
+    internal partial class PagedAIProjectIndex
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PagedDatasetVersion"/>. </summary>
-        /// <param name="value"> The DatasetVersion items on this page. </param>
-        internal PagedDatasetVersion(IEnumerable<AIProjectDataset> value)
+        /// <summary> Initializes a new instance of <see cref="PagedAIProjectIndex"/>. </summary>
+        /// <param name="value"> The Index items on this page. </param>
+        internal PagedAIProjectIndex(IEnumerable<AIProjectIndex> value)
         {
             Value = value.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="PagedDatasetVersion"/>. </summary>
-        /// <param name="value"> The DatasetVersion items on this page. </param>
+        /// <summary> Initializes a new instance of <see cref="PagedAIProjectIndex"/>. </summary>
+        /// <param name="value"> The Index items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PagedDatasetVersion(IList<AIProjectDataset> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PagedAIProjectIndex(IList<AIProjectIndex> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> The DatasetVersion items on this page. </summary>
-        public IList<AIProjectDataset> Value { get; }
+        /// <summary> The Index items on this page. </summary>
+        public IList<AIProjectIndex> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         public Uri NextLink { get; }

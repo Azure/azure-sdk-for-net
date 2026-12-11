@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Azure.AI.Projects.Evaluation;
+using Azure.Core;
 
 namespace Azure.AI.Projects
 {
@@ -46,7 +47,7 @@ namespace Azure.AI.Projects
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextPageUri = ((PagedSchedule)result).NextLink;
+                    nextPageUri = ((PagedProjectsSchedule)result).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -60,7 +61,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedSchedule)page).NextLink;
+                Uri nextPage = ((PagedProjectsSchedule)page).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -120,7 +121,7 @@ namespace Azure.AI.Projects
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextPageUri = ((PagedSchedule)result).NextLink;
+                    nextPageUri = ((PagedProjectsSchedule)result).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -134,7 +135,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedSchedule)page).NextLink;
+                Uri nextPage = ((PagedProjectsSchedule)page).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -195,7 +196,7 @@ namespace Azure.AI.Projects
                     ClientResult result = GetNextResponse(message);
                     yield return result;
 
-                    nextPageUri = ((PagedSchedule)result).NextLink;
+                    nextPageUri = ((PagedProjectsSchedule)result).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -209,7 +210,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedSchedule)page).NextLink;
+                Uri nextPage = ((PagedProjectsSchedule)page).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -225,7 +226,7 @@ namespace Azure.AI.Projects
             /// <returns> The values from the specified page. </returns>
             protected override IEnumerable<ProjectsSchedule> GetValuesFromPage(ClientResult page)
             {
-                return ((PagedSchedule)page).Value;
+                return ((PagedProjectsSchedule)page).Value;
             }
 
             /// <summary> Sends the request in the pipeline message and returns the response. </summary>
@@ -278,7 +279,7 @@ namespace Azure.AI.Projects
                     ClientResult result = await GetNextResponseAsync(message).ConfigureAwait(false);
                     yield return result;
 
-                    nextPageUri = ((PagedSchedule)result).NextLink;
+                    nextPageUri = ((PagedProjectsSchedule)result).NextLink;
                     if (nextPageUri == null)
                     {
                         yield break;
@@ -292,7 +293,7 @@ namespace Azure.AI.Projects
             /// <returns> The continuation token for the specified page. </returns>
             public override ContinuationToken GetContinuationToken(ClientResult page)
             {
-                Uri nextPage = ((PagedSchedule)page).NextLink;
+                Uri nextPage = ((PagedProjectsSchedule)page).NextLink;
                 if (nextPage != null)
                 {
                     return ContinuationToken.FromBytes(BinaryData.FromString(nextPage.IsAbsoluteUri ? nextPage.AbsoluteUri : nextPage.OriginalString));
@@ -308,7 +309,7 @@ namespace Azure.AI.Projects
             /// <returns> The values from the specified page. </returns>
             protected override async IAsyncEnumerable<ProjectsSchedule> GetValuesFromPageAsync(ClientResult page)
             {
-                foreach (ProjectsSchedule item in ((PagedSchedule)page).Value)
+                foreach (ProjectsSchedule item in ((PagedProjectsSchedule)page).Value)
                 {
                     yield return item;
                     await Task.Yield();

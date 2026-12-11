@@ -7,68 +7,70 @@ using System.ClientModel;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
+using Azure.AI.Projects;
+using Azure.AI.Projects.Evaluation;
 
-namespace Azure.AI.Projects
+namespace Azure.Core
 {
-    /// <summary> Paged collection of Deployment items. </summary>
-    internal partial class PagedDeployment : IJsonModel<PagedDeployment>
+    /// <summary> Paged collection of Insight items. </summary>
+    internal partial class PagedProjectsInsight : IJsonModel<PagedProjectsInsight>
     {
-        /// <summary> Initializes a new instance of <see cref="PagedDeployment"/> for deserialization. </summary>
-        internal PagedDeployment()
+        /// <summary> Initializes a new instance of <see cref="PagedProjectsInsight"/> for deserialization. </summary>
+        internal PagedProjectsInsight()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual PagedDeployment PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual PagedProjectsInsight PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedDeployment>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedProjectsInsight>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializePagedDeployment(document.RootElement, options);
+                        return DeserializePagedProjectsInsight(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(PagedDeployment)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PagedProjectsInsight)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedDeployment>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedProjectsInsight>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureAIProjectsContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(PagedDeployment)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PagedProjectsInsight)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<PagedDeployment>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<PagedProjectsInsight>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PagedDeployment IPersistableModel<PagedDeployment>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        PagedProjectsInsight IPersistableModel<PagedProjectsInsight>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<PagedDeployment>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<PagedProjectsInsight>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="PagedDeployment"/> from. </param>
-        public static explicit operator PagedDeployment(ClientResult result)
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="PagedProjectsInsight"/> from. </param>
+        public static explicit operator PagedProjectsInsight(ClientResult result)
         {
             PipelineResponse response = result.GetRawResponse();
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializePagedDeployment(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeserializePagedProjectsInsight(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<PagedDeployment>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<PagedProjectsInsight>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -79,14 +81,14 @@ namespace Azure.AI.Projects
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedDeployment>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedProjectsInsight>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(PagedDeployment)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(PagedProjectsInsight)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (AIProjectDeployment item in Value)
+            foreach (ProjectsInsight item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -115,41 +117,40 @@ namespace Azure.AI.Projects
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PagedDeployment IJsonModel<PagedDeployment>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        PagedProjectsInsight IJsonModel<PagedProjectsInsight>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual PagedDeployment JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual PagedProjectsInsight JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedDeployment>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedProjectsInsight>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(PagedDeployment)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(PagedProjectsInsight)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializePagedDeployment(document.RootElement, options);
+            return DeserializePagedProjectsInsight(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static PagedDeployment DeserializePagedDeployment(JsonElement element, ModelReaderWriterOptions options)
+        internal static PagedProjectsInsight DeserializePagedProjectsInsight(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
-            IList<AIProjectDeployment> value = default;
+            IList<ProjectsInsight> value = default;
             Uri nextLink = default;
-            string clientRequestId = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<AIProjectDeployment> array = new List<AIProjectDeployment>();
+                    List<ProjectsInsight> array = new List<ProjectsInsight>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AIProjectDeployment.DeserializeAIProjectDeployment(item, options));
+                        array.Add(ProjectsInsight.DeserializeProjectsInsight(item, options));
                     }
                     value = array;
                     continue;
@@ -168,7 +169,7 @@ namespace Azure.AI.Projects
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new PagedDeployment(value ?? new ChangeTrackingList<AIProjectDeployment>(), nextLink, clientRequestId, additionalBinaryDataProperties);
+            return new PagedProjectsInsight(value ?? new ChangeTrackingList<ProjectsInsight>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

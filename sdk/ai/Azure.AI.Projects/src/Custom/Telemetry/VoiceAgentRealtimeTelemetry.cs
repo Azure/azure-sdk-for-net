@@ -989,40 +989,40 @@ internal sealed class VoiceAgentRealtimeTelemetry
             HashSet<string> observedCalls = new();
             if (hasOutput)
             {
-            foreach (JsonElement item in response.GetProperty("output").EnumerateArray())
-            {
-                if (messageCount == 32)
+                foreach (JsonElement item in response.GetProperty("output").EnumerateArray())
                 {
-                    break;
-                }
-                if (String(item, "type") == "function_call")
-                {
-                    string callId = Identifier(item, "call_id");
-                    ToolCall observed = null;
-                    if (callId != null)
+                    if (messageCount == 32)
                     {
-                        observedCalls.Add(callId);
-                        state.ToolCalls?.TryGetValue(callId, out observed);
+                        break;
                     }
-                    WriteMessage(writer, "assistant", "tool_call", null, callId,
-                        _captureContent ? Limit(String(item, "name")) ?? observed?.Name : null,
-                        _captureContent ? Limit(String(item, "arguments")) ?? observed?.Arguments : null);
-                    messageCount++;
-                }
-                if (item.ValueKind == JsonValueKind.Object && item.TryGetProperty("content", out JsonElement content) && content.ValueKind == JsonValueKind.Array)
-                {
-                    foreach (JsonElement part in content.EnumerateArray())
+                    if (String(item, "type") == "function_call")
                     {
-                        string type = String(part, "type");
-                        if (type is "text" or "output_text" or "audio" or "output_audio" && messageCount < 32)
+                        string callId = Identifier(item, "call_id");
+                        ToolCall observed = null;
+                        if (callId != null)
                         {
-                            string text = _captureContent ? String(part, "text") ?? String(part, "transcript") : null;
-                            WriteMessage(writer, "assistant", type is "audio" or "output_audio" ? "audio" : "text", text);
-                            messageCount++;
+                            observedCalls.Add(callId);
+                            state.ToolCalls?.TryGetValue(callId, out observed);
+                        }
+                        WriteMessage(writer, "assistant", "tool_call", null, callId,
+                            _captureContent ? Limit(String(item, "name")) ?? observed?.Name : null,
+                            _captureContent ? Limit(String(item, "arguments")) ?? observed?.Arguments : null);
+                        messageCount++;
+                    }
+                    if (item.ValueKind == JsonValueKind.Object && item.TryGetProperty("content", out JsonElement content) && content.ValueKind == JsonValueKind.Array)
+                    {
+                        foreach (JsonElement part in content.EnumerateArray())
+                        {
+                            string type = String(part, "type");
+                            if (type is "text" or "output_text" or "audio" or "output_audio" && messageCount < 32)
+                            {
+                                string text = _captureContent ? String(part, "text") ?? String(part, "transcript") : null;
+                                WriteMessage(writer, "assistant", type is "audio" or "output_audio" ? "audio" : "text", text);
+                                messageCount++;
+                            }
                         }
                     }
                 }
-            }
             }
             if (state.ToolCalls != null)
             {
