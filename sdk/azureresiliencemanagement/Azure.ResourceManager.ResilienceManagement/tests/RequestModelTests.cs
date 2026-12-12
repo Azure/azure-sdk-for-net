@@ -275,7 +275,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Tests
 
             Assert.That(transport.SingleRequest.Method, Is.EqualTo(RequestMethod.Patch));
             Assert.That(requestBody, Is.EqualTo("{\"properties\":{\"recoveryPointPolicy\":{\"type\":\"Latest\",\"backupType\":[\"Snapshot\"]}}}"));
-            TestContext.WriteLine($"PATCH_WIRE={requestBody}");
         }
 
         [Test]
