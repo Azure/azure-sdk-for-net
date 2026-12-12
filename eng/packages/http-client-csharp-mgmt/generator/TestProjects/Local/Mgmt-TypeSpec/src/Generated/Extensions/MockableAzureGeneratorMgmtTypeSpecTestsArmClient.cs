@@ -1098,7 +1098,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ScheduledActionResourcesAsyncCollectionResultOfT(ScheduledActionExtensionRestClient, scope.ToString(), context, "MockableAzureGeneratorMgmtTypeSpecTestsArmClient.GetByVms");
+            return new ScheduledActionExtension.GetByVmsAsyncCollectionResultOfT(ScheduledActionExtensionRestClient, scope.ToString(), context, "MockableAzureGeneratorMgmtTypeSpecTestsArmClient.GetByVms");
         }
 
         /// <summary>
@@ -1130,7 +1130,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ScheduledActionResourcesCollectionResultOfT(ScheduledActionExtensionRestClient, scope.ToString(), context, "MockableAzureGeneratorMgmtTypeSpecTestsArmClient.GetByVms");
+            return new ScheduledActionExtension.GetByVmsCollectionResultOfT(ScheduledActionExtensionRestClient, scope.ToString(), context, "MockableAzureGeneratorMgmtTypeSpecTestsArmClient.GetByVms");
         }
     }
 }

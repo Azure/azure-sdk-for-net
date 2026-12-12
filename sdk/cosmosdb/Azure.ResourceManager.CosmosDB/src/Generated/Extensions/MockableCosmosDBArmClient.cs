@@ -5,6 +5,7 @@
 
 #nullable disable
 
+using System;
 using Azure.Core;
 using Azure.ResourceManager;
 using Azure.ResourceManager.CosmosDB;
@@ -34,22 +35,6 @@ namespace Azure.ResourceManager.CosmosDB.Mocking
             return new CosmosDBAccountResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="CosmosDBCopyJobResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="CosmosDBCopyJobResource"/> object. </returns>
-        public virtual CosmosDBCopyJobResource GetCosmosDBCopyJobResource(ResourceIdentifier id)
-        {
-            return new CosmosDBCopyJobResource(Client, id);
-        }
-
-        /// <summary> Gets an object representing a <see cref="CosmosDBGraphResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="CosmosDBGraphResource"/> object. </returns>
-        public virtual CosmosDBGraphResource GetCosmosDBGraphResource(ResourceIdentifier id)
-        {
-            return new CosmosDBGraphResource(Client, id);
-        }
-
         /// <summary> Gets an object representing a <see cref="CosmosDBSqlDatabaseResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <returns> Returns a <see cref="CosmosDBSqlDatabaseResource"/> object. </returns>
@@ -60,17 +45,31 @@ namespace Azure.ResourceManager.CosmosDB.Mocking
 
         /// <summary> Gets an object representing a <see cref="CosmosDBSqlDatabaseThroughputSettingResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="CosmosDBSqlDatabaseThroughputSettingResource"/> object. </returns>
         public virtual CosmosDBSqlDatabaseThroughputSettingResource GetCosmosDBSqlDatabaseThroughputSettingResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == CosmosDBSqlDatabaseThroughputSettingResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new CosmosDBSqlDatabaseThroughputSettingResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="CosmosDBSqlContainerThroughputSettingResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="CosmosDBSqlContainerThroughputSettingResource"/> object. </returns>
         public virtual CosmosDBSqlContainerThroughputSettingResource GetCosmosDBSqlContainerThroughputSettingResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == CosmosDBSqlContainerThroughputSettingResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new CosmosDBSqlContainerThroughputSettingResource(Client, id);
         }
 
@@ -132,17 +131,31 @@ namespace Azure.ResourceManager.CosmosDB.Mocking
 
         /// <summary> Gets an object representing a <see cref="MongoDBDatabaseThroughputSettingResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="MongoDBDatabaseThroughputSettingResource"/> object. </returns>
         public virtual MongoDBDatabaseThroughputSettingResource GetMongoDBDatabaseThroughputSettingResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == MongoDBDatabaseThroughputSettingResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new MongoDBDatabaseThroughputSettingResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="MongoDBCollectionThroughputSettingResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="MongoDBCollectionThroughputSettingResource"/> object. </returns>
         public virtual MongoDBCollectionThroughputSettingResource GetMongoDBCollectionThroughputSettingResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == MongoDBCollectionThroughputSettingResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new MongoDBCollectionThroughputSettingResource(Client, id);
         }
 
@@ -180,9 +193,16 @@ namespace Azure.ResourceManager.CosmosDB.Mocking
 
         /// <summary> Gets an object representing a <see cref="CosmosTableThroughputSettingResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="CosmosTableThroughputSettingResource"/> object. </returns>
         public virtual CosmosTableThroughputSettingResource GetCosmosTableThroughputSettingResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == CosmosTableThroughputSettingResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new CosmosTableThroughputSettingResource(Client, id);
         }
 
@@ -212,26 +232,32 @@ namespace Azure.ResourceManager.CosmosDB.Mocking
 
         /// <summary> Gets an object representing a <see cref="CassandraKeyspaceThroughputSettingResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="CassandraKeyspaceThroughputSettingResource"/> object. </returns>
         public virtual CassandraKeyspaceThroughputSettingResource GetCassandraKeyspaceThroughputSettingResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == CassandraKeyspaceThroughputSettingResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new CassandraKeyspaceThroughputSettingResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="CassandraTableThroughputSettingResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="CassandraTableThroughputSettingResource"/> object. </returns>
         public virtual CassandraTableThroughputSettingResource GetCassandraTableThroughputSettingResource(ResourceIdentifier id)
         {
-            return new CassandraTableThroughputSettingResource(Client, id);
-        }
+            Argument.AssertNotNull(id, nameof(id));
 
-        /// <summary> Gets an object representing a <see cref="CassandraViewThroughputSettingResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="CassandraViewThroughputSettingResource"/> object. </returns>
-        public virtual CassandraViewThroughputSettingResource GetCassandraViewThroughputSettingResource(ResourceIdentifier id)
-        {
-            return new CassandraViewThroughputSettingResource(Client, id);
+            if (id.ResourceType == CassandraTableThroughputSettingResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
+            return new CassandraTableThroughputSettingResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="CassandraKeyspaceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -248,14 +274,6 @@ namespace Azure.ResourceManager.CosmosDB.Mocking
         public virtual CassandraTableResource GetCassandraTableResource(ResourceIdentifier id)
         {
             return new CassandraTableResource(Client, id);
-        }
-
-        /// <summary> Gets an object representing a <see cref="CassandraViewResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="CassandraViewResource"/> object. </returns>
-        public virtual CassandraViewResource GetCassandraViewResource(ResourceIdentifier id)
-        {
-            return new CassandraViewResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="CassandraRoleDefinitionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -276,17 +294,31 @@ namespace Azure.ResourceManager.CosmosDB.Mocking
 
         /// <summary> Gets an object representing a <see cref="GremlinDatabaseThroughputSettingResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="GremlinDatabaseThroughputSettingResource"/> object. </returns>
         public virtual GremlinDatabaseThroughputSettingResource GetGremlinDatabaseThroughputSettingResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == GremlinDatabaseThroughputSettingResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new GremlinDatabaseThroughputSettingResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="GremlinGraphThroughputSettingResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="GremlinGraphThroughputSettingResource"/> object. </returns>
         public virtual GremlinGraphThroughputSettingResource GetGremlinGraphThroughputSettingResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == GremlinGraphThroughputSettingResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new GremlinGraphThroughputSettingResource(Client, id);
         }
 
@@ -322,30 +354,6 @@ namespace Azure.ResourceManager.CosmosDB.Mocking
             return new GremlinRoleAssignmentResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DataTransferJobResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DataTransferJobResource"/> object. </returns>
-        public virtual DataTransferJobResource GetDataTransferJobResource(ResourceIdentifier id)
-        {
-            return new DataTransferJobResource(Client, id);
-        }
-
-        /// <summary> Gets an object representing a <see cref="GarnetClusterResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="GarnetClusterResource"/> object. </returns>
-        public virtual GarnetClusterResource GetGarnetClusterResource(ResourceIdentifier id)
-        {
-            return new GarnetClusterResource(Client, id);
-        }
-
-        /// <summary> Gets an object representing a <see cref="NetworkSecurityPerimeterConfigurationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="NetworkSecurityPerimeterConfigurationResource"/> object. </returns>
-        public virtual NetworkSecurityPerimeterConfigurationResource GetNetworkSecurityPerimeterConfigurationResource(ResourceIdentifier id)
-        {
-            return new NetworkSecurityPerimeterConfigurationResource(Client, id);
-        }
-
         /// <summary> Gets an object representing a <see cref="NotebookWorkspaceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <returns> Returns a <see cref="NotebookWorkspaceResource"/> object. </returns>
@@ -368,38 +376,6 @@ namespace Azure.ResourceManager.CosmosDB.Mocking
         public virtual CosmosDBPrivateLinkResource GetCosmosDBPrivateLinkResource(ResourceIdentifier id)
         {
             return new CosmosDBPrivateLinkResource(Client, id);
-        }
-
-        /// <summary> Gets an object representing a <see cref="SoftDeletedDatabaseAccountGetResultResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="SoftDeletedDatabaseAccountGetResultResource"/> object. </returns>
-        public virtual SoftDeletedDatabaseAccountGetResultResource GetSoftDeletedDatabaseAccountGetResultResource(ResourceIdentifier id)
-        {
-            return new SoftDeletedDatabaseAccountGetResultResource(Client, id);
-        }
-
-        /// <summary> Gets an object representing a <see cref="SoftDeletedSqlDatabaseGetResultResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="SoftDeletedSqlDatabaseGetResultResource"/> object. </returns>
-        public virtual SoftDeletedSqlDatabaseGetResultResource GetSoftDeletedSqlDatabaseGetResultResource(ResourceIdentifier id)
-        {
-            return new SoftDeletedSqlDatabaseGetResultResource(Client, id);
-        }
-
-        /// <summary> Gets an object representing a <see cref="SoftDeletedSqlContainerGetResultResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="SoftDeletedSqlContainerGetResultResource"/> object. </returns>
-        public virtual SoftDeletedSqlContainerGetResultResource GetSoftDeletedSqlContainerGetResultResource(ResourceIdentifier id)
-        {
-            return new SoftDeletedSqlContainerGetResultResource(Client, id);
-        }
-
-        /// <summary> Gets an object representing a <see cref="ChaosFaultResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="ChaosFaultResource"/> object. </returns>
-        public virtual ChaosFaultResource GetChaosFaultResource(ResourceIdentifier id)
-        {
-            return new ChaosFaultResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="CosmosDBLocationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -442,22 +418,6 @@ namespace Azure.ResourceManager.CosmosDB.Mocking
             return new CosmosDBServiceResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="CosmosDBThroughputPoolResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="CosmosDBThroughputPoolResource"/> object. </returns>
-        public virtual CosmosDBThroughputPoolResource GetCosmosDBThroughputPoolResource(ResourceIdentifier id)
-        {
-            return new CosmosDBThroughputPoolResource(Client, id);
-        }
-
-        /// <summary> Gets an object representing a <see cref="CosmosDBThroughputPoolAccountResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="CosmosDBThroughputPoolAccountResource"/> object. </returns>
-        public virtual CosmosDBThroughputPoolAccountResource GetCosmosDBThroughputPoolAccountResource(ResourceIdentifier id)
-        {
-            return new CosmosDBThroughputPoolAccountResource(Client, id);
-        }
-
         /// <summary> Gets an object representing a <see cref="MongoMIRoleDefinitionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <returns> Returns a <see cref="MongoMIRoleDefinitionResource"/> object. </returns>
@@ -480,14 +440,6 @@ namespace Azure.ResourceManager.CosmosDB.Mocking
         public virtual CosmosDBFleetResource GetCosmosDBFleetResource(ResourceIdentifier id)
         {
             return new CosmosDBFleetResource(Client, id);
-        }
-
-        /// <summary> Gets an object representing a <see cref="FleetAnalyticsResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="FleetAnalyticsResource"/> object. </returns>
-        public virtual FleetAnalyticsResource GetFleetAnalyticsResource(ResourceIdentifier id)
-        {
-            return new FleetAnalyticsResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="CosmosDBFleetspaceResource"/> along with the instance operations that can be performed on it but with no data. </summary>

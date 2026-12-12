@@ -300,7 +300,7 @@ namespace Azure.ResourceManager.ResourceConnector
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ResourceConnectorApplianceData, ResourceConnectorApplianceResource>(new ResourceConnectorApplianceDataAsyncCollectionResultOfT(_appliancesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "ResourceConnectorApplianceCollection.GetAll"), data => new ResourceConnectorApplianceResource(Client, data));
+            return new AsyncPageableWrapper<ResourceConnectorApplianceData, ResourceConnectorApplianceResource>(new Appliances.GetByResourceGroupAsyncCollectionResultOfT(_appliancesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "ResourceConnectorApplianceCollection.GetAll"), data => new ResourceConnectorApplianceResource(Client, data));
         }
 
         /// <summary>
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.ResourceConnector
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ResourceConnectorApplianceData, ResourceConnectorApplianceResource>(new ResourceConnectorApplianceDataCollectionResultOfT(_appliancesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "ResourceConnectorApplianceCollection.GetAll"), data => new ResourceConnectorApplianceResource(Client, data));
+            return new PageableWrapper<ResourceConnectorApplianceData, ResourceConnectorApplianceResource>(new Appliances.GetByResourceGroupCollectionResultOfT(_appliancesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "ResourceConnectorApplianceCollection.GetAll"), data => new ResourceConnectorApplianceResource(Client, data));
         }
 
         /// <summary>

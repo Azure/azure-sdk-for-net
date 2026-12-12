@@ -237,6 +237,15 @@ namespace Azure.ResourceManager.NetApp.Models
             return new RansomwareProtectionSettings(desiredRansomwareProtectionState, actualRansomwareProtectionState, default);
         }
 
+        /// <summary> Async Directory Delete configuration for the volume. </summary>
+        /// <param name="status"> Specifies whether Async Directory Delete is enabled for the volume. </param>
+        /// <param name="trashBinName"> The name of the Trash bin folder for deleted files. Max length of 255. Must contain at least one alphanumeric character (A-Z, a-z, 0-9) and may include dots (.), underscores (_), and hyphens (-). </param>
+        /// <returns> A new <see cref="Models.AsyncDirectoryDelete"/> instance for mocking. </returns>
+        public static AsyncDirectoryDelete AsyncDirectoryDelete(AsyncDirectoryDeleteStatus? status = default, string trashBinName = default)
+        {
+            return new AsyncDirectoryDelete(status, trashBinName, default);
+        }
+
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
@@ -271,7 +280,11 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="serviceLevel"> The service level of the file system. </param>
-        /// <param name="usageThreshold"> Maximum storage quota allowed for a file system in bytes. This is a soft quota used for alerting only. For regular volumes, valid values are in the range 50GiB to 100TiB. For large volumes, valid values are in the range 100TiB to 500TiB, and on an exceptional basis, from to 2400GiB to 2400TiB. Values expressed in bytes as multiples of 1 GiB. </param>
+        /// <param name="usageThreshold">
+        /// Maximum storage quota allowed for a file system in bytes. This is a soft quota used for alerting only. For regular volumes, valid values are in the range 50GiB to 100TiB.
+        /// For large volumes, valid values are in the range 100TiB to 500TiB, and on an exceptional basis, from to 2400GiB to 2400TiB.
+        /// For extra large volumes, valid values are in the range 2400GiB to 7200TiB. Values expressed in bytes as multiples of 1 GiB.
+        /// </param>
         /// <param name="protocolTypes">
         /// Specify the protocol types for the volume. Supported values are NFSv3, NFSv4.1, and CIFS. For SMB volumes, specify CIFS.
         /// The value SMB isn't supported in the protocolTypes property. Default: NFSv3
@@ -279,6 +292,7 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <param name="throughputMibps"> Maximum throughput in MiB/s that can be achieved by this volume and this will be accepted as input only for manual qosType volume. </param>
         /// <param name="dataProtection"> DataProtection type volumes include an object containing details of the replication. </param>
         /// <param name="isDefaultQuotaEnabled"> Specifies if default quota is enabled for the volume. </param>
+        /// <param name="asyncDirectoryDelete"> Async Directory Delete configuration for the volume. </param>
         /// <param name="defaultUserQuotaInKiBs"> Default user quota for volume in KiBs. If isDefaultQuotaEnabled is set, the minimum value of 4 KiBs applies . </param>
         /// <param name="defaultGroupQuotaInKiBs"> Default group quota for volume in KiBs. If isDefaultQuotaEnabled is set, the minimum value of 4 KiBs applies. </param>
         /// <param name="unixPermissions"> UNIX permissions for NFS volume accepted in octal 4 digit format. First digit selects the set user ID(4), set group ID (2) and sticky (1) attributes. Second digit selects permission for the owner of the file: read (4), write (2) and execute (1). Third selects permissions for other users in the same group. the fourth for other users not in the group. 0755 - gives read/write/execute permissions to owner and read/execute to group and other users. </param>
@@ -296,8 +310,9 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <param name="smbNonBrowsable"> Enables non-browsable property for SMB Shares. Only applicable for SMB/DualProtocol volume. </param>
         /// <param name="smbOplocks"> Enables or disables SMB opportunistic lock property for SMB Shares. Only applicable for SMB/DualProtocol volume. </param>
         /// <param name="exportRules"> Export policy rule. </param>
+        /// <param name="geoNamespaceOriginVolume"> Indicates whether this volume is designated as an origin for cache volumes. </param>
         /// <returns> A new <see cref="Models.NetAppVolumePatch"/> instance for mocking. </returns>
-        public static NetAppVolumePatch NetAppVolumePatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, NetAppFileServiceLevel? serviceLevel, long? usageThreshold, IEnumerable<string> protocolTypes, float? throughputMibps, NetAppVolumePatchDataProtection dataProtection, bool? isDefaultQuotaEnabled, long? defaultUserQuotaInKiBs, long? defaultGroupQuotaInKiBs, string unixPermissions, bool? isCoolAccessEnabled, int? coolnessPeriod, CoolAccessRetrievalPolicy? coolAccessRetrievalPolicy, CoolAccessTieringPolicy? coolAccessTieringPolicy, bool? isSnapshotDirectoryVisible, SmbAccessBasedEnumeration? smbAccessBasedEnumeration, SmbNonBrowsable? smbNonBrowsable, SmbOplocks? smbOplocks, IEnumerable<NetAppVolumeExportPolicyRule> exportRules)
+        public static NetAppVolumePatch NetAppVolumePatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, NetAppFileServiceLevel? serviceLevel, long? usageThreshold, IEnumerable<string> protocolTypes, float? throughputMibps, NetAppVolumePatchDataProtection dataProtection, bool? isDefaultQuotaEnabled, AsyncDirectoryDelete asyncDirectoryDelete, long? defaultUserQuotaInKiBs, long? defaultGroupQuotaInKiBs, string unixPermissions, bool? isCoolAccessEnabled, int? coolnessPeriod, CoolAccessRetrievalPolicy? coolAccessRetrievalPolicy, CoolAccessTieringPolicy? coolAccessTieringPolicy, bool? isSnapshotDirectoryVisible, SmbAccessBasedEnumeration? smbAccessBasedEnumeration, SmbNonBrowsable? smbNonBrowsable, SmbOplocks? smbOplocks, IEnumerable<NetAppVolumeExportPolicyRule> exportRules = default, OriginVolume? geoNamespaceOriginVolume = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -308,7 +323,7 @@ namespace Azure.ResourceManager.NetApp.Models
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                serviceLevel is null && usageThreshold is null && exportRules is null && protocolTypes is null && throughputMibps is null && dataProtection is null && isDefaultQuotaEnabled is null && defaultUserQuotaInKiBs is null && defaultGroupQuotaInKiBs is null && unixPermissions is null && isCoolAccessEnabled is null && coolnessPeriod is null && coolAccessRetrievalPolicy is null && coolAccessTieringPolicy is null && isSnapshotDirectoryVisible is null && smbAccessBasedEnumeration is null && smbNonBrowsable is null && smbOplocks is null ? default : new VolumePatchProperties(
+                serviceLevel is null && usageThreshold is null && exportRules is null && protocolTypes is null && throughputMibps is null && dataProtection is null && isDefaultQuotaEnabled is null && asyncDirectoryDelete is null && defaultUserQuotaInKiBs is null && defaultGroupQuotaInKiBs is null && unixPermissions is null && isCoolAccessEnabled is null && coolnessPeriod is null && coolAccessRetrievalPolicy is null && coolAccessTieringPolicy is null && isSnapshotDirectoryVisible is null && smbAccessBasedEnumeration is null && smbNonBrowsable is null && smbOplocks is null && geoNamespaceOriginVolume is null ? default : new VolumePatchProperties(
                     serviceLevel,
                     usageThreshold,
                     exportRules is null ? default : new VolumePatchPropertiesExportPolicy((exportRules ?? new ChangeTrackingList<NetAppVolumeExportPolicyRule>()).ToList(), default),
@@ -316,6 +331,7 @@ namespace Azure.ResourceManager.NetApp.Models
                     throughputMibps,
                     dataProtection,
                     isDefaultQuotaEnabled,
+                    asyncDirectoryDelete,
                     defaultUserQuotaInKiBs,
                     defaultGroupQuotaInKiBs,
                     unixPermissions,
@@ -327,6 +343,7 @@ namespace Azure.ResourceManager.NetApp.Models
                     smbAccessBasedEnumeration,
                     smbNonBrowsable,
                     smbOplocks,
+                    geoNamespaceOriginVolume is null ? default : new VolumePatchNamespaceProperties(geoNamespaceOriginVolume, default),
                     default),
                 default);
         }
@@ -1037,10 +1054,11 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <summary> Specifies the Azure Key Vault settings for retrieving the bucket server certificate. </summary>
         /// <param name="certificateKeyVaultUri"> The base URI of the Azure Key Vault that is used when retrieving the bucket certificate. </param>
         /// <param name="certificateName"> The name of the bucket server certificate stored in the Azure Key Vault. </param>
+        /// <param name="userAssignedIdentity"> Optional resource ID of the managed identity that has access to the Azure Key Vault (AKV) secret. If a value is provided, it is used to find a matching entry in the account's collection of user-assigned managed identities. If no match is found, an exception is thrown. If no value is provided, the system-assigned managed identity is used. </param>
         /// <returns> A new <see cref="Models.CertificateKeyVaultDetails"/> instance for mocking. </returns>
-        public static CertificateKeyVaultDetails CertificateKeyVaultDetails(Uri certificateKeyVaultUri = default, string certificateName = default)
+        public static CertificateKeyVaultDetails CertificateKeyVaultDetails(Uri certificateKeyVaultUri = default, string certificateName = default, ResourceIdentifier userAssignedIdentity = default)
         {
-            return new CertificateKeyVaultDetails(certificateKeyVaultUri, certificateName, default);
+            return new CertificateKeyVaultDetails(certificateKeyVaultUri, certificateName, userAssignedIdentity, default);
         }
 
         /// <summary> Specifies the Azure Key Vault settings for storing the bucket credentials. </summary>
@@ -1052,10 +1070,11 @@ namespace Azure.ResourceManager.NetApp.Models
         /// "secret_access_key": "&lt;REDACTED&gt;"
         /// }
         /// </param>
+        /// <param name="userAssignedIdentity"> Optional resource ID of the managed identity that has access to the Azure Key Vault (AKV) secret. If a value is provided, it is used to find a matching entry in the account's collection of user-assigned managed identities. If no match is found, an exception is thrown. If no value is provided, the system-assigned managed identity is used. </param>
         /// <returns> A new <see cref="Models.CredentialsKeyVaultDetails"/> instance for mocking. </returns>
-        public static CredentialsKeyVaultDetails CredentialsKeyVaultDetails(Uri credentialsKeyVaultUri = default, string secretName = default)
+        public static CredentialsKeyVaultDetails CredentialsKeyVaultDetails(Uri credentialsKeyVaultUri = default, string secretName = default, ResourceIdentifier userAssignedIdentity = default)
         {
-            return new CredentialsKeyVaultDetails(credentialsKeyVaultUri, secretName, default);
+            return new CredentialsKeyVaultDetails(credentialsKeyVaultUri, secretName, userAssignedIdentity, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -1292,6 +1311,376 @@ namespace Azure.ResourceManager.NetApp.Models
         public static NetAppPeeringPassphrases NetAppPeeringPassphrases(string clusterPeeringCommand = default, string clusterPeeringPassphrase = default, string vserverPeeringCommand = default, string criticalWarning = default)
         {
             return new NetAppPeeringPassphrases(clusterPeeringCommand, clusterPeeringPassphrase, vserverPeeringCommand, criticalWarning, default);
+        }
+
+        /// <summary> Active Directory Configuration resource. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="identity"> The managed service identities assigned to this resource. </param>
+        /// <returns> A new <see cref="NetApp.NetAppActiveDirectoryConfigData"/> instance for mocking. </returns>
+        public static NetAppActiveDirectoryConfigData NetAppActiveDirectoryConfigData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ActiveDirectoryConfigProperties properties, ManagedServiceIdentity identity)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new NetAppActiveDirectoryConfigData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                properties,
+                identity,
+                default);
+        }
+
+        /// <summary> External Cluster resource, representing a cluster on an external NetApp ONTAP system. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="identity"> The managed service identities assigned to this resource. </param>
+        /// <returns> A new <see cref="NetApp.NetAppExternalClusterData"/> instance for mocking. </returns>
+        public static NetAppExternalClusterData NetAppExternalClusterData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, NetAppExternalClusterProperties properties = default, ManagedServiceIdentity identity = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new NetAppExternalClusterData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                properties,
+                identity,
+                default);
+        }
+
+        /// <summary> External Cluster properties. </summary>
+        /// <param name="provisioningState"> Azure lifecycle management. </param>
+        /// <param name="interclusterLifsIPAddresses"> Intercluster LIFs, external cluster IPs for cluster peer connection. </param>
+        /// <param name="clusterPeerPassphraseKeyVault"> Key Vault authentication configuration for cluster peering passphrase. </param>
+        /// <returns> A new <see cref="Models.NetAppExternalClusterProperties"/> instance for mocking. </returns>
+        public static NetAppExternalClusterProperties NetAppExternalClusterProperties(NetAppProvisioningState? provisioningState = default, IEnumerable<IPAddress> interclusterLifsIPAddresses = default, NetAppKeyVaultClusterPeerPassphraseProperties clusterPeerPassphraseKeyVault = default)
+        {
+            interclusterLifsIPAddresses ??= new ChangeTrackingList<IPAddress>();
+
+            return new NetAppExternalClusterProperties(provisioningState, (interclusterLifsIPAddresses ?? new ChangeTrackingList<IPAddress>()).ToList(), clusterPeerPassphraseKeyVault, default);
+        }
+
+        /// <summary> Key Vault authentication properties. </summary>
+        /// <param name="keyVaultUri"> The Azure Key Vault URI where the passphrase for cluster peering handshake is stored. </param>
+        /// <param name="secretName"> The name of the secret in Azure Key Vault. Passphrase for cluster peering handshake is stored in this secret. </param>
+        /// <param name="userAssignedIdentityResourceId"> The ARM resource identifier of the user assigned identity used to authenticate with key vault. If not provided, system-assigned identity will be used. </param>
+        /// <returns> A new <see cref="Models.NetAppKeyVaultClusterPeerPassphraseProperties"/> instance for mocking. </returns>
+        public static NetAppKeyVaultClusterPeerPassphraseProperties NetAppKeyVaultClusterPeerPassphraseProperties(Uri keyVaultUri = default, string secretName = default, ResourceIdentifier userAssignedIdentityResourceId = default)
+        {
+            return new NetAppKeyVaultClusterPeerPassphraseProperties(keyVaultUri, secretName, userAssignedIdentityResourceId, default);
+        }
+
+        /// <summary> The type used for update operations of the ExternalCluster. </summary>
+        /// <param name="identity"> The managed service identities assigned to this resource. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="Models.NetAppExternalClusterPatch"/> instance for mocking. </returns>
+        public static NetAppExternalClusterPatch NetAppExternalClusterPatch(ManagedServiceIdentity identity = default, IDictionary<string, string> tags = default, NetAppExternalClusterUpdateProperties properties = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new NetAppExternalClusterPatch(identity, tags ?? new ChangeTrackingDictionary<string, string>(), properties, default);
+        }
+
+        /// <summary> The updatable properties of the ExternalCluster. </summary>
+        /// <param name="interclusterLifsIPAddresses"> Intercluster LIFs, external cluster IPs for cluster peer connection. </param>
+        /// <param name="clusterPeerPassphraseKeyVault"> Key Vault authentication configuration for cluster peering passphrase. </param>
+        /// <returns> A new <see cref="Models.NetAppExternalClusterUpdateProperties"/> instance for mocking. </returns>
+        public static NetAppExternalClusterUpdateProperties NetAppExternalClusterUpdateProperties(IEnumerable<IPAddress> interclusterLifsIPAddresses = default, NetAppKeyVaultClusterPeerPassphrasePatchProperties clusterPeerPassphraseKeyVault = default)
+        {
+            interclusterLifsIPAddresses ??= new ChangeTrackingList<IPAddress>();
+
+            return new NetAppExternalClusterUpdateProperties((interclusterLifsIPAddresses ?? new ChangeTrackingList<IPAddress>()).ToList(), clusterPeerPassphraseKeyVault, default);
+        }
+
+        /// <summary> Key Vault authentication properties for PATCH operations. </summary>
+        /// <param name="keyVaultUri"> The Azure Key Vault URI where the passphrase for cluster peering handshake is stored. </param>
+        /// <param name="secretName"> The name of the secret in Azure Key Vault. Passphrase for cluster peering handshake is stored in this secret. </param>
+        /// <param name="userAssignedIdentityResourceId"> The ARM resource identifier of the user assigned identity used to authenticate with key vault. If not provided, system-assigned identity will be used. </param>
+        /// <returns> A new <see cref="Models.NetAppKeyVaultClusterPeerPassphrasePatchProperties"/> instance for mocking. </returns>
+        public static NetAppKeyVaultClusterPeerPassphrasePatchProperties NetAppKeyVaultClusterPeerPassphrasePatchProperties(Uri keyVaultUri = default, string secretName = default, ResourceIdentifier userAssignedIdentityResourceId = default)
+        {
+            return new NetAppKeyVaultClusterPeerPassphrasePatchProperties(keyVaultUri, secretName, userAssignedIdentityResourceId, default);
+        }
+
+        /// <summary> Cluster Peer resource, represents a peer relationship between an external cluster and an Azure NetApp Files cluster. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="NetApp.NetAppClusterPeerData"/> instance for mocking. </returns>
+        public static NetAppClusterPeerData NetAppClusterPeerData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, NetAppClusterPeerProperties properties = default)
+        {
+            return new NetAppClusterPeerData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                properties,
+                default);
+        }
+
+        /// <summary> Cluster Peer properties. </summary>
+        /// <param name="provisioningState"> Azure lifecycle management. </param>
+        /// <param name="anfClusterName"> Name of the Azure NetApp Files (ANF) cluster. </param>
+        /// <param name="ontapClusterName"> Name of the external ONTAP cluster, discovered during cluster peering. </param>
+        /// <param name="ontapVersion"> The ONTAP version of the external cluster. </param>
+        /// <param name="status"> Status of the peer relationship. </param>
+        /// <param name="hybridReplicationResourceIds"> External volume replication resource IDs. </param>
+        /// <param name="externalCacheConnectionResourceIds"> External cache connection resource IDs. </param>
+        /// <param name="command"> Command to execute to create the peer relationship. </param>
+        /// <param name="networkInterfaces"> Network interfaces created that allow communications between the clusters. </param>
+        /// <param name="clusterPeerSubnetResourceId"> Cluster Peer Subnet Resource ID. </param>
+        /// <returns> A new <see cref="Models.NetAppClusterPeerProperties"/> instance for mocking. </returns>
+        public static NetAppClusterPeerProperties NetAppClusterPeerProperties(NetAppProvisioningState? provisioningState = default, string anfClusterName = default, string ontapClusterName = default, string ontapVersion = default, NetAppClusterPeerStatus? status = default, IEnumerable<ResourceIdentifier> hybridReplicationResourceIds = default, IEnumerable<ResourceIdentifier> externalCacheConnectionResourceIds = default, string command = default, IEnumerable<NetAppExternalNetworkInterface> networkInterfaces = default, ResourceIdentifier clusterPeerSubnetResourceId = default)
+        {
+            hybridReplicationResourceIds ??= new ChangeTrackingList<ResourceIdentifier>();
+            externalCacheConnectionResourceIds ??= new ChangeTrackingList<ResourceIdentifier>();
+            networkInterfaces ??= new ChangeTrackingList<NetAppExternalNetworkInterface>();
+
+            return new NetAppClusterPeerProperties(
+                provisioningState,
+                anfClusterName,
+                ontapClusterName,
+                ontapVersion,
+                status,
+                (hybridReplicationResourceIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
+                (externalCacheConnectionResourceIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
+                command,
+                (networkInterfaces ?? new ChangeTrackingList<NetAppExternalNetworkInterface>()).ToList(),
+                clusterPeerSubnetResourceId,
+                default);
+        }
+
+        /// <summary> External Resource Network Interfaces. </summary>
+        /// <param name="networkInterfaceResourceId"> Network Interface Resource ID. </param>
+        /// <param name="peerIPAddress"> Peer IP address used for peering. </param>
+        /// <returns> A new <see cref="Models.NetAppExternalNetworkInterface"/> instance for mocking. </returns>
+        public static NetAppExternalNetworkInterface NetAppExternalNetworkInterface(ResourceIdentifier networkInterfaceResourceId = default, IPAddress peerIPAddress = default)
+        {
+            return new NetAppExternalNetworkInterface(networkInterfaceResourceId, peerIPAddress, default);
+        }
+
+        /// <summary> External SVM (Storage Virtual Machine, Vserver) resource, representing an SVM on an external NetApp ONTAP system. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="NetApp.ExternalSvmData"/> instance for mocking. </returns>
+        public static ExternalSvmData ExternalSvmData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ExternalSvmProperties properties = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new ExternalSvmData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                properties,
+                default);
+        }
+
+        /// <summary> External SVM properties. </summary>
+        /// <param name="provisioningState"> Azure lifecycle management. </param>
+        /// <param name="ontapSvmName"> Name of the external ONTAP SVM (different from Azure resource name). Must be unique across the cluster. </param>
+        /// <param name="svmPeerResourceIds"> Resource IDs of associated SVM Peer relationships. </param>
+        /// <returns> A new <see cref="Models.ExternalSvmProperties"/> instance for mocking. </returns>
+        public static ExternalSvmProperties ExternalSvmProperties(NetAppProvisioningState? provisioningState = default, string ontapSvmName = default, IEnumerable<ResourceIdentifier> svmPeerResourceIds = default)
+        {
+            svmPeerResourceIds ??= new ChangeTrackingList<ResourceIdentifier>();
+
+            return new ExternalSvmProperties(provisioningState, ontapSvmName, (svmPeerResourceIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(), default);
+        }
+
+        /// <summary> The type used for updating tags in ExternalSvm resources. </summary>
+        /// <param name="tags"> Resource tags. </param>
+        /// <returns> A new <see cref="Models.ExternalSvmPatch"/> instance for mocking. </returns>
+        public static ExternalSvmPatch ExternalSvmPatch(IDictionary<string, string> tags = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new ExternalSvmPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
+        }
+
+        /// <summary> SVM Peer resource, represents a peer relationship between an external SVM and an Azure NetApp Files SVM. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="NetApp.SvmPeerData"/> instance for mocking. </returns>
+        public static SvmPeerData SvmPeerData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SvmPeerProperties properties = default)
+        {
+            return new SvmPeerData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                properties,
+                default);
+        }
+
+        /// <summary> SVM Peer properties. </summary>
+        /// <param name="provisioningState"> Azure lifecycle management. </param>
+        /// <param name="acceptCommand"> Command to accept the peer relationship. </param>
+        /// <param name="anfSvmName"> Name of the Azure Net App Files (ANF) SVM. </param>
+        /// <param name="externalSvmResourceId"> Resource ID of the external SVM. </param>
+        /// <param name="status"> Status of the peer relationship. </param>
+        /// <param name="peerTypes"> Peer types; expected values include "Replication" or "Cache". </param>
+        /// <param name="hybridReplicationResourceIds"> Resource IDs of Hybrid Replication resources associated with this SVM peer. </param>
+        /// <param name="externalCacheConnectionResourceIds"> Resource IDs of External Cache Connections associated with this SVM peer. </param>
+        /// <returns> A new <see cref="Models.SvmPeerProperties"/> instance for mocking. </returns>
+        public static SvmPeerProperties SvmPeerProperties(NetAppProvisioningState? provisioningState = default, string acceptCommand = default, string anfSvmName = default, ResourceIdentifier externalSvmResourceId = default, SvmPeerStatus? status = default, IEnumerable<SvmPeerType> peerTypes = default, IEnumerable<ResourceIdentifier> hybridReplicationResourceIds = default, IEnumerable<ResourceIdentifier> externalCacheConnectionResourceIds = default)
+        {
+            peerTypes ??= new ChangeTrackingList<SvmPeerType>();
+            hybridReplicationResourceIds ??= new ChangeTrackingList<ResourceIdentifier>();
+            externalCacheConnectionResourceIds ??= new ChangeTrackingList<ResourceIdentifier>();
+
+            return new SvmPeerProperties(
+                provisioningState,
+                acceptCommand,
+                anfSvmName,
+                externalSvmResourceId,
+                status,
+                (peerTypes ?? new ChangeTrackingList<SvmPeerType>()).ToList(),
+                (hybridReplicationResourceIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
+                (externalCacheConnectionResourceIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
+                default);
+        }
+
+        /// <summary> External Cache resource, representing a cache volume on an external ONTAP system. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="NetApp.NetAppExternalCacheData"/> instance for mocking. </returns>
+        public static NetAppExternalCacheData NetAppExternalCacheData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, NetAppExternalCacheProperties properties = default)
+        {
+            return new NetAppExternalCacheData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                properties,
+                default);
+        }
+
+        /// <summary> External Cache properties. </summary>
+        /// <param name="provisioningState"> Azure lifecycle management. </param>
+        /// <param name="externalCacheName"> Name of the cache volume on the external ONTAP system. </param>
+        /// <param name="originVolumeResourceId"> Origin volume resource ID, the ANF volume that acts as the origin for this cache. </param>
+        /// <param name="originVolumeName"> Name of the origin volume associated with this cache. </param>
+        /// <param name="originSvmName"> Name of the origin SVM (Storage Virtual Machine) associated with this cache. </param>
+        /// <param name="sizeInBytes"> Size of the cache in bytes. </param>
+        /// <param name="state"> State of the remote cache volume. </param>
+        /// <param name="createCommand"> The ONTAP CLI command to create this cache. </param>
+        /// <param name="connectionStatus"> Connection status of the external cache. </param>
+        /// <returns> A new <see cref="Models.NetAppExternalCacheProperties"/> instance for mocking. </returns>
+        public static NetAppExternalCacheProperties NetAppExternalCacheProperties(NetAppProvisioningState? provisioningState = default, string externalCacheName = default, ResourceIdentifier originVolumeResourceId = default, string originVolumeName = default, string originSvmName = default, long? sizeInBytes = default, NetAppExternalCacheState? state = default, string createCommand = default, NetAppExternalCacheConnectionStatus? connectionStatus = default)
+        {
+            return new NetAppExternalCacheProperties(
+                provisioningState,
+                externalCacheName,
+                originVolumeResourceId,
+                originVolumeName,
+                originSvmName,
+                sizeInBytes,
+                state,
+                createCommand,
+                connectionStatus,
+                default);
+        }
+
+        /// <summary> External Cache Connection resource, representing a cache connection relationship between External and Azure NetApp Files volumes. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="NetApp.NetAppExternalCacheConnectionData"/> instance for mocking. </returns>
+        public static NetAppExternalCacheConnectionData NetAppExternalCacheConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, NetAppExternalCacheConnectionProperties properties = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new NetAppExternalCacheConnectionData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                properties,
+                default);
+        }
+
+        /// <summary> External Cache Connection properties. </summary>
+        /// <param name="provisioningState"> Current status of the operation. </param>
+        /// <param name="originVolumeResourceId"> Origin volume resource ID, the ANF volume that acts as the origin for the cache connection. </param>
+        /// <param name="externalCacheName"> Name of the cache associated with this connection. </param>
+        /// <param name="externalSvmResourceId"> External SVM resource ID, the external storage virtual machine associated with this cache connection. </param>
+        /// <param name="clusterPeerSubnetResourceId"> The Azure Resource URI for a delegated subnet used for cluster peering. </param>
+        /// <param name="clusterPeerResourceId"> Resource ID of the cluster peer. </param>
+        /// <param name="svmPeerResourceId"> Resource ID of the SVM peer. </param>
+        /// <param name="setupInformation"> Setup information for the external cache connection. </param>
+        /// <returns> A new <see cref="Models.NetAppExternalCacheConnectionProperties"/> instance for mocking. </returns>
+        public static NetAppExternalCacheConnectionProperties NetAppExternalCacheConnectionProperties(NetAppProvisioningState? provisioningState = default, ResourceIdentifier originVolumeResourceId = default, string externalCacheName = default, ResourceIdentifier externalSvmResourceId = default, ResourceIdentifier clusterPeerSubnetResourceId = default, ResourceIdentifier clusterPeerResourceId = default, ResourceIdentifier svmPeerResourceId = default, NetAppExternalCacheConnectionSetupInfo setupInformation = default)
+        {
+            return new NetAppExternalCacheConnectionProperties(
+                provisioningState,
+                originVolumeResourceId,
+                externalCacheName,
+                externalSvmResourceId,
+                clusterPeerSubnetResourceId,
+                clusterPeerResourceId,
+                svmPeerResourceId,
+                setupInformation,
+                default);
+        }
+
+        /// <summary> Setup Information for External Connection Setups. </summary>
+        /// <param name="setupStatus"> Setup status indicating the current step in the setup process. </param>
+        /// <param name="statusInformation"> Additional status information. </param>
+        /// <param name="command"> Command to execute. </param>
+        /// <returns> A new <see cref="Models.NetAppExternalCacheConnectionSetupInfo"/> instance for mocking. </returns>
+        public static NetAppExternalCacheConnectionSetupInfo NetAppExternalCacheConnectionSetupInfo(NetAppExternalCacheConnectionSetupState? setupStatus = default, string statusInformation = default, string command = default)
+        {
+            return new NetAppExternalCacheConnectionSetupInfo(setupStatus, statusInformation, command, default);
+        }
+
+        /// <summary> The type used for updating tags in ExternalCacheConnection resources. </summary>
+        /// <param name="tags"> Resource tags. </param>
+        /// <returns> A new <see cref="Models.NetAppExternalCacheConnectionPatch"/> instance for mocking. </returns>
+        public static NetAppExternalCacheConnectionPatch NetAppExternalCacheConnectionPatch(IDictionary<string, string> tags = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new NetAppExternalCacheConnectionPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -1588,7 +1977,7 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="poolId"> UUID v4 used to identify the Pool. </param>
-        /// <param name="size"> Provisioned size of the pool (in bytes). Allowed values are in 1TiB chunks (value must be multiple of 1099511627776). </param>
+        /// <param name="size"> Provisioned size of the pool (in bytes). Allowed values are 512GiB (549755813888 bytes) or in 1TiB chunks (value must be multiple of 1099511627776). </param>
         /// <param name="serviceLevel"> The service level of the file system. </param>
         /// <param name="provisioningState"> Azure lifecycle management. </param>
         /// <param name="totalThroughputMibps"> Total throughput of pool in MiB/s. </param>
@@ -1632,7 +2021,7 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="size"> Provisioned size of the pool (in bytes). Allowed values are in 1TiB chunks (value must be multiple of 1099511627776). </param>
+        /// <param name="size"> Provisioned size of the pool (in bytes). Allowed values are 512GiB (549755813888 bytes) or in 1TiB chunks (value must be multiple of 1099511627776). </param>
         /// <param name="qosType"> The qos type of the pool. </param>
         /// <param name="isCoolAccessEnabled"> If enabled (true) the pool can contain cool Access enabled volumes. </param>
         /// <param name="customThroughputMibpsInt"> Maximum throughput in MiB/s that can be achieved by this pool and this will be accepted as input only for manual qosType pool with Flexible service level. </param>
@@ -1777,6 +2166,105 @@ namespace Azure.ResourceManager.NetApp.Models
             return new NetAppUsageName(value, localizedValue, default);
         }
 
+        /// <summary> Volume patch resource. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="serviceLevel"> The service level of the file system. </param>
+        /// <param name="usageThreshold">
+        /// Maximum storage quota allowed for a file system in bytes. This is a soft quota used for alerting only. For regular volumes, valid values are in the range 50GiB to 100TiB.
+        /// For large volumes, valid values are in the range 100TiB to 500TiB, and on an exceptional basis, from to 2400GiB to 2400TiB.
+        /// For extra large volumes, valid values are in the range 2400GiB to 7200TiB. Values expressed in bytes as multiples of 1 GiB.
+        /// </param>
+        /// <param name="protocolTypes">
+        /// Specify the protocol types for the volume. Supported values are NFSv3, NFSv4.1, and CIFS. For SMB volumes, specify CIFS.
+        /// The value SMB isn't supported in the protocolTypes property. Default: NFSv3
+        /// </param>
+        /// <param name="throughputMibps"> Maximum throughput in MiB/s that can be achieved by this volume and this will be accepted as input only for manual qosType volume. </param>
+        /// <param name="dataProtection"> DataProtection type volumes include an object containing details of the replication. </param>
+        /// <param name="isDefaultQuotaEnabled"> Specifies if default quota is enabled for the volume. </param>
+        /// <param name="defaultUserQuotaInKiBs"> Default user quota for volume in KiBs. If isDefaultQuotaEnabled is set, the minimum value of 4 KiBs applies . </param>
+        /// <param name="defaultGroupQuotaInKiBs"> Default group quota for volume in KiBs. If isDefaultQuotaEnabled is set, the minimum value of 4 KiBs applies. </param>
+        /// <param name="unixPermissions"> UNIX permissions for NFS volume accepted in octal 4 digit format. First digit selects the set user ID(4), set group ID (2) and sticky (1) attributes. Second digit selects permission for the owner of the file: read (4), write (2) and execute (1). Third selects permissions for other users in the same group. the fourth for other users not in the group. 0755 - gives read/write/execute permissions to owner and read/execute to group and other users. </param>
+        /// <param name="isCoolAccessEnabled"> Specifies whether Cool Access(tiering) is enabled for the volume. </param>
+        /// <param name="coolnessPeriod"> Specifies the number of days after which data that is not accessed by clients will be tiered. </param>
+        /// <param name="coolAccessRetrievalPolicy">
+        /// coolAccessRetrievalPolicy determines the data retrieval behavior from the cool tier to standard storage based on the read pattern for cool access enabled volumes. The possible values for this field are:
+        /// Default - Data will be pulled from cool tier to standard storage on random reads. This policy is the default.
+        /// OnRead - All client-driven data read is pulled from cool tier to standard storage on both sequential and random reads.
+        /// Never - No client-driven data is pulled from cool tier to standard storage.
+        /// </param>
+        /// <param name="coolAccessTieringPolicy"> coolAccessTieringPolicy determines which cold data blocks are moved to cool tier. The possible values for this field are: Auto - Moves cold user data blocks in both the Snapshot copies and the active file system to the cool tier tier. This policy is the default. SnapshotOnly - Moves user data blocks of the Volume Snapshot copies that are not associated with the active file system to the cool tier. </param>
+        /// <param name="isSnapshotDirectoryVisible"> If enabled (true) the volume will contain a read-only snapshot directory which provides access to each of the volume's snapshots. </param>
+        /// <param name="smbAccessBasedEnumeration"> Enables access-based enumeration share property for SMB Shares. Only applicable for SMB/DualProtocol volume. </param>
+        /// <param name="smbNonBrowsable"> Enables non-browsable property for SMB Shares. Only applicable for SMB/DualProtocol volume. </param>
+        /// <param name="smbOplocks"> Enables or disables SMB opportunistic lock property for SMB Shares. Only applicable for SMB/DualProtocol volume. </param>
+        /// <param name="exportRules"> Export policy rule. </param>
+        /// <returns> A new <see cref="Models.NetAppVolumePatch"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static NetAppVolumePatch NetAppVolumePatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, NetAppFileServiceLevel? serviceLevel, long? usageThreshold, IEnumerable<string> protocolTypes, float? throughputMibps, NetAppVolumePatchDataProtection dataProtection, bool? isDefaultQuotaEnabled, long? defaultUserQuotaInKiBs, long? defaultGroupQuotaInKiBs, string unixPermissions, bool? isCoolAccessEnabled, int? coolnessPeriod, CoolAccessRetrievalPolicy? coolAccessRetrievalPolicy, CoolAccessTieringPolicy? coolAccessTieringPolicy, bool? isSnapshotDirectoryVisible, SmbAccessBasedEnumeration? smbAccessBasedEnumeration, SmbNonBrowsable? smbNonBrowsable, SmbOplocks? smbOplocks, IEnumerable<NetAppVolumeExportPolicyRule> exportRules)
+        {
+            return new NetAppVolumePatch(
+                id,
+                name,
+                resourceType,
+                systemData,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                serviceLevel is null && usageThreshold is null && exportRules is null && protocolTypes is null && throughputMibps is null && dataProtection is null && isDefaultQuotaEnabled is null && defaultUserQuotaInKiBs is null && defaultGroupQuotaInKiBs is null && unixPermissions is null && isCoolAccessEnabled is null && coolnessPeriod is null && coolAccessRetrievalPolicy is null && coolAccessTieringPolicy is null && isSnapshotDirectoryVisible is null && smbAccessBasedEnumeration is null && smbNonBrowsable is null && smbOplocks is null ? default : new VolumePatchProperties(
+                    serviceLevel,
+                    usageThreshold,
+                    exportRules is null ? default : new VolumePatchPropertiesExportPolicy((exportRules ?? new ChangeTrackingList<NetAppVolumeExportPolicyRule>()).ToList(), default),
+                    (protocolTypes ?? new ChangeTrackingList<string>()).ToList(),
+                    throughputMibps,
+                    dataProtection,
+                    isDefaultQuotaEnabled,
+                    default,
+                    defaultUserQuotaInKiBs,
+                    defaultGroupQuotaInKiBs,
+                    unixPermissions,
+                    isCoolAccessEnabled,
+                    coolnessPeriod,
+                    coolAccessRetrievalPolicy,
+                    coolAccessTieringPolicy,
+                    isSnapshotDirectoryVisible,
+                    smbAccessBasedEnumeration,
+                    smbNonBrowsable,
+                    smbOplocks,
+                    default,
+                    default),
+                default);
+        }
+
+        /// <summary> Specifies the Azure Key Vault settings for retrieving the bucket server certificate. </summary>
+        /// <param name="certificateKeyVaultUri"> The base URI of the Azure Key Vault that is used when retrieving the bucket certificate. </param>
+        /// <param name="certificateName"> The name of the bucket server certificate stored in the Azure Key Vault. </param>
+        /// <returns> A new <see cref="Models.CertificateKeyVaultDetails"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CertificateKeyVaultDetails CertificateKeyVaultDetails(Uri certificateKeyVaultUri, string certificateName)
+        {
+            return new CertificateKeyVaultDetails(certificateKeyVaultUri, certificateName, default, default);
+        }
+
+        /// <summary> Specifies the Azure Key Vault settings for storing the bucket credentials. </summary>
+        /// <param name="credentialsKeyVaultUri"> The base URI of the Azure Key Vault that is used when storing the bucket credentials. </param>
+        /// <param name="secretName">
+        /// The name of the secret stored in Azure Key Vault. The associated key pair has the following structure:
+        /// {
+        /// "access_key_id": "&lt;REDACTED&gt;",
+        /// "secret_access_key": "&lt;REDACTED&gt;"
+        /// }
+        /// </param>
+        /// <returns> A new <see cref="Models.CredentialsKeyVaultDetails"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CredentialsKeyVaultDetails CredentialsKeyVaultDetails(Uri credentialsKeyVaultUri, string secretName)
+        {
+            return new CredentialsKeyVaultDetails(credentialsKeyVaultUri, secretName, default, default);
+        }
+
         /// <summary> SMB settings for the cache. </summary>
         /// <param name="smbEncryption"> Enables encryption for in-flight smb3 data. Only applicable for SMB/DualProtocol cache. </param>
         /// <param name="smbAccessBasedEnumeration"> Enables access-based enumeration share property for SMB Shares. Only applicable for SMB/DualProtocol cache. </param>
@@ -1796,7 +2284,11 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="serviceLevel"> The service level of the file system. </param>
-        /// <param name="usageThreshold"> Maximum storage quota allowed for a file system in bytes. This is a soft quota used for alerting only. For regular volumes, valid values are in the range 50GiB to 100TiB. For large volumes, valid values are in the range 100TiB to 500TiB, and on an exceptional basis, from to 2400GiB to 2400TiB. Values expressed in bytes as multiples of 1 GiB. </param>
+        /// <param name="usageThreshold">
+        /// Maximum storage quota allowed for a file system in bytes. This is a soft quota used for alerting only. For regular volumes, valid values are in the range 50GiB to 100TiB.
+        /// For large volumes, valid values are in the range 100TiB to 500TiB, and on an exceptional basis, from to 2400GiB to 2400TiB.
+        /// For extra large volumes, valid values are in the range 2400GiB to 7200TiB. Values expressed in bytes as multiples of 1 GiB.
+        /// </param>
         /// <param name="exportRules"> Export policy rule. </param>
         /// <param name="protocolTypes">
         /// Specify the protocol types for the volume. Supported values are NFSv3, NFSv4.1, and CIFS. For SMB volumes, specify CIFS.
@@ -1839,6 +2331,7 @@ namespace Azure.ResourceManager.NetApp.Models
                     throughputMibps,
                     dataProtection,
                     isDefaultQuotaEnabled,
+                    default,
                     defaultUserQuotaInKiBs,
                     defaultGroupQuotaInKiBs,
                     unixPermissions,
@@ -1849,6 +2342,7 @@ namespace Azure.ResourceManager.NetApp.Models
                     isSnapshotDirectoryVisible,
                     smbAccessBasedEnumeration,
                     smbNonBrowsable,
+                    default,
                     default,
                     default),
                 default);
@@ -1862,7 +2356,11 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="serviceLevel"> The service level of the file system. </param>
-        /// <param name="usageThreshold"> Maximum storage quota allowed for a file system in bytes. This is a soft quota used for alerting only. For regular volumes, valid values are in the range 50GiB to 100TiB. For large volumes, valid values are in the range 100TiB to 500TiB, and on an exceptional basis, from to 2400GiB to 2400TiB. Values expressed in bytes as multiples of 1 GiB. </param>
+        /// <param name="usageThreshold">
+        /// Maximum storage quota allowed for a file system in bytes. This is a soft quota used for alerting only. For regular volumes, valid values are in the range 50GiB to 100TiB.
+        /// For large volumes, valid values are in the range 100TiB to 500TiB, and on an exceptional basis, from to 2400GiB to 2400TiB.
+        /// For extra large volumes, valid values are in the range 2400GiB to 7200TiB. Values expressed in bytes as multiples of 1 GiB.
+        /// </param>
         /// <param name="exportRules"> Export policy rule. </param>
         /// <param name="protocolTypes">
         /// Specify the protocol types for the volume. Supported values are NFSv3, NFSv4.1, and CIFS. For SMB volumes, specify CIFS.
@@ -1904,6 +2402,7 @@ namespace Azure.ResourceManager.NetApp.Models
                     throughputMibps,
                     dataProtection,
                     isDefaultQuotaEnabled,
+                    default,
                     defaultUserQuotaInKiBs,
                     defaultGroupQuotaInKiBs,
                     unixPermissions,
@@ -1914,6 +2413,7 @@ namespace Azure.ResourceManager.NetApp.Models
                     isSnapshotDirectoryVisible,
                     smbAccessBasedEnumeration,
                     smbNonBrowsable,
+                    default,
                     default,
                     default),
                 default);
@@ -1948,11 +2448,11 @@ namespace Azure.ResourceManager.NetApp.Models
                 provisioningState is null && activeDirectories is null && encryption is null && disableShowmount is null && nfsV4IdDomain is null && multiAdStatus is null ? default : new AccountProperties(
                     provisioningState,
                     (activeDirectories ?? new ChangeTrackingList<NetAppAccountActiveDirectory>()).ToList(),
+                    default,
                     encryption,
                     disableShowmount,
                     nfsV4IdDomain,
                     multiAdStatus,
-                    default,
                     default,
                     default),
                 eTag,
@@ -2083,11 +2583,11 @@ namespace Azure.ResourceManager.NetApp.Models
                 provisioningState is null && activeDirectories is null && encryption is null && disableShowmount is null && nfsV4IdDomain is null && multiAdStatus is null ? default : new AccountProperties(
                     provisioningState,
                     (activeDirectories ?? new ChangeTrackingList<NetAppAccountActiveDirectory>()).ToList(),
+                    default,
                     encryption,
                     disableShowmount,
                     nfsV4IdDomain,
                     multiAdStatus,
-                    default,
                     default,
                     default),
                 etag,
@@ -2393,7 +2893,7 @@ namespace Azure.ResourceManager.NetApp.Models
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="size"> Provisioned size of the pool (in bytes). Allowed values are in 1TiB chunks (value must be multiple of 1099511627776). </param>
+        /// <param name="size"> Provisioned size of the pool (in bytes). Allowed values are 512GiB (549755813888 bytes) or in 1TiB chunks (value must be multiple of 1099511627776). </param>
         /// <param name="qosType"> The qos type of the pool. </param>
         /// <param name="isCoolAccessEnabled"> If enabled (true) the pool can contain cool Access enabled volumes. </param>
         /// <returns> A new <see cref="Models.CapacityPoolPatch"/> instance for mocking. </returns>
@@ -2438,9 +2938,9 @@ namespace Azure.ResourceManager.NetApp.Models
                 provisioningState is null && activeDirectories is null && encryption is null && disableShowmount is null ? default : new AccountProperties(
                     provisioningState,
                     (activeDirectories ?? new ChangeTrackingList<NetAppAccountActiveDirectory>()).ToList(),
+                    default,
                     encryption,
                     disableShowmount,
-                    default,
                     default,
                     default,
                     default,

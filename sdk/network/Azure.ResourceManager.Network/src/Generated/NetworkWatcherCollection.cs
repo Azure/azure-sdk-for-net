@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkWatcherData, NetworkWatcherResource>(new NetworkWatcherDataAsyncCollectionResultOfT(_networkWatchersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "NetworkWatcherCollection.GetAll"), data => new NetworkWatcherResource(Client, data));
+            return new AsyncPageableWrapper<NetworkWatcherData, NetworkWatcherResource>(new NetworkWatchers.ListAsyncCollectionResultOfT(_networkWatchersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "NetworkWatcherCollection.GetAll"), data => new NetworkWatcherResource(Client, data));
         }
 
         /// <summary>
@@ -315,7 +315,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkWatcherData, NetworkWatcherResource>(new NetworkWatcherDataCollectionResultOfT(_networkWatchersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "NetworkWatcherCollection.GetAll"), data => new NetworkWatcherResource(Client, data));
+            return new PageableWrapper<NetworkWatcherData, NetworkWatcherResource>(new NetworkWatchers.ListCollectionResultOfT(_networkWatchersRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "NetworkWatcherCollection.GetAll"), data => new NetworkWatcherResource(Client, data));
         }
 
         /// <summary>

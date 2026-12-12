@@ -6,7 +6,7 @@ For more information, see the [agentic retrieval documentation](https://learn.mi
 
 ## Required Namespaces
 
-```C# Snippet:Azure_Search_Documents_Tests_Samples_KnowledgeSourceOperations_Namespaces
+```C# Snippet:Azure_Search_Documents_Tests_Samples_Sample11_KnowledgeSource_Namespaces
 using Azure.Identity;
 using Azure.Core;
 using System.IO;
@@ -19,7 +19,7 @@ using Azure.Search.Documents.KnowledgeBases.Models;
 
 Create a knowledge source backed by a search index, with specific fields included in citation references.
 
-```C# Snippet:Azure_Search_Documents_Tests_Samples_KnowledgeSourceOperations_CreateSearchIndex
+```C# Snippet:Azure_Search_Documents_Tests_Samples_Sample11_KnowledgeSource_CreateSearchIndex
 Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
 TokenCredential credential = new DefaultAzureCredential();
 string indexName = Environment.GetEnvironmentVariable("SEARCH_INDEX");
@@ -52,7 +52,7 @@ Console.WriteLine($"Created knowledge source '{createdSource.Name}'");
 
 This live-only scenario requires a supported indexed Blob source, private connectivity from the Search service to its dependencies, an attached AI Services resource, and an embedding deployment. `NetworkAccessMode.Private` is a create-time ingestion setting. With minimal extraction and AI Services attached, the service detects language and selects an analyzer on the generated index; analyzer selection is not a query-time option. Services must define and test their unsupported-language fallback behavior separately.
 
-```C# Snippet:Azure_Search_Documents_Tests_Samples_KnowledgeSourceOperations_PrivateBlob
+```C# Snippet:Azure_Search_Documents_Tests_Samples_Sample11_KnowledgeSource_PrivateBlob
 Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
 TokenCredential credential = new DefaultAzureCredential();
 SearchIndexClient indexClient = new SearchIndexClient(endpoint, credential);
@@ -132,7 +132,7 @@ Console.WriteLine($"Service-selected analyzer: {microsoftAnalyzerField?.Analyzer
 
 Create a web knowledge source with allowed and blocked domain lists.
 
-```C# Snippet:Azure_Search_Documents_Tests_Samples_KnowledgeSourceOperations_CreateWeb
+```C# Snippet:Azure_Search_Documents_Tests_Samples_Sample11_KnowledgeSource_CreateWeb
 Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
 TokenCredential credential = new DefaultAzureCredential();
 
@@ -161,7 +161,7 @@ Console.WriteLine($"Created web knowledge source '{createdSource.Name}'");
 
 Retrieve a specific knowledge source by name.
 
-```C# Snippet:Azure_Search_Documents_Tests_Samples_KnowledgeSourceOperations_Get
+```C# Snippet:Azure_Search_Documents_Tests_Samples_Sample11_KnowledgeSource_Get
 Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
 TokenCredential credential = new DefaultAzureCredential();
 string knowledgeSourceName = Environment.GetEnvironmentVariable("KNOWLEDGE_SOURCE_NAME");
@@ -182,7 +182,7 @@ if (knowledgeSource is SearchIndexKnowledgeSource searchIndexSource)
 
 Enumerate all knowledge sources in a search service.
 
-```C# Snippet:Azure_Search_Documents_Tests_Samples_KnowledgeSourceOperations_List
+```C# Snippet:Azure_Search_Documents_Tests_Samples_Sample11_KnowledgeSource_List
 Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
 TokenCredential credential = new DefaultAzureCredential();
 
@@ -206,7 +206,7 @@ Console.WriteLine($"Listed {sourceNames.Count} unique knowledge sources.");
 
 Get an existing knowledge source, modify it, and save the changes back.
 
-```C# Snippet:Azure_Search_Documents_Tests_Samples_KnowledgeSourceOperations_Update
+```C# Snippet:Azure_Search_Documents_Tests_Samples_Sample11_KnowledgeSource_Update
 Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
 TokenCredential credential = new DefaultAzureCredential();
 string knowledgeSourceName = Environment.GetEnvironmentVariable("KNOWLEDGE_SOURCE_NAME");
@@ -227,7 +227,7 @@ Console.WriteLine($"Updated knowledge source '{updatedSource.Name}': {updatedSou
 
 Delete a knowledge source by name.
 
-```C# Snippet:Azure_Search_Documents_Tests_Samples_KnowledgeSourceOperations_Delete
+```C# Snippet:Azure_Search_Documents_Tests_Samples_Sample11_KnowledgeSource_Delete
 Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
 TokenCredential credential = new DefaultAzureCredential();
 string knowledgeSourceName = Environment.GetEnvironmentVariable("KNOWLEDGE_SOURCE_NAME");
@@ -243,7 +243,7 @@ Console.WriteLine($"Deleted knowledge source '{knowledgeSourceName}'");
 
 Retrieve the synchronization status and history of a knowledge source.
 
-```C# Snippet:Azure_Search_Documents_Tests_Samples_KnowledgeSourceOperations_GetStatus
+```C# Snippet:Azure_Search_Documents_Tests_Samples_Sample11_KnowledgeSource_GetStatus
 Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
 TokenCredential credential = new DefaultAzureCredential();
 string knowledgeSourceName = Environment.GetEnvironmentVariable("KNOWLEDGE_SOURCE_NAME");

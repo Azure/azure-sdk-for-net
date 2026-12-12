@@ -427,7 +427,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new EffectiveConnectivityConfigurationAsyncCollectionResultOfT(
+            return new VirtualNetworks.GetNetworkManagerEffectiveConnectivityConfigurationsAsyncCollectionResultOfT(
                 _virtualNetworksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -472,7 +472,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new EffectiveConnectivityConfigurationCollectionResultOfT(
+            return new VirtualNetworks.GetNetworkManagerEffectiveConnectivityConfigurationsCollectionResultOfT(
                 _virtualNetworksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -517,7 +517,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new EffectiveBaseSecurityAdminRuleAsyncCollectionResultOfT(
+            return new VirtualNetworks.GetNetworkManagerEffectiveSecurityAdminRulesAsyncCollectionResultOfT(
                 _virtualNetworksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -562,7 +562,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new EffectiveBaseSecurityAdminRuleCollectionResultOfT(
+            return new VirtualNetworks.GetNetworkManagerEffectiveSecurityAdminRulesCollectionResultOfT(
                 _virtualNetworksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -822,7 +822,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new VirtualNetworkUsageAsyncCollectionResultOfT(
+            return new VirtualNetworks.GetUsageAsyncCollectionResultOfT(
                 _virtualNetworksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -860,7 +860,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new VirtualNetworkUsageCollectionResultOfT(
+            return new VirtualNetworks.GetUsageCollectionResultOfT(
                 _virtualNetworksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

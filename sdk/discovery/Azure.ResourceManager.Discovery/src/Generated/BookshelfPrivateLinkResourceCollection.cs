@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.Discovery
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<BookshelfPrivateLinkResourceData, BookshelfPrivateLinkResource>(new BookshelfPrivateLinkResourceDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<BookshelfPrivateLinkResourceData, BookshelfPrivateLinkResource>(new BookshelfPrivateLinkResources.GetByBookshelfAsyncCollectionResultOfT(
                 _bookshelfPrivateLinkResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.Discovery
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<BookshelfPrivateLinkResourceData, BookshelfPrivateLinkResource>(new BookshelfPrivateLinkResourceDataCollectionResultOfT(
+            return new PageableWrapper<BookshelfPrivateLinkResourceData, BookshelfPrivateLinkResource>(new BookshelfPrivateLinkResources.GetByBookshelfCollectionResultOfT(
                 _bookshelfPrivateLinkResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

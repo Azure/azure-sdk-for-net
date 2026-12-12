@@ -207,9 +207,16 @@ namespace Azure.ResourceManager.EventGrid.Mocking
 
         /// <summary> Gets an object representing a <see cref="PartnerConfigurationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="PartnerConfigurationResource"/> object. </returns>
         public virtual PartnerConfigurationResource GetPartnerConfigurationResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == PartnerConfigurationResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new PartnerConfigurationResource(Client, id);
         }
 
@@ -263,9 +270,16 @@ namespace Azure.ResourceManager.EventGrid.Mocking
 
         /// <summary> Gets an object representing a <see cref="ExtensionTopicResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
         /// <returns> Returns a <see cref="ExtensionTopicResource"/> object. </returns>
         public virtual ExtensionTopicResource GetExtensionTopicResource(ResourceIdentifier id)
         {
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == ExtensionTopicResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
             return new ExtensionTopicResource(Client, id);
         }
 
@@ -385,7 +399,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new EventSubscriptionsGetByResourceAsyncCollectionResultOfT(
+            return new EventSubscriptions.GetByResourceAsyncCollectionResultOfT(
                 EventSubscriptionsRestClient,
                 Guid.Parse(scope.SubscriptionId),
                 scope.ResourceGroupName,
@@ -426,7 +440,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new EventSubscriptionsGetByResourceCollectionResultOfT(
+            return new EventSubscriptions.GetByResourceCollectionResultOfT(
                 EventSubscriptionsRestClient,
                 Guid.Parse(scope.SubscriptionId),
                 scope.ResourceGroupName,
@@ -468,7 +482,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new EventTypeUnderTopicAsyncCollectionResultOfT(
+            return new Topics.GetEventTypesAsyncCollectionResultOfT(
                 TopicsRestClient,
                 Guid.Parse(scope.SubscriptionId),
                 scope.ResourceGroupName,
@@ -508,7 +522,7 @@ namespace Azure.ResourceManager.EventGrid.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new EventTypeUnderTopicCollectionResultOfT(
+            return new Topics.GetEventTypesCollectionResultOfT(
                 TopicsRestClient,
                 Guid.Parse(scope.SubscriptionId),
                 scope.ResourceGroupName,

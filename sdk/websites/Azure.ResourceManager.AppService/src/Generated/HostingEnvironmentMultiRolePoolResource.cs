@@ -438,7 +438,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new ResourceMetricDefinitionAsync2CollectionResultOfT(
+            return new WorkerPoolResources.GetMultiRoleMetricDefinitionsAsyncCollectionResultOfT(
                 _workerPoolResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -476,7 +476,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new ResourceMetricDefinition2CollectionResultOfT(
+            return new WorkerPoolResources.GetMultiRoleMetricDefinitionsCollectionResultOfT(
                 _workerPoolResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -519,7 +519,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new ResourceMetricDefinitionAsync1CollectionResultOfT(
+            return new WorkerPoolResources.GetMultiRolePoolInstanceMetricDefinitionsAsyncCollectionResultOfT(
                 _workerPoolResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -563,7 +563,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new ResourceMetricDefinition1CollectionResultOfT(
+            return new WorkerPoolResources.GetMultiRolePoolInstanceMetricDefinitionsCollectionResultOfT(
                 _workerPoolResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -602,7 +602,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AppServicePoolSkuInfoAsync0CollectionResultOfT(
+            return new WorkerPoolResources.GetMultiRolePoolSkusAsyncCollectionResultOfT(
                 _workerPoolResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -640,7 +640,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AppServicePoolSkuInfo0CollectionResultOfT(
+            return new WorkerPoolResources.GetMultiRolePoolSkusCollectionResultOfT(
                 _workerPoolResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -678,7 +678,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AppServiceUsageAsync0CollectionResultOfT(
+            return new WorkerPoolResources.GetMultiRoleUsagesAsyncCollectionResultOfT(
                 _workerPoolResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -716,7 +716,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AppServiceUsage0CollectionResultOfT(
+            return new WorkerPoolResources.GetMultiRoleUsagesCollectionResultOfT(
                 _workerPoolResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

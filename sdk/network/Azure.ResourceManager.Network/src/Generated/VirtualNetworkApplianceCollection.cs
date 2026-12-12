@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<VirtualNetworkApplianceData, VirtualNetworkApplianceResource>(new VirtualNetworkApplianceDataAsyncCollectionResultOfT(_virtualNetworkAppliancesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "VirtualNetworkApplianceCollection.GetAll"), data => new VirtualNetworkApplianceResource(Client, data));
+            return new AsyncPageableWrapper<VirtualNetworkApplianceData, VirtualNetworkApplianceResource>(new VirtualNetworkAppliances.ListAsyncCollectionResultOfT(_virtualNetworkAppliancesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "VirtualNetworkApplianceCollection.GetAll"), data => new VirtualNetworkApplianceResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<VirtualNetworkApplianceData, VirtualNetworkApplianceResource>(new VirtualNetworkApplianceDataCollectionResultOfT(_virtualNetworkAppliancesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "VirtualNetworkApplianceCollection.GetAll"), data => new VirtualNetworkApplianceResource(Client, data));
+            return new PageableWrapper<VirtualNetworkApplianceData, VirtualNetworkApplianceResource>(new VirtualNetworkAppliances.ListCollectionResultOfT(_virtualNetworkAppliancesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "VirtualNetworkApplianceCollection.GetAll"), data => new VirtualNetworkApplianceResource(Client, data));
         }
 
         /// <summary>

@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SecurityRuleData, DefaultSecurityRuleResource>(new SecurityRuleDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<SecurityRuleData, DefaultSecurityRuleResource>(new DefaultSecurityRules.GetAllAsyncCollectionResultOfT(
                 _defaultSecurityRulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SecurityRuleData, DefaultSecurityRuleResource>(new SecurityRuleData0CollectionResultOfT(
+            return new PageableWrapper<SecurityRuleData, DefaultSecurityRuleResource>(new DefaultSecurityRules.GetAllCollectionResultOfT(
                 _defaultSecurityRulesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
