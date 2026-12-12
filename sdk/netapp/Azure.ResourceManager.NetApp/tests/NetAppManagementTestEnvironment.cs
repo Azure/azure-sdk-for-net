@@ -41,13 +41,16 @@ namespace Azure.ResourceManager.NetApp.Tests
             // WAM broker; this routes the sign-in through the default system browser using a
             // localhost redirect, which works in headless test hosts (dotnet test / Test
             // Explorer) where no parent window handle is available.
-            InteractiveBrowserCredentialOptions browserOptions = new();
+            InteractiveBrowserCredentialOptions browserOptions = new()
+            {
+                Diagnostics = { IsDistributedTracingEnabled = false }
+            };
 
             return new ChainedTokenCredential(
-                new AzureCliCredential(),
-                new VisualStudioCredential(),
-                new VisualStudioCodeCredential(),
-                new AzurePowerShellCredential(),
+                new AzureCliCredential(new AzureCliCredentialOptions { Diagnostics = { IsDistributedTracingEnabled = false } }),
+                new VisualStudioCredential(new VisualStudioCredentialOptions { Diagnostics = { IsDistributedTracingEnabled = false } }),
+                new VisualStudioCodeCredential(new VisualStudioCodeCredentialOptions { Diagnostics = { IsDistributedTracingEnabled = false } }),
+                new AzurePowerShellCredential(new AzurePowerShellCredentialOptions { Diagnostics = { IsDistributedTracingEnabled = false } }),
                 new InteractiveBrowserCredential(browserOptions));
         }
     }

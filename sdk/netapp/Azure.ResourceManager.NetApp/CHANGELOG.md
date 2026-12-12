@@ -4,7 +4,7 @@
 
 ### Features Added
 
-- Upgraded to Microsoft.NetApp API version `2026-10-01`.
+- Upgraded to Microsoft.NetApp API version 2026-10-01.
 
 ## 1.21.0-beta.1 (2026-11-30)
 

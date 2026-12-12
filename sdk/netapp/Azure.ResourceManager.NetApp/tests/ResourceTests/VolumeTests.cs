@@ -62,6 +62,13 @@ namespace Azure.ResourceManager.NetApp.Tests
             //remove all volumes under current capcityPool, remove pool and netAppAccount
             if (_resourceGroup != null)
             {
+                if (_netAppAccount == null || _capacityPool == null)
+                {
+                    await _resourceGroup.DeleteAsync(WaitUntil.Completed);
+                    _resourceGroup = null;
+                    return;
+                }
+
                 bool exists = await _capacityPoolCollection.ExistsAsync(_capacityPool.Id.Name);
                 CapacityPoolCollection poolCollection = _netAppAccount.GetCapacityPools();
                 List<CapacityPoolResource> poolList = await poolCollection.GetAllAsync().ToEnumerableAsync();
