@@ -11,65 +11,65 @@ using Azure.AI.Projects;
 
 namespace Azure.Core
 {
-    /// <summary> Paged collection of DatasetVersion items. </summary>
-    internal partial class PagedDatasetVersion : IJsonModel<PagedDatasetVersion>
+    /// <summary> Paged collection of Index items. </summary>
+    internal partial class PagedAIProjectIndex : IJsonModel<PagedAIProjectIndex>
     {
-        /// <summary> Initializes a new instance of <see cref="PagedDatasetVersion"/> for deserialization. </summary>
-        internal PagedDatasetVersion()
+        /// <summary> Initializes a new instance of <see cref="PagedAIProjectIndex"/> for deserialization. </summary>
+        internal PagedAIProjectIndex()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual PagedDatasetVersion PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual PagedAIProjectIndex PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedDatasetVersion>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedAIProjectIndex>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializePagedDatasetVersion(document.RootElement, options);
+                        return DeserializePagedAIProjectIndex(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(PagedDatasetVersion)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PagedAIProjectIndex)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedDatasetVersion>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedAIProjectIndex>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureAIProjectsContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(PagedDatasetVersion)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PagedAIProjectIndex)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<PagedDatasetVersion>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<PagedAIProjectIndex>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PagedDatasetVersion IPersistableModel<PagedDatasetVersion>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        PagedAIProjectIndex IPersistableModel<PagedAIProjectIndex>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<PagedDatasetVersion>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<PagedAIProjectIndex>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="PagedDatasetVersion"/> from. </param>
-        public static explicit operator PagedDatasetVersion(ClientResult result)
+        /// <param name="result"> The <see cref="ClientResult"/> to deserialize the <see cref="PagedAIProjectIndex"/> from. </param>
+        public static explicit operator PagedAIProjectIndex(ClientResult result)
         {
             PipelineResponse response = result.GetRawResponse();
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializePagedDatasetVersion(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeserializePagedAIProjectIndex(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<PagedDatasetVersion>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<PagedAIProjectIndex>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -80,14 +80,14 @@ namespace Azure.Core
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedDatasetVersion>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedAIProjectIndex>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(PagedDatasetVersion)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(PagedAIProjectIndex)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (AIProjectDataset item in Value)
+            foreach (AIProjectIndex item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -116,40 +116,40 @@ namespace Azure.Core
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PagedDatasetVersion IJsonModel<PagedDatasetVersion>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        PagedAIProjectIndex IJsonModel<PagedAIProjectIndex>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual PagedDatasetVersion JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual PagedAIProjectIndex JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<PagedDatasetVersion>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PagedAIProjectIndex>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(PagedDatasetVersion)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(PagedAIProjectIndex)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializePagedDatasetVersion(document.RootElement, options);
+            return DeserializePagedAIProjectIndex(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static PagedDatasetVersion DeserializePagedDatasetVersion(JsonElement element, ModelReaderWriterOptions options)
+        internal static PagedAIProjectIndex DeserializePagedAIProjectIndex(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
-            IList<AIProjectDataset> value = default;
+            IList<AIProjectIndex> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<AIProjectDataset> array = new List<AIProjectDataset>();
+                    List<AIProjectIndex> array = new List<AIProjectIndex>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AIProjectDataset.DeserializeAIProjectDataset(item, options));
+                        array.Add(AIProjectIndex.DeserializeAIProjectIndex(item, options));
                     }
                     value = array;
                     continue;
@@ -168,7 +168,7 @@ namespace Azure.Core
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new PagedDatasetVersion(value ?? new ChangeTrackingList<AIProjectDataset>(), nextLink, additionalBinaryDataProperties);
+            return new PagedAIProjectIndex(value ?? new ChangeTrackingList<AIProjectIndex>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }
