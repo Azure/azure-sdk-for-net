@@ -1,6 +1,6 @@
 # Release History
 
-## 1.4.0-beta.1 (2026-12-12)
+## 1.4.0 (2026-12-12)
 
 ### Features Added
 
