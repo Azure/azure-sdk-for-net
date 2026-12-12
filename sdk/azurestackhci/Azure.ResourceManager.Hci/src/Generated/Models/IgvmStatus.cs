@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.Hci.Models
 
         /// <summary> Converts a string to a <see cref="IgvmStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator IgvmStatus?(string value) => value == null ? null : new IgvmStatus(value);
+        public static implicit operator IgvmStatus?(string value) => value == null ? (IgvmStatus?)null : new IgvmStatus(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

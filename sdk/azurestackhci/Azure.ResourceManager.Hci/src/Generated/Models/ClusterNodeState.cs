@@ -67,7 +67,7 @@ namespace Azure.ResourceManager.Hci.Models
 
         /// <summary> Converts a string to a <see cref="ClusterNodeState"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ClusterNodeState?(string value) => value == null ? null : new ClusterNodeState(value);
+        public static implicit operator ClusterNodeState?(string value) => value == null ? (ClusterNodeState?)null : new ClusterNodeState(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Hci
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EdgeMachineGpuData, EdgeMachineGpuResource>(new EdgeMachineGpuDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<EdgeMachineGpuData, EdgeMachineGpuResource>(new EdgeMachineGpus.GetAllAsyncCollectionResultOfT(
                 _edgeMachineGpusRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Hci
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EdgeMachineGpuData, EdgeMachineGpuResource>(new EdgeMachineGpuDataCollectionResultOfT(
+            return new PageableWrapper<EdgeMachineGpuData, EdgeMachineGpuResource>(new EdgeMachineGpus.GetAllCollectionResultOfT(
                 _edgeMachineGpusRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

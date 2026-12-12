@@ -72,7 +72,7 @@ namespace Azure.ResourceManager.Hci.Models
 
         /// <summary> Converts a string to a <see cref="CapacityMachineState"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator CapacityMachineState?(string value) => value == null ? null : new CapacityMachineState(value);
+        public static implicit operator CapacityMachineState?(string value) => value == null ? (CapacityMachineState?)null : new CapacityMachineState(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

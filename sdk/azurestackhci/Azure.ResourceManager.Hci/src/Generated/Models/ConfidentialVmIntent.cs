@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.Hci.Models
 
         /// <summary> Converts a string to a <see cref="ConfidentialVmIntent"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ConfidentialVmIntent?(string value) => value == null ? null : new ConfidentialVmIntent(value);
+        public static implicit operator ConfidentialVmIntent?(string value) => value == null ? (ConfidentialVmIntent?)null : new ConfidentialVmIntent(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

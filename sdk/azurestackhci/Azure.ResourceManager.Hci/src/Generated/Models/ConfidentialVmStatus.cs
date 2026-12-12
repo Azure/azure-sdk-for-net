@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.Hci.Models
 
         /// <summary> Converts a string to a <see cref="ConfidentialVmStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ConfidentialVmStatus?(string value) => value == null ? null : new ConfidentialVmStatus(value);
+        public static implicit operator ConfidentialVmStatus?(string value) => value == null ? (ConfidentialVmStatus?)null : new ConfidentialVmStatus(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

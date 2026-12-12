@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.Hci.Models
 
         /// <summary> Converts a string to a <see cref="EdgeMachineGpuJobType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator EdgeMachineGpuJobType?(string value) => value == null ? null : new EdgeMachineGpuJobType(value);
+        public static implicit operator EdgeMachineGpuJobType?(string value) => value == null ? (EdgeMachineGpuJobType?)null : new EdgeMachineGpuJobType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
