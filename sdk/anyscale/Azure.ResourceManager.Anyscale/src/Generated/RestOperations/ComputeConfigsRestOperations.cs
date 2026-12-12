@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.Anyscale
         /// <summary> The ClientDiagnostics is used to provide tracing support for the client library. </summary>
         internal ClientDiagnostics ClientDiagnostics { get; }
 
-        internal HttpMessage CreateGetRequest(Guid subscriptionId, string resourceGroupName, string cloudName, string computeConfigName, RequestContext context)
+        internal HttpMessage CreateGetRequest(Guid subscriptionId, string resourceGroupName, string cloudName, string computeConfigurationName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -55,7 +55,7 @@ namespace Azure.ResourceManager.Anyscale
             uri.AppendPath("/providers/Anyscale.Platform/clouds/", false);
             uri.AppendPath(cloudName, true);
             uri.AppendPath("/computeConfigs/", false);
-            uri.AppendPath(computeConfigName, true);
+            uri.AppendPath(computeConfigurationName, true);
             if (_apiVersion != null)
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
@@ -69,7 +69,7 @@ namespace Azure.ResourceManager.Anyscale
             return message;
         }
 
-        internal HttpMessage CreateCreateOrUpdateRequest(Guid subscriptionId, string resourceGroupName, string cloudName, string computeConfigName, RequestContent content, RequestContext context)
+        internal HttpMessage CreateCreateOrUpdateRequest(Guid subscriptionId, string resourceGroupName, string cloudName, string computeConfigurationName, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -80,7 +80,7 @@ namespace Azure.ResourceManager.Anyscale
             uri.AppendPath("/providers/Anyscale.Platform/clouds/", false);
             uri.AppendPath(cloudName, true);
             uri.AppendPath("/computeConfigs/", false);
-            uri.AppendPath(computeConfigName, true);
+            uri.AppendPath(computeConfigurationName, true);
             if (_apiVersion != null)
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
@@ -96,7 +96,7 @@ namespace Azure.ResourceManager.Anyscale
             return message;
         }
 
-        internal HttpMessage CreateUpdateRequest(Guid subscriptionId, string resourceGroupName, string cloudName, string computeConfigName, RequestContent content, RequestContext context)
+        internal HttpMessage CreateUpdateRequest(Guid subscriptionId, string resourceGroupName, string cloudName, string computeConfigurationName, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -107,7 +107,7 @@ namespace Azure.ResourceManager.Anyscale
             uri.AppendPath("/providers/Anyscale.Platform/clouds/", false);
             uri.AppendPath(cloudName, true);
             uri.AppendPath("/computeConfigs/", false);
-            uri.AppendPath(computeConfigName, true);
+            uri.AppendPath(computeConfigurationName, true);
             if (_apiVersion != null)
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
@@ -123,7 +123,7 @@ namespace Azure.ResourceManager.Anyscale
             return message;
         }
 
-        internal HttpMessage CreateDeleteRequest(Guid subscriptionId, string resourceGroupName, string cloudName, string computeConfigName, RequestContext context)
+        internal HttpMessage CreateDeleteRequest(Guid subscriptionId, string resourceGroupName, string cloudName, string computeConfigurationName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -134,7 +134,7 @@ namespace Azure.ResourceManager.Anyscale
             uri.AppendPath("/providers/Anyscale.Platform/clouds/", false);
             uri.AppendPath(cloudName, true);
             uri.AppendPath("/computeConfigs/", false);
-            uri.AppendPath(computeConfigName, true);
+            uri.AppendPath(computeConfigurationName, true);
             if (_apiVersion != null)
             {
                 uri.AppendQuery("api-version", _apiVersion, true);

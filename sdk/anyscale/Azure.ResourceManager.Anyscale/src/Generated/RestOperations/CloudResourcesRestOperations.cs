@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.Anyscale
         /// <summary> The ClientDiagnostics is used to provide tracing support for the client library. </summary>
         internal ClientDiagnostics ClientDiagnostics { get; }
 
-        internal HttpMessage CreateCreateOrUpdateRequest(Guid subscriptionId, string resourceGroupName, string cloudName, string cloudResourceName, RequestContent content, RequestContext context)
+        internal HttpMessage CreateCreateOrUpdateRequest(Guid subscriptionId, string resourceGroupName, string cloudName, string computeResourceName, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -55,7 +55,7 @@ namespace Azure.ResourceManager.Anyscale
             uri.AppendPath("/providers/Anyscale.Platform/clouds/", false);
             uri.AppendPath(cloudName, true);
             uri.AppendPath("/cloudResources/", false);
-            uri.AppendPath(cloudResourceName, true);
+            uri.AppendPath(computeResourceName, true);
             if (_apiVersion != null)
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
@@ -71,7 +71,7 @@ namespace Azure.ResourceManager.Anyscale
             return message;
         }
 
-        internal HttpMessage CreateUpdateRequest(Guid subscriptionId, string resourceGroupName, string cloudName, string cloudResourceName, RequestContent content, RequestContext context)
+        internal HttpMessage CreateUpdateRequest(Guid subscriptionId, string resourceGroupName, string cloudName, string computeResourceName, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -82,7 +82,7 @@ namespace Azure.ResourceManager.Anyscale
             uri.AppendPath("/providers/Anyscale.Platform/clouds/", false);
             uri.AppendPath(cloudName, true);
             uri.AppendPath("/cloudResources/", false);
-            uri.AppendPath(cloudResourceName, true);
+            uri.AppendPath(computeResourceName, true);
             if (_apiVersion != null)
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
@@ -98,7 +98,7 @@ namespace Azure.ResourceManager.Anyscale
             return message;
         }
 
-        internal HttpMessage CreateDeleteRequest(Guid subscriptionId, string resourceGroupName, string cloudName, string cloudResourceName, RequestContext context)
+        internal HttpMessage CreateDeleteRequest(Guid subscriptionId, string resourceGroupName, string cloudName, string computeResourceName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -109,7 +109,7 @@ namespace Azure.ResourceManager.Anyscale
             uri.AppendPath("/providers/Anyscale.Platform/clouds/", false);
             uri.AppendPath(cloudName, true);
             uri.AppendPath("/cloudResources/", false);
-            uri.AppendPath(cloudResourceName, true);
+            uri.AppendPath(computeResourceName, true);
             if (_apiVersion != null)
             {
                 uri.AppendQuery("api-version", _apiVersion, true);
@@ -122,7 +122,7 @@ namespace Azure.ResourceManager.Anyscale
             return message;
         }
 
-        internal HttpMessage CreateGetRequest(Guid subscriptionId, string resourceGroupName, string cloudName, string cloudResourceName, RequestContext context)
+        internal HttpMessage CreateGetRequest(Guid subscriptionId, string resourceGroupName, string cloudName, string computeResourceName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -133,7 +133,7 @@ namespace Azure.ResourceManager.Anyscale
             uri.AppendPath("/providers/Anyscale.Platform/clouds/", false);
             uri.AppendPath(cloudName, true);
             uri.AppendPath("/cloudResources/", false);
-            uri.AppendPath(cloudResourceName, true);
+            uri.AppendPath(computeResourceName, true);
             if (_apiVersion != null)
             {
                 uri.AppendQuery("api-version", _apiVersion, true);

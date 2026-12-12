@@ -78,10 +78,10 @@ namespace Azure.ResourceManager.Anyscale
         /// <param name="subscriptionId"> The subscriptionId. </param>
         /// <param name="resourceGroupName"> The resourceGroupName. </param>
         /// <param name="cloudName"> The cloudName. </param>
-        /// <param name="cloudResourceName"> The cloudResourceName. </param>
-        public static ResourceIdentifier CreateResourceIdentifier(string subscriptionId, string resourceGroupName, string cloudName, string cloudResourceName)
+        /// <param name="computeResourceName"> The computeResourceName. </param>
+        public static ResourceIdentifier CreateResourceIdentifier(string subscriptionId, string resourceGroupName, string cloudName, string computeResourceName)
         {
-            string resourceId = $"/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Anyscale.Platform/clouds/{cloudName}/cloudResources/{cloudResourceName}";
+            string resourceId = $"/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Anyscale.Platform/clouds/{cloudName}/cloudResources/{computeResourceName}";
             return new ResourceIdentifier(resourceId);
         }
 

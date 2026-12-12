@@ -671,29 +671,29 @@ namespace Azure.ResourceManager.Anyscale
         }
 
         /// <summary> Get a cloud resource. </summary>
-        /// <param name="cloudResourceName"> The name of the cloud resource. </param>
+        /// <param name="computeResourceName"> The name of the cloud resource. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="cloudResourceName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="cloudResourceName"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="ArgumentNullException"> <paramref name="computeResourceName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="computeResourceName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<AnyscaleComputeResource>> GetAnyscaleComputeResourceAsync(string cloudResourceName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AnyscaleComputeResource>> GetAnyscaleComputeResourceAsync(string computeResourceName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(cloudResourceName, nameof(cloudResourceName));
+            Argument.AssertNotNullOrEmpty(computeResourceName, nameof(computeResourceName));
 
-            return await GetAnyscaleComputeResources().GetAsync(cloudResourceName, cancellationToken).ConfigureAwait(false);
+            return await GetAnyscaleComputeResources().GetAsync(computeResourceName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Get a cloud resource. </summary>
-        /// <param name="cloudResourceName"> The name of the cloud resource. </param>
+        /// <param name="computeResourceName"> The name of the cloud resource. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="cloudResourceName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="cloudResourceName"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="ArgumentNullException"> <paramref name="computeResourceName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="computeResourceName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<AnyscaleComputeResource> GetAnyscaleComputeResource(string cloudResourceName, CancellationToken cancellationToken = default)
+        public virtual Response<AnyscaleComputeResource> GetAnyscaleComputeResource(string computeResourceName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(cloudResourceName, nameof(cloudResourceName));
+            Argument.AssertNotNullOrEmpty(computeResourceName, nameof(computeResourceName));
 
-            return GetAnyscaleComputeResources().Get(cloudResourceName, cancellationToken);
+            return GetAnyscaleComputeResources().Get(computeResourceName, cancellationToken);
         }
 
         /// <summary> Gets a collection of AnyscaleComputeConfigurations in the <see cref="AnyscaleCloudResource"/>. </summary>
@@ -704,29 +704,29 @@ namespace Azure.ResourceManager.Anyscale
         }
 
         /// <summary> Gets a compute config. </summary>
-        /// <param name="computeConfigName"> The name of the compute config. </param>
+        /// <param name="computeConfigurationName"> The name of the compute config. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="computeConfigName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="computeConfigName"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="ArgumentNullException"> <paramref name="computeConfigurationName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="computeConfigurationName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<AnyscaleComputeConfigurationResource>> GetAnyscaleComputeConfigurationAsync(string computeConfigName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AnyscaleComputeConfigurationResource>> GetAnyscaleComputeConfigurationAsync(string computeConfigurationName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(computeConfigName, nameof(computeConfigName));
+            Argument.AssertNotNullOrEmpty(computeConfigurationName, nameof(computeConfigurationName));
 
-            return await GetAnyscaleComputeConfigurations().GetAsync(computeConfigName, cancellationToken).ConfigureAwait(false);
+            return await GetAnyscaleComputeConfigurations().GetAsync(computeConfigurationName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Gets a compute config. </summary>
-        /// <param name="computeConfigName"> The name of the compute config. </param>
+        /// <param name="computeConfigurationName"> The name of the compute config. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="computeConfigName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="computeConfigName"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="ArgumentNullException"> <paramref name="computeConfigurationName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="computeConfigurationName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<AnyscaleComputeConfigurationResource> GetAnyscaleComputeConfiguration(string computeConfigName, CancellationToken cancellationToken = default)
+        public virtual Response<AnyscaleComputeConfigurationResource> GetAnyscaleComputeConfiguration(string computeConfigurationName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(computeConfigName, nameof(computeConfigName));
+            Argument.AssertNotNullOrEmpty(computeConfigurationName, nameof(computeConfigurationName));
 
-            return GetAnyscaleComputeConfigurations().Get(computeConfigName, cancellationToken);
+            return GetAnyscaleComputeConfigurations().Get(computeConfigurationName, cancellationToken);
         }
 
         /// <summary> Gets a collection of AnyscaleContainerImages in the <see cref="AnyscaleCloudResource"/>. </summary>

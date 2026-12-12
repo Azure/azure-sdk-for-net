@@ -72,14 +72,14 @@ namespace Azure.ResourceManager.Anyscale
         /// </list>
         /// </summary>
         /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
-        /// <param name="cloudResourceName"> The name of the cloud resource. </param>
+        /// <param name="computeResourceName"> The name of the cloud resource. </param>
         /// <param name="data"> Resource create parameters. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="cloudResourceName"/> or <paramref name="data"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="cloudResourceName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<ArmOperation<AnyscaleComputeResource>> CreateOrUpdateAsync(WaitUntil waitUntil, string cloudResourceName, AnyscaleComputeResourceData data, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="computeResourceName"/> or <paramref name="data"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="computeResourceName"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual async Task<ArmOperation<AnyscaleComputeResource>> CreateOrUpdateAsync(WaitUntil waitUntil, string computeResourceName, AnyscaleComputeResourceData data, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(cloudResourceName, nameof(cloudResourceName));
+            Argument.AssertNotNullOrEmpty(computeResourceName, nameof(computeResourceName));
             Argument.AssertNotNull(data, nameof(data));
 
             using DiagnosticScope scope = _cloudResourcesClientDiagnostics.CreateScope("AnyscaleComputeResourceCollection.CreateOrUpdate");
@@ -90,7 +90,7 @@ namespace Azure.ResourceManager.Anyscale
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _cloudResourcesRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, cloudResourceName, AnyscaleComputeResourceData.ToRequestContent(data), context);
+                HttpMessage message = _cloudResourcesRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, computeResourceName, AnyscaleComputeResourceData.ToRequestContent(data), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 AnyscaleArmOperation<AnyscaleComputeResource> operation = new AnyscaleArmOperation<AnyscaleComputeResource>(
                     new AnyscaleComputeResourceOperationSource(Client),
@@ -130,14 +130,14 @@ namespace Azure.ResourceManager.Anyscale
         /// </list>
         /// </summary>
         /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
-        /// <param name="cloudResourceName"> The name of the cloud resource. </param>
+        /// <param name="computeResourceName"> The name of the cloud resource. </param>
         /// <param name="data"> Resource create parameters. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="cloudResourceName"/> or <paramref name="data"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="cloudResourceName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual ArmOperation<AnyscaleComputeResource> CreateOrUpdate(WaitUntil waitUntil, string cloudResourceName, AnyscaleComputeResourceData data, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="computeResourceName"/> or <paramref name="data"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="computeResourceName"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual ArmOperation<AnyscaleComputeResource> CreateOrUpdate(WaitUntil waitUntil, string computeResourceName, AnyscaleComputeResourceData data, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(cloudResourceName, nameof(cloudResourceName));
+            Argument.AssertNotNullOrEmpty(computeResourceName, nameof(computeResourceName));
             Argument.AssertNotNull(data, nameof(data));
 
             using DiagnosticScope scope = _cloudResourcesClientDiagnostics.CreateScope("AnyscaleComputeResourceCollection.CreateOrUpdate");
@@ -148,7 +148,7 @@ namespace Azure.ResourceManager.Anyscale
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _cloudResourcesRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, cloudResourceName, AnyscaleComputeResourceData.ToRequestContent(data), context);
+                HttpMessage message = _cloudResourcesRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, computeResourceName, AnyscaleComputeResourceData.ToRequestContent(data), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 AnyscaleArmOperation<AnyscaleComputeResource> operation = new AnyscaleArmOperation<AnyscaleComputeResource>(
                     new AnyscaleComputeResourceOperationSource(Client),
@@ -187,13 +187,13 @@ namespace Azure.ResourceManager.Anyscale
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="cloudResourceName"> The name of the cloud resource. </param>
+        /// <param name="computeResourceName"> The name of the cloud resource. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="cloudResourceName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="cloudResourceName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Response<AnyscaleComputeResource>> GetAsync(string cloudResourceName, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="computeResourceName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="computeResourceName"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual async Task<Response<AnyscaleComputeResource>> GetAsync(string computeResourceName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(cloudResourceName, nameof(cloudResourceName));
+            Argument.AssertNotNullOrEmpty(computeResourceName, nameof(computeResourceName));
 
             using DiagnosticScope scope = _cloudResourcesClientDiagnostics.CreateScope("AnyscaleComputeResourceCollection.Get");
             scope.Start();
@@ -203,7 +203,7 @@ namespace Azure.ResourceManager.Anyscale
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _cloudResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, cloudResourceName, context);
+                HttpMessage message = _cloudResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, computeResourceName, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<AnyscaleComputeResourceData> response = Response.FromValue(AnyscaleComputeResourceData.FromResponse(result), result);
                 if (response.Value == null)
@@ -236,13 +236,13 @@ namespace Azure.ResourceManager.Anyscale
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="cloudResourceName"> The name of the cloud resource. </param>
+        /// <param name="computeResourceName"> The name of the cloud resource. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="cloudResourceName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="cloudResourceName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Response<AnyscaleComputeResource> Get(string cloudResourceName, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="computeResourceName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="computeResourceName"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual Response<AnyscaleComputeResource> Get(string computeResourceName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(cloudResourceName, nameof(cloudResourceName));
+            Argument.AssertNotNullOrEmpty(computeResourceName, nameof(computeResourceName));
 
             using DiagnosticScope scope = _cloudResourcesClientDiagnostics.CreateScope("AnyscaleComputeResourceCollection.Get");
             scope.Start();
@@ -252,7 +252,7 @@ namespace Azure.ResourceManager.Anyscale
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _cloudResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, cloudResourceName, context);
+                HttpMessage message = _cloudResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, computeResourceName, context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<AnyscaleComputeResourceData> response = Response.FromValue(AnyscaleComputeResourceData.FromResponse(result), result);
                 if (response.Value == null)
@@ -353,13 +353,13 @@ namespace Azure.ResourceManager.Anyscale
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="cloudResourceName"> The name of the cloud resource. </param>
+        /// <param name="computeResourceName"> The name of the cloud resource. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="cloudResourceName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="cloudResourceName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Response<bool>> ExistsAsync(string cloudResourceName, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="computeResourceName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="computeResourceName"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual async Task<Response<bool>> ExistsAsync(string computeResourceName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(cloudResourceName, nameof(cloudResourceName));
+            Argument.AssertNotNullOrEmpty(computeResourceName, nameof(computeResourceName));
 
             using DiagnosticScope scope = _cloudResourcesClientDiagnostics.CreateScope("AnyscaleComputeResourceCollection.Exists");
             scope.Start();
@@ -369,7 +369,7 @@ namespace Azure.ResourceManager.Anyscale
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _cloudResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, cloudResourceName, context);
+                HttpMessage message = _cloudResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, computeResourceName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
                 Response<AnyscaleComputeResourceData> response = default;
@@ -410,13 +410,13 @@ namespace Azure.ResourceManager.Anyscale
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="cloudResourceName"> The name of the cloud resource. </param>
+        /// <param name="computeResourceName"> The name of the cloud resource. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="cloudResourceName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="cloudResourceName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Response<bool> Exists(string cloudResourceName, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="computeResourceName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="computeResourceName"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual Response<bool> Exists(string computeResourceName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(cloudResourceName, nameof(cloudResourceName));
+            Argument.AssertNotNullOrEmpty(computeResourceName, nameof(computeResourceName));
 
             using DiagnosticScope scope = _cloudResourcesClientDiagnostics.CreateScope("AnyscaleComputeResourceCollection.Exists");
             scope.Start();
@@ -426,7 +426,7 @@ namespace Azure.ResourceManager.Anyscale
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _cloudResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, cloudResourceName, context);
+                HttpMessage message = _cloudResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, computeResourceName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
                 Response<AnyscaleComputeResourceData> response = default;
@@ -467,13 +467,13 @@ namespace Azure.ResourceManager.Anyscale
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="cloudResourceName"> The name of the cloud resource. </param>
+        /// <param name="computeResourceName"> The name of the cloud resource. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="cloudResourceName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="cloudResourceName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<NullableResponse<AnyscaleComputeResource>> GetIfExistsAsync(string cloudResourceName, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="computeResourceName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="computeResourceName"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual async Task<NullableResponse<AnyscaleComputeResource>> GetIfExistsAsync(string computeResourceName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(cloudResourceName, nameof(cloudResourceName));
+            Argument.AssertNotNullOrEmpty(computeResourceName, nameof(computeResourceName));
 
             using DiagnosticScope scope = _cloudResourcesClientDiagnostics.CreateScope("AnyscaleComputeResourceCollection.GetIfExists");
             scope.Start();
@@ -483,7 +483,7 @@ namespace Azure.ResourceManager.Anyscale
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _cloudResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, cloudResourceName, context);
+                HttpMessage message = _cloudResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, computeResourceName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
                 Response<AnyscaleComputeResourceData> response = default;
@@ -528,13 +528,13 @@ namespace Azure.ResourceManager.Anyscale
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="cloudResourceName"> The name of the cloud resource. </param>
+        /// <param name="computeResourceName"> The name of the cloud resource. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="cloudResourceName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="cloudResourceName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual NullableResponse<AnyscaleComputeResource> GetIfExists(string cloudResourceName, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="computeResourceName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="computeResourceName"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual NullableResponse<AnyscaleComputeResource> GetIfExists(string computeResourceName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(cloudResourceName, nameof(cloudResourceName));
+            Argument.AssertNotNullOrEmpty(computeResourceName, nameof(computeResourceName));
 
             using DiagnosticScope scope = _cloudResourcesClientDiagnostics.CreateScope("AnyscaleComputeResourceCollection.GetIfExists");
             scope.Start();
@@ -544,7 +544,7 @@ namespace Azure.ResourceManager.Anyscale
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _cloudResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, cloudResourceName, context);
+                HttpMessage message = _cloudResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, computeResourceName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
                 Response<AnyscaleComputeResourceData> response = default;
