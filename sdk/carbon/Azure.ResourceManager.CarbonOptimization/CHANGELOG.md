@@ -1,14 +1,11 @@
 # Release History
 
-## 1.1.0-beta.1 (Unreleased)
+## 1.1.0-beta.1 (2026-12-12)
 
 ### Features Added
 
-### Breaking Changes
-
-### Bugs Fixed
-
-### Other Changes
+- Upgraded the default service API version from `2025-04-01` to `2026-05-01-preview` across all operations, including `QueryCarbonEmissionReports` and `QueryCarbonEmissionAvailableDateRange`.
+- Added `QueryCarbonEmissionReportsByBillingAccount` and `QueryCarbonEmissionReportsByBillingAccountAsync` on `ArmClient` (via `CarbonOptimizationExtensions` and `MockableCarbonOptimizationArmClient`), along with billing-account query filter models (`BillingAccountCarbonEmissionQueryFilter` and its report-specific subtypes, `BillingAccountCarbonEmissionCategoryType`, and `BillingAccountCarbonEmissionQueryOrderByColumn`), to query carbon emission reports scoped to a billing account.
 
 ## 1.0.1 (2026-04-20)
 
