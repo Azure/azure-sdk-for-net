@@ -112,20 +112,20 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                 writer.WritePropertyName("panoramaConfig"u8);
                 writer.WriteObjectValue(PanoramaConfig, options);
             }
-            if (Optional.IsDefined(StrataCloudManagerConfig))
+            if (Optional.IsDefined(StrataCloudManagerConfiguration))
             {
                 writer.WritePropertyName("strataCloudManagerConfig"u8);
-                writer.WriteObjectValue(StrataCloudManagerConfig, options);
+                writer.WriteObjectValue(StrataCloudManagerConfiguration, options);
             }
             if (options.Format != "W" && Optional.IsDefined(FirewallMode))
             {
                 writer.WritePropertyName("firewallMode"u8);
                 writer.WriteStringValue(FirewallMode.Value.ToString());
             }
-            if (Optional.IsDefined(AigwConfig))
+            if (Optional.IsDefined(AIGatewayConfiguration))
             {
                 writer.WritePropertyName("aigwConfig"u8);
-                writer.WriteObjectValue(AigwConfig, options);
+                writer.WriteObjectValue(AIGatewayConfiguration, options);
             }
             if (Optional.IsDefined(AssociatedRulestack))
             {
@@ -202,9 +202,9 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
             FirewallBooleanType? isPanoramaManaged = default;
             FirewallBooleanType? isStrataCloudManaged = default;
             FirewallPanoramaConfiguration panoramaConfig = default;
-            StrataCloudManagerConfig strataCloudManagerConfig = default;
+            StrataCloudManagerConfiguration strataCloudManagerConfiguration = default;
             FirewallMode? firewallMode = default;
-            AiGatewayConfig aigwConfig = default;
+            AIGatewayConfiguration aiGatewayConfiguration = default;
             RulestackDetails associatedRulestack = default;
             FirewallDnsSettings dnsSettings = default;
             IList<FirewallFrontendSetting> frontEndSettings = default;
@@ -275,7 +275,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                     {
                         continue;
                     }
-                    strataCloudManagerConfig = StrataCloudManagerConfig.DeserializeStrataCloudManagerConfig(prop.Value, options);
+                    strataCloudManagerConfiguration = StrataCloudManagerConfiguration.DeserializeStrataCloudManagerConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("firewallMode"u8))
@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                     {
                         continue;
                     }
-                    aigwConfig = AiGatewayConfig.DeserializeAiGatewayConfig(prop.Value, options);
+                    aiGatewayConfiguration = AIGatewayConfiguration.DeserializeAIGatewayConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("associatedRulestack"u8))
@@ -356,9 +356,9 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                 isPanoramaManaged,
                 isStrataCloudManaged,
                 panoramaConfig,
-                strataCloudManagerConfig,
+                strataCloudManagerConfiguration,
                 firewallMode,
-                aigwConfig,
+                aiGatewayConfiguration,
                 associatedRulestack,
                 dnsSettings,
                 frontEndSettings ?? new ChangeTrackingList<FirewallFrontendSetting>(),

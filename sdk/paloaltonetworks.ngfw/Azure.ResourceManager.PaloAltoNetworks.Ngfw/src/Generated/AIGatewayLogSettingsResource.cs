@@ -17,36 +17,36 @@ using Azure.ResourceManager;
 namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
 {
     /// <summary>
-    /// A class representing a AiGatewayLogSettings along with the instance operations that can be performed on it.
-    /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="AiGatewayLogSettingsResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
-    /// Otherwise you can get one from its parent resource <see cref="PaloAltoNetworksFirewallResource"/> using the GetAiGatewayLogSettings method.
+    /// A class representing a AIGatewayLogSettings along with the instance operations that can be performed on it.
+    /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="AIGatewayLogSettingsResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
+    /// Otherwise you can get one from its parent resource <see cref="PaloAltoNetworksFirewallResource"/> using the GetAIGatewayLogSettings method.
     /// </summary>
-    public partial class AiGatewayLogSettingsResource : ArmResource
+    public partial class AIGatewayLogSettingsResource : ArmResource
     {
         private readonly ClientDiagnostics _aiGatewayLogSettingsResourcesClientDiagnostics;
         private readonly AiGatewayLogSettingsResources _aiGatewayLogSettingsResourcesRestClient;
-        private readonly AiGatewayLogSettingsData _data;
+        private readonly AIGatewayLogSettingsData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "PaloAltoNetworks.Cloudngfw/firewalls/aiGatewayLogSettings";
 
-        /// <summary> Initializes a new instance of AiGatewayLogSettingsResource for mocking. </summary>
-        protected AiGatewayLogSettingsResource()
+        /// <summary> Initializes a new instance of AIGatewayLogSettingsResource for mocking. </summary>
+        protected AIGatewayLogSettingsResource()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="AiGatewayLogSettingsResource"/> class. </summary>
+        /// <summary> Initializes a new instance of <see cref="AIGatewayLogSettingsResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="data"> The resource that is the target of operations. </param>
-        internal AiGatewayLogSettingsResource(ArmClient client, AiGatewayLogSettingsData data) : this(client, data.Id)
+        internal AIGatewayLogSettingsResource(ArmClient client, AIGatewayLogSettingsData data) : this(client, data.Id)
         {
             HasData = true;
             _data = data;
         }
 
-        /// <summary> Initializes a new instance of <see cref="AiGatewayLogSettingsResource"/> class. </summary>
+        /// <summary> Initializes a new instance of <see cref="AIGatewayLogSettingsResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
-        internal AiGatewayLogSettingsResource(ArmClient client, ResourceIdentifier id) : base(client, id)
+        internal AIGatewayLogSettingsResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
             TryGetApiVersion(ResourceType, out string aiGatewayLogSettingsApiVersion);
             _aiGatewayLogSettingsResourcesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.PaloAltoNetworks.Ngfw", ResourceType.Namespace, Diagnostics);
@@ -58,7 +58,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
         public virtual bool HasData { get; }
 
         /// <summary> Gets the data representing this Feature. </summary>
-        public virtual AiGatewayLogSettingsData Data
+        public virtual AIGatewayLogSettingsData Data
         {
             get
             {
@@ -107,7 +107,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="AiGatewayLogSettingsResource"/>. </description>
+        /// <description> <see cref="AIGatewayLogSettingsResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -115,11 +115,11 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
         /// <param name="data"> Resource create parameters. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="data"/> is null. </exception>
-        public virtual async Task<ArmOperation<AiGatewayLogSettingsResource>> CreateOrUpdateAsync(WaitUntil waitUntil, AiGatewayLogSettingsData data, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<AIGatewayLogSettingsResource>> CreateOrUpdateAsync(WaitUntil waitUntil, AIGatewayLogSettingsData data, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(data, nameof(data));
 
-            using DiagnosticScope scope = _aiGatewayLogSettingsResourcesClientDiagnostics.CreateScope("AiGatewayLogSettingsResource.CreateOrUpdate");
+            using DiagnosticScope scope = _aiGatewayLogSettingsResourcesClientDiagnostics.CreateScope("AIGatewayLogSettingsResource.CreateOrUpdate");
             scope.Start();
             try
             {
@@ -127,12 +127,12 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _aiGatewayLogSettingsResourcesRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, AiGatewayLogSettingsData.ToRequestContent(data), context);
+                HttpMessage message = _aiGatewayLogSettingsResourcesRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, AIGatewayLogSettingsData.ToRequestContent(data), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<AiGatewayLogSettingsData> response = Response.FromValue(AiGatewayLogSettingsData.FromResponse(result), result);
+                Response<AIGatewayLogSettingsData> response = Response.FromValue(AIGatewayLogSettingsData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
                 RehydrationToken rehydrationToken = NextLinkOperationImplementation.GetRehydrationToken(RequestMethod.Put, uri.ToUri(), uri.ToString(), "None", null, OperationFinalStateVia.OriginalUri.ToString());
-                NgfwArmOperation<AiGatewayLogSettingsResource> operation = new NgfwArmOperation<AiGatewayLogSettingsResource>(Response.FromValue(new AiGatewayLogSettingsResource(Client, response.Value), response.GetRawResponse()), rehydrationToken);
+                NgfwArmOperation<AIGatewayLogSettingsResource> operation = new NgfwArmOperation<AIGatewayLogSettingsResource>(Response.FromValue(new AIGatewayLogSettingsResource(Client, response.Value), response.GetRawResponse()), rehydrationToken);
                 if (waitUntil == WaitUntil.Completed)
                 {
                     await operation.WaitForCompletionAsync(cancellationToken).ConfigureAwait(false);
@@ -163,7 +163,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="AiGatewayLogSettingsResource"/>. </description>
+        /// <description> <see cref="AIGatewayLogSettingsResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -171,11 +171,11 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
         /// <param name="data"> Resource create parameters. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="data"/> is null. </exception>
-        public virtual ArmOperation<AiGatewayLogSettingsResource> CreateOrUpdate(WaitUntil waitUntil, AiGatewayLogSettingsData data, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<AIGatewayLogSettingsResource> CreateOrUpdate(WaitUntil waitUntil, AIGatewayLogSettingsData data, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(data, nameof(data));
 
-            using DiagnosticScope scope = _aiGatewayLogSettingsResourcesClientDiagnostics.CreateScope("AiGatewayLogSettingsResource.CreateOrUpdate");
+            using DiagnosticScope scope = _aiGatewayLogSettingsResourcesClientDiagnostics.CreateScope("AIGatewayLogSettingsResource.CreateOrUpdate");
             scope.Start();
             try
             {
@@ -183,12 +183,12 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _aiGatewayLogSettingsResourcesRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, AiGatewayLogSettingsData.ToRequestContent(data), context);
+                HttpMessage message = _aiGatewayLogSettingsResourcesRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, AIGatewayLogSettingsData.ToRequestContent(data), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<AiGatewayLogSettingsData> response = Response.FromValue(AiGatewayLogSettingsData.FromResponse(result), result);
+                Response<AIGatewayLogSettingsData> response = Response.FromValue(AIGatewayLogSettingsData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
                 RehydrationToken rehydrationToken = NextLinkOperationImplementation.GetRehydrationToken(RequestMethod.Put, uri.ToUri(), uri.ToString(), "None", null, OperationFinalStateVia.OriginalUri.ToString());
-                NgfwArmOperation<AiGatewayLogSettingsResource> operation = new NgfwArmOperation<AiGatewayLogSettingsResource>(Response.FromValue(new AiGatewayLogSettingsResource(Client, response.Value), response.GetRawResponse()), rehydrationToken);
+                NgfwArmOperation<AIGatewayLogSettingsResource> operation = new NgfwArmOperation<AIGatewayLogSettingsResource>(Response.FromValue(new AIGatewayLogSettingsResource(Client, response.Value), response.GetRawResponse()), rehydrationToken);
                 if (waitUntil == WaitUntil.Completed)
                 {
                     operation.WaitForCompletion(cancellationToken);
@@ -219,14 +219,14 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="AiGatewayLogSettingsResource"/>. </description>
+        /// <description> <see cref="AIGatewayLogSettingsResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<Response<AiGatewayLogSettingsResource>> GetAsync(CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AIGatewayLogSettingsResource>> GetAsync(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _aiGatewayLogSettingsResourcesClientDiagnostics.CreateScope("AiGatewayLogSettingsResource.Get");
+            using DiagnosticScope scope = _aiGatewayLogSettingsResourcesClientDiagnostics.CreateScope("AIGatewayLogSettingsResource.Get");
             scope.Start();
             try
             {
@@ -236,12 +236,12 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
                 };
                 HttpMessage message = _aiGatewayLogSettingsResourcesRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<AiGatewayLogSettingsData> response = Response.FromValue(AiGatewayLogSettingsData.FromResponse(result), result);
+                Response<AIGatewayLogSettingsData> response = Response.FromValue(AIGatewayLogSettingsData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new AiGatewayLogSettingsResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new AIGatewayLogSettingsResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -267,14 +267,14 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="AiGatewayLogSettingsResource"/>. </description>
+        /// <description> <see cref="AIGatewayLogSettingsResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual Response<AiGatewayLogSettingsResource> Get(CancellationToken cancellationToken = default)
+        public virtual Response<AIGatewayLogSettingsResource> Get(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _aiGatewayLogSettingsResourcesClientDiagnostics.CreateScope("AiGatewayLogSettingsResource.Get");
+            using DiagnosticScope scope = _aiGatewayLogSettingsResourcesClientDiagnostics.CreateScope("AIGatewayLogSettingsResource.Get");
             scope.Start();
             try
             {
@@ -284,12 +284,12 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
                 };
                 HttpMessage message = _aiGatewayLogSettingsResourcesRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<AiGatewayLogSettingsData> response = Response.FromValue(AiGatewayLogSettingsData.FromResponse(result), result);
+                Response<AIGatewayLogSettingsData> response = Response.FromValue(AIGatewayLogSettingsData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new AiGatewayLogSettingsResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new AIGatewayLogSettingsResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -315,7 +315,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="AiGatewayLogSettingsResource"/>. </description>
+        /// <description> <see cref="AIGatewayLogSettingsResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -323,7 +323,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual async Task<ArmOperation> DeleteAsync(WaitUntil waitUntil, CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _aiGatewayLogSettingsResourcesClientDiagnostics.CreateScope("AiGatewayLogSettingsResource.Delete");
+            using DiagnosticScope scope = _aiGatewayLogSettingsResourcesClientDiagnostics.CreateScope("AIGatewayLogSettingsResource.Delete");
             scope.Start();
             try
             {
@@ -366,7 +366,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="AiGatewayLogSettingsResource"/>. </description>
+        /// <description> <see cref="AIGatewayLogSettingsResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -374,7 +374,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual ArmOperation Delete(WaitUntil waitUntil, CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _aiGatewayLogSettingsResourcesClientDiagnostics.CreateScope("AiGatewayLogSettingsResource.Delete");
+            using DiagnosticScope scope = _aiGatewayLogSettingsResourcesClientDiagnostics.CreateScope("AIGatewayLogSettingsResource.Delete");
             scope.Start();
             try
             {

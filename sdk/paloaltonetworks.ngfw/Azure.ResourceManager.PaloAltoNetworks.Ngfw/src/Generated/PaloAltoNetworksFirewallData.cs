@@ -180,11 +180,11 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
         }
 
         /// <summary> Strata Cloud Manager Configuration, only applicable if Strata Cloud Manager is selected. </summary>
-        public StrataCloudManagerConfig StrataCloudManagerConfig
+        public StrataCloudManagerConfiguration StrataCloudManagerConfiguration
         {
             get
             {
-                return Properties is null ? default : Properties.StrataCloudManagerConfig;
+                return Properties is null ? default : Properties.StrataCloudManagerConfiguration;
             }
             set
             {
@@ -192,7 +192,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
                 {
                     Properties = new FirewallDeploymentProperties();
                 }
-                Properties.StrataCloudManagerConfig = value;
+                Properties.StrataCloudManagerConfiguration = value;
             }
         }
 
@@ -211,11 +211,11 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
         }
 
         /// <summary> AI Gateway configuration. Required when firewallMode is AIRSM; must be absent for CNGFW firewalls. </summary>
-        public AiGatewayConfig AigwConfig
+        public AIGatewayConfiguration AIGatewayConfiguration
         {
             get
             {
-                return Properties is null ? default : Properties.AigwConfig;
+                return Properties is null ? default : Properties.AIGatewayConfiguration;
             }
             set
             {
@@ -223,7 +223,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
                 {
                     Properties = new FirewallDeploymentProperties();
                 }
-                Properties.AigwConfig = value;
+                Properties.AIGatewayConfiguration = value;
             }
         }
 

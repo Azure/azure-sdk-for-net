@@ -13,37 +13,37 @@ using Azure.ResourceManager.PaloAltoNetworks.Ngfw;
 namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
 {
     /// <summary> Storage account destination for AI Gateway logs. </summary>
-    public partial class AiGatewayLogStorageAccount
+    public partial class AIGatewayLogStorageAccount
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AiGatewayLogStorageAccount"/>. </summary>
-        /// <param name="armId"> Resource ID of the storage account. </param>
+        /// <summary> Initializes a new instance of <see cref="AIGatewayLogStorageAccount"/>. </summary>
+        /// <param name="id"> Resource ID of the storage account. </param>
         /// <param name="containerName"> Name of the blob container the logs are written to. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="armId"/> or <paramref name="containerName"/> is null. </exception>
-        public AiGatewayLogStorageAccount(ResourceIdentifier armId, string containerName)
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> or <paramref name="containerName"/> is null. </exception>
+        public AIGatewayLogStorageAccount(ResourceIdentifier id, string containerName)
         {
-            Argument.AssertNotNull(armId, nameof(armId));
+            Argument.AssertNotNull(id, nameof(id));
             Argument.AssertNotNull(containerName, nameof(containerName));
 
-            ArmId = armId;
+            Id = id;
             ContainerName = containerName;
         }
 
-        /// <summary> Initializes a new instance of <see cref="AiGatewayLogStorageAccount"/>. </summary>
-        /// <param name="armId"> Resource ID of the storage account. </param>
+        /// <summary> Initializes a new instance of <see cref="AIGatewayLogStorageAccount"/>. </summary>
+        /// <param name="id"> Resource ID of the storage account. </param>
         /// <param name="containerName"> Name of the blob container the logs are written to. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AiGatewayLogStorageAccount(ResourceIdentifier armId, string containerName, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AIGatewayLogStorageAccount(ResourceIdentifier id, string containerName, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            ArmId = armId;
+            Id = id;
             ContainerName = containerName;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Resource ID of the storage account. </summary>
-        public ResourceIdentifier ArmId { get; set; }
+        public ResourceIdentifier Id { get; set; }
 
         /// <summary> Name of the blob container the logs are written to. </summary>
         public string ContainerName { get; set; }

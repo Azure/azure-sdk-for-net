@@ -256,7 +256,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<StrataCloudManagerInstance>> ResolveStrataCloudManagerAsync(ScmLinkCodeContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<StrataCloudManagerInstance>> ResolveStrataCloudManagerAsync(StrataCloudManagerLinkCodeContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -268,7 +268,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = PaloAltoNetworksCloudngfwOperationsOperationGroupRestClient.CreateResolveStrataCloudManagerRequest(Id.SubscriptionId, ScmLinkCodeContent.ToRequestContent(content), context);
+                HttpMessage message = PaloAltoNetworksCloudngfwOperationsOperationGroupRestClient.CreateResolveStrataCloudManagerRequest(Id.SubscriptionId, StrataCloudManagerLinkCodeContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<StrataCloudManagerInstance> response = Response.FromValue(StrataCloudManagerInstance.FromResponse(result), result);
                 if (response.Value == null)
@@ -305,7 +305,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<StrataCloudManagerInstance> ResolveStrataCloudManager(ScmLinkCodeContent content, CancellationToken cancellationToken = default)
+        public virtual Response<StrataCloudManagerInstance> ResolveStrataCloudManager(StrataCloudManagerLinkCodeContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -317,7 +317,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = PaloAltoNetworksCloudngfwOperationsOperationGroupRestClient.CreateResolveStrataCloudManagerRequest(Id.SubscriptionId, ScmLinkCodeContent.ToRequestContent(content), context);
+                HttpMessage message = PaloAltoNetworksCloudngfwOperationsOperationGroupRestClient.CreateResolveStrataCloudManagerRequest(Id.SubscriptionId, StrataCloudManagerLinkCodeContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<StrataCloudManagerInstance> response = Response.FromValue(StrataCloudManagerInstance.FromResponse(result), result);
                 if (response.Value == null)

@@ -15,17 +15,17 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
     /// AI Gateway configuration for an AIRSM firewall. If the port is omitted
     /// from a create or replace request, the service uses its default.
     /// </summary>
-    public partial class AiGatewayConfig
+    public partial class AIGatewayConfiguration
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AiGatewayConfig"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="AIGatewayConfiguration"/>. </summary>
         /// <param name="name"> AI Gateway name. </param>
         /// <param name="fqdnPrefix"> Prefix of the AI Gateway fully qualified domain name. </param>
         /// <param name="publicIP"> Public IP address the AI Gateway is exposed on. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="name"/>, <paramref name="fqdnPrefix"/> or <paramref name="publicIP"/> is null. </exception>
-        public AiGatewayConfig(string name, string fqdnPrefix, IPAddressInfo publicIP)
+        public AIGatewayConfiguration(string name, string fqdnPrefix, IPAddressInfo publicIP)
         {
             Argument.AssertNotNull(name, nameof(name));
             Argument.AssertNotNull(fqdnPrefix, nameof(fqdnPrefix));
@@ -36,13 +36,13 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
             PublicIP = publicIP;
         }
 
-        /// <summary> Initializes a new instance of <see cref="AiGatewayConfig"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="AIGatewayConfiguration"/>. </summary>
         /// <param name="name"> AI Gateway name. </param>
         /// <param name="fqdnPrefix"> Prefix of the AI Gateway fully qualified domain name. </param>
         /// <param name="publicIP"> Public IP address the AI Gateway is exposed on. </param>
         /// <param name="port"> Port the AI Gateway listens on. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AiGatewayConfig(string name, string fqdnPrefix, IPAddressInfo publicIP, int? port, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AIGatewayConfiguration(string name, string fqdnPrefix, IPAddressInfo publicIP, int? port, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Name = name;
             FqdnPrefix = fqdnPrefix;

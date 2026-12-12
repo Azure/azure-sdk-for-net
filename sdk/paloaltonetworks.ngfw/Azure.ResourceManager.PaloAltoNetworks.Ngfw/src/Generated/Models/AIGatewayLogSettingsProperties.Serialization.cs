@@ -14,56 +14,56 @@ using Azure.ResourceManager.PaloAltoNetworks.Ngfw;
 namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
 {
     /// <summary> AI Gateway log settings for an AIRSM firewall. </summary>
-    public partial class AiGatewayLogSettingsProperties : IJsonModel<AiGatewayLogSettingsProperties>
+    public partial class AIGatewayLogSettingsProperties : IJsonModel<AIGatewayLogSettingsProperties>
     {
-        /// <summary> Initializes a new instance of <see cref="AiGatewayLogSettingsProperties"/> for deserialization. </summary>
-        internal AiGatewayLogSettingsProperties()
+        /// <summary> Initializes a new instance of <see cref="AIGatewayLogSettingsProperties"/> for deserialization. </summary>
+        internal AIGatewayLogSettingsProperties()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual AiGatewayLogSettingsProperties PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual AIGatewayLogSettingsProperties PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AiGatewayLogSettingsProperties>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<AIGatewayLogSettingsProperties>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeAiGatewayLogSettingsProperties(document.RootElement, options);
+                        return DeserializeAIGatewayLogSettingsProperties(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(AiGatewayLogSettingsProperties)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(AIGatewayLogSettingsProperties)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AiGatewayLogSettingsProperties>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<AIGatewayLogSettingsProperties>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerPaloAltoNetworksNgfwContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(AiGatewayLogSettingsProperties)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(AIGatewayLogSettingsProperties)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<AiGatewayLogSettingsProperties>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<AIGatewayLogSettingsProperties>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AiGatewayLogSettingsProperties IPersistableModel<AiGatewayLogSettingsProperties>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        AIGatewayLogSettingsProperties IPersistableModel<AIGatewayLogSettingsProperties>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<AiGatewayLogSettingsProperties>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<AIGatewayLogSettingsProperties>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<AiGatewayLogSettingsProperties>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<AIGatewayLogSettingsProperties>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -74,10 +74,10 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AiGatewayLogSettingsProperties>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<AIGatewayLogSettingsProperties>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(AiGatewayLogSettingsProperties)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(AIGatewayLogSettingsProperties)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("targetType"u8);
             writer.WriteStringValue(TargetType.ToString());
@@ -102,42 +102,42 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AiGatewayLogSettingsProperties IJsonModel<AiGatewayLogSettingsProperties>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        AIGatewayLogSettingsProperties IJsonModel<AIGatewayLogSettingsProperties>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual AiGatewayLogSettingsProperties JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual AIGatewayLogSettingsProperties JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AiGatewayLogSettingsProperties>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<AIGatewayLogSettingsProperties>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(AiGatewayLogSettingsProperties)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(AIGatewayLogSettingsProperties)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeAiGatewayLogSettingsProperties(document.RootElement, options);
+            return DeserializeAIGatewayLogSettingsProperties(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static AiGatewayLogSettingsProperties DeserializeAiGatewayLogSettingsProperties(JsonElement element, ModelReaderWriterOptions options)
+        internal static AIGatewayLogSettingsProperties DeserializeAIGatewayLogSettingsProperties(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
-            AiGatewayLogTargetType targetType = default;
-            AiGatewayLogStorageAccount storageAccount = default;
+            AIGatewayLogTargetType targetType = default;
+            AIGatewayLogStorageAccount storageAccount = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("targetType"u8))
                 {
-                    targetType = new AiGatewayLogTargetType(prop.Value.GetString());
+                    targetType = new AIGatewayLogTargetType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("storageAccount"u8))
                 {
-                    storageAccount = AiGatewayLogStorageAccount.DeserializeAiGatewayLogStorageAccount(prop.Value, options);
+                    storageAccount = AIGatewayLogStorageAccount.DeserializeAIGatewayLogStorageAccount(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -145,7 +145,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AiGatewayLogSettingsProperties(targetType, storageAccount, additionalBinaryDataProperties);
+            return new AIGatewayLogSettingsProperties(targetType, storageAccount, additionalBinaryDataProperties);
         }
     }
 }

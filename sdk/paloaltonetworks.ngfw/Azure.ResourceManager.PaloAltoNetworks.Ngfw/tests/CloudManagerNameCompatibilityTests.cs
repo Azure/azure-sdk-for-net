@@ -1,0 +1,173 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License.
+
+using System.ClientModel.Primitives;
+using Azure.Core;
+using Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models;
+using NUnit.Framework;
+
+namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Tests
+{
+    public class CloudManagerNameCompatibilityTests
+    {
+        [Test]
+        public void FirewallDataCloudManagerNameForwardsToStrataCloudManagerConfiguration()
+        {
+            PaloAltoNetworksFirewallData data = ArmPaloAltoNetworksNgfwModelFactory.PaloAltoNetworksFirewallData(
+                id: null,
+                name: "fw",
+                resourceType: PaloAltoNetworksFirewallResource.ResourceType,
+                systemData: null,
+                tags: null,
+                location: AzureLocation.EastUS,
+                panETag: null,
+                networkProfile: null,
+                isPanoramaManaged: null,
+                isStrataCloudManaged: null,
+                panoramaConfig: null,
+                associatedRulestack: null,
+                dnsSettings: null,
+                frontEndSettings: null,
+                provisioningState: null,
+                planData: null,
+                marketplaceDetails: null,
+                cloudManagerName: null,
+                identity: null);
+
+            Assert.IsNull(data.CloudManagerName);
+            Assert.IsNull(data.StrataCloudManagerConfiguration);
+
+            // Setting null when already unset remains a no-op.
+            data.CloudManagerName = null;
+            Assert.IsNull(data.CloudManagerName);
+            Assert.IsNull(data.StrataCloudManagerConfiguration);
+
+            data.CloudManagerName = "scm-primary";
+            Assert.AreEqual("scm-primary", data.CloudManagerName);
+            Assert.IsNotNull(data.StrataCloudManagerConfiguration);
+            Assert.AreEqual("scm-primary", data.StrataCloudManagerConfiguration.CloudManagerName);
+
+            // Updating CloudManagerName preserves LinkCode on an existing configuration.
+            data.StrataCloudManagerConfiguration.LinkCode = "link-123";
+            data.CloudManagerName = "scm-updated";
+            Assert.AreEqual("scm-updated", data.CloudManagerName);
+            Assert.AreEqual("link-123", data.StrataCloudManagerConfiguration.LinkCode);
+
+            // Clearing CloudManagerName while LinkCode is present keeps the configuration object.
+            data.CloudManagerName = null;
+            Assert.IsNull(data.CloudManagerName);
+            Assert.IsNotNull(data.StrataCloudManagerConfiguration);
+            Assert.AreEqual("link-123", data.StrataCloudManagerConfiguration.LinkCode);
+
+            // Clearing CloudManagerName when LinkCode is absent clears the configuration object.
+            data.StrataCloudManagerConfiguration.LinkCode = null;
+            data.CloudManagerName = null;
+            Assert.IsNull(data.CloudManagerName);
+            Assert.IsNull(data.StrataCloudManagerConfiguration);
+        }
+
+        [Test]
+        public void FirewallUpdatePropertiesCloudManagerNameForwardsToStrataCloudManagerConfiguration()
+        {
+            FirewallUpdateProperties properties = new FirewallUpdateProperties();
+
+            Assert.IsNull(properties.CloudManagerName);
+            Assert.IsNull(properties.StrataCloudManagerConfiguration);
+
+            properties.CloudManagerName = null;
+            Assert.IsNull(properties.StrataCloudManagerConfiguration);
+
+            properties.CloudManagerName = "scm-patch";
+            Assert.AreEqual("scm-patch", properties.CloudManagerName);
+            Assert.IsNotNull(properties.StrataCloudManagerConfiguration);
+            Assert.AreEqual("scm-patch", properties.StrataCloudManagerConfiguration.CloudManagerName);
+
+            properties.StrataCloudManagerConfiguration.LinkCode = "patch-link";
+            properties.CloudManagerName = "scm-patch-2";
+            Assert.AreEqual("scm-patch-2", properties.CloudManagerName);
+            Assert.AreEqual("patch-link", properties.StrataCloudManagerConfiguration.LinkCode);
+
+            properties.CloudManagerName = null;
+            Assert.IsNull(properties.CloudManagerName);
+            Assert.IsNotNull(properties.StrataCloudManagerConfiguration);
+            Assert.AreEqual("patch-link", properties.StrataCloudManagerConfiguration.LinkCode);
+
+            properties.StrataCloudManagerConfiguration.LinkCode = null;
+            properties.CloudManagerName = null;
+            Assert.IsNull(properties.CloudManagerName);
+            Assert.IsNull(properties.StrataCloudManagerConfiguration);
+        }
+
+        [Test]
+        public void LegacyModelFactoryOverloadsPopulateCloudManagerName()
+        {
+            PaloAltoNetworksFirewallData data = ArmPaloAltoNetworksNgfwModelFactory.PaloAltoNetworksFirewallData(
+                id: null,
+                name: "fw",
+                resourceType: PaloAltoNetworksFirewallResource.ResourceType,
+                systemData: null,
+                tags: null,
+                location: AzureLocation.EastUS,
+                panETag: null,
+                networkProfile: null,
+                isPanoramaManaged: null,
+                isStrataCloudManaged: null,
+                panoramaConfig: null,
+                associatedRulestack: null,
+                dnsSettings: null,
+                frontEndSettings: null,
+                provisioningState: null,
+                planData: null,
+                marketplaceDetails: null,
+                cloudManagerName: "scm-factory",
+                identity: null);
+
+            Assert.AreEqual("scm-factory", data.CloudManagerName);
+            Assert.AreEqual("scm-factory", data.StrataCloudManagerConfiguration.CloudManagerName);
+
+            FirewallUpdateProperties update = ArmPaloAltoNetworksNgfwModelFactory.FirewallUpdateProperties(
+                panETag: null,
+                networkProfile: null,
+                isPanoramaManaged: null,
+                isStrataCloudManaged: null,
+                panoramaConfig: null,
+                cloudManagerName: "scm-update-factory",
+                associatedRulestack: null,
+                dnsSettings: null,
+                frontEndSettings: null,
+                planData: null,
+                marketplaceDetails: null);
+
+            Assert.AreEqual("scm-update-factory", update.CloudManagerName);
+            Assert.AreEqual("scm-update-factory", update.StrataCloudManagerConfiguration.CloudManagerName);
+        }
+
+        [Test]
+        public void RenamedPreviewTypesSerializeExpectedWireNames()
+        {
+            Assert.AreEqual("CNGFW", FirewallMode.Cngfw.ToString());
+            Assert.AreEqual("AIRSM", FirewallMode.Airsm.ToString());
+
+            StrataCloudManagerLinkCodeContent linkCodeContent = new StrataCloudManagerLinkCodeContent("code-abc");
+            string linkCodeJson = ModelReaderWriter.Write(linkCodeContent, ModelReaderWriterOptions.Json, AzureResourceManagerPaloAltoNetworksNgfwContext.Default).ToString();
+            StringAssert.Contains("\"scmLinkCode\":\"code-abc\"", linkCodeJson);
+
+            ResourceIdentifier storageId = new ResourceIdentifier("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg/providers/Microsoft.Storage/storageAccounts/sa");
+            AIGatewayLogStorageAccount storageAccount = new AIGatewayLogStorageAccount(storageId, "logs");
+            Assert.AreEqual(storageId, storageAccount.Id);
+            string storageJson = ModelReaderWriter.Write(storageAccount, ModelReaderWriterOptions.Json, AzureResourceManagerPaloAltoNetworksNgfwContext.Default).ToString();
+            StringAssert.Contains("\"armId\":", storageJson);
+
+            FirewallUpdateProperties update = new FirewallUpdateProperties
+            {
+                AIGatewayConfiguration = new AIGatewayConfigurationPatch
+                {
+                    Name = "gw",
+                    Port = 443
+                }
+            };
+            string updateJson = ModelReaderWriter.Write(update, ModelReaderWriterOptions.Json, AzureResourceManagerPaloAltoNetworksNgfwContext.Default).ToString();
+            StringAssert.Contains("\"aigwConfig\":", updateJson);
+        }
+    }
+}

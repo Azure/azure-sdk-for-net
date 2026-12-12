@@ -12,32 +12,32 @@ using Azure.ResourceManager.PaloAltoNetworks.Ngfw;
 namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
 {
     /// <summary> This field is only present if Strata Cloud Manager is managing the policy for this firewall. </summary>
-    public partial class StrataCloudManagerConfig
+    public partial class StrataCloudManagerConfiguration
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="StrataCloudManagerConfig"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="StrataCloudManagerConfiguration"/>. </summary>
         /// <param name="cloudManagerName"> Strata Cloud Manager name which is intended to manage the policy for this firewall. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="cloudManagerName"/> is null. </exception>
-        public StrataCloudManagerConfig(string cloudManagerName)
+        public StrataCloudManagerConfiguration(string cloudManagerName)
         {
             Argument.AssertNotNull(cloudManagerName, nameof(cloudManagerName));
 
             CloudManagerName = cloudManagerName;
         }
 
-        /// <summary> Initializes a new instance of <see cref="StrataCloudManagerConfig"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="StrataCloudManagerConfiguration"/>. </summary>
         /// <param name="cloudManagerName"> Strata Cloud Manager name which is intended to manage the policy for this firewall. </param>
-        /// <param name="scmLinkCode">
+        /// <param name="linkCode">
         /// The Strata Cloud Manager link code supplied by the customer and validated through the
         /// resolveStrataCloudManager provider action.
         /// </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal StrataCloudManagerConfig(string cloudManagerName, string scmLinkCode, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal StrataCloudManagerConfiguration(string cloudManagerName, string linkCode, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             CloudManagerName = cloudManagerName;
-            ScmLinkCode = scmLinkCode;
+            LinkCode = linkCode;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -48,6 +48,6 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
         /// The Strata Cloud Manager link code supplied by the customer and validated through the
         /// resolveStrataCloudManager provider action.
         /// </summary>
-        public string ScmLinkCode { get; set; }
+        public string LinkCode { get; set; }
     }
 }

@@ -11,23 +11,23 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
 {
     /// <summary> AI Gateway configuration properties to update. </summary>
-    public partial class AiGatewayConfigUpdate
+    public partial class AIGatewayConfigurationPatch
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AiGatewayConfigUpdate"/>. </summary>
-        public AiGatewayConfigUpdate()
+        /// <summary> Initializes a new instance of <see cref="AIGatewayConfigurationPatch"/>. </summary>
+        public AIGatewayConfigurationPatch()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="AiGatewayConfigUpdate"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="AIGatewayConfigurationPatch"/>. </summary>
         /// <param name="name"> AI Gateway name. </param>
         /// <param name="fqdnPrefix"> Prefix of the AI Gateway fully qualified domain name. </param>
         /// <param name="publicIP"> Public IP address the AI Gateway is exposed on. </param>
         /// <param name="port"> Port the AI Gateway listens on. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AiGatewayConfigUpdate(string name, string fqdnPrefix, IPAddressInfo publicIP, int? port, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AIGatewayConfigurationPatch(string name, string fqdnPrefix, IPAddressInfo publicIP, int? port, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Name = name;
             FqdnPrefix = fqdnPrefix;

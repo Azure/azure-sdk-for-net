@@ -100,10 +100,10 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                 writer.WritePropertyName("panoramaConfig"u8);
                 writer.WriteObjectValue(PanoramaConfig, options);
             }
-            if (Optional.IsDefined(StrataCloudManagerConfig))
+            if (Optional.IsDefined(StrataCloudManagerConfiguration))
             {
                 writer.WritePropertyName("strataCloudManagerConfig"u8);
-                writer.WriteObjectValue(StrataCloudManagerConfig, options);
+                writer.WriteObjectValue(StrataCloudManagerConfiguration, options);
             }
             if (Optional.IsDefined(AssociatedRulestack))
             {
@@ -135,10 +135,10 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                 writer.WritePropertyName("marketplaceDetails"u8);
                 writer.WriteObjectValue(MarketplaceDetails, options);
             }
-            if (Optional.IsDefined(AigwConfig))
+            if (Optional.IsDefined(AIGatewayConfiguration))
             {
                 writer.WritePropertyName("aigwConfig"u8);
-                writer.WriteObjectValue(AigwConfig, options);
+                writer.WriteObjectValue(AIGatewayConfiguration, options);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -187,13 +187,13 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
             FirewallBooleanType? isPanoramaManaged = default;
             FirewallBooleanType? isStrataCloudManaged = default;
             FirewallPanoramaConfiguration panoramaConfig = default;
-            StrataCloudManagerConfig strataCloudManagerConfig = default;
+            StrataCloudManagerConfiguration strataCloudManagerConfiguration = default;
             RulestackDetails associatedRulestack = default;
             FirewallDnsSettings dnsSettings = default;
             IList<FirewallFrontendSetting> frontEndSettings = default;
             FirewallBillingPlanInfo planData = default;
             PanFirewallMarketplaceDetails marketplaceDetails = default;
-            AiGatewayConfigUpdate aigwConfig = default;
+            AIGatewayConfigurationPatch aiGatewayConfiguration = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -248,7 +248,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                     {
                         continue;
                     }
-                    strataCloudManagerConfig = StrataCloudManagerConfig.DeserializeStrataCloudManagerConfig(prop.Value, options);
+                    strataCloudManagerConfiguration = StrataCloudManagerConfiguration.DeserializeStrataCloudManagerConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("associatedRulestack"u8))
@@ -307,7 +307,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                     {
                         continue;
                     }
-                    aigwConfig = AiGatewayConfigUpdate.DeserializeAiGatewayConfigUpdate(prop.Value, options);
+                    aiGatewayConfiguration = AIGatewayConfigurationPatch.DeserializeAIGatewayConfigurationPatch(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -321,13 +321,13 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                 isPanoramaManaged,
                 isStrataCloudManaged,
                 panoramaConfig,
-                strataCloudManagerConfig,
+                strataCloudManagerConfiguration,
                 associatedRulestack,
                 dnsSettings,
                 frontEndSettings ?? new ChangeTrackingList<FirewallFrontendSetting>(),
                 planData,
                 marketplaceDetails,
-                aigwConfig,
+                aiGatewayConfiguration,
                 additionalBinaryDataProperties);
         }
     }

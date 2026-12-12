@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
 
         /// <summary> Converts a string to a <see cref="FirewallLoadDistribution"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator FirewallLoadDistribution?(string value) => value == null ? null : new FirewallLoadDistribution(value);
+        public static implicit operator FirewallLoadDistribution?(string value) => value == null ? (FirewallLoadDistribution?)null : new FirewallLoadDistribution(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

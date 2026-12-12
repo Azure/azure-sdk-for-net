@@ -12,16 +12,16 @@ using Azure.ResourceManager.PaloAltoNetworks.Ngfw;
 namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
 {
     /// <summary> Destination type for AI Gateway logs. </summary>
-    public readonly partial struct AiGatewayLogTargetType : IEquatable<AiGatewayLogTargetType>
+    public readonly partial struct AIGatewayLogTargetType : IEquatable<AIGatewayLogTargetType>
     {
         private readonly string _value;
         /// <summary> Logs are written to an Azure Storage account blob container. </summary>
         private const string StorageAccountValue = "STORAGE_ACCOUNT";
 
-        /// <summary> Initializes a new instance of <see cref="AiGatewayLogTargetType"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="AIGatewayLogTargetType"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public AiGatewayLogTargetType(string value)
+        public AIGatewayLogTargetType(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -29,32 +29,32 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
         }
 
         /// <summary> Logs are written to an Azure Storage account blob container. </summary>
-        public static AiGatewayLogTargetType StorageAccount { get; } = new AiGatewayLogTargetType(StorageAccountValue);
+        public static AIGatewayLogTargetType StorageAccount { get; } = new AIGatewayLogTargetType(StorageAccountValue);
 
-        /// <summary> Determines if two <see cref="AiGatewayLogTargetType"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="AIGatewayLogTargetType"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(AiGatewayLogTargetType left, AiGatewayLogTargetType right) => left.Equals(right);
+        public static bool operator ==(AIGatewayLogTargetType left, AIGatewayLogTargetType right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="AiGatewayLogTargetType"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="AIGatewayLogTargetType"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(AiGatewayLogTargetType left, AiGatewayLogTargetType right) => !left.Equals(right);
+        public static bool operator !=(AIGatewayLogTargetType left, AIGatewayLogTargetType right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="AiGatewayLogTargetType"/>. </summary>
+        /// <summary> Converts a string to a <see cref="AIGatewayLogTargetType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AiGatewayLogTargetType(string value) => new AiGatewayLogTargetType(value);
+        public static implicit operator AIGatewayLogTargetType(string value) => new AIGatewayLogTargetType(value);
 
-        /// <summary> Converts a string to a <see cref="AiGatewayLogTargetType"/>. </summary>
+        /// <summary> Converts a string to a <see cref="AIGatewayLogTargetType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AiGatewayLogTargetType?(string value) => value == null ? null : new AiGatewayLogTargetType(value);
+        public static implicit operator AIGatewayLogTargetType?(string value) => value == null ? (AIGatewayLogTargetType?)null : new AIGatewayLogTargetType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is AiGatewayLogTargetType other && Equals(other);
+        public override bool Equals(object obj) => obj is AIGatewayLogTargetType other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(AiGatewayLogTargetType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(AIGatewayLogTargetType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

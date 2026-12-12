@@ -1055,11 +1055,11 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
             return new LogIngestionSettingsResource(Client, Id.AppendChildResource("logIngestionSettings", "default"));
         }
 
-        /// <summary> Gets an object representing a <see cref="AiGatewayLogSettingsResource"/> along with the instance operations that can be performed on it in the <see cref="PaloAltoNetworksFirewallResource"/>. </summary>
-        /// <returns> Returns a <see cref="AiGatewayLogSettingsResource"/> object. </returns>
-        public virtual AiGatewayLogSettingsResource GetAiGatewayLogSettings()
+        /// <summary> Gets an object representing a <see cref="AIGatewayLogSettingsResource"/> along with the instance operations that can be performed on it in the <see cref="PaloAltoNetworksFirewallResource"/>. </summary>
+        /// <returns> Returns a <see cref="AIGatewayLogSettingsResource"/> object. </returns>
+        public virtual AIGatewayLogSettingsResource GetAIGatewayLogSettings()
         {
-            return new AiGatewayLogSettingsResource(Client, Id.AppendChildResource("aiGatewayLogSettings", "default"));
+            return new AIGatewayLogSettingsResource(Client, Id.AppendChildResource("aiGatewayLogSettings", "default"));
         }
 
         /// <summary> Gets an object representing a <see cref="MetricsObjectFirewallResource"/> along with the instance operations that can be performed on it in the <see cref="PaloAltoNetworksFirewallResource"/>. </summary>

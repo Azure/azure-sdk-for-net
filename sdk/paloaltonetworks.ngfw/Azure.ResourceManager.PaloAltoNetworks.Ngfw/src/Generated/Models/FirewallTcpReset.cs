@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
 
         /// <summary> Converts a string to a <see cref="FirewallTcpReset"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator FirewallTcpReset?(string value) => value == null ? null : new FirewallTcpReset(value);
+        public static implicit operator FirewallTcpReset?(string value) => value == null ? (FirewallTcpReset?)null : new FirewallTcpReset(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

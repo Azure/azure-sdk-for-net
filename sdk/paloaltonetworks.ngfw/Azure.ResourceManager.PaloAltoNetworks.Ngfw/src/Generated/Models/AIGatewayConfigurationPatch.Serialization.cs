@@ -13,60 +13,52 @@ using Azure.ResourceManager.PaloAltoNetworks.Ngfw;
 
 namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
 {
-    /// <summary>
-    /// AI Gateway configuration for an AIRSM firewall. If the port is omitted
-    /// from a create or replace request, the service uses its default.
-    /// </summary>
-    public partial class AiGatewayConfig : IJsonModel<AiGatewayConfig>
+    /// <summary> AI Gateway configuration properties to update. </summary>
+    public partial class AIGatewayConfigurationPatch : IJsonModel<AIGatewayConfigurationPatch>
     {
-        /// <summary> Initializes a new instance of <see cref="AiGatewayConfig"/> for deserialization. </summary>
-        internal AiGatewayConfig()
-        {
-        }
-
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual AiGatewayConfig PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual AIGatewayConfigurationPatch PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AiGatewayConfig>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<AIGatewayConfigurationPatch>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeAiGatewayConfig(document.RootElement, options);
+                        return DeserializeAIGatewayConfigurationPatch(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(AiGatewayConfig)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(AIGatewayConfigurationPatch)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AiGatewayConfig>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<AIGatewayConfigurationPatch>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerPaloAltoNetworksNgfwContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(AiGatewayConfig)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(AIGatewayConfigurationPatch)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<AiGatewayConfig>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<AIGatewayConfigurationPatch>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AiGatewayConfig IPersistableModel<AiGatewayConfig>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        AIGatewayConfigurationPatch IPersistableModel<AIGatewayConfigurationPatch>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<AiGatewayConfig>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<AIGatewayConfigurationPatch>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<AiGatewayConfig>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<AIGatewayConfigurationPatch>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -77,17 +69,26 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AiGatewayConfig>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<AIGatewayConfigurationPatch>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(AiGatewayConfig)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(AIGatewayConfigurationPatch)} does not support writing '{format}' format.");
             }
-            writer.WritePropertyName("name"u8);
-            writer.WriteStringValue(Name);
-            writer.WritePropertyName("fqdnPrefix"u8);
-            writer.WriteStringValue(FqdnPrefix);
-            writer.WritePropertyName("publicIp"u8);
-            writer.WriteObjectValue(PublicIP, options);
+            if (Optional.IsDefined(Name))
+            {
+                writer.WritePropertyName("name"u8);
+                writer.WriteStringValue(Name);
+            }
+            if (Optional.IsDefined(FqdnPrefix))
+            {
+                writer.WritePropertyName("fqdnPrefix"u8);
+                writer.WriteStringValue(FqdnPrefix);
+            }
+            if (Optional.IsDefined(PublicIP))
+            {
+                writer.WritePropertyName("publicIp"u8);
+                writer.WriteObjectValue(PublicIP, options);
+            }
             if (Optional.IsDefined(Port))
             {
                 writer.WritePropertyName("port"u8);
@@ -112,24 +113,24 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AiGatewayConfig IJsonModel<AiGatewayConfig>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        AIGatewayConfigurationPatch IJsonModel<AIGatewayConfigurationPatch>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual AiGatewayConfig JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual AIGatewayConfigurationPatch JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AiGatewayConfig>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<AIGatewayConfigurationPatch>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(AiGatewayConfig)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(AIGatewayConfigurationPatch)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeAiGatewayConfig(document.RootElement, options);
+            return DeserializeAIGatewayConfigurationPatch(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static AiGatewayConfig DeserializeAiGatewayConfig(JsonElement element, ModelReaderWriterOptions options)
+        internal static AIGatewayConfigurationPatch DeserializeAIGatewayConfigurationPatch(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -154,6 +155,10 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                 }
                 if (prop.NameEquals("publicIp"u8))
                 {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
                     publicIP = IPAddressInfo.DeserializeIPAddressInfo(prop.Value, options);
                     continue;
                 }
@@ -171,7 +176,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AiGatewayConfig(name, fqdnPrefix, publicIP, port, additionalBinaryDataProperties);
+            return new AIGatewayConfigurationPatch(name, fqdnPrefix, publicIP, port, additionalBinaryDataProperties);
         }
     }
 }

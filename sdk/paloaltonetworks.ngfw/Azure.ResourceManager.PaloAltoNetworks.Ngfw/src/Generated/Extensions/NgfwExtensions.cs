@@ -81,21 +81,21 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="AiGatewayLogSettingsResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="AIGatewayLogSettingsResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockablePaloAltoNetworksNgfwArmClient.GetAiGatewayLogSettingsResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockablePaloAltoNetworksNgfwArmClient.GetAIGatewayLogSettingsResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="AiGatewayLogSettingsResource"/> object. </returns>
-        public static AiGatewayLogSettingsResource GetAiGatewayLogSettingsResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="AIGatewayLogSettingsResource"/> object. </returns>
+        public static AIGatewayLogSettingsResource GetAIGatewayLogSettingsResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockablePaloAltoNetworksNgfwArmClient(client).GetAiGatewayLogSettingsResource(id);
+            return GetMockablePaloAltoNetworksNgfwArmClient(client).GetAIGatewayLogSettingsResource(id);
         }
 
         /// <summary>
@@ -610,14 +610,14 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
         /// so the instance can be shown to the customer before it is committed onto a firewall.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockablePaloAltoNetworksNgfwSubscriptionResource.ResolveStrataCloudManagerAsync(ScmLinkCodeContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockablePaloAltoNetworksNgfwSubscriptionResource.ResolveStrataCloudManagerAsync(StrataCloudManagerLinkCodeContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static async Task<Response<StrataCloudManagerInstance>> ResolveStrataCloudManagerAsync(this SubscriptionResource subscriptionResource, ScmLinkCodeContent content, CancellationToken cancellationToken = default)
+        public static async Task<Response<StrataCloudManagerInstance>> ResolveStrataCloudManagerAsync(this SubscriptionResource subscriptionResource, StrataCloudManagerLinkCodeContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
@@ -629,14 +629,14 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
         /// so the instance can be shown to the customer before it is committed onto a firewall.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockablePaloAltoNetworksNgfwSubscriptionResource.ResolveStrataCloudManager(ScmLinkCodeContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockablePaloAltoNetworksNgfwSubscriptionResource.ResolveStrataCloudManager(StrataCloudManagerLinkCodeContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static Response<StrataCloudManagerInstance> ResolveStrataCloudManager(this SubscriptionResource subscriptionResource, ScmLinkCodeContent content, CancellationToken cancellationToken = default)
+        public static Response<StrataCloudManagerInstance> ResolveStrataCloudManager(this SubscriptionResource subscriptionResource, StrataCloudManagerLinkCodeContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 

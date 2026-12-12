@@ -191,10 +191,10 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="Ngfw.AiGatewayLogSettingsData"/> instance for mocking. </returns>
-        public static AiGatewayLogSettingsData AiGatewayLogSettingsData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AiGatewayLogSettingsProperties properties = default)
+        /// <returns> A new <see cref="Ngfw.AIGatewayLogSettingsData"/> instance for mocking. </returns>
+        public static AIGatewayLogSettingsData AIGatewayLogSettingsData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AIGatewayLogSettingsProperties properties = default)
         {
-            return new AiGatewayLogSettingsData(
+            return new AIGatewayLogSettingsData(
                 id,
                 name,
                 resourceType,
@@ -206,27 +206,27 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
         /// <summary> AI Gateway log settings for an AIRSM firewall. </summary>
         /// <param name="targetType"> Log destination type. </param>
         /// <param name="storageAccount"> Storage account destination for the logs. </param>
-        /// <returns> A new <see cref="Models.AiGatewayLogSettingsProperties"/> instance for mocking. </returns>
-        public static AiGatewayLogSettingsProperties AiGatewayLogSettingsProperties(AiGatewayLogTargetType targetType = default, AiGatewayLogStorageAccount storageAccount = default)
+        /// <returns> A new <see cref="Models.AIGatewayLogSettingsProperties"/> instance for mocking. </returns>
+        public static AIGatewayLogSettingsProperties AIGatewayLogSettingsProperties(AIGatewayLogTargetType targetType = default, AIGatewayLogStorageAccount storageAccount = default)
         {
-            return new AiGatewayLogSettingsProperties(targetType, storageAccount, default);
+            return new AIGatewayLogSettingsProperties(targetType, storageAccount, default);
         }
 
         /// <summary> Storage account destination for AI Gateway logs. </summary>
-        /// <param name="armId"> Resource ID of the storage account. </param>
+        /// <param name="id"> Resource ID of the storage account. </param>
         /// <param name="containerName"> Name of the blob container the logs are written to. </param>
-        /// <returns> A new <see cref="Models.AiGatewayLogStorageAccount"/> instance for mocking. </returns>
-        public static AiGatewayLogStorageAccount AiGatewayLogStorageAccount(ResourceIdentifier armId = default, string containerName = default)
+        /// <returns> A new <see cref="Models.AIGatewayLogStorageAccount"/> instance for mocking. </returns>
+        public static AIGatewayLogStorageAccount AIGatewayLogStorageAccount(ResourceIdentifier id = default, string containerName = default)
         {
-            return new AiGatewayLogStorageAccount(armId, containerName, default);
+            return new AIGatewayLogStorageAccount(id, containerName, default);
         }
 
         /// <summary> The Strata Cloud Manager link code to resolve. </summary>
-        /// <param name="scmLinkCode"> The Strata Cloud Manager link code supplied by the customer. </param>
-        /// <returns> A new <see cref="Models.ScmLinkCodeContent"/> instance for mocking. </returns>
-        public static ScmLinkCodeContent ScmLinkCodeContent(string scmLinkCode = default)
+        /// <param name="linkCode"> The Strata Cloud Manager link code supplied by the customer. </param>
+        /// <returns> A new <see cref="Models.StrataCloudManagerLinkCodeContent"/> instance for mocking. </returns>
+        public static StrataCloudManagerLinkCodeContent StrataCloudManagerLinkCodeContent(string linkCode = default)
         {
-            return new ScmLinkCodeContent(scmLinkCode, default);
+            return new StrataCloudManagerLinkCodeContent(linkCode, default);
         }
 
         /// <summary> The Strata Cloud Manager instance a link code is bound to. </summary>
@@ -793,14 +793,14 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
         /// <param name="isPanoramaManaged"> Panorama Managed: Default is False. Default will be CloudSec managed. </param>
         /// <param name="isStrataCloudManaged"> Strata Cloud Managed: Default is False. Default will be CloudSec managed. </param>
         /// <param name="panoramaConfig"> Panorama Configuration. </param>
-        /// <param name="strataCloudManagerConfig"> Strata Cloud Manager Configuration, only applicable if Strata Cloud Manager is selected. </param>
+        /// <param name="strataCloudManagerConfiguration"> Strata Cloud Manager Configuration, only applicable if Strata Cloud Manager is selected. </param>
         /// <param name="firewallMode">
         /// The firewall mode this resource provisions, derived by the service from the Marketplace plan.
         /// This property is read-only: any caller-supplied value is discarded and replaced with the mode
         /// derived from the plan. It is absent on firewalls stored before this property was introduced,
         /// and a reader must treat an absent value as CNGFW.
         /// </param>
-        /// <param name="aigwConfig"> AI Gateway configuration. Required when firewallMode is AIRSM; must be absent for CNGFW firewalls. </param>
+        /// <param name="aiGatewayConfiguration"> AI Gateway configuration. Required when firewallMode is AIRSM; must be absent for CNGFW firewalls. </param>
         /// <param name="associatedRulestack"> Associated Rulestack. </param>
         /// <param name="dnsSettings"> DNS settings for Firewall. </param>
         /// <param name="frontEndSettings"> Frontend settings for Firewall. </param>
@@ -809,7 +809,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
         /// <param name="marketplaceDetails"> Marketplace details. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <returns> A new <see cref="Ngfw.PaloAltoNetworksFirewallData"/> instance for mocking. </returns>
-        public static PaloAltoNetworksFirewallData PaloAltoNetworksFirewallData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ETag? panETag, string firewallSku, int? sessionDrainTimeoutInMinutes, FirewallNetworkProfile networkProfile, FirewallBooleanType? isPanoramaManaged, FirewallBooleanType? isStrataCloudManaged, FirewallPanoramaConfiguration panoramaConfig, StrataCloudManagerConfig strataCloudManagerConfig, FirewallMode? firewallMode, AiGatewayConfig aigwConfig, RulestackDetails associatedRulestack, FirewallDnsSettings dnsSettings, IEnumerable<FirewallFrontendSetting> frontEndSettings = default, FirewallProvisioningState? provisioningState = default, FirewallBillingPlanInfo planData = default, PanFirewallMarketplaceDetails marketplaceDetails = default, ManagedServiceIdentity identity = default)
+        public static PaloAltoNetworksFirewallData PaloAltoNetworksFirewallData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ETag? panETag, string firewallSku, int? sessionDrainTimeoutInMinutes, FirewallNetworkProfile networkProfile, FirewallBooleanType? isPanoramaManaged, FirewallBooleanType? isStrataCloudManaged, FirewallPanoramaConfiguration panoramaConfig, StrataCloudManagerConfiguration strataCloudManagerConfiguration, FirewallMode? firewallMode, AIGatewayConfiguration aiGatewayConfiguration, RulestackDetails associatedRulestack, FirewallDnsSettings dnsSettings, IEnumerable<FirewallFrontendSetting> frontEndSettings = default, FirewallProvisioningState? provisioningState = default, FirewallBillingPlanInfo planData = default, PanFirewallMarketplaceDetails marketplaceDetails = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -820,7 +820,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                panETag is null && firewallSku is null && sessionDrainTimeoutInMinutes is null && networkProfile is null && isPanoramaManaged is null && isStrataCloudManaged is null && panoramaConfig is null && strataCloudManagerConfig is null && firewallMode is null && aigwConfig is null && associatedRulestack is null && dnsSettings is null && frontEndSettings is null && provisioningState is null && planData is null && marketplaceDetails is null ? default : new FirewallDeploymentProperties(
+                panETag is null && firewallSku is null && sessionDrainTimeoutInMinutes is null && networkProfile is null && isPanoramaManaged is null && isStrataCloudManaged is null && panoramaConfig is null && strataCloudManagerConfiguration is null && firewallMode is null && aiGatewayConfiguration is null && associatedRulestack is null && dnsSettings is null && frontEndSettings is null && provisioningState is null && planData is null && marketplaceDetails is null ? default : new FirewallDeploymentProperties(
                     panETag,
                     firewallSku,
                     sessionDrainTimeoutInMinutes,
@@ -828,9 +828,9 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                     isPanoramaManaged,
                     isStrataCloudManaged,
                     panoramaConfig,
-                    strataCloudManagerConfig,
+                    strataCloudManagerConfiguration,
                     firewallMode,
-                    aigwConfig,
+                    aiGatewayConfiguration,
                     associatedRulestack,
                     dnsSettings,
                     (frontEndSettings ?? new ChangeTrackingList<FirewallFrontendSetting>()).ToList(),
@@ -948,14 +948,14 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
 
         /// <summary> This field is only present if Strata Cloud Manager is managing the policy for this firewall. </summary>
         /// <param name="cloudManagerName"> Strata Cloud Manager name which is intended to manage the policy for this firewall. </param>
-        /// <param name="scmLinkCode">
+        /// <param name="linkCode">
         /// The Strata Cloud Manager link code supplied by the customer and validated through the
         /// resolveStrataCloudManager provider action.
         /// </param>
-        /// <returns> A new <see cref="Models.StrataCloudManagerConfig"/> instance for mocking. </returns>
-        public static StrataCloudManagerConfig StrataCloudManagerConfig(string cloudManagerName = default, string scmLinkCode = default)
+        /// <returns> A new <see cref="Models.StrataCloudManagerConfiguration"/> instance for mocking. </returns>
+        public static StrataCloudManagerConfiguration StrataCloudManagerConfiguration(string cloudManagerName = default, string linkCode = default)
         {
-            return new StrataCloudManagerConfig(cloudManagerName, scmLinkCode, default);
+            return new StrataCloudManagerConfiguration(cloudManagerName, linkCode, default);
         }
 
         /// <summary>
@@ -966,10 +966,10 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
         /// <param name="fqdnPrefix"> Prefix of the AI Gateway fully qualified domain name. </param>
         /// <param name="publicIP"> Public IP address the AI Gateway is exposed on. </param>
         /// <param name="port"> Port the AI Gateway listens on. </param>
-        /// <returns> A new <see cref="Models.AiGatewayConfig"/> instance for mocking. </returns>
-        public static AiGatewayConfig AiGatewayConfig(string name = default, string fqdnPrefix = default, IPAddressInfo publicIP = default, int? port = default)
+        /// <returns> A new <see cref="Models.AIGatewayConfiguration"/> instance for mocking. </returns>
+        public static AIGatewayConfiguration AIGatewayConfiguration(string name = default, string fqdnPrefix = default, IPAddressInfo publicIP = default, int? port = default)
         {
-            return new AiGatewayConfig(name, fqdnPrefix, publicIP, port, default);
+            return new AIGatewayConfiguration(name, fqdnPrefix, publicIP, port, default);
         }
 
         /// <summary> Associated rulestack details. </summary>
@@ -1065,15 +1065,15 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
         /// <param name="isPanoramaManaged"> Panorama Managed: Default is False. Default will be CloudSec managed. </param>
         /// <param name="isStrataCloudManaged"> Strata Cloud Managed: Default is False. Default will be CloudSec managed. </param>
         /// <param name="panoramaConfig"> Panorama Configuration. </param>
-        /// <param name="strataCloudManagerConfig"> Strata Cloud Manager Configuration, only applicable if Strata Cloud Manager is selected. </param>
+        /// <param name="strataCloudManagerConfiguration"> Strata Cloud Manager Configuration, only applicable if Strata Cloud Manager is selected. </param>
         /// <param name="associatedRulestack"> Associated Rulestack. </param>
         /// <param name="dnsSettings"> DNS settings for Firewall. </param>
         /// <param name="frontEndSettings"> Frontend settings for Firewall. </param>
         /// <param name="planData"> Billing plan information. </param>
         /// <param name="marketplaceDetails"> Marketplace details. </param>
-        /// <param name="aigwConfig"> AI Gateway configuration updates for an AIRSM firewall. </param>
+        /// <param name="aiGatewayConfiguration"> AI Gateway configuration updates for an AIRSM firewall. </param>
         /// <returns> A new <see cref="Models.FirewallUpdateProperties"/> instance for mocking. </returns>
-        public static FirewallUpdateProperties FirewallUpdateProperties(ETag? panETag = default, FirewallNetworkProfile networkProfile = default, FirewallBooleanType? isPanoramaManaged = default, FirewallBooleanType? isStrataCloudManaged = default, FirewallPanoramaConfiguration panoramaConfig = default, StrataCloudManagerConfig strataCloudManagerConfig = default, RulestackDetails associatedRulestack = default, FirewallDnsSettings dnsSettings = default, IEnumerable<FirewallFrontendSetting> frontEndSettings = default, FirewallBillingPlanInfo planData = default, PanFirewallMarketplaceDetails marketplaceDetails = default, AiGatewayConfigUpdate aigwConfig = default)
+        public static FirewallUpdateProperties FirewallUpdateProperties(ETag? panETag = default, FirewallNetworkProfile networkProfile = default, FirewallBooleanType? isPanoramaManaged = default, FirewallBooleanType? isStrataCloudManaged = default, FirewallPanoramaConfiguration panoramaConfig = default, StrataCloudManagerConfiguration strataCloudManagerConfiguration = default, RulestackDetails associatedRulestack = default, FirewallDnsSettings dnsSettings = default, IEnumerable<FirewallFrontendSetting> frontEndSettings = default, FirewallBillingPlanInfo planData = default, PanFirewallMarketplaceDetails marketplaceDetails = default, AIGatewayConfigurationPatch aiGatewayConfiguration = default)
         {
             frontEndSettings ??= new ChangeTrackingList<FirewallFrontendSetting>();
 
@@ -1083,13 +1083,13 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                 isPanoramaManaged,
                 isStrataCloudManaged,
                 panoramaConfig,
-                strataCloudManagerConfig,
+                strataCloudManagerConfiguration,
                 associatedRulestack,
                 dnsSettings,
                 (frontEndSettings ?? new ChangeTrackingList<FirewallFrontendSetting>()).ToList(),
                 planData,
                 marketplaceDetails,
-                aigwConfig,
+                aiGatewayConfiguration,
                 default);
         }
 
@@ -1098,10 +1098,10 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
         /// <param name="fqdnPrefix"> Prefix of the AI Gateway fully qualified domain name. </param>
         /// <param name="publicIP"> Public IP address the AI Gateway is exposed on. </param>
         /// <param name="port"> Port the AI Gateway listens on. </param>
-        /// <returns> A new <see cref="Models.AiGatewayConfigUpdate"/> instance for mocking. </returns>
-        public static AiGatewayConfigUpdate AiGatewayConfigUpdate(string name = default, string fqdnPrefix = default, IPAddressInfo publicIP = default, int? port = default)
+        /// <returns> A new <see cref="Models.AIGatewayConfigurationPatch"/> instance for mocking. </returns>
+        public static AIGatewayConfigurationPatch AIGatewayConfigurationPatch(string name = default, string fqdnPrefix = default, IPAddressInfo publicIP = default, int? port = default)
         {
-            return new AiGatewayConfigUpdate(name, fqdnPrefix, publicIP, port, default);
+            return new AIGatewayConfigurationPatch(name, fqdnPrefix, publicIP, port, default);
         }
 
         /// <summary> PAN Rulestack Describe Object. </summary>
@@ -1562,7 +1562,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                     isPanoramaManaged,
                     isStrataCloudManaged,
                     panoramaConfig,
-                    cloudManagerName is null ? default : new StrataCloudManagerConfig(cloudManagerName, default, default),
+                    cloudManagerName is null ? default : new StrataCloudManagerConfiguration(cloudManagerName, default, default),
                     default,
                     default,
                     associatedRulestack,
@@ -1645,7 +1645,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                 isPanoramaManaged,
                 isStrataCloudManaged,
                 panoramaConfig,
-                cloudManagerName is null ? default : new StrataCloudManagerConfig(cloudManagerName, default, default),
+                cloudManagerName is null ? default : new StrataCloudManagerConfiguration(cloudManagerName, default, default),
                 associatedRulestack,
                 dnsSettings,
                 (frontEndSettings ?? new ChangeTrackingList<FirewallFrontendSetting>()).ToList(),

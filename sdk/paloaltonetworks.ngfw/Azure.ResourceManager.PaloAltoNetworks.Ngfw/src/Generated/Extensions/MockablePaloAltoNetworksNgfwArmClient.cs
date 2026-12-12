@@ -57,13 +57,19 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
             return new LogIngestionSettingsResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="AiGatewayLogSettingsResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="AIGatewayLogSettingsResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="AiGatewayLogSettingsResource"/> object. </returns>
-        public virtual AiGatewayLogSettingsResource GetAiGatewayLogSettingsResource(ResourceIdentifier id)
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
+        /// <returns> Returns a <see cref="AIGatewayLogSettingsResource"/> object. </returns>
+        public virtual AIGatewayLogSettingsResource GetAIGatewayLogSettingsResource(ResourceIdentifier id)
         {
-            AiGatewayLogSettingsResource.ValidateResourceId(id);
-            return new AiGatewayLogSettingsResource(Client, id);
+            Argument.AssertNotNull(id, nameof(id));
+
+            if (id.ResourceType == AIGatewayLogSettingsResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
+            }
+            return new AIGatewayLogSettingsResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="OfferPlanGroupResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -71,7 +77,6 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
         /// <returns> Returns a <see cref="OfferPlanGroupResource"/> object. </returns>
         public virtual OfferPlanGroupResource GetOfferPlanGroupResource(ResourceIdentifier id)
         {
-            OfferPlanGroupResource.ValidateResourceId(id);
             return new OfferPlanGroupResource(Client, id);
         }
 

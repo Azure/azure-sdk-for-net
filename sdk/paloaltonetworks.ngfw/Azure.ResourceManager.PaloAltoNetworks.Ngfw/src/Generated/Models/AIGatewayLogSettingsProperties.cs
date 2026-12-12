@@ -12,16 +12,16 @@ using Azure.ResourceManager.PaloAltoNetworks.Ngfw;
 namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
 {
     /// <summary> AI Gateway log settings for an AIRSM firewall. </summary>
-    public partial class AiGatewayLogSettingsProperties
+    public partial class AIGatewayLogSettingsProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AiGatewayLogSettingsProperties"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="AIGatewayLogSettingsProperties"/>. </summary>
         /// <param name="targetType"> Log destination type. </param>
         /// <param name="storageAccount"> Storage account destination for the logs. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="storageAccount"/> is null. </exception>
-        public AiGatewayLogSettingsProperties(AiGatewayLogTargetType targetType, AiGatewayLogStorageAccount storageAccount)
+        public AIGatewayLogSettingsProperties(AIGatewayLogTargetType targetType, AIGatewayLogStorageAccount storageAccount)
         {
             Argument.AssertNotNull(storageAccount, nameof(storageAccount));
 
@@ -29,11 +29,11 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
             StorageAccount = storageAccount;
         }
 
-        /// <summary> Initializes a new instance of <see cref="AiGatewayLogSettingsProperties"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="AIGatewayLogSettingsProperties"/>. </summary>
         /// <param name="targetType"> Log destination type. </param>
         /// <param name="storageAccount"> Storage account destination for the logs. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AiGatewayLogSettingsProperties(AiGatewayLogTargetType targetType, AiGatewayLogStorageAccount storageAccount, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AIGatewayLogSettingsProperties(AIGatewayLogTargetType targetType, AIGatewayLogStorageAccount storageAccount, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             TargetType = targetType;
             StorageAccount = storageAccount;
@@ -41,9 +41,9 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
         }
 
         /// <summary> Log destination type. </summary>
-        public AiGatewayLogTargetType TargetType { get; set; }
+        public AIGatewayLogTargetType TargetType { get; set; }
 
         /// <summary> Storage account destination for the logs. </summary>
-        public AiGatewayLogStorageAccount StorageAccount { get; set; }
+        public AIGatewayLogStorageAccount StorageAccount { get; set; }
     }
 }

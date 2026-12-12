@@ -9,62 +9,61 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Core;
 using Azure.ResourceManager.PaloAltoNetworks.Ngfw;
 
 namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
 {
-    /// <summary> Storage account destination for AI Gateway logs. </summary>
-    public partial class AiGatewayLogStorageAccount : IJsonModel<AiGatewayLogStorageAccount>
+    /// <summary> This field is only present if Strata Cloud Manager is managing the policy for this firewall. </summary>
+    public partial class StrataCloudManagerConfiguration : IJsonModel<StrataCloudManagerConfiguration>
     {
-        /// <summary> Initializes a new instance of <see cref="AiGatewayLogStorageAccount"/> for deserialization. </summary>
-        internal AiGatewayLogStorageAccount()
+        /// <summary> Initializes a new instance of <see cref="StrataCloudManagerConfiguration"/> for deserialization. </summary>
+        internal StrataCloudManagerConfiguration()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual AiGatewayLogStorageAccount PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual StrataCloudManagerConfiguration PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AiGatewayLogStorageAccount>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<StrataCloudManagerConfiguration>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeAiGatewayLogStorageAccount(document.RootElement, options);
+                        return DeserializeStrataCloudManagerConfiguration(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(AiGatewayLogStorageAccount)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(StrataCloudManagerConfiguration)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AiGatewayLogStorageAccount>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<StrataCloudManagerConfiguration>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerPaloAltoNetworksNgfwContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(AiGatewayLogStorageAccount)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(StrataCloudManagerConfiguration)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<AiGatewayLogStorageAccount>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<StrataCloudManagerConfiguration>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AiGatewayLogStorageAccount IPersistableModel<AiGatewayLogStorageAccount>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        StrataCloudManagerConfiguration IPersistableModel<StrataCloudManagerConfiguration>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<AiGatewayLogStorageAccount>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<StrataCloudManagerConfiguration>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<AiGatewayLogStorageAccount>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<StrataCloudManagerConfiguration>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -75,15 +74,18 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AiGatewayLogStorageAccount>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<StrataCloudManagerConfiguration>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(AiGatewayLogStorageAccount)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(StrataCloudManagerConfiguration)} does not support writing '{format}' format.");
             }
-            writer.WritePropertyName("armId"u8);
-            writer.WriteStringValue(ArmId);
-            writer.WritePropertyName("containerName"u8);
-            writer.WriteStringValue(ContainerName);
+            writer.WritePropertyName("cloudManagerName"u8);
+            writer.WriteStringValue(CloudManagerName);
+            if (Optional.IsDefined(LinkCode))
+            {
+                writer.WritePropertyName("scmLinkCode"u8);
+                writer.WriteStringValue(LinkCode);
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -103,42 +105,42 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AiGatewayLogStorageAccount IJsonModel<AiGatewayLogStorageAccount>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        StrataCloudManagerConfiguration IJsonModel<StrataCloudManagerConfiguration>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual AiGatewayLogStorageAccount JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual StrataCloudManagerConfiguration JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<AiGatewayLogStorageAccount>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<StrataCloudManagerConfiguration>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(AiGatewayLogStorageAccount)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(StrataCloudManagerConfiguration)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeAiGatewayLogStorageAccount(document.RootElement, options);
+            return DeserializeStrataCloudManagerConfiguration(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static AiGatewayLogStorageAccount DeserializeAiGatewayLogStorageAccount(JsonElement element, ModelReaderWriterOptions options)
+        internal static StrataCloudManagerConfiguration DeserializeStrataCloudManagerConfiguration(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
-            ResourceIdentifier armId = default;
-            string containerName = default;
+            string cloudManagerName = default;
+            string linkCode = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
-                if (prop.NameEquals("armId"u8))
+                if (prop.NameEquals("cloudManagerName"u8))
                 {
-                    armId = new ResourceIdentifier(prop.Value.GetString());
+                    cloudManagerName = prop.Value.GetString();
                     continue;
                 }
-                if (prop.NameEquals("containerName"u8))
+                if (prop.NameEquals("scmLinkCode"u8))
                 {
-                    containerName = prop.Value.GetString();
+                    linkCode = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")
@@ -146,7 +148,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AiGatewayLogStorageAccount(armId, containerName, additionalBinaryDataProperties);
+            return new StrataCloudManagerConfiguration(cloudManagerName, linkCode, additionalBinaryDataProperties);
         }
     }
 }

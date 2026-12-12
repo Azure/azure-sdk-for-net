@@ -179,7 +179,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<OfferPlanGroupData, OfferPlanGroupResource>(new OfferPlanGroupDataAsyncCollectionResultOfT(_marketplaceOffersRestClient, Id.SubscriptionId, context, "OfferPlanGroupCollection.GetAll"), data => new OfferPlanGroupResource(Client, data));
+            return new AsyncPageableWrapper<OfferPlanGroupData, OfferPlanGroupResource>(new MarketplaceOffers.GetBySubscriptionAsyncCollectionResultOfT(_marketplaceOffersRestClient, Id.SubscriptionId, context, "OfferPlanGroupCollection.GetAll"), data => new OfferPlanGroupResource(Client, data));
         }
 
         /// <summary>
@@ -208,7 +208,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<OfferPlanGroupData, OfferPlanGroupResource>(new OfferPlanGroupDataCollectionResultOfT(_marketplaceOffersRestClient, Id.SubscriptionId, context, "OfferPlanGroupCollection.GetAll"), data => new OfferPlanGroupResource(Client, data));
+            return new PageableWrapper<OfferPlanGroupData, OfferPlanGroupResource>(new MarketplaceOffers.GetBySubscriptionCollectionResultOfT(_marketplaceOffersRestClient, Id.SubscriptionId, context, "OfferPlanGroupCollection.GetAll"), data => new OfferPlanGroupResource(Client, data));
         }
 
         /// <summary>

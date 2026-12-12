@@ -14,67 +14,57 @@ using Azure.ResourceManager.PaloAltoNetworks.Ngfw;
 
 namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
 {
-    /// <summary> The Strata Cloud Manager link code to resolve. </summary>
-    public partial class ScmLinkCodeContent : IJsonModel<ScmLinkCodeContent>
+    /// <summary> Storage account destination for AI Gateway logs. </summary>
+    public partial class AIGatewayLogStorageAccount : IJsonModel<AIGatewayLogStorageAccount>
     {
-        /// <summary> Initializes a new instance of <see cref="ScmLinkCodeContent"/> for deserialization. </summary>
-        internal ScmLinkCodeContent()
+        /// <summary> Initializes a new instance of <see cref="AIGatewayLogStorageAccount"/> for deserialization. </summary>
+        internal AIGatewayLogStorageAccount()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual ScmLinkCodeContent PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual AIGatewayLogStorageAccount PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ScmLinkCodeContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<AIGatewayLogStorageAccount>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeScmLinkCodeContent(document.RootElement, options);
+                        return DeserializeAIGatewayLogStorageAccount(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(ScmLinkCodeContent)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(AIGatewayLogStorageAccount)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ScmLinkCodeContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<AIGatewayLogStorageAccount>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerPaloAltoNetworksNgfwContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(ScmLinkCodeContent)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(AIGatewayLogStorageAccount)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ScmLinkCodeContent>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<AIGatewayLogStorageAccount>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ScmLinkCodeContent IPersistableModel<ScmLinkCodeContent>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        AIGatewayLogStorageAccount IPersistableModel<AIGatewayLogStorageAccount>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<ScmLinkCodeContent>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
-
-        /// <param name="scmLinkCodeContent"> The <see cref="ScmLinkCodeContent"/> to serialize into <see cref="RequestContent"/>. </param>
-        internal static RequestContent ToRequestContent(ScmLinkCodeContent scmLinkCodeContent)
-        {
-            if (scmLinkCodeContent == null)
-            {
-                return null;
-            }
-            return RequestContent.Create(scmLinkCodeContent, ModelSerializationExtensions.WireOptions);
-        }
+        string IPersistableModel<AIGatewayLogStorageAccount>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<ScmLinkCodeContent>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<AIGatewayLogStorageAccount>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -85,13 +75,15 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ScmLinkCodeContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<AIGatewayLogStorageAccount>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ScmLinkCodeContent)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(AIGatewayLogStorageAccount)} does not support writing '{format}' format.");
             }
-            writer.WritePropertyName("scmLinkCode"u8);
-            writer.WriteStringValue(ScmLinkCode);
+            writer.WritePropertyName("armId"u8);
+            writer.WriteStringValue(Id);
+            writer.WritePropertyName("containerName"u8);
+            writer.WriteStringValue(ContainerName);
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -111,36 +103,42 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ScmLinkCodeContent IJsonModel<ScmLinkCodeContent>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        AIGatewayLogStorageAccount IJsonModel<AIGatewayLogStorageAccount>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual ScmLinkCodeContent JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual AIGatewayLogStorageAccount JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ScmLinkCodeContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<AIGatewayLogStorageAccount>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ScmLinkCodeContent)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(AIGatewayLogStorageAccount)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeScmLinkCodeContent(document.RootElement, options);
+            return DeserializeAIGatewayLogStorageAccount(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static ScmLinkCodeContent DeserializeScmLinkCodeContent(JsonElement element, ModelReaderWriterOptions options)
+        internal static AIGatewayLogStorageAccount DeserializeAIGatewayLogStorageAccount(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
-            string scmLinkCode = default;
+            ResourceIdentifier id = default;
+            string containerName = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
-                if (prop.NameEquals("scmLinkCode"u8))
+                if (prop.NameEquals("armId"u8))
                 {
-                    scmLinkCode = prop.Value.GetString();
+                    id = new ResourceIdentifier(prop.Value.GetString());
+                    continue;
+                }
+                if (prop.NameEquals("containerName"u8))
+                {
+                    containerName = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")
@@ -148,7 +146,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ScmLinkCodeContent(scmLinkCode, additionalBinaryDataProperties);
+            return new AIGatewayLogStorageAccount(id, containerName, additionalBinaryDataProperties);
         }
     }
 }
