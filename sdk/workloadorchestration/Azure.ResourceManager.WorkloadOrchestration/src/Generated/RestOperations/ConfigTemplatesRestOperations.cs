@@ -130,7 +130,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration
             return message;
         }
 
-        internal HttpMessage CreateUnLinkFromHierarchiesRequest(Guid subscriptionId, string resourceGroupName, string configTemplateName, RequestContent content, RequestContext context)
+        internal HttpMessage CreateUnlinkFromHierarchiesRequest(Guid subscriptionId, string resourceGroupName, string configTemplateName, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);

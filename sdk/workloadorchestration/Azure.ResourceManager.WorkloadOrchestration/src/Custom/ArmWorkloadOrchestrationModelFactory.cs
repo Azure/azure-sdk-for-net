@@ -5,6 +5,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using Azure;
 using Azure.Core;
@@ -17,10 +18,14 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
 {
     /// <summary> A factory class for creating instances of the models for mocking. </summary>
     [CodeGenSuppress("BulkPublishTargetDetails", typeof(ResourceIdentifier), typeof(IEnumerable<EdgeSolutionDependencyContent>), typeof(string), typeof(ResourceIdentifier), typeof(string))]
+    [CodeGenSuppress("BulkPublishTargetDetails", typeof(ResourceIdentifier), typeof(string))]
     [CodeGenSuppress("EdgeDynamicSchemaProperties", typeof(string), typeof(Nullable<EdgeSchemaConfigurationType>), typeof(Nullable<EdgeSchemaConfigurationModelType>), typeof(Nullable<WorkloadOrchestrationProvisioningState>))]
+    [CodeGenSuppress("EdgeSolutionPatchProperties")]
     [CodeGenSuppress("EdgeSolutionProperties", typeof(string), typeof(string), typeof(IEnumerable<AvailableSolutionTemplateVersion>), typeof(Nullable<WorkloadOrchestrationProvisioningState>))]
+    [CodeGenSuppress("EdgeSolutionTemplateVersionProperties", typeof(string), typeof(IDictionary<string, BinaryData>), typeof(Nullable<SolutionVersionOrchestratorType>), typeof(Nullable<SolutionTemplateVersionInternalState>), typeof(Nullable<WorkloadOrchestrationProvisioningState>))]
     [CodeGenSuppress("EdgeContextProperties", typeof(string), typeof(IEnumerable<ContextCapability>), typeof(IEnumerable<ContextHierarchy>), typeof(Nullable<WorkloadOrchestrationProvisioningState>))]
     [CodeGenSuppress("EdgeSolutionVersionProperties", typeof(string), typeof(Nullable<int>), typeof(string), typeof(string), typeof(string), typeof(IDictionary<string, BinaryData>), typeof(string), typeof(string), typeof(Nullable<SolutionInstanceState>), typeof(SolutionStageMap), typeof(IEnumerable<SolutionStageMap>), typeof(string), typeof(IEnumerable<EdgeSolutionDependency>), typeof(ResponseError), typeof(string), typeof(string), typeof(Nullable<EdgeJobType>), typeof(Nullable<WorkloadOrchestrationProvisioningState>))]
+    [CodeGenSuppress("EdgeSolutionVersionProperties", typeof(string), typeof(Nullable<int>), typeof(string), typeof(string), typeof(string), typeof(IDictionary<string, BinaryData>), typeof(string), typeof(string), typeof(Nullable<SolutionInstanceState>), typeof(string), typeof(IEnumerable<EdgeSolutionDependency>), typeof(ResponseError), typeof(string), typeof(Nullable<EdgeJobType>), typeof(Nullable<WorkloadOrchestrationProvisioningState>))]
     public static partial class ArmWorkloadOrchestrationModelFactory
     {
         // Keep the shipped parameter order so that calls passing a positional null remain unambiguous.
@@ -43,6 +48,44 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
                 solutionInstanceName,
                 solutionVersionId,
                 solutionConfiguration,
+                default);
+
+        // Preserve 1.0.1 binary compatibility while ensuring SolutionDependencies is initialized to a non-null collection.
+        /// <summary> Bulk publish target details. </summary>
+        /// <param name="targetId"> ArmId of Target. </param>
+        /// <param name="solutionInstanceName"> Name of the solution instance. </param>
+        /// <returns> A new <see cref="Models.BulkPublishTargetDetails"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static BulkPublishTargetDetails BulkPublishTargetDetails(ResourceIdentifier targetId, string solutionInstanceName)
+            => BulkPublishTargetDetails(targetId, solutionInstanceName, solutionDependencies: default);
+
+        // Preserve 1.0.1 binary compatibility while ensuring AvailableSolutionTemplateVersions is initialized to a non-null collection.
+        /// <summary> The updatable properties of the Solution. </summary>
+        /// <returns> A new <see cref="Models.EdgeSolutionPatchProperties"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EdgeSolutionPatchProperties EdgeSolutionPatchProperties()
+            => EdgeSolutionPatchProperties(solutionTemplateId: default);
+
+        // Keep the shipped parameters first so positional, named, and null calls retain their source behavior.
+        /// <summary> Creates a new instance of <see cref="Models.EdgeSolutionTemplateVersionProperties"/> for mocking. </summary>
+        /// <param name="configurations"> Config expressions for this solution version. </param>
+        /// <param name="specification"> App components spec. </param>
+        /// <param name="orchestratorType"> Orchestrator type. </param>
+        /// <param name="provisioningState"> Provisioning state of resource. </param>
+        /// <param name="internalState"> Internal State of resource. </param>
+        /// <returns> A new <see cref="Models.EdgeSolutionTemplateVersionProperties"/> instance for mocking. </returns>
+        public static EdgeSolutionTemplateVersionProperties EdgeSolutionTemplateVersionProperties(
+            string configurations = default,
+            IDictionary<string, BinaryData> specification = default,
+            SolutionVersionOrchestratorType? orchestratorType = default,
+            WorkloadOrchestrationProvisioningState? provisioningState = default,
+            SolutionTemplateVersionInternalState? internalState = default)
+            => new EdgeSolutionTemplateVersionProperties(
+                configurations,
+                specification ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                orchestratorType,
+                internalState,
+                provisioningState,
                 default);
 
         // Keep the shipped parameters first so positional, named, and null calls retain their source behavior.
@@ -157,6 +200,59 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
                 actionType,
                 provisioningState,
                 default);
+
+        // Preserve 1.0.1 binary compatibility while ensuring Stages is initialized to a non-null collection.
+        /// <summary> Solution Version Properties. </summary>
+        /// <param name="solutionTemplateVersionId"> Solution Template Version Id. </param>
+        /// <param name="revision"> Revision number of resolved config for this solution version. </param>
+        /// <param name="targetDisplayName"> Name of applicable target's display name. </param>
+        /// <param name="configuration"> Resolved configuration values. </param>
+        /// <param name="targetLevelConfiguration"> Configuration on the line level across all solution template versions. </param>
+        /// <param name="specification"> App components spec. </param>
+        /// <param name="reviewId"> Review id of resolved config for this solution version. </param>
+        /// <param name="externalValidationId"> External validation id. </param>
+        /// <param name="state"> State of solution instance. </param>
+        /// <param name="solutionInstanceName"> Solution instance name. </param>
+        /// <param name="solutionDependencies"> Solution Dependency Context. </param>
+        /// <param name="errorDetails"> Error Details if any failure is there. </param>
+        /// <param name="latestActionTrackingUri"> The URI for tracking the latest action performed on this solution version. </param>
+        /// <param name="actionType"> The type of the latest action performed on this solution version. </param>
+        /// <param name="provisioningState"> Provisioning state of resource. </param>
+        /// <returns> A new <see cref="Models.EdgeSolutionVersionProperties"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EdgeSolutionVersionProperties EdgeSolutionVersionProperties(
+            string solutionTemplateVersionId,
+            int? revision,
+            string targetDisplayName,
+            string configuration,
+            string targetLevelConfiguration,
+            IDictionary<string, BinaryData> specification,
+            string reviewId,
+            string externalValidationId,
+            SolutionInstanceState? state,
+            string solutionInstanceName,
+            IEnumerable<EdgeSolutionDependency> solutionDependencies,
+            ResponseError errorDetails,
+            string latestActionTrackingUri,
+            EdgeJobType? actionType,
+            WorkloadOrchestrationProvisioningState? provisioningState)
+            => EdgeSolutionVersionProperties(
+                solutionTemplateVersionId,
+                revision,
+                targetDisplayName,
+                configuration,
+                targetLevelConfiguration,
+                specification,
+                reviewId,
+                externalValidationId,
+                state,
+                solutionInstanceName,
+                solutionDependencies,
+                errorDetails,
+                latestActionTrackingUri,
+                actionType,
+                provisioningState,
+                currentStage: default);
 
         /// <summary> Initializes a new instance of <see cref="Models.EdgeSolutionTemplateProperties"/>. </summary>
         /// <param name="description"> Description of Solution template. </param>

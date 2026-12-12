@@ -90,11 +90,11 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
                 }
                 writer.WriteEndArray();
             }
-            if (Optional.IsCollectionDefined(UnLinkedHierarchies))
+            if (Optional.IsCollectionDefined(UnlinkedHierarchies))
             {
                 writer.WritePropertyName("unLinkedHierarchies"u8);
                 writer.WriteStartArray();
-                foreach (EdgeConfigTemplateHierarchyMetadata item in UnLinkedHierarchies)
+                foreach (EdgeConfigTemplateHierarchyMetadata item in UnlinkedHierarchies)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -144,7 +144,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             }
             ResourceIdentifier contextId = default;
             IList<EdgeConfigTemplateHierarchyMetadata> linkedHierarchies = default;
-            IList<EdgeConfigTemplateHierarchyMetadata> unLinkedHierarchies = default;
+            IList<EdgeConfigTemplateHierarchyMetadata> unlinkedHierarchies = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -182,7 +182,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
                     {
                         array.Add(EdgeConfigTemplateHierarchyMetadata.DeserializeEdgeConfigTemplateHierarchyMetadata(item, options));
                     }
-                    unLinkedHierarchies = array;
+                    unlinkedHierarchies = array;
                     continue;
                 }
                 if (options.Format != "W")
@@ -190,7 +190,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ConfigTemplateMetadataUpdateProperties(contextId, linkedHierarchies ?? new ChangeTrackingList<EdgeConfigTemplateHierarchyMetadata>(), unLinkedHierarchies ?? new ChangeTrackingList<EdgeConfigTemplateHierarchyMetadata>(), additionalBinaryDataProperties);
+            return new ConfigTemplateMetadataUpdateProperties(contextId, linkedHierarchies ?? new ChangeTrackingList<EdgeConfigTemplateHierarchyMetadata>(), unlinkedHierarchies ?? new ChangeTrackingList<EdgeConfigTemplateHierarchyMetadata>(), additionalBinaryDataProperties);
         }
     }
 }

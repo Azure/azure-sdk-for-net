@@ -22,19 +22,19 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         public ConfigTemplateMetadataUpdateProperties()
         {
             LinkedHierarchies = new ChangeTrackingList<EdgeConfigTemplateHierarchyMetadata>();
-            UnLinkedHierarchies = new ChangeTrackingList<EdgeConfigTemplateHierarchyMetadata>();
+            UnlinkedHierarchies = new ChangeTrackingList<EdgeConfigTemplateHierarchyMetadata>();
         }
 
         /// <summary> Initializes a new instance of <see cref="ConfigTemplateMetadataUpdateProperties"/>. </summary>
         /// <param name="contextId"> ArmId of Context. </param>
         /// <param name="linkedHierarchies"> Hierarchy ARM Ids. </param>
-        /// <param name="unLinkedHierarchies"> Hierarchy ARM Ids. </param>
+        /// <param name="unlinkedHierarchies"> Hierarchy ARM Ids. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ConfigTemplateMetadataUpdateProperties(ResourceIdentifier contextId, IList<EdgeConfigTemplateHierarchyMetadata> linkedHierarchies, IList<EdgeConfigTemplateHierarchyMetadata> unLinkedHierarchies, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ConfigTemplateMetadataUpdateProperties(ResourceIdentifier contextId, IList<EdgeConfigTemplateHierarchyMetadata> linkedHierarchies, IList<EdgeConfigTemplateHierarchyMetadata> unlinkedHierarchies, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ContextId = contextId;
             LinkedHierarchies = linkedHierarchies;
-            UnLinkedHierarchies = unLinkedHierarchies;
+            UnlinkedHierarchies = unlinkedHierarchies;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -45,6 +45,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         public IList<EdgeConfigTemplateHierarchyMetadata> LinkedHierarchies { get; }
 
         /// <summary> Hierarchy ARM Ids. </summary>
-        public IList<EdgeConfigTemplateHierarchyMetadata> UnLinkedHierarchies { get; }
+        public IList<EdgeConfigTemplateHierarchyMetadata> UnlinkedHierarchies { get; }
     }
 }

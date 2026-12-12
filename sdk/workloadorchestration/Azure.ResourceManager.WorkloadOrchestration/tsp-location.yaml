@@ -1,5 +1,5 @@
 directory: specification/edge/resource-manager/Microsoft.Edge/configurationmanager
-commit: 4ff71289657fe340d2317068ca2fee05903784b2
+commit: 3cbc4249235450d1a0c2f50331f967ea22388027
 repo: Azure/azure-rest-api-specs
 additionalDirectories:
 

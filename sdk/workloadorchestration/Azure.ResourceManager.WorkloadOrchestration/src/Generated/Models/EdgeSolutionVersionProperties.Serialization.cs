@@ -280,12 +280,12 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
                 }
                 if (prop.NameEquals("configuration"u8))
                 {
-                    configuration = prop.Value.GetString();
+                    DeserializeConfiguration(prop, ref configuration);
                     continue;
                 }
                 if (prop.NameEquals("targetLevelConfiguration"u8))
                 {
-                    targetLevelConfiguration = prop.Value.GetString();
+                    DeserializeTargetLevelConfiguration(prop, ref targetLevelConfiguration);
                     continue;
                 }
                 if (prop.NameEquals("specification"u8))

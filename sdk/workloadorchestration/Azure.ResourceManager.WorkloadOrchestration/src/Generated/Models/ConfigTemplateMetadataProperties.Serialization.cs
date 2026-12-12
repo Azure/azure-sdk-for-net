@@ -90,11 +90,11 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
                 }
                 writer.WriteEndArray();
             }
-            if (Optional.IsCollectionDefined(UnLinkedHierarchies))
+            if (Optional.IsCollectionDefined(UnlinkedHierarchies))
             {
                 writer.WritePropertyName("unLinkedHierarchies"u8);
                 writer.WriteStartArray();
-                foreach (EdgeConfigTemplateHierarchyMetadata item in UnLinkedHierarchies)
+                foreach (EdgeConfigTemplateHierarchyMetadata item in UnlinkedHierarchies)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -154,7 +154,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             }
             ResourceIdentifier contextId = default;
             IList<EdgeConfigTemplateHierarchyMetadata> linkedHierarchies = default;
-            IList<EdgeConfigTemplateHierarchyMetadata> unLinkedHierarchies = default;
+            IList<EdgeConfigTemplateHierarchyMetadata> unlinkedHierarchies = default;
             string templateUniqueIdentifier = default;
             WorkloadOrchestrationProvisioningState? provisioningState = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -194,7 +194,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
                     {
                         array.Add(EdgeConfigTemplateHierarchyMetadata.DeserializeEdgeConfigTemplateHierarchyMetadata(item, options));
                     }
-                    unLinkedHierarchies = array;
+                    unlinkedHierarchies = array;
                     continue;
                 }
                 if (prop.NameEquals("templateUniqueIdentifier"u8))
@@ -219,7 +219,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             return new ConfigTemplateMetadataProperties(
                 contextId,
                 linkedHierarchies ?? new ChangeTrackingList<EdgeConfigTemplateHierarchyMetadata>(),
-                unLinkedHierarchies ?? new ChangeTrackingList<EdgeConfigTemplateHierarchyMetadata>(),
+                unlinkedHierarchies ?? new ChangeTrackingList<EdgeConfigTemplateHierarchyMetadata>(),
                 templateUniqueIdentifier,
                 provisioningState,
                 additionalBinaryDataProperties);

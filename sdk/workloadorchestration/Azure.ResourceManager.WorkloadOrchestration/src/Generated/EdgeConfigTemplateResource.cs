@@ -744,11 +744,11 @@ namespace Azure.ResourceManager.WorkloadOrchestration
         /// <param name="body"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="body"/> is null. </exception>
-        public virtual async Task<ArmOperation> UnLinkFromHierarchiesAsync(WaitUntil waitUntil, EdgeConfigTemplateHierarchySelector body, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation> UnlinkFromHierarchiesAsync(WaitUntil waitUntil, EdgeConfigTemplateHierarchySelector body, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            using DiagnosticScope scope = _configTemplatesClientDiagnostics.CreateScope("EdgeConfigTemplateResource.UnLinkFromHierarchies");
+            using DiagnosticScope scope = _configTemplatesClientDiagnostics.CreateScope("EdgeConfigTemplateResource.UnlinkFromHierarchies");
             scope.Start();
             try
             {
@@ -756,7 +756,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _configTemplatesRestClient.CreateUnLinkFromHierarchiesRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, EdgeConfigTemplateHierarchySelector.ToRequestContent(body), context);
+                HttpMessage message = _configTemplatesRestClient.CreateUnlinkFromHierarchiesRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, EdgeConfigTemplateHierarchySelector.ToRequestContent(body), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 WorkloadOrchestrationArmOperation operation = new WorkloadOrchestrationArmOperation(_configTemplatesClientDiagnostics, Pipeline, message.Request, response, OperationFinalStateVia.Location);
                 if (waitUntil == WaitUntil.Completed)
@@ -797,11 +797,11 @@ namespace Azure.ResourceManager.WorkloadOrchestration
         /// <param name="body"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="body"/> is null. </exception>
-        public virtual ArmOperation UnLinkFromHierarchies(WaitUntil waitUntil, EdgeConfigTemplateHierarchySelector body, CancellationToken cancellationToken = default)
+        public virtual ArmOperation UnlinkFromHierarchies(WaitUntil waitUntil, EdgeConfigTemplateHierarchySelector body, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            using DiagnosticScope scope = _configTemplatesClientDiagnostics.CreateScope("EdgeConfigTemplateResource.UnLinkFromHierarchies");
+            using DiagnosticScope scope = _configTemplatesClientDiagnostics.CreateScope("EdgeConfigTemplateResource.UnlinkFromHierarchies");
             scope.Start();
             try
             {
@@ -809,7 +809,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _configTemplatesRestClient.CreateUnLinkFromHierarchiesRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, EdgeConfigTemplateHierarchySelector.ToRequestContent(body), context);
+                HttpMessage message = _configTemplatesRestClient.CreateUnlinkFromHierarchiesRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, EdgeConfigTemplateHierarchySelector.ToRequestContent(body), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 WorkloadOrchestrationArmOperation operation = new WorkloadOrchestrationArmOperation(_configTemplatesClientDiagnostics, Pipeline, message.Request, response, OperationFinalStateVia.Location);
                 if (waitUntil == WaitUntil.Completed)
