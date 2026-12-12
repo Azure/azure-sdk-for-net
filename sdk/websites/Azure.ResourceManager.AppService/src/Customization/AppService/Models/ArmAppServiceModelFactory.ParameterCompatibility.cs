@@ -54,6 +54,21 @@ namespace Azure.ResourceManager.AppService.Models
     [CodeGenSuppress("SiteConfigData", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType), typeof(SystemData), typeof(int?), typeof(IEnumerable<string>), typeof(string), typeof(string), typeof(string), typeof(string), typeof(string), typeof(string), typeof(string), typeof(bool?), typeof(DateTimeOffset?), typeof(bool?), typeof(string), typeof(bool?), typeof(bool?), typeof(string), typeof(int?), typeof(bool?), typeof(string), typeof(IEnumerable<AppServiceNameValuePair>), typeof(IEnumerable<AppServiceNameValuePair>), typeof(IEnumerable<ConnStringInfo>), typeof(SiteMachineKey), typeof(IEnumerable<HttpRequestHandlerMapping>), typeof(string), typeof(ScmType?), typeof(bool?), typeof(bool?), typeof(bool?), typeof(string), typeof(string), typeof(string), typeof(string), typeof(ManagedPipelineMode?), typeof(IEnumerable<VirtualApplication>), typeof(SiteLoadBalancing?), typeof(IEnumerable<RampUpRule>), typeof(SiteLimits), typeof(bool?), typeof(AutoHealRules), typeof(string), typeof(string), typeof(bool?), typeof(int?), typeof(AppServiceCorsSettings), typeof(WebAppPushSettings), typeof(Uri), typeof(string), typeof(string), typeof(bool?), typeof(int?), typeof(int?), typeof(string), typeof(IEnumerable<AppServiceIPSecurityRestriction>), typeof(SiteDefaultAction?), typeof(IEnumerable<AppServiceIPSecurityRestriction>), typeof(SiteDefaultAction?), typeof(bool?), typeof(bool?), typeof(AppServiceSupportedTlsVersion?), typeof(AppServiceTlsCipherSuite?), typeof(AppServiceSupportedTlsVersion?), typeof(AppServiceFtpsState?), typeof(int?), typeof(int?), typeof(int?), typeof(string), typeof(bool?), typeof(string), typeof(int?), typeof(IDictionary<string, AppServiceStorageAccessInfo>), typeof(string), typeof(string))]
     [CodeGenSuppress("SiteConfigProperties", typeof(int?), typeof(IEnumerable<string>), typeof(string), typeof(string), typeof(string), typeof(string), typeof(string), typeof(string), typeof(string), typeof(bool?), typeof(DateTimeOffset?), typeof(bool?), typeof(string), typeof(bool?), typeof(bool?), typeof(string), typeof(int?), typeof(bool?), typeof(string), typeof(IEnumerable<AppServiceNameValuePair>), typeof(IEnumerable<AppServiceNameValuePair>), typeof(IEnumerable<ConnStringInfo>), typeof(SiteMachineKey), typeof(IEnumerable<HttpRequestHandlerMapping>), typeof(string), typeof(ScmType?), typeof(bool?), typeof(bool?), typeof(bool?), typeof(string), typeof(string), typeof(string), typeof(string), typeof(ManagedPipelineMode?), typeof(IEnumerable<VirtualApplication>), typeof(SiteLoadBalancing?), typeof(IEnumerable<RampUpRule>), typeof(SiteLimits), typeof(bool?), typeof(AutoHealRules), typeof(string), typeof(string), typeof(bool?), typeof(int?), typeof(AppServiceCorsSettings), typeof(WebAppPushSettings), typeof(Uri), typeof(string), typeof(string), typeof(bool?), typeof(int?), typeof(int?), typeof(string), typeof(IEnumerable<AppServiceIPSecurityRestriction>), typeof(SiteDefaultAction?), typeof(IEnumerable<AppServiceIPSecurityRestriction>), typeof(SiteDefaultAction?), typeof(bool?), typeof(bool?), typeof(int?), typeof(AppServiceSupportedTlsVersion?), typeof(AppServiceTlsCipherSuite?), typeof(AppServiceSupportedTlsVersion?), typeof(AppServiceFtpsState?), typeof(int?), typeof(int?), typeof(int?), typeof(string), typeof(bool?), typeof(string), typeof(int?), typeof(IDictionary<string, AppServiceStorageAccessInfo>), typeof(string))]
     [CodeGenSuppress("SiteConfigProperties", typeof(int?), typeof(IEnumerable<string>), typeof(string), typeof(string), typeof(string), typeof(string), typeof(string), typeof(string), typeof(string), typeof(bool?), typeof(DateTimeOffset?), typeof(bool?), typeof(string), typeof(bool?), typeof(bool?), typeof(string), typeof(int?), typeof(bool?), typeof(string), typeof(IEnumerable<AppServiceNameValuePair>), typeof(IEnumerable<AppServiceNameValuePair>), typeof(IEnumerable<ConnStringInfo>), typeof(SiteMachineKey), typeof(IEnumerable<HttpRequestHandlerMapping>), typeof(string), typeof(ScmType?), typeof(bool?), typeof(bool?), typeof(bool?), typeof(string), typeof(string), typeof(string), typeof(string), typeof(ManagedPipelineMode?), typeof(IEnumerable<VirtualApplication>), typeof(SiteLoadBalancing?), typeof(IEnumerable<RampUpRule>), typeof(SiteLimits), typeof(bool?), typeof(AutoHealRules), typeof(string), typeof(string), typeof(bool?), typeof(int?), typeof(AppServiceCorsSettings), typeof(WebAppPushSettings), typeof(Uri), typeof(string), typeof(string), typeof(bool?), typeof(int?), typeof(int?), typeof(string), typeof(IEnumerable<AppServiceIPSecurityRestriction>), typeof(SiteDefaultAction?), typeof(IEnumerable<AppServiceIPSecurityRestriction>), typeof(SiteDefaultAction?), typeof(bool?), typeof(bool?), typeof(AppServiceSupportedTlsVersion?), typeof(AppServiceTlsCipherSuite?), typeof(AppServiceSupportedTlsVersion?), typeof(AppServiceFtpsState?), typeof(int?), typeof(int?), typeof(int?), typeof(string), typeof(bool?), typeof(string), typeof(int?), typeof(IDictionary<string, AppServiceStorageAccessInfo>), typeof(string))]
+    [CodeGenSuppress("WebSiteData", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType), typeof(SystemData), typeof(IDictionary<string, string>), typeof(AzureLocation), typeof(ManagedServiceIdentity), typeof(ExtendedLocation), typeof(string), typeof(IEnumerable<string>), typeof(string), typeof(AppServiceUsageState?), typeof(bool?), typeof(IEnumerable<string>), typeof(WebSiteAvailabilityState?), typeof(IEnumerable<HostNameSslState>), typeof(ResourceIdentifier), typeof(bool?), typeof(bool?), typeof(bool?), typeof(DateTimeOffset?), typeof(SiteDnsConfig), typeof(bool?), typeof(bool?), typeof(bool?), typeof(bool?), typeof(SiteConfigProperties), typeof(FunctionAppConfig), typeof(AppDaprConfig), typeof(string), typeof(FunctionAppResourceConfig), typeof(IEnumerable<string>), typeof(bool?), typeof(string), typeof(HostingEnvironmentProfile), typeof(bool?), typeof(bool?), typeof(ClientCertMode?), typeof(string), typeof(AppServiceIPMode?), typeof(bool?), typeof(bool?), typeof(string), typeof(string), typeof(string), typeof(int?), typeof(int?), typeof(DateTimeOffset?), typeof(int?), typeof(CloningInfo), typeof(string), typeof(bool?), typeof(string), typeof(SlotSwapStatus), typeof(bool?), typeof(RedundancyMode?), typeof(Guid?), typeof(string), typeof(bool?), typeof(string), typeof(AutoGeneratedDomainNameLabelScope?), typeof(ResourceIdentifier), typeof(string), typeof(string), typeof(string))]
+    [CodeGenSuppress("WebSiteData", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType), typeof(SystemData), typeof(IDictionary<string, string>), typeof(AzureLocation), typeof(ManagedServiceIdentity), typeof(ExtendedLocation), typeof(string), typeof(IEnumerable<string>), typeof(string), typeof(AppServiceUsageState?), typeof(bool?), typeof(IEnumerable<string>), typeof(WebSiteAvailabilityState?), typeof(IEnumerable<HostNameSslState>), typeof(ResourceIdentifier), typeof(bool?), typeof(bool?), typeof(bool?), typeof(DateTimeOffset?), typeof(SiteDnsConfig), typeof(bool?), typeof(bool?), typeof(bool?), typeof(bool?), typeof(SiteConfigProperties), typeof(FunctionAppConfig), typeof(AppDaprConfig), typeof(string), typeof(FunctionAppResourceConfig), typeof(IEnumerable<string>), typeof(bool?), typeof(string), typeof(HostingEnvironmentProfile), typeof(bool?), typeof(bool?), typeof(ClientCertMode?), typeof(string), typeof(bool?), typeof(string), typeof(string), typeof(string), typeof(int?), typeof(int?), typeof(DateTimeOffset?), typeof(int?), typeof(CloningInfo), typeof(string), typeof(bool?), typeof(string), typeof(SlotSwapStatus), typeof(bool?), typeof(RedundancyMode?), typeof(Guid?), typeof(string), typeof(bool?), typeof(string), typeof(ResourceIdentifier), typeof(string), typeof(string))]
+    [CodeGenSuppress("AppServicePlanData", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType), typeof(SystemData), typeof(IDictionary<string, string>), typeof(AzureLocation), typeof(AppServiceSkuDescription), typeof(ExtendedLocation), typeof(string), typeof(ManagedServiceIdentity), typeof(string), typeof(AppServicePlanStatus?), typeof(string), typeof(HostingEnvironmentProfile), typeof(int?), typeof(int?), typeof(string), typeof(bool?), typeof(bool?), typeof(int?), typeof(int?), typeof(bool?), typeof(DateTimeOffset?), typeof(DateTimeOffset?), typeof(string), typeof(bool?), typeof(bool?), typeof(bool?), typeof(int?), typeof(int?), typeof(ProvisioningState?), typeof(KubeEnvironmentProfile), typeof(bool?), typeof(bool?), typeof(DefaultIdentity), typeof(bool?), typeof(IEnumerable<RegistryAdapter>), typeof(IEnumerable<InstallScript>), typeof(string), typeof(IEnumerable<StorageMount>), typeof(bool?))]
+    [CodeGenSuppress("AppServicePlanData", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType), typeof(SystemData), typeof(IDictionary<string, string>), typeof(AzureLocation), typeof(AppServiceSkuDescription), typeof(ExtendedLocation), typeof(string), typeof(AppServicePlanStatus?), typeof(string), typeof(HostingEnvironmentProfile), typeof(int?), typeof(int?), typeof(string), typeof(bool?), typeof(bool?), typeof(int?), typeof(int?), typeof(bool?), typeof(DateTimeOffset?), typeof(DateTimeOffset?), typeof(string), typeof(bool?), typeof(bool?), typeof(bool?), typeof(int?), typeof(int?), typeof(ProvisioningState?), typeof(KubeEnvironmentProfile), typeof(bool?), typeof(bool?), typeof(string))]
+    [CodeGenSuppress("AppServicePlanData", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType), typeof(SystemData), typeof(IDictionary<string, string>), typeof(AzureLocation), typeof(AppServiceSkuDescription), typeof(ExtendedLocation), typeof(string), typeof(AppServicePlanStatus?), typeof(string), typeof(HostingEnvironmentProfile), typeof(int?), typeof(int?), typeof(string), typeof(bool?), typeof(bool?), typeof(int?), typeof(int?), typeof(bool?), typeof(DateTimeOffset?), typeof(DateTimeOffset?), typeof(string), typeof(bool?), typeof(bool?), typeof(bool?), typeof(int?), typeof(int?), typeof(ProvisioningState?), typeof(KubeEnvironmentProfile), typeof(bool?), typeof(string))]
+    [CodeGenSuppress("AppServicePlanPatch", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType), typeof(SystemData), typeof(ManagedServiceIdentity), typeof(string), typeof(AppServicePlanStatus?), typeof(string), typeof(HostingEnvironmentProfile), typeof(int?), typeof(int?), typeof(string), typeof(bool?), typeof(bool?), typeof(int?), typeof(int?), typeof(bool?), typeof(DateTimeOffset?), typeof(DateTimeOffset?), typeof(string), typeof(bool?), typeof(bool?), typeof(bool?), typeof(int?), typeof(int?), typeof(ProvisioningState?), typeof(KubeEnvironmentProfile), typeof(bool?), typeof(string))]
+    [CodeGenSuppress("AppServicePlanPatch", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType), typeof(SystemData), typeof(string), typeof(AppServicePlanStatus?), typeof(string), typeof(HostingEnvironmentProfile), typeof(int?), typeof(int?), typeof(string), typeof(bool?), typeof(bool?), typeof(int?), typeof(int?), typeof(bool?), typeof(DateTimeOffset?), typeof(DateTimeOffset?), typeof(string), typeof(bool?), typeof(bool?), typeof(bool?), typeof(int?), typeof(int?), typeof(ProvisioningState?), typeof(KubeEnvironmentProfile), typeof(bool?), typeof(string))]
+    [CodeGenSuppress("WebAppDeploymentData", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType), typeof(SystemData), typeof(string), typeof(int?), typeof(string), typeof(string), typeof(string), typeof(string), typeof(DateTimeOffset?), typeof(DateTimeOffset?), typeof(bool?), typeof(string))]
+    [CodeGenSuppress("MSDeployStatusData", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType), typeof(SystemData), typeof(string), typeof(string), typeof(MSDeployProvisioningState?), typeof(DateTimeOffset?), typeof(DateTimeOffset?), typeof(bool?))]
+    [CodeGenSuppress("WorkflowRunData", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType), typeof(SystemData), typeof(DateTimeOffset?), typeof(DateTimeOffset?), typeof(DateTimeOffset?), typeof(WorkflowStatus?), typeof(string), typeof(BinaryData), typeof(string), typeof(string), typeof(WorkflowResourceReference), typeof(WorkflowRunTrigger), typeof(IReadOnlyDictionary<string, WorkflowOutputContent>), typeof(WorkflowRunTrigger))]
+    [CodeGenSuppress("WorkflowTriggerHistoryData", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType), typeof(SystemData), typeof(DateTimeOffset?), typeof(DateTimeOffset?), typeof(DateTimeOffset?), typeof(WorkflowStatus?), typeof(string), typeof(BinaryData), typeof(string), typeof(string), typeof(WebAppContentLink), typeof(WebAppContentLink), typeof(bool?), typeof(WorkflowResourceReference))]
+    [CodeGenSuppress("ProcessInfoData", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType), typeof(SystemData), typeof(string), typeof(int?), typeof(string), typeof(string), typeof(string), typeof(bool?), typeof(bool?), typeof(double?), typeof(string), typeof(IEnumerable<string>), typeof(IEnumerable<WebAppProcessThreadProperties>), typeof(IEnumerable<string>), typeof(IEnumerable<ProcessModuleInfoData>), typeof(string), typeof(string), typeof(string), typeof(int?), typeof(int?), typeof(int?), typeof(DateTimeOffset?), typeof(string), typeof(string), typeof(string), typeof(long?), typeof(long?), typeof(long?), typeof(long?), typeof(long?), typeof(long?), typeof(long?), typeof(long?), typeof(long?), typeof(DateTimeOffset?), typeof(IDictionary<string, string>), typeof(bool?), typeof(bool?), typeof(string))]
+    [CodeGenSuppress("WebSiteData", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType), typeof(SystemData), typeof(IDictionary<string, string>), typeof(AzureLocation), typeof(string), typeof(IEnumerable<string>), typeof(string), typeof(AppServiceUsageState?), typeof(bool?), typeof(bool?), typeof(IEnumerable<string>), typeof(WebSiteAvailabilityState?), typeof(IEnumerable<HostNameSslState>), typeof(ResourceIdentifier), typeof(bool?), typeof(bool?), typeof(bool?), typeof(DateTimeOffset?), typeof(SiteDnsConfig), typeof(OutboundVnetRouting), typeof(SiteConfigProperties), typeof(FunctionAppConfig), typeof(AppDaprConfig), typeof(AIIntegration), typeof(string), typeof(FunctionAppResourceConfig), typeof(IEnumerable<string>), typeof(bool?), typeof(string), typeof(HostingEnvironmentProfile), typeof(bool?), typeof(bool?), typeof(bool?), typeof(bool?), typeof(ClientCertMode?), typeof(string), typeof(AppServiceIPMode?), typeof(bool?), typeof(bool?), typeof(bool?), typeof(string), typeof(string), typeof(string), typeof(int?), typeof(int?), typeof(DateTimeOffset?), typeof(int?), typeof(CloningInfo), typeof(string), typeof(bool?), typeof(string), typeof(SlotSwapStatus), typeof(bool?), typeof(RedundancyMode?), typeof(Guid?), typeof(string), typeof(bool?), typeof(string), typeof(AutoGeneratedDomainNameLabelScope?), typeof(ResourceIdentifier), typeof(string), typeof(string), typeof(PlatformReleaseChannel?), typeof(ManagedServiceIdentity), typeof(ExtendedLocation), typeof(string))]
+    [CodeGenSuppress("AppServicePlanData", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType), typeof(SystemData), typeof(IDictionary<string, string>), typeof(AzureLocation), typeof(string), typeof(AppServicePlanStatus?), typeof(string), typeof(HostingEnvironmentProfile), typeof(int?), typeof(int?), typeof(string), typeof(bool?), typeof(bool?), typeof(int?), typeof(int?), typeof(bool?), typeof(DateTimeOffset?), typeof(DateTimeOffset?), typeof(string), typeof(bool?), typeof(bool?), typeof(bool?), typeof(int?), typeof(int?), typeof(ProvisioningState?), typeof(KubeEnvironmentProfile), typeof(bool?), typeof(bool?), typeof(DefaultIdentity), typeof(bool?), typeof(IEnumerable<RegistryAdapter>), typeof(IEnumerable<InstallScript>), typeof(IEnumerable<StorageMount>), typeof(bool?), typeof(string), typeof(AppServiceSkuDescription), typeof(ExtendedLocation), typeof(string), typeof(ManagedServiceIdentity))]
+    [CodeGenSuppress("AppServicePlanPatch", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType), typeof(SystemData), typeof(string), typeof(AppServicePlanStatus?), typeof(string), typeof(HostingEnvironmentProfile), typeof(int?), typeof(int?), typeof(string), typeof(bool?), typeof(bool?), typeof(int?), typeof(int?), typeof(bool?), typeof(DateTimeOffset?), typeof(DateTimeOffset?), typeof(string), typeof(bool?), typeof(bool?), typeof(bool?), typeof(int?), typeof(int?), typeof(ProvisioningState?), typeof(KubeEnvironmentProfile), typeof(bool?), typeof(ManagedServiceIdentity), typeof(string))]
     public static partial class ArmAppServiceModelFactory
     {
         // Keep these wrappers until https://github.com/microsoft/typespec/issues/11667 is fixed because generated
@@ -703,10 +718,7 @@ namespace Azure.ResourceManager.AppService.Models
                     domainValidationMethod,
                     default),
                 kind,
-                default)
-            {
-                Password = password
-            };
+                default);
         }
 
         /// <summary> Initializes a new instance of <see cref="Models.AppCertificatePatch"/>. </summary>
@@ -768,10 +780,7 @@ namespace Azure.ResourceManager.AppService.Models
                     domainValidationMethod,
                     default),
                 kind,
-                default)
-            {
-                Password = password
-            };
+                default);
         }
 
         // PublicCertificateData exposes a custom byte[] Blob property, so the generated visible
@@ -1337,5 +1346,1346 @@ namespace Azure.ResourceManager.AppService.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static SiteConfigProperties SiteConfigProperties(int? numberOfWorkers, IEnumerable<string> defaultDocuments, string netFrameworkVersion, string phpVersion, string pythonVersion, string nodeVersion, string powerShellVersion, string linuxFxVersion, string windowsFxVersion, bool? isRequestTracingEnabled, DateTimeOffset? requestTracingExpirationOn, bool? isRemoteDebuggingEnabled, string remoteDebuggingVersion, bool? isHttpLoggingEnabled, bool? useManagedIdentityCreds, string acrUserManagedIdentityId, int? logsDirectorySizeLimit, bool? isDetailedErrorLoggingEnabled, string publishingUsername, IEnumerable<AppServiceNameValuePair> appSettings, IEnumerable<AppServiceNameValuePair> metadata, IEnumerable<ConnStringInfo> connectionStrings, SiteMachineKey machineKey, IEnumerable<HttpRequestHandlerMapping> handlerMappings, string documentRoot, ScmType? scmType, bool? use32BitWorkerProcess, bool? isWebSocketsEnabled, bool? isAlwaysOn, string javaVersion, string javaContainer, string javaContainerVersion, string appCommandLine, ManagedPipelineMode? managedPipelineMode, IEnumerable<VirtualApplication> virtualApplications, SiteLoadBalancing? loadBalancing, IEnumerable<RampUpRule> experimentsRampUpRules, SiteLimits limits, bool? isAutoHealEnabled, AutoHealRules autoHealRules, string tracingOptions, string vnetName, bool? isVnetRouteAllEnabled, int? vnetPrivatePortsCount, AppServiceCorsSettings cors, WebAppPushSettings push, Uri apiDefinitionUri, string apiManagementConfigId, string autoSwapSlotName, bool? isLocalMySqlEnabled, int? managedServiceIdentityId, int? xManagedServiceIdentityId, string keyVaultReferenceIdentity, IEnumerable<AppServiceIPSecurityRestriction> ipSecurityRestrictions, SiteDefaultAction? ipSecurityRestrictionsDefaultAction, IEnumerable<AppServiceIPSecurityRestriction> scmIPSecurityRestrictions, SiteDefaultAction? scmIPSecurityRestrictionsDefaultAction, bool? allowIPSecurityRestrictionsForScmToUseMain, bool? isHttp20Enabled, AppServiceSupportedTlsVersion? minTlsVersion, AppServiceTlsCipherSuite? minTlsCipherSuite, AppServiceSupportedTlsVersion? scmMinTlsVersion, AppServiceFtpsState? ftpsState, int? preWarmedInstanceCount, int? functionAppScaleLimit, int? elasticWebAppScaleLimit, string healthCheckPath, bool? isFunctionsRuntimeScaleMonitoringEnabled, string websiteTimeZone, int? minimumElasticInstanceCount, IDictionary<string, AppServiceStorageAccessInfo> azureStorageAccounts, string publicNetworkAccess)
             => SiteConfigProperties(numberOfWorkers, defaultDocuments, netFrameworkVersion, phpVersion, pythonVersion, nodeVersion, powerShellVersion, linuxFxVersion, windowsFxVersion, isRequestTracingEnabled, requestTracingExpirationOn, isRemoteDebuggingEnabled, remoteDebuggingVersion, isHttpLoggingEnabled, useManagedIdentityCreds, acrUserManagedIdentityId, logsDirectorySizeLimit, isDetailedErrorLoggingEnabled, publishingUsername, appSettings, metadata, connectionStrings, machineKey, handlerMappings, documentRoot, scmType, use32BitWorkerProcess, isWebSocketsEnabled, isAlwaysOn, javaVersion, javaContainer, javaContainerVersion, appCommandLine, managedPipelineMode, virtualApplications, loadBalancing, experimentsRampUpRules, limits, isAutoHealEnabled, autoHealRules, tracingOptions, vnetName, isVnetRouteAllEnabled, vnetPrivatePortsCount, cors, push, apiDefinitionUri, apiManagementConfigId, autoSwapSlotName, isLocalMySqlEnabled, managedServiceIdentityId, xManagedServiceIdentityId, keyVaultReferenceIdentity, ipSecurityRestrictions, ipSecurityRestrictionsDefaultAction, scmIPSecurityRestrictions, scmIPSecurityRestrictionsDefaultAction, allowIPSecurityRestrictionsForScmToUseMain, isHttp20Enabled, http20ProxyFlag: default, minTlsVersion, minTlsCipherSuite, scmMinTlsVersion, ftpsState, preWarmedInstanceCount, functionAppScaleLimit, elasticWebAppScaleLimit, healthCheckPath, isFunctionsRuntimeScaleMonitoringEnabled, websiteTimeZone, minimumElasticInstanceCount, azureStorageAccounts, publicNetworkAccess);
+
+        // Suppress and retain the visible all-optional overloads for WebSiteData, AppServicePlanData, and
+        // AppServicePlanPatch so adding shorter custom compatibility shims below does not cause the generator
+        // to strip `= default` parameter values from these visible overloads.
+
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="state"> Current state of the app. </param>
+        /// <param name="hostNames"> Hostnames associated with the app. </param>
+        /// <param name="repositorySiteName"> Name of the repository site. </param>
+        /// <param name="usageState"> State indicating whether the app has exceeded its quota usage. Read-only. </param>
+        /// <param name="isEnabled"> &lt;code&gt;true&lt;/code&gt; if the app is enabled; otherwise, &lt;code&gt;false&lt;/code&gt;. Setting this value to false disables the app (takes the app offline). </param>
+        /// <param name="isSiteScopedCertificatesEnabled"> &lt;code&gt;true&lt;/code&gt; if site scoped certificates are enabled; otherwise, &lt;code&gt;false&lt;/code&gt;. </param>
+        /// <param name="enabledHostNames">
+        /// Enabled hostnames for the app.Hostnames need to be assigned (see HostNames) AND enabled. Otherwise,
+        /// the app is not served on those hostnames.
+        /// </param>
+        /// <param name="availabilityState"> Management information availability state for the app. </param>
+        /// <param name="hostNameSslStates"> Hostname SSL states are used to manage the SSL bindings for app's hostnames. </param>
+        /// <param name="appServicePlanId"> Resource ID of the associated App Service plan, formatted as: "/subscriptions/{subscriptionID}/resourceGroups/{groupName}/providers/Microsoft.Web/serverfarms/{appServicePlanName}". </param>
+        /// <param name="isReserved"> &lt;code&gt;true&lt;/code&gt; if reserved; otherwise, &lt;code&gt;false&lt;/code&gt;. </param>
+        /// <param name="isXenon"> Obsolete: Hyper-V sandbox. </param>
+        /// <param name="isHyperV"> Hyper-V sandbox. </param>
+        /// <param name="lastModifiedTimeUtc"> Last time the app was modified, in UTC. Read-only. </param>
+        /// <param name="dnsConfiguration"> Property to configure various DNS related settings for a site. </param>
+        /// <param name="outboundVnetRouting"> Property to configure various outbound traffic routing options over virtual network for a site. </param>
+        /// <param name="siteConfig"> Configuration of an App Service app. This property is not returned in response to normal create and read requests since it may contain sensitive information. </param>
+        /// <param name="functionAppConfig"> Configuration specific of the Azure Function app. </param>
+        /// <param name="daprConfig"> Dapr configuration of the app. </param>
+        /// <param name="aiIntegration"> AI integration configuration for the app. </param>
+        /// <param name="workloadProfileName"> Workload profile name for function app to execute on. </param>
+        /// <param name="resourceConfig"> Function app resource requirements. </param>
+        /// <param name="trafficManagerHostNames"> Azure Traffic Manager hostnames associated with the app. Read-only. </param>
+        /// <param name="isScmSiteAlsoStopped"> &lt;code&gt;true&lt;/code&gt; to stop SCM (KUDU) site when the app is stopped; otherwise, &lt;code&gt;false&lt;/code&gt;. The default is &lt;code&gt;false&lt;/code&gt;. </param>
+        /// <param name="targetSwapSlot"> Specifies which deployment slot this app will swap into. Read-only. </param>
+        /// <param name="hostingEnvironmentProfile"> App Service Environment to use for the app. </param>
+        /// <param name="isClientAffinityEnabled"> &lt;code&gt;true&lt;/code&gt; to enable client affinity; &lt;code&gt;false&lt;/code&gt; to stop sending session affinity cookies, which route client requests in the same session to the same instance. Default is &lt;code&gt;true&lt;/code&gt;. </param>
+        /// <param name="isClientAffinityPartitioningEnabled"> &lt;code&gt;true&lt;/code&gt; to enable client affinity partitioning using CHIPS cookies, this will add the &lt;code&gt;partitioned&lt;/code&gt; property to the affinity cookies; &lt;code&gt;false&lt;/code&gt; to stop sending partitioned affinity cookies. Default is &lt;code&gt;false&lt;/code&gt;. </param>
+        /// <param name="isClientAffinityProxyEnabled"> &lt;code&gt;true&lt;/code&gt; to override client affinity cookie domain with X-Forwarded-Host request header. &lt;code&gt;false&lt;/code&gt; to use default domain. Default is &lt;code&gt;false&lt;/code&gt;. </param>
+        /// <param name="isClientCertEnabled"> &lt;code&gt;true&lt;/code&gt; to enable client certificate authentication (TLS mutual authentication); otherwise, &lt;code&gt;false&lt;/code&gt;. Default is &lt;code&gt;false&lt;/code&gt;. </param>
+        /// <param name="clientCertMode">
+        /// This composes with ClientCertEnabled setting.
+        /// <list type="bullet"><item><description>ClientCertEnabled: false means ClientCert is ignored.</description></item><item><description>ClientCertEnabled: true and ClientCertMode: Required means ClientCert is required.</description></item><item><description>ClientCertEnabled: true and ClientCertMode: Optional means ClientCert is optional or accepted.</description></item></list>
+        /// </param>
+        /// <param name="clientCertExclusionPaths"> client certificate authentication comma-separated exclusion paths. </param>
+        /// <param name="ipMode"> Specifies the IP mode of the app. </param>
+        /// <param name="isEndToEndEncryptionEnabled"> Whether to use end to end encryption between the FrontEnd and the Worker. </param>
+        /// <param name="isSshEnabled"> Whether to enable ssh access. </param>
+        /// <param name="isHostNameDisabled">
+        /// &lt;code&gt;true&lt;/code&gt; to disable the public hostnames of the app; otherwise, &lt;code&gt;false&lt;/code&gt;.
+        /// If &lt;code&gt;true&lt;/code&gt;, the app is only accessible via API management process.
+        /// </param>
+        /// <param name="customDomainVerificationId"> Unique identifier that verifies the custom domains assigned to the app. Customer will add this id to a txt record for verification. </param>
+        /// <param name="outboundIPAddresses"> List of IP addresses that the app uses for outbound connections (e.g. database access). Includes VIPs from tenants that site can be hosted with current settings. Read-only. </param>
+        /// <param name="possibleOutboundIPAddresses"> List of IP addresses that the app uses for outbound connections (e.g. database access). Includes VIPs from all tenants except dataComponent. Read-only. </param>
+        /// <param name="containerSize"> Size of the function container. </param>
+        /// <param name="dailyMemoryTimeQuota"> Maximum allowed daily memory-time quota (applicable on dynamic apps only). </param>
+        /// <param name="suspendOn"> App suspended till in case memory-time quota is exceeded. </param>
+        /// <param name="maxNumberOfWorkers">
+        /// Maximum number of workers.
+        /// This only applies to Functions container.
+        /// </param>
+        /// <param name="cloningInfo"> If specified during app creation, the app is cloned from a source app. </param>
+        /// <param name="resourceGroup"> Name of the resource group the app belongs to. Read-only. </param>
+        /// <param name="isDefaultContainer"> &lt;code&gt;true&lt;/code&gt; if the app is a default container; otherwise, &lt;code&gt;false&lt;/code&gt;. </param>
+        /// <param name="defaultHostName"> Default hostname of the app. Read-only. </param>
+        /// <param name="slotSwapStatus"> Status of the last deployment slot swap operation. </param>
+        /// <param name="isHttpsOnly">
+        /// HttpsOnly: configures a web site to accept only https requests. Issues redirect for
+        /// http requests
+        /// </param>
+        /// <param name="redundancyMode"> Site redundancy mode. </param>
+        /// <param name="inProgressOperationId"> Specifies an operation id if this site has a pending operation. </param>
+        /// <param name="publicNetworkAccess"> Property to allow or block all public traffic. Allowed Values: 'Enabled', 'Disabled' or an empty string. </param>
+        /// <param name="isStorageAccountRequired"> Checks if Customer provided storage account is required. </param>
+        /// <param name="keyVaultReferenceIdentity"> Identity to use for Key Vault Reference authentication. </param>
+        /// <param name="autoGeneratedDomainNameLabelScope"> Specifies the scope of uniqueness for the default hostname during resource creation. </param>
+        /// <param name="virtualNetworkSubnetId">
+        /// Azure Resource Manager ID of the Virtual network and subnet to be joined by Regional VNET Integration.
+        /// This must be of the form /subscriptions/{subscriptionName}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/virtualNetworks/{vnetName}/subnets/{subnetName}
+        /// </param>
+        /// <param name="managedEnvironmentId"> Azure Resource Manager ID of the customer's selected Managed Environment on which to host this app. This must be of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.App/managedEnvironments/{managedEnvironmentName}. </param>
+        /// <param name="sku"> Current SKU of application based on associated App Service Plan. Some valid SKU values are Free, Shared, Basic, Dynamic, FlexConsumption, Standard, Premium, PremiumV2, PremiumV3, Isolated, IsolatedV2. </param>
+        /// <param name="platformReleaseChannel"> The platform release channel for the site. Latest receives updates earliest, followed by Standard, then Extended. </param>
+        /// <param name="identity"> Managed service identity. </param>
+        /// <param name="extendedLocation"> Extended Location. </param>
+        /// <param name="kind"> Kind of resource. If the resource is an app, you can refer to https://github.com/Azure/app-service-linux-docs/blob/master/Things_You_Should_Know/kind_property.md#app-service-resource-kind-reference for details supported values for kind. </param>
+        /// <returns> A new <see cref="AppService.WebSiteData"/> instance for mocking. </returns>
+        public static WebSiteData WebSiteData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string state = default, IEnumerable<string> hostNames = default, string repositorySiteName = default, AppServiceUsageState? usageState = default, bool? isEnabled = default, bool? isSiteScopedCertificatesEnabled = default, IEnumerable<string> enabledHostNames = default, WebSiteAvailabilityState? availabilityState = default, IEnumerable<HostNameSslState> hostNameSslStates = default, ResourceIdentifier appServicePlanId = default, bool? isReserved = default, bool? isXenon = default, bool? isHyperV = default, DateTimeOffset? lastModifiedTimeUtc = default, SiteDnsConfig dnsConfiguration = default, OutboundVnetRouting outboundVnetRouting = default, SiteConfigProperties siteConfig = default, FunctionAppConfig functionAppConfig = default, AppDaprConfig daprConfig = default, AIIntegration aiIntegration = default, string workloadProfileName = default, FunctionAppResourceConfig resourceConfig = default, IEnumerable<string> trafficManagerHostNames = default, bool? isScmSiteAlsoStopped = default, string targetSwapSlot = default, HostingEnvironmentProfile hostingEnvironmentProfile = default, bool? isClientAffinityEnabled = default, bool? isClientAffinityPartitioningEnabled = default, bool? isClientAffinityProxyEnabled = default, bool? isClientCertEnabled = default, ClientCertMode? clientCertMode = default, string clientCertExclusionPaths = default, AppServiceIPMode? ipMode = default, bool? isEndToEndEncryptionEnabled = default, bool? isSshEnabled = default, bool? isHostNameDisabled = default, string customDomainVerificationId = default, string outboundIPAddresses = default, string possibleOutboundIPAddresses = default, int? containerSize = default, int? dailyMemoryTimeQuota = default, DateTimeOffset? suspendOn = default, int? maxNumberOfWorkers = default, CloningInfo cloningInfo = default, string resourceGroup = default, bool? isDefaultContainer = default, string defaultHostName = default, SlotSwapStatus slotSwapStatus = default, bool? isHttpsOnly = default, RedundancyMode? redundancyMode = default, Guid? inProgressOperationId = default, string publicNetworkAccess = default, bool? isStorageAccountRequired = default, string keyVaultReferenceIdentity = default, AutoGeneratedDomainNameLabelScope? autoGeneratedDomainNameLabelScope = default, ResourceIdentifier virtualNetworkSubnetId = default, string managedEnvironmentId = default, string sku = default, PlatformReleaseChannel? platformReleaseChannel = default, ManagedServiceIdentity identity = default, ExtendedLocation extendedLocation = default, string kind = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new WebSiteData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                state is null && hostNames is null && repositorySiteName is null && usageState is null && isEnabled is null && isSiteScopedCertificatesEnabled is null && enabledHostNames is null && availabilityState is null && hostNameSslStates is null && appServicePlanId is null && isReserved is null && isXenon is null && isHyperV is null && lastModifiedTimeUtc is null && dnsConfiguration is null && outboundVnetRouting is null && siteConfig is null && functionAppConfig is null && daprConfig is null && aiIntegration is null && workloadProfileName is null && resourceConfig is null && trafficManagerHostNames is null && isScmSiteAlsoStopped is null && targetSwapSlot is null && hostingEnvironmentProfile is null && isClientAffinityEnabled is null && isClientAffinityPartitioningEnabled is null && isClientAffinityProxyEnabled is null && isClientCertEnabled is null && clientCertMode is null && clientCertExclusionPaths is null && ipMode is null && isEndToEndEncryptionEnabled is null && isSshEnabled is null && isHostNameDisabled is null && customDomainVerificationId is null && outboundIPAddresses is null && possibleOutboundIPAddresses is null && containerSize is null && dailyMemoryTimeQuota is null && suspendOn is null && maxNumberOfWorkers is null && cloningInfo is null && resourceGroup is null && isDefaultContainer is null && defaultHostName is null && slotSwapStatus is null && isHttpsOnly is null && redundancyMode is null && inProgressOperationId is null && publicNetworkAccess is null && isStorageAccountRequired is null && keyVaultReferenceIdentity is null && autoGeneratedDomainNameLabelScope is null && virtualNetworkSubnetId is null && managedEnvironmentId is null && sku is null && platformReleaseChannel is null ? default : new SiteProperties(
+                    state,
+                    (hostNames ?? new ChangeTrackingList<string>()).ToList(),
+                    repositorySiteName,
+                    usageState,
+                    isEnabled,
+                    isSiteScopedCertificatesEnabled,
+                    (enabledHostNames ?? new ChangeTrackingList<string>()).ToList(),
+                    availabilityState,
+                    (hostNameSslStates ?? new ChangeTrackingList<HostNameSslState>()).ToList(),
+                    appServicePlanId,
+                    isReserved,
+                    isXenon,
+                    isHyperV,
+                    lastModifiedTimeUtc,
+                    dnsConfiguration,
+                    outboundVnetRouting,
+                    siteConfig,
+                    functionAppConfig,
+                    daprConfig,
+                    aiIntegration,
+                    workloadProfileName,
+                    resourceConfig,
+                    (trafficManagerHostNames ?? new ChangeTrackingList<string>()).ToList(),
+                    isScmSiteAlsoStopped,
+                    targetSwapSlot,
+                    hostingEnvironmentProfile,
+                    isClientAffinityEnabled,
+                    isClientAffinityPartitioningEnabled,
+                    isClientAffinityProxyEnabled,
+                    isClientCertEnabled,
+                    clientCertMode,
+                    clientCertExclusionPaths,
+                    ipMode,
+                    isEndToEndEncryptionEnabled,
+                    isSshEnabled,
+                    isHostNameDisabled,
+                    customDomainVerificationId,
+                    outboundIPAddresses,
+                    possibleOutboundIPAddresses,
+                    containerSize,
+                    dailyMemoryTimeQuota,
+                    suspendOn,
+                    maxNumberOfWorkers,
+                    cloningInfo,
+                    resourceGroup,
+                    isDefaultContainer,
+                    defaultHostName,
+                    slotSwapStatus,
+                    isHttpsOnly,
+                    redundancyMode,
+                    inProgressOperationId,
+                    publicNetworkAccess,
+                    isStorageAccountRequired,
+                    keyVaultReferenceIdentity,
+                    autoGeneratedDomainNameLabelScope,
+                    virtualNetworkSubnetId,
+                    managedEnvironmentId,
+                    sku,
+                    platformReleaseChannel,
+                    default),
+                identity,
+                extendedLocation,
+                kind,
+                default);
+        }
+
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="workerTierName"> Target worker tier assigned to the App Service plan. </param>
+        /// <param name="status"> App Service plan status. </param>
+        /// <param name="subscription"> App Service plan subscription. </param>
+        /// <param name="hostingEnvironmentProfile"> Specification for the App Service Environment to use for the App Service plan. </param>
+        /// <param name="maximumNumberOfWorkers"> Maximum number of instances that can be assigned to this App Service plan. </param>
+        /// <param name="numberOfWorkers"> The number of instances that are assigned to this App Service plan. </param>
+        /// <param name="geoRegion"> Geographical location for the App Service plan. </param>
+        /// <param name="isPerSiteScaling">
+        /// If &lt;code&gt;true&lt;/code&gt;, apps assigned to this App Service plan can be scaled independently.
+        /// If &lt;code&gt;false&lt;/code&gt;, apps assigned to this App Service plan will scale to all instances of the plan.
+        /// </param>
+        /// <param name="isElasticScaleEnabled"> ServerFarm supports ElasticScale. Apps in this plan will scale as if the ServerFarm was ElasticPremium sku. </param>
+        /// <param name="maximumElasticWorkerCount"> Maximum number of total workers allowed for this ElasticScaleEnabled App Service Plan. </param>
+        /// <param name="numberOfSites"> Number of apps assigned to this App Service plan. </param>
+        /// <param name="isSpot"> If &lt;code&gt;true&lt;/code&gt;, this App Service Plan owns spot instances. </param>
+        /// <param name="spotExpireOn"> The time when the server farm expires. Valid only if it is a spot server farm. </param>
+        /// <param name="freeOfferExpireOn"> The time when the server farm free offer expires. </param>
+        /// <param name="resourceGroup"> Resource group of the App Service plan. </param>
+        /// <param name="isReserved"> If Linux app service plan &lt;code&gt;true&lt;/code&gt;, &lt;code&gt;false&lt;/code&gt; otherwise. </param>
+        /// <param name="isXenon"> Obsolete: If Hyper-V container app service plan &lt;code&gt;true&lt;/code&gt;, &lt;code&gt;false&lt;/code&gt; otherwise. </param>
+        /// <param name="isHyperV"> If Hyper-V container app service plan &lt;code&gt;true&lt;/code&gt;, &lt;code&gt;false&lt;/code&gt; otherwise. </param>
+        /// <param name="targetWorkerCount"> Scaling worker count. </param>
+        /// <param name="targetWorkerSizeId"> Scaling worker size ID. </param>
+        /// <param name="provisioningState"> Provisioning state of the App Service Plan. </param>
+        /// <param name="kubeEnvironmentProfile"> Specification for the Kubernetes Environment to use for the App Service plan. </param>
+        /// <param name="isZoneRedundant">
+        /// If &lt;code&gt;true&lt;/code&gt;, this App Service Plan will perform availability zone balancing.
+        /// If &lt;code&gt;false&lt;/code&gt;, this App Service Plan will not perform availability zone balancing.
+        /// </param>
+        /// <param name="isAsyncScalingEnabled">
+        /// If &lt;code&gt;true&lt;/code&gt;, this App Service Plan will attempt to scale asynchronously if there are insufficient workers to scale synchronously.
+        /// If &lt;code&gt;false&lt;/code&gt;, this App Service Plan will only attempt sync scaling.
+        /// </param>
+        /// <param name="planDefaultIdentity"> Identity to use by platform for various features and integrations using managed identity. </param>
+        /// <param name="isCustomMode"> Whether this server farm is in custom mode. </param>
+        /// <param name="registryAdapters"> Registry adapters associated with this App Service plan. </param>
+        /// <param name="installScripts"> Install scripts associated with this App Service plan. </param>
+        /// <param name="storageMounts"> Storage mounts associated with this App Service plan. </param>
+        /// <param name="rdpEnabled">
+        /// If &lt;code&gt;true&lt;/code&gt;, RDP access is enabled for this App Service plan. Only applicable for IsCustomMode ASPs.
+        /// If &lt;code&gt;false&lt;/code&gt;, RDP access is disabled.
+        /// </param>
+        /// <param name="virtualNetworkSubnetId"> Azure Resource Manager ID of the Virtual network and subnet to be joined by Regional VNET Integration. This must be of the form /subscriptions/{subscriptionName}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/virtualNetworks/{vnetName}/subnets/{subnetName}. </param>
+        /// <param name="sku"> Description of a SKU for a scalable resource. </param>
+        /// <param name="extendedLocation"> Extended Location. </param>
+        /// <param name="kind"> Kind of resource. If the resource is an app, you can refer to https://github.com/Azure/app-service-linux-docs/blob/master/Things_You_Should_Know/kind_property.md#app-service-resource-kind-reference for details supported values for kind. </param>
+        /// <param name="identity"> Managed service identity. </param>
+        /// <returns> A new <see cref="AppService.AppServicePlanData"/> instance for mocking. </returns>
+        public static AppServicePlanData AppServicePlanData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string workerTierName = default, AppServicePlanStatus? status = default, string subscription = default, HostingEnvironmentProfile hostingEnvironmentProfile = default, int? maximumNumberOfWorkers = default, int? numberOfWorkers = default, string geoRegion = default, bool? isPerSiteScaling = default, bool? isElasticScaleEnabled = default, int? maximumElasticWorkerCount = default, int? numberOfSites = default, bool? isSpot = default, DateTimeOffset? spotExpireOn = default, DateTimeOffset? freeOfferExpireOn = default, string resourceGroup = default, bool? isReserved = default, bool? isXenon = default, bool? isHyperV = default, int? targetWorkerCount = default, int? targetWorkerSizeId = default, ProvisioningState? provisioningState = default, KubeEnvironmentProfile kubeEnvironmentProfile = default, bool? isZoneRedundant = default, bool? isAsyncScalingEnabled = default, DefaultIdentity planDefaultIdentity = default, bool? isCustomMode = default, IEnumerable<RegistryAdapter> registryAdapters = default, IEnumerable<InstallScript> installScripts = default, IEnumerable<StorageMount> storageMounts = default, bool? rdpEnabled = default, string virtualNetworkSubnetId = default, AppServiceSkuDescription sku = default, ExtendedLocation extendedLocation = default, string kind = default, ManagedServiceIdentity identity = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new AppServicePlanData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                workerTierName is null && status is null && subscription is null && hostingEnvironmentProfile is null && maximumNumberOfWorkers is null && numberOfWorkers is null && geoRegion is null && isPerSiteScaling is null && isElasticScaleEnabled is null && maximumElasticWorkerCount is null && numberOfSites is null && isSpot is null && spotExpireOn is null && freeOfferExpireOn is null && resourceGroup is null && isReserved is null && isXenon is null && isHyperV is null && targetWorkerCount is null && targetWorkerSizeId is null && provisioningState is null && kubeEnvironmentProfile is null && isZoneRedundant is null && isAsyncScalingEnabled is null && planDefaultIdentity is null && isCustomMode is null && registryAdapters is null && installScripts is null && virtualNetworkSubnetId is null && storageMounts is null && rdpEnabled is null ? default : new AppServicePlanProperties(
+                    workerTierName,
+                    status,
+                    subscription,
+                    hostingEnvironmentProfile,
+                    maximumNumberOfWorkers,
+                    numberOfWorkers,
+                    geoRegion,
+                    isPerSiteScaling,
+                    isElasticScaleEnabled,
+                    maximumElasticWorkerCount,
+                    numberOfSites,
+                    isSpot,
+                    spotExpireOn,
+                    freeOfferExpireOn,
+                    resourceGroup,
+                    isReserved,
+                    isXenon,
+                    isHyperV,
+                    targetWorkerCount,
+                    targetWorkerSizeId,
+                    provisioningState,
+                    kubeEnvironmentProfile,
+                    isZoneRedundant,
+                    isAsyncScalingEnabled,
+                    planDefaultIdentity,
+                    isCustomMode,
+                    (registryAdapters ?? new ChangeTrackingList<RegistryAdapter>()).ToList(),
+                    (installScripts ?? new ChangeTrackingList<InstallScript>()).ToList(),
+                    virtualNetworkSubnetId is null ? default : new ServerFarmNetworkSettings(virtualNetworkSubnetId, default),
+                    (storageMounts ?? new ChangeTrackingList<StorageMount>()).ToList(),
+                    rdpEnabled,
+                    default),
+                sku,
+                extendedLocation,
+                kind,
+                identity,
+                default);
+        }
+
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="workerTierName"> Target worker tier assigned to the App Service plan. </param>
+        /// <param name="status"> App Service plan status. </param>
+        /// <param name="subscription"> App Service plan subscription. </param>
+        /// <param name="hostingEnvironmentProfile"> Specification for the App Service Environment to use for the App Service plan. </param>
+        /// <param name="maximumNumberOfWorkers"> Maximum number of instances that can be assigned to this App Service plan. </param>
+        /// <param name="numberOfWorkers"> The number of instances that are assigned to this App Service plan. </param>
+        /// <param name="geoRegion"> Geographical location for the App Service plan. </param>
+        /// <param name="isPerSiteScaling">
+        /// If &lt;code&gt;true&lt;/code&gt;, apps assigned to this App Service plan can be scaled independently.
+        /// If &lt;code&gt;false&lt;/code&gt;, apps assigned to this App Service plan will scale to all instances of the plan.
+        /// </param>
+        /// <param name="isElasticScaleEnabled"> ServerFarm supports ElasticScale. Apps in this plan will scale as if the ServerFarm was ElasticPremium sku. </param>
+        /// <param name="maximumElasticWorkerCount"> Maximum number of total workers allowed for this ElasticScaleEnabled App Service Plan. </param>
+        /// <param name="numberOfSites"> Number of apps assigned to this App Service plan. </param>
+        /// <param name="isSpot"> If &lt;code&gt;true&lt;/code&gt;, this App Service Plan owns spot instances. </param>
+        /// <param name="spotExpirationOn"> The time when the server farm expires. Valid only if it is a spot server farm. </param>
+        /// <param name="freeOfferExpirationOn"> The time when the server farm free offer expires. </param>
+        /// <param name="resourceGroup"> Resource group of the App Service plan. </param>
+        /// <param name="isReserved"> If Linux app service plan &lt;code&gt;true&lt;/code&gt;, &lt;code&gt;false&lt;/code&gt; otherwise. </param>
+        /// <param name="isXenon"> Obsolete: If Hyper-V container app service plan &lt;code&gt;true&lt;/code&gt;, &lt;code&gt;false&lt;/code&gt; otherwise. </param>
+        /// <param name="isHyperV"> If Hyper-V container app service plan &lt;code&gt;true&lt;/code&gt;, &lt;code&gt;false&lt;/code&gt; otherwise. </param>
+        /// <param name="targetWorkerCount"> Scaling worker count. </param>
+        /// <param name="targetWorkerSizeId"> Scaling worker size ID. </param>
+        /// <param name="provisioningState"> Provisioning state of the App Service Plan. </param>
+        /// <param name="kubeEnvironmentProfile"> Specification for the Kubernetes Environment to use for the App Service plan. </param>
+        /// <param name="isZoneRedundant">
+        /// If &lt;code&gt;true&lt;/code&gt;, this App Service Plan will perform availability zone balancing.
+        /// If &lt;code&gt;false&lt;/code&gt;, this App Service Plan will not perform availability zone balancing.
+        /// </param>
+        /// <param name="identity"> Managed service identity. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="Models.AppServicePlanPatch"/> instance for mocking. </returns>
+        public static AppServicePlanPatch AppServicePlanPatch(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string workerTierName = default, AppServicePlanStatus? status = default, string subscription = default, HostingEnvironmentProfile hostingEnvironmentProfile = default, int? maximumNumberOfWorkers = default, int? numberOfWorkers = default, string geoRegion = default, bool? isPerSiteScaling = default, bool? isElasticScaleEnabled = default, int? maximumElasticWorkerCount = default, int? numberOfSites = default, bool? isSpot = default, DateTimeOffset? spotExpirationOn = default, DateTimeOffset? freeOfferExpirationOn = default, string resourceGroup = default, bool? isReserved = default, bool? isXenon = default, bool? isHyperV = default, int? targetWorkerCount = default, int? targetWorkerSizeId = default, ProvisioningState? provisioningState = default, KubeEnvironmentProfile kubeEnvironmentProfile = default, bool? isZoneRedundant = default, ManagedServiceIdentity identity = default, string kind = default)
+        {
+            return new AppServicePlanPatch(
+                id,
+                name,
+                resourceType,
+                systemData,
+                workerTierName is null && status is null && subscription is null && hostingEnvironmentProfile is null && maximumNumberOfWorkers is null && numberOfWorkers is null && geoRegion is null && isPerSiteScaling is null && isElasticScaleEnabled is null && maximumElasticWorkerCount is null && numberOfSites is null && isSpot is null && spotExpirationOn is null && freeOfferExpirationOn is null && resourceGroup is null && isReserved is null && isXenon is null && isHyperV is null && targetWorkerCount is null && targetWorkerSizeId is null && provisioningState is null && kubeEnvironmentProfile is null && isZoneRedundant is null ? default : new AppServicePlanPatchResourceProperties(
+                    workerTierName,
+                    status,
+                    subscription,
+                    hostingEnvironmentProfile,
+                    maximumNumberOfWorkers,
+                    numberOfWorkers,
+                    geoRegion,
+                    isPerSiteScaling,
+                    isElasticScaleEnabled,
+                    maximumElasticWorkerCount,
+                    numberOfSites,
+                    isSpot,
+                    spotExpirationOn,
+                    freeOfferExpirationOn,
+                    resourceGroup,
+                    isReserved,
+                    isXenon,
+                    isHyperV,
+                    targetWorkerCount,
+                    targetWorkerSizeId,
+                    provisioningState,
+                    kubeEnvironmentProfile,
+                    isZoneRedundant,
+                    default),
+                identity,
+                kind,
+                default);
+        }
+
+        // Generated [EditorBrowsable(EditorBrowsableState.Never)] GA 1.5.0 binary-compatibility shims for
+        // WebSiteData, AppServicePlanData, AppServicePlanPatch, WebAppDeploymentData, MSDeployStatusData,
+        // WorkflowRunData, WorkflowTriggerHistoryData, and ProcessInfoData drop renamed/restructured legacy
+        // parameters (passing default). Suppress and forward each shim to its visible overload instead.
+
+        /// <summary> A web app, a mobile app backend, or an API app. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="identity"> Managed service identity. </param>
+        /// <param name="extendedLocation"> Extended Location. </param>
+        /// <param name="state"> Current state of the app. </param>
+        /// <param name="hostNames"> Hostnames associated with the app. </param>
+        /// <param name="repositorySiteName"> Name of the repository site. </param>
+        /// <param name="usageState"> State indicating whether the app has exceeded its quota usage. Read-only. </param>
+        /// <param name="isEnabled"> &lt;code&gt;true&lt;/code&gt; if the app is enabled; otherwise, &lt;code&gt;false&lt;/code&gt;. Setting this value to false disables the app (takes the app offline). </param>
+        /// <param name="enabledHostNames">
+        /// Enabled hostnames for the app.Hostnames need to be assigned (see HostNames) AND enabled. Otherwise,
+        /// the app is not served on those hostnames.
+        /// </param>
+        /// <param name="availabilityState"> Management information availability state for the app. </param>
+        /// <param name="hostNameSslStates"> Hostname SSL states are used to manage the SSL bindings for app's hostnames. </param>
+        /// <param name="appServicePlanId"> Resource ID of the associated App Service plan, formatted as: "/subscriptions/{subscriptionID}/resourceGroups/{groupName}/providers/Microsoft.Web/serverfarms/{appServicePlanName}". </param>
+        /// <param name="isReserved"> &lt;code&gt;true&lt;/code&gt; if reserved; otherwise, &lt;code&gt;false&lt;/code&gt;. </param>
+        /// <param name="isXenon"> Obsolete: Hyper-V sandbox. </param>
+        /// <param name="isHyperV"> Hyper-V sandbox. </param>
+        /// <param name="lastModifiedTimeUtc"> Last time the app was modified, in UTC. Read-only. </param>
+        /// <param name="dnsConfiguration"> Property to configure various DNS related settings for a site. </param>
+        /// <param name="isVnetRouteAllEnabled"> Virtual Network Route All enabled. </param>
+        /// <param name="isVnetImagePullEnabled"> To enable pulling image over Virtual Network. </param>
+        /// <param name="isVnetContentShareEnabled"> To enable accessing content over virtual network. </param>
+        /// <param name="isVnetBackupRestoreEnabled"> To enable Backup and Restore operations over virtual network. </param>
+        /// <param name="siteConfig"> Configuration of an App Service app. This property is not returned in response to normal create and read requests since it may contain sensitive information. </param>
+        /// <param name="functionAppConfig"> Configuration specific of the Azure Function app. </param>
+        /// <param name="daprConfig"> Dapr configuration of the app. </param>
+        /// <param name="workloadProfileName"> Workload profile name for function app to execute on. </param>
+        /// <param name="resourceConfig"> Function app resource requirements. </param>
+        /// <param name="trafficManagerHostNames"> Azure Traffic Manager hostnames associated with the app. Read-only. </param>
+        /// <param name="isScmSiteAlsoStopped"> &lt;code&gt;true&lt;/code&gt; to stop SCM (KUDU) site when the app is stopped; otherwise, &lt;code&gt;false&lt;/code&gt;. The default is &lt;code&gt;false&lt;/code&gt;. </param>
+        /// <param name="targetSwapSlot"> Specifies which deployment slot this app will swap into. Read-only. </param>
+        /// <param name="hostingEnvironmentProfile"> App Service Environment to use for the app. </param>
+        /// <param name="isClientAffinityEnabled"> &lt;code&gt;true&lt;/code&gt; to enable client affinity; &lt;code&gt;false&lt;/code&gt; to stop sending session affinity cookies, which route client requests in the same session to the same instance. Default is &lt;code&gt;true&lt;/code&gt;. </param>
+        /// <param name="isClientCertEnabled"> &lt;code&gt;true&lt;/code&gt; to enable client certificate authentication (TLS mutual authentication); otherwise, &lt;code&gt;false&lt;/code&gt;. Default is &lt;code&gt;false&lt;/code&gt;. </param>
+        /// <param name="clientCertMode">
+        /// This composes with ClientCertEnabled setting.
+        /// <list type="bullet"><item><description>ClientCertEnabled: false means ClientCert is ignored.</description></item><item><description>ClientCertEnabled: true and ClientCertMode: Required means ClientCert is required.</description></item><item><description>ClientCertEnabled: true and ClientCertMode: Optional means ClientCert is optional or accepted.</description></item></list>
+        /// </param>
+        /// <param name="clientCertExclusionPaths"> client certificate authentication comma-separated exclusion paths. </param>
+        /// <param name="ipMode"> Specifies the IP mode of the app. </param>
+        /// <param name="isEndToEndEncryptionEnabled"> Whether to use end to end encryption between the FrontEnd and the Worker. </param>
+        /// <param name="isHostNameDisabled">
+        /// &lt;code&gt;true&lt;/code&gt; to disable the public hostnames of the app; otherwise, &lt;code&gt;false&lt;/code&gt;.
+        /// If &lt;code&gt;true&lt;/code&gt;, the app is only accessible via API management process.
+        /// </param>
+        /// <param name="customDomainVerificationId"> Unique identifier that verifies the custom domains assigned to the app. Customer will add this id to a txt record for verification. </param>
+        /// <param name="outboundIPAddresses"> List of IP addresses that the app uses for outbound connections (e.g. database access). Includes VIPs from tenants that site can be hosted with current settings. Read-only. </param>
+        /// <param name="possibleOutboundIPAddresses"> List of IP addresses that the app uses for outbound connections (e.g. database access). Includes VIPs from all tenants except dataComponent. Read-only. </param>
+        /// <param name="containerSize"> Size of the function container. </param>
+        /// <param name="dailyMemoryTimeQuota"> Maximum allowed daily memory-time quota (applicable on dynamic apps only). </param>
+        /// <param name="suspendOn"> App suspended till in case memory-time quota is exceeded. </param>
+        /// <param name="maxNumberOfWorkers">
+        /// Maximum number of workers.
+        /// This only applies to Functions container.
+        /// </param>
+        /// <param name="cloningInfo"> If specified during app creation, the app is cloned from a source app. </param>
+        /// <param name="resourceGroup"> Name of the resource group the app belongs to. Read-only. </param>
+        /// <param name="isDefaultContainer"> &lt;code&gt;true&lt;/code&gt; if the app is a default container; otherwise, &lt;code&gt;false&lt;/code&gt;. </param>
+        /// <param name="defaultHostName"> Default hostname of the app. Read-only. </param>
+        /// <param name="slotSwapStatus"> Status of the last deployment slot swap operation. </param>
+        /// <param name="isHttpsOnly">
+        /// HttpsOnly: configures a web site to accept only https requests. Issues redirect for
+        /// http requests
+        /// </param>
+        /// <param name="redundancyMode"> Site redundancy mode. </param>
+        /// <param name="inProgressOperationId"> Specifies an operation id if this site has a pending operation. </param>
+        /// <param name="publicNetworkAccess"> Property to allow or block all public traffic. Allowed Values: 'Enabled', 'Disabled' or an empty string. </param>
+        /// <param name="isStorageAccountRequired"> Checks if Customer provided storage account is required. </param>
+        /// <param name="keyVaultReferenceIdentity"> Identity to use for Key Vault Reference authentication. </param>
+        /// <param name="autoGeneratedDomainNameLabelScope"> Specifies the scope of uniqueness for the default hostname during resource creation. </param>
+        /// <param name="virtualNetworkSubnetId">
+        /// Azure Resource Manager ID of the Virtual network and subnet to be joined by Regional VNET Integration.
+        /// This must be of the form /subscriptions/{subscriptionName}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/virtualNetworks/{vnetName}/subnets/{subnetName}
+        /// </param>
+        /// <param name="managedEnvironmentId"> Azure Resource Manager ID of the customer's selected Managed Environment on which to host this app. This must be of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.App/managedEnvironments/{managedEnvironmentName}. </param>
+        /// <param name="sku"> Current SKU of application based on associated App Service Plan. Some valid SKU values are Free, Shared, Basic, Dynamic, FlexConsumption, Standard, Premium, PremiumV2, PremiumV3, Isolated, IsolatedV2. </param>
+        /// <param name="kind"> Kind of resource. If the resource is an app, you can refer to https://github.com/Azure/app-service-linux-docs/blob/master/Things_You_Should_Know/kind_property.md#app-service-resource-kind-reference for details supported values for kind. </param>
+        /// <returns> A new <see cref="AppService.WebSiteData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static WebSiteData WebSiteData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ManagedServiceIdentity identity, ExtendedLocation extendedLocation, string state, IEnumerable<string> hostNames, string repositorySiteName, AppServiceUsageState? usageState, bool? isEnabled, IEnumerable<string> enabledHostNames, WebSiteAvailabilityState? availabilityState, IEnumerable<HostNameSslState> hostNameSslStates, ResourceIdentifier appServicePlanId, bool? isReserved, bool? isXenon, bool? isHyperV, DateTimeOffset? lastModifiedTimeUtc, SiteDnsConfig dnsConfiguration, bool? isVnetRouteAllEnabled, bool? isVnetImagePullEnabled, bool? isVnetContentShareEnabled, bool? isVnetBackupRestoreEnabled, SiteConfigProperties siteConfig, FunctionAppConfig functionAppConfig, AppDaprConfig daprConfig, string workloadProfileName, FunctionAppResourceConfig resourceConfig, IEnumerable<string> trafficManagerHostNames, bool? isScmSiteAlsoStopped, string targetSwapSlot, HostingEnvironmentProfile hostingEnvironmentProfile, bool? isClientAffinityEnabled, bool? isClientCertEnabled, ClientCertMode? clientCertMode, string clientCertExclusionPaths, AppServiceIPMode? ipMode, bool? isEndToEndEncryptionEnabled, bool? isHostNameDisabled, string customDomainVerificationId, string outboundIPAddresses, string possibleOutboundIPAddresses, int? containerSize, int? dailyMemoryTimeQuota, DateTimeOffset? suspendOn, int? maxNumberOfWorkers, CloningInfo cloningInfo, string resourceGroup, bool? isDefaultContainer, string defaultHostName, SlotSwapStatus slotSwapStatus, bool? isHttpsOnly, RedundancyMode? redundancyMode, Guid? inProgressOperationId, string publicNetworkAccess, bool? isStorageAccountRequired, string keyVaultReferenceIdentity, AutoGeneratedDomainNameLabelScope? autoGeneratedDomainNameLabelScope, ResourceIdentifier virtualNetworkSubnetId, string managedEnvironmentId, string sku, string kind)
+        {
+            return WebSiteData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                tags,
+                location,
+                state,
+                hostNames,
+                repositorySiteName,
+                usageState,
+                isEnabled,
+                default,
+                enabledHostNames,
+                availabilityState,
+                hostNameSslStates,
+                appServicePlanId,
+                isReserved,
+                isXenon,
+                isHyperV,
+                lastModifiedTimeUtc,
+                dnsConfiguration,
+                isVnetRouteAllEnabled is null && isVnetImagePullEnabled is null && isVnetContentShareEnabled is null && isVnetBackupRestoreEnabled is null
+                    ? default
+                    : new OutboundVnetRouting(
+                        isAllTrafficEnabled: isVnetRouteAllEnabled,
+                        isApplicationTrafficEnabled: default,
+                        isContentShareTrafficEnabled: isVnetContentShareEnabled,
+                        isImagePullTrafficEnabled: isVnetImagePullEnabled,
+                        isBackupRestoreTrafficEnabled: isVnetBackupRestoreEnabled,
+                        isManagedIdentityTrafficEnabled: default,
+                        additionalBinaryDataProperties: default),
+                siteConfig,
+                functionAppConfig,
+                daprConfig,
+                default,
+                workloadProfileName,
+                resourceConfig,
+                trafficManagerHostNames,
+                isScmSiteAlsoStopped,
+                targetSwapSlot,
+                hostingEnvironmentProfile,
+                isClientAffinityEnabled,
+                default,
+                default,
+                isClientCertEnabled,
+                clientCertMode,
+                clientCertExclusionPaths,
+                ipMode,
+                isEndToEndEncryptionEnabled,
+                default,
+                isHostNameDisabled,
+                customDomainVerificationId,
+                outboundIPAddresses,
+                possibleOutboundIPAddresses,
+                containerSize,
+                dailyMemoryTimeQuota,
+                suspendOn,
+                maxNumberOfWorkers,
+                cloningInfo,
+                resourceGroup,
+                isDefaultContainer,
+                defaultHostName,
+                slotSwapStatus,
+                isHttpsOnly,
+                redundancyMode,
+                inProgressOperationId,
+                publicNetworkAccess,
+                isStorageAccountRequired,
+                keyVaultReferenceIdentity,
+                autoGeneratedDomainNameLabelScope,
+                virtualNetworkSubnetId,
+                managedEnvironmentId,
+                sku,
+                default,
+                identity,
+                extendedLocation,
+                kind);
+        }
+
+        /// <summary> A web app, a mobile app backend, or an API app. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="identity"> Managed service identity. </param>
+        /// <param name="extendedLocation"> Extended Location. </param>
+        /// <param name="state"> Current state of the app. </param>
+        /// <param name="hostNames"> Hostnames associated with the app. </param>
+        /// <param name="repositorySiteName"> Name of the repository site. </param>
+        /// <param name="usageState"> State indicating whether the app has exceeded its quota usage. Read-only. </param>
+        /// <param name="isEnabled"> &lt;code&gt;true&lt;/code&gt; if the app is enabled; otherwise, &lt;code&gt;false&lt;/code&gt;. Setting this value to false disables the app (takes the app offline). </param>
+        /// <param name="enabledHostNames">
+        /// Enabled hostnames for the app.Hostnames need to be assigned (see HostNames) AND enabled. Otherwise,
+        /// the app is not served on those hostnames.
+        /// </param>
+        /// <param name="availabilityState"> Management information availability state for the app. </param>
+        /// <param name="hostNameSslStates"> Hostname SSL states are used to manage the SSL bindings for app's hostnames. </param>
+        /// <param name="appServicePlanId"> Resource ID of the associated App Service plan, formatted as: "/subscriptions/{subscriptionID}/resourceGroups/{groupName}/providers/Microsoft.Web/serverfarms/{appServicePlanName}". </param>
+        /// <param name="isReserved"> &lt;code&gt;true&lt;/code&gt; if reserved; otherwise, &lt;code&gt;false&lt;/code&gt;. </param>
+        /// <param name="isXenon"> Obsolete: Hyper-V sandbox. </param>
+        /// <param name="isHyperV"> Hyper-V sandbox. </param>
+        /// <param name="lastModifiedTimeUtc"> Last time the app was modified, in UTC. Read-only. </param>
+        /// <param name="dnsConfiguration"> Property to configure various DNS related settings for a site. </param>
+        /// <param name="isVnetRouteAllEnabled"> Virtual Network Route All enabled. </param>
+        /// <param name="isVnetImagePullEnabled"> To enable pulling image over Virtual Network. </param>
+        /// <param name="isVnetContentShareEnabled"> To enable accessing content over virtual network. </param>
+        /// <param name="isVnetBackupRestoreEnabled"> To enable Backup and Restore operations over virtual network. </param>
+        /// <param name="siteConfig"> Configuration of an App Service app. This property is not returned in response to normal create and read requests since it may contain sensitive information. </param>
+        /// <param name="functionAppConfig"> Configuration specific of the Azure Function app. </param>
+        /// <param name="daprConfig"> Dapr configuration of the app. </param>
+        /// <param name="workloadProfileName"> Workload profile name for function app to execute on. </param>
+        /// <param name="resourceConfig"> Function app resource requirements. </param>
+        /// <param name="trafficManagerHostNames"> Azure Traffic Manager hostnames associated with the app. Read-only. </param>
+        /// <param name="isScmSiteAlsoStopped"> &lt;code&gt;true&lt;/code&gt; to stop SCM (KUDU) site when the app is stopped; otherwise, &lt;code&gt;false&lt;/code&gt;. The default is &lt;code&gt;false&lt;/code&gt;. </param>
+        /// <param name="targetSwapSlot"> Specifies which deployment slot this app will swap into. Read-only. </param>
+        /// <param name="hostingEnvironmentProfile"> App Service Environment to use for the app. </param>
+        /// <param name="isClientAffinityEnabled"> &lt;code&gt;true&lt;/code&gt; to enable client affinity; &lt;code&gt;false&lt;/code&gt; to stop sending session affinity cookies, which route client requests in the same session to the same instance. Default is &lt;code&gt;true&lt;/code&gt;. </param>
+        /// <param name="isClientCertEnabled"> &lt;code&gt;true&lt;/code&gt; to enable client certificate authentication (TLS mutual authentication); otherwise, &lt;code&gt;false&lt;/code&gt;. Default is &lt;code&gt;false&lt;/code&gt;. </param>
+        /// <param name="clientCertMode">
+        /// This composes with ClientCertEnabled setting.
+        /// <list type="bullet"><item><description>ClientCertEnabled: false means ClientCert is ignored.</description></item><item><description>ClientCertEnabled: true and ClientCertMode: Required means ClientCert is required.</description></item><item><description>ClientCertEnabled: true and ClientCertMode: Optional means ClientCert is optional or accepted.</description></item></list>
+        /// </param>
+        /// <param name="clientCertExclusionPaths"> client certificate authentication comma-separated exclusion paths. </param>
+        /// <param name="isHostNameDisabled">
+        /// &lt;code&gt;true&lt;/code&gt; to disable the public hostnames of the app; otherwise, &lt;code&gt;false&lt;/code&gt;.
+        /// If &lt;code&gt;true&lt;/code&gt;, the app is only accessible via API management process.
+        /// </param>
+        /// <param name="customDomainVerificationId"> Unique identifier that verifies the custom domains assigned to the app. Customer will add this id to a txt record for verification. </param>
+        /// <param name="outboundIPAddresses"> List of IP addresses that the app uses for outbound connections (e.g. database access). Includes VIPs from tenants that site can be hosted with current settings. Read-only. </param>
+        /// <param name="possibleOutboundIPAddresses"> List of IP addresses that the app uses for outbound connections (e.g. database access). Includes VIPs from all tenants except dataComponent. Read-only. </param>
+        /// <param name="containerSize"> Size of the function container. </param>
+        /// <param name="dailyMemoryTimeQuota"> Maximum allowed daily memory-time quota (applicable on dynamic apps only). </param>
+        /// <param name="suspendOn"> App suspended till in case memory-time quota is exceeded. </param>
+        /// <param name="maxNumberOfWorkers">
+        /// Maximum number of workers.
+        /// This only applies to Functions container.
+        /// </param>
+        /// <param name="cloningInfo"> If specified during app creation, the app is cloned from a source app. </param>
+        /// <param name="resourceGroup"> Name of the resource group the app belongs to. Read-only. </param>
+        /// <param name="isDefaultContainer"> &lt;code&gt;true&lt;/code&gt; if the app is a default container; otherwise, &lt;code&gt;false&lt;/code&gt;. </param>
+        /// <param name="defaultHostName"> Default hostname of the app. Read-only. </param>
+        /// <param name="slotSwapStatus"> Status of the last deployment slot swap operation. </param>
+        /// <param name="isHttpsOnly">
+        /// HttpsOnly: configures a web site to accept only https requests. Issues redirect for
+        /// http requests
+        /// </param>
+        /// <param name="redundancyMode"> Site redundancy mode. </param>
+        /// <param name="inProgressOperationId"> Specifies an operation id if this site has a pending operation. </param>
+        /// <param name="publicNetworkAccess"> Property to allow or block all public traffic. Allowed Values: 'Enabled', 'Disabled' or an empty string. </param>
+        /// <param name="isStorageAccountRequired"> Checks if Customer provided storage account is required. </param>
+        /// <param name="keyVaultReferenceIdentity"> Identity to use for Key Vault Reference authentication. </param>
+        /// <param name="virtualNetworkSubnetId">
+        /// Azure Resource Manager ID of the Virtual network and subnet to be joined by Regional VNET Integration.
+        /// This must be of the form /subscriptions/{subscriptionName}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/virtualNetworks/{vnetName}/subnets/{subnetName}
+        /// </param>
+        /// <param name="managedEnvironmentId"> Azure Resource Manager ID of the customer's selected Managed Environment on which to host this app. This must be of the form /subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.App/managedEnvironments/{managedEnvironmentName}. </param>
+        /// <param name="kind"> Kind of resource. If the resource is an app, you can refer to https://github.com/Azure/app-service-linux-docs/blob/master/Things_You_Should_Know/kind_property.md#app-service-resource-kind-reference for details supported values for kind. </param>
+        /// <returns> A new <see cref="AppService.WebSiteData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static WebSiteData WebSiteData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ManagedServiceIdentity identity, ExtendedLocation extendedLocation, string state, IEnumerable<string> hostNames, string repositorySiteName, AppServiceUsageState? usageState, bool? isEnabled, IEnumerable<string> enabledHostNames, WebSiteAvailabilityState? availabilityState, IEnumerable<HostNameSslState> hostNameSslStates, ResourceIdentifier appServicePlanId, bool? isReserved, bool? isXenon, bool? isHyperV, DateTimeOffset? lastModifiedTimeUtc, SiteDnsConfig dnsConfiguration, bool? isVnetRouteAllEnabled, bool? isVnetImagePullEnabled, bool? isVnetContentShareEnabled, bool? isVnetBackupRestoreEnabled, SiteConfigProperties siteConfig, FunctionAppConfig functionAppConfig, AppDaprConfig daprConfig, string workloadProfileName, FunctionAppResourceConfig resourceConfig, IEnumerable<string> trafficManagerHostNames, bool? isScmSiteAlsoStopped, string targetSwapSlot, HostingEnvironmentProfile hostingEnvironmentProfile, bool? isClientAffinityEnabled, bool? isClientCertEnabled, ClientCertMode? clientCertMode, string clientCertExclusionPaths, bool? isHostNameDisabled, string customDomainVerificationId, string outboundIPAddresses, string possibleOutboundIPAddresses, int? containerSize, int? dailyMemoryTimeQuota, DateTimeOffset? suspendOn, int? maxNumberOfWorkers, CloningInfo cloningInfo, string resourceGroup, bool? isDefaultContainer, string defaultHostName, SlotSwapStatus slotSwapStatus, bool? isHttpsOnly, RedundancyMode? redundancyMode, Guid? inProgressOperationId, string publicNetworkAccess, bool? isStorageAccountRequired, string keyVaultReferenceIdentity, ResourceIdentifier virtualNetworkSubnetId, string managedEnvironmentId, string kind)
+        {
+            return WebSiteData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                tags,
+                location,
+                state,
+                hostNames,
+                repositorySiteName,
+                usageState,
+                isEnabled,
+                default,
+                enabledHostNames,
+                availabilityState,
+                hostNameSslStates,
+                appServicePlanId,
+                isReserved,
+                isXenon,
+                isHyperV,
+                lastModifiedTimeUtc,
+                dnsConfiguration,
+                isVnetRouteAllEnabled is null && isVnetImagePullEnabled is null && isVnetContentShareEnabled is null && isVnetBackupRestoreEnabled is null
+                    ? default
+                    : new OutboundVnetRouting(
+                        isAllTrafficEnabled: isVnetRouteAllEnabled,
+                        isApplicationTrafficEnabled: default,
+                        isContentShareTrafficEnabled: isVnetContentShareEnabled,
+                        isImagePullTrafficEnabled: isVnetImagePullEnabled,
+                        isBackupRestoreTrafficEnabled: isVnetBackupRestoreEnabled,
+                        isManagedIdentityTrafficEnabled: default,
+                        additionalBinaryDataProperties: default),
+                siteConfig,
+                functionAppConfig,
+                daprConfig,
+                default,
+                workloadProfileName,
+                resourceConfig,
+                trafficManagerHostNames,
+                isScmSiteAlsoStopped,
+                targetSwapSlot,
+                hostingEnvironmentProfile,
+                isClientAffinityEnabled,
+                default,
+                default,
+                isClientCertEnabled,
+                clientCertMode,
+                clientCertExclusionPaths,
+                default,
+                default,
+                default,
+                isHostNameDisabled,
+                customDomainVerificationId,
+                outboundIPAddresses,
+                possibleOutboundIPAddresses,
+                containerSize,
+                dailyMemoryTimeQuota,
+                suspendOn,
+                maxNumberOfWorkers,
+                cloningInfo,
+                resourceGroup,
+                isDefaultContainer,
+                defaultHostName,
+                slotSwapStatus,
+                isHttpsOnly,
+                redundancyMode,
+                inProgressOperationId,
+                publicNetworkAccess,
+                isStorageAccountRequired,
+                keyVaultReferenceIdentity,
+                default,
+                virtualNetworkSubnetId,
+                managedEnvironmentId,
+                default,
+                default,
+                identity,
+                extendedLocation,
+                kind);
+        }
+
+        /// <summary> App Service plan. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="sku"> Description of a SKU for a scalable resource. </param>
+        /// <param name="extendedLocation"> Extended Location. </param>
+        /// <param name="kind"> Kind of resource. If the resource is an app, you can refer to https://github.com/Azure/app-service-linux-docs/blob/master/Things_You_Should_Know/kind_property.md#app-service-resource-kind-reference for details supported values for kind. </param>
+        /// <param name="identity"> Managed service identity. </param>
+        /// <param name="workerTierName"> Target worker tier assigned to the App Service plan. </param>
+        /// <param name="status"> App Service plan status. </param>
+        /// <param name="subscription"> App Service plan subscription. </param>
+        /// <param name="hostingEnvironmentProfile"> Specification for the App Service Environment to use for the App Service plan. </param>
+        /// <param name="maximumNumberOfWorkers"> Maximum number of instances that can be assigned to this App Service plan. </param>
+        /// <param name="numberOfWorkers"> The number of instances that are assigned to this App Service plan. </param>
+        /// <param name="geoRegion"> Geographical location for the App Service plan. </param>
+        /// <param name="isPerSiteScaling">
+        /// If &lt;code&gt;true&lt;/code&gt;, apps assigned to this App Service plan can be scaled independently.
+        /// If &lt;code&gt;false&lt;/code&gt;, apps assigned to this App Service plan will scale to all instances of the plan.
+        /// </param>
+        /// <param name="isElasticScaleEnabled"> ServerFarm supports ElasticScale. Apps in this plan will scale as if the ServerFarm was ElasticPremium sku. </param>
+        /// <param name="maximumElasticWorkerCount"> Maximum number of total workers allowed for this ElasticScaleEnabled App Service Plan. </param>
+        /// <param name="numberOfSites"> Number of apps assigned to this App Service plan. </param>
+        /// <param name="isSpot"> If &lt;code&gt;true&lt;/code&gt;, this App Service Plan owns spot instances. </param>
+        /// <param name="spotExpireOn"> The time when the server farm expires. Valid only if it is a spot server farm. </param>
+        /// <param name="freeOfferExpireOn"> The time when the server farm free offer expires. </param>
+        /// <param name="resourceGroup"> Resource group of the App Service plan. </param>
+        /// <param name="isReserved"> If Linux app service plan &lt;code&gt;true&lt;/code&gt;, &lt;code&gt;false&lt;/code&gt; otherwise. </param>
+        /// <param name="isXenon"> Obsolete: If Hyper-V container app service plan &lt;code&gt;true&lt;/code&gt;, &lt;code&gt;false&lt;/code&gt; otherwise. </param>
+        /// <param name="isHyperV"> If Hyper-V container app service plan &lt;code&gt;true&lt;/code&gt;, &lt;code&gt;false&lt;/code&gt; otherwise. </param>
+        /// <param name="targetWorkerCount"> Scaling worker count. </param>
+        /// <param name="targetWorkerSizeId"> Scaling worker size ID. </param>
+        /// <param name="provisioningState"> Provisioning state of the App Service Plan. </param>
+        /// <param name="kubeEnvironmentProfile"> Specification for the Kubernetes Environment to use for the App Service plan. </param>
+        /// <param name="isZoneRedundant">
+        /// If &lt;code&gt;true&lt;/code&gt;, this App Service Plan will perform availability zone balancing.
+        /// If &lt;code&gt;false&lt;/code&gt;, this App Service Plan will not perform availability zone balancing.
+        /// </param>
+        /// <param name="isAsyncScalingEnabled">
+        /// If &lt;code&gt;true&lt;/code&gt;, this App Service Plan will attempt to scale asynchronously if there are insufficient workers to scale synchronously.
+        /// If &lt;code&gt;false&lt;/code&gt;, this App Service Plan will only attempt sync scaling.
+        /// </param>
+        /// <param name="planDefaultIdentity"> Identity to use by platform for various features and integrations using managed identity. </param>
+        /// <param name="isCustomMode"> Whether this server farm is in custom mode. </param>
+        /// <param name="registryAdapters"> Registry adapters associated with this App Service plan. </param>
+        /// <param name="installScripts"> Install scripts associated with this App Service plan. </param>
+        /// <param name="virtualNetworkSubnetId"> Azure Resource Manager ID of the Virtual network and subnet to be joined by Regional VNET Integration. This must be of the form /subscriptions/{subscriptionName}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/virtualNetworks/{vnetName}/subnets/{subnetName}. </param>
+        /// <param name="storageMounts"> Storage mounts associated with this App Service plan. </param>
+        /// <param name="rdpEnabled">
+        /// If &lt;code&gt;true&lt;/code&gt;, RDP access is enabled for this App Service plan. Only applicable for IsCustomMode ASPs.
+        /// If &lt;code&gt;false&lt;/code&gt;, RDP access is disabled.
+        /// </param>
+        /// <returns> A new <see cref="AppService.AppServicePlanData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AppServicePlanData AppServicePlanData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, AppServiceSkuDescription sku, ExtendedLocation extendedLocation, string kind, ManagedServiceIdentity identity, string workerTierName, AppServicePlanStatus? status, string subscription, HostingEnvironmentProfile hostingEnvironmentProfile, int? maximumNumberOfWorkers, int? numberOfWorkers, string geoRegion, bool? isPerSiteScaling, bool? isElasticScaleEnabled, int? maximumElasticWorkerCount, int? numberOfSites, bool? isSpot, DateTimeOffset? spotExpireOn, DateTimeOffset? freeOfferExpireOn, string resourceGroup, bool? isReserved, bool? isXenon, bool? isHyperV, int? targetWorkerCount, int? targetWorkerSizeId, ProvisioningState? provisioningState, KubeEnvironmentProfile kubeEnvironmentProfile, bool? isZoneRedundant, bool? isAsyncScalingEnabled, DefaultIdentity planDefaultIdentity, bool? isCustomMode, IEnumerable<RegistryAdapter> registryAdapters, IEnumerable<InstallScript> installScripts, string virtualNetworkSubnetId, IEnumerable<StorageMount> storageMounts, bool? rdpEnabled)
+        {
+            return AppServicePlanData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                tags,
+                location,
+                workerTierName,
+                status,
+                subscription,
+                hostingEnvironmentProfile,
+                maximumNumberOfWorkers,
+                numberOfWorkers,
+                geoRegion,
+                isPerSiteScaling,
+                isElasticScaleEnabled,
+                maximumElasticWorkerCount,
+                numberOfSites,
+                isSpot,
+                spotExpireOn,
+                freeOfferExpireOn,
+                resourceGroup,
+                isReserved,
+                isXenon,
+                isHyperV,
+                targetWorkerCount,
+                targetWorkerSizeId,
+                provisioningState,
+                kubeEnvironmentProfile,
+                isZoneRedundant,
+                isAsyncScalingEnabled,
+                planDefaultIdentity,
+                isCustomMode,
+                registryAdapters,
+                installScripts,
+                storageMounts,
+                rdpEnabled,
+                virtualNetworkSubnetId,
+                sku,
+                extendedLocation,
+                kind,
+                identity);
+        }
+
+        /// <summary> App Service plan. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="sku"> Description of a SKU for a scalable resource. </param>
+        /// <param name="extendedLocation"> Extended Location. </param>
+        /// <param name="workerTierName"> Target worker tier assigned to the App Service plan. </param>
+        /// <param name="status"> App Service plan status. </param>
+        /// <param name="subscription"> App Service plan subscription. </param>
+        /// <param name="hostingEnvironmentProfile"> Specification for the App Service Environment to use for the App Service plan. </param>
+        /// <param name="maximumNumberOfWorkers"> Maximum number of instances that can be assigned to this App Service plan. </param>
+        /// <param name="numberOfWorkers"> The number of instances that are assigned to this App Service plan. </param>
+        /// <param name="geoRegion"> Geographical location for the App Service plan. </param>
+        /// <param name="isPerSiteScaling">
+        /// If &lt;code&gt;true&lt;/code&gt;, apps assigned to this App Service plan can be scaled independently.
+        /// If &lt;code&gt;false&lt;/code&gt;, apps assigned to this App Service plan will scale to all instances of the plan.
+        /// </param>
+        /// <param name="isElasticScaleEnabled"> ServerFarm supports ElasticScale. Apps in this plan will scale as if the ServerFarm was ElasticPremium sku. </param>
+        /// <param name="maximumElasticWorkerCount"> Maximum number of total workers allowed for this ElasticScaleEnabled App Service Plan. </param>
+        /// <param name="numberOfSites"> Number of apps assigned to this App Service plan. </param>
+        /// <param name="isSpot"> If &lt;code&gt;true&lt;/code&gt;, this App Service Plan owns spot instances. </param>
+        /// <param name="spotExpireOn"> The time when the server farm expires. Valid only if it is a spot server farm. </param>
+        /// <param name="freeOfferExpireOn"> The time when the server farm free offer expires. </param>
+        /// <param name="resourceGroup"> Resource group of the App Service plan. </param>
+        /// <param name="isReserved"> If Linux app service plan &lt;code&gt;true&lt;/code&gt;, &lt;code&gt;false&lt;/code&gt; otherwise. </param>
+        /// <param name="isXenon"> Obsolete: If Hyper-V container app service plan &lt;code&gt;true&lt;/code&gt;, &lt;code&gt;false&lt;/code&gt; otherwise. </param>
+        /// <param name="isHyperV"> If Hyper-V container app service plan &lt;code&gt;true&lt;/code&gt;, &lt;code&gt;false&lt;/code&gt; otherwise. </param>
+        /// <param name="targetWorkerCount"> Scaling worker count. </param>
+        /// <param name="targetWorkerSizeId"> Scaling worker size ID. </param>
+        /// <param name="provisioningState"> Provisioning state of the App Service Plan. </param>
+        /// <param name="kubeEnvironmentProfile"> Specification for the Kubernetes Environment to use for the App Service plan. </param>
+        /// <param name="isZoneRedundant">
+        /// If &lt;code&gt;true&lt;/code&gt;, this App Service Plan will perform availability zone balancing.
+        /// If &lt;code&gt;false&lt;/code&gt;, this App Service Plan will not perform availability zone balancing.
+        /// </param>
+        /// <param name="isAsyncScalingEnabled">
+        /// If &lt;code&gt;true&lt;/code&gt;, this App Service Plan will attempt to scale asynchronously if there are insufficient workers to scale synchronously.
+        /// If &lt;code&gt;false&lt;/code&gt;, this App Service Plan will only attempt sync scaling.
+        /// </param>
+        /// <param name="kind"> Kind of resource. If the resource is an app, you can refer to https://github.com/Azure/app-service-linux-docs/blob/master/Things_You_Should_Know/kind_property.md#app-service-resource-kind-reference for details supported values for kind. </param>
+        /// <returns> A new <see cref="AppService.AppServicePlanData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AppServicePlanData AppServicePlanData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, AppServiceSkuDescription sku, ExtendedLocation extendedLocation, string workerTierName, AppServicePlanStatus? status, string subscription, HostingEnvironmentProfile hostingEnvironmentProfile, int? maximumNumberOfWorkers, int? numberOfWorkers, string geoRegion, bool? isPerSiteScaling, bool? isElasticScaleEnabled, int? maximumElasticWorkerCount, int? numberOfSites, bool? isSpot, DateTimeOffset? spotExpireOn, DateTimeOffset? freeOfferExpireOn, string resourceGroup, bool? isReserved, bool? isXenon, bool? isHyperV, int? targetWorkerCount, int? targetWorkerSizeId, ProvisioningState? provisioningState, KubeEnvironmentProfile kubeEnvironmentProfile, bool? isZoneRedundant, bool? isAsyncScalingEnabled, string kind)
+        {
+            return AppServicePlanData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                tags,
+                location,
+                workerTierName,
+                status,
+                subscription,
+                hostingEnvironmentProfile,
+                maximumNumberOfWorkers,
+                numberOfWorkers,
+                geoRegion,
+                isPerSiteScaling,
+                isElasticScaleEnabled,
+                maximumElasticWorkerCount,
+                numberOfSites,
+                isSpot,
+                spotExpireOn,
+                freeOfferExpireOn,
+                resourceGroup,
+                isReserved,
+                isXenon,
+                isHyperV,
+                targetWorkerCount,
+                targetWorkerSizeId,
+                provisioningState,
+                kubeEnvironmentProfile,
+                isZoneRedundant,
+                isAsyncScalingEnabled,
+                default,
+                default,
+                default,
+                default,
+                default,
+                default,
+                default,
+                sku,
+                extendedLocation,
+                kind,
+                default);
+        }
+
+        /// <summary> App Service plan. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="sku"> Description of a SKU for a scalable resource. </param>
+        /// <param name="extendedLocation"> Extended Location. </param>
+        /// <param name="workerTierName"> Target worker tier assigned to the App Service plan. </param>
+        /// <param name="status"> App Service plan status. </param>
+        /// <param name="subscription"> App Service plan subscription. </param>
+        /// <param name="hostingEnvironmentProfile"> Specification for the App Service Environment to use for the App Service plan. </param>
+        /// <param name="maximumNumberOfWorkers"> Maximum number of instances that can be assigned to this App Service plan. </param>
+        /// <param name="numberOfWorkers"> The number of instances that are assigned to this App Service plan. </param>
+        /// <param name="geoRegion"> Geographical location for the App Service plan. </param>
+        /// <param name="isPerSiteScaling">
+        /// If &lt;code&gt;true&lt;/code&gt;, apps assigned to this App Service plan can be scaled independently.
+        /// If &lt;code&gt;false&lt;/code&gt;, apps assigned to this App Service plan will scale to all instances of the plan.
+        /// </param>
+        /// <param name="isElasticScaleEnabled"> ServerFarm supports ElasticScale. Apps in this plan will scale as if the ServerFarm was ElasticPremium sku. </param>
+        /// <param name="maximumElasticWorkerCount"> Maximum number of total workers allowed for this ElasticScaleEnabled App Service Plan. </param>
+        /// <param name="numberOfSites"> Number of apps assigned to this App Service plan. </param>
+        /// <param name="isSpot"> If &lt;code&gt;true&lt;/code&gt;, this App Service Plan owns spot instances. </param>
+        /// <param name="spotExpireOn"> The time when the server farm expires. Valid only if it is a spot server farm. </param>
+        /// <param name="freeOfferExpireOn"> The time when the server farm free offer expires. </param>
+        /// <param name="resourceGroup"> Resource group of the App Service plan. </param>
+        /// <param name="isReserved"> If Linux app service plan &lt;code&gt;true&lt;/code&gt;, &lt;code&gt;false&lt;/code&gt; otherwise. </param>
+        /// <param name="isXenon"> Obsolete: If Hyper-V container app service plan &lt;code&gt;true&lt;/code&gt;, &lt;code&gt;false&lt;/code&gt; otherwise. </param>
+        /// <param name="isHyperV"> If Hyper-V container app service plan &lt;code&gt;true&lt;/code&gt;, &lt;code&gt;false&lt;/code&gt; otherwise. </param>
+        /// <param name="targetWorkerCount"> Scaling worker count. </param>
+        /// <param name="targetWorkerSizeId"> Scaling worker size ID. </param>
+        /// <param name="provisioningState"> Provisioning state of the App Service Plan. </param>
+        /// <param name="kubeEnvironmentProfile"> Specification for the Kubernetes Environment to use for the App Service plan. </param>
+        /// <param name="isZoneRedundant">
+        /// If &lt;code&gt;true&lt;/code&gt;, this App Service Plan will perform availability zone balancing.
+        /// If &lt;code&gt;false&lt;/code&gt;, this App Service Plan will not perform availability zone balancing.
+        /// </param>
+        /// <param name="kind"> Kind of resource. If the resource is an app, you can refer to https://github.com/Azure/app-service-linux-docs/blob/master/Things_You_Should_Know/kind_property.md#app-service-resource-kind-reference for details supported values for kind. </param>
+        /// <returns> A new <see cref="AppService.AppServicePlanData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AppServicePlanData AppServicePlanData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, AppServiceSkuDescription sku, ExtendedLocation extendedLocation, string workerTierName, AppServicePlanStatus? status, string subscription, HostingEnvironmentProfile hostingEnvironmentProfile, int? maximumNumberOfWorkers, int? numberOfWorkers, string geoRegion, bool? isPerSiteScaling, bool? isElasticScaleEnabled, int? maximumElasticWorkerCount, int? numberOfSites, bool? isSpot, DateTimeOffset? spotExpireOn, DateTimeOffset? freeOfferExpireOn, string resourceGroup, bool? isReserved, bool? isXenon, bool? isHyperV, int? targetWorkerCount, int? targetWorkerSizeId, ProvisioningState? provisioningState, KubeEnvironmentProfile kubeEnvironmentProfile, bool? isZoneRedundant, string kind)
+        {
+            return AppServicePlanData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                tags,
+                location,
+                workerTierName,
+                status,
+                subscription,
+                hostingEnvironmentProfile,
+                maximumNumberOfWorkers,
+                numberOfWorkers,
+                geoRegion,
+                isPerSiteScaling,
+                isElasticScaleEnabled,
+                maximumElasticWorkerCount,
+                numberOfSites,
+                isSpot,
+                spotExpireOn,
+                freeOfferExpireOn,
+                resourceGroup,
+                isReserved,
+                isXenon,
+                isHyperV,
+                targetWorkerCount,
+                targetWorkerSizeId,
+                provisioningState,
+                kubeEnvironmentProfile,
+                isZoneRedundant,
+                default,
+                default,
+                default,
+                default,
+                default,
+                default,
+                default,
+                default,
+                sku,
+                extendedLocation,
+                kind,
+                default);
+        }
+
+        /// <summary> ARM resource for a app service plan. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="identity"> Managed service identity. </param>
+        /// <param name="workerTierName"> Target worker tier assigned to the App Service plan. </param>
+        /// <param name="status"> App Service plan status. </param>
+        /// <param name="subscription"> App Service plan subscription. </param>
+        /// <param name="hostingEnvironmentProfile"> Specification for the App Service Environment to use for the App Service plan. </param>
+        /// <param name="maximumNumberOfWorkers"> Maximum number of instances that can be assigned to this App Service plan. </param>
+        /// <param name="numberOfWorkers"> The number of instances that are assigned to this App Service plan. </param>
+        /// <param name="geoRegion"> Geographical location for the App Service plan. </param>
+        /// <param name="isPerSiteScaling">
+        /// If &lt;code&gt;true&lt;/code&gt;, apps assigned to this App Service plan can be scaled independently.
+        /// If &lt;code&gt;false&lt;/code&gt;, apps assigned to this App Service plan will scale to all instances of the plan.
+        /// </param>
+        /// <param name="isElasticScaleEnabled"> ServerFarm supports ElasticScale. Apps in this plan will scale as if the ServerFarm was ElasticPremium sku. </param>
+        /// <param name="maximumElasticWorkerCount"> Maximum number of total workers allowed for this ElasticScaleEnabled App Service Plan. </param>
+        /// <param name="numberOfSites"> Number of apps assigned to this App Service plan. </param>
+        /// <param name="isSpot"> If &lt;code&gt;true&lt;/code&gt;, this App Service Plan owns spot instances. </param>
+        /// <param name="spotExpirationOn"> The time when the server farm expires. Valid only if it is a spot server farm. </param>
+        /// <param name="freeOfferExpirationOn"> The time when the server farm free offer expires. </param>
+        /// <param name="resourceGroup"> Resource group of the App Service plan. </param>
+        /// <param name="isReserved"> If Linux app service plan &lt;code&gt;true&lt;/code&gt;, &lt;code&gt;false&lt;/code&gt; otherwise. </param>
+        /// <param name="isXenon"> Obsolete: If Hyper-V container app service plan &lt;code&gt;true&lt;/code&gt;, &lt;code&gt;false&lt;/code&gt; otherwise. </param>
+        /// <param name="isHyperV"> If Hyper-V container app service plan &lt;code&gt;true&lt;/code&gt;, &lt;code&gt;false&lt;/code&gt; otherwise. </param>
+        /// <param name="targetWorkerCount"> Scaling worker count. </param>
+        /// <param name="targetWorkerSizeId"> Scaling worker size ID. </param>
+        /// <param name="provisioningState"> Provisioning state of the App Service Plan. </param>
+        /// <param name="kubeEnvironmentProfile"> Specification for the Kubernetes Environment to use for the App Service plan. </param>
+        /// <param name="isZoneRedundant">
+        /// If &lt;code&gt;true&lt;/code&gt;, this App Service Plan will perform availability zone balancing.
+        /// If &lt;code&gt;false&lt;/code&gt;, this App Service Plan will not perform availability zone balancing.
+        /// </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="Models.AppServicePlanPatch"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AppServicePlanPatch AppServicePlanPatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ManagedServiceIdentity identity, string workerTierName, AppServicePlanStatus? status, string subscription, HostingEnvironmentProfile hostingEnvironmentProfile, int? maximumNumberOfWorkers, int? numberOfWorkers, string geoRegion, bool? isPerSiteScaling, bool? isElasticScaleEnabled, int? maximumElasticWorkerCount, int? numberOfSites, bool? isSpot, DateTimeOffset? spotExpirationOn, DateTimeOffset? freeOfferExpirationOn, string resourceGroup, bool? isReserved, bool? isXenon, bool? isHyperV, int? targetWorkerCount, int? targetWorkerSizeId, ProvisioningState? provisioningState, KubeEnvironmentProfile kubeEnvironmentProfile, bool? isZoneRedundant, string kind)
+        {
+            return AppServicePlanPatch(
+                id,
+                name,
+                resourceType,
+                systemData,
+                workerTierName,
+                status,
+                subscription,
+                hostingEnvironmentProfile,
+                maximumNumberOfWorkers,
+                numberOfWorkers,
+                geoRegion,
+                isPerSiteScaling,
+                isElasticScaleEnabled,
+                maximumElasticWorkerCount,
+                numberOfSites,
+                isSpot,
+                spotExpirationOn,
+                freeOfferExpirationOn,
+                resourceGroup,
+                isReserved,
+                isXenon,
+                isHyperV,
+                targetWorkerCount,
+                targetWorkerSizeId,
+                provisioningState,
+                kubeEnvironmentProfile,
+                isZoneRedundant,
+                identity,
+                kind);
+        }
+
+        /// <summary> ARM resource for a app service plan. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="workerTierName"> Target worker tier assigned to the App Service plan. </param>
+        /// <param name="status"> App Service plan status. </param>
+        /// <param name="subscription"> App Service plan subscription. </param>
+        /// <param name="hostingEnvironmentProfile"> Specification for the App Service Environment to use for the App Service plan. </param>
+        /// <param name="maximumNumberOfWorkers"> Maximum number of instances that can be assigned to this App Service plan. </param>
+        /// <param name="numberOfWorkers"> The number of instances that are assigned to this App Service plan. </param>
+        /// <param name="geoRegion"> Geographical location for the App Service plan. </param>
+        /// <param name="isPerSiteScaling">
+        /// If &lt;code&gt;true&lt;/code&gt;, apps assigned to this App Service plan can be scaled independently.
+        /// If &lt;code&gt;false&lt;/code&gt;, apps assigned to this App Service plan will scale to all instances of the plan.
+        /// </param>
+        /// <param name="isElasticScaleEnabled"> ServerFarm supports ElasticScale. Apps in this plan will scale as if the ServerFarm was ElasticPremium sku. </param>
+        /// <param name="maximumElasticWorkerCount"> Maximum number of total workers allowed for this ElasticScaleEnabled App Service Plan. </param>
+        /// <param name="numberOfSites"> Number of apps assigned to this App Service plan. </param>
+        /// <param name="isSpot"> If &lt;code&gt;true&lt;/code&gt;, this App Service Plan owns spot instances. </param>
+        /// <param name="spotExpirationOn"> The time when the server farm expires. Valid only if it is a spot server farm. </param>
+        /// <param name="freeOfferExpirationOn"> The time when the server farm free offer expires. </param>
+        /// <param name="resourceGroup"> Resource group of the App Service plan. </param>
+        /// <param name="isReserved"> If Linux app service plan &lt;code&gt;true&lt;/code&gt;, &lt;code&gt;false&lt;/code&gt; otherwise. </param>
+        /// <param name="isXenon"> Obsolete: If Hyper-V container app service plan &lt;code&gt;true&lt;/code&gt;, &lt;code&gt;false&lt;/code&gt; otherwise. </param>
+        /// <param name="isHyperV"> If Hyper-V container app service plan &lt;code&gt;true&lt;/code&gt;, &lt;code&gt;false&lt;/code&gt; otherwise. </param>
+        /// <param name="targetWorkerCount"> Scaling worker count. </param>
+        /// <param name="targetWorkerSizeId"> Scaling worker size ID. </param>
+        /// <param name="provisioningState"> Provisioning state of the App Service Plan. </param>
+        /// <param name="kubeEnvironmentProfile"> Specification for the Kubernetes Environment to use for the App Service plan. </param>
+        /// <param name="isZoneRedundant">
+        /// If &lt;code&gt;true&lt;/code&gt;, this App Service Plan will perform availability zone balancing.
+        /// If &lt;code&gt;false&lt;/code&gt;, this App Service Plan will not perform availability zone balancing.
+        /// </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="Models.AppServicePlanPatch"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AppServicePlanPatch AppServicePlanPatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string workerTierName, AppServicePlanStatus? status, string subscription, HostingEnvironmentProfile hostingEnvironmentProfile, int? maximumNumberOfWorkers, int? numberOfWorkers, string geoRegion, bool? isPerSiteScaling, bool? isElasticScaleEnabled, int? maximumElasticWorkerCount, int? numberOfSites, bool? isSpot, DateTimeOffset? spotExpirationOn, DateTimeOffset? freeOfferExpirationOn, string resourceGroup, bool? isReserved, bool? isXenon, bool? isHyperV, int? targetWorkerCount, int? targetWorkerSizeId, ProvisioningState? provisioningState, KubeEnvironmentProfile kubeEnvironmentProfile, bool? isZoneRedundant, string kind)
+        {
+            return AppServicePlanPatch(
+                id,
+                name,
+                resourceType,
+                systemData,
+                workerTierName,
+                status,
+                subscription,
+                hostingEnvironmentProfile,
+                maximumNumberOfWorkers,
+                numberOfWorkers,
+                geoRegion,
+                isPerSiteScaling,
+                isElasticScaleEnabled,
+                maximumElasticWorkerCount,
+                numberOfSites,
+                isSpot,
+                spotExpirationOn,
+                freeOfferExpirationOn,
+                resourceGroup,
+                isReserved,
+                isXenon,
+                isHyperV,
+                targetWorkerCount,
+                targetWorkerSizeId,
+                provisioningState,
+                kubeEnvironmentProfile,
+                isZoneRedundant,
+                default,
+                kind);
+        }
+
+        /// <summary> User credentials used for publishing activity. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <param name="status"> Deployment status. </param>
+        /// <param name="message"> Details about deployment status. </param>
+        /// <param name="author"> Who authored the deployment. </param>
+        /// <param name="deployer"> Who performed the deployment. </param>
+        /// <param name="authorEmail"> Author email. </param>
+        /// <param name="startOn"> Gets the start time. </param>
+        /// <param name="endOn"> Gets the end time. </param>
+        /// <param name="isActive"> True if deployment is currently active, false if completed and null if not started. </param>
+        /// <param name="details"> Details on deployment. </param>
+        /// <returns> A new <see cref="AppService.WebAppDeploymentData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static WebAppDeploymentData WebAppDeploymentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, int? status, string message, string author, string deployer, string authorEmail, DateTimeOffset? startOn, DateTimeOffset? endOn, bool? isActive, string details)
+        {
+            return WebAppDeploymentData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                status,
+                message,
+                author,
+                deployer,
+                authorEmail,
+                startOn,
+                endOn,
+                isActive,
+                details,
+                kind);
+        }
+
+        /// <summary> MSDeploy ARM response. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <param name="deployer"> Username of deployer. </param>
+        /// <param name="provisioningState"> Provisioning state. </param>
+        /// <param name="startOn"> Gets the start time. </param>
+        /// <param name="endOn"> Gets the end time. </param>
+        /// <param name="isComplete"> Whether the deployment operation has completed. </param>
+        /// <returns> A new <see cref="AppService.MSDeployStatusData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static MSDeployStatusData MSDeployStatusData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, string deployer, MSDeployProvisioningState? provisioningState, DateTimeOffset? startOn, DateTimeOffset? endOn, bool? isComplete)
+        {
+            return MSDeployStatusData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                deployer,
+                provisioningState,
+                startOn,
+                endOn,
+                isComplete,
+                kind);
+        }
+
+        /// <summary> The workflow run. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="waitEndOn"> Gets the wait end time. </param>
+        /// <param name="startOn"> Gets the start time. </param>
+        /// <param name="endOn"> Gets the end time. </param>
+        /// <param name="status"> Gets the status. </param>
+        /// <param name="code"> Gets the code. </param>
+        /// <param name="error"> Gets the error. </param>
+        /// <param name="correlationId"> Gets the correlation id. </param>
+        /// <param name="correlationClientTrackingId"> The client tracking id. </param>
+        /// <param name="workflow"> Gets the reference to workflow version. </param>
+        /// <param name="trigger"> Gets the fired trigger. </param>
+        /// <param name="outputs"> Gets the outputs. </param>
+        /// <param name="response"> Gets the response of the flow run. </param>
+        /// <returns> A new <see cref="AppService.WorkflowRunData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static WorkflowRunData WorkflowRunData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DateTimeOffset? waitEndOn, DateTimeOffset? startOn, DateTimeOffset? endOn, WorkflowStatus? status, string code, BinaryData error, string correlationId, string correlationClientTrackingId, WorkflowResourceReference workflow, WorkflowRunTrigger trigger, IReadOnlyDictionary<string, WorkflowOutputContent> outputs, WorkflowRunTrigger response)
+        {
+            return WorkflowRunData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                waitEndOn,
+                startOn,
+                endOn,
+                status,
+                code,
+                error,
+                correlationId,
+                workflow,
+                trigger,
+                outputs,
+                response,
+                correlationClientTrackingId);
+        }
+
+        /// <summary> The workflow trigger history. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="startOn"> Gets the start time. </param>
+        /// <param name="endOn"> Gets the end time. </param>
+        /// <param name="scheduledOn"> The scheduled time. </param>
+        /// <param name="status"> Gets the status. </param>
+        /// <param name="code"> Gets the code. </param>
+        /// <param name="error"> Gets the error. </param>
+        /// <param name="trackingId"> Gets the tracking id. </param>
+        /// <param name="correlationClientTrackingId"> The client tracking id. </param>
+        /// <param name="inputsLink"> Gets the link to input parameters. </param>
+        /// <param name="outputsLink"> Gets the link to output parameters. </param>
+        /// <param name="isFired"> The value indicating whether trigger was fired. </param>
+        /// <param name="run"> Gets the reference to workflow run. </param>
+        /// <returns> A new <see cref="AppService.WorkflowTriggerHistoryData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static WorkflowTriggerHistoryData WorkflowTriggerHistoryData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DateTimeOffset? startOn, DateTimeOffset? endOn, DateTimeOffset? scheduledOn, WorkflowStatus? status, string code, BinaryData error, string trackingId, string correlationClientTrackingId, WebAppContentLink inputsLink, WebAppContentLink outputsLink, bool? isFired, WorkflowResourceReference run)
+        {
+            return WorkflowTriggerHistoryData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                startOn,
+                endOn,
+                scheduledOn,
+                status,
+                code,
+                error,
+                trackingId,
+                inputsLink,
+                outputsLink,
+                isFired,
+                run,
+                correlationClientTrackingId);
+        }
+
+        /// <summary> Process Information. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <param name="identifier"> ARM Identifier for deployment. </param>
+        /// <param name="deploymentName"> Deployment name. </param>
+        /// <param name="href"> HRef URI. </param>
+        /// <param name="minidump"> Minidump URI. </param>
+        /// <param name="isProfileRunning"> Is profile running?. </param>
+        /// <param name="isIisProfileRunning"> Is the IIS Profile running?. </param>
+        /// <param name="iisProfileTimeoutInSeconds"> IIS Profile timeout (seconds). </param>
+        /// <param name="parent"> Parent process. </param>
+        /// <param name="children"> Child process list. </param>
+        /// <param name="processThreads"> Thread list. </param>
+        /// <param name="openFileHandles"> List of open files. </param>
+        /// <param name="modules"> List of modules. </param>
+        /// <param name="fileName"> File name of this process. </param>
+        /// <param name="commandLine"> Command line. </param>
+        /// <param name="userName"> User name. </param>
+        /// <param name="handleCount"> Handle count. </param>
+        /// <param name="moduleCount"> Module count. </param>
+        /// <param name="threadCount"> Thread count. </param>
+        /// <param name="startOn"> Gets the start time. </param>
+        /// <param name="totalCpuTime"> Total CPU time. </param>
+        /// <param name="userCpuTime"> User CPU time. </param>
+        /// <param name="privilegedCpuTime"> Privileged CPU time. </param>
+        /// <param name="workingSet"> Working set. </param>
+        /// <param name="peakWorkingSet"> Peak working set. </param>
+        /// <param name="privateMemory"> Private memory size. </param>
+        /// <param name="virtualMemory"> Virtual memory size. </param>
+        /// <param name="peakVirtualMemory"> Peak virtual memory usage. </param>
+        /// <param name="pagedSystemMemory"> Paged system memory. </param>
+        /// <param name="nonPagedSystemMemory"> Non-paged system memory. </param>
+        /// <param name="pagedMemory"> Paged memory. </param>
+        /// <param name="peakPagedMemory"> Peak paged memory. </param>
+        /// <param name="timeStamp"> Time stamp. </param>
+        /// <param name="environmentVariables"> List of environment variables. </param>
+        /// <param name="isScmSite"> Is this the SCM site?. </param>
+        /// <param name="isWebjob"> Is this a Web Job?. </param>
+        /// <param name="description"> Description of process. </param>
+        /// <returns> A new <see cref="AppService.ProcessInfoData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ProcessInfoData ProcessInfoData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string kind, int? identifier, string deploymentName, string href, string minidump, bool? isProfileRunning, bool? isIisProfileRunning, double? iisProfileTimeoutInSeconds, string parent, IEnumerable<string> children, IEnumerable<WebAppProcessThreadProperties> processThreads, IEnumerable<string> openFileHandles, IEnumerable<ProcessModuleInfoData> modules, string fileName, string commandLine, string userName, int? handleCount, int? moduleCount, int? threadCount, DateTimeOffset? startOn, string totalCpuTime, string userCpuTime, string privilegedCpuTime, long? workingSet, long? peakWorkingSet, long? privateMemory, long? virtualMemory, long? peakVirtualMemory, long? pagedSystemMemory, long? nonPagedSystemMemory, long? pagedMemory, long? peakPagedMemory, DateTimeOffset? timeStamp, IDictionary<string, string> environmentVariables, bool? isScmSite, bool? isWebjob, string description)
+        {
+            return ProcessInfoData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                identifier,
+                deploymentName,
+                href,
+                minidump,
+                isProfileRunning,
+                isIisProfileRunning,
+                iisProfileTimeoutInSeconds,
+                parent,
+                children,
+                processThreads,
+                openFileHandles,
+                modules,
+                fileName,
+                commandLine,
+                userName,
+                handleCount,
+                moduleCount,
+                threadCount,
+                startOn,
+                totalCpuTime,
+                userCpuTime,
+                privilegedCpuTime,
+                workingSet,
+                peakWorkingSet,
+                privateMemory,
+                virtualMemory,
+                peakVirtualMemory,
+                pagedSystemMemory,
+                nonPagedSystemMemory,
+                pagedMemory,
+                peakPagedMemory,
+                timeStamp,
+                environmentVariables,
+                isScmSite,
+                isWebjob,
+                description,
+                kind);
+        }
     }
 }

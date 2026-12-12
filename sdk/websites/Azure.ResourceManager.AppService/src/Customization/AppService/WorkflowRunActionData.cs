@@ -12,8 +12,13 @@ namespace Azure.ResourceManager.AppService
 {
     public partial class WorkflowRunActionData
     {
+        // GA shipped IReadOnlyList<WebAppRetryHistory> while the generated backing property is IList<WebAppRetryHistory>.
+        // Delegate to Properties.RetryHistory so deserialization and ModelFactory instances expose the populated list.
         /// <summary> Gets the retry histories. </summary>
         [WirePath("properties.retryHistory")]
-        public IReadOnlyList<WebAppRetryHistory> RetryHistory { get; }  // Customize the property as IReadOnlyList is intentionally retained for backward compatibility.
+        public IReadOnlyList<WebAppRetryHistory> RetryHistory =>
+            Properties?.RetryHistory is null
+                ? new ChangeTrackingList<WebAppRetryHistory>()
+                : Properties.RetryHistory as IReadOnlyList<WebAppRetryHistory> ?? new List<WebAppRetryHistory>(Properties.RetryHistory);
     }
 }

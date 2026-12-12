@@ -9,6 +9,8 @@ using System.Net;
 using System.Text.Json;
 using Azure.Core;
 using Azure.ResourceManager.AppService.Models;
+using Azure.ResourceManager.Models;
+using Azure.ResourceManager.Resources.Models;
 using NUnit.Framework;
 
 namespace Azure.ResourceManager.AppService.Tests.TestsCase
@@ -508,6 +510,320 @@ namespace Azure.ResourceManager.AppService.Tests.TestsCase
             Assert.AreEqual(apiUri, siteConfigProps.ApiDefinitionUri);
             Assert.AreEqual(apiUri.AbsoluteUri, siteConfigProps.ApiDefinitionUriStringValue);
             Assert.AreEqual(1, siteConfigProps.Http20ProxyFlag);
+        }
+
+        [Test]
+        public void AppCertificateDataAndPatch_Password_RoundTripsAndStaysInSyncWithProperties()
+        {
+            byte[] pfxBytes = new byte[] { 10, 20, 30 };
+
+            // AppCertificateData wire and JSON serialization round-trip
+            var certData = new AppCertificateData(AzureLocation.EastUS)
+            {
+                PfxBlob = pfxBytes,
+                Password = "wire-password"
+            };
+            BinaryData wireCert = ModelReaderWriter.Write(certData, new ModelReaderWriterOptions("W"), AzureResourceManagerAppServiceContext.Default);
+            using (JsonDocument doc = JsonDocument.Parse(wireCert))
+            {
+                Assert.AreEqual("wire-password", doc.RootElement.GetProperty("properties").GetProperty("password").GetString());
+            }
+
+            AppCertificateData roundTrippedCert = ModelReaderWriter.Read<AppCertificateData>(wireCert, ModelReaderWriterOptions.Json, AzureResourceManagerAppServiceContext.Default);
+            Assert.AreEqual("wire-password", roundTrippedCert.Password);
+            CollectionAssert.AreEqual(pfxBytes, roundTrippedCert.PfxBlob);
+
+            // Deserialization from raw JSON populates Password
+            string rawCertJson = @"{ ""location"": ""westus2"", ""properties"": { ""password"": ""from-json-cert"" } }";
+            AppCertificateData deserializedCert = ModelReaderWriter.Read<AppCertificateData>(
+                BinaryData.FromString(rawCertJson),
+                ModelReaderWriterOptions.Json,
+                AzureResourceManagerAppServiceContext.Default);
+            Assert.AreEqual("from-json-cert", deserializedCert.Password);
+
+            // Factory creation + subsequent mutation keeps Properties.Password in sync
+            AppCertificateData factoryCert = ArmAppServiceModelFactory.AppCertificateData(
+                name: "cert-mut",
+                location: AzureLocation.EastUS,
+                password: "initial-password");
+            Assert.AreEqual("initial-password", factoryCert.Password);
+            factoryCert.Password = "mutated-password";
+            BinaryData mutatedWireCert = ModelReaderWriter.Write(factoryCert, new ModelReaderWriterOptions("W"), AzureResourceManagerAppServiceContext.Default);
+            using (JsonDocument doc = JsonDocument.Parse(mutatedWireCert))
+            {
+                Assert.AreEqual("mutated-password", doc.RootElement.GetProperty("properties").GetProperty("password").GetString());
+            }
+
+            // AppCertificatePatch JSON serialization round-trip and deserialization
+            var certPatch = new AppCertificatePatch
+            {
+                PfxBlob = pfxBytes,
+                Password = "patch-password"
+            };
+            BinaryData patchJson = ModelReaderWriter.Write(certPatch, ModelReaderWriterOptions.Json, AzureResourceManagerAppServiceContext.Default);
+            using (JsonDocument doc = JsonDocument.Parse(patchJson))
+            {
+                Assert.AreEqual("patch-password", doc.RootElement.GetProperty("properties").GetProperty("password").GetString());
+            }
+
+            AppCertificatePatch roundTrippedPatch = ModelReaderWriter.Read<AppCertificatePatch>(patchJson, ModelReaderWriterOptions.Json, AzureResourceManagerAppServiceContext.Default);
+            Assert.AreEqual("patch-password", roundTrippedPatch.Password);
+            CollectionAssert.AreEqual(pfxBytes, roundTrippedPatch.PfxBlob);
+
+            string rawPatchJson = @"{ ""properties"": { ""password"": ""from-json-patch"" } }";
+            AppCertificatePatch deserializedPatch = ModelReaderWriter.Read<AppCertificatePatch>(
+                BinaryData.FromString(rawPatchJson),
+                ModelReaderWriterOptions.Json,
+                AzureResourceManagerAppServiceContext.Default);
+            Assert.AreEqual("from-json-patch", deserializedPatch.Password);
+
+            AppCertificatePatch factoryPatch = ArmAppServiceModelFactory.AppCertificatePatch(
+                name: "patch-mut",
+                password: "initial-patch-password");
+            Assert.AreEqual("initial-patch-password", factoryPatch.Password);
+            factoryPatch.Password = "mutated-patch-password";
+            BinaryData mutatedPatchJson = ModelReaderWriter.Write(factoryPatch, ModelReaderWriterOptions.Json, AzureResourceManagerAppServiceContext.Default);
+            using (JsonDocument doc = JsonDocument.Parse(mutatedPatchJson))
+            {
+                Assert.AreEqual("mutated-patch-password", doc.RootElement.GetProperty("properties").GetProperty("password").GetString());
+            }
+        }
+
+        [Test]
+        public void DefaultIdentity_IdentityType_MapsAllValuesByNameWithoutOrdinalMismatch()
+        {
+#pragma warning disable CS0618
+            (Models.ManagedServiceIdentityType Legacy, AppServiceManagedServiceIdentityType NewType)[] mappings =
+            {
+                (Models.ManagedServiceIdentityType.None, AppServiceManagedServiceIdentityType.None),
+                (Models.ManagedServiceIdentityType.SystemAssigned, AppServiceManagedServiceIdentityType.SystemAssigned),
+                (Models.ManagedServiceIdentityType.UserAssigned, AppServiceManagedServiceIdentityType.UserAssigned),
+                (Models.ManagedServiceIdentityType.SystemAssignedUserAssigned, AppServiceManagedServiceIdentityType.SystemAssignedUserAssigned),
+            };
+
+            foreach (var (legacy, newType) in mappings)
+            {
+                var identity = new DefaultIdentity { IdentityType = legacy };
+                Assert.AreEqual(newType, identity.ManagedServiceIdentityType, $"Setting IdentityType={legacy} should map to ManagedServiceIdentityType={newType}.");
+                Assert.AreEqual(legacy, identity.IdentityType, $"Reading IdentityType after setting {legacy} should round-trip.");
+
+                BinaryData json = ModelReaderWriter.Write(identity, new ModelReaderWriterOptions("W"), AzureResourceManagerAppServiceContext.Default);
+                DefaultIdentity roundTripped = ModelReaderWriter.Read<DefaultIdentity>(json, ModelReaderWriterOptions.Json, AzureResourceManagerAppServiceContext.Default);
+                Assert.AreEqual(newType, roundTripped.ManagedServiceIdentityType);
+                Assert.AreEqual(legacy, roundTripped.IdentityType);
+
+                var fromNew = new DefaultIdentity { ManagedServiceIdentityType = newType };
+                Assert.AreEqual(legacy, fromNew.IdentityType, $"Setting ManagedServiceIdentityType={newType} should map to IdentityType={legacy}.");
+            }
+
+            var nullIdentity = new DefaultIdentity { IdentityType = Models.ManagedServiceIdentityType.SystemAssigned };
+            nullIdentity.IdentityType = null;
+            Assert.IsNull(nullIdentity.ManagedServiceIdentityType);
+            Assert.IsNull(nullIdentity.IdentityType);
+#pragma warning restore CS0618
+        }
+
+        [Test]
+        public void WorkflowRunActionData_RetryHistory_DeserializesAndFactoryPreservesItems()
+        {
+            string actionJson = @"{
+                ""id"": ""/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg/providers/Microsoft.Web/sites/app1/workflows/wf1/runs/run1/actions/act1"",
+                ""name"": ""act1"",
+                ""type"": ""Microsoft.Web/sites/workflows/runs/actions"",
+                ""properties"": {
+                    ""retryHistory"": [
+                        {
+                            ""code"": ""503"",
+                            ""clientRequestId"": ""client-req-1"",
+                            ""serviceRequestId"": ""svc-req-1""
+                        }
+                    ]
+                }
+            }";
+
+            WorkflowRunActionData deserialized = ModelReaderWriter.Read<WorkflowRunActionData>(
+                BinaryData.FromString(actionJson),
+                ModelReaderWriterOptions.Json,
+                AzureResourceManagerAppServiceContext.Default);
+            Assert.IsNotNull(deserialized.RetryHistory);
+            Assert.AreEqual(1, deserialized.RetryHistory.Count);
+            Assert.AreEqual("503", deserialized.RetryHistory[0].Code);
+            Assert.AreEqual("client-req-1", deserialized.RetryHistory[0].ClientRequestId);
+            Assert.AreEqual("svc-req-1", deserialized.RetryHistory[0].ServiceRequestId);
+
+            WorkflowRunActionData fromFactory = ArmAppServiceModelFactory.WorkflowRunActionData(
+                name: "act2",
+                retryHistory: new[]
+                {
+                    new WebAppRetryHistory
+                    {
+                        Code = "429",
+                        ClientRequestId = "client-req-2",
+                        ServiceRequestId = "svc-req-2"
+                    }
+                });
+            Assert.IsNotNull(fromFactory.RetryHistory);
+            Assert.AreEqual(1, fromFactory.RetryHistory.Count);
+            Assert.AreEqual("429", fromFactory.RetryHistory[0].Code);
+            Assert.AreEqual("client-req-2", fromFactory.RetryHistory[0].ClientRequestId);
+
+            WorkflowRunActionData emptyAction = ArmAppServiceModelFactory.WorkflowRunActionData(name: "act-empty");
+            Assert.IsNotNull(emptyAction.RetryHistory);
+            Assert.AreEqual(0, emptyAction.RetryHistory.Count);
+        }
+
+        [Test]
+        public void ModelFactory_HiddenGa150Shims_ForwardLegacyParameters()
+        {
+            DateTimeOffset t1 = new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero);
+            DateTimeOffset t2 = new DateTimeOffset(2026, 2, 3, 4, 5, 6, TimeSpan.Zero);
+            DateTimeOffset t3 = new DateTimeOffset(2026, 3, 4, 5, 6, 7, TimeSpan.Zero);
+
+            // Visible all-optional overloads remain callable with named args
+            WebSiteData visibleSite = ArmAppServiceModelFactory.WebSiteData(name: "vis-site");
+            Assert.AreEqual("vis-site", visibleSite.Name);
+            AppServicePlanData visiblePlan = ArmAppServiceModelFactory.AppServicePlanData(name: "vis-plan");
+            Assert.AreEqual("vis-plan", visiblePlan.Name);
+            AppServicePlanPatch visiblePlanPatch = ArmAppServiceModelFactory.AppServicePlanPatch(name: "vis-patch");
+            Assert.AreEqual("vis-patch", visiblePlanPatch.Name);
+
+            // 1. WebSiteData 65-param shim (isVnetRouteAllEnabled/isVnetImagePullEnabled/isVnetContentShareEnabled/isVnetBackupRestoreEnabled)
+            WebSiteData site65 = ArmAppServiceModelFactory.WebSiteData(
+                null, "site65", default, null, null, AzureLocation.EastUS, null, null,
+                null, null, null, null, null, null, null, null,
+                null, null, null, null, null, null,
+                true, true, true, true,
+                null, null, null, null, null, null, null, null,
+                null, null, null, null, null, null, null, null,
+                null, null, null, null, null, null, null, null,
+                null, null, null, null, null, null, null, null,
+                null, null, null, null, null, null, "app");
+            Assert.AreEqual("site65", site65.Name);
+            Assert.AreEqual(true, site65.IsVnetRouteAllEnabled);
+            Assert.AreEqual(true, site65.IsVnetImagePullEnabled);
+            Assert.AreEqual(true, site65.IsVnetContentShareEnabled);
+            Assert.AreEqual(true, site65.IsVnetBackupRestoreEnabled);
+            Assert.AreEqual("app", site65.Kind);
+
+            // 2. WebSiteData 61-param shim
+            WebSiteData site61 = ArmAppServiceModelFactory.WebSiteData(
+                null, "site61", default, null, null, AzureLocation.EastUS, null, null,
+                null, null, null, null, null, null, null, null,
+                null, null, null, null, null, null,
+                true, false, true, false,
+                null, null, null, null, null, null, null, null,
+                null, null, null, null, null, null, null, null,
+                null, null, null, null, null, null, null, null,
+                null, null, null, null, null, null, null, null,
+                null, null, "linux");
+            Assert.AreEqual("site61", site61.Name);
+            Assert.AreEqual(true, site61.IsVnetRouteAllEnabled);
+            Assert.AreEqual(false, site61.IsVnetImagePullEnabled);
+            Assert.AreEqual(true, site61.IsVnetContentShareEnabled);
+            Assert.AreEqual(false, site61.IsVnetBackupRestoreEnabled);
+            Assert.AreEqual("linux", site61.Kind);
+
+            // 3. AppServicePlanData 41-param shim
+            AppServicePlanData plan41 = ArmAppServiceModelFactory.AppServicePlanData(
+                null, "plan41", default, null, null, AzureLocation.EastUS, (AppServiceSkuDescription)null, (ExtendedLocation)null,
+                "app", (ManagedServiceIdentity)null, null, null, null, null, null, null,
+                null, null, null, null, null, null, t1, t2,
+                null, null, null, null, null, null, null, null,
+                null, null, null, null, null, null, null, null, null);
+            Assert.AreEqual("plan41", plan41.Name);
+            Assert.AreEqual("app", plan41.Kind);
+            Assert.AreEqual(t1, plan41.SpotExpireOn);
+            Assert.AreEqual(t2, plan41.FreeOfferExpireOn);
+
+            // 4. AppServicePlanData 33-param shim
+            AppServicePlanData plan33 = ArmAppServiceModelFactory.AppServicePlanData(
+                null, "plan33", default, null, null, AzureLocation.EastUS, (AppServiceSkuDescription)null, (ExtendedLocation)null,
+                null, null, null, null, null, null, null, null,
+                null, null, null, null, t1, t2,
+                null, null, null, null, null, null, null, null,
+                null, null, "plan33-kind");
+            Assert.AreEqual("plan33", plan33.Name);
+            Assert.AreEqual(t1, plan33.SpotExpireOn);
+            Assert.AreEqual(t2, plan33.FreeOfferExpireOn);
+            Assert.AreEqual("plan33-kind", plan33.Kind);
+
+            // 5. AppServicePlanData 32-param shim
+            AppServicePlanData plan32 = ArmAppServiceModelFactory.AppServicePlanData(
+                null, "plan32", default, null, null, AzureLocation.EastUS, (AppServiceSkuDescription)null, (ExtendedLocation)null,
+                null, null, null, null, null, null, null, null,
+                null, null, null, null, t1, t2,
+                null, null, null, null, null, null, null, null,
+                null, "plan32-kind");
+            Assert.AreEqual("plan32", plan32.Name);
+            Assert.AreEqual(t1, plan32.SpotExpireOn);
+            Assert.AreEqual(t2, plan32.FreeOfferExpireOn);
+            Assert.AreEqual("plan32-kind", plan32.Kind);
+
+            // 6. AppServicePlanPatch 29-param shim
+            AppServicePlanPatch planPatch29 = ArmAppServiceModelFactory.AppServicePlanPatch(
+                null, "patch29", default, null, (ManagedServiceIdentity)null,
+                null, null, null, null, null, null, null, null, null, null, null, null,
+                t1, t2,
+                null, null, null, null, null, null, null, null, null, "patch29-kind");
+            Assert.AreEqual("patch29", planPatch29.Name);
+            Assert.AreEqual(t1, planPatch29.SpotExpirationOn);
+            Assert.AreEqual(t2, planPatch29.FreeOfferExpirationOn);
+            Assert.AreEqual("patch29-kind", planPatch29.Kind);
+
+            // 7. AppServicePlanPatch 28-param shim
+            AppServicePlanPatch planPatch28 = ArmAppServiceModelFactory.AppServicePlanPatch(
+                null, "patch28", default, null,
+                null, null, null, null, null, null, null, null, null, null, null, null,
+                t1, t2,
+                null, null, null, null, null, null, null, null, null, "patch28-kind");
+            Assert.AreEqual("patch28", planPatch28.Name);
+            Assert.AreEqual(t1, planPatch28.SpotExpirationOn);
+            Assert.AreEqual(t2, planPatch28.FreeOfferExpirationOn);
+            Assert.AreEqual("patch28-kind", planPatch28.Kind);
+
+            // 8. WebAppDeploymentData 14-param shim
+            WebAppDeploymentData deployment = ArmAppServiceModelFactory.WebAppDeploymentData(
+                null, "dep1", default, null, "dep-kind", (int?)1, null, null, null, null, t1, t2, true, "details");
+            Assert.AreEqual("dep1", deployment.Name);
+            Assert.AreEqual("dep-kind", deployment.Kind);
+            Assert.AreEqual(t1, deployment.StartOn);
+            Assert.AreEqual(t2, deployment.EndOn);
+
+            // 9. MSDeployStatusData 10-param shim
+            MSDeployStatusData msDeploy = ArmAppServiceModelFactory.MSDeployStatusData(
+                null, "msd1", default, null, "msd-kind", "deployer1", (MSDeployProvisioningState?)MSDeployProvisioningState.Succeeded, t1, t2, true);
+            Assert.AreEqual("msd1", msDeploy.Name);
+            Assert.AreEqual("msd-kind", msDeploy.Kind);
+            Assert.AreEqual(t1, msDeploy.StartOn);
+            Assert.AreEqual(t2, msDeploy.EndOn);
+
+            // 10. WorkflowRunData 16-param shim
+            WorkflowRunData wfRun = ArmAppServiceModelFactory.WorkflowRunData(
+                null, "run1", default, null, t1, t2, t3, (WorkflowStatus?)WorkflowStatus.Succeeded,
+                "200", null, "corr-1", "track-1", null, null, null, null);
+            Assert.AreEqual("run1", wfRun.Name);
+            Assert.AreEqual(t1, wfRun.WaitEndOn);
+            Assert.AreEqual(t2, wfRun.StartOn);
+            Assert.AreEqual(t3, wfRun.EndOn);
+
+            // 11. WorkflowTriggerHistoryData 16-param shim
+            WorkflowTriggerHistoryData wfHist = ArmAppServiceModelFactory.WorkflowTriggerHistoryData(
+                null, "hist1", default, null, t1, t2, t3, (WorkflowStatus?)WorkflowStatus.Succeeded,
+                "200", null, "track-1", "client-track-1", null, null, true, null);
+            Assert.AreEqual("hist1", wfHist.Name);
+            Assert.AreEqual(t1, wfHist.StartOn);
+            Assert.AreEqual(t2, wfHist.EndOn);
+
+            // 12. ProcessInfoData 41-param shim
+            ProcessInfoData procInfo = ArmAppServiceModelFactory.ProcessInfoData(
+                null, "proc1", default, null, "proc-kind", (int?)42, "dep", null, null,
+                null, null, null, null, null, null, null, null,
+                null, null, null, null, null, null, t1,
+                null, null, null, null, null, null, null, null,
+                null, null, null, null, null, null, null, null, "desc");
+            Assert.AreEqual("proc1", procInfo.Name);
+            Assert.AreEqual("proc-kind", procInfo.Kind);
+            Assert.AreEqual(t1, procInfo.StartOn);
         }
     }
 }

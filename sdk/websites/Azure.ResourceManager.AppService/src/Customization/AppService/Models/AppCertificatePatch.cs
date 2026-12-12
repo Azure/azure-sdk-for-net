@@ -81,8 +81,20 @@ namespace Azure.ResourceManager.AppService.Models
         [Obsolete("This property is obsolete and will be removed in a future release. Please use `ThumbprintString` instead.", false)]
         public BinaryData Thumbprint => BinaryData.FromString(ThumbprintString);
 
+        // Forward Password to Properties.Password so serialization and deserialization stay in sync with Properties.
         /// <summary> Certificate password. </summary>
         [WirePath("properties.password")]
-        public string Password { get; set; }    // This is a settable property.
+        public string Password
+        {
+            get => Properties is null ? default : Properties.Password;
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new CertificatePatchResourceProperties();
+                }
+                Properties.Password = value;
+            }
+        }
     }
 }
