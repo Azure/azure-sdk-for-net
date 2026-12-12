@@ -17,23 +17,24 @@ namespace Azure.ResourceManager.ManagedOps
     /// </summary>
     [ModelReaderWriterBuildable(typeof(AzureMonitorConfiguration))]
     [ModelReaderWriterBuildable(typeof(ChangeTrackingConfiguration))]
-    [ModelReaderWriterBuildable(typeof(DefenderCspmInformation))]
-    [ModelReaderWriterBuildable(typeof(DefenderForServersInformation))]
-    [ModelReaderWriterBuildable(typeof(GuestConfigurationInformation))]
     [ModelReaderWriterBuildable(typeof(ManagedOpData))]
     [ModelReaderWriterBuildable(typeof(ManagedOpPatch))]
     [ModelReaderWriterBuildable(typeof(ManagedOpResource))]
     [ModelReaderWriterBuildable(typeof(ManagedOpsAzureMonitorInformation))]
     [ModelReaderWriterBuildable(typeof(ManagedOpsChangeTrackingInformation))]
+    [ModelReaderWriterBuildable(typeof(ManagedOpsDefenderCspmInformation))]
+    [ModelReaderWriterBuildable(typeof(ManagedOpsDefenderForServersInformation))]
     [ModelReaderWriterBuildable(typeof(ManagedOpsDesiredConfiguration))]
     [ModelReaderWriterBuildable(typeof(ManagedOpsDesiredConfigurationPatch))]
+    [ModelReaderWriterBuildable(typeof(ManagedOpsErrorDetails))]
+    [ModelReaderWriterBuildable(typeof(ManagedOpsGuestConfigurationInformation))]
     [ModelReaderWriterBuildable(typeof(ManagedOpsProperties))]
     [ModelReaderWriterBuildable(typeof(ManagedOpsServiceInformation))]
     [ModelReaderWriterBuildable(typeof(ManagedOpsSku))]
+    [ModelReaderWriterBuildable(typeof(ManagedOpsUpdateManagerInformation))]
     [ModelReaderWriterBuildable(typeof(ManagedOpUpdateProperties))]
     [ModelReaderWriterBuildable(typeof(PolicyAssignmentProperties))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
-    [ModelReaderWriterBuildable(typeof(UpdateManagerInformation))]
     public partial class AzureResourceManagerManagedOpsContext : ModelReaderWriterContext
     {
     }

@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.ManagedOps.Models
         /// <param name="defenderForServers"> Defender for Servers service information. </param>
         /// <param name="defenderCspm"> Defender for Cloud's Cloud security posture management (CSPM) service information. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ManagedOpsServiceInformation(ManagedOpsChangeTrackingInformation changeTrackingAndInventory, ManagedOpsAzureMonitorInformation azureMonitorInsights, UpdateManagerInformation azureUpdateManager, GuestConfigurationInformation azurePolicyAndMachineConfiguration, DefenderForServersInformation defenderForServers, DefenderCspmInformation defenderCspm, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ManagedOpsServiceInformation(ManagedOpsChangeTrackingInformation changeTrackingAndInventory, ManagedOpsAzureMonitorInformation azureMonitorInsights, ManagedOpsUpdateManagerInformation azureUpdateManager, ManagedOpsGuestConfigurationInformation azurePolicyAndMachineConfiguration, ManagedOpsDefenderForServersInformation defenderForServers, ManagedOpsDefenderCspmInformation defenderCspm, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ChangeTrackingAndInventory = changeTrackingAndInventory;
             AzureMonitorInsights = azureMonitorInsights;
@@ -47,51 +47,15 @@ namespace Azure.ResourceManager.ManagedOps.Models
         public ManagedOpsAzureMonitorInformation AzureMonitorInsights { get; }
 
         /// <summary> Azure Update Manager service information. </summary>
-        internal UpdateManagerInformation AzureUpdateManager { get; }
+        public ManagedOpsUpdateManagerInformation AzureUpdateManager { get; }
 
         /// <summary> Azure Policy and Machine Configuration service information. </summary>
-        internal GuestConfigurationInformation AzurePolicyAndMachineConfiguration { get; }
+        public ManagedOpsGuestConfigurationInformation AzurePolicyAndMachineConfiguration { get; }
 
         /// <summary> Defender for Servers service information. </summary>
-        internal DefenderForServersInformation DefenderForServers { get; }
+        public ManagedOpsDefenderForServersInformation DefenderForServers { get; }
 
         /// <summary> Defender for Cloud's Cloud security posture management (CSPM) service information. </summary>
-        internal DefenderCspmInformation DefenderCspm { get; }
-
-        /// <summary> Indicates whether the service is enabled. </summary>
-        public ManagedOpsEnablementStatus? AzureUpdateManagerEnablementStatus
-        {
-            get
-            {
-                return AzureUpdateManager is null ? (ManagedOpsEnablementStatus?)default : AzureUpdateManager.EnablementStatus;
-            }
-        }
-
-        /// <summary> Indicates whether the service is enabled. </summary>
-        public ManagedOpsEnablementStatus? AzurePolicyAndMachineEnablementStatus
-        {
-            get
-            {
-                return AzurePolicyAndMachineConfiguration is null ? (ManagedOpsEnablementStatus?)default : AzurePolicyAndMachineConfiguration.EnablementStatus;
-            }
-        }
-
-        /// <summary> Indicates whether the service is enabled. </summary>
-        public ManagedOpsEnablementStatus? DefenderForServersEnablementStatus
-        {
-            get
-            {
-                return DefenderForServers is null ? (ManagedOpsEnablementStatus?)default : DefenderForServers.EnablementStatus;
-            }
-        }
-
-        /// <summary> Indicates whether the service is enabled. </summary>
-        public ManagedOpsEnablementStatus? DefenderCspmEnablementStatus
-        {
-            get
-            {
-                return DefenderCspm is null ? (ManagedOpsEnablementStatus?)default : DefenderCspm.EnablementStatus;
-            }
-        }
+        public ManagedOpsDefenderCspmInformation DefenderCspm { get; }
     }
 }
