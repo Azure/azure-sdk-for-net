@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.HybridNetwork
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkServiceDesignGroupData, NetworkServiceDesignGroupResource>(new NetworkServiceDesignGroupDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<NetworkServiceDesignGroupData, NetworkServiceDesignGroupResource>(new NetworkServiceDesignGroups.GetByPublisherAsyncCollectionResultOfT(
                 _networkServiceDesignGroupsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.HybridNetwork
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkServiceDesignGroupData, NetworkServiceDesignGroupResource>(new NetworkServiceDesignGroupDataCollectionResultOfT(
+            return new PageableWrapper<NetworkServiceDesignGroupData, NetworkServiceDesignGroupResource>(new NetworkServiceDesignGroups.GetByPublisherCollectionResultOfT(
                 _networkServiceDesignGroupsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

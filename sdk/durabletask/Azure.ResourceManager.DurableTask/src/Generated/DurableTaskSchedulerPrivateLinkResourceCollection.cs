@@ -176,7 +176,7 @@ namespace Azure.ResourceManager.DurableTask
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DurableTaskSchedulerPrivateLinkResourceData, DurableTaskSchedulerPrivateLinkResource>(new DurableTaskSchedulerPrivateLinkResourceDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DurableTaskSchedulerPrivateLinkResourceData, DurableTaskSchedulerPrivateLinkResource>(new Schedulers.GetPrivateLinksAsyncCollectionResultOfT(
                 _schedulersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -210,7 +210,7 @@ namespace Azure.ResourceManager.DurableTask
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DurableTaskSchedulerPrivateLinkResourceData, DurableTaskSchedulerPrivateLinkResource>(new DurableTaskSchedulerPrivateLinkResourceDataCollectionResultOfT(
+            return new PageableWrapper<DurableTaskSchedulerPrivateLinkResourceData, DurableTaskSchedulerPrivateLinkResource>(new Schedulers.GetPrivateLinksCollectionResultOfT(
                 _schedulersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

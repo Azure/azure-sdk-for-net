@@ -710,7 +710,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AppServicePlanResourceGetCapabilitiesAsyncCollectionResultOfT(
+            return new AppServicePlans.GetCapabilitiesAsyncCollectionResultOfT(
                 _appServicePlansRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -748,7 +748,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AppServicePlanResourceGetCapabilitiesCollectionResultOfT(
+            return new AppServicePlans.GetCapabilitiesCollectionResultOfT(
                 _appServicePlansRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -786,7 +786,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new HybridConnectionDataAsyncCollectionResultOfT(
+            return new AppServicePlans.GetHybridConnectionRelaysAsyncCollectionResultOfT(
                 _appServicePlansRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -824,7 +824,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new HybridConnectionDataCollectionResultOfT(
+            return new AppServicePlans.GetHybridConnectionRelaysCollectionResultOfT(
                 _appServicePlansRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -863,7 +863,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new CsmUsageQuotaAsync1CollectionResultOfT(
+            return new AppServicePlans.GetUsagesAsyncCollectionResultOfT(
                 _appServicePlansRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -903,7 +903,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new CsmUsageQuota1CollectionResultOfT(
+            return new AppServicePlans.GetUsagesCollectionResultOfT(
                 _appServicePlansRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -945,7 +945,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new WebSiteDataAsync2CollectionResultOfT(
+            return new AppServicePlans.GetWebAppsAsyncCollectionResultOfT(
                 _appServicePlansRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -989,7 +989,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new WebSiteData2CollectionResultOfT(
+            return new AppServicePlans.GetWebAppsCollectionResultOfT(
                 _appServicePlansRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

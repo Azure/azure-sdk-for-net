@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.ContainerService
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<MeshUpgradeProfileData, MeshUpgradeProfileResource>(new MeshUpgradeProfileDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<MeshUpgradeProfileData, MeshUpgradeProfileResource>(new MeshUpgradeProfiles.GetMeshUpgradeProfilesAsyncCollectionResultOfT(
                 _meshUpgradeProfilesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.ContainerService
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<MeshUpgradeProfileData, MeshUpgradeProfileResource>(new MeshUpgradeProfileDataCollectionResultOfT(
+            return new PageableWrapper<MeshUpgradeProfileData, MeshUpgradeProfileResource>(new MeshUpgradeProfiles.GetMeshUpgradeProfilesCollectionResultOfT(
                 _meshUpgradeProfilesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

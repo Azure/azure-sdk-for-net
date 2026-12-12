@@ -54,7 +54,7 @@ namespace Azure.ResourceManager.ApplicationInsights
             uri.AppendPath(resourceGroupName, true);
             uri.AppendPath("/providers/Microsoft.Insights/components/", false);
             uri.AppendPath(resourceName, true);
-            uri.AppendQuery("api-version", _getApiVersion?.Invoke("Microsoft.Insights/components") ?? "2020-02-02", true);
+            uri.AppendQuery("api-version", _getApiVersion?.Invoke("Microsoft.Insights/components") ?? "2025-01-23-preview", true);
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -74,7 +74,7 @@ namespace Azure.ResourceManager.ApplicationInsights
             uri.AppendPath(resourceGroupName, true);
             uri.AppendPath("/providers/Microsoft.Insights/components/", false);
             uri.AppendPath(resourceName, true);
-            uri.AppendQuery("api-version", _getApiVersion?.Invoke("Microsoft.Insights/components") ?? "2020-02-02", true);
+            uri.AppendQuery("api-version", _getApiVersion?.Invoke("Microsoft.Insights/components") ?? "2025-01-23-preview", true);
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -96,7 +96,7 @@ namespace Azure.ResourceManager.ApplicationInsights
             uri.AppendPath(resourceGroupName, true);
             uri.AppendPath("/providers/Microsoft.Insights/components/", false);
             uri.AppendPath(resourceName, true);
-            uri.AppendQuery("api-version", _getApiVersion?.Invoke("Microsoft.Insights/components") ?? "2020-02-02", true);
+            uri.AppendQuery("api-version", _getApiVersion?.Invoke("Microsoft.Insights/components") ?? "2025-01-23-preview", true);
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -118,7 +118,7 @@ namespace Azure.ResourceManager.ApplicationInsights
             uri.AppendPath(resourceGroupName, true);
             uri.AppendPath("/providers/Microsoft.Insights/components/", false);
             uri.AppendPath(resourceName, true);
-            uri.AppendQuery("api-version", _getApiVersion?.Invoke("Microsoft.Insights/components") ?? "2020-02-02", true);
+            uri.AppendQuery("api-version", _getApiVersion?.Invoke("Microsoft.Insights/components") ?? "2025-01-23-preview", true);
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -136,7 +136,7 @@ namespace Azure.ResourceManager.ApplicationInsights
             uri.AppendPath("/resourceGroups/", false);
             uri.AppendPath(resourceGroupName, true);
             uri.AppendPath("/providers/Microsoft.Insights/components", false);
-            uri.AppendQuery("api-version", _getApiVersion?.Invoke("Microsoft.Insights/components") ?? "2020-02-02", true);
+            uri.AppendQuery("api-version", _getApiVersion?.Invoke("Microsoft.Insights/components") ?? "2025-01-23-preview", true);
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -157,7 +157,7 @@ namespace Azure.ResourceManager.ApplicationInsights
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            uri.UpdateQuery("api-version", _getApiVersion?.Invoke("Microsoft.Insights/components") ?? "2020-02-02");
+            uri.UpdateQuery("api-version", _getApiVersion?.Invoke("Microsoft.Insights/components") ?? "2025-01-23-preview");
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -174,7 +174,7 @@ namespace Azure.ResourceManager.ApplicationInsights
             uri.AppendPath("/subscriptions/", false);
             uri.AppendPath(subscriptionId.ToString(), true);
             uri.AppendPath("/providers/Microsoft.Insights/components", false);
-            uri.AppendQuery("api-version", _getApiVersion?.Invoke("Microsoft.Insights/components") ?? "2020-02-02", true);
+            uri.AppendQuery("api-version", _getApiVersion?.Invoke("Microsoft.Insights/components") ?? "2025-01-23-preview", true);
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -195,7 +195,7 @@ namespace Azure.ResourceManager.ApplicationInsights
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            uri.UpdateQuery("api-version", _getApiVersion?.Invoke("Microsoft.Insights/components") ?? "2020-02-02");
+            uri.UpdateQuery("api-version", _getApiVersion?.Invoke("Microsoft.Insights/components") ?? "2025-01-23-preview");
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -216,7 +216,7 @@ namespace Azure.ResourceManager.ApplicationInsights
             uri.AppendPath("/providers/Microsoft.Insights/components/", false);
             uri.AppendPath(resourceName, true);
             uri.AppendPath("/purge", false);
-            uri.AppendQuery("api-version", _getApiVersion?.Invoke("Microsoft.Insights/components") ?? "2020-02-02", true);
+            uri.AppendQuery("api-version", _getApiVersion?.Invoke("Microsoft.Insights/components") ?? "2025-01-23-preview", true);
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -240,7 +240,7 @@ namespace Azure.ResourceManager.ApplicationInsights
             uri.AppendPath(resourceName, true);
             uri.AppendPath("/operations/", false);
             uri.AppendPath(purgeId, true);
-            uri.AppendQuery("api-version", _getApiVersion?.Invoke("Microsoft.Insights/components") ?? "2020-02-02", true);
+            uri.AppendQuery("api-version", _getApiVersion?.Invoke("Microsoft.Insights/components") ?? "2025-01-23-preview", true);
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;

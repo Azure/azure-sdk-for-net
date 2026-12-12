@@ -288,7 +288,7 @@ namespace Azure.ResourceManager.CognitiveServices
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<CognitiveServicesConnectionData, CognitiveServicesProjectConnectionResource>(new CognitiveServicesConnectionDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<CognitiveServicesConnectionData, CognitiveServicesProjectConnectionResource>(new ProjectConnections.GetAllAsyncCollectionResultOfT(
                 _projectConnectionsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -329,7 +329,7 @@ namespace Azure.ResourceManager.CognitiveServices
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<CognitiveServicesConnectionData, CognitiveServicesProjectConnectionResource>(new CognitiveServicesConnectionData0CollectionResultOfT(
+            return new PageableWrapper<CognitiveServicesConnectionData, CognitiveServicesProjectConnectionResource>(new ProjectConnections.GetAllCollectionResultOfT(
                 _projectConnectionsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

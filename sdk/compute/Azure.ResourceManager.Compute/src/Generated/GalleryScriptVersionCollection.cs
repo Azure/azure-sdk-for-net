@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Compute
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<GalleryScriptVersionData, GalleryScriptVersionResource>(new GalleryScriptVersionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<GalleryScriptVersionData, GalleryScriptVersionResource>(new GalleryScriptVersions.GetByGalleryScriptAsyncCollectionResultOfT(
                 _galleryScriptVersionsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.Compute
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<GalleryScriptVersionData, GalleryScriptVersionResource>(new GalleryScriptVersionDataCollectionResultOfT(
+            return new PageableWrapper<GalleryScriptVersionData, GalleryScriptVersionResource>(new GalleryScriptVersions.GetByGalleryScriptCollectionResultOfT(
                 _galleryScriptVersionsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

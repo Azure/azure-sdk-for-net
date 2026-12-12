@@ -178,7 +178,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<IPAddressData, IPAddressResource>(new IPAddressDataAsyncCollectionResultOfT(_ipAddressesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "IPAddressCollection.GetAll"), data => new IPAddressResource(Client, data));
+            return new AsyncPageableWrapper<IPAddressData, IPAddressResource>(new IPAddresses.GetByResourceGroupAsyncCollectionResultOfT(_ipAddressesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "IPAddressCollection.GetAll"), data => new IPAddressResource(Client, data));
         }
 
         /// <summary>
@@ -206,7 +206,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<IPAddressData, IPAddressResource>(new IPAddressDataCollectionResultOfT(_ipAddressesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "IPAddressCollection.GetAll"), data => new IPAddressResource(Client, data));
+            return new PageableWrapper<IPAddressData, IPAddressResource>(new IPAddresses.GetByResourceGroupCollectionResultOfT(_ipAddressesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "IPAddressCollection.GetAll"), data => new IPAddressResource(Client, data));
         }
 
         /// <summary>

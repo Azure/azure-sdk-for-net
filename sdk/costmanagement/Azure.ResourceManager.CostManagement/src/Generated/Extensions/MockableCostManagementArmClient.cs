@@ -110,7 +110,6 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <returns> Returns a <see cref="GenerateDetailedCostReportOperationStatusesResource"/> object. </returns>
         public virtual GenerateDetailedCostReportOperationStatusesResource GetGenerateDetailedCostReportOperationStatusesResource(ResourceIdentifier id)
         {
-            GenerateDetailedCostReportOperationStatusesResource.ValidateResourceId(id);
             return new GenerateDetailedCostReportOperationStatusesResource(Client, id);
         }
 
@@ -155,7 +154,6 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <returns> Returns a <see cref="BudgetResource"/> object. </returns>
         public virtual BudgetResource GetBudgetResource(ResourceIdentifier id)
         {
-            BudgetResource.ValidateResourceId(id);
             return new BudgetResource(Client, id);
         }
 
@@ -200,7 +198,6 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <returns> Returns a <see cref="CostManagementExportResource"/> object. </returns>
         public virtual CostManagementExportResource GetCostManagementExportResource(ResourceIdentifier id)
         {
-            CostManagementExportResource.ValidateResourceId(id);
             return new CostManagementExportResource(Client, id);
         }
 
@@ -247,7 +244,6 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <returns> Returns a <see cref="GenerateDetailedCostReportOperationResultResource"/> object. </returns>
         public virtual GenerateDetailedCostReportOperationResultResource GetGenerateDetailedCostReportOperationResultResource(ResourceIdentifier id)
         {
-            GenerateDetailedCostReportOperationResultResource.ValidateResourceId(id);
             return new GenerateDetailedCostReportOperationResultResource(Client, id);
         }
 
@@ -294,7 +290,6 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <returns> Returns a <see cref="TenantsCostManagementViewsResource"/> object. </returns>
         public virtual TenantsCostManagementViewsResource GetTenantsCostManagementViewsResource(ResourceIdentifier id)
         {
-            TenantsCostManagementViewsResource.ValidateResourceId(id);
             return new TenantsCostManagementViewsResource(Client, id);
         }
 
@@ -303,7 +298,6 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <returns> Returns a <see cref="CostManagementViewsResource"/> object. </returns>
         public virtual CostManagementViewsResource GetCostManagementViewsResource(ResourceIdentifier id)
         {
-            CostManagementViewsResource.ValidateResourceId(id);
             return new CostManagementViewsResource(Client, id);
         }
 
@@ -348,7 +342,6 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <returns> Returns a <see cref="CostManagementAlertResource"/> object. </returns>
         public virtual CostManagementAlertResource GetCostManagementAlertResource(ResourceIdentifier id)
         {
-            CostManagementAlertResource.ValidateResourceId(id);
             return new CostManagementAlertResource(Client, id);
         }
 
@@ -393,7 +386,6 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <returns> Returns a <see cref="TenantScheduledActionResource"/> object. </returns>
         public virtual TenantScheduledActionResource GetTenantScheduledActionResource(ResourceIdentifier id)
         {
-            TenantScheduledActionResource.ValidateResourceId(id);
             return new TenantScheduledActionResource(Client, id);
         }
 
@@ -402,7 +394,6 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <returns> Returns a <see cref="ScheduledActionResource"/> object. </returns>
         public virtual ScheduledActionResource GetScheduledActionResource(ResourceIdentifier id)
         {
-            ScheduledActionResource.ValidateResourceId(id);
             return new ScheduledActionResource(Client, id);
         }
 
@@ -447,7 +438,6 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <returns> Returns a <see cref="CostManagementSettingResource"/> object. </returns>
         public virtual CostManagementSettingResource GetCostManagementSettingResource(ResourceIdentifier id)
         {
-            CostManagementSettingResource.ValidateResourceId(id);
             return new CostManagementSettingResource(Client, id);
         }
 
@@ -484,7 +474,6 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <returns> Returns a <see cref="CostAllocationRuleResource"/> object. </returns>
         public virtual CostAllocationRuleResource GetCostAllocationRuleResource(ResourceIdentifier id)
         {
-            CostAllocationRuleResource.ValidateResourceId(id);
             return new CostAllocationRuleResource(Client, id);
         }
 
@@ -986,7 +975,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new BenefitRecommendationModelAsyncCollectionResultOfT(
+            return new BenefitRecommendations.GetBenefitRecommendationsAsyncCollectionResultOfT(
                 BenefitRecommendationsRestClient,
                 scope.ToString(),
                 filter,
@@ -1028,7 +1017,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new BenefitRecommendationModelCollectionResultOfT(
+            return new BenefitRecommendations.GetBenefitRecommendationsCollectionResultOfT(
                 BenefitRecommendationsRestClient,
                 scope.ToString(),
                 filter,
@@ -1069,7 +1058,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new BenefitUtilizationSummaryAsyncCollectionResultOfT(
+            return new BenefitUtilizationSummaries.GetBenefitUtilizationSummariesByBillingAccountIdAsyncCollectionResultOfT(
                 BenefitUtilizationSummariesRestClient,
                 scope.Name,
                 grainParameter?.ToString(),
@@ -1109,7 +1098,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new BenefitUtilizationSummaryCollectionResultOfT(
+            return new BenefitUtilizationSummaries.GetBenefitUtilizationSummariesByBillingAccountIdCollectionResultOfT(
                 BenefitUtilizationSummariesRestClient,
                 scope.Name,
                 grainParameter?.ToString(),
@@ -1149,7 +1138,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new BenefitUtilizationSummaryAsync0CollectionResultOfT(
+            return new BenefitUtilizationSummaries.GetBenefitUtilizationSummariesByBillingProfileIdAsyncCollectionResultOfT(
                 BenefitUtilizationSummariesRestClient,
                 scope.Parent.Name,
                 scope.Name,
@@ -1190,7 +1179,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new BenefitUtilizationSummary0CollectionResultOfT(
+            return new BenefitUtilizationSummaries.GetBenefitUtilizationSummariesByBillingProfileIdCollectionResultOfT(
                 BenefitUtilizationSummariesRestClient,
                 scope.Parent.Name,
                 scope.Name,
@@ -1231,7 +1220,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new BenefitUtilizationSummaryAsync1CollectionResultOfT(
+            return new BenefitUtilizationSummaries.GetBenefitUtilizationSummariesBySavingsPlanOrderAsyncCollectionResultOfT(
                 BenefitUtilizationSummariesRestClient,
                 scope.Name,
                 filter,
@@ -1271,7 +1260,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new BenefitUtilizationSummary1CollectionResultOfT(
+            return new BenefitUtilizationSummaries.GetBenefitUtilizationSummariesBySavingsPlanOrderCollectionResultOfT(
                 BenefitUtilizationSummariesRestClient,
                 scope.Name,
                 filter,
@@ -1311,7 +1300,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new BenefitUtilizationSummaryAsync2CollectionResultOfT(
+            return new BenefitUtilizationSummaries.GetBenefitUtilizationSummariesBySavingsPlanIdAsyncCollectionResultOfT(
                 BenefitUtilizationSummariesRestClient,
                 scope.Parent.Name,
                 scope.Name,
@@ -1352,7 +1341,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new BenefitUtilizationSummary2CollectionResultOfT(
+            return new BenefitUtilizationSummaries.GetBenefitUtilizationSummariesBySavingsPlanIdCollectionResultOfT(
                 BenefitUtilizationSummariesRestClient,
                 scope.Parent.Name,
                 scope.Name,
@@ -2295,7 +2284,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new CostManagementDimensionAsyncCollectionResultOfT(
+            return new Dimensions.GetDimensionsAsyncCollectionResultOfT(
                 DimensionsRestClient,
                 scope.ToString(),
                 filter,
@@ -2339,7 +2328,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new CostManagementDimensionCollectionResultOfT(
+            return new Dimensions.GetDimensionsCollectionResultOfT(
                 DimensionsRestClient,
                 scope.ToString(),
                 filter,

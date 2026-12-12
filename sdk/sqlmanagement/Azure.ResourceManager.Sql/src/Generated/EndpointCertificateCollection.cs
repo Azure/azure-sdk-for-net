@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EndpointCertificateData, EndpointCertificateResource>(new EndpointCertificateDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<EndpointCertificateData, EndpointCertificateResource>(new EndpointCertificates.GetByInstanceAsyncCollectionResultOfT(
                 _endpointCertificatesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EndpointCertificateData, EndpointCertificateResource>(new EndpointCertificateDataCollectionResultOfT(
+            return new PageableWrapper<EndpointCertificateData, EndpointCertificateResource>(new EndpointCertificates.GetByInstanceCollectionResultOfT(
                 _endpointCertificatesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
