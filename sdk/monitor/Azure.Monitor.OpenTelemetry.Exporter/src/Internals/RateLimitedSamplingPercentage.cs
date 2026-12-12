@@ -55,7 +55,7 @@ namespace Azure.Monitor.OpenTelemetry.Exporter.Internals
             // rate (capped at one second, so very low rates are not guaranteed a sample).
             if (oldState.EffectiveWindowCount == 0 && _targetTracesPerNanosecondLimit > 0)
             {
-                long initialNanoTimeDelta = (long)Math.Min(1_000_000_000.0, 1.0 / _targetTracesPerNanosecondLimit);
+                long initialNanoTimeDelta = (long)Math.Ceiling(Math.Min(1_000_000_000.0, 1.0 / _targetTracesPerNanosecondLimit));
                 nanoTimeDelta = Math.Max(nanoTimeDelta, initialNanoTimeDelta);
             }
 
