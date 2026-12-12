@@ -13,10 +13,7 @@ using Azure.ResourceManager.DataProtectionBackup;
 
 namespace Azure.ResourceManager.DataProtectionBackup.Models
 {
-    /// <summary>
-    /// Cross-tenant projection of SecretStoreBasedAuthCredentials whose secret store
-    /// omits `value`.
-    /// </summary>
+    /// <summary> Secret store based authentication credentials for a cross-tenant backup instance. </summary>
     public partial class CrossTenantSecretStoreBasedAuthCredentials : CrossTenantAuthCredentials, IJsonModel<CrossTenantSecretStoreBasedAuthCredentials>
     {
         /// <param name="data"> The data to parse. </param>

@@ -13,11 +13,7 @@ using Azure.ResourceManager.DataProtectionBackup;
 
 namespace Azure.ResourceManager.DataProtectionBackup.Models
 {
-    /// <summary>
-    /// Cross-tenant projection of SecretStoreResource used only by the cross-tenant
-    /// backup-instance read surface: the shared model minus `value` (a write-time
-    /// credential the service never returns). Spread keeps uri/secretStoreType in sync.
-    /// </summary>
+    /// <summary> Secret store resource details for a cross-tenant backup instance. </summary>
     public partial class CrossTenantSecretStore : IJsonModel<CrossTenantSecretStore>
     {
         /// <summary> Initializes a new instance of <see cref="CrossTenantSecretStore"/> for deserialization. </summary>

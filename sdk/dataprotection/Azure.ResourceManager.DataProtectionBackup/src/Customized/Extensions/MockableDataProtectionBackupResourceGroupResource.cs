@@ -15,12 +15,30 @@ namespace Azure.ResourceManager.DataProtectionBackup.Mocking
         // Cross-tenant routes share these data models, so generation cannot choose a resource wrapper.
         // Cross-region operations retain the in-tenant resource return types shipped in version 1.9.0.
 
-        /// <summary> Returns secondary recovery points that can be used for cross-region restore. </summary>
-        /// <param name="location"> The Azure region. </param>
-        /// <param name="content"> The recovery-point request. </param>
-        /// <param name="filter"> The OData filter. </param>
-        /// <param name="skipToken"> The pagination token. </param>
-        /// <param name="cancellationToken"> The cancellation token. </param>
+        /// <summary>
+        /// Returns a list of Secondary Recovery Points for a DataSource in a vault, that can be used for Cross Region Restore.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/locations/{location}/fetchSecondaryRecoveryPoints. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> FetchSecondaryRecoveryPointsOperationGroup_List. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-08-31-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="location"> The name of the Azure region. </param>
+        /// <param name="content"> Request body for operation. </param>
+        /// <param name="filter"> OData filter options. </param>
+        /// <param name="skipToken"> skipToken Filter. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
+        /// <returns> A collection of <see cref="DataProtectionBackupRecoveryPointResource"/> that may take multiple service requests to iterate over. </returns>
         public virtual AsyncPageable<DataProtectionBackupRecoveryPointResource> GetSecondaryRecoveryPointsAsync(AzureLocation location, FetchSecondaryRPsRequestContent content, string filter = default, string skipToken = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
@@ -38,12 +56,30 @@ namespace Azure.ResourceManager.DataProtectionBackup.Mocking
                 data => new DataProtectionBackupRecoveryPointResource(Client, data));
         }
 
-        /// <summary> Returns secondary recovery points that can be used for cross-region restore. </summary>
-        /// <param name="location"> The Azure region. </param>
-        /// <param name="content"> The recovery-point request. </param>
-        /// <param name="filter"> The OData filter. </param>
-        /// <param name="skipToken"> The pagination token. </param>
-        /// <param name="cancellationToken"> The cancellation token. </param>
+        /// <summary>
+        /// Returns a list of Secondary Recovery Points for a DataSource in a vault, that can be used for Cross Region Restore.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/locations/{location}/fetchSecondaryRecoveryPoints. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> FetchSecondaryRecoveryPointsOperationGroup_List. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-08-31-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="location"> The name of the Azure region. </param>
+        /// <param name="content"> Request body for operation. </param>
+        /// <param name="filter"> OData filter options. </param>
+        /// <param name="skipToken"> skipToken Filter. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
+        /// <returns> A collection of <see cref="DataProtectionBackupRecoveryPointResource"/> that may take multiple service requests to iterate over. </returns>
         public virtual Pageable<DataProtectionBackupRecoveryPointResource> GetSecondaryRecoveryPoints(AzureLocation location, FetchSecondaryRPsRequestContent content, string filter = default, string skipToken = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
@@ -61,10 +97,28 @@ namespace Azure.ResourceManager.DataProtectionBackup.Mocking
                 data => new DataProtectionBackupRecoveryPointResource(Client, data));
         }
 
-        /// <summary> Gets a cross-region restore job. </summary>
-        /// <param name="location"> The Azure region. </param>
-        /// <param name="content"> The job request. </param>
-        /// <param name="cancellationToken"> The cancellation token. </param>
+        /// <summary>
+        /// Fetches the Cross Region Restore Job.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/locations/{location}/fetchCrossRegionRestoreJob. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> FetchCrossRegionRestoreJobOperationGroup_Get. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-08-31-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="location"> The name of the Azure region. </param>
+        /// <param name="content"> Request body for operation. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
+        /// <returns> A <see cref="Response{T}"/> containing the <see cref="DataProtectionBackupJobResource"/>. </returns>
         public virtual async Task<Response<DataProtectionBackupJobResource>> GetCrossRegionRestoreJobAsync(AzureLocation location, CrossRegionRestoreJobContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
@@ -90,10 +144,28 @@ namespace Azure.ResourceManager.DataProtectionBackup.Mocking
             }
         }
 
-        /// <summary> Gets a cross-region restore job. </summary>
-        /// <param name="location"> The Azure region. </param>
-        /// <param name="content"> The job request. </param>
-        /// <param name="cancellationToken"> The cancellation token. </param>
+        /// <summary>
+        /// Fetches the Cross Region Restore Job.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/locations/{location}/fetchCrossRegionRestoreJob. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> FetchCrossRegionRestoreJobOperationGroup_Get. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-08-31-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="location"> The name of the Azure region. </param>
+        /// <param name="content"> Request body for operation. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
+        /// <returns> A <see cref="Response{T}"/> containing the <see cref="DataProtectionBackupJobResource"/>. </returns>
         public virtual Response<DataProtectionBackupJobResource> GetCrossRegionRestoreJob(AzureLocation location, CrossRegionRestoreJobContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
@@ -119,11 +191,29 @@ namespace Azure.ResourceManager.DataProtectionBackup.Mocking
             }
         }
 
-        /// <summary> Lists cross-region restore jobs. </summary>
-        /// <param name="location"> The Azure region. </param>
-        /// <param name="content"> The jobs request. </param>
-        /// <param name="filter"> The OData filter. </param>
-        /// <param name="cancellationToken"> The cancellation token. </param>
+        /// <summary>
+        /// Fetches list of Cross Region Restore job belonging to the vault.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/locations/{location}/fetchCrossRegionRestoreJobs. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> FetchCrossRegionRestoreJobsOperationGroup_List. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-08-31-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="location"> The name of the Azure region. </param>
+        /// <param name="content"> Request body for operation. </param>
+        /// <param name="filter"> OData filter options. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
+        /// <returns> A collection of <see cref="DataProtectionBackupJobResource"/> that may take multiple service requests to iterate over. </returns>
         public virtual AsyncPageable<DataProtectionBackupJobResource> GetCrossRegionRestoreJobsAsync(AzureLocation location, CrossRegionRestoreJobsContent content, string filter = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
@@ -141,11 +231,29 @@ namespace Azure.ResourceManager.DataProtectionBackup.Mocking
                 data => new DataProtectionBackupJobResource(Client, data));
         }
 
-        /// <summary> Lists cross-region restore jobs. </summary>
-        /// <param name="location"> The Azure region. </param>
-        /// <param name="content"> The jobs request. </param>
-        /// <param name="filter"> The OData filter. </param>
-        /// <param name="cancellationToken"> The cancellation token. </param>
+        /// <summary>
+        /// Fetches list of Cross Region Restore job belonging to the vault.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/locations/{location}/fetchCrossRegionRestoreJobs. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> FetchCrossRegionRestoreJobsOperationGroup_List. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-08-31-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="location"> The name of the Azure region. </param>
+        /// <param name="content"> Request body for operation. </param>
+        /// <param name="filter"> OData filter options. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
+        /// <returns> A collection of <see cref="DataProtectionBackupJobResource"/> that may take multiple service requests to iterate over. </returns>
         public virtual Pageable<DataProtectionBackupJobResource> GetCrossRegionRestoreJobs(AzureLocation location, CrossRegionRestoreJobsContent content, string filter = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));

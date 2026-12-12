@@ -10,11 +10,7 @@ using System.Collections.Generic;
 
 namespace Azure.ResourceManager.DataProtectionBackup.Models
 {
-    /// <summary>
-    /// Cross-tenant projection of SecretStoreResource used only by the cross-tenant
-    /// backup-instance read surface: the shared model minus `value` (a write-time
-    /// credential the service never returns). Spread keeps uri/secretStoreType in sync.
-    /// </summary>
+    /// <summary> Secret store resource details for a cross-tenant backup instance. </summary>
     public partial class CrossTenantSecretStore
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

@@ -2015,10 +2015,7 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
             return new CrossTenantVaultMappingStatusResult(mappingName, mappingState, default);
         }
 
-        /// <summary>
-        /// BackupInstance resource as returned by the cross-tenant read surface; its
-        /// properties exclude SecretStoreResource.value.
-        /// </summary>
+        /// <summary> Backup instance resource accessed through a cross-tenant vault mapping. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
@@ -2040,11 +2037,7 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
                 default);
         }
 
-        /// <summary>
-        /// Cross-tenant read projection of BackupInstance. Spreads the shared model so new
-        /// fields flow through automatically; only datasourceAuthCredentials is re-typed to
-        /// the value-less CrossTenantAuthCredentials chain.
-        /// </summary>
+        /// <summary> Properties of a backup instance accessed through a cross-tenant vault mapping. </summary>
         /// <param name="friendlyName"> Gets or sets the Backup Instance friendly name. </param>
         /// <param name="dataSourceInfo"> Gets or sets the data source information. </param>
         /// <param name="dataSourceSetInfo"> Gets or sets the data source set information. </param>
@@ -2084,9 +2077,7 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
         }
 
         /// <summary>
-        /// Cross-tenant projection of the authentication-credentials discriminated base,
-        /// forked so its secret-store subtype references the value-less
-        /// CrossTenantSecretStoreResource. Mirror any new AuthCredentials subtype here.
+        /// Base class for authentication credentials associated with a cross-tenant backup instance.
         /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.CrossTenantSecretStoreBasedAuthCredentials"/>.
         /// </summary>
         /// <param name="objectType"> Type of the specific object - used for deserializing. </param>
@@ -2096,22 +2087,15 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
             return new UnknownCrossTenantAuthCredentials(objectType, default);
         }
 
-        /// <summary>
-        /// Cross-tenant projection of SecretStoreBasedAuthCredentials whose secret store
-        /// omits `value`.
-        /// </summary>
-        /// <param name="secretStoreResource"> Secret store resource (cross-tenant read projection, without `value`). </param>
+        /// <summary> Secret store based authentication credentials for a cross-tenant backup instance. </summary>
+        /// <param name="secretStoreResource"> Secret store resource details. </param>
         /// <returns> A new <see cref="Models.CrossTenantSecretStoreBasedAuthCredentials"/> instance for mocking. </returns>
         public static CrossTenantSecretStoreBasedAuthCredentials CrossTenantSecretStoreBasedAuthCredentials(CrossTenantSecretStore secretStoreResource = default)
         {
             return new CrossTenantSecretStoreBasedAuthCredentials("SecretStoreBasedAuthCredentials", default, secretStoreResource);
         }
 
-        /// <summary>
-        /// Cross-tenant projection of SecretStoreResource used only by the cross-tenant
-        /// backup-instance read surface: the shared model minus `value` (a write-time
-        /// credential the service never returns). Spread keeps uri/secretStoreType in sync.
-        /// </summary>
+        /// <summary> Secret store resource details for a cross-tenant backup instance. </summary>
         /// <param name="uri"> Uri to get to the resource. </param>
         /// <param name="secretStoreType"> Gets or sets the type of secret store. </param>
         /// <returns> A new <see cref="Models.CrossTenantSecretStore"/> instance for mocking. </returns>

@@ -19,8 +19,29 @@ namespace Azure.ResourceManager.DataProtectionBackup
             _data = data;
         }
 
-        /// <summary> Gets the backup instance through its cross-tenant vault mapping. </summary>
+        /// <summary>
+        /// Gets the backup instance through its cross-tenant vault mapping.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/backupVaults/{vaultName}/crossTenantVaultMappings/{mappingName}/backupInstances/{backupInstanceName}. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> BackupInstanceFromDppCrossTenantVault_Get. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-08-31-preview. </description>
+        /// </item>
+        /// <item>
+        /// <term> Resource. </term>
+        /// <description> <see cref="CrossTenantBackupInstanceResource"/>. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns> A <see cref="Response{T}"/> containing the <see cref="CrossTenantBackupInstanceResource"/>. </returns>
         public virtual async Task<Response<CrossTenantBackupInstanceResource>> GetAsync(CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope = _backupInstanceFromDppCrossTenantVaultClientDiagnostics.CreateScope("CrossTenantBackupInstanceResource.Get");
@@ -45,8 +66,29 @@ namespace Azure.ResourceManager.DataProtectionBackup
             }
         }
 
-        /// <summary> Gets the backup instance through its cross-tenant vault mapping. </summary>
+        /// <summary>
+        /// Gets the backup instance through its cross-tenant vault mapping.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/backupVaults/{vaultName}/crossTenantVaultMappings/{mappingName}/backupInstances/{backupInstanceName}. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> BackupInstanceFromDppCrossTenantVault_Get. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-08-31-preview. </description>
+        /// </item>
+        /// <item>
+        /// <term> Resource. </term>
+        /// <description> <see cref="CrossTenantBackupInstanceResource"/>. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns> A <see cref="Response{T}"/> containing the <see cref="CrossTenantBackupInstanceResource"/>. </returns>
         public virtual Response<CrossTenantBackupInstanceResource> Get(CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope = _backupInstanceFromDppCrossTenantVaultClientDiagnostics.CreateScope("CrossTenantBackupInstanceResource.Get");

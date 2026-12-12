@@ -17,10 +17,7 @@ using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.DataProtectionBackup
 {
-    /// <summary>
-    /// BackupInstance resource as returned by the cross-tenant read surface; its
-    /// properties exclude SecretStoreResource.value.
-    /// </summary>
+    /// <summary> Backup instance resource accessed through a cross-tenant vault mapping. </summary>
     public partial class CrossTenantBackupInstanceData : ResourceData, IJsonModel<CrossTenantBackupInstanceData>
     {
         /// <param name="data"> The data to parse. </param>

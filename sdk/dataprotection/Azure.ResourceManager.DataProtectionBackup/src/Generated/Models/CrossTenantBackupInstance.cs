@@ -11,11 +11,7 @@ using Azure.ResourceManager.DataProtectionBackup;
 
 namespace Azure.ResourceManager.DataProtectionBackup.Models
 {
-    /// <summary>
-    /// Cross-tenant read projection of BackupInstance. Spreads the shared model so new
-    /// fields flow through automatically; only datasourceAuthCredentials is re-typed to
-    /// the value-less CrossTenantAuthCredentials chain.
-    /// </summary>
+    /// <summary> Properties of a backup instance accessed through a cross-tenant vault mapping. </summary>
     public partial class CrossTenantBackupInstance
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

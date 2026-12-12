@@ -12,9 +12,29 @@ namespace Azure.ResourceManager.DataProtectionBackup
     public partial class CrossTenantBackupRecoveryPointCollection
     {
         // Keep the requested proxy path separate from the source-vault identity in each response.
-        /// <summary> Gets a recovery point through this cross-tenant vault mapping. </summary>
+
+        /// <summary>
+        /// Gets a recovery point through this cross-tenant vault mapping.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/backupVaults/{vaultName}/crossTenantVaultMappings/{mappingName}/backupInstances/{backupInstanceName}/recoveryPoints/{recoveryPointId}. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> RecoveryPointFromDppCrossTenantVault_Get. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-08-31-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
         /// <param name="recoveryPointId"> The name of the recovery point. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="recoveryPointId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="recoveryPointId"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <returns> A <see cref="Response{T}"/> containing the <see cref="CrossTenantBackupRecoveryPointResource"/>. </returns>
         public virtual async Task<Response<CrossTenantBackupRecoveryPointResource>> GetAsync(string recoveryPointId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(recoveryPointId, nameof(recoveryPointId));
@@ -40,9 +60,28 @@ namespace Azure.ResourceManager.DataProtectionBackup
             }
         }
 
-        /// <summary> Gets a recovery point through this cross-tenant vault mapping. </summary>
+        /// <summary>
+        /// Gets a recovery point through this cross-tenant vault mapping.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/backupVaults/{vaultName}/crossTenantVaultMappings/{mappingName}/backupInstances/{backupInstanceName}/recoveryPoints/{recoveryPointId}. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> RecoveryPointFromDppCrossTenantVault_Get. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-08-31-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
         /// <param name="recoveryPointId"> The name of the recovery point. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="recoveryPointId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="recoveryPointId"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <returns> A <see cref="Response{T}"/> containing the <see cref="CrossTenantBackupRecoveryPointResource"/>. </returns>
         public virtual Response<CrossTenantBackupRecoveryPointResource> Get(string recoveryPointId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(recoveryPointId, nameof(recoveryPointId));
@@ -68,9 +107,26 @@ namespace Azure.ResourceManager.DataProtectionBackup
             }
         }
 
-        /// <summary> Lists the vault-tier recovery points of the mapped source backup instance. </summary>
+        /// <summary>
+        /// Lists the vault-tier recovery points of the mapped source backup instance.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/backupVaults/{vaultName}/crossTenantVaultMappings/{mappingName}/backupInstances/{backupInstanceName}/recoveryPoints. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> RecoveryPointsFromDppCrossTenantVault_List. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-08-31-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
         /// <param name="filter"> OData filter options. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns> A collection of <see cref="CrossTenantBackupRecoveryPointResource"/> that may take multiple service requests to iterate over. </returns>
         public virtual AsyncPageable<CrossTenantBackupRecoveryPointResource> GetAllAsync(string filter = default, CancellationToken cancellationToken = default)
         {
             var context = new RequestContext { CancellationToken = cancellationToken };
@@ -86,9 +142,26 @@ namespace Azure.ResourceManager.DataProtectionBackup
                 data => new CrossTenantBackupRecoveryPointResource(Client, Id.AppendChildResource("recoveryPoints", data.Name), data));
         }
 
-        /// <summary> Lists the vault-tier recovery points of the mapped source backup instance. </summary>
+        /// <summary>
+        /// Lists the vault-tier recovery points of the mapped source backup instance.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/backupVaults/{vaultName}/crossTenantVaultMappings/{mappingName}/backupInstances/{backupInstanceName}/recoveryPoints. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> RecoveryPointsFromDppCrossTenantVault_List. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-08-31-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
         /// <param name="filter"> OData filter options. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns> A collection of <see cref="CrossTenantBackupRecoveryPointResource"/> that may take multiple service requests to iterate over. </returns>
         public virtual Pageable<CrossTenantBackupRecoveryPointResource> GetAll(string filter = default, CancellationToken cancellationToken = default)
         {
             var context = new RequestContext { CancellationToken = cancellationToken };
@@ -104,9 +177,28 @@ namespace Azure.ResourceManager.DataProtectionBackup
                 data => new CrossTenantBackupRecoveryPointResource(Client, Id.AppendChildResource("recoveryPoints", data.Name), data));
         }
 
-        /// <summary> Gets a recovery point if it exists through this cross-tenant vault mapping. </summary>
+        /// <summary>
+        /// Tries to get details for this resource from the service.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/backupVaults/{vaultName}/crossTenantVaultMappings/{mappingName}/backupInstances/{backupInstanceName}/recoveryPoints/{recoveryPointId}. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> RecoveryPointFromDppCrossTenantVault_Get. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-08-31-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
         /// <param name="recoveryPointId"> The name of the recovery point. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="recoveryPointId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="recoveryPointId"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <returns> A <see cref="NullableResponse{T}"/> containing the <see cref="CrossTenantBackupRecoveryPointResource"/> if it exists, or a response with no value if it does not. </returns>
         public virtual async Task<NullableResponse<CrossTenantBackupRecoveryPointResource>> GetIfExistsAsync(string recoveryPointId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(recoveryPointId, nameof(recoveryPointId));
@@ -139,9 +231,28 @@ namespace Azure.ResourceManager.DataProtectionBackup
             }
         }
 
-        /// <summary> Gets a recovery point if it exists through this cross-tenant vault mapping. </summary>
+        /// <summary>
+        /// Tries to get details for this resource from the service.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/backupVaults/{vaultName}/crossTenantVaultMappings/{mappingName}/backupInstances/{backupInstanceName}/recoveryPoints/{recoveryPointId}. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> RecoveryPointFromDppCrossTenantVault_Get. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-08-31-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
         /// <param name="recoveryPointId"> The name of the recovery point. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="recoveryPointId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="recoveryPointId"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <returns> A <see cref="NullableResponse{T}"/> containing the <see cref="CrossTenantBackupRecoveryPointResource"/> if it exists, or a response with no value if it does not. </returns>
         public virtual NullableResponse<CrossTenantBackupRecoveryPointResource> GetIfExists(string recoveryPointId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(recoveryPointId, nameof(recoveryPointId));

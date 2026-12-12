@@ -13,9 +13,7 @@ using Azure.ResourceManager.DataProtectionBackup;
 namespace Azure.ResourceManager.DataProtectionBackup.Models
 {
     /// <summary>
-    /// Cross-tenant projection of the authentication-credentials discriminated base,
-    /// forked so its secret-store subtype references the value-less
-    /// CrossTenantSecretStoreResource. Mirror any new AuthCredentials subtype here.
+    /// Base class for authentication credentials associated with a cross-tenant backup instance.
     /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="CrossTenantSecretStoreBasedAuthCredentials"/>.
     /// </summary>
     [PersistableModelProxy(typeof(UnknownCrossTenantAuthCredentials))]

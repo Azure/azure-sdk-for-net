@@ -10,10 +10,7 @@ using System.Collections.Generic;
 
 namespace Azure.ResourceManager.DataProtectionBackup.Models
 {
-    /// <summary>
-    /// Cross-tenant projection of SecretStoreBasedAuthCredentials whose secret store
-    /// omits `value`.
-    /// </summary>
+    /// <summary> Secret store based authentication credentials for a cross-tenant backup instance. </summary>
     public partial class CrossTenantSecretStoreBasedAuthCredentials : CrossTenantAuthCredentials
     {
         /// <summary> Initializes a new instance of <see cref="CrossTenantSecretStoreBasedAuthCredentials"/>. </summary>
@@ -24,13 +21,13 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
         /// <summary> Initializes a new instance of <see cref="CrossTenantSecretStoreBasedAuthCredentials"/>. </summary>
         /// <param name="objectType"> Type of the specific object - used for deserializing. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        /// <param name="secretStoreResource"> Secret store resource (cross-tenant read projection, without `value`). </param>
+        /// <param name="secretStoreResource"> Secret store resource details. </param>
         internal CrossTenantSecretStoreBasedAuthCredentials(string objectType, IDictionary<string, BinaryData> additionalBinaryDataProperties, CrossTenantSecretStore secretStoreResource) : base(objectType, additionalBinaryDataProperties)
         {
             SecretStoreResource = secretStoreResource;
         }
 
-        /// <summary> Secret store resource (cross-tenant read projection, without `value`). </summary>
+        /// <summary> Secret store resource details. </summary>
         public CrossTenantSecretStore SecretStoreResource { get; }
     }
 }
