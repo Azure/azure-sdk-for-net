@@ -39,7 +39,13 @@ namespace Azure.ResourceManager.Advisor
         {
             TryGetApiVersion(AdvisorRecommendationResource.ResourceType, out string advisorRecommendationApiVersion);
             _resourceRecommendationBasesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Advisor", AdvisorRecommendationResource.ResourceType.Namespace, Diagnostics);
-            _resourceRecommendationBasesRestClient = new ResourceRecommendationBases(_resourceRecommendationBasesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, advisorRecommendationApiVersion ?? "2026-08-01-preview");
+            _resourceRecommendationBasesRestClient = new ResourceRecommendationBases(
+                _resourceRecommendationBasesClientDiagnostics,
+                Pipeline,
+                Diagnostics.ApplicationId,
+                Endpoint,
+                advisorRecommendationApiVersion ?? "2026-08-01-preview",
+                resourceType => TryGetApiVersion(resourceType, out string apiVersion) ? apiVersion : null);
         }
 
         /// <summary>

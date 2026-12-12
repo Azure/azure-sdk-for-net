@@ -9,6 +9,7 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
+using Azure.Core;
 using Azure.ResourceManager.Advisor;
 
 namespace Azure.ResourceManager.Advisor.Models
@@ -397,7 +398,7 @@ namespace Azure.ResourceManager.Advisor.Models
             string criticalityScore = default;
             string criticality = default;
             DateTimeOffset? scoreChangedOn = default;
-            string serviceGroupId = default;
+            ResourceIdentifier serviceGroupId = default;
             ResourceRecommendationSavings savings = default;
             RecommendationStatus? recommendationStatus = default;
             RecommendationCompletionType? completionType = default;
@@ -486,7 +487,11 @@ namespace Azure.ResourceManager.Advisor.Models
                 }
                 if (prop.NameEquals("serviceGroupId"u8))
                 {
-                    serviceGroupId = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    serviceGroupId = new ResourceIdentifier(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("savings"u8))

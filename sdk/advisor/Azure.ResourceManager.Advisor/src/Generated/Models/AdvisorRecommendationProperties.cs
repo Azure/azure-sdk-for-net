@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json;
+using Azure.Core;
 using Azure.ResourceManager.Advisor;
 
 namespace Azure.ResourceManager.Advisor.Models
@@ -66,7 +67,7 @@ namespace Azure.ResourceManager.Advisor.Models
         /// <param name="sourceSystem"> The Source System that this Recommendation originated from. </param>
         /// <param name="notes"> Additional notes for the Recommendation. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AdvisorRecommendationProperties(RecommendationCategory? category, RecommendationControlType? control, RecommendationBusinessImpact? impact, string impactedField, string impactedValue, string criticalityScore, string criticality, DateTimeOffset? scoreChangedOn, string serviceGroupId, ResourceRecommendationSavings savings, RecommendationStatus? recommendationStatus, RecommendationCompletionType? completionType, RecommendationDismissReason? recommendationDismissReason, DateTimeOffset? postponedUntilOn, DateTimeOffset? lastRefreshedOn, DateTimeOffset? lastUpdatedOn, DateTimeOffset? createdOn, IDictionary<string, BinaryData> metadata, string recommendationTypeId, RecommendationRisk? risk, RecommendationShortDescription shortDescription, string suppressionId, IDictionary<string, string> extendedProperties, RecommendationResourceMetadata resourceMetadata, string description, string label, string learnMoreLink, string potentialBenefits, IList<IDictionary<string, BinaryData>> actions, IDictionary<string, BinaryData> remediation, IDictionary<string, BinaryData> exposedMetadataProperties, TrackedRecommendationProperties trackedProperties, RecommendationReview review, RecommendationResourceWorkload resourceWorkload, string sourceSystem, string notes, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AdvisorRecommendationProperties(RecommendationCategory? category, RecommendationControlType? control, RecommendationBusinessImpact? impact, string impactedField, string impactedValue, string criticalityScore, string criticality, DateTimeOffset? scoreChangedOn, ResourceIdentifier serviceGroupId, ResourceRecommendationSavings savings, RecommendationStatus? recommendationStatus, RecommendationCompletionType? completionType, RecommendationDismissReason? recommendationDismissReason, DateTimeOffset? postponedUntilOn, DateTimeOffset? lastRefreshedOn, DateTimeOffset? lastUpdatedOn, DateTimeOffset? createdOn, IDictionary<string, BinaryData> metadata, string recommendationTypeId, RecommendationRisk? risk, RecommendationShortDescription shortDescription, string suppressionId, IDictionary<string, string> extendedProperties, RecommendationResourceMetadata resourceMetadata, string description, string label, string learnMoreLink, string potentialBenefits, IList<IDictionary<string, BinaryData>> actions, IDictionary<string, BinaryData> remediation, IDictionary<string, BinaryData> exposedMetadataProperties, TrackedRecommendationProperties trackedProperties, RecommendationReview review, RecommendationResourceWorkload resourceWorkload, string sourceSystem, string notes, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Category = category;
             Control = control;
@@ -132,7 +133,7 @@ namespace Azure.ResourceManager.Advisor.Models
         public DateTimeOffset? ScoreChangedOn { get; }
 
         /// <summary> The service group ID associated with the recommendation. </summary>
-        public string ServiceGroupId { get; }
+        public ResourceIdentifier ServiceGroupId { get; }
 
         /// <summary> The estimated savings associated with the recommendation. </summary>
         public ResourceRecommendationSavings Savings { get; }

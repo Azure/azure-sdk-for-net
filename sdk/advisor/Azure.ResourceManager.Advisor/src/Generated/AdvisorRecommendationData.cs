@@ -113,7 +113,7 @@ namespace Azure.ResourceManager.Advisor
         }
 
         /// <summary> The service group ID associated with the recommendation. </summary>
-        public string ServiceGroupId
+        public ResourceIdentifier ServiceGroupId
         {
             get
             {
