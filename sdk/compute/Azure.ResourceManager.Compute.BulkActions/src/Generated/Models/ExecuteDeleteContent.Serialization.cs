@@ -14,7 +14,7 @@ using Azure.ResourceManager.Compute.BulkActions;
 
 namespace Azure.ResourceManager.Compute.BulkActions.Models
 {
-    /// <summary> The ExecuteDeleteRequest for delete VM operation. </summary>
+    /// <summary> The virtual machines and execution settings for a bulk delete action. </summary>
     public partial class ExecuteDeleteContent : IJsonModel<ExecuteDeleteContent>
     {
         /// <summary> Initializes a new instance of <see cref="ExecuteDeleteContent"/> for deserialization. </summary>
@@ -92,16 +92,8 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             }
             writer.WritePropertyName("executionParameters"u8);
             writer.WriteObjectValue(ExecutionParameters, options);
-            if (Optional.IsDefined(Resources))
-            {
-                writer.WritePropertyName("resources"u8);
-                writer.WriteObjectValue(Resources, options);
-            }
-            if (Optional.IsDefined(ResourcesWithContext))
-            {
-                writer.WritePropertyName("resourcesWithContext"u8);
-                writer.WriteObjectValue(ResourcesWithContext, options);
-            }
+            writer.WritePropertyName("resources"u8);
+            writer.WriteObjectValue(Resources, options);
             if (Optional.IsDefined(IsForceDeletion))
             {
                 writer.WritePropertyName("forceDeletion"u8);
@@ -151,7 +143,6 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
             }
             BulkActionExecutionParameterDetail executionParameters = default;
             UserRequestResources resources = default;
-            ResourcesWithContext resourcesWithContext = default;
             bool? isForceDeletion = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -163,20 +154,7 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 }
                 if (prop.NameEquals("resources"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
                     resources = UserRequestResources.DeserializeUserRequestResources(prop.Value, options);
-                    continue;
-                }
-                if (prop.NameEquals("resourcesWithContext"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    resourcesWithContext = ResourcesWithContext.DeserializeResourcesWithContext(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("forceDeletion"u8))
@@ -190,10 +168,10 @@ namespace Azure.ResourceManager.Compute.BulkActions.Models
                 }
                 if (options.Format != "W")
                 {
-                    additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
+                    additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ExecuteDeleteContent(executionParameters, resources, resourcesWithContext, isForceDeletion, additionalBinaryDataProperties);
+            return new ExecuteDeleteContent(executionParameters, resources, isForceDeletion, additionalBinaryDataProperties);
         }
     }
 }

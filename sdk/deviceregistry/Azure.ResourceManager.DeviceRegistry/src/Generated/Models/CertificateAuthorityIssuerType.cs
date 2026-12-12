@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
 
         /// <summary> Converts a string to a <see cref="CertificateAuthorityIssuerType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator CertificateAuthorityIssuerType?(string value) => value == null ? null : new CertificateAuthorityIssuerType(value);
+        public static implicit operator CertificateAuthorityIssuerType?(string value) => value == null ? (CertificateAuthorityIssuerType?)null : new CertificateAuthorityIssuerType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -25,11 +25,15 @@ namespace Azure.ResourceManager.AppNetwork.Models
         /// <summary> Initializes a new instance of <see cref="AppLinkConnectivityProfile"/>. </summary>
         /// <param name="eastWestGateway"> East-West gateway profile. </param>
         /// <param name="privateConnect"> Private connect profile. </param>
+        /// <param name="network"> The network name for an Azure Kubernetes Application Network member. </param>
+        /// <param name="controlPlaneFqdn"> Fully qualified hostname of the member's managed control plane. Available after its DNS record is assigned; doesn't include a scheme, port, or path. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AppLinkConnectivityProfile(EastWestGatewayProfile eastWestGateway, PrivateConnectProfile privateConnect, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AppLinkConnectivityProfile(EastWestGatewayProfile eastWestGateway, PrivateConnectProfile privateConnect, string network, string controlPlaneFqdn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             EastWestGateway = eastWestGateway;
             PrivateConnect = privateConnect;
+            Network = network;
+            ControlPlaneFqdn = controlPlaneFqdn;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -39,12 +43,18 @@ namespace Azure.ResourceManager.AppNetwork.Models
         /// <summary> Private connect profile. </summary>
         internal PrivateConnectProfile PrivateConnect { get; set; }
 
+        /// <summary> The network name for an Azure Kubernetes Application Network member. </summary>
+        public string Network { get; set; }
+
+        /// <summary> Fully qualified hostname of the member's managed control plane. Available after its DNS record is assigned; doesn't include a scheme, port, or path. </summary>
+        public string ControlPlaneFqdn { get; }
+
         /// <summary> East-West gateway visibility. </summary>
         public AppLinkEastWestGatewayVisibility? EastWestGatewayVisibility
         {
             get
             {
-                return EastWestGateway is null ? default : EastWestGateway.Visibility;
+                return EastWestGateway is null ? (AppLinkEastWestGatewayVisibility?)default : EastWestGateway.Visibility;
             }
             set
             {

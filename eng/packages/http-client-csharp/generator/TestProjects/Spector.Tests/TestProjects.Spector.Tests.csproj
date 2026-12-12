@@ -16,6 +16,8 @@
   <ItemGroup>
     <ProjectReference Include="..\..\Azure.Generator\test\common\Azure.Generator.Tests.Common.csproj" />
     <ProjectReference Include="..\Spector\http\azure\client-generator-core\access\src\_Specs_.Azure.ClientGenerator.Core.Access.csproj" />
+    <ProjectReference Include="..\Spector\http\azure\client-generator-core\alternate-type\src\_Specs_.Azure.ClientGenerator.Core.AlternateType.csproj" />
+    <ProjectReference Include="..\Spector\http\azure\client-generator-core\api-version\client-api-versions\src\Azure.ClientGenerator.Core.ApiVersion.ClientApiVersions.csproj" />
     <ProjectReference Include="..\Spector\http\azure\client-generator-core\api-version\header\src\_Specs_.Azure.ClientGenerator.Core.ApiVersion.Header.csproj" />
     <ProjectReference Include="..\Spector\http\azure\client-generator-core\api-version\path\src\_Specs_.Azure.ClientGenerator.Core.ApiVersion.Path.csproj" />
     <ProjectReference Include="..\Spector\http\azure\client-generator-core\api-version\query\src\_Specs_.Azure.ClientGenerator.Core.ApiVersion.Query.csproj" />
@@ -27,12 +29,14 @@
     <ProjectReference Include="..\Spector\http\azure\client-generator-core\exact-name\src\_Specs_.Azure.ClientGenerator.Core.ExactName.csproj" />
     <ProjectReference Include="..\Spector\http\azure\client-generator-core\next-link-verb\src\_Specs_.Azure.ClientGenerator.Core.NextLinkVerb.csproj" />
     <ProjectReference Include="..\Spector\http\azure\client-generator-core\response-as-bool\src\_Specs_.Azure.ClientGenerator.Core.ResponseAsBool.csproj" />
+    <ProjectReference Include="..\Spector\http\azure\client-generator-core\response-replacement\src\_Specs_.Azure.ClientGenerator.Core.ResponseReplacement.csproj" />
     <ProjectReference Include="..\Spector\http\azure\client-generator-core\usage\src\_Specs_.Azure.ClientGenerator.Core.Usage.csproj" />
     <ProjectReference Include="..\Spector\http\azure\client-generator-core\client-location\move-method-parameter-to-client\src\Specs.Azure.Tcgc.ClientLo.Param.csproj" />
     <ProjectReference Include="..\Spector\http\azure\client-generator-core\client-location\move-to-existing-sub-client\src\Specs.Azure.Tcgc.ClientLo.Sub.csproj" />
     <ProjectReference Include="..\Spector\http\azure\client-generator-core\client-location\move-to-new-sub-client\src\Specs.Azure.Tcgc.ClientLo.NewSub.csproj" />
     <ProjectReference Include="..\Spector\http\azure\client-generator-core\client-location\move-to-root-client\src\Specs.Azure.Tcgc.ClientLo.Root.csproj" />
     <ProjectReference Include="..\Spector\http\azure\client-generator-core\hierarchy-building\src\_Specs_.Azure.ClientGenerator.Core.HierarchyBuilding.csproj" />
+    <ProjectReference Include="..\Spector\http\azure\client-generator-core\lro\result\src\_Specs_.Azure.ClientGenerator.Core.Lro.Result.csproj" />
     <ProjectReference Include="..\Spector\http\azure\client-generator-core\override\src\_Specs_.Azure.ClientGenerator.Core.Override.csproj" />
     <ProjectReference Include="..\Spector\http\azure\special-headers\client-request-id\src\Azure.SpecialHeaders.XmsClientRequestId.csproj" />
     <ProjectReference Include="..\Spector\http\azure\special-headers\conditional-request\src\Azure.SpecialHeaders.ConditionalRequest.csproj" />
@@ -64,6 +68,7 @@
     <ProjectReference Include="..\Spector\http\client\structure\two-operation-group\src\Client.Structure.Service.TwoOperationGroup.csproj" Aliases="ClientStructureTwoOperationGroup" />
     <ProjectReference Include="..\Spector\http\documentation\src\Documentation.csproj" />
     <ProjectReference Include="..\Spector\http\encode\array\src\Encode.Array.csproj" />
+    <ProjectReference Include="..\Spector\http\encode\boolean\src\Encode.Boolean.csproj" />
     <ProjectReference Include="..\Spector\http\encode\bytes\src\Encode.Bytes.csproj" />
     <ProjectReference Include="..\Spector\http\encode\datetime\src\Encode.Datetime.csproj" />
     <ProjectReference Include="..\Spector\http\encode\duration\src\Encode.Duration.csproj" />
@@ -84,6 +89,8 @@
     <ProjectReference Include="..\Spector\http\payload\xml\src\Payload.Xml.csproj" />
     <ProjectReference Include="..\Spector\http\resiliency\srv-driven\v1\src\Resiliency.SrvDriven.V1.csproj" Aliases="SrvDrivenV1" />
     <ProjectReference Include="..\Spector\http\resiliency\srv-driven\v2\src\Resiliency.SrvDriven.V2.csproj" Aliases="SrvDrivenV2" />
+    <ProjectReference Include="..\Spector\http\response\body-or-no-content\src\Response.BodyOrNoContent.csproj" Aliases="ResponseBodyOrNoContent" />
+    <ProjectReference Include="..\Spector\http\response\status-code-range\src\Response.StatusCodeRange.csproj" Aliases="ResponseStatusCodeRange" />
     <ProjectReference Include="..\Spector\http\routes\src\Routes.csproj" />
     <ProjectReference Include="..\Spector\http\serialization\encoded-name\json\src\Serialization.EncodedName.Json.csproj" />
     <ProjectReference Include="..\Spector\http\server\endpoint\not-defined\src\Server.Endpoint.NotDefined.csproj" />
@@ -113,6 +120,7 @@
     <ProjectReference Include="..\Spector\http\type\property\value-types\src\Type.Property.ValueTypes.csproj" />
     <ProjectReference Include="..\Spector\http\type\scalar\src\Type.Scalar.csproj" />
     <ProjectReference Include="..\Spector\http\type\union\src\Type.Union.csproj" />
+    <ProjectReference Include="..\Spector\http\type\union\discriminated\extends\src\Type.Union.Discriminated.Extends.csproj" />
     <ProjectReference Include="..\Spector\http\versioning\added\v1\src\Versioning.Added.V1.csproj" Aliases="VersioningAddedV1" />
     <ProjectReference Include="..\Spector\http\versioning\added\v2\src\Versioning.Added.V2.csproj" Aliases="VersioningAddedV2" />
     <ProjectReference Include="..\Spector\http\versioning\madeOptional\v1\src\Versioning.MadeOptional.V1.csproj" Aliases="MadeOptionalV1" />

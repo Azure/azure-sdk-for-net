@@ -167,10 +167,10 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
                 }
                 if (options.Format != "W")
                 {
-                    additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
+                    additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new CertificatePolicyListResult(value, nextLink, additionalBinaryDataProperties);
+            return new CertificatePolicyListResult(value ?? new ChangeTrackingList<CertificatePolicyData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

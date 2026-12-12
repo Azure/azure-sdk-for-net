@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
 
         /// <summary> Converts a string to a <see cref="CertificateAuthorityKeyType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator CertificateAuthorityKeyType?(string value) => value == null ? null : new CertificateAuthorityKeyType(value);
+        public static implicit operator CertificateAuthorityKeyType?(string value) => value == null ? (CertificateAuthorityKeyType?)null : new CertificateAuthorityKeyType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

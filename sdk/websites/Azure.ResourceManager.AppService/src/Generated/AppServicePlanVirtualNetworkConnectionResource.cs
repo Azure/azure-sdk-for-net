@@ -432,7 +432,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new MicrosoftWebVnetRoutesGetRouteForVnetAsyncCollectionResultOfT(
+            return new VnetRoutes.GetRouteForVnetAsyncCollectionResultOfT(
                 _vnetRoutesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -477,7 +477,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new MicrosoftWebVnetRoutesGetRouteForVnetCollectionResultOfT(
+            return new VnetRoutes.GetRouteForVnetCollectionResultOfT(
                 _vnetRoutesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -517,7 +517,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new MicrosoftWebVnetRoutesListRoutesForVnetAsyncCollectionResultOfT(
+            return new VnetRoutes.GetRoutesForVnetAsyncCollectionResultOfT(
                 _vnetRoutesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -556,7 +556,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new MicrosoftWebVnetRoutesListRoutesForVnetCollectionResultOfT(
+            return new VnetRoutes.GetRoutesForVnetCollectionResultOfT(
                 _vnetRoutesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

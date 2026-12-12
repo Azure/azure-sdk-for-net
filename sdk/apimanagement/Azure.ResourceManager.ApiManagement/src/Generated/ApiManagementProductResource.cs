@@ -552,7 +552,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new ProductSubscriptionsGetAllProductSubscriptionDataAsyncCollectionResultOfT(
+            return new ProductSubscriptions.GetAllProductSubscriptionDataAsyncCollectionResultOfT(
                 _productSubscriptionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -597,7 +597,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new ProductSubscriptionsGetAllProductSubscriptionDataCollectionResultOfT(
+            return new ProductSubscriptions.GetAllProductSubscriptionDataCollectionResultOfT(
                 _productSubscriptionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -642,7 +642,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new ProductApiGetProductApisRawAsyncCollectionResultOfT(
+            return new ProductApi.GetProductApisRawAsyncCollectionResultOfT(
                 _productApiRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -687,7 +687,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new ProductApiGetProductApisRawCollectionResultOfT(
+            return new ProductApi.GetProductApisRawCollectionResultOfT(
                 _productApiRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1232,7 +1232,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new ProductGroupGetProductGroupsRawAsyncCollectionResultOfT(
+            return new ProductGroup.GetProductGroupsRawAsyncCollectionResultOfT(
                 _productGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1277,7 +1277,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new ProductGroupGetProductGroupsRawCollectionResultOfT(
+            return new ProductGroup.GetProductGroupsRawCollectionResultOfT(
                 _productGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

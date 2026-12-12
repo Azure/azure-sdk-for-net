@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
 
         /// <summary> Converts a string to a <see cref="OutboundIdentityType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator OutboundIdentityType?(string value) => value == null ? null : new OutboundIdentityType(value);
+        public static implicit operator OutboundIdentityType?(string value) => value == null ? (OutboundIdentityType?)null : new OutboundIdentityType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

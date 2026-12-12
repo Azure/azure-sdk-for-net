@@ -48,7 +48,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         {
             get
             {
-                return Certificate is null ? default : Certificate.ValidityPeriodInDays;
+                return Certificate is null ? (int?)default : Certificate.ValidityPeriodInDays;
             }
             set
             {

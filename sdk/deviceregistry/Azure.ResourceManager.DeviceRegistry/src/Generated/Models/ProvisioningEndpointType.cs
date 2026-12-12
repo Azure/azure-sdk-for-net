@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
 
         /// <summary> Converts a string to a <see cref="ProvisioningEndpointType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ProvisioningEndpointType?(string value) => value == null ? null : new ProvisioningEndpointType(value);
+        public static implicit operator ProvisioningEndpointType?(string value) => value == null ? (ProvisioningEndpointType?)null : new ProvisioningEndpointType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

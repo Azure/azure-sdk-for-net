@@ -23,7 +23,6 @@ namespace Azure.ResourceManager.Kubernetes
     [ModelReaderWriterBuildable(typeof(ConnectedClusterArcAgentProfile))]
     [ModelReaderWriterBuildable(typeof(ConnectedClusterArcAgentryConfiguration))]
     [ModelReaderWriterBuildable(typeof(ConnectedClusterData))]
-    [ModelReaderWriterBuildable(typeof(ConnectedClusterList))]
     [ModelReaderWriterBuildable(typeof(ConnectedClusterOidcIssuerProfile))]
     [ModelReaderWriterBuildable(typeof(ConnectedClusterPatch))]
     [ModelReaderWriterBuildable(typeof(ConnectedClusterPatchProperties))]

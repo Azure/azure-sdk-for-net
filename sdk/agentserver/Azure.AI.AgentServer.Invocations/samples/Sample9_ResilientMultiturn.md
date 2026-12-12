@@ -4,7 +4,9 @@ This sample demonstrates a **multi-turn conversational agent** backed by a durab
 
 ## Key concepts
 
-- **Multi-turn task**: `AddMultiTurnTask` with `steerable: true` — accepts a new input while a turn is still running.
+- **Multi-turn task**: `AddResilientMultiTurnTask` with `steerable: true` — accepts a new input while a turn is still running.
+- **Explicit opt-in**: call `SetResilientTasksEnabled()` on the host or service collection before
+  startup. Registering the multi-turn task alone does not initialize task storage or recovery.
 - **Session convergence**: the same `TaskId` is reused for every turn, so the chain accumulates context.
 - **DeleteAsync**: explicitly ends the chain when the conversation is over.
 - **No streaming required**: the response is a simple JSON reply (though you could combine this with SSE).
@@ -12,7 +14,7 @@ This sample demonstrates a **multi-turn conversational agent** backed by a durab
 ## Prerequisites
 
 ```dotnetcli
-dotnet add package Azure.AI.AgentServer.Invocations --prerelease
+dotnet add package Azure.AI.AgentServer.Invocations
 ```
 
 ## The durable, steerable producer task
@@ -20,6 +22,12 @@ dotnet add package Azure.AI.AgentServer.Invocations --prerelease
 Each turn runs this producer. It persists the turn count in durable `Metadata` and, while
 running, observes `ctx.PendingInputCount` so a newly-arrived (steering) message can wrap up
 the in-flight turn early:
+
+`FoundryStateStore` is experimental and may change or be removed. Its `AAAS004` diagnostic is a compile-time error unless suppressed:
+
+```C#
+#pragma warning disable AAAS004
+```
 
 ```C# Snippet:ResilientMultiturn_ProducerTask
 /// <summary>
@@ -229,16 +237,16 @@ public class ResilientMultiturnHandler : InvocationHandler
             context.InvocationId,
             context.PlatformContext.CallId);
 
-        var invoker = request.HttpContext.RequestServices
-            .GetRequiredService<ITaskInvoker>();
+        var conversation = request.HttpContext.RequestServices
+            .GetResilientTask<ConversationInput, ConversationOutput>("conversation");
 
         // Use the session id as the durable TaskId for multi-turn convergence.
         string taskId = context.SessionId;
 
         // StartAsync with the same TaskId reuses the chain (new turn). While a
         // turn is running, this input is queued as steering (run.IsQueued == true).
-        var run = await invoker.StartAsync<ConversationInput, ConversationOutput>(
-            "conversation", input,
+        var run = await conversation.StartAsync(
+            input,
             new RunOptions { TaskId = taskId },
             cancellationToken);
 
@@ -280,10 +288,10 @@ public record ConversationMessage(string Role, string Content);
 /// <summary>
 /// Demonstrates ending a multi-turn chain with DeleteAsync.
 /// </summary>
-public static async Task EndConversation(IMultiTurnTask multiTurn, string taskId)
+public static async Task EndConversation(TaskDefinition<ConversationInput, ConversationOutput> conversation, string taskId)
 {
     // End the multi-turn chain — cancels any in-flight turn and cleans up.
-    await multiTurn.DeleteAsync(taskId);
+    await conversation.DeleteAsync(taskId);
 }
 ```
 

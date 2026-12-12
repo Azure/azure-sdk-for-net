@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.RecoveryServicesDataReplication
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DataReplicationRecoveryPointData, DataReplicationRecoveryPointResource>(new RecoveryPointGetAllAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DataReplicationRecoveryPointData, DataReplicationRecoveryPointResource>(new RecoveryPoint.GetAllAsyncCollectionResultOfT(
                 _recoveryPointRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -212,7 +212,7 @@ namespace Azure.ResourceManager.RecoveryServicesDataReplication
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DataReplicationRecoveryPointData, DataReplicationRecoveryPointResource>(new RecoveryPointGetAllCollectionResultOfT(
+            return new PageableWrapper<DataReplicationRecoveryPointData, DataReplicationRecoveryPointResource>(new RecoveryPoint.GetAllCollectionResultOfT(
                 _recoveryPointRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

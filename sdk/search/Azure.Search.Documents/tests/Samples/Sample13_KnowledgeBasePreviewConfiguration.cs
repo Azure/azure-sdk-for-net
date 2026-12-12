@@ -7,6 +7,8 @@ using System.Threading;
 using System.Threading.Tasks;
 using Azure.Core.TestFramework;
 #region Snippet:Azure_Search_Tests_Samples_Sample13_KBPreviewConfig_Namespaces
+using Azure.Identity;
+using Azure.Core;
 using Azure.Search.Documents.Indexes;
 using Azure.Search.Documents.Indexes.Models;
 using Azure.Search.Documents.KnowledgeBases;
@@ -16,7 +18,7 @@ using NUnit.Framework;
 
 namespace Azure.Search.Documents.Tests.Samples
 {
-    [ServiceVersion(Min = SearchClientOptions.ServiceVersion.V2026_08_01_Preview)]
+    [ServiceVersion(Min = SearchClientOptions.ServiceVersion.V2026_11_01_Preview)]
     public partial class KnowledgeBasePreviewConfiguration : SearchTestBase
     {
         public KnowledgeBasePreviewConfiguration(bool async, SearchClientOptions.ServiceVersion serviceVersion)
@@ -25,16 +27,13 @@ namespace Azure.Search.Documents.Tests.Samples
         }
 
         [Test]
-        [PlaybackOnly("Running it in the playback mode, eliminating the need for pipelines to create OpenAI resources.")]
         public async Task CreateKnowledgeBaseWithPreviewConfiguration()
         {
             await using SearchResources resources = await SearchResources.CreateWithHotelsIndexAsync(this);
 
             Environment.SetEnvironmentVariable("SEARCH_ENDPOINT", resources.Endpoint.ToString());
-            Environment.SetEnvironmentVariable("SEARCH_API_KEY", resources.PrimaryApiKey);
             Environment.SetEnvironmentVariable("SEARCH_INDEX", resources.IndexName);
             Environment.SetEnvironmentVariable("OPENAI_ENDPOINT", TestEnvironment.OpenAIEndpoint);
-            Environment.SetEnvironmentVariable("OPENAI_KEY", TestEnvironment.OpenAIKey);
 
             string testSourceName = Recording.Random.GetName();
             string testBaseName = Recording.Random.GetName();
@@ -44,8 +43,10 @@ namespace Azure.Search.Documents.Tests.Samples
             {
                 #region Snippet:Azure_Search_Tests_Samples_Sample13_KBPreviewConfig_Create
                 Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
-                AzureKeyCredential credential = new AzureKeyCredential(
-                    Environment.GetEnvironmentVariable("SEARCH_API_KEY"));
+                TokenCredential credential = new DefaultAzureCredential();
+#if !SNIPPET
+                credential = TestEnvironment.Credential;
+#endif
                 string indexName = Environment.GetEnvironmentVariable("SEARCH_INDEX");
 
                 SearchIndexClient indexClient = new SearchIndexClient(endpoint, credential);
@@ -105,25 +106,16 @@ namespace Azure.Search.Documents.Tests.Samples
                     }
                 };
 
-                // Add an Azure OpenAI model using a GPT-5.4 deployment
+                // The deployment must exist and allow the Search service's managed identity.
                 string openAIEndpoint = Environment.GetEnvironmentVariable("OPENAI_ENDPOINT");
-                string openAIKey = Environment.GetEnvironmentVariable("OPENAI_KEY");
-#if !SNIPPET
-                if (!string.IsNullOrEmpty(openAIEndpoint))
-                {
-#endif
-                    knowledgeBase.Models.Add(
-                        new KnowledgeBaseAzureOpenAIModel(
-                            new AzureOpenAIVectorizerParameters
-                            {
-                                ResourceUri = new Uri(openAIEndpoint),
-                                ApiKey = openAIKey,
-                                DeploymentName = "gpt-5.4-mini",
-                                ModelName = AzureOpenAIModelName.Gpt54Mini
-                            }));
-#if !SNIPPET
-                }
-#endif
+                knowledgeBase.Models.Add(
+                    new KnowledgeBaseAzureOpenAIModel(
+                        new AzureOpenAIVectorizerParameters
+                        {
+                            ResourceUri = new Uri(openAIEndpoint),
+                            DeploymentName = "gpt-5.4-mini",
+                            ModelName = AzureOpenAIModelName.Gpt54Mini
+                        }));
 
                 KnowledgeBase createdBase = await indexClient.CreateKnowledgeBaseAsync(knowledgeBase);
                 Console.WriteLine($"Created knowledge base '{createdBase.Name}'");
@@ -137,6 +129,11 @@ namespace Azure.Search.Documents.Tests.Samples
 
                 Assert.AreEqual(testBaseName, createdBase.Name);
                 Assert.IsNotNull(createdBase.CorsOptions);
+                Assert.AreEqual(knowledgeSourceName, createdBase.KnowledgeSources[0].Name);
+                Assert.AreEqual(1, createdBase.Models.Count);
+                Assert.AreEqual(knowledgeBase.RetrievalInstructions, createdBase.RetrievalInstructions);
+                Assert.AreEqual(knowledgeBase.AnswerInstructions, createdBase.AnswerInstructions);
+                Assert.AreEqual(KnowledgeRetrievalOutputMode.AnswerSynthesis, createdBase.OutputMode);
                 Assert.IsInstanceOf<KnowledgeRetrievalAutoReasoningEffort>(createdBase.RetrievalReasoningEffort);
                 Assert.AreEqual(5, createdBase.RetrieveDefaults.MaxOutputDocuments);
                 Assert.AreEqual(5000, createdBase.RetrieveDefaults.MaxOutputSizeInTokens);
@@ -156,19 +153,19 @@ namespace Azure.Search.Documents.Tests.Samples
         }
 
         [Test]
-        [PlaybackOnly("Running it in the playback mode, eliminating the need for pipelines to create OpenAI resources.")]
         public async Task UpdateKnowledgeBasePreviewConfiguration()
         {
             await using SearchResources resources = await SearchResources.CreateWithKnowledgeBaseAsync(this);
 
             Environment.SetEnvironmentVariable("SEARCH_ENDPOINT", resources.Endpoint.ToString());
-            Environment.SetEnvironmentVariable("SEARCH_API_KEY", resources.PrimaryApiKey);
             Environment.SetEnvironmentVariable("KNOWLEDGE_BASE_NAME", resources.KnowledgeBaseName);
 
             #region Snippet:Azure_Search_Tests_Samples_Sample13_KBPreviewConfig_Update
             Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
-            AzureKeyCredential credential = new AzureKeyCredential(
-                Environment.GetEnvironmentVariable("SEARCH_API_KEY"));
+            TokenCredential credential = new DefaultAzureCredential();
+#if !SNIPPET
+            credential = TestEnvironment.Credential;
+#endif
             string knowledgeBaseName = Environment.GetEnvironmentVariable("KNOWLEDGE_BASE_NAME");
 
             SearchIndexClient indexClient = new SearchIndexClient(endpoint, credential);
@@ -179,11 +176,11 @@ namespace Azure.Search.Documents.Tests.Samples
             // Get the existing knowledge base
             KnowledgeBase knowledgeBase = await indexClient.GetKnowledgeBaseAsync(knowledgeBaseName);
 
-            // Update preview configuration: add CORS options and change output mode
-            knowledgeBase.CorsOptions = new CorsOptions(new[] { "*" })
+            knowledgeBase.CorsOptions = new CorsOptions(new[] { "https://myapp.example.com" })
             {
                 MaxAgeInSeconds = 600
             };
+            // Update the default retrieval mode and query-planning instructions.
             knowledgeBase.OutputMode = KnowledgeRetrievalOutputMode.ExtractiveData;
             knowledgeBase.RetrievalInstructions = "Return raw data without summarization.";
 
@@ -193,22 +190,24 @@ namespace Azure.Search.Documents.Tests.Samples
             #endregion Snippet:Azure_Search_Tests_Samples_Sample13_KBPreviewConfig_Update
 
             Assert.AreEqual(KnowledgeRetrievalOutputMode.ExtractiveData, updatedBase.OutputMode);
+            Assert.AreEqual(knowledgeBase.RetrievalInstructions, updatedBase.RetrievalInstructions);
+            Assert.AreEqual(resources.KnowledgeBaseName, updatedBase.Name);
         }
 
         [Test]
-        [PlaybackOnly("Running it in the playback mode, eliminating the need for pipelines to create OpenAI resources.")]
         public async Task RequestConfigurationOverridesKnowledgeBaseDefaults()
         {
             await using SearchResources resources = await SearchResources.CreateWithKnowledgeBaseAsync(this);
 
             Environment.SetEnvironmentVariable("SEARCH_ENDPOINT", resources.Endpoint.ToString());
-            Environment.SetEnvironmentVariable("SEARCH_API_KEY", resources.PrimaryApiKey);
             Environment.SetEnvironmentVariable("KNOWLEDGE_BASE_NAME", resources.KnowledgeBaseName);
 
             #region Snippet:Azure_Search_Tests_Samples_Sample13_KBPreviewConfig_RequestOverride
             Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
-            AzureKeyCredential credential = new AzureKeyCredential(
-                Environment.GetEnvironmentVariable("SEARCH_API_KEY"));
+            TokenCredential credential = new DefaultAzureCredential();
+#if !SNIPPET
+            credential = TestEnvironment.Credential;
+#endif
             string knowledgeBaseName = Environment.GetEnvironmentVariable("KNOWLEDGE_BASE_NAME");
 
             SearchIndexClient indexClient = new SearchIndexClient(endpoint, credential);

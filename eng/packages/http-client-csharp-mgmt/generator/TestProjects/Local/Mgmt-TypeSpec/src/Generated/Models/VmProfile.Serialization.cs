@@ -7,7 +7,6 @@
 
 using System;
 using System.ClientModel.Primitives;
-using System.Text;
 using System.Text.Json;
 using Azure.Generator.MgmtTypeSpec.Tests;
 
@@ -134,7 +133,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
                     applicationProfile = ApplicationProfile.DeserializeApplicationProfile(prop.Value, prop.Value.GetUtf8Bytes(), options);
                     continue;
                 }
-                patch.Set([.. "$."u8, .. Encoding.UTF8.GetBytes(prop.Name)], prop.Value.GetUtf8Bytes());
+                patch.Set(prop.GetJsonPatchPath(), prop.Value.GetUtf8Bytes());
             }
             return new VmProfile(applicationProfile, patch);
         }
@@ -151,6 +150,10 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
 
             if (local.StartsWith("applicationProfile"u8))
             {
+                if (ApplicationProfile == null)
+                {
+                    return false;
+                }
                 return ApplicationProfile.Patch.TryGetEncodedValue([.. "$"u8, .. local.Slice("applicationProfile"u8.Length)], out value);
             }
             return false;
@@ -168,6 +171,10 @@ namespace Azure.Generator.MgmtTypeSpec.Tests.Models
 
             if (local.StartsWith("applicationProfile"u8))
             {
+                if (ApplicationProfile == null)
+                {
+                    return false;
+                }
                 ApplicationProfile.Patch.Set([.. "$"u8, .. local.Slice("applicationProfile"u8.Length)], value);
                 return true;
             }

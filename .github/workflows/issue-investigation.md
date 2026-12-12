@@ -7,6 +7,11 @@ description: |
 
 imports:
   - shared/copilot-cli-version-probe-guard.md
+  - shared/agent-output-validation.md
+
+engine:
+  id: copilot
+  version: "1.0.80"
 
 on:
   workflow_dispatch:
@@ -68,10 +73,9 @@ safe-outputs:
 
 tools:
   # With github.min-integrity none, strict mode requires bash to be explicit.
-  # These agents use only web-fetch and the github issues toolset, no shell.
+  # This agent uses only the github issues toolset, no shell.
   bash: false
   cli-proxy: false
-  web-fetch:
   github:
     toolsets: [issues]
     min-integrity: none

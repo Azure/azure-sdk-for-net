@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.HealthcareApis
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HealthcareApisPrivateLinkResourceData, HealthcareApisWorkspacePrivateLinkResource>(new HealthcareApisWorkspacePrivateLinkResourcesGetByWorkspaceAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<HealthcareApisPrivateLinkResourceData, HealthcareApisWorkspacePrivateLinkResource>(new HealthcareApisWorkspacePrivateLinkResources.GetByWorkspaceAsyncCollectionResultOfT(
                 _healthcareApisWorkspacePrivateLinkResourcesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.HealthcareApis
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HealthcareApisPrivateLinkResourceData, HealthcareApisWorkspacePrivateLinkResource>(new HealthcareApisWorkspacePrivateLinkResourcesGetByWorkspaceCollectionResultOfT(
+            return new PageableWrapper<HealthcareApisPrivateLinkResourceData, HealthcareApisWorkspacePrivateLinkResource>(new HealthcareApisWorkspacePrivateLinkResources.GetByWorkspaceCollectionResultOfT(
                 _healthcareApisWorkspacePrivateLinkResourcesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

@@ -14,7 +14,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
 {
     /// <summary>
     /// Details of the Certificate Authority resource.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="RootCertificateAuthorityProperties"/> and <see cref="IntermediateCertificateAuthorityProperties"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="IntermediateCertificateAuthorityProperties"/> and <see cref="RootCertificateAuthorityProperties"/>.
     /// </summary>
     [PersistableModelProxy(typeof(UnknownCertificateAuthorityProperties))]
     public abstract partial class CertificateAuthorityProperties : IJsonModel<CertificateAuthorityProperties>
@@ -157,10 +157,10 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
             {
                 switch (discriminator.GetString())
                 {
-                    case "Root":
-                        return RootCertificateAuthorityProperties.DeserializeRootCertificateAuthorityProperties(element, options);
                     case "ICA":
                         return IntermediateCertificateAuthorityProperties.DeserializeIntermediateCertificateAuthorityProperties(element, options);
+                    case "Root":
+                        return RootCertificateAuthorityProperties.DeserializeRootCertificateAuthorityProperties(element, options);
                 }
             }
             return UnknownCertificateAuthorityProperties.DeserializeUnknownCertificateAuthorityProperties(element, options);

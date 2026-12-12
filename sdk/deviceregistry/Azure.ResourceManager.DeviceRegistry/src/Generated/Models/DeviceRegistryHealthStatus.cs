@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
 
         /// <summary> Converts a string to a <see cref="DeviceRegistryHealthStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator DeviceRegistryHealthStatus?(string value) => value == null ? null : new DeviceRegistryHealthStatus(value);
+        public static implicit operator DeviceRegistryHealthStatus?(string value) => value == null ? (DeviceRegistryHealthStatus?)null : new DeviceRegistryHealthStatus(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

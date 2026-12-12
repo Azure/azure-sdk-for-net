@@ -12,7 +12,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
 {
     /// <summary>
     /// Details of the Certificate Authority resource.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="RootCertificateAuthorityProperties"/> and <see cref="IntermediateCertificateAuthorityProperties"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="IntermediateCertificateAuthorityProperties"/> and <see cref="RootCertificateAuthorityProperties"/>.
     /// </summary>
     public abstract partial class CertificateAuthorityProperties
     {

@@ -12,7 +12,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
 {
     /// <summary>
     /// The issuer for an intermediate Certificate Authority.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="MicrosoftCertificateAuthorityIssuer"/> and <see cref="ExternalCertificateAuthorityIssuer"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="ExternalCertificateAuthorityIssuer"/> and <see cref="MicrosoftCertificateAuthorityIssuer"/>.
     /// </summary>
     public abstract partial class CertificateAuthorityIssuer
     {

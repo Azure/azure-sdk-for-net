@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
 
         /// <summary> Converts a string to a <see cref="NamespaceLinkingStateValue"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator NamespaceLinkingStateValue?(string value) => value == null ? null : new NamespaceLinkingStateValue(value);
+        public static implicit operator NamespaceLinkingStateValue?(string value) => value == null ? (NamespaceLinkingStateValue?)null : new NamespaceLinkingStateValue(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
 
         /// <summary> Converts a string to a <see cref="RegistryDeviceEnablementState"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator RegistryDeviceEnablementState?(string value) => value == null ? null : new RegistryDeviceEnablementState(value);
+        public static implicit operator RegistryDeviceEnablementState?(string value) => value == null ? (RegistryDeviceEnablementState?)null : new RegistryDeviceEnablementState(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -14,7 +14,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
 {
     /// <summary>
     /// The issuer for an intermediate Certificate Authority.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="MicrosoftCertificateAuthorityIssuer"/> and <see cref="ExternalCertificateAuthorityIssuer"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="ExternalCertificateAuthorityIssuer"/> and <see cref="MicrosoftCertificateAuthorityIssuer"/>.
     /// </summary>
     [PersistableModelProxy(typeof(UnknownCertificateAuthorityIssuer))]
     public abstract partial class CertificateAuthorityIssuer : IJsonModel<CertificateAuthorityIssuer>
@@ -130,10 +130,10 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
             {
                 switch (discriminator.GetString())
                 {
-                    case "Microsoft":
-                        return MicrosoftCertificateAuthorityIssuer.DeserializeMicrosoftCertificateAuthorityIssuer(element, options);
                     case "External":
                         return ExternalCertificateAuthorityIssuer.DeserializeExternalCertificateAuthorityIssuer(element, options);
+                    case "Microsoft":
+                        return MicrosoftCertificateAuthorityIssuer.DeserializeMicrosoftCertificateAuthorityIssuer(element, options);
                 }
             }
             return UnknownCertificateAuthorityIssuer.DeserializeUnknownCertificateAuthorityIssuer(element, options);

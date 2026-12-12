@@ -711,13 +711,13 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
 
         /// <summary>
         /// The type of the destination.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.DatasetMqttDestination"/>, <see cref="Models.DatasetBrokerStateStoreDestination"/>, and <see cref="Models.DatasetStorageDestination"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.DatasetBrokerStateStoreDestination"/>, <see cref="Models.DatasetMqttDestination"/>, and <see cref="Models.DatasetStorageDestination"/>.
         /// </summary>
         /// <param name="target"> Target destination. </param>
         /// <returns> A new <see cref="Models.DatasetDestination"/> instance for mocking. </returns>
         public static DatasetDestination DatasetDestination(string target = default)
         {
-            return new UnknownDatasetDestination(default, default);
+            return new UnknownDatasetDestination(target is null ? (DatasetDestinationTarget?)default : new DatasetDestinationTarget(target), default);
         }
 
         /// <summary> The type for a MQTT destination. </summary>
@@ -725,7 +725,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         /// <returns> A new <see cref="Models.DatasetMqttDestination"/> instance for mocking. </returns>
         public static DatasetMqttDestination DatasetMqttDestination(MqttDestinationConfiguration configuration = default)
         {
-            return new DatasetMqttDestination(default, default, configuration);
+            return new DatasetMqttDestination(DatasetDestinationTarget.Mqtt, default, configuration);
         }
 
         /// <summary> The configuration for a MQTT destination. </summary>
@@ -744,7 +744,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         /// <returns> A new <see cref="Models.DatasetBrokerStateStoreDestination"/> instance for mocking. </returns>
         public static DatasetBrokerStateStoreDestination DatasetBrokerStateStoreDestination(string key = default)
         {
-            return new DatasetBrokerStateStoreDestination(default, default, key is null ? default : new BrokerStateStoreDestinationConfiguration(key, default));
+            return new DatasetBrokerStateStoreDestination(DatasetDestinationTarget.BrokerStateStore, default, key is null ? default : new BrokerStateStoreDestinationConfiguration(key, default));
         }
 
         /// <param name="path"> The storage destination path. </param>
@@ -752,7 +752,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         /// <returns> A new <see cref="Models.DatasetStorageDestination"/> instance for mocking. </returns>
         public static DatasetStorageDestination DatasetStorageDestination(string path = default)
         {
-            return new DatasetStorageDestination(default, default, path is null ? default : new StorageDestinationConfiguration(path, default));
+            return new DatasetStorageDestination(DatasetDestinationTarget.Storage, default, path is null ? default : new StorageDestinationConfiguration(path, default));
         }
 
         /// <summary>
@@ -763,7 +763,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         /// <returns> A new <see cref="Models.EventDestination"/> instance for mocking. </returns>
         public static EventDestination EventDestination(string target = default)
         {
-            return new UnknownEventDestination(default, default);
+            return new UnknownEventDestination(target is null ? (EventDestinationTarget?)default : new EventDestinationTarget(target), default);
         }
 
         /// <summary> The type for a MQTT destination. </summary>
@@ -771,7 +771,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         /// <returns> A new <see cref="Models.EventMqttDestination"/> instance for mocking. </returns>
         public static EventMqttDestination EventMqttDestination(MqttDestinationConfiguration configuration = default)
         {
-            return new EventMqttDestination(default, default, configuration);
+            return new EventMqttDestination(EventDestinationTarget.Mqtt, default, configuration);
         }
 
         /// <param name="path"> The storage destination path. </param>
@@ -779,7 +779,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         /// <returns> A new <see cref="Models.EventStorageDestination"/> instance for mocking. </returns>
         public static EventStorageDestination EventStorageDestination(string path = default)
         {
-            return new EventStorageDestination(default, default, path is null ? default : new StorageDestinationConfiguration(path, default));
+            return new EventStorageDestination(EventDestinationTarget.Storage, default, path is null ? default : new StorageDestinationConfiguration(path, default));
         }
 
         /// <summary>
@@ -790,7 +790,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         /// <returns> A new <see cref="Models.StreamDestination"/> instance for mocking. </returns>
         public static StreamDestination StreamDestination(string target = default)
         {
-            return new UnknownStreamDestination(default, default);
+            return new UnknownStreamDestination(target is null ? (StreamDestinationTarget?)default : new StreamDestinationTarget(target), default);
         }
 
         /// <summary> The type for a MQTT destination. </summary>
@@ -798,7 +798,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         /// <returns> A new <see cref="Models.StreamMqttDestination"/> instance for mocking. </returns>
         public static StreamMqttDestination StreamMqttDestination(MqttDestinationConfiguration configuration = default)
         {
-            return new StreamMqttDestination(default, default, configuration);
+            return new StreamMqttDestination(StreamDestinationTarget.Mqtt, default, configuration);
         }
 
         /// <param name="path"> The storage destination path. </param>
@@ -806,7 +806,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         /// <returns> A new <see cref="Models.StreamStorageDestination"/> instance for mocking. </returns>
         public static StreamStorageDestination StreamStorageDestination(string path = default)
         {
-            return new StreamStorageDestination(default, default, path is null ? default : new StorageDestinationConfiguration(path, default));
+            return new StreamStorageDestination(StreamDestinationTarget.Storage, default, path is null ? default : new StorageDestinationConfiguration(path, default));
         }
 
         /// <summary> Defines the dataset properties. </summary>
@@ -1984,7 +1984,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
 
         /// <summary>
         /// Details of the Certificate Authority resource.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.RootCertificateAuthorityProperties"/> and <see cref="Models.IntermediateCertificateAuthorityProperties"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.IntermediateCertificateAuthorityProperties"/> and <see cref="Models.RootCertificateAuthorityProperties"/>.
         /// </summary>
         /// <param name="provisioningState"> The status of the last operation. </param>
         /// <param name="uuid"> Globally unique, immutable, non-reusable identifier of the Certificate Authority resource. </param>
@@ -1999,7 +1999,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
             return new UnknownCertificateAuthorityProperties(
                 provisioningState,
                 uuid,
-                default,
+                certificateAuthorityType is null ? default : new CertificateAuthorityType(certificateAuthorityType),
                 keyType,
                 subject,
                 validityNotBefore,
@@ -2020,7 +2020,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
             return new RootCertificateAuthorityProperties(
                 provisioningState,
                 uuid,
-                default,
+                CertificateAuthorityType.Root,
                 keyType,
                 subject,
                 validityNotBefore,
@@ -2042,7 +2042,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
             return new IntermediateCertificateAuthorityProperties(
                 provisioningState,
                 uuid,
-                default,
+                CertificateAuthorityType.ICA,
                 keyType,
                 subject,
                 validityNotBefore,
@@ -2053,13 +2053,13 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
 
         /// <summary>
         /// The issuer for an intermediate Certificate Authority.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.MicrosoftCertificateAuthorityIssuer"/> and <see cref="Models.ExternalCertificateAuthorityIssuer"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.ExternalCertificateAuthorityIssuer"/> and <see cref="Models.MicrosoftCertificateAuthorityIssuer"/>.
         /// </summary>
         /// <param name="issuerType"> The Certificate Authority issuer type. </param>
         /// <returns> A new <see cref="Models.CertificateAuthorityIssuer"/> instance for mocking. </returns>
         public static CertificateAuthorityIssuer CertificateAuthorityIssuer(string issuerType = default)
         {
-            return new UnknownCertificateAuthorityIssuer(default, default);
+            return new UnknownCertificateAuthorityIssuer(issuerType is null ? default : new CertificateAuthorityIssuerType(issuerType), default);
         }
 
         /// <summary> A Microsoft issuer for an intermediate Certificate Authority. </summary>
@@ -2067,7 +2067,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         /// <returns> A new <see cref="Models.MicrosoftCertificateAuthorityIssuer"/> instance for mocking. </returns>
         public static MicrosoftCertificateAuthorityIssuer MicrosoftCertificateAuthorityIssuer(ResourceIdentifier certificateAuthorityResourceId = default)
         {
-            return new MicrosoftCertificateAuthorityIssuer(default, default, certificateAuthorityResourceId);
+            return new MicrosoftCertificateAuthorityIssuer(CertificateAuthorityIssuerType.Microsoft, default, certificateAuthorityResourceId);
         }
 
         /// <summary> An external issuer for an intermediate Certificate Authority. </summary>
@@ -2077,7 +2077,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         /// <returns> A new <see cref="Models.ExternalCertificateAuthorityIssuer"/> instance for mocking. </returns>
         public static ExternalCertificateAuthorityIssuer ExternalCertificateAuthorityIssuer(string certificateSigningRequest = default, string thumbprint = default, CertificateAuthorityStatus? status = default)
         {
-            return new ExternalCertificateAuthorityIssuer(default, default, certificateSigningRequest, thumbprint, status);
+            return new ExternalCertificateAuthorityIssuer(CertificateAuthorityIssuerType.External, default, certificateSigningRequest, thumbprint, status);
         }
 
         /// <summary> Update model for Certificate Authority. </summary>
@@ -2129,7 +2129,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         /// <returns> A new <see cref="Models.CertificatePolicyPatch"/> instance for mocking. </returns>
         public static CertificatePolicyPatch CertificatePolicyPatch(int? certificateValidityPeriodInDays = default)
         {
-            return new CertificatePolicyPatch(certificateValidityPeriodInDays is null ? default : new CertificatePolicyUpdateProperties(new OptionalPropertiesCertificatePolicyConfiguration(certificateValidityPeriodInDays, default), default), default);
+            return new CertificatePolicyPatch(certificateValidityPeriodInDays is null ? default : new CertificatePolicyUpdateProperties(certificateValidityPeriodInDays is null ? default : new OptionalPropertiesCertificatePolicyConfiguration(certificateValidityPeriodInDays, default), default), default);
         }
 
         /// <summary> A Registry Device resource is a tracked resource with a provisioning lifecycle. The different capabilities of the device are defined through child Device Capability resources. </summary>

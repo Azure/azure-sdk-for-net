@@ -295,7 +295,7 @@ namespace Azure.ResourceManager.Subscription
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SubscriptionAliasData, SubscriptionAliasResource>(new SubscriptionAliasResponsesGetAllAsyncCollectionResultOfT(_subscriptionAliasResponsesRestClient, context, "SubscriptionAliasCollection.GetAll"), data => new SubscriptionAliasResource(Client, data));
+            return new AsyncPageableWrapper<SubscriptionAliasData, SubscriptionAliasResource>(new SubscriptionAliasResponses.GetAllAsyncCollectionResultOfT(_subscriptionAliasResponsesRestClient, context, "SubscriptionAliasCollection.GetAll"), data => new SubscriptionAliasResource(Client, data));
         }
 
         /// <summary>
@@ -323,7 +323,7 @@ namespace Azure.ResourceManager.Subscription
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SubscriptionAliasData, SubscriptionAliasResource>(new SubscriptionAliasResponsesGetAllCollectionResultOfT(_subscriptionAliasResponsesRestClient, context, "SubscriptionAliasCollection.GetAll"), data => new SubscriptionAliasResource(Client, data));
+            return new PageableWrapper<SubscriptionAliasData, SubscriptionAliasResource>(new SubscriptionAliasResponses.GetAllCollectionResultOfT(_subscriptionAliasResponsesRestClient, context, "SubscriptionAliasCollection.GetAll"), data => new SubscriptionAliasResource(Client, data));
         }
 
         /// <summary>

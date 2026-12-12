@@ -16,16 +16,13 @@ namespace Azure.ResourceManager.DomainRegistration
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
     [ModelReaderWriterBuildable(typeof(AppServiceDomainData))]
-    [ModelReaderWriterBuildable(typeof(AppServiceDomainListResult))]
     [ModelReaderWriterBuildable(typeof(AppServiceDomainNameIdentifier))]
-    [ModelReaderWriterBuildable(typeof(AppServiceDomainNameIdentifierListResult))]
     [ModelReaderWriterBuildable(typeof(AppServiceDomainPatch))]
     [ModelReaderWriterBuildable(typeof(AppServiceDomainResource))]
     [ModelReaderWriterBuildable(typeof(AppServiceHostName))]
     [ModelReaderWriterBuildable(typeof(DomainAvailabilityCheckResult))]
     [ModelReaderWriterBuildable(typeof(DomainControlCenterSsoRequestInfo))]
     [ModelReaderWriterBuildable(typeof(DomainOwnershipIdentifierData))]
-    [ModelReaderWriterBuildable(typeof(DomainOwnershipIdentifierListResult))]
     [ModelReaderWriterBuildable(typeof(DomainOwnershipIdentifierProperties))]
     [ModelReaderWriterBuildable(typeof(DomainOwnershipIdentifierResource))]
     [ModelReaderWriterBuildable(typeof(DomainPatchResourceProperties))]
@@ -35,11 +32,9 @@ namespace Azure.ResourceManager.DomainRegistration
     [ModelReaderWriterBuildable(typeof(RegistrationAddressInfo))]
     [ModelReaderWriterBuildable(typeof(RegistrationContactInfo))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
-    [ModelReaderWriterBuildable(typeof(TldLegalAgreementCollection))]
     [ModelReaderWriterBuildable(typeof(TopLevelDomainAgreementContent))]
     [ModelReaderWriterBuildable(typeof(TopLevelDomainData))]
     [ModelReaderWriterBuildable(typeof(TopLevelDomainLegalAgreement))]
-    [ModelReaderWriterBuildable(typeof(TopLevelDomainListResult))]
     [ModelReaderWriterBuildable(typeof(TopLevelDomainProperties))]
     [ModelReaderWriterBuildable(typeof(TopLevelDomainResource))]
     public partial class AzureResourceManagerDomainRegistrationContext : ModelReaderWriterContext

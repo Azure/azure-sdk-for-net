@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.DeviceRegistry
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<CertificatePolicyData, CertificatePolicyResource>(new CertificatePoliciesGetByCertificateAuthorityAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<CertificatePolicyData, CertificatePolicyResource>(new CertificatePolicies.GetByCertificateAuthorityAsyncCollectionResultOfT(
                 _certificatePoliciesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -328,7 +328,7 @@ namespace Azure.ResourceManager.DeviceRegistry
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<CertificatePolicyData, CertificatePolicyResource>(new CertificatePoliciesGetByCertificateAuthorityCollectionResultOfT(
+            return new PageableWrapper<CertificatePolicyData, CertificatePolicyResource>(new CertificatePolicies.GetByCertificateAuthorityCollectionResultOfT(
                 _certificatePoliciesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

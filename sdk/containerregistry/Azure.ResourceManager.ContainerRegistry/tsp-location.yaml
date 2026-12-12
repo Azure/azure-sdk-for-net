@@ -1,5 +1,5 @@
 directory: specification/containerregistry/resource-manager/Microsoft.ContainerRegistry/Registry
-commit: 961b0d9656dfdd51f898917ce902e41d4cbf56bf
+commit: 6f9742f691c3b70d2ea0719abd99a2304420dd5c
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 

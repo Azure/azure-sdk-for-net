@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 
 using Azure.Generator.Management;
+using Azure.Generator.Management.Primitives;
 using Azure.Generator.Management.Tests.Common;
 using Azure.Generator.Management.Tests.TestHelpers;
 using Azure.Generator.Management.Visitors;
@@ -24,6 +25,26 @@ namespace Azure.Generator.Mgmt.Tests
 {
     internal class FlattenPropertyVisitorTests
     {
+        [Test]
+        public void GeneratedModelWithIndependentInternalPropertyIsNotSafeFlattened()
+        {
+            var modelType = typeof(Azure.Generator.MgmtTypeSpec.Tests.Models.IndependentInternalPropertyModel);
+            Assert.That(modelType.IsPublic, Is.True);
+            var valueProperty = modelType.GetProperty("Value", BindingFlags.Instance | BindingFlags.Public);
+            Assert.That(valueProperty, Is.Not.Null);
+            Assert.That(valueProperty!.GetMethod!.IsPublic, Is.True);
+            var internalProperty = modelType.GetProperty("InternalState", BindingFlags.Instance | BindingFlags.NonPublic);
+            Assert.That(internalProperty, Is.Not.Null);
+            Assert.That(internalProperty!.GetMethod!.IsAssembly, Is.True);
+            Assert.That(internalProperty.SetMethod!.IsAssembly, Is.True);
+
+            var parentType = typeof(Azure.Generator.MgmtTypeSpec.Tests.MultiFlattenTestData);
+            var wrapperProperty = parentType.GetProperty("IndependentInternal", BindingFlags.Instance | BindingFlags.Public);
+            Assert.That(wrapperProperty, Is.Not.Null, "The wrapper must remain public instead of being safe-flattened.");
+            Assert.That(wrapperProperty!.PropertyType, Is.EqualTo(modelType));
+            Assert.That(parentType.GetProperty("IndependentInternalValue", BindingFlags.Instance | BindingFlags.Public), Is.Null);
+        }
+
         /// <summary>
         /// Verifies that flattening works correctly when the nested properties model
         /// has no public constructor (Output-only usage). Previously this crashed with
@@ -164,6 +185,35 @@ namespace Azure.Generator.Mgmt.Tests
             Assert.That(rendered, Does.Match(@"(?:this\.)?Data is null"));
             Assert.That(rendered, Does.Contain("Data.Errors"));
             Assert.That(rendered, Does.Not.Match(@"\breturn\s+(?:this\.)?Data\.Errors;"));
+        }
+
+        [Test]
+        public void TestFlattenedGetterReturnsNullableDefaultWhenOptionalParentIsMissing()
+        {
+            var countProperty = InputFactory.Property("count", InputPrimitiveType.Int32, isRequired: true, serializedName: "count");
+            var propertiesModel = InputFactory.Model(
+                "TestProperties",
+                usage: InputModelTypeUsage.Output | InputModelTypeUsage.Input | InputModelTypeUsage.Json,
+                properties: [countProperty]);
+            var propertiesProperty = InputFactory.Property("properties", propertiesModel, serializedName: "properties");
+            ApplyFlattenDecorator(propertiesProperty);
+            var parentModel = InputFactory.Model(
+                "TestModel",
+                usage: InputModelTypeUsage.Output | InputModelTypeUsage.Input | InputModelTypeUsage.Json,
+                properties: [propertiesProperty]);
+
+            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [parentModel, propertiesModel]);
+            var model = plugin.Object.TypeFactory.CreateModel(parentModel)!;
+            var visitTypeCore = typeof(LibraryVisitor).GetMethod(
+                "VisitTypeCore",
+                BindingFlags.NonPublic | BindingFlags.Instance)!;
+            foreach (var visitor in ManagementClientGenerator.Instance.Visitors)
+            {
+                visitTypeCore.Invoke(visitor, [model]);
+            }
+
+            var rendered = plugin.Object.GetWriter(model).Write().Content;
+            Assert.That(rendered, Does.Contain("? ((int?)default) : Properties.Count;"));
         }
 
         [Test]
@@ -767,6 +817,117 @@ namespace Azure.Generator.Mgmt.Tests
         }
 
         [Test]
+        public void TestBackwardCompatNewInstanceGuardsOptionalRecursiveNestedModel()
+        {
+            var deploymentModeProperty = InputFactory.Property("deploymentMode", InputPrimitiveType.Int32, isRequired: true, serializedName: "deploymentMode");
+            var deploymentPolicyModel = InputFactory.Model(
+                "TestDeploymentPolicy",
+                usage: InputModelTypeUsage.Output | InputModelTypeUsage.Input | InputModelTypeUsage.Json,
+                properties: [deploymentModeProperty]);
+            var lockLevelProperty = InputFactory.Property("lockLevel", InputPrimitiveType.Int32, isRequired: true, serializedName: "lockLevel");
+            var deploymentPolicyProperty = InputFactory.Property("deploymentPolicy", deploymentPolicyModel, serializedName: "deploymentPolicy");
+            var propertiesModel = InputFactory.Model(
+                "TestProperties",
+                usage: InputModelTypeUsage.Output | InputModelTypeUsage.Input | InputModelTypeUsage.Json,
+                properties: [lockLevelProperty, deploymentPolicyProperty]);
+            var propertiesProperty = InputFactory.Property("properties", propertiesModel, serializedName: "properties");
+            var parentModel = InputFactory.Model(
+                "TestResource",
+                usage: InputModelTypeUsage.Output | InputModelTypeUsage.Input | InputModelTypeUsage.Json,
+                properties: [propertiesProperty]);
+
+            var plugin = ManagementMockHelpers.LoadMockPlugin(
+                inputModels: () => [parentModel, propertiesModel, deploymentPolicyModel]);
+            var parentProvider = plugin.Object.TypeFactory.CreateModel(parentModel)!;
+            _ = plugin.Object.TypeFactory.CreateModel(propertiesModel)!;
+            _ = plugin.Object.TypeFactory.CreateModel(deploymentPolicyModel)!;
+            var modelFactory = plugin.Object.OutputLibrary.TypeProviders.OfType<ModelFactoryProvider>().Single();
+
+            var oldLockLevelParam = new ParameterProvider("lockLevel", $"", typeof(int));
+            var oldDeploymentModeParam = new ParameterProvider("deploymentMode", $"", new CSharpType(typeof(int)).WithNullable(true));
+            var oldSignature = new MethodSignature(
+                "TestResource",
+                null,
+                MethodSignatureModifiers.Public | MethodSignatureModifiers.Static,
+                parentProvider.Type,
+                null,
+                [oldLockLevelParam, oldDeploymentModeParam],
+                Attributes: [new AttributeStatement(typeof(EditorBrowsableAttribute), Snippet.FrameworkEnumValue(EditorBrowsableState.Never))]);
+            var constructorArguments = parentProvider.FullConstructor.Signature.Parameters
+                .Select(parameter => parameter.Name == "properties" ? Default : parameter.DefaultValue ?? Default)
+                .ToArray();
+            modelFactory.Update(methods:
+                [new MethodProvider(oldSignature, Return(New.Instance(parentProvider.Type, constructorArguments)), modelFactory)]);
+
+            ModelFactoryBackwardCompatHelper.FixModelFactoryBackwardCompatOverloads(modelFactory.Methods);
+
+            var rendered = plugin.Object.GetWriter(modelFactory).Write().Content;
+            Assert.That(rendered, Does.Contain("new global::Samples.Models.TestProperties(lockLevel,"));
+            Assert.That(rendered, Does.Contain("(deploymentMode is null) ? default : new global::Samples.Models.TestDeploymentPolicy(deploymentMode.GetValueOrDefault(),"));
+        }
+
+        [Test]
+        public void TestBackwardCompatNewInstanceGuardsRecursiveNestedModelFromUnrelatedParentParameters()
+        {
+            var objectIdProperty = InputFactory.Property("objectId", InputPrimitiveType.String, serializedName: "objectId");
+            var principalTypeProperty = InputFactory.Property("principalType", InputPrimitiveType.Int32, isRequired: true, serializedName: "principalType");
+            var tenantIdProperty = InputFactory.Property("tenantId", InputPrimitiveType.String, serializedName: "tenantId");
+            var externalIdentityModel = InputFactory.Model(
+                "TestExternalIdentity",
+                usage: InputModelTypeUsage.Output | InputModelTypeUsage.Input | InputModelTypeUsage.Json,
+                properties: [objectIdProperty, principalTypeProperty, tenantIdProperty]);
+            var roleTypeProperty = InputFactory.Property("roleType", InputPrimitiveType.String, serializedName: "roleType");
+            var externalIdentityProperty = InputFactory.Property("externalIdentity", externalIdentityModel, serializedName: "externalIdentity");
+            var provisioningStateProperty = InputFactory.Property("provisioningState", InputPrimitiveType.String, serializedName: "provisioningState");
+            var propertiesModel = InputFactory.Model(
+                "TestProperties",
+                usage: InputModelTypeUsage.Output | InputModelTypeUsage.Input | InputModelTypeUsage.Json,
+                properties: [roleTypeProperty, externalIdentityProperty, provisioningStateProperty]);
+            var propertiesProperty = InputFactory.Property("properties", propertiesModel, serializedName: "properties");
+            var parentModel = InputFactory.Model(
+                "TestResource",
+                usage: InputModelTypeUsage.Output | InputModelTypeUsage.Input | InputModelTypeUsage.Json,
+                properties: [propertiesProperty]);
+
+            var plugin = ManagementMockHelpers.LoadMockPlugin(
+                inputModels: () => [parentModel, propertiesModel, externalIdentityModel]);
+            var parentProvider = plugin.Object.TypeFactory.CreateModel(parentModel)!;
+            _ = plugin.Object.TypeFactory.CreateModel(propertiesModel)!;
+            _ = plugin.Object.TypeFactory.CreateModel(externalIdentityModel)!;
+            var modelFactory = plugin.Object.OutputLibrary.TypeProviders.OfType<ModelFactoryProvider>().Single();
+
+            var oldRoleTypeParam = new ParameterProvider("roleType", $"", typeof(string), Default);
+            var oldObjectIdParam = new ParameterProvider("objectId", $"", typeof(string), Default);
+            var oldPrincipalTypeParam = new ParameterProvider("principalType", $"", new CSharpType(typeof(int)).WithNullable(true), Default);
+            var oldTenantIdParam = new ParameterProvider("tenantId", $"", typeof(string), Default);
+            var oldProvisioningStateParam = new ParameterProvider("provisioningState", $"", typeof(string), Default);
+            var oldSignature = new MethodSignature(
+                "TestResource",
+                null,
+                MethodSignatureModifiers.Public | MethodSignatureModifiers.Static,
+                parentProvider.Type,
+                null,
+                [oldRoleTypeParam, oldObjectIdParam, oldPrincipalTypeParam, oldTenantIdParam, oldProvisioningStateParam],
+                Attributes: [new AttributeStatement(typeof(EditorBrowsableAttribute), Snippet.FrameworkEnumValue(EditorBrowsableState.Never))]);
+            var constructorArguments = parentProvider.FullConstructor.Signature.Parameters
+                .Select(parameter => parameter.Name == "properties" ? Default : parameter.DefaultValue ?? Default)
+                .ToArray();
+            modelFactory.Update(methods:
+                [new MethodProvider(oldSignature, Return(New.Instance(parentProvider.Type, constructorArguments)), modelFactory)]);
+
+            ModelFactoryBackwardCompatHelper.FixModelFactoryBackwardCompatOverloads(modelFactory.Methods);
+
+            var rendered = plugin.Object.GetWriter(modelFactory).Write().Content;
+            var parentGuard = rendered[..rendered.IndexOf("? default : new global::Samples.Models.TestProperties", StringComparison.Ordinal)];
+            Assert.That(parentGuard, Does.Contain("roleType is null"));
+            Assert.That(parentGuard, Does.Contain("objectId is null"));
+            Assert.That(parentGuard, Does.Contain("principalType is null"));
+            Assert.That(parentGuard, Does.Contain("tenantId is null"));
+            Assert.That(parentGuard, Does.Contain("provisioningState is null"));
+            Assert.That(rendered, Does.Contain("(((objectId is null) && (principalType is null)) && (tenantId is null)) ? default : new global::Samples.Models.TestExternalIdentity(objectId, principalType.GetValueOrDefault(), tenantId,"));
+        }
+
+        [Test]
         public void TestBackwardCompatNewInstanceSkipsNamedConstructorMismatch()
         {
             var provisioningStateProperty = InputFactory.Property("provisioningState", InputPrimitiveType.String, serializedName: "provisioningState");
@@ -1271,10 +1432,21 @@ namespace Azure.Generator.Mgmt.Tests
             Assert.That(parentProvider.Properties.Any(p => p.Name == "SkuTier"), Is.False);
         }
 
-        [Test]
-        public void TestSafeFlattenCountsIndependentCustomPropertyWithoutWireInfo()
+        [TestCase(MethodSignatureModifiers.Public, false)]
+        [TestCase(MethodSignatureModifiers.Internal, false)]
+        [TestCase(MethodSignatureModifiers.Private, false)]
+        [TestCase(MethodSignatureModifiers.Public, true)]
+        [TestCase(MethodSignatureModifiers.Internal, true)]
+        [TestCase(MethodSignatureModifiers.Private, true)]
+        public void TestSafeFlattenCountsIndependentCustomPropertyWithoutWireInfo(MethodSignatureModifiers modifiers, bool nested)
         {
+            var leafModel = InputFactory.Model("LeafModel", properties:
+                [InputFactory.Property("leaf", InputPrimitiveType.String, isRequired: true, serializedName: "leaf")]);
             var valueProperty = InputFactory.Property("value", InputPrimitiveType.String, isRequired: true, serializedName: "value");
+            if (nested)
+            {
+                valueProperty = InputFactory.Property("value", leafModel, isRequired: true, serializedName: "value");
+            }
             var wrapperModel = InputFactory.Model(
                 "WrapperModel",
                 properties: [valueProperty]);
@@ -1284,7 +1456,7 @@ namespace Azure.Generator.Mgmt.Tests
                 properties: [wrapperProperty]);
 
             var plugin = ManagementMockHelpers.LoadMockPlugin(
-                inputModels: () => [parentModel, wrapperModel]);
+                inputModels: () => [parentModel, wrapperModel, leafModel]);
             var wrapperProvider = plugin.Object.TypeFactory.CreateModel(wrapperModel)!;
             var customCodeView = new TestTypeView(wrapperProvider.Name)
             {
@@ -1292,7 +1464,7 @@ namespace Azure.Generator.Mgmt.Tests
                 [
                     new PropertyProvider(
                         null,
-                        MethodSignatureModifiers.Public,
+                        modifiers,
                         typeof(string),
                         "DisplayName",
                         new AutoPropertyBody(true),
@@ -1309,8 +1481,130 @@ namespace Azure.Generator.Mgmt.Tests
             Assert.That(
                 resultingWrapperProperty.Modifiers.HasFlag(MethodSignatureModifiers.Public),
                 Is.True,
-                "A custom public property without wire metadata must contribute to the model's public property count.");
+                "A custom property without wire metadata must contribute to the effective property count regardless of visibility.");
             Assert.That(parentProvider.Properties.Any(p => p.Name == "WrapperValue"), Is.False);
+            Assert.That(parentProvider.Properties.OfType<FlattenedPropertyProvider>(), Is.Empty,
+                "Independent custom properties must block outer safe flatten even when the inner wrapper was already flattened.");
+        }
+
+        [TestCase("private", false)]
+        [TestCase("private", true)]
+        [TestCase("internal", false)]
+        [TestCase("internal", true)]
+        [TestCase("", false)]
+        [TestCase("private protected", false)]
+        [TestCase("public", false)]
+        [TestCase("public", true)]
+        [TestCase("protected", false)]
+        [TestCase("protected internal", false)]
+        public void TestSafeFlattenWithStaticCustomizedProperty(string visibility, bool nested)
+        {
+            var leafModel = InputFactory.Model("LeafModel", properties:
+                [InputFactory.Property("leaf", InputPrimitiveType.String, isRequired: true, serializedName: "leaf")]);
+            InputType valueType = nested ? leafModel : InputPrimitiveType.String;
+            var wrapperModel = InputFactory.Model("WrapperModel", properties:
+                [InputFactory.Property("value", valueType, isRequired: true, serializedName: "value")]);
+            var parentModel = InputFactory.Model("ParentModel", properties:
+                [InputFactory.Property("wrapper", wrapperModel, isRequired: true, serializedName: "wrapper")]);
+            var customization = $$"""
+                namespace Samples.Models
+                {
+                    public partial class WrapperModel
+                    {
+                        {{visibility}} static string Helper => "default";
+                    }
+                }
+                """;
+
+            var plugin = ManagementMockHelpers.LoadMockPlugin(
+                inputModels: () => [parentModel, wrapperModel, leafModel],
+                customizationSources: [customization]);
+            var wrapperProvider = plugin.Object.TypeFactory.CreateModel(wrapperModel)!;
+            var helper = wrapperProvider.CustomCodeView?.Properties.SingleOrDefault(p => p.Name == "Helper");
+            Assert.That(helper, Is.Not.Null);
+            Assert.That(helper!.Modifiers.HasFlag(MethodSignatureModifiers.Static), Is.True);
+            Assert.That(helper.WireInfo, Is.Null);
+
+            var parentProvider = plugin.Object.TypeFactory.CreateModel(parentModel)!;
+            RunVisitors(parentProvider);
+
+            AssertSafeFlattenApplied(parentProvider, $"{visibility} static property");
+            var flattened = parentProvider.Properties.OfType<FlattenedPropertyProvider>().Single();
+            Assert.That(flattened.Name, Is.EqualTo(nested ? "WrapperValueLeaf" : "WrapperValue"));
+            Assert.That(flattened.OriginalProperty.Modifiers.HasFlag(MethodSignatureModifiers.Static), Is.False);
+            Assert.That(flattened.WireInfo?.SerializedName, Is.EqualTo(nested ? "leaf" : "value"));
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void TestFlattenSkipsStaticPropertyWithWireInfo(bool explicitFlatten)
+        {
+            var wrapperModel = InputFactory.Model("WrapperModel", properties:
+                [
+                    InputFactory.Property("value", InputPrimitiveType.String, isRequired: true, serializedName: "value"),
+                    InputFactory.Property("helper", InputPrimitiveType.String, isRequired: true, serializedName: "helper")
+                ]);
+            var wrapperProperty = InputFactory.Property("wrapper", wrapperModel, isRequired: true, serializedName: "wrapper");
+            if (explicitFlatten)
+            {
+                ApplyFlattenDecorator(wrapperProperty);
+            }
+            var parentModel = InputFactory.Model("ParentModel", properties: [wrapperProperty]);
+
+            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [parentModel, wrapperModel]);
+            var wrapperProvider = plugin.Object.TypeFactory.CreateModel(wrapperModel)!;
+            var helper = wrapperProvider.Properties.Single(p => p.Name == "Helper");
+            Assert.That(helper.WireInfo, Is.Not.Null);
+            helper.Update(modifiers: helper.Modifiers | MethodSignatureModifiers.Static);
+
+            var parentProvider = plugin.Object.TypeFactory.CreateModel(parentModel)!;
+            RunVisitors(parentProvider);
+
+            AssertSafeFlattenApplied(parentProvider, explicitFlatten ? "explicit flatten" : "safe flatten");
+            var flattened = parentProvider.Properties.OfType<FlattenedPropertyProvider>().Single();
+            Assert.That(flattened.Name, Is.EqualTo(explicitFlatten ? "Value" : "WrapperValue"));
+            Assert.That(flattened.OriginalProperty.Name, Is.EqualTo("Value"));
+            Assert.That(flattened.WireInfo?.SerializedName, Is.EqualTo("value"));
+        }
+
+        [Test]
+        public void TestSafeFlattenWithStaticExplicitInterfaceProperty()
+        {
+            var wrapperModel = InputFactory.Model("WrapperModel", properties:
+                [InputFactory.Property("value", InputPrimitiveType.String, isRequired: true, serializedName: "value")]);
+            var parentModel = InputFactory.Model("ParentModel", properties:
+                [InputFactory.Property("wrapper", wrapperModel, isRequired: true, serializedName: "wrapper")]);
+            var customization = """
+                namespace Samples.Models
+                {
+                    public interface IStaticHelper
+                    {
+                        static abstract string Helper { get; }
+                    }
+
+                    public partial class WrapperModel : IStaticHelper
+                    {
+                        static string IStaticHelper.Helper => "default";
+                    }
+                }
+                """;
+
+            var plugin = ManagementMockHelpers.LoadMockPlugin(
+                inputModels: () => [parentModel, wrapperModel],
+                customizationSources: [customization]);
+            var wrapperProvider = plugin.Object.TypeFactory.CreateModel(wrapperModel)!;
+            var customProperties = wrapperProvider.CustomCodeView?.Properties ?? [];
+            var helper = customProperties.SingleOrDefault(p =>
+                p.Name.EndsWith("IStaticHelper.Helper", StringComparison.Ordinal));
+            Assert.That(helper, Is.Not.Null,
+                $"Customization properties: {string.Join(", ", customProperties.Select(p => $"{p.Name} ({p.Modifiers})"))}");
+            Assert.That(helper!.Modifiers.HasFlag(MethodSignatureModifiers.Static), Is.True);
+
+            var parentProvider = plugin.Object.TypeFactory.CreateModel(parentModel)!;
+            RunVisitors(parentProvider);
+
+            AssertSafeFlattenApplied(parentProvider, "static explicit interface property");
+            Assert.That(parentProvider.Properties.OfType<FlattenedPropertyProvider>().Single().Name, Is.EqualTo("WrapperValue"));
         }
 
         private static void RunVisitors(ModelProvider model)
@@ -1746,6 +2040,78 @@ namespace Azure.Generator.Mgmt.Tests
                 initializerArgNames.Contains("wrapperValue"),
                 Is.True,
                 $"Base initializer should pass the flattened 'wrapperValue'. Args: [{string.Join(", ", initializerArgNames)}]");
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void DerivedConstructorUsesFlattenedBaseParameterWhenDerivedAlsoFlattens(bool flattenDerivedProperty)
+        {
+            var state = InputFactory.StringEnum("DataTypeState", [("Enabled", "Enabled"), ("Disabled", "Disabled")],
+                isExtensible: true, clientNamespace: "Samples.Models");
+            var common = InputFactory.Model("DataConnectorDataTypeCommon", properties:
+                [InputFactory.Property("state", state, isRequired: true)]);
+            var baseModel = InputFactory.Model("AlertsDataTypeOfDataConnector", properties:
+                [InputFactory.Property("alerts", common, isRequired: true)]);
+            var derivedProperties = flattenDerivedProperty
+                ? new[] { InputFactory.Property("discoveryLogs", common) }
+                : Array.Empty<InputModelProperty>();
+            var derivedModel = InputFactory.Model("McasDataConnectorDataTypes", baseModel: baseModel, properties: derivedProperties);
+            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [common, baseModel, derivedModel], inputEnums: () => [state]);
+            var baseProvider = plugin.Object.TypeFactory.CreateModel(baseModel)!;
+            var derivedProvider = plugin.Object.TypeFactory.CreateModel(derivedModel)!;
+            _ = baseProvider.Constructors;
+            var before = derivedProvider.Constructors.Single(c => c.Signature.Modifiers.HasFlag(MethodSignatureModifiers.Public));
+            Assert.That(before.Signature.Parameters.Any(p => p.Name == "alerts" && p.Type.Name == "DataConnectorDataTypeCommon"), Is.True,
+                "The reproduction must start with the inherited wrapper parameter.");
+
+            var visitor = new FlattenPropertyVisitor();
+            var visit = typeof(LibraryVisitor).GetMethod("VisitTypeCore", BindingFlags.NonPublic | BindingFlags.Instance)!;
+            visit.Invoke(visitor, [derivedProvider]);
+
+            var baseConstructor = baseProvider.Constructors.Single(c => c.Signature.Modifiers.HasFlag(MethodSignatureModifiers.Public));
+            var constructor = derivedProvider.Constructors.Single(c => c.Signature.Modifiers.HasFlag(MethodSignatureModifiers.Public));
+            Assert.That(baseConstructor.Signature.Parameters.Any(p => p.Name == "alertsState" && p.Type.Name == "DataTypeState"), Is.True);
+            Assert.That(constructor.Signature.Parameters.Any(p => p.Name == "alertsState" && p.Type.Name == "DataTypeState"), Is.True,
+                "The derived constructor must accept the same flattened parameter as its base.");
+            Assert.That(constructor.Signature.Parameters.Any(p => p.Name == "alerts"), Is.False);
+            Assert.That(constructor.Signature.Initializer, Is.Not.Null);
+            var initializerArguments = constructor.Signature.Initializer!.Arguments.OfType<VariableExpression>()
+                .Select(argument => argument.Declaration.RequestedName).ToArray();
+            Assert.That(initializerArguments, Does.Contain("alertsState"));
+            Assert.That(initializerArguments, Does.Not.Contain("alerts"));
+            if (flattenDerivedProperty)
+            {
+                Assert.That(derivedProvider.Properties.Any(p => p.Name == "DiscoveryLogsState"), Is.True);
+            }
+        }
+
+        [Test]
+        public void DerivedConstructorCombinesOwnAndGrandparentFlattening()
+        {
+            var common = InputFactory.Model("CommonState", properties:
+                [InputFactory.Property("value", InputPrimitiveType.String, isRequired: true)]);
+            var grandparent = InputFactory.Model("Grandparent", properties:
+                [InputFactory.Property("alerts", common, isRequired: true)]);
+            var parent = InputFactory.Model("Intermediate", baseModel: grandparent, properties: []);
+            var child = InputFactory.Model("Child", baseModel: parent, properties:
+                [InputFactory.Property("logs", common, isRequired: true)]);
+            var plugin = ManagementMockHelpers.LoadMockPlugin(inputModels: () => [common, grandparent, parent, child]);
+            var parentProvider = plugin.Object.TypeFactory.CreateModel(parent)!;
+            var childProvider = plugin.Object.TypeFactory.CreateModel(child)!;
+            _ = parentProvider.Constructors;
+            _ = childProvider.Constructors;
+            var visitor = new FlattenPropertyVisitor();
+            var visit = typeof(LibraryVisitor).GetMethod("VisitTypeCore", BindingFlags.NonPublic | BindingFlags.Instance)!;
+            visit.Invoke(visitor, [childProvider]);
+
+            var parentConstructor = parentProvider.Constructors.Single(c => c.Signature.Modifiers.HasFlag(MethodSignatureModifiers.Public));
+            var childConstructor = childProvider.Constructors.Single(c => c.Signature.Modifiers.HasFlag(MethodSignatureModifiers.Public));
+            Assert.That(parentConstructor.Signature.Parameters.Select(p => p.Name), Does.Contain("alertsValue"));
+            Assert.That(childConstructor.Signature.Parameters.Select(p => p.Name), Does.Contain("alertsValue").And.Contain("logsValue"));
+            var initializerArguments = childConstructor.Signature.Initializer!.Arguments.OfType<VariableExpression>()
+                .Select(argument => argument.Declaration.RequestedName).ToArray();
+            Assert.That(initializerArguments, Does.Contain("alertsValue"));
+            Assert.That(initializerArguments, Does.Not.Contain("alerts"));
         }
 
         /// <summary>

@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
 
         /// <summary> Converts a string to a <see cref="MessagingEndpointAvailability"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator MessagingEndpointAvailability?(string value) => value == null ? null : new MessagingEndpointAvailability(value);
+        public static implicit operator MessagingEndpointAvailability?(string value) => value == null ? (MessagingEndpointAvailability?)null : new MessagingEndpointAvailability(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
