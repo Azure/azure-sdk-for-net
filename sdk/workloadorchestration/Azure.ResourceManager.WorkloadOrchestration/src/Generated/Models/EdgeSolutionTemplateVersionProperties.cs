@@ -48,8 +48,11 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         /// <summary> Initializes a new instance of <see cref="EdgeSolutionTemplateVersionProperties"/>. </summary>
         /// <param name="configurations"> Config expressions for this solution version. </param>
         /// <param name="specification"> App components spec. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="configurations"/> is null. </exception>
         public EdgeSolutionTemplateVersionProperties(string configurations, IDictionary<string, BinaryData> specification) : this(specification)
         {
+            Argument.AssertNotNull(configurations, nameof(configurations));
+
             Configurations = configurations;
         }
 

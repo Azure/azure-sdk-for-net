@@ -435,7 +435,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SolutionDeploymentData, SolutionDeploymentResource>(new SolutionDeploymentDataAsync0CollectionResultOfT(SolutionDeploymentsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWorkloadOrchestrationSubscriptionResource.GetSolutionDeployments"), data => new SolutionDeploymentResource(Client, data));
+            return new AsyncPageableWrapper<SolutionDeploymentData, SolutionDeploymentResource>(new SolutionDeployments.GetBySubscriptionAsyncCollectionResultOfT(SolutionDeploymentsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWorkloadOrchestrationSubscriptionResource.GetSolutionDeployments"), data => new SolutionDeploymentResource(Client, data));
         }
 
         /// <summary>
@@ -463,7 +463,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SolutionDeploymentData, SolutionDeploymentResource>(new SolutionDeploymentData0CollectionResultOfT(SolutionDeploymentsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWorkloadOrchestrationSubscriptionResource.GetSolutionDeployments"), data => new SolutionDeploymentResource(Client, data));
+            return new PageableWrapper<SolutionDeploymentData, SolutionDeploymentResource>(new SolutionDeployments.GetBySubscriptionCollectionResultOfT(SolutionDeploymentsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWorkloadOrchestrationSubscriptionResource.GetSolutionDeployments"), data => new SolutionDeploymentResource(Client, data));
         }
     }
 }

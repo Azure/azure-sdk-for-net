@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
 
         /// <summary> Converts a string to a <see cref="SolutionConfigurationState"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator SolutionConfigurationState?(string value) => value == null ? null : new SolutionConfigurationState(value);
+        public static implicit operator SolutionConfigurationState?(string value) => value == null ? (SolutionConfigurationState?)null : new SolutionConfigurationState(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

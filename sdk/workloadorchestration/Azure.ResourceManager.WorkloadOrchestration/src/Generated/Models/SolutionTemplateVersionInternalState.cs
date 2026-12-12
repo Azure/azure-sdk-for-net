@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
 
         /// <summary> Converts a string to a <see cref="SolutionTemplateVersionInternalState"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator SolutionTemplateVersionInternalState?(string value) => value == null ? null : new SolutionTemplateVersionInternalState(value);
+        public static implicit operator SolutionTemplateVersionInternalState?(string value) => value == null ? (SolutionTemplateVersionInternalState?)null : new SolutionTemplateVersionInternalState(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

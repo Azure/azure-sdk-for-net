@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SolutionDeploymentData, SolutionDeploymentResource>(new SolutionDeploymentDataAsyncCollectionResultOfT(_solutionDeploymentsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "SolutionDeploymentCollection.GetAll"), data => new SolutionDeploymentResource(Client, data));
+            return new AsyncPageableWrapper<SolutionDeploymentData, SolutionDeploymentResource>(new SolutionDeployments.GetByResourceGroupAsyncCollectionResultOfT(_solutionDeploymentsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "SolutionDeploymentCollection.GetAll"), data => new SolutionDeploymentResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SolutionDeploymentData, SolutionDeploymentResource>(new SolutionDeploymentDataCollectionResultOfT(_solutionDeploymentsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "SolutionDeploymentCollection.GetAll"), data => new SolutionDeploymentResource(Client, data));
+            return new PageableWrapper<SolutionDeploymentData, SolutionDeploymentResource>(new SolutionDeployments.GetByResourceGroupCollectionResultOfT(_solutionDeploymentsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "SolutionDeploymentCollection.GetAll"), data => new SolutionDeploymentResource(Client, data));
         }
 
         /// <summary>

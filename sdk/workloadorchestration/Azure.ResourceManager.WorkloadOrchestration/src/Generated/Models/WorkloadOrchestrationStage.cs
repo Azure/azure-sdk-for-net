@@ -77,7 +77,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
 
         /// <summary> Converts a string to a <see cref="WorkloadOrchestrationStage"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator WorkloadOrchestrationStage?(string value) => value == null ? null : new WorkloadOrchestrationStage(value);
+        public static implicit operator WorkloadOrchestrationStage?(string value) => value == null ? (WorkloadOrchestrationStage?)null : new WorkloadOrchestrationStage(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

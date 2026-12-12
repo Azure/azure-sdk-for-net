@@ -825,8 +825,8 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             return new BulkPublishSolutionContent((targets ?? new ChangeTrackingList<BulkPublishTargetDetails>()).ToList(), solutionInstanceName, (solutionDependencies ?? new ChangeTrackingList<EdgeSolutionDependencyContent>()).ToList(), solutionConfiguration, default);
         }
 
-        /// <summary> Bulk publish solution parameter. </summary>
-        /// <param name="targets"> Targets to which solution needs to be published. </param>
+        /// <summary> Bulk review solution parameter. </summary>
+        /// <param name="targets"> Targets to which solution needs to be reviewed. </param>
         /// <param name="solutionInstanceName"> Name of the solution instance. </param>
         /// <param name="solutionDependencies"> Solution dependencies. </param>
         /// <param name="solutionConfiguration"> Configuration of solution. </param>
@@ -839,7 +839,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             return new BulkReviewSolutionContent((targets ?? new ChangeTrackingList<BulkReviewTargetDetails>()).ToList(), solutionInstanceName, (solutionDependencies ?? new ChangeTrackingList<EdgeSolutionDependencyContent>()).ToList(), solutionConfiguration, default);
         }
 
-        /// <summary> Bulk publish target details. </summary>
+        /// <summary> Bulk review target details. </summary>
         /// <param name="targetId"> ArmId of Target. </param>
         /// <param name="solutionDependencies"> Solution dependencies. </param>
         /// <param name="solutionInstanceName"> Name of the solution instance. </param>

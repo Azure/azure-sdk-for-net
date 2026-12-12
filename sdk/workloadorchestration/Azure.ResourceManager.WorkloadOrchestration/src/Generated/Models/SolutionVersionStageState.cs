@@ -67,7 +67,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
 
         /// <summary> Converts a string to a <see cref="SolutionVersionStageState"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator SolutionVersionStageState?(string value) => value == null ? null : new SolutionVersionStageState(value);
+        public static implicit operator SolutionVersionStageState?(string value) => value == null ? (SolutionVersionStageState?)null : new SolutionVersionStageState(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

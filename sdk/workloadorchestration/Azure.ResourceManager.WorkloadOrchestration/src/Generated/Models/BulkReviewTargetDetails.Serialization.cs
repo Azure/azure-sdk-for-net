@@ -14,7 +14,7 @@ using Azure.ResourceManager.WorkloadOrchestration;
 
 namespace Azure.ResourceManager.WorkloadOrchestration.Models
 {
-    /// <summary> Bulk publish target details. </summary>
+    /// <summary> Bulk review target details. </summary>
     public partial class BulkReviewTargetDetails : IJsonModel<BulkReviewTargetDetails>
     {
         /// <summary> Initializes a new instance of <see cref="BulkReviewTargetDetails"/> for deserialization. </summary>

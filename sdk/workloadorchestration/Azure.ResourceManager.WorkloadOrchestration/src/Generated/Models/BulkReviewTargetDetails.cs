@@ -12,7 +12,7 @@ using Azure.ResourceManager.WorkloadOrchestration;
 
 namespace Azure.ResourceManager.WorkloadOrchestration.Models
 {
-    /// <summary> Bulk publish target details. </summary>
+    /// <summary> Bulk review target details. </summary>
     public partial class BulkReviewTargetDetails
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>

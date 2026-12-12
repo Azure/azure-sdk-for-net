@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ConfigTemplateMetadataData, ConfigTemplateMetadataResource>(new ConfigTemplateMetadataDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ConfigTemplateMetadataData, ConfigTemplateMetadataResource>(new ConfigTemplateMetadatas.GetByConfigTemplateAsyncCollectionResultOfT(
                 _configTemplateMetadatasRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ConfigTemplateMetadataData, ConfigTemplateMetadataResource>(new ConfigTemplateMetadataDataCollectionResultOfT(
+            return new PageableWrapper<ConfigTemplateMetadataData, ConfigTemplateMetadataResource>(new ConfigTemplateMetadatas.GetByConfigTemplateCollectionResultOfT(
                 _configTemplateMetadatasRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

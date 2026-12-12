@@ -165,7 +165,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SolutionMetadataData, SolutionMetadataResource>(new SolutionMetadataDataAsyncCollectionResultOfT(_solutionMetadatasRestClient, Id.ToString(), context, "SolutionMetadataCollection.GetAll"), data => new SolutionMetadataResource(Client, data));
+            return new AsyncPageableWrapper<SolutionMetadataData, SolutionMetadataResource>(new SolutionMetadatas.GetByParentAsyncCollectionResultOfT(_solutionMetadatasRestClient, Id.ToString(), context, "SolutionMetadataCollection.GetAll"), data => new SolutionMetadataResource(Client, data));
         }
 
         /// <summary>
@@ -193,7 +193,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SolutionMetadataData, SolutionMetadataResource>(new SolutionMetadataDataCollectionResultOfT(_solutionMetadatasRestClient, Id.ToString(), context, "SolutionMetadataCollection.GetAll"), data => new SolutionMetadataResource(Client, data));
+            return new PageableWrapper<SolutionMetadataData, SolutionMetadataResource>(new SolutionMetadatas.GetByParentCollectionResultOfT(_solutionMetadatasRestClient, Id.ToString(), context, "SolutionMetadataCollection.GetAll"), data => new SolutionMetadataResource(Client, data));
         }
 
         /// <summary>

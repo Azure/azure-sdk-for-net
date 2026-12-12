@@ -165,7 +165,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<HierarchyConfigurationMetadataData, HierarchyConfigurationMetadataResource>(new HierarchyConfigurationMetadataDataAsyncCollectionResultOfT(_hierarchyConfigurationMetadatasRestClient, Id.ToString(), context, "HierarchyConfigurationMetadataCollection.GetAll"), data => new HierarchyConfigurationMetadataResource(Client, data));
+            return new AsyncPageableWrapper<HierarchyConfigurationMetadataData, HierarchyConfigurationMetadataResource>(new HierarchyConfigurationMetadatas.GetByParentAsyncCollectionResultOfT(_hierarchyConfigurationMetadatasRestClient, Id.ToString(), context, "HierarchyConfigurationMetadataCollection.GetAll"), data => new HierarchyConfigurationMetadataResource(Client, data));
         }
 
         /// <summary>
@@ -193,7 +193,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<HierarchyConfigurationMetadataData, HierarchyConfigurationMetadataResource>(new HierarchyConfigurationMetadataDataCollectionResultOfT(_hierarchyConfigurationMetadatasRestClient, Id.ToString(), context, "HierarchyConfigurationMetadataCollection.GetAll"), data => new HierarchyConfigurationMetadataResource(Client, data));
+            return new PageableWrapper<HierarchyConfigurationMetadataData, HierarchyConfigurationMetadataResource>(new HierarchyConfigurationMetadatas.GetByParentCollectionResultOfT(_hierarchyConfigurationMetadatasRestClient, Id.ToString(), context, "HierarchyConfigurationMetadataCollection.GetAll"), data => new HierarchyConfigurationMetadataResource(Client, data));
         }
 
         /// <summary>

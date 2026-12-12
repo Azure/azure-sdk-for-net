@@ -179,7 +179,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
         /// <returns> Returns a <see cref="SolutionMetadataResource"/> object. </returns>
         public virtual SolutionMetadataResource GetSolutionMetadataResource(ResourceIdentifier id)
         {
-            SolutionMetadataResource.ValidateResourceId(id);
             return new SolutionMetadataResource(Client, id);
         }
 
@@ -224,7 +223,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
         /// <returns> Returns a <see cref="SolutionMetadataVersionResource"/> object. </returns>
         public virtual SolutionMetadataVersionResource GetSolutionMetadataVersionResource(ResourceIdentifier id)
         {
-            SolutionMetadataVersionResource.ValidateResourceId(id);
             return new SolutionMetadataVersionResource(Client, id);
         }
 
@@ -365,7 +363,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
         /// <returns> Returns a <see cref="SolutionSchemaResource"/> object. </returns>
         public virtual SolutionSchemaResource GetSolutionSchemaResource(ResourceIdentifier id)
         {
-            SolutionSchemaResource.ValidateResourceId(id);
             return new SolutionSchemaResource(Client, id);
         }
 
@@ -374,7 +371,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
         /// <returns> Returns a <see cref="ConfigTemplateSchemaResource"/> object. </returns>
         public virtual ConfigTemplateSchemaResource GetConfigTemplateSchemaResource(ResourceIdentifier id)
         {
-            ConfigTemplateSchemaResource.ValidateResourceId(id);
             return new ConfigTemplateSchemaResource(Client, id);
         }
 
@@ -383,7 +379,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
         /// <returns> Returns a <see cref="ConfigTemplateMetadataResource"/> object. </returns>
         public virtual ConfigTemplateMetadataResource GetConfigTemplateMetadataResource(ResourceIdentifier id)
         {
-            ConfigTemplateMetadataResource.ValidateResourceId(id);
             return new ConfigTemplateMetadataResource(Client, id);
         }
 
@@ -392,7 +387,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
         /// <returns> Returns a <see cref="HierarchyConfigurationMetadataResource"/> object. </returns>
         public virtual HierarchyConfigurationMetadataResource GetHierarchyConfigurationMetadataResource(ResourceIdentifier id)
         {
-            HierarchyConfigurationMetadataResource.ValidateResourceId(id);
             return new HierarchyConfigurationMetadataResource(Client, id);
         }
 
@@ -437,7 +431,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
         /// <returns> Returns a <see cref="HierarchyConfigurationMetadataVersionResource"/> object. </returns>
         public virtual HierarchyConfigurationMetadataVersionResource GetHierarchyConfigurationMetadataVersionResource(ResourceIdentifier id)
         {
-            HierarchyConfigurationMetadataVersionResource.ValidateResourceId(id);
             return new HierarchyConfigurationMetadataVersionResource(Client, id);
         }
 
@@ -482,7 +475,6 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Mocking
         /// <returns> Returns a <see cref="SolutionDeploymentResource"/> object. </returns>
         public virtual SolutionDeploymentResource GetSolutionDeploymentResource(ResourceIdentifier id)
         {
-            SolutionDeploymentResource.ValidateResourceId(id);
             return new SolutionDeploymentResource(Client, id);
         }
     }

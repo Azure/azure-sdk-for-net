@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
 
         /// <summary> Converts a string to a <see cref="ConfigTemplateConfigurationState"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator ConfigTemplateConfigurationState?(string value) => value == null ? null : new ConfigTemplateConfigurationState(value);
+        public static implicit operator ConfigTemplateConfigurationState?(string value) => value == null ? (ConfigTemplateConfigurationState?)null : new ConfigTemplateConfigurationState(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

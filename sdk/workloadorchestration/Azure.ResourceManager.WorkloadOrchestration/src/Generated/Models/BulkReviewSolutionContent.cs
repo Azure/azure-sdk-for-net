@@ -12,14 +12,14 @@ using Azure.ResourceManager.WorkloadOrchestration;
 
 namespace Azure.ResourceManager.WorkloadOrchestration.Models
 {
-    /// <summary> Bulk publish solution parameter. </summary>
+    /// <summary> Bulk review solution parameter. </summary>
     public partial class BulkReviewSolutionContent
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="BulkReviewSolutionContent"/>. </summary>
-        /// <param name="targets"> Targets to which solution needs to be published. </param>
+        /// <param name="targets"> Targets to which solution needs to be reviewed. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="targets"/> is null. </exception>
         public BulkReviewSolutionContent(IEnumerable<BulkReviewTargetDetails> targets)
         {
@@ -30,7 +30,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="BulkReviewSolutionContent"/>. </summary>
-        /// <param name="targets"> Targets to which solution needs to be published. </param>
+        /// <param name="targets"> Targets to which solution needs to be reviewed. </param>
         /// <param name="solutionInstanceName"> Name of the solution instance. </param>
         /// <param name="solutionDependencies"> Solution dependencies. </param>
         /// <param name="solutionConfiguration"> Configuration of solution. </param>
@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration.Models
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Targets to which solution needs to be published. </summary>
+        /// <summary> Targets to which solution needs to be reviewed. </summary>
         public IList<BulkReviewTargetDetails> Targets { get; }
 
         /// <summary> Name of the solution instance. </summary>

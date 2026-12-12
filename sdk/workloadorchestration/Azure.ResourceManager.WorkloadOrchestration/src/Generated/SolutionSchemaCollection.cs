@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SolutionSchemaData, SolutionSchemaResource>(new SolutionSchemaDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SolutionSchemaData, SolutionSchemaResource>(new SolutionSchemas.GetBySolutionTemplateVersionAsyncCollectionResultOfT(
                 _solutionSchemasRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -212,7 +212,7 @@ namespace Azure.ResourceManager.WorkloadOrchestration
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SolutionSchemaData, SolutionSchemaResource>(new SolutionSchemaDataCollectionResultOfT(
+            return new PageableWrapper<SolutionSchemaData, SolutionSchemaResource>(new SolutionSchemas.GetBySolutionTemplateVersionCollectionResultOfT(
                 _solutionSchemasRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
