@@ -15,6 +15,7 @@ namespace Azure.Provisioning.Cdn
     {
         private CdnResourceReference _wafPolicy;
         private BicepList<SecurityPolicyWebApplicationFirewallAssociation> _associations;
+        private BicepValue<bool> _isProfileLevel;
 
         /// <summary> Creates a new SecurityPolicyWebApplicationFirewall. </summary>
         public SecurityPolicyWebApplicationFirewall()
@@ -52,6 +53,21 @@ namespace Azure.Provisioning.Cdn
             }
         }
 
+        /// <summary> Gets or sets the IsProfileLevel. </summary>
+        public BicepValue<bool> IsProfileLevel
+        {
+            get
+            {
+                Initialize();
+                return _isProfileLevel;
+            }
+            set
+            {
+                Initialize();
+                _isProfileLevel.Assign(value);
+            }
+        }
+
         /// <summary> Gets or sets the Id. </summary>
         public BicepValue<ResourceIdentifier> WafPolicyId
         {
@@ -75,6 +91,7 @@ namespace Azure.Provisioning.Cdn
             base.DefineProvisionableProperties();
             _wafPolicy = DefineModelProperty<CdnResourceReference>(nameof(WafPolicy), new string[] { "wafPolicy" });
             _associations = DefineListProperty<SecurityPolicyWebApplicationFirewallAssociation>(nameof(Associations), new string[] { "associations" });
+            _isProfileLevel = DefineProperty<bool>(nameof(IsProfileLevel), new string[] { "isProfileLevel" });
             DefineAdditionalProperties();
         }
 
