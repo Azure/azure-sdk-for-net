@@ -21,58 +21,58 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
     /// A single Marketplace offer and the plans it exposes to the caller. The entry carries the standard
     /// Azure Resource Manager proxy-resource identity.
     /// </summary>
-    public partial class OfferPlanGroupData : ResourceData, IJsonModel<OfferPlanGroupData>
+    public partial class PaloAltoNetworksMarketplaceOfferData : ResourceData, IJsonModel<PaloAltoNetworksMarketplaceOfferData>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ResourceData PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<OfferPlanGroupData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PaloAltoNetworksMarketplaceOfferData>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeOfferPlanGroupData(document.RootElement, options);
+                        return DeserializePaloAltoNetworksMarketplaceOfferData(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(OfferPlanGroupData)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PaloAltoNetworksMarketplaceOfferData)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<OfferPlanGroupData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PaloAltoNetworksMarketplaceOfferData>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerPaloAltoNetworksNgfwContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(OfferPlanGroupData)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PaloAltoNetworksMarketplaceOfferData)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<OfferPlanGroupData>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<PaloAltoNetworksMarketplaceOfferData>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        OfferPlanGroupData IPersistableModel<OfferPlanGroupData>.Create(BinaryData data, ModelReaderWriterOptions options) => (OfferPlanGroupData)PersistableModelCreateCore(data, options);
+        PaloAltoNetworksMarketplaceOfferData IPersistableModel<PaloAltoNetworksMarketplaceOfferData>.Create(BinaryData data, ModelReaderWriterOptions options) => (PaloAltoNetworksMarketplaceOfferData)PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<OfferPlanGroupData>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<PaloAltoNetworksMarketplaceOfferData>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="OfferPlanGroupData"/> from. </param>
-        internal static OfferPlanGroupData FromResponse(Response response)
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="PaloAltoNetworksMarketplaceOfferData"/> from. </param>
+        internal static PaloAltoNetworksMarketplaceOfferData FromResponse(Response response)
         {
             using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
-            return DeserializeOfferPlanGroupData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            return DeserializePaloAltoNetworksMarketplaceOfferData(document.RootElement, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<OfferPlanGroupData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<PaloAltoNetworksMarketplaceOfferData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -83,10 +83,10 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
         /// <param name="options"> The client options for reading and writing models. </param>
         protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<OfferPlanGroupData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PaloAltoNetworksMarketplaceOfferData>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(OfferPlanGroupData)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(PaloAltoNetworksMarketplaceOfferData)} does not support writing '{format}' format.");
             }
             base.JsonModelWriteCore(writer, options);
             if (Optional.IsDefined(Properties))
@@ -113,24 +113,24 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        OfferPlanGroupData IJsonModel<OfferPlanGroupData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (OfferPlanGroupData)JsonModelCreateCore(ref reader, options);
+        PaloAltoNetworksMarketplaceOfferData IJsonModel<PaloAltoNetworksMarketplaceOfferData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (PaloAltoNetworksMarketplaceOfferData)JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ResourceData JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<OfferPlanGroupData>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PaloAltoNetworksMarketplaceOfferData>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(OfferPlanGroupData)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(PaloAltoNetworksMarketplaceOfferData)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeOfferPlanGroupData(document.RootElement, options);
+            return DeserializePaloAltoNetworksMarketplaceOfferData(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static OfferPlanGroupData DeserializeOfferPlanGroupData(JsonElement element, ModelReaderWriterOptions options)
+        internal static PaloAltoNetworksMarketplaceOfferData DeserializePaloAltoNetworksMarketplaceOfferData(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -140,7 +140,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
             string name = default;
             ResourceType resourceType = default;
             SystemData systemData = default;
-            OfferPlanGroupProperties properties = default;
+            PaloAltoNetworksMarketplaceOfferProperties properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -182,7 +182,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
                     {
                         continue;
                     }
-                    properties = OfferPlanGroupProperties.DeserializeOfferPlanGroupProperties(prop.Value, options);
+                    properties = PaloAltoNetworksMarketplaceOfferProperties.DeserializePaloAltoNetworksMarketplaceOfferProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -190,7 +190,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new OfferPlanGroupData(
+            return new PaloAltoNetworksMarketplaceOfferData(
                 id,
                 name,
                 resourceType,

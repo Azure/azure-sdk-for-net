@@ -6,7 +6,7 @@
 
 - Upgraded API version to `2026-11-27-preview`.
 - Added AI Gateway support, including `AIGatewayConfiguration`, `AIGatewayConfigurationPatch`, and the `AIGatewayLogSettingsResource` child resource.
-- Added Marketplace offer and plan discovery via `OfferPlanGroupResource` and `OfferPlanGroupCollection`.
+- Added Marketplace offer and plan discovery via `PaloAltoNetworksMarketplaceOfferResource` and `PaloAltoNetworksMarketplaceOfferCollection`.
 - Added Strata Cloud Manager link-code resolution (`ResolveStrataCloudManager` / `ResolveStrataCloudManagerAsync`) and `StrataCloudManagerConfiguration` support on firewall create and update payloads.
 - Added firewall deployment and traffic settings, including `FirewallMode`, `SessionDrainTimeoutInMinutes`, frontend `IdleTimeoutInMinutes`/`LoadDistribution`/`TcpReset`, and network profile `OutboundIdleTimeoutInMinutes`/`OutboundTcpReset`.
 

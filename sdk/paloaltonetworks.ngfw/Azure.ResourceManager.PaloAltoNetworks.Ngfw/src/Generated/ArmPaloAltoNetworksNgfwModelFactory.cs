@@ -249,10 +249,10 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="Ngfw.OfferPlanGroupData"/> instance for mocking. </returns>
-        public static OfferPlanGroupData OfferPlanGroupData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, OfferPlanGroupProperties properties = default)
+        /// <returns> A new <see cref="Ngfw.PaloAltoNetworksMarketplaceOfferData"/> instance for mocking. </returns>
+        public static PaloAltoNetworksMarketplaceOfferData PaloAltoNetworksMarketplaceOfferData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, PaloAltoNetworksMarketplaceOfferProperties properties = default)
         {
-            return new OfferPlanGroupData(
+            return new PaloAltoNetworksMarketplaceOfferData(
                 id,
                 name,
                 resourceType,
@@ -265,12 +265,12 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
         /// <param name="publisherId"> The Marketplace publisher identifier. </param>
         /// <param name="offerId"> The Marketplace offer identifier. </param>
         /// <param name="plans"> The plans visible to the caller for this offer. The list may be empty. </param>
-        /// <returns> A new <see cref="Models.OfferPlanGroupProperties"/> instance for mocking. </returns>
-        public static OfferPlanGroupProperties OfferPlanGroupProperties(string publisherId = default, string offerId = default, IEnumerable<MarketplacePlanInfo> plans = default)
+        /// <returns> A new <see cref="Models.PaloAltoNetworksMarketplaceOfferProperties"/> instance for mocking. </returns>
+        public static PaloAltoNetworksMarketplaceOfferProperties PaloAltoNetworksMarketplaceOfferProperties(string publisherId = default, string offerId = default, IEnumerable<MarketplacePlanInfo> plans = default)
         {
             plans ??= new ChangeTrackingList<MarketplacePlanInfo>();
 
-            return new OfferPlanGroupProperties(publisherId, offerId, (plans ?? new ChangeTrackingList<MarketplacePlanInfo>()).ToList(), default);
+            return new PaloAltoNetworksMarketplaceOfferProperties(publisherId, offerId, (plans ?? new ChangeTrackingList<MarketplacePlanInfo>()).ToList(), default);
         }
 
         /// <summary> A single Marketplace plan, enriched with the firewall mode it provisions. </summary>

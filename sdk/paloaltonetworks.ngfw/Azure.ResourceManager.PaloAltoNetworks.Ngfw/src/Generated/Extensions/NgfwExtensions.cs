@@ -99,21 +99,21 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="OfferPlanGroupResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="PaloAltoNetworksMarketplaceOfferResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockablePaloAltoNetworksNgfwArmClient.GetOfferPlanGroupResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockablePaloAltoNetworksNgfwArmClient.GetPaloAltoNetworksMarketplaceOfferResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="OfferPlanGroupResource"/> object. </returns>
-        public static OfferPlanGroupResource GetOfferPlanGroupResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="PaloAltoNetworksMarketplaceOfferResource"/> object. </returns>
+        public static PaloAltoNetworksMarketplaceOfferResource GetPaloAltoNetworksMarketplaceOfferResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockablePaloAltoNetworksNgfwArmClient(client).GetOfferPlanGroupResource(id);
+            return GetMockablePaloAltoNetworksNgfwArmClient(client).GetPaloAltoNetworksMarketplaceOfferResource(id);
         }
 
         /// <summary>
@@ -479,27 +479,27 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
         }
 
         /// <summary>
-        /// Gets a collection of OfferPlanGroups in the <see cref="SubscriptionResource"/>
+        /// Gets a collection of PaloAltoNetworksMarketplaceOffers in the <see cref="SubscriptionResource"/>
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockablePaloAltoNetworksNgfwSubscriptionResource.GetOfferPlanGroups()"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockablePaloAltoNetworksNgfwSubscriptionResource.GetPaloAltoNetworksMarketplaceOffers()"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        /// <returns> An object representing collection of OfferPlanGroups and their operations over a OfferPlanGroupResource. </returns>
-        public static OfferPlanGroupCollection GetOfferPlanGroups(this SubscriptionResource subscriptionResource)
+        /// <returns> An object representing collection of PaloAltoNetworksMarketplaceOffers and their operations over a PaloAltoNetworksMarketplaceOfferResource. </returns>
+        public static PaloAltoNetworksMarketplaceOfferCollection GetPaloAltoNetworksMarketplaceOffers(this SubscriptionResource subscriptionResource)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockablePaloAltoNetworksNgfwSubscriptionResource(subscriptionResource).GetOfferPlanGroups();
+            return GetMockablePaloAltoNetworksNgfwSubscriptionResource(subscriptionResource).GetPaloAltoNetworksMarketplaceOffers();
         }
 
         /// <summary>
         /// Get a single Marketplace offer and the plans visible to the subscription.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockablePaloAltoNetworksNgfwSubscriptionResource.GetOfferPlanGroupAsync(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockablePaloAltoNetworksNgfwSubscriptionResource.GetPaloAltoNetworksMarketplaceOfferAsync(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
@@ -507,18 +507,18 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<OfferPlanGroupResource>> GetOfferPlanGroupAsync(this SubscriptionResource subscriptionResource, string offerName, CancellationToken cancellationToken = default)
+        public static async Task<Response<PaloAltoNetworksMarketplaceOfferResource>> GetPaloAltoNetworksMarketplaceOfferAsync(this SubscriptionResource subscriptionResource, string offerName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return await GetMockablePaloAltoNetworksNgfwSubscriptionResource(subscriptionResource).GetOfferPlanGroupAsync(offerName, cancellationToken).ConfigureAwait(false);
+            return await GetMockablePaloAltoNetworksNgfwSubscriptionResource(subscriptionResource).GetPaloAltoNetworksMarketplaceOfferAsync(offerName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Get a single Marketplace offer and the plans visible to the subscription.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockablePaloAltoNetworksNgfwSubscriptionResource.GetOfferPlanGroup(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockablePaloAltoNetworksNgfwSubscriptionResource.GetPaloAltoNetworksMarketplaceOffer(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
@@ -526,11 +526,11 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static Response<OfferPlanGroupResource> GetOfferPlanGroup(this SubscriptionResource subscriptionResource, string offerName, CancellationToken cancellationToken = default)
+        public static Response<PaloAltoNetworksMarketplaceOfferResource> GetPaloAltoNetworksMarketplaceOffer(this SubscriptionResource subscriptionResource, string offerName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockablePaloAltoNetworksNgfwSubscriptionResource(subscriptionResource).GetOfferPlanGroup(offerName, cancellationToken);
+            return GetMockablePaloAltoNetworksNgfwSubscriptionResource(subscriptionResource).GetPaloAltoNetworksMarketplaceOffer(offerName, cancellationToken);
         }
 
         /// <summary>

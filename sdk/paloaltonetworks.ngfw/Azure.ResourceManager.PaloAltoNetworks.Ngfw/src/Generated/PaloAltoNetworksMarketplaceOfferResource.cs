@@ -18,40 +18,40 @@ using Azure.ResourceManager.Resources;
 namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
 {
     /// <summary>
-    /// A class representing a OfferPlanGroup along with the instance operations that can be performed on it.
-    /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="OfferPlanGroupResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
-    /// Otherwise you can get one from its parent resource <see cref="SubscriptionResource"/> using the GetOfferPlanGroups method.
+    /// A class representing a PaloAltoNetworksMarketplaceOffer along with the instance operations that can be performed on it.
+    /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="PaloAltoNetworksMarketplaceOfferResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
+    /// Otherwise you can get one from its parent resource <see cref="SubscriptionResource"/> using the GetPaloAltoNetworksMarketplaceOffers method.
     /// </summary>
-    public partial class OfferPlanGroupResource : ArmResource
+    public partial class PaloAltoNetworksMarketplaceOfferResource : ArmResource
     {
         private readonly ClientDiagnostics _marketplaceOffersClientDiagnostics;
         private readonly MarketplaceOffers _marketplaceOffersRestClient;
-        private readonly OfferPlanGroupData _data;
+        private readonly PaloAltoNetworksMarketplaceOfferData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "PaloAltoNetworks.Cloudngfw/marketplaceOffers";
 
-        /// <summary> Initializes a new instance of OfferPlanGroupResource for mocking. </summary>
-        protected OfferPlanGroupResource()
+        /// <summary> Initializes a new instance of PaloAltoNetworksMarketplaceOfferResource for mocking. </summary>
+        protected PaloAltoNetworksMarketplaceOfferResource()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="OfferPlanGroupResource"/> class. </summary>
+        /// <summary> Initializes a new instance of <see cref="PaloAltoNetworksMarketplaceOfferResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="data"> The resource that is the target of operations. </param>
-        internal OfferPlanGroupResource(ArmClient client, OfferPlanGroupData data) : this(client, data.Id)
+        internal PaloAltoNetworksMarketplaceOfferResource(ArmClient client, PaloAltoNetworksMarketplaceOfferData data) : this(client, data.Id)
         {
             HasData = true;
             _data = data;
         }
 
-        /// <summary> Initializes a new instance of <see cref="OfferPlanGroupResource"/> class. </summary>
+        /// <summary> Initializes a new instance of <see cref="PaloAltoNetworksMarketplaceOfferResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
-        internal OfferPlanGroupResource(ArmClient client, ResourceIdentifier id) : base(client, id)
+        internal PaloAltoNetworksMarketplaceOfferResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            TryGetApiVersion(ResourceType, out string offerPlanGroupApiVersion);
+            TryGetApiVersion(ResourceType, out string paloAltoNetworksMarketplaceOfferApiVersion);
             _marketplaceOffersClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.PaloAltoNetworks.Ngfw", ResourceType.Namespace, Diagnostics);
-            _marketplaceOffersRestClient = new MarketplaceOffers(_marketplaceOffersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, offerPlanGroupApiVersion ?? "2026-11-27-preview");
+            _marketplaceOffersRestClient = new MarketplaceOffers(_marketplaceOffersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, paloAltoNetworksMarketplaceOfferApiVersion ?? "2026-11-27-preview");
             ValidateResourceId(id);
         }
 
@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
         public virtual bool HasData { get; }
 
         /// <summary> Gets the data representing this Feature. </summary>
-        public virtual OfferPlanGroupData Data
+        public virtual PaloAltoNetworksMarketplaceOfferData Data
         {
             get
             {
@@ -107,14 +107,14 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="OfferPlanGroupResource"/>. </description>
+        /// <description> <see cref="PaloAltoNetworksMarketplaceOfferResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<Response<OfferPlanGroupResource>> GetAsync(CancellationToken cancellationToken = default)
+        public virtual async Task<Response<PaloAltoNetworksMarketplaceOfferResource>> GetAsync(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _marketplaceOffersClientDiagnostics.CreateScope("OfferPlanGroupResource.Get");
+            using DiagnosticScope scope = _marketplaceOffersClientDiagnostics.CreateScope("PaloAltoNetworksMarketplaceOfferResource.Get");
             scope.Start();
             try
             {
@@ -124,12 +124,12 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
                 };
                 HttpMessage message = _marketplaceOffersRestClient.CreateGetRequest(Id.SubscriptionId, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<OfferPlanGroupData> response = Response.FromValue(OfferPlanGroupData.FromResponse(result), result);
+                Response<PaloAltoNetworksMarketplaceOfferData> response = Response.FromValue(PaloAltoNetworksMarketplaceOfferData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new OfferPlanGroupResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new PaloAltoNetworksMarketplaceOfferResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -155,14 +155,14 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="OfferPlanGroupResource"/>. </description>
+        /// <description> <see cref="PaloAltoNetworksMarketplaceOfferResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual Response<OfferPlanGroupResource> Get(CancellationToken cancellationToken = default)
+        public virtual Response<PaloAltoNetworksMarketplaceOfferResource> Get(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _marketplaceOffersClientDiagnostics.CreateScope("OfferPlanGroupResource.Get");
+            using DiagnosticScope scope = _marketplaceOffersClientDiagnostics.CreateScope("PaloAltoNetworksMarketplaceOfferResource.Get");
             scope.Start();
             try
             {
@@ -172,12 +172,12 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
                 };
                 HttpMessage message = _marketplaceOffersRestClient.CreateGetRequest(Id.SubscriptionId, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<OfferPlanGroupData> response = Response.FromValue(OfferPlanGroupData.FromResponse(result), result);
+                Response<PaloAltoNetworksMarketplaceOfferData> response = Response.FromValue(PaloAltoNetworksMarketplaceOfferData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new OfferPlanGroupResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new PaloAltoNetworksMarketplaceOfferResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {

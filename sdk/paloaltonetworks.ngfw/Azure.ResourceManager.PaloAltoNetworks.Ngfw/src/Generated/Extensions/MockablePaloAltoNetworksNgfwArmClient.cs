@@ -72,12 +72,12 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
             return new AIGatewayLogSettingsResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="OfferPlanGroupResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="PaloAltoNetworksMarketplaceOfferResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="OfferPlanGroupResource"/> object. </returns>
-        public virtual OfferPlanGroupResource GetOfferPlanGroupResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="PaloAltoNetworksMarketplaceOfferResource"/> object. </returns>
+        public virtual PaloAltoNetworksMarketplaceOfferResource GetPaloAltoNetworksMarketplaceOfferResource(ResourceIdentifier id)
         {
-            return new OfferPlanGroupResource(Client, id);
+            return new PaloAltoNetworksMarketplaceOfferResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="GlobalRulestackResource"/> along with the instance operations that can be performed on it but with no data. </summary>

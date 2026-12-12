@@ -20,28 +20,28 @@ using Azure.ResourceManager.Resources;
 namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
 {
     /// <summary>
-    /// A class representing a collection of <see cref="OfferPlanGroupResource"/> and their operations.
-    /// Each <see cref="OfferPlanGroupResource"/> in the collection will belong to the same instance of <see cref="SubscriptionResource"/>.
-    /// To get a <see cref="OfferPlanGroupCollection"/> instance call the GetOfferPlanGroups method from an instance of <see cref="SubscriptionResource"/>.
+    /// A class representing a collection of <see cref="PaloAltoNetworksMarketplaceOfferResource"/> and their operations.
+    /// Each <see cref="PaloAltoNetworksMarketplaceOfferResource"/> in the collection will belong to the same instance of <see cref="SubscriptionResource"/>.
+    /// To get a <see cref="PaloAltoNetworksMarketplaceOfferCollection"/> instance call the GetPaloAltoNetworksMarketplaceOffers method from an instance of <see cref="SubscriptionResource"/>.
     /// </summary>
-    public partial class OfferPlanGroupCollection : ArmCollection, IEnumerable<OfferPlanGroupResource>, IAsyncEnumerable<OfferPlanGroupResource>
+    public partial class PaloAltoNetworksMarketplaceOfferCollection : ArmCollection, IEnumerable<PaloAltoNetworksMarketplaceOfferResource>, IAsyncEnumerable<PaloAltoNetworksMarketplaceOfferResource>
     {
         private readonly ClientDiagnostics _marketplaceOffersClientDiagnostics;
         private readonly MarketplaceOffers _marketplaceOffersRestClient;
 
-        /// <summary> Initializes a new instance of OfferPlanGroupCollection for mocking. </summary>
-        protected OfferPlanGroupCollection()
+        /// <summary> Initializes a new instance of PaloAltoNetworksMarketplaceOfferCollection for mocking. </summary>
+        protected PaloAltoNetworksMarketplaceOfferCollection()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="OfferPlanGroupCollection"/> class. </summary>
+        /// <summary> Initializes a new instance of <see cref="PaloAltoNetworksMarketplaceOfferCollection"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
-        internal OfferPlanGroupCollection(ArmClient client, ResourceIdentifier id) : base(client, id)
+        internal PaloAltoNetworksMarketplaceOfferCollection(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            TryGetApiVersion(OfferPlanGroupResource.ResourceType, out string offerPlanGroupApiVersion);
-            _marketplaceOffersClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.PaloAltoNetworks.Ngfw", OfferPlanGroupResource.ResourceType.Namespace, Diagnostics);
-            _marketplaceOffersRestClient = new MarketplaceOffers(_marketplaceOffersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, offerPlanGroupApiVersion ?? "2026-11-27-preview");
+            TryGetApiVersion(PaloAltoNetworksMarketplaceOfferResource.ResourceType, out string paloAltoNetworksMarketplaceOfferApiVersion);
+            _marketplaceOffersClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.PaloAltoNetworks.Ngfw", PaloAltoNetworksMarketplaceOfferResource.ResourceType.Namespace, Diagnostics);
+            _marketplaceOffersRestClient = new MarketplaceOffers(_marketplaceOffersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, paloAltoNetworksMarketplaceOfferApiVersion ?? "2026-11-27-preview");
             ValidateResourceId(id);
         }
 
@@ -76,11 +76,11 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="offerName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="offerName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Response<OfferPlanGroupResource>> GetAsync(string offerName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<PaloAltoNetworksMarketplaceOfferResource>> GetAsync(string offerName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(offerName, nameof(offerName));
 
-            using DiagnosticScope scope = _marketplaceOffersClientDiagnostics.CreateScope("OfferPlanGroupCollection.Get");
+            using DiagnosticScope scope = _marketplaceOffersClientDiagnostics.CreateScope("PaloAltoNetworksMarketplaceOfferCollection.Get");
             scope.Start();
             try
             {
@@ -90,12 +90,12 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
                 };
                 HttpMessage message = _marketplaceOffersRestClient.CreateGetRequest(Id.SubscriptionId, offerName, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<OfferPlanGroupData> response = Response.FromValue(OfferPlanGroupData.FromResponse(result), result);
+                Response<PaloAltoNetworksMarketplaceOfferData> response = Response.FromValue(PaloAltoNetworksMarketplaceOfferData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new OfferPlanGroupResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new PaloAltoNetworksMarketplaceOfferResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -125,11 +125,11 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="offerName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="offerName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Response<OfferPlanGroupResource> Get(string offerName, CancellationToken cancellationToken = default)
+        public virtual Response<PaloAltoNetworksMarketplaceOfferResource> Get(string offerName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(offerName, nameof(offerName));
 
-            using DiagnosticScope scope = _marketplaceOffersClientDiagnostics.CreateScope("OfferPlanGroupCollection.Get");
+            using DiagnosticScope scope = _marketplaceOffersClientDiagnostics.CreateScope("PaloAltoNetworksMarketplaceOfferCollection.Get");
             scope.Start();
             try
             {
@@ -139,12 +139,12 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
                 };
                 HttpMessage message = _marketplaceOffersRestClient.CreateGetRequest(Id.SubscriptionId, offerName, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<OfferPlanGroupData> response = Response.FromValue(OfferPlanGroupData.FromResponse(result), result);
+                Response<PaloAltoNetworksMarketplaceOfferData> response = Response.FromValue(PaloAltoNetworksMarketplaceOfferData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new OfferPlanGroupResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new PaloAltoNetworksMarketplaceOfferResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -172,14 +172,14 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="OfferPlanGroupResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<OfferPlanGroupResource> GetAllAsync(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="PaloAltoNetworksMarketplaceOfferResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<PaloAltoNetworksMarketplaceOfferResource> GetAllAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<OfferPlanGroupData, OfferPlanGroupResource>(new MarketplaceOffers.GetBySubscriptionAsyncCollectionResultOfT(_marketplaceOffersRestClient, Id.SubscriptionId, context, "OfferPlanGroupCollection.GetAll"), data => new OfferPlanGroupResource(Client, data));
+            return new AsyncPageableWrapper<PaloAltoNetworksMarketplaceOfferData, PaloAltoNetworksMarketplaceOfferResource>(new MarketplaceOffers.GetBySubscriptionAsyncCollectionResultOfT(_marketplaceOffersRestClient, Id.SubscriptionId, context, "PaloAltoNetworksMarketplaceOfferCollection.GetAll"), data => new PaloAltoNetworksMarketplaceOfferResource(Client, data));
         }
 
         /// <summary>
@@ -201,14 +201,14 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="OfferPlanGroupResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<OfferPlanGroupResource> GetAll(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="PaloAltoNetworksMarketplaceOfferResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<PaloAltoNetworksMarketplaceOfferResource> GetAll(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<OfferPlanGroupData, OfferPlanGroupResource>(new MarketplaceOffers.GetBySubscriptionCollectionResultOfT(_marketplaceOffersRestClient, Id.SubscriptionId, context, "OfferPlanGroupCollection.GetAll"), data => new OfferPlanGroupResource(Client, data));
+            return new PageableWrapper<PaloAltoNetworksMarketplaceOfferData, PaloAltoNetworksMarketplaceOfferResource>(new MarketplaceOffers.GetBySubscriptionCollectionResultOfT(_marketplaceOffersRestClient, Id.SubscriptionId, context, "PaloAltoNetworksMarketplaceOfferCollection.GetAll"), data => new PaloAltoNetworksMarketplaceOfferResource(Client, data));
         }
 
         /// <summary>
@@ -236,7 +236,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
         {
             Argument.AssertNotNullOrEmpty(offerName, nameof(offerName));
 
-            using DiagnosticScope scope = _marketplaceOffersClientDiagnostics.CreateScope("OfferPlanGroupCollection.Exists");
+            using DiagnosticScope scope = _marketplaceOffersClientDiagnostics.CreateScope("PaloAltoNetworksMarketplaceOfferCollection.Exists");
             scope.Start();
             try
             {
@@ -247,14 +247,14 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
                 HttpMessage message = _marketplaceOffersRestClient.CreateGetRequest(Id.SubscriptionId, offerName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<OfferPlanGroupData> response = default;
+                Response<PaloAltoNetworksMarketplaceOfferData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(OfferPlanGroupData.FromResponse(result), result);
+                        response = Response.FromValue(PaloAltoNetworksMarketplaceOfferData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((OfferPlanGroupData)null, result);
+                        response = Response.FromValue((PaloAltoNetworksMarketplaceOfferData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
         {
             Argument.AssertNotNullOrEmpty(offerName, nameof(offerName));
 
-            using DiagnosticScope scope = _marketplaceOffersClientDiagnostics.CreateScope("OfferPlanGroupCollection.Exists");
+            using DiagnosticScope scope = _marketplaceOffersClientDiagnostics.CreateScope("PaloAltoNetworksMarketplaceOfferCollection.Exists");
             scope.Start();
             try
             {
@@ -304,14 +304,14 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
                 HttpMessage message = _marketplaceOffersRestClient.CreateGetRequest(Id.SubscriptionId, offerName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<OfferPlanGroupData> response = default;
+                Response<PaloAltoNetworksMarketplaceOfferData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(OfferPlanGroupData.FromResponse(result), result);
+                        response = Response.FromValue(PaloAltoNetworksMarketplaceOfferData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((OfferPlanGroupData)null, result);
+                        response = Response.FromValue((PaloAltoNetworksMarketplaceOfferData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -346,11 +346,11 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="offerName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="offerName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<NullableResponse<OfferPlanGroupResource>> GetIfExistsAsync(string offerName, CancellationToken cancellationToken = default)
+        public virtual async Task<NullableResponse<PaloAltoNetworksMarketplaceOfferResource>> GetIfExistsAsync(string offerName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(offerName, nameof(offerName));
 
-            using DiagnosticScope scope = _marketplaceOffersClientDiagnostics.CreateScope("OfferPlanGroupCollection.GetIfExists");
+            using DiagnosticScope scope = _marketplaceOffersClientDiagnostics.CreateScope("PaloAltoNetworksMarketplaceOfferCollection.GetIfExists");
             scope.Start();
             try
             {
@@ -361,23 +361,23 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
                 HttpMessage message = _marketplaceOffersRestClient.CreateGetRequest(Id.SubscriptionId, offerName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<OfferPlanGroupData> response = default;
+                Response<PaloAltoNetworksMarketplaceOfferData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(OfferPlanGroupData.FromResponse(result), result);
+                        response = Response.FromValue(PaloAltoNetworksMarketplaceOfferData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((OfferPlanGroupData)null, result);
+                        response = Response.FromValue((PaloAltoNetworksMarketplaceOfferData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
                 }
                 if (response.Value == null)
                 {
-                    return new NoValueResponse<OfferPlanGroupResource>(response.GetRawResponse());
+                    return new NoValueResponse<PaloAltoNetworksMarketplaceOfferResource>(response.GetRawResponse());
                 }
-                return Response.FromValue(new OfferPlanGroupResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new PaloAltoNetworksMarketplaceOfferResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -407,11 +407,11 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="offerName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="offerName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual NullableResponse<OfferPlanGroupResource> GetIfExists(string offerName, CancellationToken cancellationToken = default)
+        public virtual NullableResponse<PaloAltoNetworksMarketplaceOfferResource> GetIfExists(string offerName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(offerName, nameof(offerName));
 
-            using DiagnosticScope scope = _marketplaceOffersClientDiagnostics.CreateScope("OfferPlanGroupCollection.GetIfExists");
+            using DiagnosticScope scope = _marketplaceOffersClientDiagnostics.CreateScope("PaloAltoNetworksMarketplaceOfferCollection.GetIfExists");
             scope.Start();
             try
             {
@@ -422,23 +422,23 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
                 HttpMessage message = _marketplaceOffersRestClient.CreateGetRequest(Id.SubscriptionId, offerName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<OfferPlanGroupData> response = default;
+                Response<PaloAltoNetworksMarketplaceOfferData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(OfferPlanGroupData.FromResponse(result), result);
+                        response = Response.FromValue(PaloAltoNetworksMarketplaceOfferData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((OfferPlanGroupData)null, result);
+                        response = Response.FromValue((PaloAltoNetworksMarketplaceOfferData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
                 }
                 if (response.Value == null)
                 {
-                    return new NoValueResponse<OfferPlanGroupResource>(response.GetRawResponse());
+                    return new NoValueResponse<PaloAltoNetworksMarketplaceOfferResource>(response.GetRawResponse());
                 }
-                return Response.FromValue(new OfferPlanGroupResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new PaloAltoNetworksMarketplaceOfferResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -447,7 +447,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
             }
         }
 
-        IEnumerator<OfferPlanGroupResource> IEnumerable<OfferPlanGroupResource>.GetEnumerator()
+        IEnumerator<PaloAltoNetworksMarketplaceOfferResource> IEnumerable<PaloAltoNetworksMarketplaceOfferResource>.GetEnumerator()
         {
             return GetAll().GetEnumerator();
         }
@@ -458,7 +458,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
         }
 
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        IAsyncEnumerator<OfferPlanGroupResource> IAsyncEnumerable<OfferPlanGroupResource>.GetAsyncEnumerator(CancellationToken cancellationToken)
+        IAsyncEnumerator<PaloAltoNetworksMarketplaceOfferResource> IAsyncEnumerable<PaloAltoNetworksMarketplaceOfferResource>.GetAsyncEnumerator(CancellationToken cancellationToken)
         {
             return GetAllAsync(cancellationToken: cancellationToken).GetAsyncEnumerator(cancellationToken);
         }

@@ -58,11 +58,11 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
 
         private PaloAltoNetworksCloudngfwOperations PaloAltoNetworksCloudngfwOperationsRestClient => _paloAltoNetworksCloudngfwOperationsRestClient ??= new PaloAltoNetworksCloudngfwOperations(PaloAltoNetworksCloudngfwOperationsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-11-27-preview");
 
-        /// <summary> Gets a collection of OfferPlanGroups in the <see cref="SubscriptionResource"/>. </summary>
-        /// <returns> An object representing collection of OfferPlanGroups and their operations over a OfferPlanGroupResource. </returns>
-        public virtual OfferPlanGroupCollection GetOfferPlanGroups()
+        /// <summary> Gets a collection of PaloAltoNetworksMarketplaceOffers in the <see cref="SubscriptionResource"/>. </summary>
+        /// <returns> An object representing collection of PaloAltoNetworksMarketplaceOffers and their operations over a PaloAltoNetworksMarketplaceOfferResource. </returns>
+        public virtual PaloAltoNetworksMarketplaceOfferCollection GetPaloAltoNetworksMarketplaceOffers()
         {
-            return GetCachedClient(client => new OfferPlanGroupCollection(client, Id));
+            return GetCachedClient(client => new PaloAltoNetworksMarketplaceOfferCollection(client, Id));
         }
 
         /// <summary>
@@ -87,11 +87,11 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="offerName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="offerName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<OfferPlanGroupResource>> GetOfferPlanGroupAsync(string offerName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<PaloAltoNetworksMarketplaceOfferResource>> GetPaloAltoNetworksMarketplaceOfferAsync(string offerName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(offerName, nameof(offerName));
 
-            return await GetOfferPlanGroups().GetAsync(offerName, cancellationToken).ConfigureAwait(false);
+            return await GetPaloAltoNetworksMarketplaceOffers().GetAsync(offerName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -116,11 +116,11 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="offerName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="offerName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<OfferPlanGroupResource> GetOfferPlanGroup(string offerName, CancellationToken cancellationToken = default)
+        public virtual Response<PaloAltoNetworksMarketplaceOfferResource> GetPaloAltoNetworksMarketplaceOffer(string offerName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(offerName, nameof(offerName));
 
-            return GetOfferPlanGroups().Get(offerName, cancellationToken);
+            return GetPaloAltoNetworksMarketplaceOffers().Get(offerName, cancellationToken);
         }
 
         /// <summary>
