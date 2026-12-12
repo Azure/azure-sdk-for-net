@@ -18,7 +18,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <summary> Initializes a new instance of <see cref="FileShareRecoveryConfig"/>. </summary>
         /// <param name="storageAccount"> The target storage account. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="storageAccount"/> is null. </exception>
-        public FileShareRecoveryConfig(TargetResourceSpec storageAccount) : base(WorkloadType.AzureFileShare)
+        public FileShareRecoveryConfig(TargetResourceSpecification storageAccount) : base(WorkloadType.AzureFileShare)
         {
             Argument.AssertNotNull(storageAccount, nameof(storageAccount));
 
@@ -32,21 +32,21 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="storageAccount"> The target storage account. </param>
         /// <param name="targetFolderPath"> The destination folder path in the target file share. </param>
         /// <param name="identity"> The system-assigned and/or user-assigned managed identities used for restore. </param>
-        /// <param name="copyOptions"> The behavior when a copied file already exists. </param>
-        internal FileShareRecoveryConfig(WorkloadType workloadType, IDictionary<string, BinaryData> additionalBinaryDataProperties, string targetNamePrefix, TargetResourceSpec storageAccount, string targetFolderPath, ManagedServiceIdentity identity, CopyOptions? copyOptions) : base(workloadType, additionalBinaryDataProperties)
+        /// <param name="copyOption"> The behavior when a copied file already exists. </param>
+        internal FileShareRecoveryConfig(WorkloadType workloadType, IDictionary<string, BinaryData> additionalBinaryDataProperties, string targetNamePrefix, TargetResourceSpecification storageAccount, string targetFolderPath, ManagedServiceIdentity identity, FileShareCopyOption? copyOption) : base(workloadType, additionalBinaryDataProperties)
         {
             TargetNamePrefix = targetNamePrefix;
             StorageAccount = storageAccount;
             TargetFolderPath = targetFolderPath;
             Identity = identity;
-            CopyOptions = copyOptions;
+            CopyOption = copyOption;
         }
 
         /// <summary> The prefix used when naming recovered file shares. </summary>
         public string TargetNamePrefix { get; set; }
 
         /// <summary> The target storage account. </summary>
-        public TargetResourceSpec StorageAccount { get; set; }
+        public TargetResourceSpecification StorageAccount { get; set; }
 
         /// <summary> The destination folder path in the target file share. </summary>
         public string TargetFolderPath { get; set; }
@@ -55,6 +55,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         public ManagedServiceIdentity Identity { get; set; }
 
         /// <summary> The behavior when a copied file already exists. </summary>
-        public CopyOptions? CopyOptions { get; set; }
+        public FileShareCopyOption? CopyOption { get; set; }
     }
 }

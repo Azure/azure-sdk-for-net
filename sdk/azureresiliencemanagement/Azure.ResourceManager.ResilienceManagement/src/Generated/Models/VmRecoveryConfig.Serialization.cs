@@ -156,11 +156,11 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             RecoveryType? recoveryType = default;
             string targetNamePrefix = default;
-            TargetResourceSpec resourceGroup = default;
-            TargetResourceSpec virtualNetwork = default;
-            TargetResourceSpec subnet = default;
-            TargetResourceSpec storageAccount = default;
-            TargetResourceSpec diskEncryptionSet = default;
+            TargetResourceSpecification resourceGroup = default;
+            TargetResourceSpecification virtualNetwork = default;
+            TargetResourceSpecification subnet = default;
+            TargetResourceSpecification storageAccount = default;
+            TargetResourceSpecification diskEncryptionSet = default;
             ManagedServiceIdentity identity = default;
             IList<string> zones = default;
             foreach (var prop in element.EnumerateObject())
@@ -186,22 +186,22 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 }
                 if (prop.NameEquals("resourceGroup"u8))
                 {
-                    resourceGroup = TargetResourceSpec.DeserializeTargetResourceSpec(prop.Value, options);
+                    resourceGroup = TargetResourceSpecification.DeserializeTargetResourceSpecification(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("virtualNetwork"u8))
                 {
-                    virtualNetwork = TargetResourceSpec.DeserializeTargetResourceSpec(prop.Value, options);
+                    virtualNetwork = TargetResourceSpecification.DeserializeTargetResourceSpecification(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("subnet"u8))
                 {
-                    subnet = TargetResourceSpec.DeserializeTargetResourceSpec(prop.Value, options);
+                    subnet = TargetResourceSpecification.DeserializeTargetResourceSpecification(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("storageAccount"u8))
                 {
-                    storageAccount = TargetResourceSpec.DeserializeTargetResourceSpec(prop.Value, options);
+                    storageAccount = TargetResourceSpecification.DeserializeTargetResourceSpecification(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("diskEncryptionSet"u8))
@@ -210,7 +210,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                     {
                         continue;
                     }
-                    diskEncryptionSet = TargetResourceSpec.DeserializeTargetResourceSpec(prop.Value, options);
+                    diskEncryptionSet = TargetResourceSpecification.DeserializeTargetResourceSpecification(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("identity"u8))

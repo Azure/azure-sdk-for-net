@@ -25,7 +25,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="overwriteOption"> The behavior when the restore target already exists. </param>
         /// <param name="instanceName"> The target database instance name. </param>
         /// <param name="isNonRecoverable"> Indicates whether the database is left in the NORECOVERY state after restore. </param>
-        internal SqlDatabaseInAzureVmRecoveryConfig(WorkloadType workloadType, IDictionary<string, BinaryData> additionalBinaryDataProperties, RecoveryType? recoveryType, string targetNamePrefix, string targetDirectoryForFileRestore, ResourceIdentifier targetVirtualMachineId, ResourceIdentifier targetVaultId, OverwriteOptions? overwriteOption, string instanceName, bool? isNonRecoverable) : base(workloadType, additionalBinaryDataProperties, recoveryType, targetNamePrefix, targetDirectoryForFileRestore, targetVirtualMachineId, targetVaultId, overwriteOption, instanceName)
+        internal SqlDatabaseInAzureVmRecoveryConfig(WorkloadType workloadType, IDictionary<string, BinaryData> additionalBinaryDataProperties, RecoveryType? recoveryType, string targetNamePrefix, string targetDirectoryForFileRestore, ResourceIdentifier targetVirtualMachineId, ResourceIdentifier targetVaultId, DatabaseOverwriteOption? overwriteOption, string instanceName, bool? isNonRecoverable) : base(workloadType, additionalBinaryDataProperties, recoveryType, targetNamePrefix, targetDirectoryForFileRestore, targetVirtualMachineId, targetVaultId, overwriteOption, instanceName)
         {
             IsNonRecoverable = isNonRecoverable;
         }

@@ -163,6 +163,25 @@ namespace Azure.ResourceManager.ResilienceManagement.Tests
             var legacyFactory = ArmResilienceManagementModelFactory.UnifiedResilienceItemProperties(
                 null, null, properties.ZonalResiliency, null, default);
             Assert.That(legacyFactory.ZonalResiliency, Is.SameAs(properties.ZonalResiliency));
+
+            var omittedPosture = ModelReaderWriter.Read<UnifiedResilienceItemProperties>(
+                BinaryData.FromString("{}"), WireOptions, AzureResourceManagerResilienceManagementContext.Default);
+            Assert.That(omittedPosture.ResiliencyPosture, Is.Null);
+            Assert.That(omittedPosture.ZonalResiliency, Is.Null);
+
+            var nullPosture = ModelReaderWriter.Read<UnifiedResilienceItemProperties>(
+                BinaryData.FromString("{\"resiliencyPosture\":null}"), WireOptions, AzureResourceManagerResilienceManagementContext.Default);
+            Assert.That(nullPosture.ResiliencyPosture, Is.Null);
+            Assert.That(nullPosture.ZonalResiliency, Is.Null);
+
+            var defaultFactory = ArmResilienceManagementModelFactory.UnifiedResilienceItemProperties();
+            Assert.That(defaultFactory.ResiliencyPosture, Is.Null);
+            Assert.That(defaultFactory.ZonalResiliency, Is.Null);
+
+            var legacyNullFactory = ArmResilienceManagementModelFactory.UnifiedResilienceItemProperties(
+                null, null, (UnifiedResilienceItemZonalResiliencyPosture)null, null, default);
+            Assert.That(legacyNullFactory.ResiliencyPosture, Is.Null);
+            Assert.That(legacyNullFactory.ZonalResiliency, Is.Null);
         }
 
         [TestCase(null)]
@@ -215,18 +234,33 @@ namespace Azure.ResourceManager.ResilienceManagement.Tests
         public void RecoveryProfileCreateRetainsRequiredFields()
         {
             var targetScope = new TargetScope(Guid.Empty, AzureLocation.WestUS);
-            var workload = new FileShareRecoveryConfig(new TargetResourceSpec(new ResourceType("Microsoft.Storage/storageAccounts")));
+            var workload = new FileShareRecoveryConfig(new TargetResourceSpecification(new ResourceType("Microsoft.Storage/storageAccounts")))
+            {
+                CopyOption = FileShareCopyOption.Overwrite
+            };
             Assert.Throws<ArgumentNullException>(() => new RecoveryConfigProfileProperties(null, workload));
             Assert.Throws<ArgumentNullException>(() => new RecoveryConfigProfileProperties(targetScope, null));
             var data = new RecoveryConfigProfileData
             {
                 Properties = new RecoveryConfigProfileProperties(targetScope, workload)
+                {
+                    RecoveryPointPolicy = new RecoveryPointPolicy(RecoveryPointPolicyType.Latest, new[] { RecoveryPointBackupType.Snapshot })
+                }
             };
+
+            Assert.That(data.Properties.RecoveryPointPolicy.BackupTypes, Is.EquivalentTo(new[] { RecoveryPointBackupType.Snapshot }));
+            Assert.That(RecoveryType.CreateNewVm.ToString(), Is.EqualTo("CreateNewVM"));
 
             using JsonDocument json = JsonDocument.Parse(ModelReaderWriter.Write(data, WireOptions, AzureResourceManagerResilienceManagementContext.Default));
             JsonElement properties = json.RootElement.GetProperty("properties");
             Assert.That(properties.GetProperty("targetScope").GetProperty("location").GetString(), Is.EqualTo("westus"));
             Assert.That(properties.GetProperty("workloadConfig").GetProperty("workloadType").GetString(), Is.EqualTo("AzureFileShare"));
+            Assert.That(properties.GetProperty("workloadConfig").GetProperty("copyOptions").GetString(), Is.EqualTo("Overwrite"));
+            Assert.That(properties.GetProperty("recoveryPointPolicy").GetProperty("backupType")[0].GetString(), Is.EqualTo("Snapshot"));
+
+            var readBack = ModelReaderWriter.Read<RecoveryConfigProfileProperties>(
+                BinaryData.FromString("{\"needsAttention\":true}"), WireOptions, AzureResourceManagerResilienceManagementContext.Default);
+            Assert.That(readBack.IsAttentionRequired, Is.True);
         }
 
         [TestCase("{}")]
@@ -321,7 +355,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Tests
                 TargetDirectoryForFileRestore = @"C:\restore",
                 TargetVirtualMachineId = vmId,
                 TargetVaultId = vaultId,
-                OverwriteOption = OverwriteOptions.Overwrite,
+                OverwriteOption = DatabaseOverwriteOption.Overwrite,
                 InstanceName = "MSSQLSERVER",
                 IsNonRecoverable = true
             };
@@ -349,7 +383,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Tests
             Assert.That(typed.TargetDirectoryForFileRestore, Is.EqualTo(@"C:\restore"));
             Assert.That(typed.TargetVirtualMachineId, Is.EqualTo(vmId));
             Assert.That(typed.TargetVaultId, Is.EqualTo(vaultId));
-            Assert.That(typed.OverwriteOption, Is.EqualTo(OverwriteOptions.Overwrite));
+            Assert.That(typed.OverwriteOption, Is.EqualTo(DatabaseOverwriteOption.Overwrite));
             Assert.That(typed.InstanceName, Is.EqualTo("MSSQLSERVER"));
             Assert.That(typed.IsNonRecoverable, Is.True);
 
@@ -371,7 +405,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Tests
             var dbConfig = (DatabaseRecoveryConfig)fromWorkload;
             Assert.That(dbConfig.WorkloadType.ToString(), Is.EqualTo(discriminator));
             Assert.That(dbConfig.TargetNamePrefix, Is.EqualTo("dr-"));
-            Assert.That(dbConfig.OverwriteOption, Is.EqualTo(OverwriteOptions.FailOnConflict));
+            Assert.That(dbConfig.OverwriteOption, Is.EqualTo(DatabaseOverwriteOption.FailOnConflict));
             Assert.That(dbConfig.InstanceName, Is.EqualTo("inst1"));
 
             DatabaseRecoveryConfig fromDb = ModelReaderWriter.Read<DatabaseRecoveryConfig>(data, WireOptions, AzureResourceManagerResilienceManagementContext.Default);
@@ -392,11 +426,11 @@ namespace Azure.ResourceManager.ResilienceManagement.Tests
             Assert.That(new OracleInAzureVmRecoveryConfig().WorkloadType, Is.EqualTo(WorkloadType.OracleInAzureVm));
 
             SqlDatabaseInAzureVmRecoveryConfig sql = ArmResilienceManagementModelFactory.SqlDatabaseInAzureVmRecoveryConfig(
-                overwriteOption: OverwriteOptions.FailOnConflict,
+                overwriteOption: DatabaseOverwriteOption.FailOnConflict,
                 instanceName: "SQL1",
                 isNonRecoverable: false);
             Assert.That(sql.WorkloadType, Is.EqualTo(WorkloadType.SqlDatabaseInAzureVm));
-            Assert.That(sql.OverwriteOption, Is.EqualTo(OverwriteOptions.FailOnConflict));
+            Assert.That(sql.OverwriteOption, Is.EqualTo(DatabaseOverwriteOption.FailOnConflict));
             Assert.That(sql.InstanceName, Is.EqualTo("SQL1"));
             Assert.That(sql.IsNonRecoverable, Is.False);
 
@@ -421,7 +455,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Tests
             DatabaseRecoveryConfig unknownDb = ModelReaderWriter.Read<DatabaseRecoveryConfig>(dbPayload, options, AzureResourceManagerResilienceManagementContext.Default);
             Assert.That(unknownDb, Is.Not.Null);
             Assert.That(unknownDb.WorkloadType, Is.EqualTo(new WorkloadType("FutureDbInAzureVM")));
-            Assert.That(unknownDb.OverwriteOption, Is.EqualTo(OverwriteOptions.Overwrite));
+            Assert.That(unknownDb.OverwriteOption, Is.EqualTo(DatabaseOverwriteOption.Overwrite));
             Assert.That(unknownDb.InstanceName, Is.EqualTo("inst"));
 
             using JsonDocument dbJson = JsonDocument.Parse(ModelReaderWriter.Write(unknownDb, options, AzureResourceManagerResilienceManagementContext.Default));

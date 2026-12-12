@@ -162,7 +162,7 @@ namespace Azure.ResourceManager.ResilienceManagement
     [ModelReaderWriterBuildable(typeof(SqlDatabaseInAzureVmRecoveryConfig))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
     [ModelReaderWriterBuildable(typeof(TargetEnvironment))]
-    [ModelReaderWriterBuildable(typeof(TargetResourceSpec))]
+    [ModelReaderWriterBuildable(typeof(TargetResourceSpecification))]
     [ModelReaderWriterBuildable(typeof(TargetScope))]
     [ModelReaderWriterBuildable(typeof(TestFailoverCleanupContent))]
     [ModelReaderWriterBuildable(typeof(UnifiedResilienceItemBillingInfo))]

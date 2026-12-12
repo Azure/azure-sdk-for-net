@@ -99,10 +99,10 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 writer.WritePropertyName("identity"u8);
                 ((IJsonModel<ManagedServiceIdentity>)Identity).Write(writer, options.Format == "W" ? ModelSerializationExtensions.WireV3Options : ModelSerializationExtensions.JsonV3Options);
             }
-            if (Optional.IsDefined(CopyOptions))
+            if (Optional.IsDefined(CopyOption))
             {
                 writer.WritePropertyName("copyOptions"u8);
-                writer.WriteStringValue(CopyOptions.Value.ToString());
+                writer.WriteStringValue(CopyOption.Value.ToString());
             }
         }
 
@@ -134,10 +134,10 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             WorkloadType workloadType = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             string targetNamePrefix = default;
-            TargetResourceSpec storageAccount = default;
+            TargetResourceSpecification storageAccount = default;
             string targetFolderPath = default;
             ManagedServiceIdentity identity = default;
-            CopyOptions? copyOptions = default;
+            FileShareCopyOption? copyOption = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("workloadType"u8))
@@ -152,7 +152,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 }
                 if (prop.NameEquals("storageAccount"u8))
                 {
-                    storageAccount = TargetResourceSpec.DeserializeTargetResourceSpec(prop.Value, options);
+                    storageAccount = TargetResourceSpecification.DeserializeTargetResourceSpecification(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("targetFolderPath"u8))
@@ -175,7 +175,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                     {
                         continue;
                     }
-                    copyOptions = new CopyOptions(prop.Value.GetString());
+                    copyOption = new FileShareCopyOption(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")
@@ -190,7 +190,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 storageAccount,
                 targetFolderPath,
                 identity,
-                copyOptions);
+                copyOption);
         }
     }
 }

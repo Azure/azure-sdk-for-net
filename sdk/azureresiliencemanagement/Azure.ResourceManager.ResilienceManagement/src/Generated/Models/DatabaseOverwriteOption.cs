@@ -12,7 +12,7 @@ using System.Globalization;
 namespace Azure.ResourceManager.ResilienceManagement.Models
 {
     /// <summary> The behavior when a database restore target already exists. </summary>
-    public readonly partial struct OverwriteOptions : IEquatable<OverwriteOptions>
+    public readonly partial struct DatabaseOverwriteOption : IEquatable<DatabaseOverwriteOption>
     {
         private readonly int _value;
         /// <summary> The overwrite option is invalid or unspecified. </summary>
@@ -22,42 +22,42 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <summary> Overwrite the existing restore target. </summary>
         private const int OverwriteValue = 2;
 
-        /// <summary> Initializes a new instance of <see cref="OverwriteOptions"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="DatabaseOverwriteOption"/>. </summary>
         /// <param name="value"> The value. </param>
-        public OverwriteOptions(int value)
+        public DatabaseOverwriteOption(int value)
         {
             _value = value;
         }
 
         /// <summary> The overwrite option is invalid or unspecified. </summary>
-        public static OverwriteOptions Invalid { get; } = new OverwriteOptions(InvalidValue);
+        public static DatabaseOverwriteOption Invalid { get; } = new DatabaseOverwriteOption(InvalidValue);
 
         /// <summary> Fail the restore when the target conflicts with an existing resource. </summary>
-        public static OverwriteOptions FailOnConflict { get; } = new OverwriteOptions(FailOnConflictValue);
+        public static DatabaseOverwriteOption FailOnConflict { get; } = new DatabaseOverwriteOption(FailOnConflictValue);
 
         /// <summary> Overwrite the existing restore target. </summary>
-        public static OverwriteOptions Overwrite { get; } = new OverwriteOptions(OverwriteValue);
+        public static DatabaseOverwriteOption Overwrite { get; } = new DatabaseOverwriteOption(OverwriteValue);
 
-        /// <summary> Determines if two <see cref="OverwriteOptions"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="DatabaseOverwriteOption"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(OverwriteOptions left, OverwriteOptions right) => left.Equals(right);
+        public static bool operator ==(DatabaseOverwriteOption left, DatabaseOverwriteOption right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="OverwriteOptions"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="DatabaseOverwriteOption"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(OverwriteOptions left, OverwriteOptions right) => !left.Equals(right);
+        public static bool operator !=(DatabaseOverwriteOption left, DatabaseOverwriteOption right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="OverwriteOptions"/>. </summary>
+        /// <summary> Converts a string to a <see cref="DatabaseOverwriteOption"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator OverwriteOptions(int value) => new OverwriteOptions(value);
+        public static implicit operator DatabaseOverwriteOption(int value) => new DatabaseOverwriteOption(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is OverwriteOptions other && Equals(other);
+        public override bool Equals(object obj) => obj is DatabaseOverwriteOption other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(OverwriteOptions other) => Equals(_value, other._value);
+        public bool Equals(DatabaseOverwriteOption other) => Equals(_value, other._value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

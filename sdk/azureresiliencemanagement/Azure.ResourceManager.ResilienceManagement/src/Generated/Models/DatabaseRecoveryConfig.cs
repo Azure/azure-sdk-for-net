@@ -24,7 +24,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="targetVaultId"> The Azure resource identifier of the target vault. </param>
         /// <param name="overwriteOption"> The behavior when the restore target already exists. </param>
         /// <param name="instanceName"> The target database instance name. </param>
-        internal DatabaseRecoveryConfig(WorkloadType workloadType, IDictionary<string, BinaryData> additionalBinaryDataProperties, RecoveryType? recoveryType, string targetNamePrefix, string targetDirectoryForFileRestore, ResourceIdentifier targetVirtualMachineId, ResourceIdentifier targetVaultId, OverwriteOptions? overwriteOption, string instanceName) : base(workloadType, additionalBinaryDataProperties)
+        internal DatabaseRecoveryConfig(WorkloadType workloadType, IDictionary<string, BinaryData> additionalBinaryDataProperties, RecoveryType? recoveryType, string targetNamePrefix, string targetDirectoryForFileRestore, ResourceIdentifier targetVirtualMachineId, ResourceIdentifier targetVaultId, DatabaseOverwriteOption? overwriteOption, string instanceName) : base(workloadType, additionalBinaryDataProperties)
         {
             RecoveryType = recoveryType;
             TargetNamePrefix = targetNamePrefix;
@@ -51,7 +51,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         public ResourceIdentifier TargetVaultId { get; set; }
 
         /// <summary> The behavior when the restore target already exists. </summary>
-        public OverwriteOptions? OverwriteOption { get; set; }
+        public DatabaseOverwriteOption? OverwriteOption { get; set; }
 
         /// <summary> The target database instance name. </summary>
         public string InstanceName { get; set; }

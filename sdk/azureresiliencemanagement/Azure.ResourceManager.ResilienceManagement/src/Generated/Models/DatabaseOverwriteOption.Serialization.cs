@@ -8,7 +8,7 @@
 namespace Azure.ResourceManager.ResilienceManagement.Models
 {
     /// <summary></summary>
-    public readonly partial struct OverwriteOptions
+    public readonly partial struct DatabaseOverwriteOption
     {
         internal int ToSerialInt32() => _value;
     }

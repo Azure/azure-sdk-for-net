@@ -24,7 +24,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="targetVaultId"> The Azure resource identifier of the target vault. </param>
         /// <param name="overwriteOption"> The behavior when the restore target already exists. </param>
         /// <param name="instanceName"> The target database instance name. </param>
-        internal SapAseInAzureVmRecoveryConfig(WorkloadType workloadType, IDictionary<string, BinaryData> additionalBinaryDataProperties, RecoveryType? recoveryType, string targetNamePrefix, string targetDirectoryForFileRestore, ResourceIdentifier targetVirtualMachineId, ResourceIdentifier targetVaultId, OverwriteOptions? overwriteOption, string instanceName) : base(workloadType, additionalBinaryDataProperties, recoveryType, targetNamePrefix, targetDirectoryForFileRestore, targetVirtualMachineId, targetVaultId, overwriteOption, instanceName)
+        internal SapAseInAzureVmRecoveryConfig(WorkloadType workloadType, IDictionary<string, BinaryData> additionalBinaryDataProperties, RecoveryType? recoveryType, string targetNamePrefix, string targetDirectoryForFileRestore, ResourceIdentifier targetVirtualMachineId, ResourceIdentifier targetVaultId, DatabaseOverwriteOption? overwriteOption, string instanceName) : base(workloadType, additionalBinaryDataProperties, recoveryType, targetNamePrefix, targetDirectoryForFileRestore, targetVirtualMachineId, targetVaultId, overwriteOption, instanceName)
         {
         }
     }

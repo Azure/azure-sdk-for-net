@@ -115,7 +115,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             string targetDirectoryForFileRestore = default;
             ResourceIdentifier targetVirtualMachineId = default;
             ResourceIdentifier targetVaultId = default;
-            OverwriteOptions? overwriteOption = default;
+            DatabaseOverwriteOption? overwriteOption = default;
             string instanceName = default;
             bool? isNonRecoverable = default;
             foreach (var prop in element.EnumerateObject())
@@ -168,7 +168,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                     {
                         continue;
                     }
-                    overwriteOption = new OverwriteOptions(prop.Value.GetInt32());
+                    overwriteOption = new DatabaseOverwriteOption(prop.Value.GetInt32());
                     continue;
                 }
                 if (prop.NameEquals("instanceName"u8))

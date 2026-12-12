@@ -37,18 +37,18 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="workloadConfig"> The workload-specific recovery configuration. </param>
         /// <param name="recoveryPointPolicy"> Default recovery point selection. </param>
         /// <param name="provisioningState"> The provisioning state of the recovery configuration profile. </param>
-        /// <param name="needsAttention"> Indicates whether the profile requires user attention. </param>
+        /// <param name="isAttentionRequired"> Indicates whether the profile requires user attention. </param>
         /// <param name="attentionReasons"> Structured reasons that the profile requires attention. </param>
         /// <param name="effectiveConfiguration"> The effective profile configuration resolved at read time. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal RecoveryConfigProfileProperties(WorkloadType workloadType, TargetScope targetScope, WorkloadConfig workloadConfig, RecoveryPointPolicy recoveryPointPolicy, ResilienceManagementProvisioningState? provisioningState, bool? needsAttention, IReadOnlyList<string> attentionReasons, EffectiveConfiguration effectiveConfiguration, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal RecoveryConfigProfileProperties(WorkloadType workloadType, TargetScope targetScope, WorkloadConfig workloadConfig, RecoveryPointPolicy recoveryPointPolicy, ResilienceManagementProvisioningState? provisioningState, bool? isAttentionRequired, IReadOnlyList<string> attentionReasons, EffectiveConfiguration effectiveConfiguration, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             WorkloadType = workloadType;
             TargetScope = targetScope;
             WorkloadConfig = workloadConfig;
             RecoveryPointPolicy = recoveryPointPolicy;
             ProvisioningState = provisioningState;
-            NeedsAttention = needsAttention;
+            IsAttentionRequired = isAttentionRequired;
             AttentionReasons = attentionReasons;
             EffectiveConfiguration = effectiveConfiguration;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -70,7 +70,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         public ResilienceManagementProvisioningState? ProvisioningState { get; }
 
         /// <summary> Indicates whether the profile requires user attention. </summary>
-        public bool? NeedsAttention { get; }
+        public bool? IsAttentionRequired { get; }
 
         /// <summary> Structured reasons that the profile requires attention. </summary>
         public IReadOnlyList<string> AttentionReasons { get; }

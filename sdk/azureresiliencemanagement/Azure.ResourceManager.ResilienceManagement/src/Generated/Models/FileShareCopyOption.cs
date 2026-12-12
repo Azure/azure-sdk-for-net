@@ -12,7 +12,7 @@ using Azure.ResourceManager.ResilienceManagement;
 namespace Azure.ResourceManager.ResilienceManagement.Models
 {
     /// <summary> The behavior when a copied file already exists. </summary>
-    public readonly partial struct CopyOptions : IEquatable<CopyOptions>
+    public readonly partial struct FileShareCopyOption : IEquatable<FileShareCopyOption>
     {
         private readonly string _value;
         /// <summary> Overwrite the existing file. </summary>
@@ -20,10 +20,10 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <summary> Skip the existing file. </summary>
         private const string SkipValue = "Skip";
 
-        /// <summary> Initializes a new instance of <see cref="CopyOptions"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="FileShareCopyOption"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public CopyOptions(string value)
+        public FileShareCopyOption(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -31,35 +31,35 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         }
 
         /// <summary> Overwrite the existing file. </summary>
-        public static CopyOptions Overwrite { get; } = new CopyOptions(OverwriteValue);
+        public static FileShareCopyOption Overwrite { get; } = new FileShareCopyOption(OverwriteValue);
 
         /// <summary> Skip the existing file. </summary>
-        public static CopyOptions Skip { get; } = new CopyOptions(SkipValue);
+        public static FileShareCopyOption Skip { get; } = new FileShareCopyOption(SkipValue);
 
-        /// <summary> Determines if two <see cref="CopyOptions"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="FileShareCopyOption"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(CopyOptions left, CopyOptions right) => left.Equals(right);
+        public static bool operator ==(FileShareCopyOption left, FileShareCopyOption right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="CopyOptions"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="FileShareCopyOption"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(CopyOptions left, CopyOptions right) => !left.Equals(right);
+        public static bool operator !=(FileShareCopyOption left, FileShareCopyOption right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="CopyOptions"/>. </summary>
+        /// <summary> Converts a string to a <see cref="FileShareCopyOption"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator CopyOptions(string value) => new CopyOptions(value);
+        public static implicit operator FileShareCopyOption(string value) => new FileShareCopyOption(value);
 
-        /// <summary> Converts a string to a <see cref="CopyOptions"/>. </summary>
+        /// <summary> Converts a string to a <see cref="FileShareCopyOption"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator CopyOptions?(string value) => value == null ? (CopyOptions?)null : new CopyOptions(value);
+        public static implicit operator FileShareCopyOption?(string value) => value == null ? (FileShareCopyOption?)null : new FileShareCopyOption(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is CopyOptions other && Equals(other);
+        public override bool Equals(object obj) => obj is FileShareCopyOption other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(CopyOptions other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(FileShareCopyOption other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -12,10 +12,10 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
     // suppress the generated factory overloads that expose a redundant string workloadType parameter and
     // provide clean overloads that bind each subtype's fixed WorkloadType discriminator, matching VmRecoveryConfig
     // and FileShareRecoveryConfig.
-    [CodeGenSuppress(nameof(SqlDatabaseInAzureVmRecoveryConfig), typeof(string), typeof(RecoveryType?), typeof(string), typeof(string), typeof(ResourceIdentifier), typeof(ResourceIdentifier), typeof(OverwriteOptions?), typeof(string), typeof(bool?))]
-    [CodeGenSuppress(nameof(SapHanaInAzureVmRecoveryConfig), typeof(string), typeof(RecoveryType?), typeof(string), typeof(string), typeof(ResourceIdentifier), typeof(ResourceIdentifier), typeof(OverwriteOptions?), typeof(string))]
-    [CodeGenSuppress(nameof(SapAseInAzureVmRecoveryConfig), typeof(string), typeof(RecoveryType?), typeof(string), typeof(string), typeof(ResourceIdentifier), typeof(ResourceIdentifier), typeof(OverwriteOptions?), typeof(string))]
-    [CodeGenSuppress(nameof(OracleInAzureVmRecoveryConfig), typeof(string), typeof(RecoveryType?), typeof(string), typeof(string), typeof(ResourceIdentifier), typeof(ResourceIdentifier), typeof(OverwriteOptions?), typeof(string))]
+    [CodeGenSuppress(nameof(SqlDatabaseInAzureVmRecoveryConfig), typeof(string), typeof(RecoveryType?), typeof(string), typeof(string), typeof(ResourceIdentifier), typeof(ResourceIdentifier), typeof(DatabaseOverwriteOption?), typeof(string), typeof(bool?))]
+    [CodeGenSuppress(nameof(SapHanaInAzureVmRecoveryConfig), typeof(string), typeof(RecoveryType?), typeof(string), typeof(string), typeof(ResourceIdentifier), typeof(ResourceIdentifier), typeof(DatabaseOverwriteOption?), typeof(string))]
+    [CodeGenSuppress(nameof(SapAseInAzureVmRecoveryConfig), typeof(string), typeof(RecoveryType?), typeof(string), typeof(string), typeof(ResourceIdentifier), typeof(ResourceIdentifier), typeof(DatabaseOverwriteOption?), typeof(string))]
+    [CodeGenSuppress(nameof(OracleInAzureVmRecoveryConfig), typeof(string), typeof(RecoveryType?), typeof(string), typeof(string), typeof(ResourceIdentifier), typeof(ResourceIdentifier), typeof(DatabaseOverwriteOption?), typeof(string))]
     public static partial class ArmResilienceManagementModelFactory
     {
         // Preserve the flattened factory API without coupling the two shared wire-model instances.
@@ -107,7 +107,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             string targetDirectoryForFileRestore = default,
             ResourceIdentifier targetVirtualMachineId = default,
             ResourceIdentifier targetVaultId = default,
-            OverwriteOptions? overwriteOption = default,
+            DatabaseOverwriteOption? overwriteOption = default,
             string instanceName = default,
             bool? isNonRecoverable = default)
         {
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             string targetDirectoryForFileRestore = default,
             ResourceIdentifier targetVirtualMachineId = default,
             ResourceIdentifier targetVaultId = default,
-            OverwriteOptions? overwriteOption = default,
+            DatabaseOverwriteOption? overwriteOption = default,
             string instanceName = default)
         {
             return new SapHanaInAzureVmRecoveryConfig(
@@ -169,7 +169,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             string targetDirectoryForFileRestore = default,
             ResourceIdentifier targetVirtualMachineId = default,
             ResourceIdentifier targetVaultId = default,
-            OverwriteOptions? overwriteOption = default,
+            DatabaseOverwriteOption? overwriteOption = default,
             string instanceName = default)
         {
             return new SapAseInAzureVmRecoveryConfig(
@@ -199,7 +199,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             string targetDirectoryForFileRestore = default,
             ResourceIdentifier targetVirtualMachineId = default,
             ResourceIdentifier targetVaultId = default,
-            OverwriteOptions? overwriteOption = default,
+            DatabaseOverwriteOption? overwriteOption = default,
             string instanceName = default)
         {
             return new OracleInAzureVmRecoveryConfig(

@@ -21,7 +21,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="subnet"> The target subnet. </param>
         /// <param name="storageAccount"> The target storage account. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroup"/>, <paramref name="virtualNetwork"/>, <paramref name="subnet"/> or <paramref name="storageAccount"/> is null. </exception>
-        public VmRecoveryConfig(TargetResourceSpec resourceGroup, TargetResourceSpec virtualNetwork, TargetResourceSpec subnet, TargetResourceSpec storageAccount) : base(WorkloadType.AzureVm)
+        public VmRecoveryConfig(TargetResourceSpecification resourceGroup, TargetResourceSpecification virtualNetwork, TargetResourceSpecification subnet, TargetResourceSpecification storageAccount) : base(WorkloadType.AzureVm)
         {
             Argument.AssertNotNull(resourceGroup, nameof(resourceGroup));
             Argument.AssertNotNull(virtualNetwork, nameof(virtualNetwork));
@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="diskEncryptionSet"> The target disk encryption set. </param>
         /// <param name="identity"> The system-assigned and/or user-assigned managed identities used for restore. </param>
         /// <param name="zones"> The target availability zones. </param>
-        internal VmRecoveryConfig(WorkloadType workloadType, IDictionary<string, BinaryData> additionalBinaryDataProperties, RecoveryType? recoveryType, string targetNamePrefix, TargetResourceSpec resourceGroup, TargetResourceSpec virtualNetwork, TargetResourceSpec subnet, TargetResourceSpec storageAccount, TargetResourceSpec diskEncryptionSet, ManagedServiceIdentity identity, IList<string> zones) : base(workloadType, additionalBinaryDataProperties)
+        internal VmRecoveryConfig(WorkloadType workloadType, IDictionary<string, BinaryData> additionalBinaryDataProperties, RecoveryType? recoveryType, string targetNamePrefix, TargetResourceSpecification resourceGroup, TargetResourceSpecification virtualNetwork, TargetResourceSpecification subnet, TargetResourceSpecification storageAccount, TargetResourceSpecification diskEncryptionSet, ManagedServiceIdentity identity, IList<string> zones) : base(workloadType, additionalBinaryDataProperties)
         {
             RecoveryType = recoveryType;
             TargetNamePrefix = targetNamePrefix;
@@ -67,19 +67,19 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         public string TargetNamePrefix { get; set; }
 
         /// <summary> The target resource group. </summary>
-        public TargetResourceSpec ResourceGroup { get; set; }
+        public TargetResourceSpecification ResourceGroup { get; set; }
 
         /// <summary> The target virtual network. </summary>
-        public TargetResourceSpec VirtualNetwork { get; set; }
+        public TargetResourceSpecification VirtualNetwork { get; set; }
 
         /// <summary> The target subnet. </summary>
-        public TargetResourceSpec Subnet { get; set; }
+        public TargetResourceSpecification Subnet { get; set; }
 
         /// <summary> The target storage account. </summary>
-        public TargetResourceSpec StorageAccount { get; set; }
+        public TargetResourceSpecification StorageAccount { get; set; }
 
         /// <summary> The target disk encryption set. </summary>
-        public TargetResourceSpec DiskEncryptionSet { get; set; }
+        public TargetResourceSpecification DiskEncryptionSet { get; set; }
 
         /// <summary> The system-assigned and/or user-assigned managed identities used for restore. </summary>
         public ManagedServiceIdentity Identity { get; set; }

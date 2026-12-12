@@ -10,11 +10,6 @@
 
 ### Bugs Fixed
 
-- Preserved the `UnifiedResilienceItemProperties.ZonalResiliency` property from version 1.0.0.
-- Kept zonal and regional resiliency goal requirements independent.
-- Preserved the legacy drill resource model factory overload.
-- Kept omitted recovery configuration profile fields out of partial update requests.
-
 ### Other Changes
 
 ## 1.0.0 (2026-10-13)

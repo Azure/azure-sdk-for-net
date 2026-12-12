@@ -422,11 +422,11 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="workloadConfig"> The workload-specific recovery configuration. </param>
         /// <param name="recoveryPointPolicy"> Default recovery point selection. </param>
         /// <param name="provisioningState"> The provisioning state of the recovery configuration profile. </param>
-        /// <param name="needsAttention"> Indicates whether the profile requires user attention. </param>
+        /// <param name="isAttentionRequired"> Indicates whether the profile requires user attention. </param>
         /// <param name="attentionReasons"> Structured reasons that the profile requires attention. </param>
         /// <param name="effectiveWorkloadConfig"> The effective workload configuration. </param>
         /// <returns> A new <see cref="Models.RecoveryConfigProfileProperties"/> instance for mocking. </returns>
-        public static RecoveryConfigProfileProperties RecoveryConfigProfileProperties(WorkloadType workloadType = default, TargetScope targetScope = default, WorkloadConfig workloadConfig = default, RecoveryPointPolicy recoveryPointPolicy = default, ResilienceManagementProvisioningState? provisioningState = default, bool? needsAttention = default, IEnumerable<string> attentionReasons = default, WorkloadConfig effectiveWorkloadConfig = default)
+        public static RecoveryConfigProfileProperties RecoveryConfigProfileProperties(WorkloadType workloadType = default, TargetScope targetScope = default, WorkloadConfig workloadConfig = default, RecoveryPointPolicy recoveryPointPolicy = default, ResilienceManagementProvisioningState? provisioningState = default, bool? isAttentionRequired = default, IEnumerable<string> attentionReasons = default, WorkloadConfig effectiveWorkloadConfig = default)
         {
             attentionReasons ??= new ChangeTrackingList<string>();
 
@@ -436,7 +436,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 workloadConfig,
                 recoveryPointPolicy,
                 provisioningState,
-                needsAttention,
+                isAttentionRequired,
                 (attentionReasons ?? new ChangeTrackingList<string>()).ToList(),
                 effectiveWorkloadConfig is null ? default : new EffectiveConfiguration(effectiveWorkloadConfig, default),
                 default);
@@ -473,7 +473,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="identity"> The system-assigned and/or user-assigned managed identities used for restore. </param>
         /// <param name="zones"> The target availability zones. </param>
         /// <returns> A new <see cref="Models.VmRecoveryConfig"/> instance for mocking. </returns>
-        public static VmRecoveryConfig VmRecoveryConfig(RecoveryType? recoveryType = default, string targetNamePrefix = default, TargetResourceSpec resourceGroup = default, TargetResourceSpec virtualNetwork = default, TargetResourceSpec subnet = default, TargetResourceSpec storageAccount = default, TargetResourceSpec diskEncryptionSet = default, ManagedServiceIdentity identity = default, IEnumerable<string> zones = default)
+        public static VmRecoveryConfig VmRecoveryConfig(RecoveryType? recoveryType = default, string targetNamePrefix = default, TargetResourceSpecification resourceGroup = default, TargetResourceSpecification virtualNetwork = default, TargetResourceSpecification subnet = default, TargetResourceSpecification storageAccount = default, TargetResourceSpecification diskEncryptionSet = default, ManagedServiceIdentity identity = default, IEnumerable<string> zones = default)
         {
             zones ??= new ChangeTrackingList<string>();
 
@@ -496,12 +496,12 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="provisioningMode"> How the target resource is provisioned. </param>
         /// <param name="resourceId"> The Azure resource identifier of the existing target. Required when provisioningMode is Existing. </param>
         /// <param name="dependsOn"> The target resources that this target depends on. </param>
-        /// <returns> A new <see cref="Models.TargetResourceSpec"/> instance for mocking. </returns>
-        public static TargetResourceSpec TargetResourceSpec(ResourceType armResourceType = default, TargetProvisioningMode? provisioningMode = default, ResourceIdentifier resourceId = default, IEnumerable<string> dependsOn = default)
+        /// <returns> A new <see cref="Models.TargetResourceSpecification"/> instance for mocking. </returns>
+        public static TargetResourceSpecification TargetResourceSpecification(ResourceType armResourceType = default, TargetProvisioningMode? provisioningMode = default, ResourceIdentifier resourceId = default, IEnumerable<string> dependsOn = default)
         {
             dependsOn ??= new ChangeTrackingList<string>();
 
-            return new TargetResourceSpec(armResourceType, provisioningMode, resourceId, (dependsOn ?? new ChangeTrackingList<string>()).ToList(), default);
+            return new TargetResourceSpecification(armResourceType, provisioningMode, resourceId, (dependsOn ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
         /// <summary> Recovery configuration for an Azure Files workload. </summary>
@@ -509,9 +509,9 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="storageAccount"> The target storage account. </param>
         /// <param name="targetFolderPath"> The destination folder path in the target file share. </param>
         /// <param name="identity"> The system-assigned and/or user-assigned managed identities used for restore. </param>
-        /// <param name="copyOptions"> The behavior when a copied file already exists. </param>
+        /// <param name="copyOption"> The behavior when a copied file already exists. </param>
         /// <returns> A new <see cref="Models.FileShareRecoveryConfig"/> instance for mocking. </returns>
-        public static FileShareRecoveryConfig FileShareRecoveryConfig(string targetNamePrefix = default, TargetResourceSpec storageAccount = default, string targetFolderPath = default, ManagedServiceIdentity identity = default, CopyOptions? copyOptions = default)
+        public static FileShareRecoveryConfig FileShareRecoveryConfig(string targetNamePrefix = default, TargetResourceSpecification storageAccount = default, string targetFolderPath = default, ManagedServiceIdentity identity = default, FileShareCopyOption? copyOption = default)
         {
             return new FileShareRecoveryConfig(
                 WorkloadType.AzureFileShare,
@@ -520,7 +520,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 storageAccount,
                 targetFolderPath,
                 identity,
-                copyOptions);
+                copyOption);
         }
 
         /// <summary> Default recovery point selection for a recovery configuration profile. </summary>
@@ -528,19 +528,19 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="startsOn"> The inclusive lower time bound. Required with endTime for Random selection when lookbackDuration is omitted; optional for Latest selection. Mutually exclusive with lookbackDuration. </param>
         /// <param name="endsOn"> The inclusive upper time bound. Required with startTime for Random selection when lookbackDuration is omitted; optional for Latest selection. Mutually exclusive with lookbackDuration. </param>
         /// <param name="lookbackDuration"> A positive, fixed ISO 8601 duration for relative Random selection, such as P10D or PT12H. Only days, hours, minutes, and seconds are supported; calendar-dependent months and years are not supported. Mutually exclusive with startTime and endTime. The service resolves the duration to absolute bounds at execution time without modifying the saved profile. </param>
-        /// <param name="backupType"> The explicit, non-empty list of unique backup mechanisms to consider. Random selection cannot include a backup type that contains log backups, even when other mechanisms are also selected. </param>
+        /// <param name="backupTypes"> The explicit, non-empty list of unique backup mechanisms to consider. Random selection cannot include a backup type that contains log backups, even when other mechanisms are also selected. </param>
         /// <param name="recoveryPointHealthStatus"> The health filter for discrete recovery points. Omission means All. Log and point-in-time recovery candidates are not health-filtered. </param>
         /// <returns> A new <see cref="Models.RecoveryPointPolicy"/> instance for mocking. </returns>
-        public static RecoveryPointPolicy RecoveryPointPolicy(RecoveryPointPolicyType @type = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, TimeSpan? lookbackDuration = default, IEnumerable<RecoveryPointBackupType> backupType = default, RecoveryPointHealthStatus? recoveryPointHealthStatus = default)
+        public static RecoveryPointPolicy RecoveryPointPolicy(RecoveryPointPolicyType @type = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, TimeSpan? lookbackDuration = default, IEnumerable<RecoveryPointBackupType> backupTypes = default, RecoveryPointHealthStatus? recoveryPointHealthStatus = default)
         {
-            backupType ??= new ChangeTrackingList<RecoveryPointBackupType>();
+            backupTypes ??= new ChangeTrackingList<RecoveryPointBackupType>();
 
             return new RecoveryPointPolicy(
                 @type,
                 startsOn,
                 endsOn,
                 lookbackDuration,
-                (backupType ?? new ChangeTrackingList<RecoveryPointBackupType>()).ToList(),
+                (backupTypes ?? new ChangeTrackingList<RecoveryPointBackupType>()).ToList(),
                 recoveryPointHealthStatus,
                 default);
         }

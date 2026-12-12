@@ -7,6 +7,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
     {
         // Preserve the flattened property shipped in 1.0.0 now that the posture also includes regional resiliency.
         /// <summary> Zonal resiliency posture computed for the service group. </summary>
-        public UnifiedResilienceItemZonalResiliencyPosture ZonalResiliency => ResiliencyPosture.ZonalResiliency;
+        public UnifiedResilienceItemZonalResiliencyPosture ZonalResiliency => ResiliencyPosture?.ZonalResiliency;
     }
 }

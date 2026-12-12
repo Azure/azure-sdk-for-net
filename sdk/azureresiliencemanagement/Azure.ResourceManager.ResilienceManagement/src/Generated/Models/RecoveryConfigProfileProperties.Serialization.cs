@@ -98,10 +98,10 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 writer.WritePropertyName("provisioningState"u8);
                 writer.WriteStringValue(ProvisioningState.Value.ToString());
             }
-            if (options.Format != "W" && Optional.IsDefined(NeedsAttention))
+            if (options.Format != "W" && Optional.IsDefined(IsAttentionRequired))
             {
                 writer.WritePropertyName("needsAttention"u8);
-                writer.WriteBooleanValue(NeedsAttention.Value);
+                writer.WriteBooleanValue(IsAttentionRequired.Value);
             }
             if (options.Format != "W" && Optional.IsCollectionDefined(AttentionReasons))
             {
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             WorkloadConfig workloadConfig = default;
             RecoveryPointPolicy recoveryPointPolicy = default;
             ResilienceManagementProvisioningState? provisioningState = default;
-            bool? needsAttention = default;
+            bool? isAttentionRequired = default;
             IReadOnlyList<string> attentionReasons = default;
             EffectiveConfiguration effectiveConfiguration = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -215,7 +215,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                     {
                         continue;
                     }
-                    needsAttention = prop.Value.GetBoolean();
+                    isAttentionRequired = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("attentionReasons"u8))
@@ -259,7 +259,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 workloadConfig,
                 recoveryPointPolicy,
                 provisioningState,
-                needsAttention,
+                isAttentionRequired,
                 attentionReasons ?? new ChangeTrackingList<string>(),
                 effectiveConfiguration,
                 additionalBinaryDataProperties);

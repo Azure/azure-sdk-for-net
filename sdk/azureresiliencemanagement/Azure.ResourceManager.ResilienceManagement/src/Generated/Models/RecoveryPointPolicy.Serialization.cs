@@ -98,7 +98,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             }
             writer.WritePropertyName("backupType"u8);
             writer.WriteStartArray();
-            foreach (RecoveryPointBackupType item in BackupType)
+            foreach (RecoveryPointBackupType item in BackupTypes)
             {
                 writer.WriteStringValue(item.ToString());
             }
@@ -154,7 +154,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
             DateTimeOffset? startsOn = default;
             DateTimeOffset? endsOn = default;
             TimeSpan? lookbackDuration = default;
-            IList<RecoveryPointBackupType> backupType = default;
+            IList<RecoveryPointBackupType> backupTypes = default;
             RecoveryPointHealthStatus? recoveryPointHealthStatus = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -198,7 +198,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                     {
                         array.Add(new RecoveryPointBackupType(item.GetString()));
                     }
-                    backupType = array;
+                    backupTypes = array;
                     continue;
                 }
                 if (prop.NameEquals("recoveryPointHealthStatus"u8))
@@ -220,7 +220,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 startsOn,
                 endsOn,
                 lookbackDuration,
-                backupType ?? new ChangeTrackingList<RecoveryPointBackupType>(),
+                backupTypes ?? new ChangeTrackingList<RecoveryPointBackupType>(),
                 recoveryPointHealthStatus,
                 additionalBinaryDataProperties);
         }
