@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.EventGrid
             uri.AppendPath("/resourceGroups/", false);
             uri.AppendPath(resourceGroupName, true);
             uri.AppendPath("/providers/Microsoft.EventGrid/partnerConfigurations/default", false);
-            uri.AppendQuery("api-version", _apiVersion ?? "2025-07-15-preview", true);
+            uri.AppendQuery("api-version", _apiVersion ?? "2026-06-15-preview", true);
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -72,7 +72,7 @@ namespace Azure.ResourceManager.EventGrid
             uri.AppendPath("/resourceGroups/", false);
             uri.AppendPath(resourceGroupName, true);
             uri.AppendPath("/providers/Microsoft.EventGrid/partnerConfigurations/default", false);
-            uri.AppendQuery("api-version", _apiVersion ?? "2025-07-15-preview", true);
+            uri.AppendQuery("api-version", _apiVersion ?? "2026-06-15-preview", true);
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -93,7 +93,7 @@ namespace Azure.ResourceManager.EventGrid
             uri.AppendPath("/resourceGroups/", false);
             uri.AppendPath(resourceGroupName, true);
             uri.AppendPath("/providers/Microsoft.EventGrid/partnerConfigurations/default", false);
-            uri.AppendQuery("api-version", _apiVersion ?? "2025-07-15-preview", true);
+            uri.AppendQuery("api-version", _apiVersion ?? "2026-06-15-preview", true);
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -114,7 +114,7 @@ namespace Azure.ResourceManager.EventGrid
             uri.AppendPath("/resourceGroups/", false);
             uri.AppendPath(resourceGroupName, true);
             uri.AppendPath("/providers/Microsoft.EventGrid/partnerConfigurations/default", false);
-            uri.AppendQuery("api-version", _apiVersion ?? "2025-07-15-preview", true);
+            uri.AppendQuery("api-version", _apiVersion ?? "2026-06-15-preview", true);
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -132,7 +132,7 @@ namespace Azure.ResourceManager.EventGrid
             uri.AppendPath("/resourceGroups/", false);
             uri.AppendPath(resourceGroupName, true);
             uri.AppendPath("/providers/Microsoft.EventGrid/partnerConfigurations", false);
-            uri.AppendQuery("api-version", _apiVersion ?? "2025-07-15-preview", true);
+            uri.AppendQuery("api-version", _apiVersion ?? "2026-06-15-preview", true);
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -153,7 +153,7 @@ namespace Azure.ResourceManager.EventGrid
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            uri.UpdateQuery("api-version", _apiVersion ?? "2025-07-15-preview");
+            uri.UpdateQuery("api-version", _apiVersion ?? "2026-06-15-preview");
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.EventGrid
             uri.AppendPath("/subscriptions/", false);
             uri.AppendPath(subscriptionId.ToString(), true);
             uri.AppendPath("/providers/Microsoft.EventGrid/partnerConfigurations", false);
-            uri.AppendQuery("api-version", _apiVersion ?? "2025-07-15-preview", true);
+            uri.AppendQuery("api-version", _apiVersion ?? "2026-06-15-preview", true);
             if (filter != null)
             {
                 uri.AppendQuery("$filter", filter, true);
@@ -199,7 +199,7 @@ namespace Azure.ResourceManager.EventGrid
             {
                 uri.Reset(new Uri(_endpoint, nextPage));
             }
-            uri.UpdateQuery("api-version", _apiVersion ?? "2025-07-15-preview");
+            uri.UpdateQuery("api-version", _apiVersion ?? "2026-06-15-preview");
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -218,7 +218,7 @@ namespace Azure.ResourceManager.EventGrid
             uri.AppendPath("/resourceGroups/", false);
             uri.AppendPath(resourceGroupName, true);
             uri.AppendPath("/providers/Microsoft.EventGrid/partnerConfigurations/default/authorizePartner", false);
-            uri.AppendQuery("api-version", _apiVersion ?? "2025-07-15-preview", true);
+            uri.AppendQuery("api-version", _apiVersion ?? "2026-06-15-preview", true);
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
@@ -239,7 +239,7 @@ namespace Azure.ResourceManager.EventGrid
             uri.AppendPath("/resourceGroups/", false);
             uri.AppendPath(resourceGroupName, true);
             uri.AppendPath("/providers/Microsoft.EventGrid/partnerConfigurations/default/unauthorizePartner", false);
-            uri.AppendQuery("api-version", _apiVersion ?? "2025-07-15-preview", true);
+            uri.AppendQuery("api-version", _apiVersion ?? "2026-06-15-preview", true);
             HttpMessage message = Pipeline.CreateMessage();
             Request request = message.Request;
             request.Uri = uri;
