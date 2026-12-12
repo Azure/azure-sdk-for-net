@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.DeviceRegistry
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DeviceRegistryNamespaceDiscoveredDeviceData, DeviceRegistryNamespaceDiscoveredDeviceResource>(new NamespaceDiscoveredDevicesGetByResourceGroupAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DeviceRegistryNamespaceDiscoveredDeviceData, DeviceRegistryNamespaceDiscoveredDeviceResource>(new NamespaceDiscoveredDevices.GetByResourceGroupAsyncCollectionResultOfT(
                 _namespaceDiscoveredDevicesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.DeviceRegistry
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DeviceRegistryNamespaceDiscoveredDeviceData, DeviceRegistryNamespaceDiscoveredDeviceResource>(new NamespaceDiscoveredDevicesGetByResourceGroupCollectionResultOfT(
+            return new PageableWrapper<DeviceRegistryNamespaceDiscoveredDeviceData, DeviceRegistryNamespaceDiscoveredDeviceResource>(new NamespaceDiscoveredDevices.GetByResourceGroupCollectionResultOfT(
                 _namespaceDiscoveredDevicesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -17,7 +17,7 @@ using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.HorizonDB
 {
-    /// <summary> Represents the HorizonDB firewall rule. </summary>
+    /// <summary> Represents a customer-managed firewall rule for a HorizonDB pool. </summary>
     public partial class HorizonDBFirewallRuleData : ResourceData, IJsonModel<HorizonDBFirewallRuleData>
     {
         /// <param name="data"> The data to parse. </param>
@@ -194,7 +194,7 @@ namespace Azure.ResourceManager.HorizonDB
                 }
                 if (options.Format != "W")
                 {
-                    additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
+                    additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
             return new HorizonDBFirewallRuleData(

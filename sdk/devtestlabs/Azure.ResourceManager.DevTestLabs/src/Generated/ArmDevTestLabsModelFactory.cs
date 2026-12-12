@@ -169,7 +169,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new DevTestLabVmCreationContent(bulkCreationParametersInstanceCount is null && notes is null && ownerObjectId is null && ownerUserPrincipalName is null && createdOn is null && customImageId is null && size is null && userName is null && password is null && sshKey is null && isAuthenticationWithSshKey is null && labSubnetName is null && labVirtualNetworkId is null && disallowPublicIPAddress is null && artifacts is null && galleryImageReference is null && planId is null && networkInterface is null && expireOn is null && allowClaim is null && storageType is null && environmentId is null && dataDiskParameters is null && scheduleParameters is null ? default : new LabVirtualMachineCreationParameterProperties(
-                new BulkCreationParameters(bulkCreationParametersInstanceCount, default),
+                bulkCreationParametersInstanceCount is null ? default : new BulkCreationParameters(bulkCreationParametersInstanceCount, default),
                 notes,
                 ownerObjectId,
                 ownerUserPrincipalName,
@@ -322,8 +322,8 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                 status,
                 taskType,
                 weeklyRecurrence,
-                new DayDetails(dailyRecurrenceTime, default),
-                new HourDetails(hourlyRecurrenceMinute, default),
+                dailyRecurrenceTime is null ? default : new DayDetails(dailyRecurrenceTime, default),
+                hourlyRecurrenceMinute is null ? default : new HourDetails(hourlyRecurrenceMinute, default),
                 timeZoneId,
                 notificationSettings,
                 targetResourceId,
@@ -434,8 +434,8 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     status,
                     taskType,
                     weeklyRecurrence,
-                    new DayDetails(dailyRecurrenceTime, default),
-                    new HourDetails(hourlyRecurrenceMinute, default),
+                    dailyRecurrenceTime is null ? default : new DayDetails(dailyRecurrenceTime, default),
+                    hourlyRecurrenceMinute is null ? default : new HourDetails(hourlyRecurrenceMinute, default),
                     timeZoneId,
                     notificationSettings,
                     createdOn,
@@ -668,7 +668,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                 location,
                 targetCost is null && estimatedLabCost is null && labCostDetails is null && resourceCosts is null && currencyCode is null && startOn is null && endOn is null && createdOn is null && provisioningState is null && uniqueIdentifier is null ? default : new LabCostProperties(
                     targetCost,
-                    new LabCostSummaryProperties(estimatedLabCost, default),
+                    estimatedLabCost is null ? default : new LabCostSummaryProperties(estimatedLabCost, default),
                     (labCostDetails ?? new ChangeTrackingList<DevTestLabCostDetails>()).ToList(),
                     (resourceCosts ?? new ChangeTrackingList<DevTestLabResourceCost>()).ToList(),
                     currencyCode,
@@ -883,7 +883,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     osType,
                     createdOn,
                     formulaContent,
-                    new FormulaPropertiesFromVm(labVmId, default),
+                    labVmId is null ? default : new FormulaPropertiesFromVm(labVmId, default),
                     provisioningState,
                     uniqueIdentifier,
                     default),
@@ -1760,7 +1760,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="uniqueIdentifier"> The unique immutable identifier of a resource (Guid). </param>
         /// <returns> A new <see cref="DevTestLabs.DevTestLabScheduleData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static DevTestLabScheduleData DevTestLabScheduleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, DevTestLabEnableStatus? status = default, string taskType = default, DevTestLabWeekDetails weeklyRecurrence = default, string dailyRecurrenceTime = default, int? hourlyRecurrenceMinute = default, string timeZoneId = default, DevTestLabNotificationSettings notificationSettings = default, DateTimeOffset? createdOn = default, string targetResourceId = default, string provisioningState = default, Guid? uniqueIdentifier = default)
+        public static DevTestLabScheduleData DevTestLabScheduleData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, DevTestLabEnableStatus? status, string taskType, DevTestLabWeekDetails weeklyRecurrence, string dailyRecurrenceTime, int? hourlyRecurrenceMinute, string timeZoneId, DevTestLabNotificationSettings notificationSettings, DateTimeOffset? createdOn, string targetResourceId, string provisioningState, Guid? uniqueIdentifier)
         {
             return new DevTestLabScheduleData(
                 id,
@@ -1773,8 +1773,8 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     status,
                     taskType,
                     weeklyRecurrence,
-                    new DayDetails(dailyRecurrenceTime, default),
-                    new HourDetails(hourlyRecurrenceMinute, default),
+                    dailyRecurrenceTime is null ? default : new DayDetails(dailyRecurrenceTime, default),
+                    hourlyRecurrenceMinute is null ? default : new HourDetails(hourlyRecurrenceMinute, default),
                     timeZoneId,
                     notificationSettings,
                     createdOn,
@@ -1804,7 +1804,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="uniqueIdentifier"> The unique immutable identifier of a resource (Guid). </param>
         /// <returns> A new <see cref="DevTestLabs.DevTestLabCostData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static DevTestLabCostData DevTestLabCostData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, DevTestLabTargetCost targetCost = default, double? estimatedLabCost = default, IEnumerable<DevTestLabCostDetails> labCostDetails = default, IEnumerable<DevTestLabResourceCost> resourceCosts = default, string currencyCode = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, DateTimeOffset? createdOn = default, string provisioningState = default, Guid? uniqueIdentifier = default)
+        public static DevTestLabCostData DevTestLabCostData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, DevTestLabTargetCost targetCost, double? estimatedLabCost, IEnumerable<DevTestLabCostDetails> labCostDetails, IEnumerable<DevTestLabResourceCost> resourceCosts, string currencyCode, DateTimeOffset? startOn, DateTimeOffset? endOn, DateTimeOffset? createdOn, string provisioningState, Guid? uniqueIdentifier)
         {
             return new DevTestLabCostData(
                 id,
@@ -1815,7 +1815,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                 location,
                 targetCost is null && estimatedLabCost is null && labCostDetails is null && resourceCosts is null && currencyCode is null && createdOn is null && provisioningState is null && uniqueIdentifier is null ? default : new LabCostProperties(
                     targetCost,
-                    new LabCostSummaryProperties(estimatedLabCost, default),
+                    estimatedLabCost is null ? default : new LabCostSummaryProperties(estimatedLabCost, default),
                     (labCostDetails ?? new ChangeTrackingList<DevTestLabCostDetails>()).ToList(),
                     (resourceCosts ?? new ChangeTrackingList<DevTestLabResourceCost>()).ToList(),
                     currencyCode,
@@ -1845,7 +1845,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="uniqueIdentifier"> The unique immutable identifier of a resource (Guid). </param>
         /// <returns> A new <see cref="DevTestLabs.DevTestLabFormulaData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static DevTestLabFormulaData DevTestLabFormulaData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string description = default, string author = default, string osType = default, DateTimeOffset? createdOn = default, DevTestLabVmCreationContent formulaContent = default, string labVmId = default, string provisioningState = default, Guid? uniqueIdentifier = default)
+        public static DevTestLabFormulaData DevTestLabFormulaData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, string description, string author, string osType, DateTimeOffset? createdOn, DevTestLabVmCreationContent formulaContent, string labVmId, string provisioningState, Guid? uniqueIdentifier)
         {
             return new DevTestLabFormulaData(
                 id,
@@ -1860,7 +1860,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     osType,
                     createdOn,
                     formulaContent,
-                    new FormulaPropertiesFromVm(labVmId, default),
+                    labVmId is null ? default : new FormulaPropertiesFromVm(labVmId, default),
                     provisioningState,
                     uniqueIdentifier,
                     default),
@@ -1881,14 +1881,14 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="targetResourceId"> The resource ID to which the schedule belongs. </param>
         /// <returns> A new <see cref="Models.DevTestLabScheduleCreationParameter"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static DevTestLabScheduleCreationParameter DevTestLabScheduleCreationParameter(string name = default, AzureLocation? location = default, IDictionary<string, string> tags = default, DevTestLabEnableStatus? status = default, string taskType = default, DevTestLabWeekDetails weeklyRecurrence = default, string dailyRecurrenceTime = default, int? hourlyRecurrenceMinute = default, string timeZoneId = default, DevTestLabNotificationSettings notificationSettings = default, ResourceIdentifier targetResourceId = default)
+        public static DevTestLabScheduleCreationParameter DevTestLabScheduleCreationParameter(string name, AzureLocation? location, IDictionary<string, string> tags, DevTestLabEnableStatus? status, string taskType, DevTestLabWeekDetails weeklyRecurrence, string dailyRecurrenceTime, int? hourlyRecurrenceMinute, string timeZoneId, DevTestLabNotificationSettings notificationSettings, ResourceIdentifier targetResourceId)
         {
             return new DevTestLabScheduleCreationParameter(status is null && taskType is null && weeklyRecurrence is null && dailyRecurrenceTime is null && hourlyRecurrenceMinute is null && timeZoneId is null && notificationSettings is null && targetResourceId is null ? default : new ScheduleCreationParameterProperties(
                 status,
                 taskType,
                 weeklyRecurrence,
-                new DayDetails(dailyRecurrenceTime, default),
-                new HourDetails(hourlyRecurrenceMinute, default),
+                dailyRecurrenceTime is null ? default : new DayDetails(dailyRecurrenceTime, default),
+                hourlyRecurrenceMinute is null ? default : new HourDetails(hourlyRecurrenceMinute, default),
                 timeZoneId,
                 notificationSettings,
                 targetResourceId,

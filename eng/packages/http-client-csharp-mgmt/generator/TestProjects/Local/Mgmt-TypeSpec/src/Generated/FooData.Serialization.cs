@@ -268,7 +268,7 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
                     plan = ModelReaderWriter.Read<ArmPlan>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), ModelSerializationExtensions.WireOptions, AzureGeneratorMgmtTypeSpecTestsContext.Default);
                     continue;
                 }
-                patch.Set([.. "$."u8, .. Encoding.UTF8.GetBytes(prop.Name)], prop.Value.GetUtf8Bytes());
+                patch.Set(prop.GetJsonPatchPath(), prop.Value.GetUtf8Bytes());
             }
             return new FooData(
                 id,
@@ -296,6 +296,10 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
 
             if (local.StartsWith("properties"u8))
             {
+                if (Properties == null)
+                {
+                    return false;
+                }
                 return Properties.Patch.TryGetEncodedValue([.. "$"u8, .. local.Slice("properties"u8.Length)], out value);
             }
             return false;
@@ -313,6 +317,10 @@ namespace Azure.Generator.MgmtTypeSpec.Tests
 
             if (local.StartsWith("properties"u8))
             {
+                if (Properties == null)
+                {
+                    return false;
+                }
                 Properties.Patch.Set([.. "$"u8, .. local.Slice("properties"u8.Length)], value);
                 return true;
             }

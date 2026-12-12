@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.HybridNetwork
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ConfigurationGroupSchemaData, ConfigurationGroupSchemaResource>(new ConfigurationGroupSchemasGetByPublisherAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ConfigurationGroupSchemaData, ConfigurationGroupSchemaResource>(new ConfigurationGroupSchemas.GetByPublisherAsyncCollectionResultOfT(
                 _configurationGroupSchemasRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.HybridNetwork
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ConfigurationGroupSchemaData, ConfigurationGroupSchemaResource>(new ConfigurationGroupSchemasGetByPublisherCollectionResultOfT(
+            return new PageableWrapper<ConfigurationGroupSchemaData, ConfigurationGroupSchemaResource>(new ConfigurationGroupSchemas.GetByPublisherCollectionResultOfT(
                 _configurationGroupSchemasRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

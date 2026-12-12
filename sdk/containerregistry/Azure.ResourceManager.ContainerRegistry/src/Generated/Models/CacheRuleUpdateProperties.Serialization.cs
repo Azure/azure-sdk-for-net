@@ -128,7 +128,7 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
                 return null;
             }
             ResourceIdentifier credentialSetResourceId = default;
-            ContainerRegistryCacheAuthentication additionalAuthenticationProperties = default;
+            ContainerRegistryCacheAuthenticationUpdateProperties additionalAuthenticationProperties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -147,12 +147,12 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
                     {
                         continue;
                     }
-                    additionalAuthenticationProperties = ContainerRegistryCacheAuthentication.DeserializeContainerRegistryCacheAuthentication(prop.Value, options);
+                    additionalAuthenticationProperties = ContainerRegistryCacheAuthenticationUpdateProperties.DeserializeContainerRegistryCacheAuthenticationUpdateProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
                 {
-                    additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
+                    additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
             return new CacheRuleUpdateProperties(credentialSetResourceId, additionalAuthenticationProperties, additionalBinaryDataProperties);

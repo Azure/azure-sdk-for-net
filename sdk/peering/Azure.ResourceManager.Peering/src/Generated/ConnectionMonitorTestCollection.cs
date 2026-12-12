@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.Peering
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ConnectionMonitorTestData, ConnectionMonitorTestResource>(new ConnectionMonitorTestsGetByPeeringServiceAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ConnectionMonitorTestData, ConnectionMonitorTestResource>(new ConnectionMonitorTests.GetByPeeringServiceAsyncCollectionResultOfT(
                 _connectionMonitorTestsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.Peering
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ConnectionMonitorTestData, ConnectionMonitorTestResource>(new ConnectionMonitorTestsGetByPeeringServiceCollectionResultOfT(
+            return new PageableWrapper<ConnectionMonitorTestData, ConnectionMonitorTestResource>(new ConnectionMonitorTests.GetByPeeringServiceCollectionResultOfT(
                 _connectionMonitorTestsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

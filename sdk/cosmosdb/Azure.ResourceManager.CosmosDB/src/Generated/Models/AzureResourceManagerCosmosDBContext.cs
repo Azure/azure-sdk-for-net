@@ -208,6 +208,7 @@ namespace Azure.ResourceManager.CosmosDB
     [ModelReaderWriterBuildable(typeof(CosmosDBTableRoleAssignmentResource))]
     [ModelReaderWriterBuildable(typeof(CosmosDBTableRoleDefinitionData))]
     [ModelReaderWriterBuildable(typeof(CosmosDBTableRoleDefinitionResource))]
+    [ModelReaderWriterBuildable(typeof(CosmosDBThroughputBucket))]
     [ModelReaderWriterBuildable(typeof(CosmosDBUniqueKey))]
     [ModelReaderWriterBuildable(typeof(CosmosDBUniqueKeyPolicy))]
     [ModelReaderWriterBuildable(typeof(CosmosDBVectorEmbedding))]

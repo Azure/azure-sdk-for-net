@@ -416,7 +416,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new HybridConnectionsGetWebAppsByHybridConnectionAsyncCollectionResultOfT(
+            return new HybridConnections.GetWebAppsByHybridConnectionAsyncCollectionResultOfT(
                 _hybridConnectionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -456,7 +456,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new HybridConnectionsGetWebAppsByHybridConnectionCollectionResultOfT(
+            return new HybridConnections.GetWebAppsByHybridConnectionCollectionResultOfT(
                 _hybridConnectionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

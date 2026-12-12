@@ -319,11 +319,40 @@ namespace Azure.ResourceManager.CognitiveServices.Models
             {
                 writer.WritePropertyName("agentHostingConfigurations"u8);
                 writer.WriteStartArray();
-                foreach (AgentHostingConfiguration item in AgentHostingConfigurations)
+                foreach (FoundryAgentHostingConfiguration item in AgentHostingConfigurations)
                 {
                     writer.WriteObjectValue(item, options);
                 }
                 writer.WriteEndArray();
+            }
+            if (Optional.IsCollectionDefined(TrustedCertificateSources))
+            {
+                if (TrustedCertificateSources != null)
+                {
+                    writer.WritePropertyName("trustedCertificateSources"u8);
+                    writer.WriteStartArray();
+                    foreach (CognitiveServicesTrustedCertificateSource item in TrustedCertificateSources)
+                    {
+                        writer.WriteObjectValue(item, options);
+                    }
+                    writer.WriteEndArray();
+                }
+                else
+                {
+                    writer.WriteNull("trustedCertificateSources"u8);
+                }
+            }
+            if (Optional.IsDefined(CostControlConnections, _costControlConnectionsIsDefined))
+            {
+                if (CostControlConnections != null)
+                {
+                    writer.WritePropertyName("costControlConnections"u8);
+                    writer.WriteObjectValue(CostControlConnections, options);
+                }
+                else
+                {
+                    writer.WriteNull("costControlConnections"u8);
+                }
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -403,8 +432,11 @@ namespace Azure.ResourceManager.CognitiveServices.Models
             bool? allowProjectManagement = default;
             string defaultProject = default;
             IList<string> associatedProjects = default;
-            CapabilitySettings capabilitySettings = default;
-            IList<AgentHostingConfiguration> agentHostingConfigurations = default;
+            CognitiveServicesAgentCapabilitySettings capabilitySettings = default;
+            IList<FoundryAgentHostingConfiguration> agentHostingConfigurations = default;
+            IList<CognitiveServicesTrustedCertificateSource> trustedCertificateSources = new ChangeTrackingList<CognitiveServicesTrustedCertificateSource>();
+            bool costControlConnectionsIsDefined = false;
+            CostControlConnections costControlConnections = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -779,7 +811,7 @@ namespace Azure.ResourceManager.CognitiveServices.Models
                     {
                         continue;
                     }
-                    capabilitySettings = CapabilitySettings.DeserializeCapabilitySettings(prop.Value, options);
+                    capabilitySettings = CognitiveServicesAgentCapabilitySettings.DeserializeCognitiveServicesAgentCapabilitySettings(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("agentHostingConfigurations"u8))
@@ -788,17 +820,43 @@ namespace Azure.ResourceManager.CognitiveServices.Models
                     {
                         continue;
                     }
-                    List<AgentHostingConfiguration> array = new List<AgentHostingConfiguration>();
+                    List<FoundryAgentHostingConfiguration> array = new List<FoundryAgentHostingConfiguration>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AgentHostingConfiguration.DeserializeAgentHostingConfiguration(item, options));
+                        array.Add(FoundryAgentHostingConfiguration.DeserializeFoundryAgentHostingConfiguration(item, options));
                     }
                     agentHostingConfigurations = array;
                     continue;
                 }
+                if (prop.NameEquals("trustedCertificateSources"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        trustedCertificateSources = null;
+                        continue;
+                    }
+                    List<CognitiveServicesTrustedCertificateSource> array = new List<CognitiveServicesTrustedCertificateSource>();
+                    foreach (var item in prop.Value.EnumerateArray())
+                    {
+                        array.Add(CognitiveServicesTrustedCertificateSource.DeserializeCognitiveServicesTrustedCertificateSource(item, options));
+                    }
+                    trustedCertificateSources = array;
+                    continue;
+                }
+                if (prop.NameEquals("costControlConnections"u8))
+                {
+                    costControlConnectionsIsDefined = true;
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        costControlConnections = null;
+                        continue;
+                    }
+                    costControlConnections = CostControlConnections.DeserializeCostControlConnections(prop.Value, options);
+                    continue;
+                }
                 if (options.Format != "W")
                 {
-                    additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
+                    additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
             return new CognitiveServicesAccountProperties(
@@ -839,8 +897,13 @@ namespace Azure.ResourceManager.CognitiveServices.Models
                 defaultProject,
                 associatedProjects ?? new ChangeTrackingList<string>(),
                 capabilitySettings,
-                agentHostingConfigurations ?? new ChangeTrackingList<AgentHostingConfiguration>(),
-                additionalBinaryDataProperties);
+                agentHostingConfigurations ?? new ChangeTrackingList<FoundryAgentHostingConfiguration>(),
+                trustedCertificateSources,
+                costControlConnections,
+                additionalBinaryDataProperties)
+            {
+                _costControlConnectionsIsDefined = costControlConnectionsIsDefined
+            };
         }
     }
 }

@@ -9,6 +9,7 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
+using Azure.AI.AgentServer.Core;
 
 namespace Azure.AI.AgentServer.Core.Storage
 {
@@ -43,7 +44,7 @@ namespace Azure.AI.AgentServer.Core.Storage
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureAIAgentServerCoreStorageContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureAIAgentServerCoreContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(ListResponseStateStoreItemKey)} does not support writing '{options.Format}' format.");
             }
@@ -198,12 +199,12 @@ namespace Azure.AI.AgentServer.Core.Storage
                 }
                 if (options.Format != "W")
                 {
-                    additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
+                    additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
             return new ListResponseStateStoreItemKey(
                 @object,
-                data,
+                data ?? new ChangeTrackingList<StateStoreItemKey>(),
                 firstId,
                 lastId,
                 hasMore,

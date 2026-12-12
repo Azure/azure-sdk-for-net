@@ -80,6 +80,11 @@ namespace Azure.ResourceManager.Hci.Vm.Models
                 writer.WritePropertyName("blockSizeBytes"u8);
                 writer.WriteNumberValue(BlockSizeInBytes.Value);
             }
+            if (Optional.IsDefined(CreationData))
+            {
+                writer.WritePropertyName("creationData"u8);
+                writer.WriteObjectValue(CreationData, options);
+            }
             if (Optional.IsDefined(DiskSizeInGB))
             {
                 writer.WritePropertyName("diskSizeGB"u8);
@@ -188,6 +193,7 @@ namespace Azure.ResourceManager.Hci.Vm.Models
                 return null;
             }
             int? blockSizeInBytes = default;
+            HciVmDiskCreationSource creationData = default;
             long? diskSizeInGB = default;
             bool? isDynamic = default;
             int? logicalSectorInBytes = default;
@@ -211,6 +217,15 @@ namespace Azure.ResourceManager.Hci.Vm.Models
                         continue;
                     }
                     blockSizeInBytes = prop.Value.GetInt32();
+                    continue;
+                }
+                if (prop.NameEquals("creationData"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    creationData = HciVmDiskCreationSource.DeserializeHciVmDiskCreationSource(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("diskSizeGB"u8))
@@ -328,11 +343,12 @@ namespace Azure.ResourceManager.Hci.Vm.Models
                 }
                 if (options.Format != "W")
                 {
-                    additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
+                    additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
             return new HciVmVirtualHardDiskProperties(
                 blockSizeInBytes,
+                creationData,
                 diskSizeInGB,
                 isDynamic,
                 logicalSectorInBytes,

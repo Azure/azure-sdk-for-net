@@ -87,7 +87,7 @@ namespace Azure.AI.DocumentIntelligence
         /// <summary> Initializes a new instance of DocumentIntelligenceClient from a <see cref="DocumentIntelligenceClientSettings"/>. </summary>
         /// <param name="settings"> The settings for DocumentIntelligenceClient. </param>
         [Experimental("SCME0002")]
-        public DocumentIntelligenceClient(DocumentIntelligenceClientSettings settings) : this(settings?.Endpoint, settings?.CredentialProvider as TokenCredential, settings?.Options)
+        public DocumentIntelligenceClient(DocumentIntelligenceClientSettings settings) : this(string.Equals(settings?.Credential?.CredentialSource, "apikeycredential", StringComparison.OrdinalIgnoreCase) ? new AzureKeyCredentialPolicy(new AzureKeyCredential(settings.Credential.Key), AuthorizationHeader) : new BearerTokenAuthenticationPolicy(settings?.CredentialProvider as TokenCredential, AuthorizationScopes), settings?.Endpoint, settings?.Options)
         {
         }
 
@@ -115,7 +115,7 @@ namespace Azure.AI.DocumentIntelligence
         {
             Argument.AssertNotNullOrEmpty(modelId, nameof(modelId));
 
-            return new DocumentIntelligenceClientGetAnalyzeBatchResultsCollectionResult(this, modelId, context, "DocumentIntelligenceClient.GetAnalyzeBatchResults");
+            return new GetAnalyzeBatchResultsCollectionResult(this, modelId, context, "DocumentIntelligenceClient.GetAnalyzeBatchResults");
         }
 
         /// <summary>
@@ -136,7 +136,7 @@ namespace Azure.AI.DocumentIntelligence
         {
             Argument.AssertNotNullOrEmpty(modelId, nameof(modelId));
 
-            return new DocumentIntelligenceClientGetAnalyzeBatchResultsAsyncCollectionResult(this, modelId, context, "DocumentIntelligenceClient.GetAnalyzeBatchResults");
+            return new GetAnalyzeBatchResultsAsyncCollectionResult(this, modelId, context, "DocumentIntelligenceClient.GetAnalyzeBatchResults");
         }
 
         /// <summary> List batch document analysis results. </summary>
@@ -149,7 +149,7 @@ namespace Azure.AI.DocumentIntelligence
         {
             Argument.AssertNotNullOrEmpty(modelId, nameof(modelId));
 
-            return new DocumentIntelligenceClientGetAnalyzeBatchResultsCollectionResultOfT(this, modelId, cancellationToken.ToRequestContext(), "DocumentIntelligenceClient.GetAnalyzeBatchResults");
+            return new GetAnalyzeBatchResultsCollectionResultOfT(this, modelId, cancellationToken.ToRequestContext(), "DocumentIntelligenceClient.GetAnalyzeBatchResults");
         }
 
         /// <summary> List batch document analysis results. </summary>
@@ -162,7 +162,7 @@ namespace Azure.AI.DocumentIntelligence
         {
             Argument.AssertNotNullOrEmpty(modelId, nameof(modelId));
 
-            return new DocumentIntelligenceClientGetAnalyzeBatchResultsAsyncCollectionResultOfT(this, modelId, cancellationToken.ToRequestContext(), "DocumentIntelligenceClient.GetAnalyzeBatchResults");
+            return new GetAnalyzeBatchResultsAsyncCollectionResultOfT(this, modelId, cancellationToken.ToRequestContext(), "DocumentIntelligenceClient.GetAnalyzeBatchResults");
         }
     }
 }

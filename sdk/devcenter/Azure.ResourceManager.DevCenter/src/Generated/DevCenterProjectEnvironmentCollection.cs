@@ -288,7 +288,7 @@ namespace Azure.ResourceManager.DevCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DevCenterProjectEnvironmentData, DevCenterProjectEnvironmentResource>(new ProjectEnvironmentTypesGetAllAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DevCenterProjectEnvironmentData, DevCenterProjectEnvironmentResource>(new ProjectEnvironmentTypes.GetAllAsyncCollectionResultOfT(
                 _projectEnvironmentTypesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -324,7 +324,7 @@ namespace Azure.ResourceManager.DevCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DevCenterProjectEnvironmentData, DevCenterProjectEnvironmentResource>(new ProjectEnvironmentTypesGetAllCollectionResultOfT(
+            return new PageableWrapper<DevCenterProjectEnvironmentData, DevCenterProjectEnvironmentResource>(new ProjectEnvironmentTypes.GetAllCollectionResultOfT(
                 _projectEnvironmentTypesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

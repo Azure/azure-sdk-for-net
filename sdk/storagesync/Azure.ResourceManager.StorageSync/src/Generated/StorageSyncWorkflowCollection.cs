@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.StorageSync
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<StorageSyncWorkflowData, StorageSyncWorkflowResource>(new WorkflowsGetByStorageSyncServiceAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<StorageSyncWorkflowData, StorageSyncWorkflowResource>(new Workflows.GetByStorageSyncServiceAsyncCollectionResultOfT(
                 _workflowsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.StorageSync
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<StorageSyncWorkflowData, StorageSyncWorkflowResource>(new WorkflowsGetByStorageSyncServiceCollectionResultOfT(
+            return new PageableWrapper<StorageSyncWorkflowData, StorageSyncWorkflowResource>(new Workflows.GetByStorageSyncServiceCollectionResultOfT(
                 _workflowsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -290,7 +290,7 @@ namespace Azure.ResourceManager.SecurityInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<WorkspaceManagerMemberData, WorkspaceManagerMemberResource>(new WorkspaceManagerMembersGetAllAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<WorkspaceManagerMemberData, WorkspaceManagerMemberResource>(new WorkspaceManagerMembers.GetAllAsyncCollectionResultOfT(
                 _workspaceManagerMembersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -330,7 +330,7 @@ namespace Azure.ResourceManager.SecurityInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<WorkspaceManagerMemberData, WorkspaceManagerMemberResource>(new WorkspaceManagerMembersGetAllCollectionResultOfT(
+            return new PageableWrapper<WorkspaceManagerMemberData, WorkspaceManagerMemberResource>(new WorkspaceManagerMembers.GetAllCollectionResultOfT(
                 _workspaceManagerMembersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

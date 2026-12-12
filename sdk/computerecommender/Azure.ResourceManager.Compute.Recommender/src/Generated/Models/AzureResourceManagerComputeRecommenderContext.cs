@@ -16,12 +16,16 @@ namespace Azure.ResourceManager.Compute.Recommender
     /// Context class which will be filled in by the System.ClientModel.SourceGeneration.
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
+    [ModelReaderWriterBuildable(typeof(ComputePlacementScoresData))]
+    [ModelReaderWriterBuildable(typeof(ComputePlacementScoresGenerateContent))]
+    [ModelReaderWriterBuildable(typeof(ComputePlacementScoresGenerateResult))]
+    [ModelReaderWriterBuildable(typeof(ComputePlacementScoresResource))]
     [ModelReaderWriterBuildable(typeof(ComputeRecommenderDiagnosticData))]
-    [ModelReaderWriterBuildable(typeof(ComputeRecommenderDiagnosticProperties))]
     [ModelReaderWriterBuildable(typeof(ComputeRecommenderDiagnosticResource))]
     [ModelReaderWriterBuildable(typeof(ComputeRecommenderGenerateContent))]
     [ModelReaderWriterBuildable(typeof(ComputeRecommenderGenerateResult))]
     [ModelReaderWriterBuildable(typeof(ComputeRecommenderPlacementScore))]
+    [ModelReaderWriterBuildable(typeof(ComputeRecommenderPlacementScoresProperties))]
     [ModelReaderWriterBuildable(typeof(ComputeRecommenderResourceSize))]
     [ModelReaderWriterBuildable(typeof(ComputeSkuMixPlacementCapacityLimit))]
     [ModelReaderWriterBuildable(typeof(ComputeSkuMixPlacementData))]
@@ -35,7 +39,7 @@ namespace Azure.ResourceManager.Compute.Recommender
     [ModelReaderWriterBuildable(typeof(SkuMixPlacementInstanceDescription))]
     [ModelReaderWriterBuildable(typeof(SkuMixPlacementProperties))]
     [ModelReaderWriterBuildable(typeof(SkuMixPlacementSpotPriorityProfile))]
-    [ModelReaderWriterBuildable(typeof(SkuMixPlacementVMSize))]
+    [ModelReaderWriterBuildable(typeof(SkuMixPlacementVmSize))]
     [ModelReaderWriterBuildable(typeof(SkuMixPlacementZoneAllocationPolicy))]
     [ModelReaderWriterBuildable(typeof(SkuMixPlacementZonePreference))]
     [ModelReaderWriterBuildable(typeof(SystemData))]

@@ -1,5 +1,5 @@
 directory: specification/confidentialledger/data-plane/ConfidentialLedger
-commit: e41b2ddb02f6c4f8078eb22ee988e6660acece15
+commit: 08d0f2e304a909ded43ee38b3593895285575e02
 repo: Azure/azure-rest-api-specs
 additionalDirectories:
 

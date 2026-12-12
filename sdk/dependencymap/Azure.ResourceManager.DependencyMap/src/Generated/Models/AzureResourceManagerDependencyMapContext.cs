@@ -28,7 +28,6 @@ namespace Azure.ResourceManager.DependencyMap
     [ModelReaderWriterBuildable(typeof(DependencyMapResource))]
     [ModelReaderWriterBuildable(typeof(DependencyMapVisualizationFilter))]
     [ModelReaderWriterBuildable(typeof(DependencyProcessFilter))]
-    [ModelReaderWriterBuildable(typeof(DiscoverySourceResourceListResult))]
     [ModelReaderWriterBuildable(typeof(ExportDependenciesAdditionalInfo))]
     [ModelReaderWriterBuildable(typeof(ExportDependenciesContent))]
     [ModelReaderWriterBuildable(typeof(ExportDependenciesOperationResult))]
@@ -39,11 +38,9 @@ namespace Azure.ResourceManager.DependencyMap
     [ModelReaderWriterBuildable(typeof(GetDependencyViewForAllMachinesOperationResult))]
     [ModelReaderWriterBuildable(typeof(GetDependencyViewForAllMachinesResultProperties))]
     [ModelReaderWriterBuildable(typeof(GetDependencyViewForFocusedMachineContent))]
-    [ModelReaderWriterBuildable(typeof(MapsResourceListResult))]
     [ModelReaderWriterBuildable(typeof(OffAzureDiscoverySourceProperties))]
     [ModelReaderWriterBuildable(typeof(ResponseError))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
-    [ModelReaderWriterBuildable(typeof(UnknownDependencyMapDiscoverySourceProperties))]
     public partial class AzureResourceManagerDependencyMapContext : ModelReaderWriterContext
     {
     }

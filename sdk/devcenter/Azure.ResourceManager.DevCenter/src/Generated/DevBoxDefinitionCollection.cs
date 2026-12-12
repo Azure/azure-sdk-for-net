@@ -294,7 +294,7 @@ namespace Azure.ResourceManager.DevCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DevBoxDefinitionData, DevBoxDefinitionResource>(new DevBoxDefinitionsGetByDevCenterAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DevBoxDefinitionData, DevBoxDefinitionResource>(new DevBoxDefinitions.GetByDevCenterAsyncCollectionResultOfT(
                 _devBoxDefinitionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -330,7 +330,7 @@ namespace Azure.ResourceManager.DevCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DevBoxDefinitionData, DevBoxDefinitionResource>(new DevBoxDefinitionsGetByDevCenterCollectionResultOfT(
+            return new PageableWrapper<DevBoxDefinitionData, DevBoxDefinitionResource>(new DevBoxDefinitions.GetByDevCenterCollectionResultOfT(
                 _devBoxDefinitionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

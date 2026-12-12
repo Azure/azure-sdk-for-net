@@ -1,6 +1,6 @@
 # Release History
 
-## 1.19.0-beta.3 (Unreleased)
+## 1.21.0-beta.2 (Unreleased)
 
 ### Features Added
 
@@ -9,6 +9,69 @@
 ### Bugs Fixed
 
 ### Other Changes
+
+## 1.21.0-beta.1 (2026-11-30)
+
+### Features Added
+
+- Upgraded the default service API version from `2026-09-01` to `2026-09-15-preview`.
+- Added `NetAppApplicationType.Custom` for custom volume groups containing 2 to 12 data volumes, retaining the service wire value `"CUSTOM"`.
+- Added `WorkloadApplicationType` properties of type `NetAppVolumeWorkloadApplicationType` to `NetAppVolumeData` and `NetAppVolumeGroupVolume` for identifying volume workloads.
+
+### Bugs Fixed
+
+- Fixed `LargeVolumeType` and `Language` request serialization and response deserialization on volume and volume-group models.
+
+## 1.20.0 (2026-11-24)
+
+### Features Added
+
+- Upgraded the default service API version to `2026-09-01`. Subvolume operations continue to use `2026-08-01` by default.
+
+### Breaking Changes
+
+- The `2026-09-01` service API no longer exposes the geographic namespace origin, asynchronous directory deletion, or bucket Key Vault user-assigned identity settings from `2026-08-15-preview`.
+- The wire value of `NetAppLdapServerType.OpenLdap` is now `OpenLdap` rather than `OpenLDAP`, matching the service specification.
+
+### Other Changes
+
+- Marked the legacy subvolume types, operations, volume properties, and model factory overloads as obsolete. They remain callable for existing applications.
+- Marked the legacy Entra ID configuration models, account properties, and model factory overloads as obsolete. They remain callable with a service API version that supports Entra ID configuration.
+
+## 1.20.0-beta.1 (2026-10-30)
+
+### Features Added
+
+- Upgraded api-version to `2026-08-15-preview`.
+- Added `ExternalClusterResource` and `ExternalSvmResource`, together with their collections and models, for external NetApp ONTAP clusters and storage virtual machines.
+- Added `ClusterPeerResource` and `SvmPeerResource`, together with their collections and models, for cluster and storage virtual machine peering.
+- Added `ExternalCacheResource` and `ExternalCacheConnectionResource`, together with their collections and models, for external caches and cache connections between external and Azure NetApp Files volumes.
+- Added `GeoNamespaceOriginVolume` to `NetAppVolumeData`, `NetAppVolumePatch`, and `NetAppVolumeGroupVolume`, with the `OriginVolume` enum for geographic namespace origin settings.
+- Added asynchronous directory deletion settings through `AsyncDirectoryDelete` and `AsyncDirectoryDeleteStatus` on volume and volume-group models.
+- Added SMB opportunistic locking settings through `SmbOplocks` on volume, volume-group, and `NetAppSmbSettings` models.
+- Added `UserAssignedIdentity` to `CertificateKeyVaultDetails` and `CredentialsKeyVaultDetails` for user-assigned managed identity access to Key Vault-backed bucket certificates and credentials.
+
+### Bugs Fixed
+
+- Fixed account and account-patch Entra ID configuration property forwarding and JSON serialization, including nested Key Vault settings.
+
+## 1.19.0 (2026-10-20)
+
+### Features Added
+
+- Upgraded api-version to `2026-08-01`.
+- Expanded `LdapConfiguration` and `LdapConfigurationPatch` with bind authentication, DNS servers, distinguished names, LDAP port, and Key Vault-backed bind password settings.
+- Added `BindPasswordKeyVaultConfig` and `BindPasswordKeyVaultConfigPatch` models.
+- Added `BindAuthenticationLevel` and `SecureLdapType` enums for LDAP authentication and secure LDAP configuration.
+- Added the `Canceled` member to `NetAppProvisioningState`.
+- Added `RefreshLdapBindPassword` and `RefreshLdapBindPasswordAsync` operations to `NetAppAccountResource`.
+
+### Bugs Fixed
+
+- Preserved the existing `NetAppAccountPatch.Encryption` and `NetAppAccountPatch.ActiveDirectories` property types and `NfsV4IdDomain` property name when generating from TypeSpec.
+- Preserved explicit-null NFSv4 ID domain updates and their serialization round-trips.
+- Restored mutable empty tags when Elastic resource model factories receive omitted or null tags.
+- Restored collection interface enumeration through overridden listing methods, including cancellation-token forwarding.
 
 ## 1.19.0-beta.2 (2026-08-27)
 
@@ -121,6 +184,7 @@ EnableWriteBackState, LdapServerType, LdapState, OnCertificateConflictAction, Sn
 - Added enums `ActualRansomwareProtectionState`, `DesiredRansomwareProtectionState`, `RansomwareReportSeverity`, `RansomwareReportState`, `RansomwareSuspectResolution`, and `NetAppVolumeQuotaType`.
 
 ### Bugs Fixed
+
 - Fixed debug-time quota resource validation to accept both account-scoped and location-scoped quota resource IDs.
 
 ## 1.15.0-beta.1 (2025-12-01)

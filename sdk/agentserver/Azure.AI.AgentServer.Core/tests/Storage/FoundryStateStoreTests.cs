@@ -483,7 +483,7 @@ public class FoundryStateStoreTests
             tags: new Dictionary<string, string> { ["kind"] = "checkpoint" },
             limit: 10,
             after: "it_0",
-            order: ListRequestOrder.Asc);
+            order: ListRequestOrder.Ascending);
 
         MockRequest request = transport.SingleRequest;
         Assert.That(request.Method, Is.EqualTo(RequestMethod.Get));
@@ -516,6 +516,61 @@ public class FoundryStateStoreTests
     }
 
     [Test]
+    public async Task ListKeys_WithCallIdAndNullOrder_DefaultsToDescendingOrder()
+    {
+        var transport = new MockTransport(Json(200, """{"object":"list","data":[],"has_more":false}"""));
+        FoundryStateStore store = MakeStore(transport, name: "checkpoints");
+
+        await store.ListKeysAsync(
+            tags: null,
+            limit: null,
+            after: null,
+            before: null,
+            order: null,
+            callId: "explicit-call");
+
+        Assert.That(transport.SingleRequest.Uri.ToString(), Does.EndWith("&order=desc"));
+    }
+
+    [Test]
+    public async Task ListKeys_ForwardsCustomOrderValue()
+    {
+        var transport = new MockTransport(Json(200, """{"object":"list","data":[],"has_more":false}"""));
+        FoundryStateStore store = MakeStore(transport, name: "checkpoints");
+
+        await store.ListKeysAsync(order: new ListRequestOrder("updated_desc"));
+
+        Assert.That(transport.SingleRequest.Uri.ToString(), Does.EndWith("&order=updated_desc"));
+    }
+
+    [Test]
+    public async Task ListKeys_LocalFallbackRejectsUnsupportedOrder()
+    {
+        string? previousHostingEnvironment = Environment.GetEnvironmentVariable("FOUNDRY_HOSTING_ENVIRONMENT");
+        string? previousStateRoot = Environment.GetEnvironmentVariable("AGENTSERVER_STATE_ROOT");
+        string stateRoot = Path.Combine(Path.GetTempPath(), $"agentserver-state-store-{Guid.NewGuid():N}");
+        try
+        {
+            Environment.SetEnvironmentVariable("FOUNDRY_HOSTING_ENVIRONMENT", null);
+            Environment.SetEnvironmentVariable("AGENTSERVER_STATE_ROOT", stateRoot);
+            FoundryStateStore store = await FoundryStateStore.GetOrCreateAsync("unsupported-order-test");
+
+            Assert.That(
+                async () => await store.ListKeysAsync(order: new ListRequestOrder("updated_desc")),
+                Throws.InstanceOf<NotSupportedException>());
+        }
+        finally
+        {
+            Environment.SetEnvironmentVariable("FOUNDRY_HOSTING_ENVIRONMENT", previousHostingEnvironment);
+            Environment.SetEnvironmentVariable("AGENTSERVER_STATE_ROOT", previousStateRoot);
+            if (Directory.Exists(stateRoot))
+            {
+                Directory.Delete(stateRoot, recursive: true);
+            }
+        }
+    }
+
+    [Test]
     public void ListKeys_AfterAndBefore_AreMutuallyExclusive()
     {
         FoundryStateStore store = MakeStore(new MockTransport(Json(200, "{}")), name: "checkpoints");
@@ -523,6 +578,30 @@ public class FoundryStateStoreTests
         Assert.That(
             async () => await store.ListKeysAsync(after: "it_0", before: "it_9"),
             Throws.InstanceOf<ArgumentException>());
+    }
+
+    [Test]
+    public void ListKeys_RejectsNullResponse()
+    {
+        FoundryStateStore store = MakeStore(new MockTransport(Json(200, "null")), name: "checkpoints");
+
+        FoundryStorageApiException exception = Assert.ThrowsAsync<FoundryStorageApiException>(
+            async () => await store.ListKeysAsync())!;
+
+        Assert.That(exception.Status, Is.EqualTo(200));
+        Assert.That(exception.Message, Does.Contain("empty or unparseable response body"));
+    }
+
+    [Test]
+    public void Get_RejectsNullResponse()
+    {
+        FoundryStateStore store = MakeStore(new MockTransport(Json(200, "null")), name: "checkpoints");
+
+        FoundryStorageApiException exception = Assert.ThrowsAsync<FoundryStorageApiException>(
+            async () => await store.GetAsync())!;
+
+        Assert.That(exception.Status, Is.EqualTo(200));
+        Assert.That(exception.Message, Does.Contain("empty or unparseable response body"));
     }
 
     [Test]
@@ -614,7 +693,7 @@ public class FoundryStateStoreTests
             limit: null,
             after: null,
             before: null,
-            order: ListRequestOrder.Desc,
+            order: ListRequestOrder.Descending,
             callId: "explicit-call");
 
         Assert.That(transport.Requests, Has.Count.EqualTo(5));
@@ -716,7 +795,7 @@ public class FoundryStateStoreTests
                 limit: null,
                 after: null,
                 before: null,
-                order: ListRequestOrder.Desc,
+                order: ListRequestOrder.Descending,
                 callId: "local-call");
 
             Assert.That(item, Is.Not.Null);

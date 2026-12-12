@@ -169,7 +169,7 @@ namespace Azure.ResourceManager.KubernetesConfiguration.ExtensionTypes
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<KubernetesConfigurationExtensionTypeData, ClusterExtensionTypeResource>(new ExtensionTypeInterfaceGetAllAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<KubernetesConfigurationExtensionTypeData, ClusterExtensionTypeResource>(new ExtensionTypeInterface.GetAllAsyncCollectionResultOfT(
                 _extensionTypeInterfaceRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -213,7 +213,7 @@ namespace Azure.ResourceManager.KubernetesConfiguration.ExtensionTypes
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<KubernetesConfigurationExtensionTypeData, ClusterExtensionTypeResource>(new ExtensionTypeInterfaceGetAllCollectionResultOfT(
+            return new PageableWrapper<KubernetesConfigurationExtensionTypeData, ClusterExtensionTypeResource>(new ExtensionTypeInterface.GetAllCollectionResultOfT(
                 _extensionTypeInterfaceRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

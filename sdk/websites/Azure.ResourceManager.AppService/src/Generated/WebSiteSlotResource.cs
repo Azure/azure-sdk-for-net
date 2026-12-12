@@ -1596,7 +1596,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new MicrosoftWebWebAppsGetNetworkTraceOperationSlotAsyncCollectionResultOfT(
+            return new WebApps.GetNetworkTraceOperationSlotAsyncCollectionResultOfT(
                 _webAppsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1641,7 +1641,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new MicrosoftWebWebAppsGetNetworkTraceOperationSlotCollectionResultOfT(
+            return new WebApps.GetNetworkTraceOperationSlotCollectionResultOfT(
                 _webAppsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1686,7 +1686,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new MicrosoftWebWebAppsGetNetworkTraceOperationSlotV2AsyncCollectionResultOfT(
+            return new WebApps.GetNetworkTraceOperationSlotV2AsyncCollectionResultOfT(
                 _webAppsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1731,7 +1731,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new MicrosoftWebWebAppsGetNetworkTraceOperationSlotV2CollectionResultOfT(
+            return new WebApps.GetNetworkTraceOperationSlotV2CollectionResultOfT(
                 _webAppsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1776,7 +1776,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new MicrosoftWebWebAppsGetNetworkTracesSlotAsyncCollectionResultOfT(
+            return new WebApps.GetNetworkTracesSlotAsyncCollectionResultOfT(
                 _webAppsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1821,7 +1821,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new MicrosoftWebWebAppsGetNetworkTracesSlotCollectionResultOfT(
+            return new WebApps.GetNetworkTracesSlotCollectionResultOfT(
                 _webAppsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1866,7 +1866,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new MicrosoftWebWebAppsGetNetworkTracesSlotV2AsyncCollectionResultOfT(
+            return new WebApps.GetNetworkTracesSlotV2AsyncCollectionResultOfT(
                 _webAppsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1911,7 +1911,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new MicrosoftWebWebAppsGetNetworkTracesSlotV2CollectionResultOfT(
+            return new WebApps.GetNetworkTracesSlotV2CollectionResultOfT(
                 _webAppsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2624,7 +2624,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new WebAppsGetPerfMonCountersSlotAsyncCollectionResultOfT(
+            return new WebApps.GetPerfMonCountersSlotAsyncCollectionResultOfT(
                 _webAppsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2665,7 +2665,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new WebAppsGetPerfMonCountersSlotCollectionResultOfT(
+            return new WebApps.GetPerfMonCountersSlotCollectionResultOfT(
                 _webAppsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -3007,7 +3007,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new WebAppsGetAllSiteBackupSlotDataAsyncCollectionResultOfT(
+            return new WebApps.GetAllSiteBackupSlotDataAsyncCollectionResultOfT(
                 _webAppsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -3046,7 +3046,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new WebAppsGetAllSiteBackupSlotDataCollectionResultOfT(
+            return new WebApps.GetAllSiteBackupSlotDataCollectionResultOfT(
                 _webAppsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -3185,7 +3185,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new WebAppsGetSlotDifferencesSlotAsyncCollectionResultOfT(
+            return new WebApps.GetSlotDifferencesSlotAsyncCollectionResultOfT(
                 _webAppsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -3229,7 +3229,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new WebAppsGetSlotDifferencesSlotCollectionResultOfT(
+            return new WebApps.GetSlotDifferencesSlotCollectionResultOfT(
                 _webAppsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -3269,7 +3269,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new WebAppsGetSlotSnapshotsFromDRSecondaryAsyncCollectionResultOfT(
+            return new WebApps.GetSlotSnapshotsFromDRSecondaryAsyncCollectionResultOfT(
                 _webAppsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -3308,7 +3308,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new WebAppsGetSlotSnapshotsFromDRSecondaryCollectionResultOfT(
+            return new WebApps.GetSlotSnapshotsFromDRSecondaryCollectionResultOfT(
                 _webAppsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -3347,7 +3347,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new WebAppsGetSlotSnapshotsAsyncCollectionResultOfT(
+            return new WebApps.GetSlotSnapshotsAsyncCollectionResultOfT(
                 _webAppsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -3386,7 +3386,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new WebAppsGetSlotSnapshotsCollectionResultOfT(
+            return new WebApps.GetSlotSnapshotsCollectionResultOfT(
                 _webAppsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -3608,7 +3608,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new WebAppsGetUsagesSlotAsyncCollectionResultOfT(
+            return new WebApps.GetUsagesSlotAsyncCollectionResultOfT(
                 _webAppsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -3649,7 +3649,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new WebAppsGetUsagesSlotCollectionResultOfT(
+            return new WebApps.GetUsagesSlotCollectionResultOfT(
                 _webAppsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

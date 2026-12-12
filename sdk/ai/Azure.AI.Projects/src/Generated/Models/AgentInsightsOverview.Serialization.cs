@@ -80,7 +80,7 @@ namespace Azure.AI.Projects
             writer.WritePropertyName("source"u8);
             writer.WriteStringValue(Source.ToString());
             writer.WritePropertyName("updated_at"u8);
-            writer.WriteNumberValue(UpdatedOn, "U");
+            writer.WriteNumberValue(UpdatedAt, "U");
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -125,7 +125,7 @@ namespace Azure.AI.Projects
             }
             string content = default;
             AgentInsightOverviewSource source = default;
-            DateTimeOffset updatedOn = default;
+            DateTimeOffset updatedAt = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -141,15 +141,15 @@ namespace Azure.AI.Projects
                 }
                 if (prop.NameEquals("updated_at"u8))
                 {
-                    updatedOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
+                    updatedAt = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());
                     continue;
                 }
                 if (options.Format != "W")
                 {
-                    additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
+                    additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AgentInsightsOverview(content, source, updatedOn, additionalBinaryDataProperties);
+            return new AgentInsightsOverview(content, source, updatedAt, additionalBinaryDataProperties);
         }
     }
 }

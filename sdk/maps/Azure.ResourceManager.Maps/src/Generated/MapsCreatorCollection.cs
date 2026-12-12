@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.Maps
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<MapsCreatorData, MapsCreatorResource>(new CreatorsGetByAccountAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<MapsCreatorData, MapsCreatorResource>(new Creators.GetByAccountAsyncCollectionResultOfT(
                 _creatorsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.Maps
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<MapsCreatorData, MapsCreatorResource>(new CreatorsGetByAccountCollectionResultOfT(
+            return new PageableWrapper<MapsCreatorData, MapsCreatorResource>(new Creators.GetByAccountCollectionResultOfT(
                 _creatorsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

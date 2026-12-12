@@ -171,7 +171,7 @@ namespace Azure.ResourceManager.ResourceHealth
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ServiceEmergingIssueData, ServiceEmergingIssueResource>(new EmergingIssuesGetAllAsyncCollectionResultOfT(_emergingIssuesRestClient, context, "ServiceEmergingIssueCollection.GetAll"), data => new ServiceEmergingIssueResource(Client, data));
+            return new AsyncPageableWrapper<ServiceEmergingIssueData, ServiceEmergingIssueResource>(new EmergingIssues.GetAllAsyncCollectionResultOfT(_emergingIssuesRestClient, context, "ServiceEmergingIssueCollection.GetAll"), data => new ServiceEmergingIssueResource(Client, data));
         }
 
         /// <summary>
@@ -199,7 +199,7 @@ namespace Azure.ResourceManager.ResourceHealth
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ServiceEmergingIssueData, ServiceEmergingIssueResource>(new EmergingIssuesGetAllCollectionResultOfT(_emergingIssuesRestClient, context, "ServiceEmergingIssueCollection.GetAll"), data => new ServiceEmergingIssueResource(Client, data));
+            return new PageableWrapper<ServiceEmergingIssueData, ServiceEmergingIssueResource>(new EmergingIssues.GetAllCollectionResultOfT(_emergingIssuesRestClient, context, "ServiceEmergingIssueCollection.GetAll"), data => new ServiceEmergingIssueResource(Client, data));
         }
 
         /// <summary>

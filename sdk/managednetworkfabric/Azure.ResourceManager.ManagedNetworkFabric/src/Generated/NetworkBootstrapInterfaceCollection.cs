@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkBootstrapInterfaceData, NetworkBootstrapInterfaceResource>(new NetworkBootstrapInterfacesGetByNetworkBootstrapDeviceAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<NetworkBootstrapInterfaceData, NetworkBootstrapInterfaceResource>(new NetworkBootstrapInterfaces.GetByNetworkBootstrapDeviceAsyncCollectionResultOfT(
                 _networkBootstrapInterfacesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.ManagedNetworkFabric
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkBootstrapInterfaceData, NetworkBootstrapInterfaceResource>(new NetworkBootstrapInterfacesGetByNetworkBootstrapDeviceCollectionResultOfT(
+            return new PageableWrapper<NetworkBootstrapInterfaceData, NetworkBootstrapInterfaceResource>(new NetworkBootstrapInterfaces.GetByNetworkBootstrapDeviceCollectionResultOfT(
                 _networkBootstrapInterfacesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

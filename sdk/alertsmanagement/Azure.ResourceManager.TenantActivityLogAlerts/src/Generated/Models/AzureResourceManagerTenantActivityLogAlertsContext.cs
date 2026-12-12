@@ -25,7 +25,6 @@ namespace Azure.ResourceManager.TenantActivityLogAlerts
     [ModelReaderWriterBuildable(typeof(TenantActivityLogAlertLeafCondition))]
     [ModelReaderWriterBuildable(typeof(TenantActivityLogAlertPatch))]
     [ModelReaderWriterBuildable(typeof(TenantActivityLogAlertResource))]
-    [ModelReaderWriterBuildable(typeof(TenantAlertRuleList))]
     [ModelReaderWriterBuildable(typeof(TenantAlertRulePatchProperties))]
     public partial class AzureResourceManagerTenantActivityLogAlertsContext : ModelReaderWriterContext
     {

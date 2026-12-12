@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.HealthcareApis
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<FhirServiceData, FhirServiceResource>(new FhirServicesGetByWorkspaceAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<FhirServiceData, FhirServiceResource>(new FhirServices.GetByWorkspaceAsyncCollectionResultOfT(
                 _fhirServicesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.HealthcareApis
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<FhirServiceData, FhirServiceResource>(new FhirServicesGetByWorkspaceCollectionResultOfT(
+            return new PageableWrapper<FhirServiceData, FhirServiceResource>(new FhirServices.GetByWorkspaceCollectionResultOfT(
                 _fhirServicesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
