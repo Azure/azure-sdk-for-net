@@ -22,8 +22,6 @@ namespace Azure.ResourceManager.AppService.SreAgent.Mocking
     {
         private ClientDiagnostics _agentsClientDiagnostics;
         private Agents _agentsRestClient;
-        private ClientDiagnostics _agentSpacesClientDiagnostics;
-        private AgentSpaces _agentSpacesRestClient;
         private ClientDiagnostics _supportedAgentModelsClientDiagnostics;
         private SupportedAgentModels _supportedAgentModelsRestClient;
 
@@ -41,15 +39,11 @@ namespace Azure.ResourceManager.AppService.SreAgent.Mocking
 
         private ClientDiagnostics AgentsClientDiagnostics => _agentsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.AppService.SreAgent.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private Agents AgentsRestClient => _agentsRestClient ??= new Agents(AgentsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.App/agents", out string apiVersion) ? apiVersion : "2026-01-01");
-
-        private ClientDiagnostics AgentSpacesClientDiagnostics => _agentSpacesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.AppService.SreAgent.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
-
-        private AgentSpaces AgentSpacesRestClient => _agentSpacesRestClient ??= new AgentSpaces(AgentSpacesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.App/agentSpaces", out string apiVersion0) ? apiVersion0 : "2026-01-01");
+        private Agents AgentsRestClient => _agentsRestClient ??= new Agents(AgentsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.App/agents", out string apiVersion) ? apiVersion : "2026-07-01");
 
         private ClientDiagnostics SupportedAgentModelsClientDiagnostics => _supportedAgentModelsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.AppService.SreAgent.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private SupportedAgentModels SupportedAgentModelsRestClient => _supportedAgentModelsRestClient ??= new SupportedAgentModels(SupportedAgentModelsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-01-01");
+        private SupportedAgentModels SupportedAgentModelsRestClient => _supportedAgentModelsRestClient ??= new SupportedAgentModels(SupportedAgentModelsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-07-01");
 
         /// <summary>
         /// Get all agents for a subscription
@@ -64,7 +58,7 @@ namespace Azure.ResourceManager.AppService.SreAgent.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-01-01. </description>
+        /// <description> 2026-07-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -92,7 +86,7 @@ namespace Azure.ResourceManager.AppService.SreAgent.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-01-01. </description>
+        /// <description> 2026-07-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -108,59 +102,32 @@ namespace Azure.ResourceManager.AppService.SreAgent.Mocking
         }
 
         /// <summary>
-        /// Get all agent spaces for a subscription
+        /// List SupportedAgentModel resources by SubscriptionLocationResource
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.App/agentSpaces. </description>
+        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.App/locations/{location}/supportedAgentModels. </description>
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> AgentSpaces_ListBySubscription. </description>
+        /// <description> SupportedAgentModels_ListByLocation. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-01-01. </description>
+        /// <description> 2026-07-01. </description>
         /// </item>
         /// </list>
         /// </summary>
+        /// <param name="location"> The name of the Azure region. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="AgentSpaceResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<AgentSpaceResource> GetAgentSpacesAsync(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="SupportedAgentModel"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<SupportedAgentModel> GetSreAgentSupportedModelsAsync(AzureLocation location, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AgentSpaceData, AgentSpaceResource>(new AgentSpaces.GetBySubscriptionAsyncCollectionResultOfT(AgentSpacesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAppServiceSreAgentSubscriptionResource.GetAgentSpaces"), data => new AgentSpaceResource(Client, data));
-        }
-
-        /// <summary>
-        /// Get all agent spaces for a subscription
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.App/agentSpaces. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> AgentSpaces_ListBySubscription. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2026-01-01. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="AgentSpaceResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<AgentSpaceResource> GetAgentSpaces(CancellationToken cancellationToken = default)
-        {
-            RequestContext context = new RequestContext
-            {
-                CancellationToken = cancellationToken
-            };
-            return new PageableWrapper<AgentSpaceData, AgentSpaceResource>(new AgentSpaces.GetBySubscriptionCollectionResultOfT(AgentSpacesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAppServiceSreAgentSubscriptionResource.GetAgentSpaces"), data => new AgentSpaceResource(Client, data));
+            return new SupportedAgentModels.GetSreAgentSupportedModelsAsyncCollectionResultOfT(SupportedAgentModelsRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableAppServiceSreAgentSubscriptionResource.GetSreAgentSupportedModels");
         }
 
         /// <summary>
@@ -176,49 +143,20 @@ namespace Azure.ResourceManager.AppService.SreAgent.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-01-01. </description>
+        /// <description> 2026-07-01. </description>
         /// </item>
         /// </list>
         /// </summary>
         /// <param name="location"> The name of the Azure region. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="SupportedAgentModel"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<SupportedAgentModel> GetByLocationAsync(AzureLocation location, CancellationToken cancellationToken = default)
+        public virtual Pageable<SupportedAgentModel> GetSreAgentSupportedModels(AzureLocation location, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new SupportedAgentModels.GetByLocationAsyncCollectionResultOfT(SupportedAgentModelsRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableAppServiceSreAgentSubscriptionResource.GetByLocation");
-        }
-
-        /// <summary>
-        /// List SupportedAgentModel resources by SubscriptionLocationResource
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.App/locations/{location}/supportedAgentModels. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> SupportedAgentModels_ListByLocation. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2026-01-01. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="location"> The name of the Azure region. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="SupportedAgentModel"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<SupportedAgentModel> GetByLocation(AzureLocation location, CancellationToken cancellationToken = default)
-        {
-            RequestContext context = new RequestContext
-            {
-                CancellationToken = cancellationToken
-            };
-            return new SupportedAgentModels.GetByLocationCollectionResultOfT(SupportedAgentModelsRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableAppServiceSreAgentSubscriptionResource.GetByLocation");
+            return new SupportedAgentModels.GetSreAgentSupportedModelsCollectionResultOfT(SupportedAgentModelsRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableAppServiceSreAgentSubscriptionResource.GetSreAgentSupportedModels");
         }
     }
 }

@@ -26,7 +26,6 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="AgentPatchProperties"/>. </summary>
-        /// <param name="agentSpaceId"> The agent space ID referenced by the agent. </param>
         /// <param name="knowledgeGraphConfiguration"> Knowledge graph configuration for agent. </param>
         /// <param name="actionConfiguration"> Configuration for action. </param>
         /// <param name="logConfiguration"> Log configurations. </param>
@@ -34,10 +33,19 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
         /// <param name="upgradeChannel"> The upgrade channel of the agent. </param>
         /// <param name="agentIdentity"> Agent identity configuration for accessing resources. </param>
         /// <param name="defaultModel"> Default AI model configuration for the agent. </param>
+        /// <param name="vnetConfiguration">
+        /// Virtual network configuration to update. Omission or an empty object preserves the subnet; JSON merge-patch null clears it.
+        /// To detach, clear the subnet and update sandbox egress in the same request so the resulting mode is not AzureVNet.
+        /// The detach example explicitly selects Limited.
+        /// The resulting subnet and AzureVNet egress mode must be configured together.
+        /// </param>
+        /// <param name="sandboxConfiguration">
+        /// Sandbox configuration to update. Omission preserves the stored configuration.
+        /// JSON merge-patch null clears it, and a supplied object merges its members with the stored configuration.
+        /// </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AgentPatchProperties(ResourceIdentifier agentSpaceId, AgentKnowledgeGraphConfiguration knowledgeGraphConfiguration, AgentActionConfiguration actionConfiguration, LogConfiguration logConfiguration, AgentIncidentManagementConfiguration incidentManagementConfiguration, AgentUpgradeChannel? upgradeChannel, AgentIdentityPatch agentIdentity, SreAgentDefaultModel defaultModel, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AgentPatchProperties(AgentKnowledgeGraphConfiguration knowledgeGraphConfiguration, AgentActionConfiguration actionConfiguration, LogConfiguration logConfiguration, AgentIncidentManagementConfiguration incidentManagementConfiguration, AgentUpgradeChannel? upgradeChannel, AgentIdentityPatch agentIdentity, SreAgentDefaultModel defaultModel, VnetConfiguration vnetConfiguration, SandboxConfiguration sandboxConfiguration, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            AgentSpaceId = agentSpaceId;
             KnowledgeGraphConfiguration = knowledgeGraphConfiguration;
             ActionConfiguration = actionConfiguration;
             LogConfiguration = logConfiguration;
@@ -45,11 +53,10 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
             UpgradeChannel = upgradeChannel;
             AgentIdentity = agentIdentity;
             DefaultModel = defaultModel;
+            VnetConfiguration = vnetConfiguration;
+            SandboxConfiguration = sandboxConfiguration;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
-
-        /// <summary> The agent space ID referenced by the agent. </summary>
-        public ResourceIdentifier AgentSpaceId { get; set; }
 
         /// <summary> Knowledge graph configuration for agent. </summary>
         public AgentKnowledgeGraphConfiguration KnowledgeGraphConfiguration { get; set; }
@@ -71,6 +78,20 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
 
         /// <summary> Default AI model configuration for the agent. </summary>
         public SreAgentDefaultModel DefaultModel { get; set; }
+
+        /// <summary>
+        /// Virtual network configuration to update. Omission or an empty object preserves the subnet; JSON merge-patch null clears it.
+        /// To detach, clear the subnet and update sandbox egress in the same request so the resulting mode is not AzureVNet.
+        /// The detach example explicitly selects Limited.
+        /// The resulting subnet and AzureVNet egress mode must be configured together.
+        /// </summary>
+        internal VnetConfiguration VnetConfiguration { get; set; }
+
+        /// <summary>
+        /// Sandbox configuration to update. Omission preserves the stored configuration.
+        /// JSON merge-patch null clears it, and a supplied object merges its members with the stored configuration.
+        /// </summary>
+        public SandboxConfiguration SandboxConfiguration { get; set; }
 
         /// <summary> Application Insights Configuration. </summary>
         public ApplicationInsightsConfiguration LogApplicationInsightsConfiguration
@@ -103,6 +124,29 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
                     AgentIdentity = new AgentIdentityPatch();
                 }
                 AgentIdentity.InitialSponsorGroupId = value;
+            }
+        }
+
+        /// <summary>
+        /// Azure resource ID of the subnet used with AzureVNet egress mode.
+        /// In PATCH, omission preserves the subnet and JSON merge-patch null clears it.
+        /// Setting or replacing a subnet requires the resulting egress mode to be AzureVNet.
+        /// When clearing the subnet, also update sandbox egress in the same PATCH request so the resulting mode is not AzureVNet.
+        /// The detach example explicitly selects Limited.
+        /// </summary>
+        public ResourceIdentifier VnetSubnetResourceId
+        {
+            get
+            {
+                return VnetConfiguration is null ? default : VnetConfiguration.SubnetResourceId;
+            }
+            set
+            {
+                if (VnetConfiguration is null)
+                {
+                    VnetConfiguration = new VnetConfiguration();
+                }
+                VnetConfiguration.SubnetResourceId = value;
             }
         }
     }

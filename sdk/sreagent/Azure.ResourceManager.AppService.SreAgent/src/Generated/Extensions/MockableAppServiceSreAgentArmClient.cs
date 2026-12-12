@@ -41,21 +41,5 @@ namespace Azure.ResourceManager.AppService.SreAgent.Mocking
         {
             return new AgentConnectorResource(Client, id);
         }
-
-        /// <summary> Gets an object representing a <see cref="AgentSpaceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="AgentSpaceResource"/> object. </returns>
-        public virtual AgentSpaceResource GetAgentSpaceResource(ResourceIdentifier id)
-        {
-            return new AgentSpaceResource(Client, id);
-        }
-
-        /// <summary> Gets an object representing a <see cref="AgentSpaceConnectorResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="AgentSpaceConnectorResource"/> object. </returns>
-        public virtual AgentSpaceConnectorResource GetAgentSpaceConnectorResource(ResourceIdentifier id)
-        {
-            return new AgentSpaceConnectorResource(Client, id);
-        }
     }
 }

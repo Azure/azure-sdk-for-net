@@ -13,6 +13,7 @@ using Azure;
 using Azure.Core;
 using Azure.Core.Pipeline;
 using Azure.ResourceManager;
+using Azure.ResourceManager.AppService.SreAgent.Models;
 
 namespace Azure.ResourceManager.AppService.SreAgent
 {
@@ -50,7 +51,7 @@ namespace Azure.ResourceManager.AppService.SreAgent
         {
             TryGetApiVersion(ResourceType, out string agentConnectorApiVersion);
             _agentsConnectorsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.AppService.SreAgent", ResourceType.Namespace, Diagnostics);
-            _agentsConnectorsRestClient = new AgentsConnectors(_agentsConnectorsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, agentConnectorApiVersion ?? "2026-01-01");
+            _agentsConnectorsRestClient = new AgentsConnectors(_agentsConnectorsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, agentConnectorApiVersion ?? "2026-07-01");
             ValidateResourceId(id);
         }
 
@@ -104,7 +105,7 @@ namespace Azure.ResourceManager.AppService.SreAgent
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-01-01. </description>
+        /// <description> 2026-07-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -152,7 +153,7 @@ namespace Azure.ResourceManager.AppService.SreAgent
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-01-01. </description>
+        /// <description> 2026-07-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -200,7 +201,7 @@ namespace Azure.ResourceManager.AppService.SreAgent
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-01-01. </description>
+        /// <description> 2026-07-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -249,7 +250,7 @@ namespace Azure.ResourceManager.AppService.SreAgent
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-01-01. </description>
+        /// <description> 2026-07-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -286,7 +287,7 @@ namespace Azure.ResourceManager.AppService.SreAgent
         }
 
         /// <summary>
-        /// Get a Data Connector with secrets from an Agent
+        /// Get a Data Connector with secrets from an Agent.
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
@@ -298,7 +299,7 @@ namespace Azure.ResourceManager.AppService.SreAgent
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-01-01. </description>
+        /// <description> 2026-07-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -307,7 +308,7 @@ namespace Azure.ResourceManager.AppService.SreAgent
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<Response<AgentConnectorResource>> GetSecretsAsync(CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AgentConnectorWithSecrets>> GetSecretsAsync(CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope = _agentsConnectorsClientDiagnostics.CreateScope("AgentConnectorResource.GetSecrets");
             scope.Start();
@@ -319,12 +320,12 @@ namespace Azure.ResourceManager.AppService.SreAgent
                 };
                 HttpMessage message = _agentsConnectorsRestClient.CreateGetSecretsRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<AgentConnectorData> response = Response.FromValue(AgentConnectorData.FromResponse(result), result);
+                Response<AgentConnectorWithSecrets> response = Response.FromValue(AgentConnectorWithSecrets.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new AgentConnectorResource(Client, response.Value), response.GetRawResponse());
+                return response;
             }
             catch (Exception e)
             {
@@ -334,7 +335,7 @@ namespace Azure.ResourceManager.AppService.SreAgent
         }
 
         /// <summary>
-        /// Get a Data Connector with secrets from an Agent
+        /// Get a Data Connector with secrets from an Agent.
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
@@ -346,7 +347,7 @@ namespace Azure.ResourceManager.AppService.SreAgent
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-01-01. </description>
+        /// <description> 2026-07-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -355,7 +356,7 @@ namespace Azure.ResourceManager.AppService.SreAgent
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual Response<AgentConnectorResource> GetSecrets(CancellationToken cancellationToken = default)
+        public virtual Response<AgentConnectorWithSecrets> GetSecrets(CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope = _agentsConnectorsClientDiagnostics.CreateScope("AgentConnectorResource.GetSecrets");
             scope.Start();
@@ -367,12 +368,12 @@ namespace Azure.ResourceManager.AppService.SreAgent
                 };
                 HttpMessage message = _agentsConnectorsRestClient.CreateGetSecretsRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<AgentConnectorData> response = Response.FromValue(AgentConnectorData.FromResponse(result), result);
+                Response<AgentConnectorWithSecrets> response = Response.FromValue(AgentConnectorWithSecrets.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new AgentConnectorResource(Client, response.Value), response.GetRawResponse());
+                return response;
             }
             catch (Exception e)
             {
@@ -394,7 +395,7 @@ namespace Azure.ResourceManager.AppService.SreAgent
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-01-01. </description>
+        /// <description> 2026-07-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>
@@ -453,7 +454,7 @@ namespace Azure.ResourceManager.AppService.SreAgent
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-01-01. </description>
+        /// <description> 2026-07-01. </description>
         /// </item>
         /// <item>
         /// <term> Resource. </term>

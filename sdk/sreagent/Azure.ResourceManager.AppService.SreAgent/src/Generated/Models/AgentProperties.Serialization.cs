@@ -9,7 +9,6 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Core;
 using Azure.ResourceManager.AppService.SreAgent;
 
 namespace Azure.ResourceManager.AppService.SreAgent.Models
@@ -83,7 +82,22 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
             if (options.Format != "W" && Optional.IsDefined(AgentEndpoint))
             {
                 writer.WritePropertyName("agentEndpoint"u8);
-                writer.WriteStringValue(AgentEndpoint);
+                writer.WriteStringValue(AgentEndpoint.AbsoluteUri);
+            }
+            if (options.Format != "W" && Optional.IsCollectionDefined(OutboundIPAddresses))
+            {
+                writer.WritePropertyName("outboundIpAddresses"u8);
+                writer.WriteStartArray();
+                foreach (string item in OutboundIPAddresses)
+                {
+                    if (item == null)
+                    {
+                        writer.WriteNullValue();
+                        continue;
+                    }
+                    writer.WriteStringValue(item);
+                }
+                writer.WriteEndArray();
             }
             if (options.Format != "W" && Optional.IsDefined(RunningState))
             {
@@ -94,11 +108,6 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
             {
                 writer.WritePropertyName("powerState"u8);
                 writer.WriteStringValue(PowerState.Value.ToString());
-            }
-            if (Optional.IsDefined(AgentSpaceId))
-            {
-                writer.WritePropertyName("agentSpaceId"u8);
-                writer.WriteStringValue(AgentSpaceId);
             }
             if (Optional.IsDefined(KnowledgeGraphConfiguration))
             {
@@ -134,6 +143,16 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
             {
                 writer.WritePropertyName("defaultModel"u8);
                 writer.WriteObjectValue(DefaultModel, options);
+            }
+            if (Optional.IsDefined(VnetConfiguration))
+            {
+                writer.WritePropertyName("vnetConfiguration"u8);
+                writer.WriteObjectValue(VnetConfiguration, options);
+            }
+            if (Optional.IsDefined(SandboxConfiguration))
+            {
+                writer.WritePropertyName("sandboxConfiguration"u8);
+                writer.WriteObjectValue(SandboxConfiguration, options);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -178,10 +197,10 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
                 return null;
             }
             AgentProvisioningState? provisioningState = default;
-            string agentEndpoint = default;
+            Uri agentEndpoint = default;
+            IReadOnlyList<string> outboundIPAddresses = default;
             string runningState = default;
             AgentPowerState? powerState = default;
-            ResourceIdentifier agentSpaceId = default;
             AgentKnowledgeGraphConfiguration knowledgeGraphConfiguration = default;
             AgentActionConfiguration actionConfiguration = default;
             LogConfiguration logConfiguration = default;
@@ -189,6 +208,8 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
             AgentUpgradeChannel? upgradeChannel = default;
             AgentIdentity agentIdentity = default;
             SreAgentDefaultModel defaultModel = default;
+            VnetConfiguration vnetConfiguration = default;
+            SandboxConfiguration sandboxConfiguration = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -203,7 +224,32 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
                 }
                 if (prop.NameEquals("agentEndpoint"u8))
                 {
-                    agentEndpoint = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    agentEndpoint = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    continue;
+                }
+                if (prop.NameEquals("outboundIpAddresses"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    List<string> array = new List<string>();
+                    foreach (var item in prop.Value.EnumerateArray())
+                    {
+                        if (item.ValueKind == JsonValueKind.Null)
+                        {
+                            array.Add(null);
+                        }
+                        else
+                        {
+                            array.Add(item.GetString());
+                        }
+                    }
+                    outboundIPAddresses = array;
                     continue;
                 }
                 if (prop.NameEquals("runningState"u8))
@@ -218,15 +264,6 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
                         continue;
                     }
                     powerState = new AgentPowerState(prop.Value.GetString());
-                    continue;
-                }
-                if (prop.NameEquals("agentSpaceId"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    agentSpaceId = new ResourceIdentifier(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("knowledgeGraphConfiguration"u8))
@@ -292,6 +329,24 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
                     defaultModel = SreAgentDefaultModel.DeserializeSreAgentDefaultModel(prop.Value, options);
                     continue;
                 }
+                if (prop.NameEquals("vnetConfiguration"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    vnetConfiguration = VnetConfiguration.DeserializeVnetConfiguration(prop.Value, options);
+                    continue;
+                }
+                if (prop.NameEquals("sandboxConfiguration"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    sandboxConfiguration = SandboxConfiguration.DeserializeSandboxConfiguration(prop.Value, options);
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
@@ -300,9 +355,9 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
             return new AgentProperties(
                 provisioningState,
                 agentEndpoint,
+                outboundIPAddresses ?? new ChangeTrackingList<string>(),
                 runningState,
                 powerState,
-                agentSpaceId,
                 knowledgeGraphConfiguration,
                 actionConfiguration,
                 logConfiguration,
@@ -310,6 +365,8 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
                 upgradeChannel,
                 agentIdentity,
                 defaultModel,
+                vnetConfiguration,
+                sandboxConfiguration,
                 additionalBinaryDataProperties);
         }
     }

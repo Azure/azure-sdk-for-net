@@ -1,5 +1,5 @@
 directory: specification/app/resource-manager/Microsoft.App/SreAgent
-commit: d3983dcfbae5c5a74da2dec4fbfbea9106b2a9b6
+commit: a30292f8dca7a3edac0aece20b45786c425e8694
 repo: Azure/azure-rest-api-specs
 additionalDirectories:
 

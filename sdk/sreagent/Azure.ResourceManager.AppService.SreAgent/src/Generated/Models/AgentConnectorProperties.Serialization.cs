@@ -128,11 +128,6 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
                 writer.WritePropertyName("dataConnectorType"u8);
                 writer.WriteStringValue(DataConnectorType);
             }
-            if (options.Format != "W" && Optional.IsDefined(Source))
-            {
-                writer.WritePropertyName("source"u8);
-                writer.WriteStringValue(Source);
-            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -182,7 +177,6 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
             string deploymentError = default;
             IDictionary<string, BinaryData> extendedProperties = default;
             string dataConnectorType = default;
-            string source = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -249,11 +243,6 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
                     dataConnectorType = prop.Value.GetString();
                     continue;
                 }
-                if (prop.NameEquals("source"u8))
-                {
-                    source = prop.Value.GetString();
-                    continue;
-                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
@@ -267,7 +256,6 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
                 deploymentError,
                 extendedProperties ?? new ChangeTrackingDictionary<string, BinaryData>(),
                 dataConnectorType,
-                source,
                 additionalBinaryDataProperties);
         }
     }

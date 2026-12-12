@@ -75,42 +75,6 @@ namespace Azure.ResourceManager.AppService.SreAgent
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="AgentSpaceResource"/> along with the instance operations that can be performed on it but with no data.
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAppServiceSreAgentArmClient.GetAgentSpaceResource(ResourceIdentifier)"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="AgentSpaceResource"/> object. </returns>
-        public static AgentSpaceResource GetAgentSpaceResource(this ArmClient client, ResourceIdentifier id)
-        {
-            Argument.AssertNotNull(client, nameof(client));
-
-            return GetMockableAppServiceSreAgentArmClient(client).GetAgentSpaceResource(id);
-        }
-
-        /// <summary>
-        /// Gets an object representing a <see cref="AgentSpaceConnectorResource"/> along with the instance operations that can be performed on it but with no data.
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAppServiceSreAgentArmClient.GetAgentSpaceConnectorResource(ResourceIdentifier)"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="AgentSpaceConnectorResource"/> object. </returns>
-        public static AgentSpaceConnectorResource GetAgentSpaceConnectorResource(this ArmClient client, ResourceIdentifier id)
-        {
-            Argument.AssertNotNull(client, nameof(client));
-
-            return GetMockableAppServiceSreAgentArmClient(client).GetAgentSpaceConnectorResource(id);
-        }
-
-        /// <summary>
         /// Gets a collection of SreAgents in the <see cref="ResourceGroupResource"/>
         /// <item>
         /// <term> Mocking. </term>
@@ -166,61 +130,6 @@ namespace Azure.ResourceManager.AppService.SreAgent
         }
 
         /// <summary>
-        /// Gets a collection of AgentSpaces in the <see cref="ResourceGroupResource"/>
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAppServiceSreAgentResourceGroupResource.GetAgentSpaces()"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
-        /// <returns> An object representing collection of AgentSpaces and their operations over a AgentSpaceResource. </returns>
-        public static AgentSpaceCollection GetAgentSpaces(this ResourceGroupResource resourceGroupResource)
-        {
-            Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
-
-            return GetMockableAppServiceSreAgentResourceGroupResource(resourceGroupResource).GetAgentSpaces();
-        }
-
-        /// <summary>
-        /// Get the properties of an Agent Space
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAppServiceSreAgentResourceGroupResource.GetAgentSpaceAsync(string, CancellationToken)"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
-        /// <param name="agentSpaceName"> The name of the AgentSpace. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
-        [ForwardsClientCalls]
-        public static async Task<Response<AgentSpaceResource>> GetAgentSpaceAsync(this ResourceGroupResource resourceGroupResource, string agentSpaceName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
-
-            return await GetMockableAppServiceSreAgentResourceGroupResource(resourceGroupResource).GetAgentSpaceAsync(agentSpaceName, cancellationToken).ConfigureAwait(false);
-        }
-
-        /// <summary>
-        /// Get the properties of an Agent Space
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAppServiceSreAgentResourceGroupResource.GetAgentSpace(string, CancellationToken)"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
-        /// <param name="agentSpaceName"> The name of the AgentSpace. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
-        [ForwardsClientCalls]
-        public static Response<AgentSpaceResource> GetAgentSpace(this ResourceGroupResource resourceGroupResource, string agentSpaceName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
-
-            return GetMockableAppServiceSreAgentResourceGroupResource(resourceGroupResource).GetAgentSpace(agentSpaceName, cancellationToken);
-        }
-
-        /// <summary>
         /// Get all agents for a subscription
         /// <item>
         /// <term> Mocking. </term>
@@ -257,46 +166,10 @@ namespace Azure.ResourceManager.AppService.SreAgent
         }
 
         /// <summary>
-        /// Get all agent spaces for a subscription
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAppServiceSreAgentSubscriptionResource.GetAgentSpacesAsync(CancellationToken)"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="AgentSpaceResource"/> that may take multiple service requests to iterate over. </returns>
-        public static AsyncPageable<AgentSpaceResource> GetAgentSpacesAsync(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
-
-            return GetMockableAppServiceSreAgentSubscriptionResource(subscriptionResource).GetAgentSpacesAsync(cancellationToken);
-        }
-
-        /// <summary>
-        /// Get all agent spaces for a subscription
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAppServiceSreAgentSubscriptionResource.GetAgentSpaces(CancellationToken)"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="AgentSpaceResource"/> that may take multiple service requests to iterate over. </returns>
-        public static Pageable<AgentSpaceResource> GetAgentSpaces(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
-
-            return GetMockableAppServiceSreAgentSubscriptionResource(subscriptionResource).GetAgentSpaces(cancellationToken);
-        }
-
-        /// <summary>
         /// List SupportedAgentModel resources by SubscriptionLocationResource
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAppServiceSreAgentSubscriptionResource.GetByLocationAsync(AzureLocation, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableAppServiceSreAgentSubscriptionResource.GetSreAgentSupportedModelsAsync(AzureLocation, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
@@ -304,18 +177,18 @@ namespace Azure.ResourceManager.AppService.SreAgent
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
         /// <returns> A collection of <see cref="SupportedAgentModel"/> that may take multiple service requests to iterate over. </returns>
-        public static AsyncPageable<SupportedAgentModel> GetByLocationAsync(this SubscriptionResource subscriptionResource, AzureLocation location, CancellationToken cancellationToken = default)
+        public static AsyncPageable<SupportedAgentModel> GetSreAgentSupportedModelsAsync(this SubscriptionResource subscriptionResource, AzureLocation location, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableAppServiceSreAgentSubscriptionResource(subscriptionResource).GetByLocationAsync(location, cancellationToken);
+            return GetMockableAppServiceSreAgentSubscriptionResource(subscriptionResource).GetSreAgentSupportedModelsAsync(location, cancellationToken);
         }
 
         /// <summary>
         /// List SupportedAgentModel resources by SubscriptionLocationResource
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAppServiceSreAgentSubscriptionResource.GetByLocation(AzureLocation, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableAppServiceSreAgentSubscriptionResource.GetSreAgentSupportedModels(AzureLocation, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
@@ -323,11 +196,11 @@ namespace Azure.ResourceManager.AppService.SreAgent
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
         /// <returns> A collection of <see cref="SupportedAgentModel"/> that may take multiple service requests to iterate over. </returns>
-        public static Pageable<SupportedAgentModel> GetByLocation(this SubscriptionResource subscriptionResource, AzureLocation location, CancellationToken cancellationToken = default)
+        public static Pageable<SupportedAgentModel> GetSreAgentSupportedModels(this SubscriptionResource subscriptionResource, AzureLocation location, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableAppServiceSreAgentSubscriptionResource(subscriptionResource).GetByLocation(location, cancellationToken);
+            return GetMockableAppServiceSreAgentSubscriptionResource(subscriptionResource).GetSreAgentSupportedModels(location, cancellationToken);
         }
     }
 }

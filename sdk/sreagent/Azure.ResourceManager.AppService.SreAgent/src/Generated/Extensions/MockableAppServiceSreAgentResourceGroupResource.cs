@@ -51,7 +51,7 @@ namespace Azure.ResourceManager.AppService.SreAgent.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-01-01. </description>
+        /// <description> 2026-07-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -80,7 +80,7 @@ namespace Azure.ResourceManager.AppService.SreAgent.Mocking
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-01-01. </description>
+        /// <description> 2026-07-01. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -94,71 +94,6 @@ namespace Azure.ResourceManager.AppService.SreAgent.Mocking
             Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));
 
             return GetSreAgents().Get(agentName, cancellationToken);
-        }
-
-        /// <summary> Gets a collection of AgentSpaces in the <see cref="ResourceGroupResource"/>. </summary>
-        /// <returns> An object representing collection of AgentSpaces and their operations over a AgentSpaceResource. </returns>
-        public virtual AgentSpaceCollection GetAgentSpaces()
-        {
-            return GetCachedClient(client => new AgentSpaceCollection(client, Id));
-        }
-
-        /// <summary>
-        /// Get the properties of an Agent Space
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/agentSpaces/{agentSpaceName}. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> AgentSpaces_Get. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2026-01-01. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="agentSpaceName"> The name of the AgentSpace. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="agentSpaceName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="agentSpaceName"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual async Task<Response<AgentSpaceResource>> GetAgentSpaceAsync(string agentSpaceName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(agentSpaceName, nameof(agentSpaceName));
-
-            return await GetAgentSpaces().GetAsync(agentSpaceName, cancellationToken).ConfigureAwait(false);
-        }
-
-        /// <summary>
-        /// Get the properties of an Agent Space
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.App/agentSpaces/{agentSpaceName}. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> AgentSpaces_Get. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2026-01-01. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="agentSpaceName"> The name of the AgentSpace. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="agentSpaceName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="agentSpaceName"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual Response<AgentSpaceResource> GetAgentSpace(string agentSpaceName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(agentSpaceName, nameof(agentSpaceName));
-
-            return GetAgentSpaces().Get(agentSpaceName, cancellationToken);
         }
     }
 }

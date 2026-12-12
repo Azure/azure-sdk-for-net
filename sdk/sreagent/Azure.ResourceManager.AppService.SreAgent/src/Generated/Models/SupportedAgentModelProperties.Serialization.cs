@@ -79,15 +79,15 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
             {
                 throw new FormatException($"The model {nameof(SupportedAgentModelProperties)} does not support writing '{format}' format.");
             }
-            writer.WritePropertyName("provider"u8);
-            writer.WriteStringValue(Provider);
+            writer.WritePropertyName("providerName"u8);
+            writer.WriteStringValue(ProviderName);
             if (Optional.IsDefined(ProviderDisplayName))
             {
                 writer.WritePropertyName("providerDisplayName"u8);
                 writer.WriteStringValue(ProviderDisplayName);
             }
-            writer.WritePropertyName("model"u8);
-            writer.WriteStringValue(Model);
+            writer.WritePropertyName("modelName"u8);
+            writer.WriteStringValue(ModelName);
             if (Optional.IsDefined(ModelDisplayName))
             {
                 writer.WritePropertyName("modelDisplayName"u8);
@@ -142,18 +142,18 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
             {
                 return null;
             }
-            string provider = default;
+            string providerName = default;
             string providerDisplayName = default;
-            string model = default;
+            string modelName = default;
             string modelDisplayName = default;
             string multiplier = default;
             bool isDefault = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
-                if (prop.NameEquals("provider"u8))
+                if (prop.NameEquals("providerName"u8))
                 {
-                    provider = prop.Value.GetString();
+                    providerName = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("providerDisplayName"u8))
@@ -161,9 +161,9 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
                     providerDisplayName = prop.Value.GetString();
                     continue;
                 }
-                if (prop.NameEquals("model"u8))
+                if (prop.NameEquals("modelName"u8))
                 {
-                    model = prop.Value.GetString();
+                    modelName = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("modelDisplayName"u8))
@@ -187,9 +187,9 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
                 }
             }
             return new SupportedAgentModelProperties(
-                provider,
+                providerName,
                 providerDisplayName,
-                model,
+                modelName,
                 modelDisplayName,
                 multiplier,
                 isDefault,
