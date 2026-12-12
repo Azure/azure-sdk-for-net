@@ -11,7 +11,6 @@ using Azure.ResourceManager.AppService;
 
 namespace Azure.ResourceManager.AppService.Models
 {
-    /// <summary> SiteExtensionInfo resource specific properties. </summary>
     internal partial class SiteExtensionInfoProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
@@ -141,10 +140,6 @@ namespace Azure.ResourceManager.AppService.Models
         /// <summary> Installed timestamp. </summary>
         [WirePath("installed_date_time")]
         public DateTimeOffset? InstalledOn { get; set; }
-
-        /// <summary> Provisioning state. </summary>
-        [WirePath("provisioningState")]
-        public string ProvisioningState { get; set; }
 
         /// <summary> Site Extension comment. </summary>
         [WirePath("comment")]

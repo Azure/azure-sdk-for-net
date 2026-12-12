@@ -17,21 +17,21 @@ using Azure.ResourceManager.AppService.Models;
 
 namespace Azure.ResourceManager.AppService
 {
-    internal partial class AiGateways
+    internal partial class AIGateways
     {
-        internal partial class GetBySubscriptionCollectionResultOfT : Pageable<AiGatewayData>
+        internal partial class GetBySubscriptionCollectionResultOfT : Pageable<AIGatewayData>
         {
-            private readonly AiGateways _client;
+            private readonly AIGateways _client;
             private readonly Guid _subscriptionId;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetBySubscriptionCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The AiGateways client used to send requests. </param>
+            /// <param name="client"> The AIGateways client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetBySubscriptionCollectionResultOfT(AiGateways client, Guid subscriptionId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetBySubscriptionCollectionResultOfT(AIGateways client, Guid subscriptionId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -43,7 +43,7 @@ namespace Azure.ResourceManager.AppService
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetBySubscriptionCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<AiGatewayData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<AIGatewayData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -55,7 +55,7 @@ namespace Azure.ResourceManager.AppService
                     }
                     AiGatewayListResult result = AiGatewayListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<AiGatewayData>.FromValues((IReadOnlyList<AiGatewayData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<AIGatewayData>.FromValues((IReadOnlyList<AIGatewayData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -83,19 +83,19 @@ namespace Azure.ResourceManager.AppService
             }
         }
 
-        internal partial class GetBySubscriptionAsyncCollectionResultOfT : AsyncPageable<AiGatewayData>
+        internal partial class GetBySubscriptionAsyncCollectionResultOfT : AsyncPageable<AIGatewayData>
         {
-            private readonly AiGateways _client;
+            private readonly AIGateways _client;
             private readonly Guid _subscriptionId;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetBySubscriptionAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The AiGateways client used to send requests. </param>
+            /// <param name="client"> The AIGateways client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetBySubscriptionAsyncCollectionResultOfT(AiGateways client, Guid subscriptionId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetBySubscriptionAsyncCollectionResultOfT(AIGateways client, Guid subscriptionId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -107,7 +107,7 @@ namespace Azure.ResourceManager.AppService
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetBySubscriptionAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<AiGatewayData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<AIGatewayData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -115,7 +115,7 @@ namespace Azure.ResourceManager.AppService
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<AiGatewayData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<AIGatewayData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.AppService
                     }
                     AiGatewayListResult result = AiGatewayListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<AiGatewayData>.FromValues((IReadOnlyList<AiGatewayData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<AIGatewayData>.FromValues((IReadOnlyList<AIGatewayData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -164,9 +164,9 @@ namespace Azure.ResourceManager.AppService
             }
         }
 
-        internal partial class GetByResourceGroupCollectionResultOfT : Pageable<AiGatewayData>
+        internal partial class GetByResourceGroupCollectionResultOfT : Pageable<AIGatewayData>
         {
-            private readonly AiGateways _client;
+            private readonly AIGateways _client;
             private readonly Guid _subscriptionId;
             private readonly string _resourceGroupName;
             private readonly int? _maxCount;
@@ -175,12 +175,12 @@ namespace Azure.ResourceManager.AppService
             private readonly string _filter;
             private readonly IEnumerable<string> _select;
             private readonly IEnumerable<string> _expand;
-            private readonly IEnumerable<string> _orderby;
+            private readonly IEnumerable<string> _orderBy;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetByResourceGroupCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The AiGateways client used to send requests. </param>
+            /// <param name="client"> The AIGateways client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
             /// <param name="maxCount"> The number of result items to return. </param>
@@ -189,10 +189,10 @@ namespace Azure.ResourceManager.AppService
             /// <param name="filter"> Filter the result list using the given expression. </param>
             /// <param name="select"> Select the specified fields to be included in the response. </param>
             /// <param name="expand"> Expand the indicated resources into the response. </param>
-            /// <param name="orderby"> Expressions that specify the order of returned results. </param>
+            /// <param name="orderBy"> Expressions that specify the order of returned results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetByResourceGroupCollectionResultOfT(AiGateways client, Guid subscriptionId, string resourceGroupName, int? maxCount, int? skip, int? maxPageSize, string filter, IEnumerable<string> @select, IEnumerable<string> expand, IEnumerable<string> @orderby, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetByResourceGroupCollectionResultOfT(AIGateways client, Guid subscriptionId, string resourceGroupName, int? maxCount, int? skip, int? maxPageSize, string filter, IEnumerable<string> @select, IEnumerable<string> expand, IEnumerable<string> orderBy, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -203,7 +203,7 @@ namespace Azure.ResourceManager.AppService
                 _filter = filter;
                 _select = @select;
                 _expand = expand;
-                _orderby = @orderby;
+                _orderBy = orderBy;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -212,7 +212,7 @@ namespace Azure.ResourceManager.AppService
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByResourceGroupCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<AiGatewayData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<AIGatewayData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -224,7 +224,7 @@ namespace Azure.ResourceManager.AppService
                     }
                     AiGatewayListResult result = AiGatewayListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<AiGatewayData>.FromValues((IReadOnlyList<AiGatewayData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<AIGatewayData>.FromValues((IReadOnlyList<AIGatewayData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -238,7 +238,7 @@ namespace Azure.ResourceManager.AppService
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetByResourceGroupRequest(nextLink, pageSize, _context) : _client.CreateGetByResourceGroupRequest(_subscriptionId, _resourceGroupName, _maxCount, _skip, pageSize, _filter, _select, _expand, _orderby, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetByResourceGroupRequest(nextLink, pageSize, _context) : _client.CreateGetByResourceGroupRequest(_subscriptionId, _resourceGroupName, _maxCount, _skip, pageSize, _filter, _select, _expand, _orderBy, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -253,9 +253,9 @@ namespace Azure.ResourceManager.AppService
             }
         }
 
-        internal partial class GetByResourceGroupAsyncCollectionResultOfT : AsyncPageable<AiGatewayData>
+        internal partial class GetByResourceGroupAsyncCollectionResultOfT : AsyncPageable<AIGatewayData>
         {
-            private readonly AiGateways _client;
+            private readonly AIGateways _client;
             private readonly Guid _subscriptionId;
             private readonly string _resourceGroupName;
             private readonly int? _maxCount;
@@ -264,12 +264,12 @@ namespace Azure.ResourceManager.AppService
             private readonly string _filter;
             private readonly IEnumerable<string> _select;
             private readonly IEnumerable<string> _expand;
-            private readonly IEnumerable<string> _orderby;
+            private readonly IEnumerable<string> _orderBy;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
             /// <summary> Initializes a new instance of GetByResourceGroupAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The AiGateways client used to send requests. </param>
+            /// <param name="client"> The AIGateways client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
             /// <param name="maxCount"> The number of result items to return. </param>
@@ -278,10 +278,10 @@ namespace Azure.ResourceManager.AppService
             /// <param name="filter"> Filter the result list using the given expression. </param>
             /// <param name="select"> Select the specified fields to be included in the response. </param>
             /// <param name="expand"> Expand the indicated resources into the response. </param>
-            /// <param name="orderby"> Expressions that specify the order of returned results. </param>
+            /// <param name="orderBy"> Expressions that specify the order of returned results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetByResourceGroupAsyncCollectionResultOfT(AiGateways client, Guid subscriptionId, string resourceGroupName, int? maxCount, int? skip, int? maxPageSize, string filter, IEnumerable<string> @select, IEnumerable<string> expand, IEnumerable<string> @orderby, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetByResourceGroupAsyncCollectionResultOfT(AIGateways client, Guid subscriptionId, string resourceGroupName, int? maxCount, int? skip, int? maxPageSize, string filter, IEnumerable<string> @select, IEnumerable<string> expand, IEnumerable<string> orderBy, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -292,7 +292,7 @@ namespace Azure.ResourceManager.AppService
                 _filter = filter;
                 _select = @select;
                 _expand = expand;
-                _orderby = @orderby;
+                _orderBy = orderBy;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
@@ -301,7 +301,7 @@ namespace Azure.ResourceManager.AppService
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByResourceGroupAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<AiGatewayData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<AIGatewayData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -309,7 +309,7 @@ namespace Azure.ResourceManager.AppService
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<AiGatewayData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<AIGatewayData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.AppService
                     }
                     AiGatewayListResult result = AiGatewayListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<AiGatewayData>.FromValues((IReadOnlyList<AiGatewayData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<AIGatewayData>.FromValues((IReadOnlyList<AIGatewayData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -336,7 +336,7 @@ namespace Azure.ResourceManager.AppService
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 int? pageSize = pageSizeHint.HasValue ? pageSizeHint.Value : _maxPageSize;
-                HttpMessage message = nextLink != null ? _client.CreateNextGetByResourceGroupRequest(nextLink, pageSize, _context) : _client.CreateGetByResourceGroupRequest(_subscriptionId, _resourceGroupName, _maxCount, _skip, pageSize, _filter, _select, _expand, _orderby, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetByResourceGroupRequest(nextLink, pageSize, _context) : _client.CreateGetByResourceGroupRequest(_subscriptionId, _resourceGroupName, _maxCount, _skip, pageSize, _filter, _select, _expand, _orderBy, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try

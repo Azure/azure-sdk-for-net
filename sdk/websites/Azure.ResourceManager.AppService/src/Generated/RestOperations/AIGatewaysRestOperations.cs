@@ -13,30 +13,30 @@ using Azure.Core.Pipeline;
 
 namespace Azure.ResourceManager.AppService
 {
-    internal partial class AiGateways
+    internal partial class AIGateways
     {
         private readonly Uri _endpoint;
         private readonly string _apiVersion;
         private readonly TelemetryDetails _userAgent;
 
-        /// <summary> Initializes a new instance of AiGateways for mocking. </summary>
-        protected AiGateways()
+        /// <summary> Initializes a new instance of AIGateways for mocking. </summary>
+        protected AIGateways()
         {
         }
 
-        /// <summary> Initializes a new instance of AiGateways. </summary>
+        /// <summary> Initializes a new instance of AIGateways. </summary>
         /// <param name="clientDiagnostics"> The ClientDiagnostics is used to provide tracing support for the client library. </param>
         /// <param name="pipeline"> The HTTP pipeline for sending and receiving REST requests and responses. </param>
         /// <param name="applicationId"> The application id to use for user agent. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <param name="apiVersion"></param>
-        internal AiGateways(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, string applicationId, Uri endpoint, string apiVersion)
+        internal AIGateways(ClientDiagnostics clientDiagnostics, HttpPipeline pipeline, string applicationId, Uri endpoint, string apiVersion)
         {
             ClientDiagnostics = clientDiagnostics;
             _endpoint = endpoint;
             Pipeline = pipeline;
             _apiVersion = apiVersion;
-            _userAgent = new TelemetryDetails(typeof(AiGateways).Assembly, applicationId);
+            _userAgent = new TelemetryDetails(typeof(AIGateways).Assembly, applicationId);
         }
 
         /// <summary> The HTTP pipeline for sending and receiving REST requests and responses. </summary>
@@ -166,7 +166,7 @@ namespace Azure.ResourceManager.AppService
             return message;
         }
 
-        internal HttpMessage CreateGetByResourceGroupRequest(Guid subscriptionId, string resourceGroupName, int? maxCount, int? skip, int? maxPageSize, string filter, IEnumerable<string> @select, IEnumerable<string> expand, IEnumerable<string> @orderby, RequestContext context)
+        internal HttpMessage CreateGetByResourceGroupRequest(Guid subscriptionId, string resourceGroupName, int? maxCount, int? skip, int? maxPageSize, string filter, IEnumerable<string> @select, IEnumerable<string> expand, IEnumerable<string> orderBy, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -206,9 +206,9 @@ namespace Azure.ResourceManager.AppService
                     uri.AppendQuery("expand", @param, true);
                 }
             }
-            if (@orderby != null && !(@orderby is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
+            if (orderBy != null && !(orderBy is ChangeTrackingList<string> changeTrackingList1 && changeTrackingList1.IsUndefined))
             {
-                foreach (var @param in @orderby)
+                foreach (var @param in orderBy)
                 {
                     uri.AppendQuery("orderby", @param, true);
                 }

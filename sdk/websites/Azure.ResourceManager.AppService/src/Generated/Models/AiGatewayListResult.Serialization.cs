@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.AppService.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (AiGatewayData item in Value)
+            foreach (AIGatewayData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.AppService.Models
             {
                 return null;
             }
-            IList<AiGatewayData> value = default;
+            IList<AIGatewayData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<AiGatewayData> array = new List<AiGatewayData>();
+                    List<AIGatewayData> array = new List<AIGatewayData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AiGatewayData.DeserializeAiGatewayData(item, options));
+                        array.Add(AIGatewayData.DeserializeAIGatewayData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.AppService.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AiGatewayListResult(value ?? new ChangeTrackingList<AiGatewayData>(), nextLink, additionalBinaryDataProperties);
+            return new AiGatewayListResult(value ?? new ChangeTrackingList<AIGatewayData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

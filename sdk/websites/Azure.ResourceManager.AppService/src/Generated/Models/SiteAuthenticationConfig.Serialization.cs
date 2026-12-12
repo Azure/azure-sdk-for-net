@@ -17,51 +17,51 @@ namespace Azure.ResourceManager.AppService.Models
     /// External auth configuration for the MCP endpoint (used when EasyAuth is not enabled).
     /// At minimum, `scopes` and either `wellKnownOpenIdConfiguration` or `issuer` must be provided.
     /// </summary>
-    public partial class SiteAuthInfo : IJsonModel<SiteAuthInfo>
+    public partial class SiteAuthenticationConfig : IJsonModel<SiteAuthenticationConfig>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual SiteAuthInfo PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual SiteAuthenticationConfig PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SiteAuthInfo>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<SiteAuthenticationConfig>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeSiteAuthInfo(document.RootElement, options);
+                        return DeserializeSiteAuthenticationConfig(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(SiteAuthInfo)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(SiteAuthenticationConfig)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SiteAuthInfo>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<SiteAuthenticationConfig>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerAppServiceContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(SiteAuthInfo)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(SiteAuthenticationConfig)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<SiteAuthInfo>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<SiteAuthenticationConfig>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SiteAuthInfo IPersistableModel<SiteAuthInfo>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        SiteAuthenticationConfig IPersistableModel<SiteAuthenticationConfig>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<SiteAuthInfo>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<SiteAuthenticationConfig>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<SiteAuthInfo>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<SiteAuthenticationConfig>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -72,10 +72,10 @@ namespace Azure.ResourceManager.AppService.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SiteAuthInfo>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<SiteAuthenticationConfig>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(SiteAuthInfo)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(SiteAuthenticationConfig)} does not support writing '{format}' format.");
             }
             if (Optional.IsDefined(JwksUri))
             {
@@ -92,10 +92,10 @@ namespace Azure.ResourceManager.AppService.Models
                 writer.WritePropertyName("audience"u8);
                 writer.WriteStringValue(Audience);
             }
-            if (Optional.IsDefined(WellKnownOpenIdConfiguration))
+            if (Optional.IsDefined(WellKnownOpenIdConfigurationUri))
             {
                 writer.WritePropertyName("wellKnownOpenIdConfiguration"u8);
-                writer.WriteStringValue(WellKnownOpenIdConfiguration.AbsoluteUri);
+                writer.WriteStringValue(WellKnownOpenIdConfigurationUri.AbsoluteUri);
             }
             if (Optional.IsCollectionDefined(Scopes))
             {
@@ -131,24 +131,24 @@ namespace Azure.ResourceManager.AppService.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SiteAuthInfo IJsonModel<SiteAuthInfo>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        SiteAuthenticationConfig IJsonModel<SiteAuthenticationConfig>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual SiteAuthInfo JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual SiteAuthenticationConfig JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<SiteAuthInfo>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<SiteAuthenticationConfig>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(SiteAuthInfo)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(SiteAuthenticationConfig)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeSiteAuthInfo(document.RootElement, options);
+            return DeserializeSiteAuthenticationConfig(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static SiteAuthInfo DeserializeSiteAuthInfo(JsonElement element, ModelReaderWriterOptions options)
+        internal static SiteAuthenticationConfig DeserializeSiteAuthenticationConfig(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -157,7 +157,7 @@ namespace Azure.ResourceManager.AppService.Models
             Uri jwksUri = default;
             string issuer = default;
             string audience = default;
-            Uri wellKnownOpenIdConfiguration = default;
+            Uri wellKnownOpenIdConfigurationUri = default;
             IList<string> scopes = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -187,7 +187,7 @@ namespace Azure.ResourceManager.AppService.Models
                     {
                         continue;
                     }
-                    wellKnownOpenIdConfiguration = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    wellKnownOpenIdConfigurationUri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
                     continue;
                 }
                 if (prop.NameEquals("scopes"u8))
@@ -216,11 +216,11 @@ namespace Azure.ResourceManager.AppService.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new SiteAuthInfo(
+            return new SiteAuthenticationConfig(
                 jwksUri,
                 issuer,
                 audience,
-                wellKnownOpenIdConfiguration,
+                wellKnownOpenIdConfigurationUri,
                 scopes ?? new ChangeTrackingList<string>(),
                 additionalBinaryDataProperties);
         }

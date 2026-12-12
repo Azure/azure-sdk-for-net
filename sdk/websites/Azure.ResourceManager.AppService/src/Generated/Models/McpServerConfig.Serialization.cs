@@ -84,10 +84,10 @@ namespace Azure.ResourceManager.AppService.Models
                 writer.WritePropertyName("description"u8);
                 writer.WriteStringValue(Description);
             }
-            if (Optional.IsDefined(Enabled))
+            if (Optional.IsDefined(IsEnabled))
             {
                 writer.WritePropertyName("enabled"u8);
-                writer.WriteBooleanValue(Enabled.Value);
+                writer.WriteBooleanValue(IsEnabled.Value);
             }
             if (Optional.IsDefined(Endpoint))
             {
@@ -153,7 +153,7 @@ namespace Azure.ResourceManager.AppService.Models
             }
             string name = default;
             string description = default;
-            bool? enabled = default;
+            bool? isEnabled = default;
             string endpoint = default;
             IList<string> toolList = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -175,7 +175,7 @@ namespace Azure.ResourceManager.AppService.Models
                     {
                         continue;
                     }
-                    enabled = prop.Value.GetBoolean();
+                    isEnabled = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("endpoint"u8))
@@ -212,7 +212,7 @@ namespace Azure.ResourceManager.AppService.Models
             return new McpServerConfig(
                 name,
                 description,
-                enabled,
+                isEnabled,
                 endpoint,
                 toolList ?? new ChangeTrackingList<string>(),
                 additionalBinaryDataProperties);

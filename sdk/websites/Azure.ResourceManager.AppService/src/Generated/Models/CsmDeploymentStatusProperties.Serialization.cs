@@ -8,7 +8,9 @@
 using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
+using System.Text;
 using System.Text.Json;
+using Azure;
 using Azure.ResourceManager.AppService;
 
 namespace Azure.ResourceManager.AppService.Models
@@ -118,9 +120,14 @@ namespace Azure.ResourceManager.AppService.Models
             {
                 writer.WritePropertyName("errors"u8);
                 writer.WriteStartArray();
-                foreach (ErrorEntity item in Errors)
+                foreach (ResponseError item in Errors)
                 {
-                    writer.WriteObjectValue(item, options);
+                    if (item == null)
+                    {
+                        writer.WriteNullValue();
+                        continue;
+                    }
+                    ((IJsonModel<ResponseError>)item).Write(writer, options);
                 }
                 writer.WriteEndArray();
             }
@@ -172,7 +179,7 @@ namespace Azure.ResourceManager.AppService.Models
             int? numberOfInstancesSuccessful = default;
             int? numberOfInstancesFailed = default;
             IList<string> failedInstancesLogs = default;
-            IList<ErrorEntity> errors = default;
+            IList<ResponseError> errors = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -244,10 +251,17 @@ namespace Azure.ResourceManager.AppService.Models
                     {
                         continue;
                     }
-                    List<ErrorEntity> array = new List<ErrorEntity>();
+                    List<ResponseError> array = new List<ResponseError>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ErrorEntity.DeserializeErrorEntity(item, options));
+                        if (item.ValueKind == JsonValueKind.Null)
+                        {
+                            array.Add(null);
+                        }
+                        else
+                        {
+                            array.Add(ModelReaderWriter.Read<ResponseError>(new BinaryData(Encoding.UTF8.GetBytes(item.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManagerAppServiceContext.Default));
+                        }
                     }
                     errors = array;
                     continue;
@@ -264,7 +278,7 @@ namespace Azure.ResourceManager.AppService.Models
                 numberOfInstancesSuccessful,
                 numberOfInstancesFailed,
                 failedInstancesLogs ?? new ChangeTrackingList<string>(),
-                errors ?? new ChangeTrackingList<ErrorEntity>(),
+                errors ?? new ChangeTrackingList<ResponseError>(),
                 additionalBinaryDataProperties);
         }
     }

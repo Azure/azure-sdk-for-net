@@ -47,24 +47,6 @@ namespace Azure.ResourceManager.AppService.Models
         [WirePath("kind")]
         public string Kind { get; set; }
 
-        /// <summary> Application stack name. </summary>
-        [WirePath("properties.name")]
-        public string StackName
-        {
-            get
-            {
-                return Properties is null ? default : Properties.StackName;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new ApplicationStack();
-                }
-                Properties.StackName = value;
-            }
-        }
-
         /// <summary> Application stack display name. </summary>
         [WirePath("properties.display")]
         public string Display

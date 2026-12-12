@@ -21,39 +21,39 @@ using Azure.ResourceManager.Resources.Models;
 namespace Azure.ResourceManager.AppService
 {
     /// <summary>
-    /// A class representing a AiGateway along with the instance operations that can be performed on it.
-    /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="AiGatewayResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
-    /// Otherwise you can get one from its parent resource <see cref="ResourceGroupResource"/> using the GetAiGateways method.
+    /// A class representing a AIGateway along with the instance operations that can be performed on it.
+    /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="AIGatewayResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
+    /// Otherwise you can get one from its parent resource <see cref="ResourceGroupResource"/> using the GetAIGateways method.
     /// </summary>
-    public partial class AiGatewayResource : ArmResource
+    public partial class AIGatewayResource : ArmResource
     {
         private readonly ClientDiagnostics _aiGatewaysClientDiagnostics;
-        private readonly AiGateways _aiGatewaysRestClient;
-        private readonly AiGatewayData _data;
+        private readonly AIGateways _aiGatewaysRestClient;
+        private readonly AIGatewayData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.Web/aigateways";
 
-        /// <summary> Initializes a new instance of AiGatewayResource for mocking. </summary>
-        protected AiGatewayResource()
+        /// <summary> Initializes a new instance of AIGatewayResource for mocking. </summary>
+        protected AIGatewayResource()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="AiGatewayResource"/> class. </summary>
+        /// <summary> Initializes a new instance of <see cref="AIGatewayResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="data"> The resource that is the target of operations. </param>
-        internal AiGatewayResource(ArmClient client, AiGatewayData data) : this(client, data.Id)
+        internal AIGatewayResource(ArmClient client, AIGatewayData data) : this(client, data.Id)
         {
             HasData = true;
             _data = data;
         }
 
-        /// <summary> Initializes a new instance of <see cref="AiGatewayResource"/> class. </summary>
+        /// <summary> Initializes a new instance of <see cref="AIGatewayResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
-        internal AiGatewayResource(ArmClient client, ResourceIdentifier id) : base(client, id)
+        internal AIGatewayResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
             _aiGatewaysClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.AppService", ResourceType.Namespace, Diagnostics);
-            _aiGatewaysRestClient = new AiGateways(_aiGatewaysClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Web/aigateways", out string aiGatewaysApiVersionOverride) ? aiGatewaysApiVersionOverride : "2026-03-15");
+            _aiGatewaysRestClient = new AIGateways(_aiGatewaysClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Web/aigateways", out string aiGatewaysApiVersionOverride) ? aiGatewaysApiVersionOverride : "2026-03-15");
             ValidateResourceId(id);
         }
 
@@ -61,7 +61,7 @@ namespace Azure.ResourceManager.AppService
         public virtual bool HasData { get; }
 
         /// <summary> Gets the data representing this Feature. </summary>
-        public virtual AiGatewayData Data
+        public virtual AIGatewayData Data
         {
             get
             {
@@ -110,14 +110,14 @@ namespace Azure.ResourceManager.AppService
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="AiGatewayResource"/>. </description>
+        /// <description> <see cref="AIGatewayResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<Response<AiGatewayResource>> GetAsync(CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AIGatewayResource>> GetAsync(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _aiGatewaysClientDiagnostics.CreateScope("AiGatewayResource.Get");
+            using DiagnosticScope scope = _aiGatewaysClientDiagnostics.CreateScope("AIGatewayResource.Get");
             scope.Start();
             try
             {
@@ -127,12 +127,12 @@ namespace Azure.ResourceManager.AppService
                 };
                 HttpMessage message = _aiGatewaysRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<AiGatewayData> response = Response.FromValue(AiGatewayData.FromResponse(result), result);
+                Response<AIGatewayData> response = Response.FromValue(AIGatewayData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new AiGatewayResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new AIGatewayResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -158,14 +158,14 @@ namespace Azure.ResourceManager.AppService
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="AiGatewayResource"/>. </description>
+        /// <description> <see cref="AIGatewayResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual Response<AiGatewayResource> Get(CancellationToken cancellationToken = default)
+        public virtual Response<AIGatewayResource> Get(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _aiGatewaysClientDiagnostics.CreateScope("AiGatewayResource.Get");
+            using DiagnosticScope scope = _aiGatewaysClientDiagnostics.CreateScope("AIGatewayResource.Get");
             scope.Start();
             try
             {
@@ -175,12 +175,12 @@ namespace Azure.ResourceManager.AppService
                 };
                 HttpMessage message = _aiGatewaysRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<AiGatewayData> response = Response.FromValue(AiGatewayData.FromResponse(result), result);
+                Response<AIGatewayData> response = Response.FromValue(AIGatewayData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new AiGatewayResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new AIGatewayResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -206,18 +206,18 @@ namespace Azure.ResourceManager.AppService
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="AiGatewayResource"/>. </description>
+        /// <description> <see cref="AIGatewayResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
         /// <param name="patch"> The resource properties to be updated. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="patch"/> is null. </exception>
-        public virtual async Task<Response<AiGatewayResource>> UpdateAsync(AiGatewayPatch patch, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AIGatewayResource>> UpdateAsync(AIGatewayPatch patch, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(patch, nameof(patch));
 
-            using DiagnosticScope scope = _aiGatewaysClientDiagnostics.CreateScope("AiGatewayResource.Update");
+            using DiagnosticScope scope = _aiGatewaysClientDiagnostics.CreateScope("AIGatewayResource.Update");
             scope.Start();
             try
             {
@@ -225,14 +225,14 @@ namespace Azure.ResourceManager.AppService
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _aiGatewaysRestClient.CreatePatchRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, AiGatewayPatch.ToRequestContent(patch), context);
+                HttpMessage message = _aiGatewaysRestClient.CreatePatchRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, AIGatewayPatch.ToRequestContent(patch), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<AiGatewayData> response = Response.FromValue(AiGatewayData.FromResponse(result), result);
+                Response<AIGatewayData> response = Response.FromValue(AIGatewayData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new AiGatewayResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new AIGatewayResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -258,18 +258,18 @@ namespace Azure.ResourceManager.AppService
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="AiGatewayResource"/>. </description>
+        /// <description> <see cref="AIGatewayResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
         /// <param name="patch"> The resource properties to be updated. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="patch"/> is null. </exception>
-        public virtual Response<AiGatewayResource> Update(AiGatewayPatch patch, CancellationToken cancellationToken = default)
+        public virtual Response<AIGatewayResource> Update(AIGatewayPatch patch, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(patch, nameof(patch));
 
-            using DiagnosticScope scope = _aiGatewaysClientDiagnostics.CreateScope("AiGatewayResource.Update");
+            using DiagnosticScope scope = _aiGatewaysClientDiagnostics.CreateScope("AIGatewayResource.Update");
             scope.Start();
             try
             {
@@ -277,14 +277,14 @@ namespace Azure.ResourceManager.AppService
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _aiGatewaysRestClient.CreatePatchRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, AiGatewayPatch.ToRequestContent(patch), context);
+                HttpMessage message = _aiGatewaysRestClient.CreatePatchRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, AIGatewayPatch.ToRequestContent(patch), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<AiGatewayData> response = Response.FromValue(AiGatewayData.FromResponse(result), result);
+                Response<AIGatewayData> response = Response.FromValue(AIGatewayData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new AiGatewayResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new AIGatewayResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -310,7 +310,7 @@ namespace Azure.ResourceManager.AppService
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="AiGatewayResource"/>. </description>
+        /// <description> <see cref="AIGatewayResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -318,7 +318,7 @@ namespace Azure.ResourceManager.AppService
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual async Task<ArmOperation> DeleteAsync(WaitUntil waitUntil, CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _aiGatewaysClientDiagnostics.CreateScope("AiGatewayResource.Delete");
+            using DiagnosticScope scope = _aiGatewaysClientDiagnostics.CreateScope("AIGatewayResource.Delete");
             scope.Start();
             try
             {
@@ -361,7 +361,7 @@ namespace Azure.ResourceManager.AppService
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="AiGatewayResource"/>. </description>
+        /// <description> <see cref="AIGatewayResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -369,7 +369,7 @@ namespace Azure.ResourceManager.AppService
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual ArmOperation Delete(WaitUntil waitUntil, CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _aiGatewaysClientDiagnostics.CreateScope("AiGatewayResource.Delete");
+            using DiagnosticScope scope = _aiGatewaysClientDiagnostics.CreateScope("AIGatewayResource.Delete");
             scope.Start();
             try
             {
@@ -400,12 +400,12 @@ namespace Azure.ResourceManager.AppService
         /// <param name="value"> The value for the tag. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="key"/> or <paramref name="value"/> is null. </exception>
-        public virtual async Task<Response<AiGatewayResource>> AddTagAsync(string key, string value, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AIGatewayResource>> AddTagAsync(string key, string value, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(key, nameof(key));
             Argument.AssertNotNull(value, nameof(value));
 
-            using DiagnosticScope scope = _aiGatewaysClientDiagnostics.CreateScope("AiGatewayResource.AddTag");
+            using DiagnosticScope scope = _aiGatewaysClientDiagnostics.CreateScope("AIGatewayResource.AddTag");
             scope.Start();
             try
             {
@@ -420,19 +420,19 @@ namespace Azure.ResourceManager.AppService
                     };
                     HttpMessage message = _aiGatewaysRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                     Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                    Response<AiGatewayData> response = Response.FromValue(AiGatewayData.FromResponse(result), result);
-                    return Response.FromValue(new AiGatewayResource(Client, response.Value), response.GetRawResponse());
+                    Response<AIGatewayData> response = Response.FromValue(AIGatewayData.FromResponse(result), result);
+                    return Response.FromValue(new AIGatewayResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    AiGatewayData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
-                    AiGatewayPatch patch = new AiGatewayPatch();
+                    AIGatewayData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
+                    AIGatewayPatch patch = new AIGatewayPatch();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
                     }
                     patch.Tags[key] = value;
-                    Response<AiGatewayResource> result = await UpdateAsync(patch, cancellationToken: cancellationToken).ConfigureAwait(false);
+                    Response<AIGatewayResource> result = await UpdateAsync(patch, cancellationToken: cancellationToken).ConfigureAwait(false);
                     return Response.FromValue(result.Value, result.GetRawResponse());
                 }
             }
@@ -448,12 +448,12 @@ namespace Azure.ResourceManager.AppService
         /// <param name="value"> The value for the tag. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="key"/> or <paramref name="value"/> is null. </exception>
-        public virtual Response<AiGatewayResource> AddTag(string key, string value, CancellationToken cancellationToken = default)
+        public virtual Response<AIGatewayResource> AddTag(string key, string value, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(key, nameof(key));
             Argument.AssertNotNull(value, nameof(value));
 
-            using DiagnosticScope scope = _aiGatewaysClientDiagnostics.CreateScope("AiGatewayResource.AddTag");
+            using DiagnosticScope scope = _aiGatewaysClientDiagnostics.CreateScope("AIGatewayResource.AddTag");
             scope.Start();
             try
             {
@@ -468,19 +468,19 @@ namespace Azure.ResourceManager.AppService
                     };
                     HttpMessage message = _aiGatewaysRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                     Response result = Pipeline.ProcessMessage(message, context);
-                    Response<AiGatewayData> response = Response.FromValue(AiGatewayData.FromResponse(result), result);
-                    return Response.FromValue(new AiGatewayResource(Client, response.Value), response.GetRawResponse());
+                    Response<AIGatewayData> response = Response.FromValue(AIGatewayData.FromResponse(result), result);
+                    return Response.FromValue(new AIGatewayResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    AiGatewayData current = Get(cancellationToken: cancellationToken).Value.Data;
-                    AiGatewayPatch patch = new AiGatewayPatch();
+                    AIGatewayData current = Get(cancellationToken: cancellationToken).Value.Data;
+                    AIGatewayPatch patch = new AIGatewayPatch();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
                     }
                     patch.Tags[key] = value;
-                    Response<AiGatewayResource> result = Update(patch, cancellationToken: cancellationToken);
+                    Response<AIGatewayResource> result = Update(patch, cancellationToken: cancellationToken);
                     return Response.FromValue(result.Value, result.GetRawResponse());
                 }
             }
@@ -495,11 +495,11 @@ namespace Azure.ResourceManager.AppService
         /// <param name="tags"> The tags to set on the resource. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tags"/> is null. </exception>
-        public virtual async Task<Response<AiGatewayResource>> SetTagsAsync(IDictionary<string, string> tags, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AIGatewayResource>> SetTagsAsync(IDictionary<string, string> tags, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tags, nameof(tags));
 
-            using DiagnosticScope scope = _aiGatewaysClientDiagnostics.CreateScope("AiGatewayResource.SetTags");
+            using DiagnosticScope scope = _aiGatewaysClientDiagnostics.CreateScope("AIGatewayResource.SetTags");
             scope.Start();
             try
             {
@@ -514,15 +514,15 @@ namespace Azure.ResourceManager.AppService
                     };
                     HttpMessage message = _aiGatewaysRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                     Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                    Response<AiGatewayData> response = Response.FromValue(AiGatewayData.FromResponse(result), result);
-                    return Response.FromValue(new AiGatewayResource(Client, response.Value), response.GetRawResponse());
+                    Response<AIGatewayData> response = Response.FromValue(AIGatewayData.FromResponse(result), result);
+                    return Response.FromValue(new AIGatewayResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    AiGatewayData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
-                    AiGatewayPatch patch = new AiGatewayPatch();
+                    AIGatewayData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
+                    AIGatewayPatch patch = new AIGatewayPatch();
                     patch.Tags.ReplaceWith(tags);
-                    Response<AiGatewayResource> result = await UpdateAsync(patch, cancellationToken: cancellationToken).ConfigureAwait(false);
+                    Response<AIGatewayResource> result = await UpdateAsync(patch, cancellationToken: cancellationToken).ConfigureAwait(false);
                     return Response.FromValue(result.Value, result.GetRawResponse());
                 }
             }
@@ -537,11 +537,11 @@ namespace Azure.ResourceManager.AppService
         /// <param name="tags"> The tags to set on the resource. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tags"/> is null. </exception>
-        public virtual Response<AiGatewayResource> SetTags(IDictionary<string, string> tags, CancellationToken cancellationToken = default)
+        public virtual Response<AIGatewayResource> SetTags(IDictionary<string, string> tags, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tags, nameof(tags));
 
-            using DiagnosticScope scope = _aiGatewaysClientDiagnostics.CreateScope("AiGatewayResource.SetTags");
+            using DiagnosticScope scope = _aiGatewaysClientDiagnostics.CreateScope("AIGatewayResource.SetTags");
             scope.Start();
             try
             {
@@ -556,15 +556,15 @@ namespace Azure.ResourceManager.AppService
                     };
                     HttpMessage message = _aiGatewaysRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                     Response result = Pipeline.ProcessMessage(message, context);
-                    Response<AiGatewayData> response = Response.FromValue(AiGatewayData.FromResponse(result), result);
-                    return Response.FromValue(new AiGatewayResource(Client, response.Value), response.GetRawResponse());
+                    Response<AIGatewayData> response = Response.FromValue(AIGatewayData.FromResponse(result), result);
+                    return Response.FromValue(new AIGatewayResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    AiGatewayData current = Get(cancellationToken: cancellationToken).Value.Data;
-                    AiGatewayPatch patch = new AiGatewayPatch();
+                    AIGatewayData current = Get(cancellationToken: cancellationToken).Value.Data;
+                    AIGatewayPatch patch = new AIGatewayPatch();
                     patch.Tags.ReplaceWith(tags);
-                    Response<AiGatewayResource> result = Update(patch, cancellationToken: cancellationToken);
+                    Response<AIGatewayResource> result = Update(patch, cancellationToken: cancellationToken);
                     return Response.FromValue(result.Value, result.GetRawResponse());
                 }
             }
@@ -579,11 +579,11 @@ namespace Azure.ResourceManager.AppService
         /// <param name="key"> The key for the tag. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="key"/> is null. </exception>
-        public virtual async Task<Response<AiGatewayResource>> RemoveTagAsync(string key, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AIGatewayResource>> RemoveTagAsync(string key, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(key, nameof(key));
 
-            using DiagnosticScope scope = _aiGatewaysClientDiagnostics.CreateScope("AiGatewayResource.RemoveTag");
+            using DiagnosticScope scope = _aiGatewaysClientDiagnostics.CreateScope("AIGatewayResource.RemoveTag");
             scope.Start();
             try
             {
@@ -598,19 +598,19 @@ namespace Azure.ResourceManager.AppService
                     };
                     HttpMessage message = _aiGatewaysRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                     Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                    Response<AiGatewayData> response = Response.FromValue(AiGatewayData.FromResponse(result), result);
-                    return Response.FromValue(new AiGatewayResource(Client, response.Value), response.GetRawResponse());
+                    Response<AIGatewayData> response = Response.FromValue(AIGatewayData.FromResponse(result), result);
+                    return Response.FromValue(new AIGatewayResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    AiGatewayData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
-                    AiGatewayPatch patch = new AiGatewayPatch();
+                    AIGatewayData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
+                    AIGatewayPatch patch = new AIGatewayPatch();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
                     }
                     patch.Tags.Remove(key);
-                    Response<AiGatewayResource> result = await UpdateAsync(patch, cancellationToken: cancellationToken).ConfigureAwait(false);
+                    Response<AIGatewayResource> result = await UpdateAsync(patch, cancellationToken: cancellationToken).ConfigureAwait(false);
                     return Response.FromValue(result.Value, result.GetRawResponse());
                 }
             }
@@ -625,11 +625,11 @@ namespace Azure.ResourceManager.AppService
         /// <param name="key"> The key for the tag. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="key"/> is null. </exception>
-        public virtual Response<AiGatewayResource> RemoveTag(string key, CancellationToken cancellationToken = default)
+        public virtual Response<AIGatewayResource> RemoveTag(string key, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(key, nameof(key));
 
-            using DiagnosticScope scope = _aiGatewaysClientDiagnostics.CreateScope("AiGatewayResource.RemoveTag");
+            using DiagnosticScope scope = _aiGatewaysClientDiagnostics.CreateScope("AIGatewayResource.RemoveTag");
             scope.Start();
             try
             {
@@ -644,19 +644,19 @@ namespace Azure.ResourceManager.AppService
                     };
                     HttpMessage message = _aiGatewaysRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                     Response result = Pipeline.ProcessMessage(message, context);
-                    Response<AiGatewayData> response = Response.FromValue(AiGatewayData.FromResponse(result), result);
-                    return Response.FromValue(new AiGatewayResource(Client, response.Value), response.GetRawResponse());
+                    Response<AIGatewayData> response = Response.FromValue(AIGatewayData.FromResponse(result), result);
+                    return Response.FromValue(new AIGatewayResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    AiGatewayData current = Get(cancellationToken: cancellationToken).Value.Data;
-                    AiGatewayPatch patch = new AiGatewayPatch();
+                    AIGatewayData current = Get(cancellationToken: cancellationToken).Value.Data;
+                    AIGatewayPatch patch = new AIGatewayPatch();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
                     }
                     patch.Tags.Remove(key);
-                    Response<AiGatewayResource> result = Update(patch, cancellationToken: cancellationToken);
+                    Response<AIGatewayResource> result = Update(patch, cancellationToken: cancellationToken);
                     return Response.FromValue(result.Value, result.GetRawResponse());
                 }
             }

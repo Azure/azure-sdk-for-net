@@ -1,11 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Version>1.6.0-beta.1</Version>
+    <Version>1.6.0</Version>
     <!--The ApiCompatVersion is managed automatically and should not generally be modified manually.-->
     <ApiCompatVersion>1.5.0</ApiCompatVersion>
     <PackageId>Azure.ResourceManager.AppService</PackageId>
     <Description>Microsoft Azure management client SDK for Azure resource provider Microsoft.Web.</Description>
     <PackageTags>azure;management;AppService</PackageTags>
     <DisableEnhancedAnalysis>true</DisableEnhancedAnalysis>
+    <TypespecAdditionalOptions>api-version=2026-03-15</TypespecAdditionalOptions>
   </PropertyGroup>
 </Project>

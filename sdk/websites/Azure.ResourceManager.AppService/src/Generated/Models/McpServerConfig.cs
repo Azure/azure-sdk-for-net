@@ -26,15 +26,15 @@ namespace Azure.ResourceManager.AppService.Models
         /// <summary> Initializes a new instance of <see cref="McpServerConfig"/>. </summary>
         /// <param name="name"> The name of the MCP server. </param>
         /// <param name="description"> The description of the MCP server. </param>
-        /// <param name="enabled"> Whether the MCP server is enabled. Defaults to true when not specified on creation. </param>
+        /// <param name="isEnabled"> Whether the MCP server is enabled. Defaults to true when not specified on creation. </param>
         /// <param name="endpoint"> The endpoint path for the MCP server. </param>
         /// <param name="toolList"> The list of tools exposed by this MCP server. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal McpServerConfig(string name, string description, bool? enabled, string endpoint, IList<string> toolList, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal McpServerConfig(string name, string description, bool? isEnabled, string endpoint, IList<string> toolList, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Name = name;
             Description = description;
-            Enabled = enabled;
+            IsEnabled = isEnabled;
             Endpoint = endpoint;
             ToolList = toolList;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -50,7 +50,7 @@ namespace Azure.ResourceManager.AppService.Models
 
         /// <summary> Whether the MCP server is enabled. Defaults to true when not specified on creation. </summary>
         [WirePath("enabled")]
-        public bool? Enabled { get; set; }
+        public bool? IsEnabled { get; set; }
 
         /// <summary> The endpoint path for the MCP server. </summary>
         [WirePath("endpoint")]

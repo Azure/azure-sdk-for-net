@@ -8,7 +8,9 @@
 using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
+using System.Text;
 using System.Text.Json;
+using Azure;
 using Azure.ResourceManager.AppService;
 
 namespace Azure.ResourceManager.AppService.Models
@@ -87,7 +89,7 @@ namespace Azure.ResourceManager.AppService.Models
             if (options.Format != "W" && Optional.IsDefined(CustomDomainVerificationFailureInfo))
             {
                 writer.WritePropertyName("customDomainVerificationFailureInfo"u8);
-                writer.WriteObjectValue(CustomDomainVerificationFailureInfo, options);
+                ((IJsonModel<ResponseError>)CustomDomainVerificationFailureInfo).Write(writer, options);
             }
             if (options.Format != "W" && Optional.IsDefined(HasConflictOnScaleUnit))
             {
@@ -223,7 +225,7 @@ namespace Azure.ResourceManager.AppService.Models
             }
             bool? isHostnameAlreadyVerified = default;
             DnsVerificationTestResult? customDomainVerificationTest = default;
-            ErrorEntity customDomainVerificationFailureInfo = default;
+            ResponseError customDomainVerificationFailureInfo = default;
             bool? hasConflictOnScaleUnit = default;
             bool? hasConflictAcrossSubscription = default;
             string conflictingAppResourceId = default;
@@ -259,7 +261,7 @@ namespace Azure.ResourceManager.AppService.Models
                     {
                         continue;
                     }
-                    customDomainVerificationFailureInfo = ErrorEntity.DeserializeErrorEntity(prop.Value, options);
+                    customDomainVerificationFailureInfo = ModelReaderWriter.Read<ResponseError>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManagerAppServiceContext.Default);
                     continue;
                 }
                 if (prop.NameEquals("hasConflictOnScaleUnit"u8))

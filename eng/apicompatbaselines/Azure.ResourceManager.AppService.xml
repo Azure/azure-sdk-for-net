@@ -2,14 +2,6 @@
 <!-- https://learn.microsoft.com/dotnet/fundamentals/package-validation/diagnostic-ids -->
 <Suppressions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
   <Suppression>
-    <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.ResourceManager.AppService.Models.ApplicationStack.get_Name</Target>
-  </Suppression>
-  <Suppression>
-    <DiagnosticId>CP0002</DiagnosticId>
-    <Target>M:Azure.ResourceManager.AppService.Models.ApplicationStack.set_Name(System.String)</Target>
-  </Suppression>
-  <Suppression>
     <DiagnosticId>CP0014</DiagnosticId>
     <Target>P:Azure.ResourceManager.AppService.Models.InstallScriptSource.ScriptType:[T:Azure.ResourceManager.AppService.WirePathAttribute]</Target>
   </Suppression>
