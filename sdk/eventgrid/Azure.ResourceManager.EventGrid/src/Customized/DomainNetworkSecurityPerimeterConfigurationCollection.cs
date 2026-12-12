@@ -35,7 +35,7 @@ namespace Azure.ResourceManager.EventGrid
         public virtual AsyncPageable<NetworkSecurityPerimeterConfigurationData> GetAllAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext { CancellationToken = cancellationToken };
-            return new NetworkSecurityPerimeterConfigurationsGetAllAsyncCollectionResultOfT(
+            return new NetworkSecurityPerimeterConfigurations.GetAllAsyncCollectionResultOfT(
                 _networkSecurityPerimeterConfigurationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -51,7 +51,7 @@ namespace Azure.ResourceManager.EventGrid
         public virtual Pageable<NetworkSecurityPerimeterConfigurationData> GetAll(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext { CancellationToken = cancellationToken };
-            return new NetworkSecurityPerimeterConfigurationsGetAllCollectionResultOfT(
+            return new NetworkSecurityPerimeterConfigurations.GetAllCollectionResultOfT(
                 _networkSecurityPerimeterConfigurationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.Storage
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ObjectReplicationPolicyData, ObjectReplicationPolicyResource>(new ObjectReplicationPolicyDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ObjectReplicationPolicyData, ObjectReplicationPolicyResource>(new ObjectReplicationPolicies.GetAllAsyncCollectionResultOfT(
                 _objectReplicationPoliciesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.Storage
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ObjectReplicationPolicyData, ObjectReplicationPolicyResource>(new ObjectReplicationPolicyDataCollectionResultOfT(
+            return new PageableWrapper<ObjectReplicationPolicyData, ObjectReplicationPolicyResource>(new ObjectReplicationPolicies.GetAllCollectionResultOfT(
                 _objectReplicationPoliciesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

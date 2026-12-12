@@ -16,6 +16,7 @@ namespace Azure.ResourceManager.LoadTesting
     /// Context class which will be filled in by the System.ClientModel.SourceGeneration.
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
+    [ModelReaderWriterBuildable(typeof(CheckQuotaAvailabilityResponseProperties))]
     [ModelReaderWriterBuildable(typeof(LoadTestingCmkEncryptionProperties))]
     [ModelReaderWriterBuildable(typeof(LoadTestingCmkIdentity))]
     [ModelReaderWriterBuildable(typeof(LoadTestingEndpointDependency))]
@@ -39,11 +40,15 @@ namespace Azure.ResourceManager.LoadTesting
     [ModelReaderWriterBuildable(typeof(LoadTestProfileMappingProperties))]
     [ModelReaderWriterBuildable(typeof(LoadTestProfileMappingResource))]
     [ModelReaderWriterBuildable(typeof(LoadTestProfileMappingUpdateProperties))]
+    [ModelReaderWriterBuildable(typeof(LoadTestProperties))]
+    [ModelReaderWriterBuildable(typeof(LoadTestResourceUpdateProperties))]
     [ModelReaderWriterBuildable(typeof(ManagedServiceIdentity))]
     [ModelReaderWriterBuildable(typeof(MaxMonthlyVirtualUserHoursData))]
     [ModelReaderWriterBuildable(typeof(MaxMonthlyVirtualUserHoursLimitContent))]
     [ModelReaderWriterBuildable(typeof(MaxMonthlyVirtualUserHoursProperties))]
     [ModelReaderWriterBuildable(typeof(MaxMonthlyVirtualUserHoursResource))]
+    [ModelReaderWriterBuildable(typeof(QuotaBucketRequestProperties))]
+    [ModelReaderWriterBuildable(typeof(QuotaResourceProperties))]
     [ModelReaderWriterBuildable(typeof(ResponseError))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
     [ModelReaderWriterBuildable(typeof(UserAssignedIdentity))]

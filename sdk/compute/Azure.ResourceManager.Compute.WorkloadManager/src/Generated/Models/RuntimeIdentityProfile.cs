@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.Compute.WorkloadManager;
 
 namespace Azure.ResourceManager.Compute.WorkloadManager.Models
 {
@@ -17,8 +18,13 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="RuntimeIdentityProfile"/>. </summary>
-        public RuntimeIdentityProfile()
+        /// <param name="executionIdentity"> The identity made available to the execution runtime. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="executionIdentity"/> is null. </exception>
+        public RuntimeIdentityProfile(ExecutionIdentity executionIdentity)
         {
+            Argument.AssertNotNull(executionIdentity, nameof(executionIdentity));
+
+            ExecutionIdentity = executionIdentity;
         }
 
         /// <summary> Initializes a new instance of <see cref="RuntimeIdentityProfile"/>. </summary>

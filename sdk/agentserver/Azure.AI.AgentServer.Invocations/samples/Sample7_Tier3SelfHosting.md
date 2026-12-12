@@ -5,7 +5,7 @@ This sample demonstrates the **Tier 3** developer experience for the Invocations
 ## Prerequisites
 
 ```dotnetcli
-dotnet add package Azure.AI.AgentServer.Invocations --prerelease
+dotnet add package Azure.AI.AgentServer.Invocations
 ```
 
 ## Add the Invocations protocol to your existing app

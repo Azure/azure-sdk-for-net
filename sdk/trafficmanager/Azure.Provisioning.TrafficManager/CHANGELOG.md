@@ -4,6 +4,9 @@
 
 ### Features Added
 
+- Updated the default API version to `2026-09-01` and added corresponding `ResourceVersions.V2026_09_01` constants.
+- Added `TrafficManagerProfile.RecordType` and `TrafficManagerRecordType` (`A`, `Aaaa`, `Cname`).
+
 ### Breaking Changes
 
 ### Bugs Fixed

@@ -9,17 +9,11 @@ Caller interruptions arrive as `user.barge_in`, dispatched to `OnUserBargeInAsyn
 
 ## Prerequisites
 
-This sample requires `Azure.AI.AgentServer.Invocations` version `1.0.0-beta.8`
-or a compatible later version containing `VoiceUserBargeInEvent` and
-`OnUserBargeInAsync`. Older preview packages do not contain these APIs.
-
-Until a release containing these APIs and the CE route is published, use a
-matching local library build, including its companion Core package, from the
-same SDK checkout. An older package selected by `--prerelease` is not sufficient.
-After a matching release is available, install it explicitly:
+This sample requires `Azure.AI.AgentServer.Invocations` version `1.0.0` or later,
+which contains `VoiceUserBargeInEvent`, `OnUserBargeInAsync`, and the CE route.
 
 ```dotnetcli
-dotnet add package Azure.AI.AgentServer.Invocations --version 1.0.0-beta.8
+dotnet add package Azure.AI.AgentServer.Invocations
 ```
 
 ## Declare Voice support
@@ -63,7 +57,7 @@ legacy deployments can keep their startup code, manifest, and metadata unchanged
 
 ## Implement the handler
 
-The typed Voice relay is experimental and may change or be removed. To use any of its APIs, suppress the `AAAS001` warning:
+The typed Voice relay is experimental and may change or be removed. Its `AAAS001` diagnostic is a compile-time error unless suppressed:
 
 ```C#
 #pragma warning disable AAAS001
@@ -86,7 +80,7 @@ public class VoiceSupportHandler : VoiceHandler
         if (!string.Equals(start.ProtocolVersion, "1.0", StringComparison.Ordinal))
         {
             return session.SendAsync(
-                new VoiceSessionRejectedMessage("protocol_mismatch", retriable: false),
+                new VoiceSessionRejectedMessage("protocol_mismatch", isRetriable: false),
                 cancellationToken);
         }
 

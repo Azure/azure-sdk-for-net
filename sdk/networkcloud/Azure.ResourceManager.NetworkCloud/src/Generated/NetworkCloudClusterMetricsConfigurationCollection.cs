@@ -297,7 +297,7 @@ namespace Azure.ResourceManager.NetworkCloud
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<NetworkCloudClusterMetricsConfigurationData, NetworkCloudClusterMetricsConfigurationResource>(new NetworkCloudClusterMetricsConfigurationDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<NetworkCloudClusterMetricsConfigurationData, NetworkCloudClusterMetricsConfigurationResource>(new ClusterMetricsConfigurations.GetByClusterAsyncCollectionResultOfT(
                 _clusterMetricsConfigurationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -335,7 +335,7 @@ namespace Azure.ResourceManager.NetworkCloud
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<NetworkCloudClusterMetricsConfigurationData, NetworkCloudClusterMetricsConfigurationResource>(new NetworkCloudClusterMetricsConfigurationDataCollectionResultOfT(
+            return new PageableWrapper<NetworkCloudClusterMetricsConfigurationData, NetworkCloudClusterMetricsConfigurationResource>(new ClusterMetricsConfigurations.GetByClusterCollectionResultOfT(
                 _clusterMetricsConfigurationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

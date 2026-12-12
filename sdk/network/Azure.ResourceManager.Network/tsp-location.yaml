@@ -1,5 +1,5 @@
-directory: specification/network/resource-manager/Microsoft.Network/Network
-commit: 280ac250381ac5489d68612b067b29f48fc5e03c
+directory: specification/network/resource-manager/Microsoft.Network/Network/Network
+commit: a2f2af70150be718eb73ddeb82e6ca181acd6722
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 

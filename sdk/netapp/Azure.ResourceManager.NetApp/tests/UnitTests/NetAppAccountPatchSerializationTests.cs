@@ -204,13 +204,14 @@ namespace Azure.ResourceManager.NetApp.Tests
         }
 
         [Test]
+        [Obsolete("Tests an obsolete account patch factory overload.")]
         public void AccountPatchFactoryPreservesMutableModelsAndNfsDomain()
         {
             var directory = new NetAppAccountActiveDirectory();
             var encryption = new NetAppAccountEncryption();
             NetAppAccountPatch patch = ArmNetAppModelFactory.NetAppAccountPatch(
                 null, null, default, null, null, "westus2", null,
-                new[] { directory }, encryption, "contoso.com", null, null);
+                new[] { directory }, encryption, "contoso.com", (LdapConfiguration)null, null);
 
             directory.Domain = "updated.example";
             encryption.KeySource = new NetAppKeySource("Microsoft.KeyVault");

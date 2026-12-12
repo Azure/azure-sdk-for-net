@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AppServiceWorkerPoolData, HostingEnvironmentWorkerPoolResource>(new AppServiceWorkerPoolDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<AppServiceWorkerPoolData, HostingEnvironmentWorkerPoolResource>(new AppServiceEnvironments.GetWorkerPoolsAsyncCollectionResultOfT(
                 _appServiceEnvironmentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AppServiceWorkerPoolData, HostingEnvironmentWorkerPoolResource>(new AppServiceWorkerPoolDataCollectionResultOfT(
+            return new PageableWrapper<AppServiceWorkerPoolData, HostingEnvironmentWorkerPoolResource>(new AppServiceEnvironments.GetWorkerPoolsCollectionResultOfT(
                 _appServiceEnvironmentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
