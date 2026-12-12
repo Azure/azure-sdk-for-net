@@ -12,7 +12,8 @@
   - Requests, dependencies, and exceptions recorded on spans now use the `microsoft.sample_rate` value stamped on each span by the sampler, instead of always deriving it from `SamplingRatio`. Previously, with rate-limited sampling (`TracesPerSecond`), `itemCount` was always 1. If `SamplingRatio` was also set, `itemCount` came from `SamplingRatio` even though rate-limited sampling was in effect.
   - The fixed-rate sampler now also stamps `microsoft.sample_rate` on the spans it keeps when `SamplingRatio` is below 1. The reported value is unchanged, except that ratios below 0.5% are now reported unrounded instead of as 0.
   - With trace-based log sampling (`EnableTraceBasedLogsSampler`, the default), logs kept because their span was sampled in now carry that span's sample rate. Logs without a span are unchanged.
-  - `microsoft.sample_rate` no longer appears in custom dimensions on requests, dependencies, or logs. It is now sent as the envelope `sampleRate`.
+  - `microsoft.sample_rate` no longer appears in custom dimensions on requests, dependencies, or logs. It is now sent as the envelope `sampleRate`
+- Fixed `RateLimitedSampler` dropping traces that start right after construction. ([65602](https://github.com/Azure/azure-sdk-for-net/issues/65602))
 - Fixed standard metrics extraction using the wrong schema version. ([65084](https://github.com/Azure/azure-sdk-for-net/pull/65084))
 - Fixed request URL malformed when `url.query` has no leading `?` ([65273](https://github.com/Azure/azure-sdk-for-net/pull/65273))
 
