@@ -16,6 +16,7 @@ using Microsoft.Extensions.Options;
 using Moq;
 using SignalRServiceExtension.Tests.Utils;
 using Xunit;
+using Constants = Microsoft.Azure.WebJobs.Extensions.SignalRService.Constants;
 using ExecutionContext = Microsoft.Azure.WebJobs.Extensions.SignalRService.ExecutionContext;
 
 namespace SignalRServiceExtension.Tests
@@ -98,6 +99,102 @@ namespace SignalRServiceExtension.Tests
             res = await dispatcher.ExecuteAsync(request);
             Assert.Equal(HttpStatusCode.InternalServerError, res.StatusCode);
             resolver.GetInvocationContextResult = true;
+        }
+
+        [Theory]
+        [InlineData("Internal binding configuration.")]
+        [InlineData("Internal binding configuration.\rSensitive details.")]
+        [InlineData("Internal binding configuration.\nSensitive details.")]
+        [InlineData("Internal binding configuration.\r\nSensitive details.")]
+        public async Task DispatcherExecutionFailureReturnsGenericInternalServerError(string exceptionMessage)
+        {
+            var dispatcher = new SignalRTriggerDispatcher(new TestRequestResolver());
+            var key = (hub: Guid.NewGuid().ToString(), category: "connections", @event: "connected");
+            var executorMock = new Mock<ITriggeredFunctionExecutor>();
+            executorMock.Setup(e => e.TryExecuteAsync(It.IsAny<TriggeredFunctionData>(), It.IsAny<CancellationToken>()))
+                .ThrowsAsync(new InvalidOperationException(exceptionMessage));
+            dispatcher.Map(key, new ExecutionContext { Executor = executorMock.Object, SignatureValidationOptions = null });
+
+            using var request = TestHelpers.CreateHttpRequestMessage(key.hub, key.category, key.@event, Guid.NewGuid().ToString());
+            using var response = await dispatcher.ExecuteAsync(request);
+
+            Assert.Equal(HttpStatusCode.InternalServerError, response.StatusCode);
+            Assert.Equal("Internal Server Error", response.ReasonPhrase);
+        }
+
+        [Theory]
+        [InlineData("claims=v01")]
+        [InlineData("claims=v01; a=b;c=d")]
+        [InlineData("claims=v02; claims=v01; claims=v01")]
+        public async Task EncodedClaimsAreDecodedBeforeInvokingFunction(string encoding)
+        {
+            var dispatcher = new SignalRTriggerDispatcher(new SignalRRequestResolver());
+            var executor = new Mock<ITriggeredFunctionExecutor>();
+            InvocationContext invocationContext = null;
+            executor.Setup(value => value.TryExecuteAsync(It.IsAny<TriggeredFunctionData>(), It.IsAny<CancellationToken>()))
+                .Callback<TriggeredFunctionData, CancellationToken>((data, _) => invocationContext = Assert.IsType<SignalRTriggerEvent>(data.TriggerValue).Context)
+                .ReturnsAsync(new FunctionResult(true));
+            dispatcher.Map(("hub", "connections", "connected"), new ExecutionContext
+            {
+                Executor = executor.Object,
+                SignatureValidationOptions = Mock.Of<IOptionsMonitor<SignatureValidationOptions>>(options => options.CurrentValue.RequireValidation == false)
+            });
+            using var request = TestHelpers.CreateHttpRequestMessage("hub", "connections", "connected", "connection");
+            request.Headers.Add("X-ASRS-Header-Encoding", encoding);
+            request.Headers.Add(Constants.AsrsUserClaims, "label: red%2C%20role%3A%20admin, empty: , name: %E4%B8%AD%F0%9F%99%82%2B%252C");
+
+            using var response = await dispatcher.ExecuteAsync(request);
+
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            Assert.NotNull(invocationContext);
+            Assert.Equal(3, invocationContext.Claims.Count);
+            Assert.Equal("red, role: admin", invocationContext.Claims["label"]);
+            Assert.Equal("中🙂+%2C", invocationContext.Claims["name"]);
+            Assert.Equal("", invocationContext.Claims["empty"]);
+        }
+
+        [Fact]
+        public async Task EncodingMarkerWithoutClaimsStillInvokesFunction()
+        {
+            var dispatcher = new SignalRTriggerDispatcher(new SignalRRequestResolver());
+            var executor = new Mock<ITriggeredFunctionExecutor>();
+            InvocationContext invocationContext = null;
+            executor.Setup(value => value.TryExecuteAsync(It.IsAny<TriggeredFunctionData>(), It.IsAny<CancellationToken>()))
+                .Callback<TriggeredFunctionData, CancellationToken>((data, _) => invocationContext = Assert.IsType<SignalRTriggerEvent>(data.TriggerValue).Context)
+                .ReturnsAsync(new FunctionResult(true));
+            dispatcher.Map(("hub", "connections", "connected"), new ExecutionContext
+            {
+                Executor = executor.Object,
+                SignatureValidationOptions = Mock.Of<IOptionsMonitor<SignatureValidationOptions>>(options => options.CurrentValue.RequireValidation == false)
+            });
+            using var request = TestHelpers.CreateHttpRequestMessage("hub", "connections", "connected", "connection");
+            request.Headers.Add("X-ASRS-Header-Encoding", "claims=v01");
+
+            using var response = await dispatcher.ExecuteAsync(request);
+
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            Assert.NotNull(invocationContext);
+            Assert.Null(invocationContext.Claims);
+        }
+
+        [Fact]
+        public async Task InvalidEncodedClaimsDoNotInvokeFunction()
+        {
+            var dispatcher = new SignalRTriggerDispatcher(new SignalRRequestResolver());
+            var executor = new Mock<ITriggeredFunctionExecutor>();
+            dispatcher.Map(("hub", "connections", "connected"), new ExecutionContext
+            {
+                Executor = executor.Object,
+                SignatureValidationOptions = Mock.Of<IOptionsMonitor<SignatureValidationOptions>>(options => options.CurrentValue.RequireValidation == false)
+            });
+            using var request = TestHelpers.CreateHttpRequestMessage("hub", "connections", "connected", "connection");
+            request.Headers.Add("X-ASRS-Header-Encoding", "claims=v01");
+            request.Headers.Add(Constants.AsrsUserClaims, "role: reader, missing-separator");
+
+            using var response = await dispatcher.ExecuteAsync(request);
+
+            Assert.Equal(HttpStatusCode.InternalServerError, response.StatusCode);
+            executor.Verify(value => value.TryExecuteAsync(It.IsAny<TriggeredFunctionData>(), It.IsAny<CancellationToken>()), Times.Never);
         }
 
         private class TestRequestResolver : IRequestResolver

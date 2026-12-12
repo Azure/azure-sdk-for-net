@@ -47,6 +47,9 @@ param (
     [string] $ServiceDirectory,
 
     [Parameter()]
+    [string] $TestResourcesDirectory,
+
+    [Parameter()]
     [ValidateSet('AzureCloud', 'AzureUSGovernment', 'AzureChinaCloud', 'Dogfood')]
     [string] $Environment = 'AzureCloud',
 
@@ -176,17 +179,16 @@ if (!$ResourceGroupName) {
     }
 }
 
-# If no subscription was specified, try to select the 'Azure SDK Test Resources - TME' subscription.
-# Ignore errors to leave the automatically selected subscription.
+# If no subscription was specified, select the 'Azure SDK Test Resources - TME' subscription.
 if ($SubscriptionId) {
-    $currentSubcriptionId = $context.Subscription.Id
-    if ($currentSubcriptionId -ne $SubscriptionId) {
+    $currentSubscriptionId = $context.Subscription.Id
+    if ($currentSubscriptionId -ne $SubscriptionId) {
         Log "Selecting subscription '$SubscriptionId'"
-        $null = Select-AzSubscription -Subscription $SubscriptionId -WarningAction Ignore
+        $null = Select-AzSubscription -Subscription $SubscriptionId -ErrorAction Stop
 
         $exitActions += {
-            Log "Selecting previous subscription '$currentSubcriptionId'"
-            $null = Select-AzSubscription -Subscription $currentSubcriptionId -WarningAction Ignore
+            Log "Selecting previous subscription '$currentSubscriptionId'"
+            $null = Select-AzSubscription -Subscription $currentSubscriptionId -WarningAction Ignore
         }
 
         # Update the context.
@@ -194,13 +196,17 @@ if ($SubscriptionId) {
     }
 } else {
     Log "Attempting to select subscription 'Azure SDK Test Resources - TME (4d042dc6-fe17-4698-a23f-ec6a8d1e98f4)'"
-    $null = Select-AzSubscription -Subscription '4d042dc6-fe17-4698-a23f-ec6a8d1e98f4' -ErrorAction Ignore -WarningAction Ignore
+    $null = Select-AzSubscription -Subscription '4d042dc6-fe17-4698-a23f-ec6a8d1e98f4' -ErrorAction Stop
 
     # Update the context.
     $context = Get-AzContext
 
     $SubscriptionId = $context.Subscription.Id
     $PSBoundParameters['SubscriptionId'] = $SubscriptionId
+}
+
+if ($SubscriptionId -and $context.Subscription.Id -ne $SubscriptionId) {
+    throw "Unable to select subscription '$SubscriptionId'. Verify that you have access to the subscription."
 }
 
 # Use cache of well-known team subs without having to be authenticated.
@@ -219,27 +225,35 @@ if ($wellKnownSubscriptions.ContainsKey($subscriptionName)) {
 
 Log "Selected subscription '$subscriptionName'"
 
-if ($ServiceDirectory) {
-    $root = "$PSScriptRoot/../../.."
-    if($ServiceDirectory) {
-      $root = "$root/sdk/$ServiceDirectory"
+if ($TestResourcesDirectory -or $ServiceDirectory) {
+    if ($TestResourcesDirectory) {
+        if (!(Test-Path -LiteralPath $TestResourcesDirectory -PathType Container)) {
+            throw "TestResourcesDirectory '$TestResourcesDirectory' does not exist or is not a directory."
+        }
+        $root = Resolve-Path -LiteralPath $TestResourcesDirectory -ErrorAction Stop
+        Write-Verbose "Overriding test resources search directory to '$root'"
+    } else {
+        $root = [System.IO.Path]::Combine("$PSScriptRoot/../../../sdk", $ServiceDirectory) | Resolve-Path
     }
-    $root = $root | Resolve-Path
-    
+
     $preRemovalScript = Join-Path -Path $root -ChildPath "remove-$ResourceType-resources-pre.ps1"
-    if (Test-Path $preRemovalScript) {
+    if (Test-Path -LiteralPath $preRemovalScript) {
         Log "Invoking pre resource removal script '$preRemovalScript'"
 
-        if (!$PSCmdlet.ParameterSetName.StartsWith('ResourceGroup')) {
-            $PSBoundParameters.Add('ResourceGroupName', $ResourceGroupName);
+        $PSBoundParameters['ResourceGroupName'] = $ResourceGroupName
+        $null = $PSBoundParameters.Remove('TestResourcesDirectory')
+        try {
+            &$preRemovalScript @PSBoundParameters
+        } catch {
+            Write-Warning "Pre resource removal script '$preRemovalScript' failed: $_. Continuing with resource group deletion." -WarningAction Continue
         }
-
-        &$preRemovalScript @PSBoundParameters
     }
 
-    # Make sure environment files from New-TestResources -OutFile are removed.
-    Get-ChildItem -Path $root -Filter "$ResourceType-resources.json.env" -Recurse | Remove-Item -Force:$Force
-    Get-ChildItem -Path $root -Filter ".env" -Recurse -Force | Remove-Item -Force
+    if (!$TestResourcesDirectory) {
+        # Make sure environment files from New-TestResources -OutFile are removed.
+        Get-ChildItem -Path $root -Filter "$ResourceType-resources.json.env" -Recurse | Remove-Item -Force:$Force
+        Get-ChildItem -Path $root -Filter ".env" -Recurse -Force | Remove-Item -Force
+    }
 }
 
 $verifyDeleteScript = {
@@ -323,7 +337,15 @@ A service principal secret (password) to provision test resources when a provisi
 
 .PARAMETER ServiceDirectory
 A directory under 'sdk' in the repository root - optionally with subdirectories
-specified - in which to discover pre removal script named 'remove-test-resources-pre.json'.
+specified - in which to discover a pre removal script named 'remove-test-resources-pre.ps1'
+(or 'remove-perf-resources-pre.ps1' for perf resources). ServiceDirectory is also used
+for resource and environment variable naming. Hook failures warn but do not prevent
+resource group deletion.
+
+.PARAMETER TestResourcesDirectory
+An override directory in which to discover the pre removal script instead of
+'sdk/<ServiceDirectory>'. This can be an absolute or relative path and must exist.
+Recursive environment file cleanup is only performed when this override is not used.
 
 .PARAMETER Environment
 Name of the cloud environment. The default is the Azure Public Cloud

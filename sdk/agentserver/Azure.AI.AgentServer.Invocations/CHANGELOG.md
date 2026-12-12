@@ -1,14 +1,23 @@
 # Release History
 
-## 1.0.0-beta.9 (Unreleased)
-
-### Features Added
+## 1.0.0 (2026-12-07)
 
 ### Breaking Changes
 
+- Updated the `Azure.AI.AgentServer.Core` dependency to `1.0.0`. See its [1.0.0 breaking changes](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/agentserver/Azure.AI.AgentServer.Core/CHANGELOG.md#100-2026-11-24).
+- Removed the empty `InvocationsServerOptions` class and the optional `configure` parameter from `AddInvocationsServer`, `AddInvocations`, and `AddVoice`. Call these methods without arguments.
+- Renamed the experimental Voice Boolean properties `VoiceSessionRejectedMessage.Retriable` to `IsRetriable` and `VoiceSessionStartEvent.Reconnect` to `IsReconnect`, along with their constructor parameters.
+- Changed the experimental Voice millisecond `int` properties to `TimeSpan`: `VoiceResponseTimeouts.FirstOutputMs`, `IdleMs`, and `MaxDurationMs` are now `FirstOutputTimeout`, `IdleTimeout`, and `MaxDuration`; `VoiceSessionStartEvent.NoInputTimeoutMs` is now `NoInputTimeout`; and `VoiceResponseCreatedMessage.AdmissionTimeoutMs` is now `AdmissionTimeout`. Wire values remain whole milliseconds.
+- Voice `agentserver.connection` spans are no longer sent to the Agent365 exporter. `Microsoft.OpenTelemetry` 1.0.4 exports only GenAI spans (spans with a supported `gen_ai.operation.name`) to Agent365. Per-turn voice spans (`invoke_agent`) are still exported to Agent365, and Azure Monitor and OTLP exports are unchanged. This matches the Python `azure-ai-agentserver-invocations` package.
+
 ### Bugs Fixed
 
+- Malformed original-subject metadata now returns a platform `400` response even when the host does not install Core middleware.
+
 ### Other Changes
+
+- Updated the `Microsoft.OpenTelemetry` dependency from `1.0.0-beta.1` to `1.0.4`. This fixes the `MissingMethodException` that hosted agents hit at startup when Agent365 export is enabled.
+- Updated the OpenAI dependency used by tests and samples to 2.15.0.
 
 ## 1.0.0-beta.8 (2026-10-28)
 

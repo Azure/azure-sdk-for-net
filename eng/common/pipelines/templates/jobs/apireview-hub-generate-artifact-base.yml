@@ -36,7 +36,8 @@ jobs:
     displayName: Generate ${{ parameters.kind }} API review artifact
     pool:
       name: ${{ parameters.poolName }}
-      demands: ImageOverride -equals ${{ parameters.imageOverride }}
+      image: ${{ parameters.imageOverride }}
+      os: linux
     variables:
       - template: /eng/pipelines/templates/variables/globals.yml
       - name: BinDirectory
@@ -49,6 +50,10 @@ jobs:
       - name: ArtifactOutputDirectory
         value: $(Build.ArtifactStagingDirectory)/${{ parameters.kind }}
     steps:
+      - pwsh: Write-Host 'ARH_WORK_START'
+        name: ARH_WORK_START
+        displayName: ARH_WORK_START
+
       - checkout: none
 
       - bash: |
@@ -117,13 +122,13 @@ jobs:
       - pwsh: |
           $ErrorActionPreference = 'Stop'
 
-          $apiPath = Join-Path $env:ARTIFACT_OUTPUT_DIRECTORY 'api.md'
           $metadataPath = Join-Path $env:ARTIFACT_OUTPUT_DIRECTORY 'api.metadata.yml'
-          if (!(Test-Path $apiPath -PathType Leaf)) {
-            throw "Expected api.md was not produced at $apiPath."
-          }
           if (!(Test-Path $metadataPath -PathType Leaf)) {
             throw "Expected api.metadata.yml was not produced at $metadataPath."
+          }
+          $bundleFiles = @(Get-ChildItem -LiteralPath $env:ARTIFACT_OUTPUT_DIRECTORY -File -Recurse -Force)
+          if ($bundleFiles.Count -lt 2) {
+            throw "The API review bundle at $env:ARTIFACT_OUTPUT_DIRECTORY must contain at least one file besides api.metadata.yml."
           }
 
           $metadata = @{}
@@ -150,9 +155,13 @@ jobs:
           ARTIFACT_OUTPUT_DIRECTORY: $(ArtifactOutputDirectory)
           SOURCE_DIRECTORY: $(Build.SourcesDirectory)
 
-      - publish: $(ArtifactOutputDirectory)
-        artifact: ${{ parameters.kind }}-$(System.JobAttempt)
+      # The artifact must be available before reporting completion.
+      - task: 1ES.PublishPipelineArtifact@1
         displayName: Publish ${{ parameters.kind }} API review artifact
+        inputs:
+          targetPath: $(ArtifactOutputDirectory)
+          artifactName: ${{ parameters.kind }}-$(System.JobAttempt)
+          sbomEnabled: false
 
       - task: AzurePowerShell@5
         displayName: Report ${{ parameters.kind }} completion
@@ -211,3 +220,8 @@ jobs:
           ARTIFACT_NAME: ${{ parameters.kind }}-$(System.JobAttempt)
           BUILD_ID: $(Build.BuildId)
           PROJECT: $(System.TeamProject)
+
+      - pwsh: Write-Host 'ARH_WORK_END'
+        name: ARH_WORK_END
+        displayName: ARH_WORK_END
+        condition: always()

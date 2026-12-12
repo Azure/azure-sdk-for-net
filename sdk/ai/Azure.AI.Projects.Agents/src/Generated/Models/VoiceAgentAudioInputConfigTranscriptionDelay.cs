@@ -58,7 +58,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="VoiceAgentAudioInputConfigTranscriptionDelay"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VoiceAgentAudioInputConfigTranscriptionDelay?(string value) => value == null ? null : new VoiceAgentAudioInputConfigTranscriptionDelay(value);
+        public static implicit operator VoiceAgentAudioInputConfigTranscriptionDelay?(string value) => value == null ? (VoiceAgentAudioInputConfigTranscriptionDelay?)null : new VoiceAgentAudioInputConfigTranscriptionDelay(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

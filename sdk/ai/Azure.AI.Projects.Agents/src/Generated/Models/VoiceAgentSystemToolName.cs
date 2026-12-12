@@ -45,7 +45,7 @@ namespace Azure.AI.Projects.Agents
 
         /// <summary> Converts a string to a <see cref="VoiceAgentSystemToolName"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator VoiceAgentSystemToolName?(string value) => value == null ? null : new VoiceAgentSystemToolName(value);
+        public static implicit operator VoiceAgentSystemToolName?(string value) => value == null ? (VoiceAgentSystemToolName?)null : new VoiceAgentSystemToolName(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

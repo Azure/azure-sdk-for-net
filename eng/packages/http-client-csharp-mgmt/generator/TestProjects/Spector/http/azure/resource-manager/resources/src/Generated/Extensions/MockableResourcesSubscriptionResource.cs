@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.Resources.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<TopLevelTrackedResourceData, TopLevelTrackedResource>(new TopLevelTrackedResourceDataAsync0CollectionResultOfT(TopLevelRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableResourcesSubscriptionResource.GetTopLevelTrackedResources"), data => new TopLevelTrackedResource(Client, data));
+            return new AsyncPageableWrapper<TopLevelTrackedResourceData, TopLevelTrackedResource>(new TopLevel.GetBySubscriptionAsyncCollectionResultOfT(TopLevelRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableResourcesSubscriptionResource.GetTopLevelTrackedResources"), data => new TopLevelTrackedResource(Client, data));
         }
 
         /// <summary>
@@ -159,7 +159,7 @@ namespace Azure.ResourceManager.Resources.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<TopLevelTrackedResourceData, TopLevelTrackedResource>(new TopLevelTrackedResourceData0CollectionResultOfT(TopLevelRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableResourcesSubscriptionResource.GetTopLevelTrackedResources"), data => new TopLevelTrackedResource(Client, data));
+            return new PageableWrapper<TopLevelTrackedResourceData, TopLevelTrackedResource>(new TopLevel.GetBySubscriptionCollectionResultOfT(TopLevelRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableResourcesSubscriptionResource.GetTopLevelTrackedResources"), data => new TopLevelTrackedResource(Client, data));
         }
     }
 }

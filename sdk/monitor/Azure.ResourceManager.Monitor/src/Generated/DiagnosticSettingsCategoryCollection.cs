@@ -165,7 +165,7 @@ namespace Azure.ResourceManager.Monitor
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DiagnosticSettingsCategoryData, DiagnosticSettingsCategoryResource>(new DiagnosticSettingsCategoryDataAsyncCollectionResultOfT(_diagnosticSettingsCategoryRestClient, Id.ToString(), context, "DiagnosticSettingsCategoryCollection.GetAll"), data => new DiagnosticSettingsCategoryResource(Client, data));
+            return new AsyncPageableWrapper<DiagnosticSettingsCategoryData, DiagnosticSettingsCategoryResource>(new DiagnosticSettingsCategory.GetAllAsyncCollectionResultOfT(_diagnosticSettingsCategoryRestClient, Id.ToString(), context, "DiagnosticSettingsCategoryCollection.GetAll"), data => new DiagnosticSettingsCategoryResource(Client, data));
         }
 
         /// <summary>
@@ -193,7 +193,7 @@ namespace Azure.ResourceManager.Monitor
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DiagnosticSettingsCategoryData, DiagnosticSettingsCategoryResource>(new DiagnosticSettingsCategoryDataCollectionResultOfT(_diagnosticSettingsCategoryRestClient, Id.ToString(), context, "DiagnosticSettingsCategoryCollection.GetAll"), data => new DiagnosticSettingsCategoryResource(Client, data));
+            return new PageableWrapper<DiagnosticSettingsCategoryData, DiagnosticSettingsCategoryResource>(new DiagnosticSettingsCategory.GetAllCollectionResultOfT(_diagnosticSettingsCategoryRestClient, Id.ToString(), context, "DiagnosticSettingsCategoryCollection.GetAll"), data => new DiagnosticSettingsCategoryResource(Client, data));
         }
 
         /// <summary>

@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Hci
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EdgeMachineSecuritySettingsData, EdgeMachineSecuritySettingsResource>(new EdgeMachineSecuritySettingsDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<EdgeMachineSecuritySettingsData, EdgeMachineSecuritySettingsResource>(new EdgeMachineSecuritySettingsOperations.GetByEdgeMachineAsyncCollectionResultOfT(
                 _edgeMachineSecuritySettingsOperationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Hci
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EdgeMachineSecuritySettingsData, EdgeMachineSecuritySettingsResource>(new EdgeMachineSecuritySettingsDataCollectionResultOfT(
+            return new PageableWrapper<EdgeMachineSecuritySettingsData, EdgeMachineSecuritySettingsResource>(new EdgeMachineSecuritySettingsOperations.GetByEdgeMachineCollectionResultOfT(
                 _edgeMachineSecuritySettingsOperationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
