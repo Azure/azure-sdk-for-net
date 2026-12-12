@@ -3,6 +3,7 @@
 
 using System.ClientModel.Primitives;
 using Azure.Core;
+using Azure.ResourceManager.Models;
 using Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models;
 using NUnit.Framework;
 
@@ -143,10 +144,84 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Tests
         }
 
         [Test]
+        public void FirewallDataModelFactorySupportsOptionalAndNamedParameters()
+        {
+            PaloAltoNetworksFirewallData empty = ArmPaloAltoNetworksNgfwModelFactory.PaloAltoNetworksFirewallData();
+            Assert.IsNull(empty.Name);
+            Assert.IsNotNull(empty.Tags);
+            Assert.AreEqual(0, empty.Tags.Count);
+
+            PaloAltoNetworksFirewallData partial = ArmPaloAltoNetworksNgfwModelFactory.PaloAltoNetworksFirewallData(
+                name: "fw-named",
+                location: AzureLocation.EastUS,
+                firewallSku: "STANDARD",
+                sessionDrainTimeoutInMinutes: 30,
+                firewallMode: FirewallMode.Airsm);
+
+            Assert.AreEqual("fw-named", partial.Name);
+            Assert.AreEqual(AzureLocation.EastUS, partial.Location);
+            Assert.AreEqual("STANDARD", partial.FirewallSku);
+            Assert.AreEqual(30, partial.SessionDrainTimeoutInMinutes);
+            Assert.AreEqual(FirewallMode.Airsm, partial.FirewallMode);
+
+            // Verify 17-parameter 1.0 positional overload and 19-parameter GA 1.2.1 positional overload stay unambiguous.
+            PaloAltoNetworksFirewallData legacy17 = ArmPaloAltoNetworksNgfwModelFactory.PaloAltoNetworksFirewallData(
+                null,
+                "fw-legacy17",
+                PaloAltoNetworksFirewallResource.ResourceType,
+                null,
+                null,
+                AzureLocation.EastUS,
+                new ManagedServiceIdentity(ManagedServiceIdentityType.None));
+            Assert.AreEqual("fw-legacy17", legacy17.Name);
+            Assert.IsNotNull(legacy17.Identity);
+
+            PaloAltoNetworksFirewallData legacy19 = ArmPaloAltoNetworksNgfwModelFactory.PaloAltoNetworksFirewallData(
+                null,
+                "fw-legacy19",
+                PaloAltoNetworksFirewallResource.ResourceType,
+                null,
+                null,
+                AzureLocation.EastUS,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "scm-positional",
+                null);
+            Assert.AreEqual("fw-legacy19", legacy19.Name);
+            Assert.AreEqual("scm-positional", legacy19.CloudManagerName);
+        }
+
+        [Test]
         public void RenamedPreviewTypesSerializeExpectedWireNames()
         {
             Assert.AreEqual("CNGFW", FirewallMode.Cngfw.ToString());
             Assert.AreEqual("AIRSM", FirewallMode.Airsm.ToString());
+
+            PaloAltoNetworksMarketplacePlan plan = ArmPaloAltoNetworksNgfwModelFactory.PaloAltoNetworksMarketplacePlan(
+                planId: "pan-plan",
+                displayName: "PAN Plan",
+                description: "Test plan",
+                firewallMode: FirewallMode.Airsm);
+            Assert.AreEqual("pan-plan", plan.PlanId);
+            Assert.AreEqual("PAN Plan", plan.DisplayName);
+            Assert.AreEqual("Test plan", plan.Description);
+            Assert.AreEqual(FirewallMode.Airsm, plan.FirewallMode);
+
+            PaloAltoNetworksMarketplaceOfferProperties offerProps = ArmPaloAltoNetworksNgfwModelFactory.PaloAltoNetworksMarketplaceOfferProperties(
+                publisherId: "paloaltonetworks",
+                offerId: "pan-ngfw",
+                plans: new[] { plan });
+            Assert.AreEqual(1, offerProps.Plans.Count);
+            Assert.AreEqual("pan-plan", offerProps.Plans[0].PlanId);
 
             StrataCloudManagerLinkCodeContent linkCodeContent = new StrataCloudManagerLinkCodeContent("code-abc");
             string linkCodeJson = ModelReaderWriter.Write(linkCodeContent, ModelReaderWriterOptions.Json, AzureResourceManagerPaloAltoNetworksNgfwContext.Default).ToString();

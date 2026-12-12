@@ -85,7 +85,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
             writer.WriteStringValue(OfferId);
             writer.WritePropertyName("plans"u8);
             writer.WriteStartArray();
-            foreach (MarketplacePlanInfo item in Plans)
+            foreach (PaloAltoNetworksMarketplacePlan item in Plans)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -134,7 +134,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
             }
             string publisherId = default;
             string offerId = default;
-            IList<MarketplacePlanInfo> plans = default;
+            IList<PaloAltoNetworksMarketplacePlan> plans = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -150,10 +150,10 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                 }
                 if (prop.NameEquals("plans"u8))
                 {
-                    List<MarketplacePlanInfo> array = new List<MarketplacePlanInfo>();
+                    List<PaloAltoNetworksMarketplacePlan> array = new List<PaloAltoNetworksMarketplacePlan>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(MarketplacePlanInfo.DeserializeMarketplacePlanInfo(item, options));
+                        array.Add(PaloAltoNetworksMarketplacePlan.DeserializePaloAltoNetworksMarketplacePlan(item, options));
                     }
                     plans = array;
                     continue;
@@ -163,7 +163,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new PaloAltoNetworksMarketplaceOfferProperties(publisherId, offerId, plans ?? new ChangeTrackingList<MarketplacePlanInfo>(), additionalBinaryDataProperties);
+            return new PaloAltoNetworksMarketplaceOfferProperties(publisherId, offerId, plans ?? new ChangeTrackingList<PaloAltoNetworksMarketplacePlan>(), additionalBinaryDataProperties);
         }
     }
 }

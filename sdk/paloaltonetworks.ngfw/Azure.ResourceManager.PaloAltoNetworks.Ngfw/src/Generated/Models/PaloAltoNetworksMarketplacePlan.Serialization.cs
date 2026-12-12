@@ -14,56 +14,56 @@ using Azure.ResourceManager.PaloAltoNetworks.Ngfw;
 namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
 {
     /// <summary> A single Marketplace plan, enriched with the firewall mode it provisions. </summary>
-    public partial class MarketplacePlanInfo : IJsonModel<MarketplacePlanInfo>
+    public partial class PaloAltoNetworksMarketplacePlan : IJsonModel<PaloAltoNetworksMarketplacePlan>
     {
-        /// <summary> Initializes a new instance of <see cref="MarketplacePlanInfo"/> for deserialization. </summary>
-        internal MarketplacePlanInfo()
+        /// <summary> Initializes a new instance of <see cref="PaloAltoNetworksMarketplacePlan"/> for deserialization. </summary>
+        internal PaloAltoNetworksMarketplacePlan()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual MarketplacePlanInfo PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual PaloAltoNetworksMarketplacePlan PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<MarketplacePlanInfo>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PaloAltoNetworksMarketplacePlan>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeMarketplacePlanInfo(document.RootElement, options);
+                        return DeserializePaloAltoNetworksMarketplacePlan(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(MarketplacePlanInfo)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PaloAltoNetworksMarketplacePlan)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<MarketplacePlanInfo>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PaloAltoNetworksMarketplacePlan>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerPaloAltoNetworksNgfwContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(MarketplacePlanInfo)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(PaloAltoNetworksMarketplacePlan)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<MarketplacePlanInfo>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<PaloAltoNetworksMarketplacePlan>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        MarketplacePlanInfo IPersistableModel<MarketplacePlanInfo>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        PaloAltoNetworksMarketplacePlan IPersistableModel<PaloAltoNetworksMarketplacePlan>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<MarketplacePlanInfo>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<PaloAltoNetworksMarketplacePlan>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<MarketplacePlanInfo>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<PaloAltoNetworksMarketplacePlan>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -74,10 +74,10 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<MarketplacePlanInfo>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PaloAltoNetworksMarketplacePlan>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(MarketplacePlanInfo)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(PaloAltoNetworksMarketplacePlan)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("planId"u8);
             writer.WriteStringValue(PlanId);
@@ -115,24 +115,24 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        MarketplacePlanInfo IJsonModel<MarketplacePlanInfo>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        PaloAltoNetworksMarketplacePlan IJsonModel<PaloAltoNetworksMarketplacePlan>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual MarketplacePlanInfo JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual PaloAltoNetworksMarketplacePlan JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<MarketplacePlanInfo>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<PaloAltoNetworksMarketplacePlan>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(MarketplacePlanInfo)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(PaloAltoNetworksMarketplacePlan)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeMarketplacePlanInfo(document.RootElement, options);
+            return DeserializePaloAltoNetworksMarketplacePlan(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static MarketplacePlanInfo DeserializeMarketplacePlanInfo(JsonElement element, ModelReaderWriterOptions options)
+        internal static PaloAltoNetworksMarketplacePlan DeserializePaloAltoNetworksMarketplacePlan(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -174,7 +174,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new MarketplacePlanInfo(planId, displayName, description, firewallMode, additionalBinaryDataProperties);
+            return new PaloAltoNetworksMarketplacePlan(planId, displayName, description, firewallMode, additionalBinaryDataProperties);
         }
     }
 }
