@@ -14,7 +14,7 @@ using Azure.ResourceManager.Advisor;
 
 namespace Azure.ResourceManager.Advisor.Models
 {
-    /// <summary> The AdvisorRecommendationPatch. </summary>
+    /// <summary> The recommendation patch payload. </summary>
     public partial class AdvisorRecommendationPatch : IJsonModel<AdvisorRecommendationPatch>
     {
         /// <param name="data"> The data to parse. </param>
@@ -132,7 +132,7 @@ namespace Azure.ResourceManager.Advisor.Models
             {
                 return null;
             }
-            AdvisorRecommendationPatchProperties properties = default;
+            RecommendationStatePropertiesPayload properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -142,7 +142,7 @@ namespace Azure.ResourceManager.Advisor.Models
                     {
                         continue;
                     }
-                    properties = AdvisorRecommendationPatchProperties.DeserializeAdvisorRecommendationPatchProperties(prop.Value, options);
+                    properties = RecommendationStatePropertiesPayload.DeserializeRecommendationStatePropertiesPayload(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

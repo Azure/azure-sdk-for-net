@@ -10,7 +10,7 @@ using System.Collections.Generic;
 
 namespace Azure.ResourceManager.Advisor.Models
 {
-    /// <summary> The AdvisorRecommendationPatch. </summary>
+    /// <summary> The recommendation patch payload. </summary>
     public partial class AdvisorRecommendationPatch
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
@@ -22,31 +22,65 @@ namespace Azure.ResourceManager.Advisor.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="AdvisorRecommendationPatch"/>. </summary>
-        /// <param name="properties"></param>
+        /// <param name="properties"> The properties for recommendation patch payload. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AdvisorRecommendationPatch(AdvisorRecommendationPatchProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AdvisorRecommendationPatch(RecommendationStatePropertiesPayload properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Gets or sets the Properties. </summary>
-        internal AdvisorRecommendationPatchProperties Properties { get; set; }
+        /// <summary> The properties for recommendation patch payload. </summary>
+        internal RecommendationStatePropertiesPayload Properties { get; set; }
 
-        /// <summary> The tracked properties of a Recommendation. </summary>
-        public TrackedRecommendationProperties AdvisorRecommendationPatchTrackedProperties
+        /// <summary> The state of the recommendation. </summary>
+        public RecommendationStatus? RecommendationStatus
         {
             get
             {
-                return Properties is null ? default : Properties.TrackedProperties;
+                return Properties is null ? default : Properties.RecommendationStatus;
             }
             set
             {
                 if (Properties is null)
                 {
-                    Properties = new AdvisorRecommendationPatchProperties();
+                    Properties = new RecommendationStatePropertiesPayload();
                 }
-                Properties.TrackedProperties = value;
+                Properties.RecommendationStatus = value;
+            }
+        }
+
+        /// <summary> The reason the state of the Recommendation was changed. </summary>
+        public RecommendationDismissReason? RecommendationDismissReason
+        {
+            get
+            {
+                return Properties is null ? default : Properties.RecommendationDismissReason;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new RecommendationStatePropertiesPayload();
+                }
+                Properties.RecommendationDismissReason = value;
+            }
+        }
+
+        /// <summary> The time the Recommendation was postponed until. </summary>
+        public DateTimeOffset? PostponedUntilOn
+        {
+            get
+            {
+                return Properties is null ? default : Properties.PostponedUntilOn;
+            }
+            set
+            {
+                if (Properties is null)
+                {
+                    Properties = new RecommendationStatePropertiesPayload();
+                }
+                Properties.PostponedUntilOn = value;
             }
         }
     }

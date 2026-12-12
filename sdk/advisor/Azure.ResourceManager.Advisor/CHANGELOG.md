@@ -1,14 +1,24 @@
 # Release History
 
-## 1.0.0-beta.7 (Unreleased)
+## 1.0.0-beta.7 (2026-12-12)
 
 ### Features Added
 
+- Upgraded API version to `2026-08-01-preview`.
+- Added service group recommendation operations (`AdvisorServiceGroupRecommendationResource`, `AdvisorServiceGroupRecommendationCollection`, `RecommendationListMode`, and `ArmClient` extension methods `GetAdvisorServiceGroupRecommendations`, `GetAdvisorServiceGroupRecommendation`, `GetAdvisorServiceGroupRecommendationAsync`, and `GetAdvisorServiceGroupRecommendationResource`).
+- Added subscription-scoped recommendation operations (`SubscriptionResource.GetAdvisorRecommendations`, `GetAdvisorRecommendationsAsync`, `UpdateAdvisorRecommendation`, and `UpdateAdvisorRecommendationAsync`), including `RecommendationListMode` support when listing subscription recommendations.
+- Added an optional `filter` parameter to `AdvisorMetadataEntityCollection.GetAll` and `GetAllAsync`.
+- Added new properties on `AdvisorRecommendationData` (`Criticality`, `CriticalityScore`, `ScoreChangedOn`, `ServiceGroupId`, `Savings`, `RecommendationStatus`, `CompletionType`, `RecommendationDismissReason`, `PostponedUntilOn`, `LastRefreshedOn`, `CreatedOn`, `TrackedPriority`, and `SuppressionId`) and supporting models (`ResourceRecommendationSavings`, `ResourceRecommendationSavingsDetails`, `RecommendationStatus`, `RecommendationCompletionType`, and `RecommendationDismissReason`).
+
 ### Breaking Changes
 
-### Bugs Fixed
-
-### Other Changes
+- Removed preview triage resources, collections, extension methods, and related models (`AdvisorTriageResource`, `AdvisorTriageCollection`, `AdvisorTriageData`, `AdvisorTriageRecommendationResource`, `AdvisorTriageRecommendationCollection`, `AdvisorTriageRecommendationData`, `RecommendationRejectContent`, `RecommendationPriorityName`, `RecommendationStatusName`, `RejectingRecommendationReason`, and `AdvisorResiliencyReviewResource.GetAdvisorTriageRecommendation*`).
+- Removed `ResiliencyReviewStatus.Triaged`.
+- Removed `AdvisorRecommendationResource.Update` and `UpdateAsync` (use `SubscriptionResource.UpdateAdvisorRecommendation` / `UpdateAdvisorRecommendationAsync` for subscription-scoped recommendations, or `AdvisorServiceGroupRecommendationResource.Update` / `UpdateAsync` for service group recommendations).
+- Replaced `AdvisorRecommendationData.SuppressionIds` (`IList<Guid>`) with `SuppressionId` (`string`), and removed `AdvisorRecommendationData.IsTracked` and `TrackedProperties` (along with `TrackedRecommendationProperties`, `RecommendationState`, and `RecommendationStateChangeReason`).
+- Replaced `AdvisorRecommendationPatch.AdvisorRecommendationPatchTrackedProperties` (dropping the settable tracked `Priority` property) with flattened `RecommendationStatus`, `RecommendationDismissReason`, and `PostponedUntilOn` properties.
+- Updated `AdvisorMetadataEntityCollection.GetAll` and `GetAllAsync` signatures by inserting an optional `string filter = null` parameter before `CancellationToken`.
+- Updated `ArmAdvisorModelFactory` methods to reflect the added, removed, and updated models.
 
 ## 1.0.0-beta.6 (2026-04-17)
 
