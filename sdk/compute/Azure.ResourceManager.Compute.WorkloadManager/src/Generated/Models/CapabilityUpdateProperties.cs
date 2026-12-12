@@ -7,11 +7,12 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.ResourceManager.Compute.WorkloadManager;
 
 namespace Azure.ResourceManager.Compute.WorkloadManager.Models
 {
     /// <summary> The updatable properties of the Capability. </summary>
-    internal partial class CapabilityUpdateProperties
+    public partial class CapabilityUpdateProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
@@ -19,18 +20,24 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
         /// <summary> Initializes a new instance of <see cref="CapabilityUpdateProperties"/>. </summary>
         public CapabilityUpdateProperties()
         {
+            Settings = new ChangeTrackingList<WorkloadCapabilitySetting>();
         }
 
         /// <summary> Initializes a new instance of <see cref="CapabilityUpdateProperties"/>. </summary>
         /// <param name="versionPolicy"> The version selection policy for the capability. </param>
+        /// <param name="settings"> Capability-specific configuration entries. AKS core capabilities require this collection to be empty or omitted. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CapabilityUpdateProperties(WorkloadCapabilityVersionPolicy? versionPolicy, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CapabilityUpdateProperties(WorkloadCapabilityVersionPolicy? versionPolicy, IList<WorkloadCapabilitySetting> settings, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             VersionPolicy = versionPolicy;
+            Settings = settings;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The version selection policy for the capability. </summary>
         public WorkloadCapabilityVersionPolicy? VersionPolicy { get; set; }
+
+        /// <summary> Capability-specific configuration entries. AKS core capabilities require this collection to be empty or omitted. </summary>
+        public IList<WorkloadCapabilitySetting> Settings { get; }
     }
 }

@@ -18,11 +18,24 @@ namespace Azure.ResourceManager.NetworkSecurity.Tests
         protected NetworkSecurityManagementTestBase(bool isAsync, RecordedTestMode mode)
         : base(isAsync, mode)
         {
+            SanitizeSignedOperationUrls();
         }
 
         protected NetworkSecurityManagementTestBase(bool isAsync)
             : base(isAsync)
         {
+            SanitizeSignedOperationUrls();
+        }
+
+        // ARM signs async-operation URLs with c (certificate), s (signature) and h (hash) query parameters.
+        private void SanitizeSignedOperationUrls()
+        {
+            foreach (string parameter in new[] { "c", "s", "h" })
+            {
+                SanitizedQueryParameters.Add(parameter);
+                SanitizedQueryParametersInHeaders.Add(("Azure-AsyncOperation", parameter));
+                SanitizedQueryParametersInHeaders.Add(("Location", parameter));
+            }
         }
 
         [SetUp]

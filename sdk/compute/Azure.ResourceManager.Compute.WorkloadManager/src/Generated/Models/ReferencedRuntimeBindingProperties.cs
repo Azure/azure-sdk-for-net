@@ -28,12 +28,15 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
         /// <summary> Initializes a new instance of <see cref="ReferencedRuntimeBindingProperties"/>. </summary>
         /// <param name="provisioningState"> The provisioning state of the runtime binding. </param>
         /// <param name="providerResourceId"> The provider resource created or referenced by the binding. </param>
+        /// <param name="state"> Runtime readiness, independent of the most recent write operation. </param>
+        /// <param name="ownership"> The ownership of the provider resource. </param>
+        /// <param name="message"> Actionable detail when the binding is not ready. </param>
         /// <param name="provisioningMode"> Indicates whether Workload Manager owns or references the runtime. </param>
         /// <param name="identityProfile"> The runtime identity configuration for a managed runtime. </param>
         /// <param name="networkProfile"> The runtime network configuration for a managed runtime. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="resourceId"> The existing customer-owned runtime resource. </param>
-        internal ReferencedRuntimeBindingProperties(WorkloadManagerProvisioningState? provisioningState, ResourceIdentifier providerResourceId, RuntimeBindingProvisioningMode provisioningMode, RuntimeIdentityProfile identityProfile, RuntimeNetworkProfile networkProfile, IDictionary<string, BinaryData> additionalBinaryDataProperties, ResourceIdentifier resourceId) : base(provisioningState, providerResourceId, provisioningMode, identityProfile, networkProfile, additionalBinaryDataProperties)
+        internal ReferencedRuntimeBindingProperties(WorkloadManagerProvisioningState? provisioningState, ResourceIdentifier providerResourceId, RuntimeState? state, RuntimeOwnership? ownership, string message, RuntimeBindingProvisioningMode provisioningMode, RuntimeIdentityProfile identityProfile, RuntimeNetworkProfile networkProfile, IDictionary<string, BinaryData> additionalBinaryDataProperties, ResourceIdentifier resourceId) : base(provisioningState, providerResourceId, state, ownership, message, provisioningMode, identityProfile, networkProfile, additionalBinaryDataProperties)
         {
             ResourceId = resourceId;
         }
