@@ -21,9 +21,9 @@ namespace Azure.AI.AgentServer.Invocations
     }
     public static partial class InvocationsBuilderExtensions
     {
-        public static Azure.AI.AgentServer.Core.AgentHostBuilder AddInvocations(this Azure.AI.AgentServer.Core.AgentHostBuilder builder, Azure.AI.AgentServer.Invocations.InvocationHandler handler, System.Action<Azure.AI.AgentServer.Invocations.InvocationsServerOptions>? configure = null) { throw null; }
-        public static Azure.AI.AgentServer.Core.AgentHostBuilder AddInvocations(this Azure.AI.AgentServer.Core.AgentHostBuilder builder, System.Func<System.IServiceProvider, Azure.AI.AgentServer.Invocations.InvocationHandler> factory, System.Action<Azure.AI.AgentServer.Invocations.InvocationsServerOptions>? configure = null) { throw null; }
-        public static Azure.AI.AgentServer.Core.AgentHostBuilder AddInvocations<THandler>(this Azure.AI.AgentServer.Core.AgentHostBuilder builder, System.Action<Azure.AI.AgentServer.Invocations.InvocationsServerOptions>? configure = null) where THandler : Azure.AI.AgentServer.Invocations.InvocationHandler { throw null; }
+        public static Azure.AI.AgentServer.Core.AgentHostBuilder AddInvocations(this Azure.AI.AgentServer.Core.AgentHostBuilder builder, Azure.AI.AgentServer.Invocations.InvocationHandler handler) { throw null; }
+        public static Azure.AI.AgentServer.Core.AgentHostBuilder AddInvocations(this Azure.AI.AgentServer.Core.AgentHostBuilder builder, System.Func<System.IServiceProvider, Azure.AI.AgentServer.Invocations.InvocationHandler> factory) { throw null; }
+        public static Azure.AI.AgentServer.Core.AgentHostBuilder AddInvocations<THandler>(this Azure.AI.AgentServer.Core.AgentHostBuilder builder) where THandler : Azure.AI.AgentServer.Invocations.InvocationHandler { throw null; }
     }
     public static partial class InvocationsServer
     {
@@ -34,13 +34,9 @@ namespace Azure.AI.AgentServer.Invocations
     {
         public static Microsoft.AspNetCore.Routing.RouteGroupBuilder MapInvocationsServer(this Microsoft.AspNetCore.Routing.IEndpointRouteBuilder endpoints, string? prefix = null) { throw null; }
     }
-    public partial class InvocationsServerOptions
-    {
-        public InvocationsServerOptions() { }
-    }
     public static partial class InvocationsServerServiceCollectionExtensions
     {
-        public static Microsoft.Extensions.DependencyInjection.IServiceCollection AddInvocationsServer(this Microsoft.Extensions.DependencyInjection.IServiceCollection services, System.Action<Azure.AI.AgentServer.Invocations.InvocationsServerOptions>? configure = null) { throw null; }
+        public static Microsoft.Extensions.DependencyInjection.IServiceCollection AddInvocationsServer(this Microsoft.Extensions.DependencyInjection.IServiceCollection services) { throw null; }
     }
     public abstract partial class InvocationWebSocketHandler : Azure.AI.AgentServer.Invocations.InvocationHandler
     {
@@ -93,8 +89,8 @@ namespace Azure.AI.AgentServer.Invocations.Voice
     [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAAS001")]
     public static partial class VoiceHostingExtensions
     {
-        public static Azure.AI.AgentServer.Core.AgentHostBuilder AddVoice<THandler>(this Azure.AI.AgentServer.Core.AgentHostBuilder builder, System.Action<Azure.AI.AgentServer.Invocations.InvocationsServerOptions>? configure = null) where THandler : Azure.AI.AgentServer.Invocations.Voice.VoiceHandler { throw null; }
-        public static Microsoft.Extensions.DependencyInjection.IServiceCollection AddVoice<THandler>(this Microsoft.Extensions.DependencyInjection.IServiceCollection services, System.Action<Azure.AI.AgentServer.Invocations.InvocationsServerOptions>? configure = null) where THandler : Azure.AI.AgentServer.Invocations.Voice.VoiceHandler { throw null; }
+        public static Azure.AI.AgentServer.Core.AgentHostBuilder AddVoice<THandler>(this Azure.AI.AgentServer.Core.AgentHostBuilder builder) where THandler : Azure.AI.AgentServer.Invocations.Voice.VoiceHandler { throw null; }
+        public static Microsoft.Extensions.DependencyInjection.IServiceCollection AddVoice<THandler>(this Microsoft.Extensions.DependencyInjection.IServiceCollection services) where THandler : Azure.AI.AgentServer.Invocations.Voice.VoiceHandler { throw null; }
     }
     [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAAS001")]
     public static partial class VoiceIds
@@ -164,8 +160,8 @@ namespace Azure.AI.AgentServer.Invocations.Voice
     [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAAS001")]
     public sealed partial class VoiceResponseCreatedMessage : Azure.AI.AgentServer.Invocations.Voice.VoiceOutboundMessage
     {
-        public VoiceResponseCreatedMessage(string responseId, System.Collections.Generic.IEnumerable<string>? inReplyTo = null, int? admissionTimeoutMs = default(int?), string? supersedeKey = null, string? id = null, System.DateTimeOffset? timestamp = default(System.DateTimeOffset?)) { }
-        public int? AdmissionTimeoutMs { get { throw null; } }
+        public VoiceResponseCreatedMessage(string responseId, System.Collections.Generic.IEnumerable<string>? inReplyTo = null, System.TimeSpan? admissionTimeout = default(System.TimeSpan?), string? supersedeKey = null, string? id = null, System.DateTimeOffset? timestamp = default(System.DateTimeOffset?)) { }
+        public System.TimeSpan? AdmissionTimeout { get { throw null; } }
         public System.Collections.Generic.IReadOnlyList<string>? InReplyTo { get { throw null; } }
         public string ResponseId { get { throw null; } }
         public string? SupersedeKey { get { throw null; } }
@@ -227,10 +223,10 @@ namespace Azure.AI.AgentServer.Invocations.Voice
     [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAAS001")]
     public sealed partial class VoiceResponseTimeouts
     {
-        public VoiceResponseTimeouts(int firstOutputMs, int idleMs, int maxDurationMs) { }
-        public int FirstOutputMs { get { throw null; } }
-        public int IdleMs { get { throw null; } }
-        public int MaxDurationMs { get { throw null; } }
+        public VoiceResponseTimeouts(System.TimeSpan firstOutputTimeout, System.TimeSpan idleTimeout, System.TimeSpan maxDuration) { }
+        public System.TimeSpan FirstOutputTimeout { get { throw null; } }
+        public System.TimeSpan IdleTimeout { get { throw null; } }
+        public System.TimeSpan MaxDuration { get { throw null; } }
     }
     [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAAS001")]
     public static partial class VoiceServer
@@ -260,20 +256,20 @@ namespace Azure.AI.AgentServer.Invocations.Voice
     [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAAS001")]
     public sealed partial class VoiceSessionRejectedMessage : Azure.AI.AgentServer.Invocations.Voice.VoiceOutboundMessage
     {
-        public VoiceSessionRejectedMessage(string code, bool retriable, string? message = null, string? id = null, System.DateTimeOffset? timestamp = default(System.DateTimeOffset?)) { }
+        public VoiceSessionRejectedMessage(string code, bool isRetriable, string? message = null, string? id = null, System.DateTimeOffset? timestamp = default(System.DateTimeOffset?)) { }
         public string Code { get { throw null; } }
+        public bool IsRetriable { get { throw null; } }
         public string? Message { get { throw null; } }
-        public bool Retriable { get { throw null; } }
     }
     [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAAS001")]
     public sealed partial class VoiceSessionStartEvent : Azure.AI.AgentServer.Invocations.Voice.VoiceInboundMessage
     {
-        public VoiceSessionStartEvent(string id, System.DateTimeOffset timestamp, string protocolVersion, bool reconnect, Azure.AI.AgentServer.Invocations.Voice.VoiceResponseTimeouts responseTimeouts, string? greeting, int? noInputTimeoutMs, System.BinaryData? caller) { }
+        public VoiceSessionStartEvent(string id, System.DateTimeOffset timestamp, string protocolVersion, bool isReconnect, Azure.AI.AgentServer.Invocations.Voice.VoiceResponseTimeouts responseTimeouts, string? greeting, System.TimeSpan? noInputTimeout, System.BinaryData? caller) { }
         public System.BinaryData? Caller { get { throw null; } }
         public string? Greeting { get { throw null; } }
-        public int? NoInputTimeoutMs { get { throw null; } }
+        public bool IsReconnect { get { throw null; } }
+        public System.TimeSpan? NoInputTimeout { get { throw null; } }
         public string ProtocolVersion { get { throw null; } }
-        public bool Reconnect { get { throw null; } }
         public Azure.AI.AgentServer.Invocations.Voice.VoiceResponseTimeouts ResponseTimeouts { get { throw null; } }
     }
     [System.Diagnostics.CodeAnalysis.ExperimentalAttribute("AAAS001")]

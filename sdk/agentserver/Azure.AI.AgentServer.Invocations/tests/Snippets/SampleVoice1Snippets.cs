@@ -7,6 +7,8 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using NUnit.Framework;
 
+#pragma warning disable AAAS001 // The typed Voice relay is experimental.
+
 namespace Azure.AI.AgentServer.Invocations.Tests.Snippets
 {
     /// <summary>
@@ -52,7 +54,7 @@ namespace Azure.AI.AgentServer.Invocations.Tests.Snippets
                 if (!string.Equals(start.ProtocolVersion, "1.0", StringComparison.Ordinal))
                 {
                     return session.SendAsync(
-                        new VoiceSessionRejectedMessage("protocol_mismatch", retriable: false),
+                        new VoiceSessionRejectedMessage("protocol_mismatch", isRetriable: false),
                         cancellationToken);
                 }
 

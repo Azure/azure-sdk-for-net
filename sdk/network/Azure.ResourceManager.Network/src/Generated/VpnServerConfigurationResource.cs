@@ -420,7 +420,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new RadiusAuthServerAsync0CollectionResultOfT(
+            return new VpnServerConfigurations.GetRadiusSecretsAsyncCollectionResultOfT(
                 _vpnServerConfigurationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -458,7 +458,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new RadiusAuthServer0CollectionResultOfT(
+            return new VpnServerConfigurations.GetRadiusSecretsCollectionResultOfT(
                 _vpnServerConfigurationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

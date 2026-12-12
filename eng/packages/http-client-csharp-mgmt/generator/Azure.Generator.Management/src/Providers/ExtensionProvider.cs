@@ -134,7 +134,9 @@ namespace Azure.Generator.Management.Providers
 
             ParameterProvider DuplicateParameter(ParameterProvider original, int index)
             {
-                var name = original.Name;
+                var name = original.InputParameter?.IsExactName == true
+                    ? original.Name
+                    : ((VariableExpression)original).Declaration.RequestedName;
                 if (original.Location is ParameterLocation.Body or ParameterLocation.Path && original.InputParameter?.IsExactName != true)
                 {
                     name = SynthesizedParameterNameHelper.GetExistingParameterName(

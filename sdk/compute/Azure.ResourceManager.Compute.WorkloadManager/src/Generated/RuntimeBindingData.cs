@@ -14,15 +14,21 @@ using Azure.ResourceManager.Models;
 namespace Azure.ResourceManager.Compute.WorkloadManager
 {
     /// <summary> A runtime participant in a workload space. </summary>
-    public partial class RuntimeBindingData : TrackedResourceData
+    public partial class RuntimeBindingData : ResourceData
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="RuntimeBindingData"/>. </summary>
-        /// <param name="location"> The geo-location where the resource lives. </param>
-        public RuntimeBindingData(AzureLocation location) : base(location)
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="kind"> The runtime technology, fixed when the binding is created. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="properties"/> is null. </exception>
+        public RuntimeBindingData(RuntimeBindingProperties properties, RuntimeBindingKind kind)
         {
+            Argument.AssertNotNull(properties, nameof(properties));
+
+            Properties = properties;
+            Kind = kind;
         }
 
         /// <summary> Initializes a new instance of <see cref="RuntimeBindingData"/>. </summary>
@@ -30,12 +36,10 @@ namespace Azure.ResourceManager.Compute.WorkloadManager
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <param name="kind"> Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g. ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this value. </param>
+        /// <param name="kind"> The runtime technology, fixed when the binding is created. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal RuntimeBindingData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, RuntimeBindingProperties properties, RuntimeBindingKind? kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
+        internal RuntimeBindingData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, RuntimeBindingProperties properties, RuntimeBindingKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
         {
             Properties = properties;
             Kind = kind;
@@ -45,7 +49,7 @@ namespace Azure.ResourceManager.Compute.WorkloadManager
         /// <summary> The resource-specific properties for this resource. </summary>
         public RuntimeBindingProperties Properties { get; set; }
 
-        /// <summary> Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g. ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this value. </summary>
-        public RuntimeBindingKind? Kind { get; set; }
+        /// <summary> The runtime technology, fixed when the binding is created. </summary>
+        public RuntimeBindingKind Kind { get; set; }
     }
 }

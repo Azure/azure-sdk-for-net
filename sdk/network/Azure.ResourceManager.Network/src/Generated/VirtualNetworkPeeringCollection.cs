@@ -296,7 +296,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<VirtualNetworkPeeringData, VirtualNetworkPeeringResource>(new VirtualNetworkPeeringDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<VirtualNetworkPeeringData, VirtualNetworkPeeringResource>(new VirtualNetworkPeerings.GetAllAsyncCollectionResultOfT(
                 _virtualNetworkPeeringsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -330,7 +330,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<VirtualNetworkPeeringData, VirtualNetworkPeeringResource>(new VirtualNetworkPeeringDataCollectionResultOfT(
+            return new PageableWrapper<VirtualNetworkPeeringData, VirtualNetworkPeeringResource>(new VirtualNetworkPeerings.GetAllCollectionResultOfT(
                 _virtualNetworkPeeringsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

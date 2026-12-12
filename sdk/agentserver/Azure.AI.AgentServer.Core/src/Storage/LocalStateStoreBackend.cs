@@ -304,7 +304,13 @@ internal sealed class LocalStateStoreBackend
                         && value == pair.Value));
             }
 
-            query = order == ListRequestOrder.Asc
+            bool ascending = order == ListRequestOrder.Ascending;
+            if (!ascending && order != ListRequestOrder.Descending)
+            {
+                throw new NotSupportedException($"The local state store does not support the order '{order}'.");
+            }
+
+            query = ascending
                 ? query.OrderBy(item => item.CreatedAt).ThenBy(item => item.Id, StringComparer.Ordinal)
                 : query.OrderByDescending(item => item.CreatedAt).ThenByDescending(item => item.Id, StringComparer.Ordinal);
 

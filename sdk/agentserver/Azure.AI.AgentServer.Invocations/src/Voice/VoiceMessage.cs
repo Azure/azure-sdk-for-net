@@ -89,21 +89,21 @@ internal static class VoiceModelHelpers
 public sealed class VoiceResponseTimeouts
 {
     /// <summary>Initializes response deadlines.</summary>
-    public VoiceResponseTimeouts(int firstOutputMs, int idleMs, int maxDurationMs)
+    public VoiceResponseTimeouts(TimeSpan firstOutputTimeout, TimeSpan idleTimeout, TimeSpan maxDuration)
     {
-        FirstOutputMs = firstOutputMs;
-        IdleMs = idleMs;
-        MaxDurationMs = maxDurationMs;
+        FirstOutputTimeout = firstOutputTimeout;
+        IdleTimeout = idleTimeout;
+        MaxDuration = maxDuration;
     }
 
-    /// <summary>Gets the first-output deadline in milliseconds.</summary>
-    public int FirstOutputMs { get; }
+    /// <summary>Gets the maximum time until the first output.</summary>
+    public TimeSpan FirstOutputTimeout { get; }
 
-    /// <summary>Gets the idle-progress deadline in milliseconds.</summary>
-    public int IdleMs { get; }
+    /// <summary>Gets the maximum time between output progress messages.</summary>
+    public TimeSpan IdleTimeout { get; }
 
-    /// <summary>Gets the absolute response deadline in milliseconds.</summary>
-    public int MaxDurationMs { get; }
+    /// <summary>Gets the absolute maximum response duration.</summary>
+    public TimeSpan MaxDuration { get; }
 }
 
 /// <summary>The Bridge application-start event.</summary>
@@ -115,18 +115,18 @@ public sealed class VoiceSessionStartEvent : VoiceInboundMessage
         string id,
         DateTimeOffset timestamp,
         string protocolVersion,
-        bool reconnect,
+        bool isReconnect,
         VoiceResponseTimeouts responseTimeouts,
         string? greeting,
-        int? noInputTimeoutMs,
+        TimeSpan? noInputTimeout,
         BinaryData? caller)
         : base("session.start", id, timestamp)
     {
         ProtocolVersion = protocolVersion;
-        Reconnect = reconnect;
+        IsReconnect = isReconnect;
         ResponseTimeouts = responseTimeouts;
         Greeting = greeting;
-        NoInputTimeoutMs = noInputTimeoutMs;
+        NoInputTimeout = noInputTimeout;
         Caller = VoiceModelHelpers.CopyBinaryData(caller);
     }
 
@@ -134,7 +134,7 @@ public sealed class VoiceSessionStartEvent : VoiceInboundMessage
     public string ProtocolVersion { get; }
 
     /// <summary>Gets whether this connection reattaches an existing logical session.</summary>
-    public bool Reconnect { get; }
+    public bool IsReconnect { get; }
 
     /// <summary>Gets the effective response deadlines.</summary>
     public VoiceResponseTimeouts ResponseTimeouts { get; }
@@ -142,8 +142,8 @@ public sealed class VoiceSessionStartEvent : VoiceInboundMessage
     /// <summary>Gets the optional Bridge-owned greeting.</summary>
     public string? Greeting { get; }
 
-    /// <summary>Gets the optional no-input deadline.</summary>
-    public int? NoInputTimeoutMs { get; }
+    /// <summary>Gets the optional user-silence threshold.</summary>
+    public TimeSpan? NoInputTimeout { get; }
 
     /// <summary>Gets the optional open caller context as immutable JSON.</summary>
     public BinaryData? Caller { get; }

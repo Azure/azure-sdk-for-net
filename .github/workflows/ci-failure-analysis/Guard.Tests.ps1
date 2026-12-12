@@ -305,6 +305,7 @@ Describe 'CI failure analysis original behavior' -Tag 'Original' {
         @{ Id = 'G46'; Label = 'PR becomes draft'; Change = { param($f) $f.State.prs[0].draft = $true } }
         @{ Id = 'G47'; Label = 'CI starts another attempt'; Change = { param($f) $f.State.check.status = 'in_progress' } }
         @{ Id = 'G48'; Label = 'CI completes again'; Change = { param($f) $f.State.check.completed_at = '2026-09-10T19:00:00Z' } }
+        @{ Id = 'G64'; Label = 'CI reruns as a new check run'; Change = { param($f) $f.State.ciRuns.Add(@{ id = 124; name = 'net - pullrequest'; status = 'queued'; conclusion = $null; head_sha = 'a' * 40; completed_at = $null }) } }
     ) {
         $prepared = New-CiPrepared $Fixture
         & $Change $Fixture
@@ -433,5 +434,15 @@ Describe 'CI failure analysis original behavior' -Tag 'Original' {
         $Fixture.State.comments.Add((New-CiPostedComment $published))
         Complete-CiFailureAnalysis -Context $Fixture.Context -Prepared $prepared -JobResults $SuccessfulJobs
         $Fixture.State.claims[0].conclusion | Should -BeExactly 'success'
+    }
+
+    # Azure Pipelines reruns failed jobs as a new check run and leaves the failed one unchanged.
+    It '[G65] a no-op for a failure rerun as a new check run closes the analysis as skipped' {
+        $prepared = New-CiPrepared $Fixture
+        $Fixture.State.ciRuns.Add(@{ id = 124; name = 'net - pullrequest'; status = 'in_progress'; conclusion = $null; head_sha = 'a' * 40; completed_at = $null })
+        $output = @{ items = @(@{ type = 'noop'; message = 'The failure appears superseded by a rerun.' }) }
+        (Protect-CiAnalysisOutput -Context $Fixture.Context -Prepared $prepared -AgentOutput $output).disposition | Should -BeExactly 'skip'
+        Complete-CiFailureAnalysis -Context $Fixture.Context -Prepared $prepared -JobResults $SuccessfulJobs
+        $Fixture.State.claims[0].conclusion | Should -BeExactly 'skipped'
     }
 }

@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.Kusto
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<KustoPrivateLinkResourceData, KustoPrivateLinkResource>(new KustoPrivateLinkResourceDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<KustoPrivateLinkResourceData, KustoPrivateLinkResource>(new PrivateLinkResources.GetAllAsyncCollectionResultOfT(
                 _privateLinkResourcesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.Kusto
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<KustoPrivateLinkResourceData, KustoPrivateLinkResource>(new KustoPrivateLinkResourceDataCollectionResultOfT(
+            return new PageableWrapper<KustoPrivateLinkResourceData, KustoPrivateLinkResource>(new PrivateLinkResources.GetAllCollectionResultOfT(
                 _privateLinkResourcesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

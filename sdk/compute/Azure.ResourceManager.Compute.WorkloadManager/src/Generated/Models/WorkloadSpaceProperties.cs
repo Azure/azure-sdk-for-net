@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.Compute.WorkloadManager.Models
 {
     /// <summary> Properties of a workload space. </summary>
-    internal partial class WorkloadSpaceProperties
+    public partial class WorkloadSpaceProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
@@ -23,14 +23,24 @@ namespace Azure.ResourceManager.Compute.WorkloadManager.Models
 
         /// <summary> Initializes a new instance of <see cref="WorkloadSpaceProperties"/>. </summary>
         /// <param name="provisioningState"> The provisioning state of the workload space. </param>
+        /// <param name="state"> The readiness of the composed runtime environment. </param>
+        /// <param name="operationStatus"> Aggregate status across children and dependencies. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal WorkloadSpaceProperties(WorkloadManagerProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal WorkloadSpaceProperties(WorkloadManagerProvisioningState? provisioningState, WorkloadSpaceState? state, WorkloadSpaceAggregateOperationStatus operationStatus, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
+            State = state;
+            OperationStatus = operationStatus;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The provisioning state of the workload space. </summary>
         public WorkloadManagerProvisioningState? ProvisioningState { get; }
+
+        /// <summary> The readiness of the composed runtime environment. </summary>
+        public WorkloadSpaceState? State { get; }
+
+        /// <summary> Aggregate status across children and dependencies. </summary>
+        public WorkloadSpaceAggregateOperationStatus OperationStatus { get; }
     }
 }

@@ -282,7 +282,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<BackupShortTermRetentionPolicyData, BackupShortTermRetentionPolicyResource>(new BackupShortTermRetentionPolicyDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<BackupShortTermRetentionPolicyData, BackupShortTermRetentionPolicyResource>(new BackupShortTermRetentionPolicies.GetByDatabaseAsyncCollectionResultOfT(
                 _backupShortTermRetentionPoliciesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -317,7 +317,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<BackupShortTermRetentionPolicyData, BackupShortTermRetentionPolicyResource>(new BackupShortTermRetentionPolicyDataCollectionResultOfT(
+            return new PageableWrapper<BackupShortTermRetentionPolicyData, BackupShortTermRetentionPolicyResource>(new BackupShortTermRetentionPolicies.GetByDatabaseCollectionResultOfT(
                 _backupShortTermRetentionPoliciesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

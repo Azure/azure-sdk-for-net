@@ -282,7 +282,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SqlServerAzureADOnlyAuthenticationData, SqlServerAzureADOnlyAuthenticationResource>(new SqlServerAzureADOnlyAuthenticationDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SqlServerAzureADOnlyAuthenticationData, SqlServerAzureADOnlyAuthenticationResource>(new ServerAzureADOnlyAuthentications.GetByServerAsyncCollectionResultOfT(
                 _serverAzureADOnlyAuthenticationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -316,7 +316,7 @@ namespace Azure.ResourceManager.Sql
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SqlServerAzureADOnlyAuthenticationData, SqlServerAzureADOnlyAuthenticationResource>(new SqlServerAzureADOnlyAuthenticationDataCollectionResultOfT(
+            return new PageableWrapper<SqlServerAzureADOnlyAuthenticationData, SqlServerAzureADOnlyAuthenticationResource>(new ServerAzureADOnlyAuthentications.GetByServerCollectionResultOfT(
                 _serverAzureADOnlyAuthenticationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
