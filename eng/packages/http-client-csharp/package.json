@@ -86,7 +86,7 @@
     "@typespec/openapi": "1.19.0",
     "@typespec/rest": "0.89.0",
     "@typespec/spec-api": "0.1.0-alpha.17",
-    "@typespec/spector": "0.1.0-alpha.31",
+    "@typespec/spector": "0.1.0-alpha.32",
     "@typespec/sse": "0.89.0",
     "@typespec/streams": "0.89.0",
     "@typespec/tspd": "0.78.0",
