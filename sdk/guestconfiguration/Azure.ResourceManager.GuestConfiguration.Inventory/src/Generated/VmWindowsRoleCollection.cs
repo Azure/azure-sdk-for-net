@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<WindowsRoleData, VmWindowsRoleResource>(new WindowsRoleDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<WindowsRoleData, VmWindowsRoleResource>(new VmWindowsRoles.GetAllAsyncCollectionResultOfT(
                 _vmWindowsRolesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<WindowsRoleData, VmWindowsRoleResource>(new WindowsRoleDataCollectionResultOfT(
+            return new PageableWrapper<WindowsRoleData, VmWindowsRoleResource>(new VmWindowsRoles.GetAllCollectionResultOfT(
                 _vmWindowsRolesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

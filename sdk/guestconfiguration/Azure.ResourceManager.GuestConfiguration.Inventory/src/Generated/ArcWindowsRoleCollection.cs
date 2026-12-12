@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<WindowsRoleData, ArcWindowsRoleResource>(new WindowsRoleDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<WindowsRoleData, ArcWindowsRoleResource>(new ArcWindowsRoles.GetAllAsyncCollectionResultOfT(
                 _arcWindowsRolesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<WindowsRoleData, ArcWindowsRoleResource>(new WindowsRoleData0CollectionResultOfT(
+            return new PageableWrapper<WindowsRoleData, ArcWindowsRoleResource>(new ArcWindowsRoles.GetAllCollectionResultOfT(
                 _arcWindowsRolesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

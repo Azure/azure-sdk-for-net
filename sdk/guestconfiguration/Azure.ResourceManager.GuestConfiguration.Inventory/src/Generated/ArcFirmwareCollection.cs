@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<GuestConfigurationInventoryFirmwareData, ArcFirmwareResource>(new GuestConfigurationInventoryFirmwareDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<GuestConfigurationInventoryFirmwareData, ArcFirmwareResource>(new ArcFirmwares.GetAllAsyncCollectionResultOfT(
                 _arcFirmwaresRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.GuestConfiguration.Inventory
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<GuestConfigurationInventoryFirmwareData, ArcFirmwareResource>(new GuestConfigurationInventoryFirmwareData0CollectionResultOfT(
+            return new PageableWrapper<GuestConfigurationInventoryFirmwareData, ArcFirmwareResource>(new ArcFirmwares.GetAllCollectionResultOfT(
                 _arcFirmwaresRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
