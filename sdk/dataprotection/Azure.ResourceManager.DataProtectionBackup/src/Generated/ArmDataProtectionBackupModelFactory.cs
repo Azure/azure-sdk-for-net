@@ -1968,6 +1968,142 @@ namespace Azure.ResourceManager.DataProtectionBackup.Models
             return new DataProtectionUnlockDeleteResult(unlockDeleteExpiryTime, default);
         }
 
+        /// <summary> Cross-tenant vault mapping resource for cross-tenant restore. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> CrossTenantVaultMapping properties. </param>
+        /// <returns> A new <see cref="DataProtectionBackup.CrossTenantVaultMappingData"/> instance for mocking. </returns>
+        public static CrossTenantVaultMappingData CrossTenantVaultMappingData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CrossTenantVaultMappingProperties properties = default)
+        {
+            return new CrossTenantVaultMappingData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                properties,
+                default);
+        }
+
+        /// <summary> Cross-tenant vault mapping properties for cross-tenant restore. </summary>
+        /// <param name="sourceVaultId"> ARM resource ID of the source backup vault whose data can be restored across tenants. </param>
+        /// <param name="resourceGuardOperationRequests"> ResourceGuardOperationRequests on which the MUA (LAC) check will be performed. </param>
+        /// <param name="sourceTenantId"> Tenant ID of the source vault in the cross-tenant vault mapping. </param>
+        /// <param name="provisioningState"> Provisioning state of the cross-tenant vault mapping. </param>
+        /// <returns> A new <see cref="Models.CrossTenantVaultMappingProperties"/> instance for mocking. </returns>
+        public static CrossTenantVaultMappingProperties CrossTenantVaultMappingProperties(ResourceIdentifier sourceVaultId = default, IEnumerable<string> resourceGuardOperationRequests = default, string sourceTenantId = default, DataProtectionBackupProvisioningState? provisioningState = default)
+        {
+            resourceGuardOperationRequests ??= new ChangeTrackingList<string>();
+
+            return new CrossTenantVaultMappingProperties(sourceVaultId, (resourceGuardOperationRequests ?? new ChangeTrackingList<string>()).ToList(), sourceTenantId, provisioningState, default);
+        }
+
+        /// <param name="resourceGuardOperationRequests"> ResourceGuardOperationRequests on which the MUA (LAC) check will be performed for the remove. </param>
+        /// <returns> A new <see cref="Models.CrossTenantVaultMappingRemoveContent"/> instance for mocking. </returns>
+        public static CrossTenantVaultMappingRemoveContent CrossTenantVaultMappingRemoveContent(IEnumerable<string> resourceGuardOperationRequests = default)
+        {
+            return new CrossTenantVaultMappingRemoveContent(resourceGuardOperationRequests is null ? default : new CrossTenantVaultMappingRemoveRequestProperties((resourceGuardOperationRequests ?? new ChangeTrackingList<string>()).ToList(), default), default);
+        }
+
+        /// <summary> Response for the cross-tenant vault mapping status check, from the source vault side. </summary>
+        /// <param name="mappingName"> Name of the cross-tenant vault mapping, if the source vault is mapped. </param>
+        /// <param name="mappingState"> Current state of the cross-tenant vault mapping. </param>
+        /// <returns> A new <see cref="Models.CrossTenantVaultMappingStatusResult"/> instance for mocking. </returns>
+        public static CrossTenantVaultMappingStatusResult CrossTenantVaultMappingStatusResult(string mappingName = default, VaultMappingState? mappingState = default)
+        {
+            return new CrossTenantVaultMappingStatusResult(mappingName, mappingState, default);
+        }
+
+        /// <summary> Backup instance resource accessed through a cross-tenant vault mapping. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="tags"> Proxy Resource tags. </param>
+        /// <returns> A new <see cref="DataProtectionBackup.CrossTenantBackupInstanceData"/> instance for mocking. </returns>
+        public static CrossTenantBackupInstanceData CrossTenantBackupInstanceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CrossTenantBackupInstance properties = default, IDictionary<string, string> tags = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new CrossTenantBackupInstanceData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                properties,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                default);
+        }
+
+        /// <summary> Properties of a backup instance accessed through a cross-tenant vault mapping. </summary>
+        /// <param name="friendlyName"> Gets or sets the Backup Instance friendly name. </param>
+        /// <param name="dataSourceInfo"> Gets or sets the data source information. </param>
+        /// <param name="dataSourceSetInfo"> Gets or sets the data source set information. </param>
+        /// <param name="policyInfo"> Gets or sets the policy information. </param>
+        /// <param name="resourceGuardOperationRequests"> ResourceGuardOperationRequests on which LAC check will be performed. </param>
+        /// <param name="protectionStatus"> Specifies the protection status of the resource. </param>
+        /// <param name="currentProtectionState"> Specifies the current protection state of the resource. </param>
+        /// <param name="resourceProtectionErrorDetails"> Specifies the protection error of the resource. </param>
+        /// <param name="provisioningState"> Specifies the provisioning state of the resource i.e. provisioning/updating/Succeeded/Failed. </param>
+        /// <param name="validationType"> Specifies the type of validation. In case of DeepValidation, all validations from /validateForBackup API will run again. </param>
+        /// <param name="identityDetails">
+        /// Contains information of the Identity Details for the BI.
+        /// If it is null, default will be considered as System Assigned.
+        /// </param>
+        /// <param name="objectType"></param>
+        /// <param name="dataSourceAuthCredentials"> Credentials to use to authenticate with data source provider. </param>
+        /// <returns> A new <see cref="Models.CrossTenantBackupInstance"/> instance for mocking. </returns>
+        public static CrossTenantBackupInstance CrossTenantBackupInstance(string friendlyName = default, DataSourceInfo dataSourceInfo = default, DataSourceSetInfo dataSourceSetInfo = default, BackupInstancePolicyInfo policyInfo = default, IEnumerable<string> resourceGuardOperationRequests = default, BackupInstanceProtectionStatusDetails protectionStatus = default, CurrentProtectionState? currentProtectionState = default, DataProtectionBackupUserFacingError resourceProtectionErrorDetails = default, string provisioningState = default, BackupValidationType? validationType = default, DataProtectionIdentityDetails identityDetails = default, string objectType = default, CrossTenantAuthCredentials dataSourceAuthCredentials = default)
+        {
+            resourceGuardOperationRequests ??= new ChangeTrackingList<string>();
+
+            return new CrossTenantBackupInstance(
+                friendlyName,
+                dataSourceInfo,
+                dataSourceSetInfo,
+                policyInfo,
+                (resourceGuardOperationRequests ?? new ChangeTrackingList<string>()).ToList(),
+                protectionStatus,
+                currentProtectionState,
+                resourceProtectionErrorDetails,
+                provisioningState,
+                validationType,
+                identityDetails,
+                objectType,
+                dataSourceAuthCredentials,
+                default);
+        }
+
+        /// <summary>
+        /// Base class for authentication credentials associated with a cross-tenant backup instance.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.CrossTenantSecretStoreBasedAuthCredentials"/>.
+        /// </summary>
+        /// <param name="objectType"> Type of the specific object - used for deserializing. </param>
+        /// <returns> A new <see cref="Models.CrossTenantAuthCredentials"/> instance for mocking. </returns>
+        public static CrossTenantAuthCredentials CrossTenantAuthCredentials(string objectType = default)
+        {
+            return new UnknownCrossTenantAuthCredentials(objectType, default);
+        }
+
+        /// <summary> Secret store based authentication credentials for a cross-tenant backup instance. </summary>
+        /// <param name="secretStoreResource"> Secret store resource details. </param>
+        /// <returns> A new <see cref="Models.CrossTenantSecretStoreBasedAuthCredentials"/> instance for mocking. </returns>
+        public static CrossTenantSecretStoreBasedAuthCredentials CrossTenantSecretStoreBasedAuthCredentials(CrossTenantSecretStore secretStoreResource = default)
+        {
+            return new CrossTenantSecretStoreBasedAuthCredentials("SecretStoreBasedAuthCredentials", default, secretStoreResource);
+        }
+
+        /// <summary> Secret store resource details for a cross-tenant backup instance. </summary>
+        /// <param name="uri"> Uri to get to the resource. </param>
+        /// <param name="secretStoreType"> Gets or sets the type of secret store. </param>
+        /// <returns> A new <see cref="Models.CrossTenantSecretStore"/> instance for mocking. </returns>
+        public static CrossTenantSecretStore CrossTenantSecretStore(Uri uri = default, SecretStoreType secretStoreType = default)
+        {
+            return new CrossTenantSecretStore(uri, secretStoreType, default);
+        }
+
         /// <summary> CheckNameAvailability Request. </summary>
         /// <param name="name"> Resource name for which availability needs to be checked. </param>
         /// <param name="resourceType"> Describes the Resource type: Microsoft.DataProtection/BackupVaults. </param>

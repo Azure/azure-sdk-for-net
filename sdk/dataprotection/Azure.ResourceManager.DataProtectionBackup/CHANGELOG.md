@@ -4,6 +4,8 @@
 
 ### Features Added
 
+- Added cross-tenant vault mapping and restore operations for API version `2026-08-31-preview`.
+
 ### Breaking Changes
 
 ### Bugs Fixed
