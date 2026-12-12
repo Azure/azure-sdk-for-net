@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Microsoft Azure Resource Manager client SDK for Azure AI Gateway (resource provider Microsoft.ApiManagement).</Description>
+    <Version>1.0.0-beta.1</Version>
+    <TypespecAdditionalOptions>api-version=2026-09-01-preview</TypespecAdditionalOptions>
+    <PackageTags>azure;management;arm;resource manager;aigateway</PackageTags>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="$(AzureCoreSharedSources)ExperimentalAttribute.cs" LinkBase="Shared/Core" />
+  </ItemGroup>
+</Project>
