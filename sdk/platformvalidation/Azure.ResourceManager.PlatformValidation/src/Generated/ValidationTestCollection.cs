@@ -179,7 +179,7 @@ namespace Azure.ResourceManager.PlatformValidation
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ValidationTestData, ValidationTestResource>(new ValidationTestDataAsyncCollectionResultOfT(_validationTestsRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "ValidationTestCollection.GetAll"), data => new ValidationTestResource(Client, data));
+            return new AsyncPageableWrapper<ValidationTestData, ValidationTestResource>(new ValidationTests.GetBySubscriptionAsyncCollectionResultOfT(_validationTestsRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "ValidationTestCollection.GetAll"), data => new ValidationTestResource(Client, data));
         }
 
         /// <summary>
@@ -208,7 +208,7 @@ namespace Azure.ResourceManager.PlatformValidation
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ValidationTestData, ValidationTestResource>(new ValidationTestDataCollectionResultOfT(_validationTestsRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "ValidationTestCollection.GetAll"), data => new ValidationTestResource(Client, data));
+            return new PageableWrapper<ValidationTestData, ValidationTestResource>(new ValidationTests.GetBySubscriptionCollectionResultOfT(_validationTestsRestClient, Guid.Parse(Id.SubscriptionId), filter, context, "ValidationTestCollection.GetAll"), data => new ValidationTestResource(Client, data));
         }
 
         /// <summary>

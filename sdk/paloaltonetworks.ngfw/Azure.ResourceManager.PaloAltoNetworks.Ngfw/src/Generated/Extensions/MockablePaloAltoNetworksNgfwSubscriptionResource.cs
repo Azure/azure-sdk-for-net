@@ -148,7 +148,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PaloAltoNetworksFirewallData, PaloAltoNetworksFirewallResource>(new PaloAltoNetworksFirewallDataAsync0CollectionResultOfT(FirewallsRestClient, Id.SubscriptionId, context, "MockablePaloAltoNetworksNgfwSubscriptionResource.GetPaloAltoNetworksFirewalls"), data => new PaloAltoNetworksFirewallResource(Client, data));
+            return new AsyncPageableWrapper<PaloAltoNetworksFirewallData, PaloAltoNetworksFirewallResource>(new Firewalls.GetBySubscriptionAsyncCollectionResultOfT(FirewallsRestClient, Id.SubscriptionId, context, "MockablePaloAltoNetworksNgfwSubscriptionResource.GetPaloAltoNetworksFirewalls"), data => new PaloAltoNetworksFirewallResource(Client, data));
         }
 
         /// <summary>
@@ -176,7 +176,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PaloAltoNetworksFirewallData, PaloAltoNetworksFirewallResource>(new PaloAltoNetworksFirewallData0CollectionResultOfT(FirewallsRestClient, Id.SubscriptionId, context, "MockablePaloAltoNetworksNgfwSubscriptionResource.GetPaloAltoNetworksFirewalls"), data => new PaloAltoNetworksFirewallResource(Client, data));
+            return new PageableWrapper<PaloAltoNetworksFirewallData, PaloAltoNetworksFirewallResource>(new Firewalls.GetBySubscriptionCollectionResultOfT(FirewallsRestClient, Id.SubscriptionId, context, "MockablePaloAltoNetworksNgfwSubscriptionResource.GetPaloAltoNetworksFirewalls"), data => new PaloAltoNetworksFirewallResource(Client, data));
         }
 
         /// <summary>
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<LocalRulestackData, LocalRulestackResource>(new LocalRulestackDataAsync0CollectionResultOfT(LocalRulestacksRestClient, Id.SubscriptionId, context, "MockablePaloAltoNetworksNgfwSubscriptionResource.GetLocalRulestacks"), data => new LocalRulestackResource(Client, data));
+            return new AsyncPageableWrapper<LocalRulestackData, LocalRulestackResource>(new LocalRulestacks.GetBySubscriptionAsyncCollectionResultOfT(LocalRulestacksRestClient, Id.SubscriptionId, context, "MockablePaloAltoNetworksNgfwSubscriptionResource.GetLocalRulestacks"), data => new LocalRulestackResource(Client, data));
         }
 
         /// <summary>
@@ -232,7 +232,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<LocalRulestackData, LocalRulestackResource>(new LocalRulestackData0CollectionResultOfT(LocalRulestacksRestClient, Id.SubscriptionId, context, "MockablePaloAltoNetworksNgfwSubscriptionResource.GetLocalRulestacks"), data => new LocalRulestackResource(Client, data));
+            return new PageableWrapper<LocalRulestackData, LocalRulestackResource>(new LocalRulestacks.GetBySubscriptionCollectionResultOfT(LocalRulestacksRestClient, Id.SubscriptionId, context, "MockablePaloAltoNetworksNgfwSubscriptionResource.GetLocalRulestacks"), data => new LocalRulestackResource(Client, data));
         }
 
         /// <summary>

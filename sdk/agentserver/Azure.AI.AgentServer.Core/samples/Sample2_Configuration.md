@@ -5,7 +5,7 @@ This sample shows how to customize the `AgentHostBuilder` with health checks, tr
 ## Prerequisites
 
 ```dotnetcli
-dotnet add package Azure.AI.AgentServer.Core --prerelease
+dotnet add package Azure.AI.AgentServer.Core
 ```
 
 ## Configure tracing and shutdown

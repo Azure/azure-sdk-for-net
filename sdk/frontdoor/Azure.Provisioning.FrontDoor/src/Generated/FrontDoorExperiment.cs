@@ -21,12 +21,12 @@ namespace Azure.Provisioning.FrontDoor
         private BicepValue<AzureLocation> _location;
         private BicepDictionary<string> _tags;
         private ExperimentProperties _properties;
-        private ResourceReference<FrontDoorNetworkExperimentProfile> _parent;
+        private ProvisioningResourceReference<FrontDoorNetworkExperimentProfile> _parent;
 
         /// <summary> Creates a new FrontDoorExperiment. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
         /// <param name="resourceVersion"> The resource API version. </param>
-        public FrontDoorExperiment(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Network/NetworkExperimentProfiles/Experiments", resourceVersion ?? "2025-11-01")
+        public FrontDoorExperiment(string bicepIdentifier, string resourceVersion = null) : base(bicepIdentifier, "Microsoft.Network/NetworkExperimentProfiles/Experiments", resourceVersion ?? "2026-04-01")
         {
         }
 
@@ -231,7 +231,7 @@ namespace Azure.Provisioning.FrontDoor
             _location = DefineProperty<AzureLocation>(nameof(Location), new string[] { "location" });
             _tags = DefineDictionaryProperty<string>(nameof(Tags), new string[] { "tags" });
             _properties = DefineModelProperty<ExperimentProperties>(nameof(Properties), new string[] { "properties" });
-            _parent = DefineResource<FrontDoorNetworkExperimentProfile>(nameof(Parent), new string[] { "parent" });
+            _parent = new ProvisioningResourceReference<FrontDoorNetworkExperimentProfile>(DefineProperty<string>(nameof(Parent), new string[] { "parent" }));
             DefineAdditionalProperties();
         }
 
@@ -256,6 +256,8 @@ namespace Azure.Provisioning.FrontDoor
         /// <summary></summary>
         public static partial class ResourceVersions
         {
+            /// <summary> API version "2026-04-01". </summary>
+            public static readonly string V2026_04_01 = "2026-04-01";
             /// <summary> API version "2025-11-01". </summary>
             public static readonly string V2025_11_01 = "2025-11-01";
             /// <summary> API version "2025-10-01". </summary>

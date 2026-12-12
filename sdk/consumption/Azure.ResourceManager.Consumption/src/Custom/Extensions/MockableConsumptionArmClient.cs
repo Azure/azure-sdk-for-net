@@ -90,7 +90,7 @@ namespace Azure.ResourceManager.Consumption.Mocking
         /// <summary>
         /// Back-compat overload: shipped v1.1.0 had no <c>filter</c> parameter on
         /// <c>GetConsumptionReservationRecommendationDetails</c>. The current generated method adds
-        /// an optional <c>filter</c> argument, which is a different metadata signature than the
+        /// optional <c>filter</c> and <c>managementGroupId</c> arguments, which give a different metadata signature than the
         /// shipped 7-parameter version, so ApiCompat reports the old overload as missing. Forward
         /// to the new method with <c>filter=null</c>. Hidden from IntelliSense to avoid resolution
         /// ambiguity with the new overload.
@@ -104,7 +104,7 @@ namespace Azure.ResourceManager.Consumption.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public virtual Response<ConsumptionReservationRecommendationDetails> GetConsumptionReservationRecommendationDetails(ResourceIdentifier scope, ConsumptionReservationRecommendationScope reservationScope, string region, ConsumptionReservationRecommendationTerm term, ConsumptionReservationRecommendationLookBackPeriod lookBackPeriod, string product, CancellationToken cancellationToken = default)
-            => GetConsumptionReservationRecommendationDetails(scope, reservationScope, region, term, lookBackPeriod, product, filter: null, cancellationToken);
+            => GetConsumptionReservationRecommendationDetails(scope, reservationScope, region, term, lookBackPeriod, product, filter: null, cancellationToken: cancellationToken);
 
         /// <summary>
         /// Back-compat overload mirroring the synchronous variant; see
@@ -120,7 +120,7 @@ namespace Azure.ResourceManager.Consumption.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public virtual Task<Response<ConsumptionReservationRecommendationDetails>> GetConsumptionReservationRecommendationDetailsAsync(ResourceIdentifier scope, ConsumptionReservationRecommendationScope reservationScope, string region, ConsumptionReservationRecommendationTerm term, ConsumptionReservationRecommendationLookBackPeriod lookBackPeriod, string product, CancellationToken cancellationToken = default)
-            => GetConsumptionReservationRecommendationDetailsAsync(scope, reservationScope, region, term, lookBackPeriod, product, filter: null, cancellationToken);
+            => GetConsumptionReservationRecommendationDetailsAsync(scope, reservationScope, region, term, lookBackPeriod, product, filter: null, cancellationToken: cancellationToken);
 
         /// <summary> Obsolete. Use the <c>GetAllAsync(scope, startDate, endDate, filter, apply)</c> wrapper on <c>ChargesListResult</c> instead. </summary>
         /// <param name="scope"> The target scope. </param>

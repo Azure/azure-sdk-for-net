@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.OracleDatabase
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<GoldenGateDeploymentData, GoldenGateDeploymentResource>(new GoldenGateDeploymentDataAsync0CollectionResultOfT(_goldenGateDeploymentsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "GoldenGateDeploymentCollection.GetAll"), data => new GoldenGateDeploymentResource(Client, data));
+            return new AsyncPageableWrapper<GoldenGateDeploymentData, GoldenGateDeploymentResource>(new GoldenGateDeployments.GetByResourceGroupAsyncCollectionResultOfT(_goldenGateDeploymentsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "GoldenGateDeploymentCollection.GetAll"), data => new GoldenGateDeploymentResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.OracleDatabase
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<GoldenGateDeploymentData, GoldenGateDeploymentResource>(new GoldenGateDeploymentData0CollectionResultOfT(_goldenGateDeploymentsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "GoldenGateDeploymentCollection.GetAll"), data => new GoldenGateDeploymentResource(Client, data));
+            return new PageableWrapper<GoldenGateDeploymentData, GoldenGateDeploymentResource>(new GoldenGateDeployments.GetByResourceGroupCollectionResultOfT(_goldenGateDeploymentsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "GoldenGateDeploymentCollection.GetAll"), data => new GoldenGateDeploymentResource(Client, data));
         }
 
         /// <summary>
