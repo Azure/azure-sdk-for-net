@@ -298,7 +298,7 @@ namespace Azure.ResourceManager.ServiceLinker
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<LinkerDryrunData, ConnectorDryrunResource>(new LinkerDryrunDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<LinkerDryrunData, ConnectorDryrunResource>(new ConnectorDryruns.ListDryrunAsyncCollectionResultOfT(
                 _connectorDryrunsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -332,7 +332,7 @@ namespace Azure.ResourceManager.ServiceLinker
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<LinkerDryrunData, ConnectorDryrunResource>(new LinkerDryrunDataCollectionResultOfT(
+            return new PageableWrapper<LinkerDryrunData, ConnectorDryrunResource>(new ConnectorDryruns.ListDryrunCollectionResultOfT(
                 _connectorDryrunsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

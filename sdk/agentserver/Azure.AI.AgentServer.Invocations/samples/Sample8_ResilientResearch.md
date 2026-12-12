@@ -24,7 +24,7 @@ already started, Core waits for the producer to wind down before closing its str
 ## Prerequisites
 
 ```dotnetcli
-dotnet add package Azure.AI.AgentServer.Invocations --prerelease
+dotnet add package Azure.AI.AgentServer.Invocations
 dotnet add package OpenAI
 ```
 
@@ -71,6 +71,12 @@ The producer streams a real model per sub-call into the stream keyed by the per-
 invocation id, checkpoints progress for crash recovery, cooperatively winds down on steering,
 and emits a terminal `done` (or `run_failed`) event. It is the documented, compiled snippet
 used by both the CI and live tests:
+
+`FoundryStateStore` is experimental and may change or be removed. Its `AAAS004` diagnostic is a compile-time error unless suppressed:
+
+```C#
+#pragma warning disable AAAS004
+```
 
 ```C# Snippet:ResilientResearch_ProducerTask
 /// <summary>
@@ -262,7 +268,7 @@ public static async Task<ResearchResult> RunResearchAsync(
                 try
                 {
                     await foreach (StreamingResponseUpdate update in
-                        model.CreateResponseStreamingAsync(options, ct))
+                        await model.CreateResponseStreamingAsync(options, ct))
                     {
                         if (update is StreamingResponseOutputTextDeltaUpdate delta
                             && !string.IsNullOrEmpty(delta.Delta))

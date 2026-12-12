@@ -6,6 +6,8 @@ using System.Text.Json;
 using Azure.AI.AgentServer.Invocations.Voice;
 using NUnit.Framework;
 
+#pragma warning disable AAAS001 // The typed Voice relay is experimental.
+
 namespace Azure.AI.AgentServer.Invocations.Tests.Voice;
 
 public class VoiceCodecTests
@@ -130,7 +132,7 @@ public class VoiceCodecTests
     private static IEnumerable<VoiceOutboundMessage> OutboundMessages()
     {
         yield return new VoiceSessionReadyMessage("m_1", Timestamp);
-        yield return new VoiceSessionRejectedMessage("startup_failed", retriable: false, id: "m_1", timestamp: Timestamp);
+        yield return new VoiceSessionRejectedMessage("startup_failed", isRetriable: false, id: "m_1", timestamp: Timestamp);
         yield return new VoiceResponseCreatedMessage("r_1", new[] { "in_1" }, id: "m_1", timestamp: Timestamp);
         yield return new VoiceResponseNoneMessage(new[] { "in_1" }, id: "m_1", timestamp: Timestamp);
         yield return new VoiceResponseOutputTextDeltaMessage("r_1", "it_1", "hel", id: "m_1", timestamp: Timestamp);
@@ -352,12 +354,40 @@ public class VoiceCodecTests
     }
 
     [Test]
+    public void SessionStartMillisecondFieldsDecodeAsTimeSpans()
+    {
+        var start = (VoiceSessionStartEvent)VoiceProtocolCodec.Decode(Encoding.UTF8.GetBytes(
+            """{"type":"session.start","id":"m_1","ts":"2026-08-13T00:00:00.000Z","protocol_version":"1.0","reconnect":true,"response_timeouts":{"first_output_ms":1500,"idle_ms":2000,"max_duration_ms":60000},"no_input_timeout_ms":7000}"""))!;
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(start.IsReconnect, Is.True);
+            Assert.That(start.ResponseTimeouts.FirstOutputTimeout, Is.EqualTo(TimeSpan.FromMilliseconds(1500)));
+            Assert.That(start.ResponseTimeouts.IdleTimeout, Is.EqualTo(TimeSpan.FromSeconds(2)));
+            Assert.That(start.ResponseTimeouts.MaxDuration, Is.EqualTo(TimeSpan.FromMinutes(1)));
+            Assert.That(start.NoInputTimeout, Is.EqualTo(TimeSpan.FromSeconds(7)));
+        });
+    }
+
+    [Test]
+    public void ProactiveAdmissionTimeoutEncodesWholeMilliseconds()
+    {
+        using var json = JsonDocument.Parse(VoiceProtocolCodec.Encode(
+            new VoiceResponseCreatedMessage("r_1", admissionTimeout: TimeSpan.FromSeconds(2.5))));
+
+        Assert.That(json.RootElement.GetProperty("admission_timeout_ms").GetInt64(), Is.EqualTo(2500));
+        Assert.That(
+            () => VoiceProtocolCodec.Encode(new VoiceResponseCreatedMessage("r_1", admissionTimeout: TimeSpan.FromTicks(5000))),
+            Throws.TypeOf<ArgumentOutOfRangeException>());
+    }
+
+    [Test]
     public void ProactiveAdmissionTimeoutEnforcesProtocolMaximum()
     {
         Assert.DoesNotThrow(() => VoiceProtocolCodec.Encode(
-            new VoiceResponseCreatedMessage("r_1", admissionTimeoutMs: 60000)));
+            new VoiceResponseCreatedMessage("r_1", admissionTimeout: TimeSpan.FromMilliseconds(60000))));
         Assert.That(
-            () => VoiceProtocolCodec.Encode(new VoiceResponseCreatedMessage("r_1", admissionTimeoutMs: 60001)),
+            () => VoiceProtocolCodec.Encode(new VoiceResponseCreatedMessage("r_1", admissionTimeout: TimeSpan.FromMilliseconds(60001))),
             Throws.TypeOf<ArgumentOutOfRangeException>());
     }
 
@@ -368,7 +398,7 @@ public class VoiceCodecTests
             () => VoiceProtocolCodec.Encode(new VoiceResponseCreatedMessage(
                 "r_1",
                 new[] { "in_1" },
-                admissionTimeoutMs: 1)),
+                admissionTimeout: TimeSpan.FromMilliseconds(1))),
             Throws.TypeOf<ArgumentException>());
         Assert.That(
             () => VoiceProtocolCodec.Encode(new VoiceErrorMessage(

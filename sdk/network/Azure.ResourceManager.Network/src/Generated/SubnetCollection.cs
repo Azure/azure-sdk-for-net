@@ -295,7 +295,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SubnetData, SubnetResource>(new SubnetDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SubnetData, SubnetResource>(new Subnets.GetAllAsyncCollectionResultOfT(
                 _subnetsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -329,7 +329,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SubnetData, SubnetResource>(new SubnetDataCollectionResultOfT(
+            return new PageableWrapper<SubnetData, SubnetResource>(new Subnets.GetAllCollectionResultOfT(
                 _subnetsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

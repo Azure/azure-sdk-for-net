@@ -435,7 +435,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new NetworkInterfaceDataAsync1CollectionResultOfT(
+            return new LoadBalancerNetworkInterfaces.GetNetworkInterfacesAsyncCollectionResultOfT(
                 _loadBalancerNetworkInterfacesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -473,7 +473,7 @@ namespace Azure.ResourceManager.Network
             {
                 CancellationToken = cancellationToken
             };
-            return new NetworkInterfaceData1CollectionResultOfT(
+            return new LoadBalancerNetworkInterfaces.GetNetworkInterfacesCollectionResultOfT(
                 _loadBalancerNetworkInterfacesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -10,7 +10,7 @@ For more information, see the [agentic retrieval documentation](https://learn.mi
 
 ## Required Namespaces
 
-```C# Snippet:Azure_Search_Tests_Samples_FileKnowledgeSource_Namespaces
+```C# Snippet:Azure_Search_Tests_Samples_Sample17_FileKS_Namespaces
 using Azure.Identity;
 using Azure.Core;
 using Azure.Search.Documents.Indexes;
@@ -23,7 +23,7 @@ using Azure.Search.Documents.KnowledgeBases.Models;
 
 Create a File knowledge source with ingestion parameters specifying the content extraction mode and an Azure OpenAI embedding model.
 
-```C# Snippet:Azure_Search_Tests_Samples_FileKnowledgeSource_Create
+```C# Snippet:Azure_Search_Tests_Samples_Sample17_FileKS_Create
 Uri endpoint = new Uri(Environment.GetEnvironmentVariable("SEARCH_ENDPOINT"));
 TokenCredential credential = new DefaultAzureCredential();
 
@@ -69,7 +69,7 @@ Console.WriteLine($"Remaining File capacity: {sourceStatus.FileCapacity?.Remaini
 
 Upload documents directly to the File knowledge source, list uploaded files, and delete them when no longer needed.
 
-```C# Snippet:Azure_Search_Tests_Samples_FileKnowledgeSource_UploadFiles
+```C# Snippet:Azure_Search_Tests_Samples_Sample17_FileKS_UploadFiles
                 // Upload a file with a relative path and custom metadata.
                 string filePath = "path/to/azure-search-overview.txt";
                 string fileName = Path.GetFileName(filePath);
@@ -141,7 +141,7 @@ Upload documents directly to the File knowledge source, list uploaded files, and
 
 Retrieve a specific File knowledge source and list all knowledge sources on the service.
 
-```C# Snippet:Azure_Search_Tests_Samples_FileKnowledgeSource_GetAndList
+```C# Snippet:Azure_Search_Tests_Samples_Sample17_FileKS_GetAndList
 // Get the file knowledge source back
 KnowledgeSource retrievedSource = await indexClient.GetKnowledgeSourceAsync(knowledgeSourceName);
 Console.WriteLine($"Retrieved: '{retrievedSource.Name}'");
@@ -163,7 +163,7 @@ await foreach (KnowledgeSource source in indexClient.GetKnowledgeSourcesAsync())
 
 Create a knowledge base that uses the File knowledge source with extractive data output mode.
 
-```C# Snippet:Azure_Search_Tests_Samples_FileKnowledgeSource_AttachToKB
+```C# Snippet:Azure_Search_Tests_Samples_Sample17_FileKS_AttachToKB
 // Create a knowledge base that uses the file source
 string knowledgeBaseName = "my-file-kb";
 KnowledgeBase knowledgeBase = new KnowledgeBase(
@@ -196,7 +196,7 @@ Console.WriteLine($"Created knowledge base '{createdBase.Name}' with file source
 
 Retrieve content from the knowledge base backed by the File source.
 
-```C# Snippet:Azure_Search_Tests_Samples_FileKnowledgeSource_Retrieve
+```C# Snippet:Azure_Search_Tests_Samples_Sample17_FileKS_Retrieve
 // Retrieve from the knowledge base to verify the file source is wired up
 KnowledgeBaseRetrievalClient retrievalClient = new KnowledgeBaseRetrievalClient(
     endpoint, knowledgeBaseName, credential);
@@ -236,7 +236,7 @@ foreach (KnowledgeBaseReference reference in retrievalResponse.References)
 
 Delete the uploaded file after retrieval and other file operations are complete. Deleting it also removes indexed content derived from that file.
 
-```C# Snippet:Azure_Search_Tests_Samples_FileKnowledgeSource_DeleteFile
+```C# Snippet:Azure_Search_Tests_Samples_Sample17_FileKS_DeleteFile
 // Delete the uploaded file after retrieval is complete.
 await indexClient.DeleteKnowledgeSourceFileAsync(knowledgeSourceName, uploadedFile.FileId);
 Console.WriteLine($"Deleted file '{uploadedFile.FileName}'");

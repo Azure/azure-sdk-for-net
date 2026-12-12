@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.Chaos
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ChaosExperimentExecutionData, ChaosExperimentExecutionResource>(new ChaosExperimentExecutionDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ChaosExperimentExecutionData, ChaosExperimentExecutionResource>(new ExperimentExecutions.GetAllExecutionsAsyncCollectionResultOfT(
                 _experimentExecutionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.Chaos
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ChaosExperimentExecutionData, ChaosExperimentExecutionResource>(new ChaosExperimentExecutionDataCollectionResultOfT(
+            return new PageableWrapper<ChaosExperimentExecutionData, ChaosExperimentExecutionResource>(new ExperimentExecutions.GetAllExecutionsCollectionResultOfT(
                 _experimentExecutionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

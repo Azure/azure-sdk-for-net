@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.OperationalInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<OperationalInsightsLinkedStorageAccountsData, OperationalInsightsLinkedStorageAccountsResource>(new OperationalInsightsLinkedStorageAccountsDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<OperationalInsightsLinkedStorageAccountsData, OperationalInsightsLinkedStorageAccountsResource>(new LinkedStorageAccounts.GetByWorkspaceAsyncCollectionResultOfT(
                 _linkedStorageAccountsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -310,7 +310,7 @@ namespace Azure.ResourceManager.OperationalInsights
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<OperationalInsightsLinkedStorageAccountsData, OperationalInsightsLinkedStorageAccountsResource>(new OperationalInsightsLinkedStorageAccountsDataCollectionResultOfT(
+            return new PageableWrapper<OperationalInsightsLinkedStorageAccountsData, OperationalInsightsLinkedStorageAccountsResource>(new LinkedStorageAccounts.GetByWorkspaceCollectionResultOfT(
                 _linkedStorageAccountsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -220,7 +220,7 @@ namespace Azure.ResourceManager.DomainRegistration
             {
                 CancellationToken = cancellationToken
             };
-            return new TopLevelDomainLegalAgreementAsyncCollectionResultOfT(
+            return new TopLevelDomains.GetAgreementsAsyncCollectionResultOfT(
                 _topLevelDomainsRestClient,
                 Id.SubscriptionId,
                 Id.Name,
@@ -262,7 +262,7 @@ namespace Azure.ResourceManager.DomainRegistration
             {
                 CancellationToken = cancellationToken
             };
-            return new TopLevelDomainLegalAgreementCollectionResultOfT(
+            return new TopLevelDomains.GetAgreementsCollectionResultOfT(
                 _topLevelDomainsRestClient,
                 Id.SubscriptionId,
                 Id.Name,

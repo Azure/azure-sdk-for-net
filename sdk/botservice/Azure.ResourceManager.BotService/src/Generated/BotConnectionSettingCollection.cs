@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.BotService
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<BotConnectionSettingData, BotConnectionSettingResource>(new BotConnectionSettingDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<BotConnectionSettingData, BotConnectionSettingResource>(new ConnectionSettings.GetByBotServiceAsyncCollectionResultOfT(
                 _connectionSettingsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.BotService
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<BotConnectionSettingData, BotConnectionSettingResource>(new BotConnectionSettingDataCollectionResultOfT(
+            return new PageableWrapper<BotConnectionSettingData, BotConnectionSettingResource>(new ConnectionSettings.GetByBotServiceCollectionResultOfT(
                 _connectionSettingsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

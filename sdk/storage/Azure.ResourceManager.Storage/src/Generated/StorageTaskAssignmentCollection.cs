@@ -294,7 +294,7 @@ namespace Azure.ResourceManager.Storage
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<StorageTaskAssignmentData, StorageTaskAssignmentResource>(new StorageTaskAssignmentDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<StorageTaskAssignmentData, StorageTaskAssignmentResource>(new StorageTaskAssignments.GetAllAsyncCollectionResultOfT(
                 _storageTaskAssignmentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -330,7 +330,7 @@ namespace Azure.ResourceManager.Storage
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<StorageTaskAssignmentData, StorageTaskAssignmentResource>(new StorageTaskAssignmentDataCollectionResultOfT(
+            return new PageableWrapper<StorageTaskAssignmentData, StorageTaskAssignmentResource>(new StorageTaskAssignments.GetAllCollectionResultOfT(
                 _storageTaskAssignmentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

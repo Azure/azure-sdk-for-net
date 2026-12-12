@@ -19,14 +19,14 @@ namespace Azure.AI.Projects.Agents
         /// <param name="name"> The stable provider-neutral event name. </param>
         /// <param name="source"> The component that supplied the observation. </param>
         /// <param name="outcome"> The outcome of the observed lifecycle operation. </param>
-        /// <param name="observedOn"> The Unix timestamp (in seconds) for when the service observed the event. </param>
+        /// <param name="observedAt"> The Unix timestamp (in seconds) for when the service observed the event. </param>
         /// <param name="timestampSource"> The source of the event timestamp. </param>
-        internal TelephonyCallLifecycleEvent(TelephonyCallLifecycleEventName name, TelephonyCallLifecycleEventSource source, TelephonyCallLifecycleEventOutcome outcome, DateTimeOffset observedOn, TelephonyCallTimestampSource timestampSource)
+        internal TelephonyCallLifecycleEvent(TelephonyCallLifecycleEventName name, TelephonyCallLifecycleEventSource source, TelephonyCallLifecycleEventOutcome outcome, DateTimeOffset observedAt, TelephonyCallTimestampSource timestampSource)
         {
             Name = name;
             Source = source;
             Outcome = outcome;
-            ObservedOn = observedOn;
+            ObservedAt = observedAt;
             TimestampSource = timestampSource;
         }
 
@@ -35,8 +35,8 @@ namespace Azure.AI.Projects.Agents
         /// <param name="name"> The stable provider-neutral event name. </param>
         /// <param name="source"> The component that supplied the observation. </param>
         /// <param name="outcome"> The outcome of the observed lifecycle operation. </param>
-        /// <param name="observedOn"> The Unix timestamp (in seconds) for when the service observed the event. </param>
-        /// <param name="occurredOn"> The Unix timestamp (in seconds) for when the event occurred according to the provider. </param>
+        /// <param name="observedAt"> The Unix timestamp (in seconds) for when the service observed the event. </param>
+        /// <param name="occurredAt"> The Unix timestamp (in seconds) for when the event occurred according to the provider. </param>
         /// <param name="timestampSource"> The source of the event timestamp. </param>
         /// <param name="reason"> A stable service-generated reason associated with this lifecycle event, not necessarily the final outcome of the call. Additional string codes may be returned. </param>
         /// <param name="providerEventId"> The provider event identifier used for idempotency, when supplied. </param>
@@ -44,14 +44,14 @@ namespace Azure.AI.Projects.Agents
         /// <param name="providerStatusCode"> The provider status code associated with the event. </param>
         /// <param name="providerSubCode"> The provider subcode associated with the event. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal TelephonyCallLifecycleEvent(long sequence, TelephonyCallLifecycleEventName name, TelephonyCallLifecycleEventSource source, TelephonyCallLifecycleEventOutcome outcome, DateTimeOffset observedOn, DateTimeOffset? occurredOn, TelephonyCallTimestampSource timestampSource, TelephonyCallLifecycleEventReason? reason, string providerEventId, long? providerSequence, int? providerStatusCode, int? providerSubCode, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal TelephonyCallLifecycleEvent(long sequence, TelephonyCallLifecycleEventName name, TelephonyCallLifecycleEventSource source, TelephonyCallLifecycleEventOutcome outcome, DateTimeOffset observedAt, DateTimeOffset? occurredAt, TelephonyCallTimestampSource timestampSource, TelephonyCallLifecycleEventReason? reason, string providerEventId, long? providerSequence, int? providerStatusCode, int? providerSubCode, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Sequence = sequence;
             Name = name;
             Source = source;
             Outcome = outcome;
-            ObservedOn = observedOn;
-            OccurredOn = occurredOn;
+            ObservedAt = observedAt;
+            OccurredAt = occurredAt;
             TimestampSource = timestampSource;
             Reason = reason;
             ProviderEventId = providerEventId;
@@ -74,10 +74,10 @@ namespace Azure.AI.Projects.Agents
         public TelephonyCallLifecycleEventOutcome Outcome { get; }
 
         /// <summary> The Unix timestamp (in seconds) for when the service observed the event. </summary>
-        public DateTimeOffset ObservedOn { get; }
+        public DateTimeOffset ObservedAt { get; }
 
         /// <summary> The Unix timestamp (in seconds) for when the event occurred according to the provider. </summary>
-        public DateTimeOffset? OccurredOn { get; }
+        public DateTimeOffset? OccurredAt { get; }
 
         /// <summary> The source of the event timestamp. </summary>
         public TelephonyCallTimestampSource TimestampSource { get; }

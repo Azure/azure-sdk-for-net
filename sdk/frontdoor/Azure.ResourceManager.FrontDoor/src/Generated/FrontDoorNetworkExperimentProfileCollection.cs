@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.FrontDoor
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<FrontDoorNetworkExperimentProfileData, FrontDoorNetworkExperimentProfileResource>(new FrontDoorNetworkExperimentProfileDataAsyncCollectionResultOfT(_networkExperimentProfilesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "FrontDoorNetworkExperimentProfileCollection.GetAll"), data => new FrontDoorNetworkExperimentProfileResource(Client, data));
+            return new AsyncPageableWrapper<FrontDoorNetworkExperimentProfileData, FrontDoorNetworkExperimentProfileResource>(new NetworkExperimentProfiles.GetByResourceGroupAsyncCollectionResultOfT(_networkExperimentProfilesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "FrontDoorNetworkExperimentProfileCollection.GetAll"), data => new FrontDoorNetworkExperimentProfileResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.FrontDoor
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<FrontDoorNetworkExperimentProfileData, FrontDoorNetworkExperimentProfileResource>(new FrontDoorNetworkExperimentProfileDataCollectionResultOfT(_networkExperimentProfilesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "FrontDoorNetworkExperimentProfileCollection.GetAll"), data => new FrontDoorNetworkExperimentProfileResource(Client, data));
+            return new PageableWrapper<FrontDoorNetworkExperimentProfileData, FrontDoorNetworkExperimentProfileResource>(new NetworkExperimentProfiles.GetByResourceGroupCollectionResultOfT(_networkExperimentProfilesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "FrontDoorNetworkExperimentProfileCollection.GetAll"), data => new FrontDoorNetworkExperimentProfileResource(Client, data));
         }
 
         /// <summary>
