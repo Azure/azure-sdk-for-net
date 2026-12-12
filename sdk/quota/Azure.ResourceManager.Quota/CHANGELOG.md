@@ -1,16 +1,10 @@
 # Release History
 
-## 1.3.0-beta.1 (Unreleased)
+## 1.3.0-beta.1 (2026-12-12)
 
 ### Features Added
 
 - Added support for API version `2026-09-01-preview`, including quota transfers and incoming quota transfers.
-
-### Breaking Changes
-
-### Bugs Fixed
-
-### Other Changes
 
 ## 1.2.1 (2026-06-28)
 

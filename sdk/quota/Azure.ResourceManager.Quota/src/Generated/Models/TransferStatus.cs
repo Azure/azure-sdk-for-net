@@ -80,7 +80,7 @@ namespace Azure.ResourceManager.Quota.Models
 
         /// <summary> Converts a string to a <see cref="TransferStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator TransferStatus?(string value) => value == null ? null : new TransferStatus(value);
+        public static implicit operator TransferStatus?(string value) => value == null ? (TransferStatus?)null : new TransferStatus(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

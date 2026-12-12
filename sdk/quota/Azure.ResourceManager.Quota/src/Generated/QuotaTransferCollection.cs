@@ -297,7 +297,7 @@ namespace Azure.ResourceManager.Quota
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<QuotaTransferData, QuotaTransferResource>(new QuotaTransferDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<QuotaTransferData, QuotaTransferResource>(new QuotaTransfers.GetAllAsyncCollectionResultOfT(
                 _quotaTransfersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceType.Namespace,
@@ -331,7 +331,7 @@ namespace Azure.ResourceManager.Quota
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<QuotaTransferData, QuotaTransferResource>(new QuotaTransferDataCollectionResultOfT(
+            return new PageableWrapper<QuotaTransferData, QuotaTransferResource>(new QuotaTransfers.GetAllCollectionResultOfT(
                 _quotaTransfersRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceType.Namespace,

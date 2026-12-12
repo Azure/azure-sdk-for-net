@@ -64,7 +64,7 @@ namespace Azure.ResourceManager.Quota.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<IncomingQuotaTransferData, IncomingQuotaTransferResource>(new IncomingQuotaTransferDataAsync0CollectionResultOfT(IncomingQuotaTransfersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableQuotaSubscriptionResource.GetIncomingQuotaTransfers"), data => new IncomingQuotaTransferResource(Client, data));
+            return new AsyncPageableWrapper<IncomingQuotaTransferData, IncomingQuotaTransferResource>(new IncomingQuotaTransfers.GetIncomingQuotaTransfersAsyncCollectionResultOfT(IncomingQuotaTransfersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableQuotaSubscriptionResource.GetIncomingQuotaTransfers"), data => new IncomingQuotaTransferResource(Client, data));
         }
 
         /// <summary>
@@ -93,7 +93,7 @@ namespace Azure.ResourceManager.Quota.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<IncomingQuotaTransferData, IncomingQuotaTransferResource>(new IncomingQuotaTransferData0CollectionResultOfT(IncomingQuotaTransfersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableQuotaSubscriptionResource.GetIncomingQuotaTransfers"), data => new IncomingQuotaTransferResource(Client, data));
+            return new PageableWrapper<IncomingQuotaTransferData, IncomingQuotaTransferResource>(new IncomingQuotaTransfers.GetIncomingQuotaTransfersCollectionResultOfT(IncomingQuotaTransfersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableQuotaSubscriptionResource.GetIncomingQuotaTransfers"), data => new IncomingQuotaTransferResource(Client, data));
         }
     }
 }

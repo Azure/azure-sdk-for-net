@@ -331,7 +331,6 @@ namespace Azure.ResourceManager.Quota.Mocking
         /// <returns> Returns a <see cref="QuotaTransferResource"/> object. </returns>
         public virtual QuotaTransferResource GetQuotaTransferResource(ResourceIdentifier id)
         {
-            QuotaTransferResource.ValidateResourceId(id);
             return new QuotaTransferResource(Client, id);
         }
 
@@ -382,7 +381,6 @@ namespace Azure.ResourceManager.Quota.Mocking
         /// <returns> Returns a <see cref="IncomingQuotaTransferResource"/> object. </returns>
         public virtual IncomingQuotaTransferResource GetIncomingQuotaTransferResource(ResourceIdentifier id)
         {
-            IncomingQuotaTransferResource.ValidateResourceId(id);
             return new IncomingQuotaTransferResource(Client, id);
         }
 
