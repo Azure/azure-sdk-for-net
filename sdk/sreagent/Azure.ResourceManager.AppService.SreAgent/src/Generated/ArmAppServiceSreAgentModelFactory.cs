@@ -17,6 +17,7 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
     /// <summary> A factory class for creating instances of the models for mocking. </summary>
     public static partial class ArmAppServiceSreAgentModelFactory
     {
+
         /// <summary> Site Reliability Engineer (SRE) Agent resource. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
@@ -45,9 +46,9 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
 
         /// <param name="provisioningState"> Provisioning state of the Agent. </param>
         /// <param name="agentEndpoint"> The endpoint of the Agent. </param>
+        /// <param name="outboundIPAddresses"> Outbound IP addresses reported for the Agent's provisioned networking resources. </param>
         /// <param name="runningState"> The running state of the Agent. </param>
         /// <param name="powerState"> The power state of the Agent. </param>
-        /// <param name="agentSpaceId"> The agent space ID referenced by the agent. </param>
         /// <param name="knowledgeGraphConfiguration"> Knowledge graph configuration for agent. </param>
         /// <param name="actionConfiguration"> Configuration for action. </param>
         /// <param name="logApplicationInsightsConfiguration"> Application Insights Configuration. </param>
@@ -55,15 +56,29 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
         /// <param name="upgradeChannel"> The upgrade channel of the agent. </param>
         /// <param name="agentIdentity"> Agent identity configuration for accessing resources. </param>
         /// <param name="defaultModel"> Default AI model configuration for the agent. </param>
+        /// <param name="vnetSubnetResourceId">
+        /// Azure resource ID of the subnet used with AzureVNet egress mode.
+        /// In PATCH, omission preserves the subnet and JSON merge-patch null clears it.
+        /// Setting or replacing a subnet requires the resulting egress mode to be AzureVNet.
+        /// When clearing the subnet, also update sandbox egress in the same PATCH request so the resulting mode is not AzureVNet.
+        /// The detach example explicitly selects Limited.
+        /// </param>
+        /// <param name="sandboxConfiguration">
+        /// Desired sandbox configuration. PUT represents the complete desired configuration and does not preserve an existing
+        /// value when this property is omitted.
+        /// Use PATCH to preserve the stored configuration while updating other properties.
+        /// </param>
         /// <returns> A new <see cref="Models.AgentProperties"/> instance for mocking. </returns>
-        public static AgentProperties AgentProperties(AgentProvisioningState? provisioningState = default, string agentEndpoint = default, string runningState = default, AgentPowerState? powerState = default, ResourceIdentifier agentSpaceId = default, AgentKnowledgeGraphConfiguration knowledgeGraphConfiguration = default, AgentActionConfiguration actionConfiguration = default, ApplicationInsightsConfiguration logApplicationInsightsConfiguration = default, AgentIncidentManagementConfiguration incidentManagementConfiguration = default, AgentUpgradeChannel? upgradeChannel = default, AgentIdentity agentIdentity = default, SreAgentDefaultModel defaultModel = default)
+        public static AgentProperties AgentProperties(AgentProvisioningState? provisioningState = default, Uri agentEndpoint = default, IEnumerable<string> outboundIPAddresses = default, string runningState = default, AgentPowerState? powerState = default, AgentKnowledgeGraphConfiguration knowledgeGraphConfiguration = default, AgentActionConfiguration actionConfiguration = default, ApplicationInsightsConfiguration logApplicationInsightsConfiguration = default, AgentIncidentManagementConfiguration incidentManagementConfiguration = default, AgentUpgradeChannel? upgradeChannel = default, AgentIdentity agentIdentity = default, SreAgentDefaultModel defaultModel = default, ResourceIdentifier vnetSubnetResourceId = default, SandboxConfiguration sandboxConfiguration = default)
         {
+            outboundIPAddresses ??= new ChangeTrackingList<string>();
+
             return new AgentProperties(
                 provisioningState,
                 agentEndpoint,
+                (outboundIPAddresses ?? new ChangeTrackingList<string>()).ToList(),
                 runningState,
                 powerState,
-                agentSpaceId,
                 knowledgeGraphConfiguration,
                 actionConfiguration,
                 logApplicationInsightsConfiguration is null ? default : new LogConfiguration(logApplicationInsightsConfiguration, default),
@@ -71,6 +86,8 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
                 upgradeChannel,
                 agentIdentity,
                 defaultModel,
+                vnetSubnetResourceId is null ? default : new VnetConfiguration(vnetSubnetResourceId, default),
+                sandboxConfiguration,
                 default);
         }
 
@@ -97,7 +114,7 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
 
         /// <summary> Application Insights Configuration. </summary>
         /// <param name="appId"> The Application ID for the Application Insights resource. </param>
-        /// <param name="connectionString"> The connection string for the Application Insights resource. </param>
+        /// <param name="connectionString"> The connection string supplied when creating or updating the Application Insights configuration. </param>
         /// <returns> A new <see cref="Models.ApplicationInsightsConfiguration"/> instance for mocking. </returns>
         public static ApplicationInsightsConfiguration ApplicationInsightsConfiguration(Guid? appId = default, string connectionString = default)
         {
@@ -108,17 +125,17 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
         /// <param name="type"> The type of incident management system. </param>
         /// <param name="connectionName"> The name of the connection. </param>
         /// <param name="connectionUri"> The URL of the connection. </param>
-        /// <param name="connectionKey"> The key for the connection. </param>
-        /// <param name="oboUser"> The user for the connection. </param>
+        /// <param name="connectionKey"> The key supplied when creating or updating the connection. </param>
+        /// <param name="onBehalfOfUser"> The user for the connection. </param>
         /// <returns> A new <see cref="Models.AgentIncidentManagementConfiguration"/> instance for mocking. </returns>
-        public static AgentIncidentManagementConfiguration AgentIncidentManagementConfiguration(string @type = default, string connectionName = default, string connectionUri = default, string connectionKey = default, string oboUser = default)
+        public static AgentIncidentManagementConfiguration AgentIncidentManagementConfiguration(string @type = default, string connectionName = default, Uri connectionUri = default, string connectionKey = default, string onBehalfOfUser = default)
         {
             return new AgentIncidentManagementConfiguration(
                 @type,
                 connectionName,
                 connectionUri,
                 connectionKey,
-                oboUser,
+                onBehalfOfUser,
                 default);
         }
 
@@ -141,6 +158,114 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
             return new SreAgentDefaultModel(provider, name, default);
         }
 
+        /// <summary> Desired configuration for the agent's sandbox. </summary>
+        /// <param name="egress">
+        /// Sandbox egress configuration. In PATCH, omission preserves egress and JSON merge-patch null clears it.
+        /// Clearing egress is invalid while a subnet remains configured.
+        /// </param>
+        /// <param name="packages">
+        /// Packages to preinstall in the sandbox. In PATCH, omission preserves the package list.
+        /// A supplied array replaces the entire list; JSON merge-patch null clears it. An empty array selects no packages.
+        /// Each supplied package must include its name and package manager.
+        /// </param>
+        /// <returns> A new <see cref="Models.SandboxConfiguration"/> instance for mocking. </returns>
+        public static SandboxConfiguration SandboxConfiguration(SandboxEgressConfiguration egress = default, IEnumerable<SandboxPackageSpecification> packages = default)
+        {
+            packages ??= new ChangeTrackingList<SandboxPackageSpecification>();
+
+            return new SandboxConfiguration(egress, (packages ?? new ChangeTrackingList<SandboxPackageSpecification>()).ToList(), default);
+        }
+
+        /// <summary> Desired outbound network configuration for the agent's sandbox. </summary>
+        /// <param name="mode">
+        /// Sandbox egress mode. AzureVNet requires a subnet, and a configured subnet requires AzureVNet.
+        /// In PATCH, omission preserves the mode and JSON merge-patch null clears it.
+        /// Clearing the mode is invalid while a subnet remains configured.
+        /// No unconditional default applies.
+        /// </param>
+        /// <param name="allowHttpMcpServerNetworkAccess">
+        /// Whether remote HTTP MCP servers can use the managed network path.
+        /// In PATCH, omission preserves the setting and JSON merge-patch null clears it.
+        /// </param>
+        /// <param name="allowedHosts">
+        /// Additional hostnames allowed on the managed network path.
+        /// Entries are DNS hostnames or leading wildcard patterns such as '<i>.example.com'; a bare '</i>' is invalid.
+        /// Each entry has at most 253 characters and each DNS label at most 63 characters.
+        /// Wildcard patterns must contain at least two labels after '*.'.
+        /// In PATCH, omission preserves the list, a supplied array replaces it, and JSON merge-patch null clears it.
+        /// </param>
+        /// <param name="allowedRegistries">
+        /// Package registry identifiers allowed on the managed network path. Values are matched without regard to case.
+        /// Known values are 'pypi', 'npmjs', 'nuget-org' and 'ubuntu'. The service validates the values.
+        /// In PATCH, omission preserves the list, a supplied array replaces it, and JSON merge-patch null clears it.
+        /// </param>
+        /// <param name="allowedCodeRepositories">
+        /// Code repository provider identifiers allowed on the managed network path. Values are matched case-sensitively.
+        /// Known values are 'Github', 'GithubEnterprise', 'AzureDevOps' and 'GitLab'. The service validates the values.
+        /// In PATCH, omission preserves the list, a supplied array replaces it, and JSON merge-patch null clears it.
+        /// </param>
+        /// <param name="httpProxy">
+        /// Forward-proxy configuration for sandbox outbound requests.
+        /// Used only when forward-proxy support is enabled for the Agent and the egress mode is AzureVNet.
+        /// Supplying this configuration does not enable forward-proxy support.
+        /// In PATCH, omission preserves the configuration, JSON merge-patch null clears it, and a supplied object merges its members.
+        /// The resulting proxy configuration must include httpsUrl.
+        /// </param>
+        /// <returns> A new <see cref="Models.SandboxEgressConfiguration"/> instance for mocking. </returns>
+        public static SandboxEgressConfiguration SandboxEgressConfiguration(SandboxEgressMode? mode = default, bool? allowHttpMcpServerNetworkAccess = default, IEnumerable<string> allowedHosts = default, IEnumerable<string> allowedRegistries = default, IEnumerable<string> allowedCodeRepositories = default, SandboxHttpProxyConfiguration httpProxy = default)
+        {
+            allowedHosts ??= new ChangeTrackingList<string>();
+            allowedRegistries ??= new ChangeTrackingList<string>();
+            allowedCodeRepositories ??= new ChangeTrackingList<string>();
+
+            return new SandboxEgressConfiguration(
+                mode,
+                allowHttpMcpServerNetworkAccess,
+                (allowedHosts ?? new ChangeTrackingList<string>()).ToList(),
+                (allowedRegistries ?? new ChangeTrackingList<string>()).ToList(),
+                (allowedCodeRepositories ?? new ChangeTrackingList<string>()).ToList(),
+                httpProxy,
+                default);
+        }
+
+        /// <summary> Forward-proxy endpoints and additional destinations that bypass the proxy. </summary>
+        /// <param name="httpUri">
+        /// Optional proxy endpoint used for HTTP destinations. When set, it must be the same proxy origin as httpsUrl;
+        /// different HTTP and HTTPS proxies are not supported.
+        /// The value must be an absolute http:// origin with a host. Credentials, paths other than '/', query strings,
+        /// fragments, and ports 0, 80, and 443 are not supported.
+        /// In PATCH, omission preserves the endpoint and JSON merge-patch null clears it.
+        /// </param>
+        /// <param name="httpsUri">
+        /// Proxy endpoint used for HTTPS destinations and CONNECT tunneling. Required whenever a proxy configuration is stored.
+        /// The proxy URL itself must use http:// for CONNECT tunneling and must be an origin with a host.
+        /// Credentials, paths other than '/', query strings, fragments, and ports 0, 80, and 443 are not supported.
+        /// In PATCH, omission preserves the endpoint.
+        /// </param>
+        /// <param name="noProxy">
+        /// Additional destinations that bypass the forward proxy.
+        /// Entries can be DNS hostnames, leading-dot or '*.' suffix patterns, or exact IPv4 addresses.
+        /// CIDR blocks, IPv6 addresses, ports, empty entries, and a bare '*' are invalid.
+        /// In PATCH, omission preserves the list, a supplied array replaces it, and JSON merge-patch null clears it.
+        /// </param>
+        /// <returns> A new <see cref="Models.SandboxHttpProxyConfiguration"/> instance for mocking. </returns>
+        public static SandboxHttpProxyConfiguration SandboxHttpProxyConfiguration(Uri httpUri = default, Uri httpsUri = default, IEnumerable<string> noProxy = default)
+        {
+            noProxy ??= new ChangeTrackingList<string>();
+
+            return new SandboxHttpProxyConfiguration(httpUri, httpsUri, (noProxy ?? new ChangeTrackingList<string>()).ToList(), default);
+        }
+
+        /// <summary> A package to preinstall in the sandbox. Package arrays are replaced as a whole. </summary>
+        /// <param name="name"> Package name, optionally including a scope or namespace prefix. </param>
+        /// <param name="version"> Optional package version or version constraint. Omit it to leave the version unspecified. </param>
+        /// <param name="packageManager"> Package manager used to install the package. Values are case-sensitive. </param>
+        /// <returns> A new <see cref="Models.SandboxPackageSpecification"/> instance for mocking. </returns>
+        public static SandboxPackageSpecification SandboxPackageSpecification(string name = default, string version = default, SandboxPackageManager packageManager = default)
+        {
+            return new SandboxPackageSpecification(name, version, packageManager, default);
+        }
+
         /// <summary> Agent update model. </summary>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
@@ -153,7 +278,6 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
             return new SreAgentPatch(tags ?? new ChangeTrackingDictionary<string, string>(), identity, properties, default);
         }
 
-        /// <param name="agentSpaceId"> The agent space ID referenced by the agent. </param>
         /// <param name="knowledgeGraphConfiguration"> Knowledge graph configuration for agent. </param>
         /// <param name="actionConfiguration"> Configuration for action. </param>
         /// <param name="logApplicationInsightsConfiguration"> Application Insights Configuration. </param>
@@ -161,11 +285,21 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
         /// <param name="upgradeChannel"> The upgrade channel of the agent. </param>
         /// <param name="agentIdentityInitialSponsorGroupId"> Initial sponsor group ID (required for PUT but optional for PATCH). </param>
         /// <param name="defaultModel"> Default AI model configuration for the agent. </param>
+        /// <param name="vnetSubnetResourceId">
+        /// Azure resource ID of the subnet used with AzureVNet egress mode.
+        /// In PATCH, omission preserves the subnet and JSON merge-patch null clears it.
+        /// Setting or replacing a subnet requires the resulting egress mode to be AzureVNet.
+        /// When clearing the subnet, also update sandbox egress in the same PATCH request so the resulting mode is not AzureVNet.
+        /// The detach example explicitly selects Limited.
+        /// </param>
+        /// <param name="sandboxConfiguration">
+        /// Sandbox configuration to update. Omission preserves the stored configuration.
+        /// JSON merge-patch null clears it, and a supplied object merges its members with the stored configuration.
+        /// </param>
         /// <returns> A new <see cref="Models.AgentPatchProperties"/> instance for mocking. </returns>
-        public static AgentPatchProperties AgentPatchProperties(ResourceIdentifier agentSpaceId = default, AgentKnowledgeGraphConfiguration knowledgeGraphConfiguration = default, AgentActionConfiguration actionConfiguration = default, ApplicationInsightsConfiguration logApplicationInsightsConfiguration = default, AgentIncidentManagementConfiguration incidentManagementConfiguration = default, AgentUpgradeChannel? upgradeChannel = default, string agentIdentityInitialSponsorGroupId = default, SreAgentDefaultModel defaultModel = default)
+        public static AgentPatchProperties AgentPatchProperties(AgentKnowledgeGraphConfiguration knowledgeGraphConfiguration = default, AgentActionConfiguration actionConfiguration = default, ApplicationInsightsConfiguration logApplicationInsightsConfiguration = default, AgentIncidentManagementConfiguration incidentManagementConfiguration = default, AgentUpgradeChannel? upgradeChannel = default, string agentIdentityInitialSponsorGroupId = default, SreAgentDefaultModel defaultModel = default, ResourceIdentifier vnetSubnetResourceId = default, SandboxConfiguration sandboxConfiguration = default)
         {
             return new AgentPatchProperties(
-                agentSpaceId,
                 knowledgeGraphConfiguration,
                 actionConfiguration,
                 logApplicationInsightsConfiguration is null ? default : new LogConfiguration(logApplicationInsightsConfiguration, default),
@@ -173,6 +307,8 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
                 upgradeChannel,
                 agentIdentityInitialSponsorGroupId is null ? default : new AgentIdentityPatch(agentIdentityInitialSponsorGroupId, default),
                 defaultModel,
+                vnetSubnetResourceId is null ? default : new VnetConfiguration(vnetSubnetResourceId, default),
+                sandboxConfiguration,
                 default);
         }
 
@@ -196,15 +332,14 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
 
         /// <summary> Agent Connector Properties. </summary>
         /// <param name="endpoint"> Endpoint of the connector. </param>
-        /// <param name="dataSource"> Data source connection string or endpoint. </param>
+        /// <param name="dataSource"> Data source connection string or endpoint supplied when creating or updating a connector. </param>
         /// <param name="identity"> Identity used to access the data source. </param>
         /// <param name="provisioningState"> Provisioning state of the connector. </param>
         /// <param name="deploymentError"> Deployment error message if provisioning failed. </param>
         /// <param name="extendedProperties"> Additional properties for the data connector which can be used to store custom key-value pairs. </param>
         /// <param name="dataConnectorType"> The type of the data connector. </param>
-        /// <param name="source"> Source of the data connector - "Agent" when directly stored in agent, "AgentSpace" when inherited. </param>
         /// <returns> A new <see cref="Models.AgentConnectorProperties"/> instance for mocking. </returns>
-        public static AgentConnectorProperties AgentConnectorProperties(Uri endpoint = default, string dataSource = default, ResourceIdentifier identity = default, AgentConnectorProvisioningState? provisioningState = default, string deploymentError = default, IDictionary<string, BinaryData> extendedProperties = default, string dataConnectorType = default, string source = default)
+        public static AgentConnectorProperties AgentConnectorProperties(Uri endpoint = default, string dataSource = default, ResourceIdentifier identity = default, AgentConnectorProvisioningState? provisioningState = default, string deploymentError = default, IDictionary<string, BinaryData> extendedProperties = default, string dataConnectorType = default)
         {
             extendedProperties ??= new ChangeTrackingDictionary<string, BinaryData>();
 
@@ -216,186 +351,19 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
                 deploymentError,
                 extendedProperties ?? new ChangeTrackingDictionary<string, BinaryData>(),
                 dataConnectorType,
-                source,
                 default);
         }
 
-        /// <summary> Collection of Agent Connectors. </summary>
-        /// <param name="value"> The AgentConnector items on this page. </param>
-        /// <param name="nextLink"> The link to the next page of items. </param>
-        /// <returns> A new <see cref="Models.AgentConnectorList"/> instance for mocking. </returns>
-        public static AgentConnectorList AgentConnectorList(IEnumerable<AgentConnectorData> value = default, Uri nextLink = default)
-        {
-            value ??= new ChangeTrackingList<AgentConnectorData>();
-
-            return new AgentConnectorList((value ?? new ChangeTrackingList<AgentConnectorData>()).ToList(), nextLink, default);
-        }
-
-        /// <summary> SRE Agent Space resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <param name="identity"> The managed service identities assigned to this resource. </param>
-        /// <returns> A new <see cref="SreAgent.AgentSpaceData"/> instance for mocking. </returns>
-        public static AgentSpaceData AgentSpaceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, AgentSpaceProperties properties = default, ManagedServiceIdentity identity = default)
-        {
-            tags ??= new ChangeTrackingDictionary<string, string>();
-
-            return new AgentSpaceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                properties,
-                identity,
-                default);
-        }
-
-        /// <param name="provisioningState"> Provisioning state of the Agent Space. </param>
-        /// <param name="currentAgentCount"> Current number of agents in the Agent Space. </param>
-        /// <param name="memberAgents"> List of agents referencing the Agent Space. </param>
-        /// <param name="lastPolicyPropagationOn"> Timestamp of the last policy propagation to agents in this Agent Space. </param>
-        /// <param name="complianceStatus"> Compliance status of the Agent Space. </param>
-        /// <param name="description"> Description of the Agent Space. </param>
-        /// <param name="policiesGenevaActionsConfiguration"> Configuration for Geneva Actions policy. </param>
-        /// <param name="maxAgentCount"> Maximum number of agents allowed in the Agent Space. </param>
-        /// <param name="serviceTreeId"> Universal unique ID (UUID) of the Service Tree associated with this Agent Space. </param>
-        /// <returns> A new <see cref="Models.AgentSpaceProperties"/> instance for mocking. </returns>
-        public static AgentSpaceProperties AgentSpaceProperties(AgentSpaceProvisioningState? provisioningState = default, int? currentAgentCount = default, IEnumerable<string> memberAgents = default, DateTimeOffset? lastPolicyPropagationOn = default, AgentSpaceComplianceStatus complianceStatus = default, string description = default, GenevaActionsPolicy policiesGenevaActionsConfiguration = default, int? maxAgentCount = default, Guid? serviceTreeId = default)
-        {
-            memberAgents ??= new ChangeTrackingList<string>();
-
-            return new AgentSpaceProperties(
-                provisioningState,
-                currentAgentCount,
-                (memberAgents ?? new ChangeTrackingList<string>()).ToList(),
-                lastPolicyPropagationOn,
-                complianceStatus,
-                description,
-                policiesGenevaActionsConfiguration is null ? default : new AgentSpacePolicies(policiesGenevaActionsConfiguration, default),
-                maxAgentCount,
-                serviceTreeId,
-                default);
-        }
-
-        /// <summary> Compliance status of the Agent Space. </summary>
-        /// <param name="isCompliant"> Indicates whether the Agent Space is compliant. </param>
-        /// <param name="complianceIssues"> List of compliance issues found in the Agent Space. </param>
-        /// <param name="lastComplianceCheckOn"> Timestamp of the last compliance check. </param>
-        /// <returns> A new <see cref="Models.AgentSpaceComplianceStatus"/> instance for mocking. </returns>
-        public static AgentSpaceComplianceStatus AgentSpaceComplianceStatus(bool isCompliant = default, IEnumerable<string> complianceIssues = default, DateTimeOffset? lastComplianceCheckOn = default)
-        {
-            complianceIssues ??= new ChangeTrackingList<string>();
-
-            return new AgentSpaceComplianceStatus(isCompliant, (complianceIssues ?? new ChangeTrackingList<string>()).ToList(), lastComplianceCheckOn, default);
-        }
-
-        /// <summary> Geneva Actions policy configuration for Agent Space. </summary>
-        /// <param name="acisEndpoint"> ACIS (Azure Container Instance Service) endpoint URL. </param>
-        /// <param name="clientId"> Client ID for authentication. </param>
-        /// <param name="certificateSubjectName"> Subject name of the certificate used for authentication. </param>
-        /// <param name="authenticationMode"> Authentication mode for Geneva Actions. </param>
-        /// <param name="extensionName"> Name of the Geneva extension. </param>
-        /// <param name="allowedActions"> Collection of allowed Geneva actions. </param>
-        /// <param name="certificateSubjectAlternativeName"> Subject alternative name of the certificate used for authentication. </param>
-        /// <returns> A new <see cref="Models.GenevaActionsPolicy"/> instance for mocking. </returns>
-        public static GenevaActionsPolicy GenevaActionsPolicy(Uri acisEndpoint = default, Guid? clientId = default, string certificateSubjectName = default, GenevaActionAuthenticationMode? authenticationMode = default, string extensionName = default, IEnumerable<GenevaActionConfig> allowedActions = default, string certificateSubjectAlternativeName = default)
-        {
-            allowedActions ??= new ChangeTrackingList<GenevaActionConfig>();
-
-            return new GenevaActionsPolicy(
-                acisEndpoint,
-                clientId,
-                certificateSubjectName,
-                authenticationMode,
-                extensionName,
-                (allowedActions ?? new ChangeTrackingList<GenevaActionConfig>()).ToList(),
-                certificateSubjectAlternativeName,
-                default);
-        }
-
-        /// <summary> Configuration for a Geneva action. </summary>
-        /// <param name="actionName"> Name of the Geneva action. </param>
-        /// <param name="extension"> Extension associated with the action. </param>
-        /// <param name="actionParameters"> Parameters for the Geneva action. </param>
-        /// <param name="isApprovalRequired"> Indicates whether approval is required for this action. </param>
-        /// <returns> A new <see cref="Models.GenevaActionConfig"/> instance for mocking. </returns>
-        public static GenevaActionConfig GenevaActionConfig(string actionName = default, string extension = default, IEnumerable<GenevaActionParameterInfo> actionParameters = default, bool? isApprovalRequired = default)
-        {
-            actionParameters ??= new ChangeTrackingList<GenevaActionParameterInfo>();
-
-            return new GenevaActionConfig(actionName, extension, (actionParameters ?? new ChangeTrackingList<GenevaActionParameterInfo>()).ToList(), isApprovalRequired, default);
-        }
-
-        /// <summary> Parameter for a Geneva action. </summary>
-        /// <param name="name"> Name of the parameter. </param>
-        /// <param name="type"> Type of the parameter. </param>
-        /// <returns> A new <see cref="Models.GenevaActionParameterInfo"/> instance for mocking. </returns>
-        public static GenevaActionParameterInfo GenevaActionParameterInfo(string name = default, string @type = default)
-        {
-            return new GenevaActionParameterInfo(name, @type, default);
-        }
-
-        /// <summary> Agent Space update model. </summary>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="identity"> The managed service identities assigned to this resource. </param>
-        /// <param name="properties"> Agent Space specific properties. </param>
-        /// <returns> A new <see cref="Models.AgentSpacePatch"/> instance for mocking. </returns>
-        public static AgentSpacePatch AgentSpacePatch(IDictionary<string, string> tags = default, ManagedServiceIdentity identity = default, AgentSpacePatchProperties properties = default)
-        {
-            tags ??= new ChangeTrackingDictionary<string, string>();
-
-            return new AgentSpacePatch(tags ?? new ChangeTrackingDictionary<string, string>(), identity, properties, default);
-        }
-
-        /// <param name="description"> Description of the Agent Space. </param>
-        /// <param name="policiesGenevaActionsConfiguration"> Configuration for Geneva Actions policy. </param>
-        /// <param name="maxAgentCount"> Maximum number of agents allowed in the Agent Space. </param>
-        /// <param name="serviceTreeId"> Universal unique ID (UUID) of the Service Tree associated with this Agent Space. </param>
-        /// <returns> A new <see cref="Models.AgentSpacePatchProperties"/> instance for mocking. </returns>
-        public static AgentSpacePatchProperties AgentSpacePatchProperties(string description = default, GenevaActionsPolicyPatch policiesGenevaActionsConfiguration = default, int? maxAgentCount = default, Guid? serviceTreeId = default)
-        {
-            return new AgentSpacePatchProperties(description, policiesGenevaActionsConfiguration is null ? default : new AgentSpacePoliciesPatch(policiesGenevaActionsConfiguration, default), maxAgentCount, serviceTreeId, default);
-        }
-
-        /// <summary> Geneva Actions policy configuration for Agent Space (PATCH request model). </summary>
-        /// <param name="acisEndpoint"> ACIS (Azure Container Instance Service) endpoint URL. </param>
-        /// <param name="clientId"> Client ID for authentication. </param>
-        /// <param name="certificateSubjectName"> Subject name of the certificate used for authentication. </param>
-        /// <param name="authenticationMode"> Authentication mode for Geneva Actions. </param>
-        /// <param name="extensionName"> Name of the Geneva extension. </param>
-        /// <param name="allowedActions"> Collection of allowed Geneva actions. </param>
-        /// <returns> A new <see cref="Models.GenevaActionsPolicyPatch"/> instance for mocking. </returns>
-        public static GenevaActionsPolicyPatch GenevaActionsPolicyPatch(Uri acisEndpoint = default, Guid? clientId = default, string certificateSubjectName = default, GenevaActionAuthenticationMode? authenticationMode = default, string extensionName = default, IEnumerable<GenevaActionConfig> allowedActions = default)
-        {
-            allowedActions ??= new ChangeTrackingList<GenevaActionConfig>();
-
-            return new GenevaActionsPolicyPatch(
-                acisEndpoint,
-                clientId,
-                certificateSubjectName,
-                authenticationMode,
-                extensionName,
-                (allowedActions ?? new ChangeTrackingList<GenevaActionConfig>()).ToList(),
-                default);
-        }
-
-        /// <summary> Agent Space Connector used to connect to data sources. </summary>
+        /// <summary> Agent Connector returned by secret-listing actions. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="SreAgent.AgentSpaceConnectorData"/> instance for mocking. </returns>
-        public static AgentSpaceConnectorData AgentSpaceConnectorData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AgentSpaceConnectorProperties properties = default)
+        /// <returns> A new <see cref="Models.AgentConnectorWithSecrets"/> instance for mocking. </returns>
+        public static AgentConnectorWithSecrets AgentConnectorWithSecrets(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AgentConnectorPropertiesWithSecrets properties = default)
         {
-            return new AgentSpaceConnectorData(
+            return new AgentConnectorWithSecrets(
                 id,
                 name,
                 resourceType,
@@ -404,39 +372,28 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
                 default);
         }
 
-        /// <summary> Agent Space Connector Properties. </summary>
+        /// <summary> Agent Connector properties returned by secret-listing actions. </summary>
         /// <param name="endpoint"> Endpoint of the connector. </param>
-        /// <param name="dataSource"> Data source connection string or endpoint. </param>
         /// <param name="identity"> Identity used to access the data source. </param>
         /// <param name="provisioningState"> Provisioning state of the connector. </param>
         /// <param name="deploymentError"> Deployment error message if provisioning failed. </param>
         /// <param name="extendedProperties"> Additional properties for the data connector which can be used to store custom key-value pairs. </param>
+        /// <param name="dataSource"> Data source connection string or endpoint. </param>
         /// <param name="dataConnectorType"> The type of the data connector. </param>
-        /// <returns> A new <see cref="Models.AgentSpaceConnectorProperties"/> instance for mocking. </returns>
-        public static AgentSpaceConnectorProperties AgentSpaceConnectorProperties(Uri endpoint = default, string dataSource = default, ResourceIdentifier identity = default, AgentConnectorProvisioningState? provisioningState = default, string deploymentError = default, IDictionary<string, BinaryData> extendedProperties = default, string dataConnectorType = default)
+        /// <returns> A new <see cref="Models.AgentConnectorPropertiesWithSecrets"/> instance for mocking. </returns>
+        public static AgentConnectorPropertiesWithSecrets AgentConnectorPropertiesWithSecrets(Uri endpoint = default, ResourceIdentifier identity = default, AgentConnectorProvisioningState? provisioningState = default, string deploymentError = default, IDictionary<string, BinaryData> extendedProperties = default, string dataSource = default, string dataConnectorType = default)
         {
             extendedProperties ??= new ChangeTrackingDictionary<string, BinaryData>();
 
-            return new AgentSpaceConnectorProperties(
+            return new AgentConnectorPropertiesWithSecrets(
                 endpoint,
-                dataSource,
                 identity,
                 provisioningState,
                 deploymentError,
                 extendedProperties ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                dataSource,
                 dataConnectorType,
                 default);
-        }
-
-        /// <summary> Collection of Agent Space Connectors. </summary>
-        /// <param name="value"> The AgentSpaceConnector items on this page. </param>
-        /// <param name="nextLink"> The link to the next page of items. </param>
-        /// <returns> A new <see cref="Models.AgentSpaceConnectorList"/> instance for mocking. </returns>
-        public static AgentSpaceConnectorList AgentSpaceConnectorList(IEnumerable<AgentSpaceConnectorData> value = default, Uri nextLink = default)
-        {
-            value ??= new ChangeTrackingList<AgentSpaceConnectorData>();
-
-            return new AgentSpaceConnectorList((value ?? new ChangeTrackingList<AgentSpaceConnectorData>()).ToList(), nextLink, default);
         }
 
         /// <summary> Collection of supported AI models. </summary>
@@ -458,19 +415,19 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
         }
 
         /// <summary> Supported AI model properties. </summary>
-        /// <param name="provider"> The provider name (e.g., MicrosoftFoundry, Anthropic). </param>
+        /// <param name="providerName"> The provider name (e.g., MicrosoftFoundry, Anthropic). </param>
         /// <param name="providerDisplayName"> The display name of the provider (e.g., Microsoft Foundry, Anthropic). </param>
-        /// <param name="model"> The model name (e.g., gpt-5.2, claude-sonnet-4-5). </param>
+        /// <param name="modelName"> The model name (e.g., gpt-5.2, claude-sonnet-4-5). </param>
         /// <param name="modelDisplayName"> The display name of the model (e.g., GPT-5.2, Claude Sonnet 4.5). </param>
         /// <param name="multiplier"> Billing multiplier for the model (e.g., 1x, 2x). </param>
         /// <param name="isDefault"> Indicates whether this is the default model. </param>
         /// <returns> A new <see cref="Models.SupportedAgentModelProperties"/> instance for mocking. </returns>
-        public static SupportedAgentModelProperties SupportedAgentModelProperties(string provider = default, string providerDisplayName = default, string model = default, string modelDisplayName = default, string multiplier = default, bool isDefault = default)
+        public static SupportedAgentModelProperties SupportedAgentModelProperties(string providerName = default, string providerDisplayName = default, string modelName = default, string modelDisplayName = default, string multiplier = default, bool isDefault = default)
         {
             return new SupportedAgentModelProperties(
-                provider,
+                providerName,
                 providerDisplayName,
-                model,
+                modelName,
                 modelDisplayName,
                 multiplier,
                 isDefault,

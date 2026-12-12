@@ -175,5 +175,136 @@ namespace Azure.ResourceManager.AppService.SreAgent
                 }
             }
         }
+
+        internal partial class GetAgentConnectorsWithSecretsCollectionResultOfT : Pageable<AgentConnectorWithSecrets>
+        {
+            private readonly AgentsConnectors _client;
+            private readonly Guid _subscriptionId;
+            private readonly string _resourceGroupName;
+            private readonly string _agentName;
+            private readonly RequestContext _context;
+            private readonly string _diagnosticScope;
+
+            /// <summary> Initializes a new instance of GetAgentConnectorsWithSecretsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <param name="client"> The AgentsConnectors client used to send requests. </param>
+            /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
+            /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
+            /// <param name="agentName"> The name of the Agent. </param>
+            /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+            /// <param name="diagnosticScope"> The diagnostic scope name. </param>
+            public GetAgentConnectorsWithSecretsCollectionResultOfT(AgentsConnectors client, Guid subscriptionId, string resourceGroupName, string agentName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            {
+                _client = client;
+                _subscriptionId = subscriptionId;
+                _resourceGroupName = resourceGroupName;
+                _agentName = agentName;
+                _context = context;
+                _diagnosticScope = diagnosticScope;
+            }
+
+            /// <summary> Gets the pages of GetAgentConnectorsWithSecretsCollectionResultOfT as an enumerable collection. </summary>
+            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <returns> The pages of GetAgentConnectorsWithSecretsCollectionResultOfT as an enumerable collection. </returns>
+            public override IEnumerable<Page<AgentConnectorWithSecrets>> AsPages(string continuationToken, int? pageSizeHint)
+            {
+                Response response = GetNextResponse(pageSizeHint, null);
+                AgentConnectorWithSecretsList result = AgentConnectorWithSecretsList.FromResponse(response);
+                yield return Page<AgentConnectorWithSecrets>.FromValues((IReadOnlyList<AgentConnectorWithSecrets>)result.Value, null, response);
+            }
+
+            /// <summary> Get next page. </summary>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
+            private Response GetNextResponse(int? pageSizeHint, string continuationToken)
+            {
+                HttpMessage message = _client.CreateGetAgentConnectorsWithSecretsRequest(_subscriptionId, _resourceGroupName, _agentName, _context);
+                using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
+                scope.Start();
+                try
+                {
+                    return _client.Pipeline.ProcessMessage(message, _context);
+                }
+                catch (Exception e)
+                {
+                    scope.Failed(e);
+                    throw;
+                }
+            }
+        }
+
+        internal partial class GetAgentConnectorsWithSecretsAsyncCollectionResultOfT : AsyncPageable<AgentConnectorWithSecrets>
+        {
+            private readonly AgentsConnectors _client;
+            private readonly Guid _subscriptionId;
+            private readonly string _resourceGroupName;
+            private readonly string _agentName;
+            private readonly RequestContext _context;
+            private readonly string _diagnosticScope;
+
+            /// <summary> Initializes a new instance of GetAgentConnectorsWithSecretsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <param name="client"> The AgentsConnectors client used to send requests. </param>
+            /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
+            /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
+            /// <param name="agentName"> The name of the Agent. </param>
+            /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+            /// <param name="diagnosticScope"> The diagnostic scope name. </param>
+            public GetAgentConnectorsWithSecretsAsyncCollectionResultOfT(AgentsConnectors client, Guid subscriptionId, string resourceGroupName, string agentName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            {
+                _client = client;
+                _subscriptionId = subscriptionId;
+                _resourceGroupName = resourceGroupName;
+                _agentName = agentName;
+                _context = context;
+                _diagnosticScope = diagnosticScope;
+            }
+
+            /// <summary> Gets the pages of GetAgentConnectorsWithSecretsAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <returns> The pages of GetAgentConnectorsWithSecretsAsyncCollectionResultOfT as an enumerable collection. </returns>
+            public override IAsyncEnumerable<Page<AgentConnectorWithSecrets>> AsPages(string continuationToken, int? pageSizeHint)
+            {
+                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
+            }
+
+            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <param name="cancellationToken"> The cancellation token to use. </param>
+            private async IAsyncEnumerable<Page<AgentConnectorWithSecrets>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            {
+                Response response = await GetNextResponseAsync(pageSizeHint, null, cancellationToken).ConfigureAwait(false);
+                AgentConnectorWithSecretsList result = AgentConnectorWithSecretsList.FromResponse(response);
+                yield return Page<AgentConnectorWithSecrets>.FromValues((IReadOnlyList<AgentConnectorWithSecrets>)result.Value, null, response);
+            }
+
+            /// <summary> Get next page. </summary>
+            /// <param name="pageSizeHint"> The number of items per page. </param>
+            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
+            /// <param name="cancellationToken"> The cancellation token to use. </param>
+            private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, string continuationToken, CancellationToken cancellationToken)
+            {
+                HttpMessage message = _client.CreateGetAgentConnectorsWithSecretsRequest(_subscriptionId, _resourceGroupName, _agentName, _context);
+                using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
+                scope.Start();
+                try
+                {
+                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
+                    await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
+
+                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
+                    {
+                        throw new RequestFailedException(message.Response);
+                    }
+
+                    return message.Response;
+                }
+                catch (Exception e)
+                {
+                    scope.Failed(e);
+                    throw;
+                }
+            }
+        }
     }
 }

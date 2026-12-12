@@ -27,15 +27,14 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
 
         /// <summary> Initializes a new instance of <see cref="AgentConnectorProperties"/>. </summary>
         /// <param name="endpoint"> Endpoint of the connector. </param>
-        /// <param name="dataSource"> Data source connection string or endpoint. </param>
+        /// <param name="dataSource"> Data source connection string or endpoint supplied when creating or updating a connector. </param>
         /// <param name="identity"> Identity used to access the data source. </param>
         /// <param name="provisioningState"> Provisioning state of the connector. </param>
         /// <param name="deploymentError"> Deployment error message if provisioning failed. </param>
         /// <param name="extendedProperties"> Additional properties for the data connector which can be used to store custom key-value pairs. </param>
         /// <param name="dataConnectorType"> The type of the data connector. </param>
-        /// <param name="source"> Source of the data connector - "Agent" when directly stored in agent, "AgentSpace" when inherited. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AgentConnectorProperties(Uri endpoint, string dataSource, ResourceIdentifier identity, AgentConnectorProvisioningState? provisioningState, string deploymentError, IDictionary<string, BinaryData> extendedProperties, string dataConnectorType, string source, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AgentConnectorProperties(Uri endpoint, string dataSource, ResourceIdentifier identity, AgentConnectorProvisioningState? provisioningState, string deploymentError, IDictionary<string, BinaryData> extendedProperties, string dataConnectorType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Endpoint = endpoint;
             DataSource = dataSource;
@@ -44,14 +43,13 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
             DeploymentError = deploymentError;
             ExtendedProperties = extendedProperties;
             DataConnectorType = dataConnectorType;
-            Source = source;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Endpoint of the connector. </summary>
         public Uri Endpoint { get; set; }
 
-        /// <summary> Data source connection string or endpoint. </summary>
+        /// <summary> Data source connection string or endpoint supplied when creating or updating a connector. </summary>
         public string DataSource { get; set; }
 
         /// <summary> Identity used to access the data source. </summary>
@@ -93,8 +91,5 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
 
         /// <summary> The type of the data connector. </summary>
         public string DataConnectorType { get; set; }
-
-        /// <summary> Source of the data connector - "Agent" when directly stored in agent, "AgentSpace" when inherited. </summary>
-        public string Source { get; }
     }
 }

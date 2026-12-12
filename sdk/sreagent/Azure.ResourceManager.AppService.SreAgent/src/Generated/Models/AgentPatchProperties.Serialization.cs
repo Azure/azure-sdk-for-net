@@ -9,7 +9,6 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Core;
 using Azure.ResourceManager.AppService.SreAgent;
 
 namespace Azure.ResourceManager.AppService.SreAgent.Models
@@ -78,11 +77,6 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
             {
                 throw new FormatException($"The model {nameof(AgentPatchProperties)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(AgentSpaceId))
-            {
-                writer.WritePropertyName("agentSpaceId"u8);
-                writer.WriteStringValue(AgentSpaceId);
-            }
             if (Optional.IsDefined(KnowledgeGraphConfiguration))
             {
                 writer.WritePropertyName("knowledgeGraphConfiguration"u8);
@@ -117,6 +111,16 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
             {
                 writer.WritePropertyName("defaultModel"u8);
                 writer.WriteObjectValue(DefaultModel, options);
+            }
+            if (Optional.IsDefined(VnetConfiguration))
+            {
+                writer.WritePropertyName("vnetConfiguration"u8);
+                writer.WriteObjectValue(VnetConfiguration, options);
+            }
+            if (Optional.IsDefined(SandboxConfiguration))
+            {
+                writer.WritePropertyName("sandboxConfiguration"u8);
+                writer.WriteObjectValue(SandboxConfiguration, options);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -160,7 +164,6 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
             {
                 return null;
             }
-            ResourceIdentifier agentSpaceId = default;
             AgentKnowledgeGraphConfiguration knowledgeGraphConfiguration = default;
             AgentActionConfiguration actionConfiguration = default;
             LogConfiguration logConfiguration = default;
@@ -168,18 +171,11 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
             AgentUpgradeChannel? upgradeChannel = default;
             AgentIdentityPatch agentIdentity = default;
             SreAgentDefaultModel defaultModel = default;
+            VnetConfiguration vnetConfiguration = default;
+            SandboxConfiguration sandboxConfiguration = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
-                if (prop.NameEquals("agentSpaceId"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    agentSpaceId = new ResourceIdentifier(prop.Value.GetString());
-                    continue;
-                }
                 if (prop.NameEquals("knowledgeGraphConfiguration"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
@@ -243,13 +239,30 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
                     defaultModel = SreAgentDefaultModel.DeserializeSreAgentDefaultModel(prop.Value, options);
                     continue;
                 }
+                if (prop.NameEquals("vnetConfiguration"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    vnetConfiguration = VnetConfiguration.DeserializeVnetConfiguration(prop.Value, options);
+                    continue;
+                }
+                if (prop.NameEquals("sandboxConfiguration"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    sandboxConfiguration = SandboxConfiguration.DeserializeSandboxConfiguration(prop.Value, options);
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
             return new AgentPatchProperties(
-                agentSpaceId,
                 knowledgeGraphConfiguration,
                 actionConfiguration,
                 logConfiguration,
@@ -257,6 +270,8 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
                 upgradeChannel,
                 agentIdentity,
                 defaultModel,
+                vnetConfiguration,
+                sandboxConfiguration,
                 additionalBinaryDataProperties);
         }
     }

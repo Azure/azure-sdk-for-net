@@ -194,7 +194,7 @@ namespace Azure.ResourceManager.AppService.SreAgent
             return message;
         }
 
-        internal HttpMessage CreateGetWithSecretsByAgentRequest(Guid subscriptionId, string resourceGroupName, string agentName, RequestContext context)
+        internal HttpMessage CreateGetAgentConnectorsWithSecretsRequest(Guid subscriptionId, string resourceGroupName, string agentName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);

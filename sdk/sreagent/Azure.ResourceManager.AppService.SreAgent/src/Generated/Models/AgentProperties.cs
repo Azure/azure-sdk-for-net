@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.AppService.SreAgent;
 
 namespace Azure.ResourceManager.AppService.SreAgent.Models
 {
@@ -20,14 +21,15 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
         /// <summary> Initializes a new instance of <see cref="AgentProperties"/>. </summary>
         public AgentProperties()
         {
+            OutboundIPAddresses = new ChangeTrackingList<string>();
         }
 
         /// <summary> Initializes a new instance of <see cref="AgentProperties"/>. </summary>
         /// <param name="provisioningState"> Provisioning state of the Agent. </param>
         /// <param name="agentEndpoint"> The endpoint of the Agent. </param>
+        /// <param name="outboundIPAddresses"> Outbound IP addresses reported for the Agent's provisioned networking resources. </param>
         /// <param name="runningState"> The running state of the Agent. </param>
         /// <param name="powerState"> The power state of the Agent. </param>
-        /// <param name="agentSpaceId"> The agent space ID referenced by the agent. </param>
         /// <param name="knowledgeGraphConfiguration"> Knowledge graph configuration for agent. </param>
         /// <param name="actionConfiguration"> Configuration for action. </param>
         /// <param name="logConfiguration"> Log configurations. </param>
@@ -35,14 +37,23 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
         /// <param name="upgradeChannel"> The upgrade channel of the agent. </param>
         /// <param name="agentIdentity"> Agent identity configuration for accessing resources. </param>
         /// <param name="defaultModel"> Default AI model configuration for the agent. </param>
+        /// <param name="vnetConfiguration">
+        /// Desired virtual network configuration. A subnet and AzureVNet egress mode must be configured together.
+        /// Use PATCH for selective updates. Omitting networking settings from PUT can clear them or fail validation.
+        /// </param>
+        /// <param name="sandboxConfiguration">
+        /// Desired sandbox configuration. PUT represents the complete desired configuration and does not preserve an existing
+        /// value when this property is omitted.
+        /// Use PATCH to preserve the stored configuration while updating other properties.
+        /// </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AgentProperties(AgentProvisioningState? provisioningState, string agentEndpoint, string runningState, AgentPowerState? powerState, ResourceIdentifier agentSpaceId, AgentKnowledgeGraphConfiguration knowledgeGraphConfiguration, AgentActionConfiguration actionConfiguration, LogConfiguration logConfiguration, AgentIncidentManagementConfiguration incidentManagementConfiguration, AgentUpgradeChannel? upgradeChannel, AgentIdentity agentIdentity, SreAgentDefaultModel defaultModel, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AgentProperties(AgentProvisioningState? provisioningState, Uri agentEndpoint, IReadOnlyList<string> outboundIPAddresses, string runningState, AgentPowerState? powerState, AgentKnowledgeGraphConfiguration knowledgeGraphConfiguration, AgentActionConfiguration actionConfiguration, LogConfiguration logConfiguration, AgentIncidentManagementConfiguration incidentManagementConfiguration, AgentUpgradeChannel? upgradeChannel, AgentIdentity agentIdentity, SreAgentDefaultModel defaultModel, VnetConfiguration vnetConfiguration, SandboxConfiguration sandboxConfiguration, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             AgentEndpoint = agentEndpoint;
+            OutboundIPAddresses = outboundIPAddresses;
             RunningState = runningState;
             PowerState = powerState;
-            AgentSpaceId = agentSpaceId;
             KnowledgeGraphConfiguration = knowledgeGraphConfiguration;
             ActionConfiguration = actionConfiguration;
             LogConfiguration = logConfiguration;
@@ -50,6 +61,8 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
             UpgradeChannel = upgradeChannel;
             AgentIdentity = agentIdentity;
             DefaultModel = defaultModel;
+            VnetConfiguration = vnetConfiguration;
+            SandboxConfiguration = sandboxConfiguration;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -57,16 +70,16 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
         public AgentProvisioningState? ProvisioningState { get; }
 
         /// <summary> The endpoint of the Agent. </summary>
-        public string AgentEndpoint { get; }
+        public Uri AgentEndpoint { get; }
+
+        /// <summary> Outbound IP addresses reported for the Agent's provisioned networking resources. </summary>
+        public IReadOnlyList<string> OutboundIPAddresses { get; }
 
         /// <summary> The running state of the Agent. </summary>
         public string RunningState { get; }
 
         /// <summary> The power state of the Agent. </summary>
         public AgentPowerState? PowerState { get; }
-
-        /// <summary> The agent space ID referenced by the agent. </summary>
-        public ResourceIdentifier AgentSpaceId { get; set; }
 
         /// <summary> Knowledge graph configuration for agent. </summary>
         public AgentKnowledgeGraphConfiguration KnowledgeGraphConfiguration { get; set; }
@@ -89,6 +102,19 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
         /// <summary> Default AI model configuration for the agent. </summary>
         public SreAgentDefaultModel DefaultModel { get; set; }
 
+        /// <summary>
+        /// Desired virtual network configuration. A subnet and AzureVNet egress mode must be configured together.
+        /// Use PATCH for selective updates. Omitting networking settings from PUT can clear them or fail validation.
+        /// </summary>
+        internal VnetConfiguration VnetConfiguration { get; set; }
+
+        /// <summary>
+        /// Desired sandbox configuration. PUT represents the complete desired configuration and does not preserve an existing
+        /// value when this property is omitted.
+        /// Use PATCH to preserve the stored configuration while updating other properties.
+        /// </summary>
+        public SandboxConfiguration SandboxConfiguration { get; set; }
+
         /// <summary> Application Insights Configuration. </summary>
         public ApplicationInsightsConfiguration LogApplicationInsightsConfiguration
         {
@@ -103,6 +129,29 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
                     LogConfiguration = new LogConfiguration();
                 }
                 LogConfiguration.ApplicationInsightsConfiguration = value;
+            }
+        }
+
+        /// <summary>
+        /// Azure resource ID of the subnet used with AzureVNet egress mode.
+        /// In PATCH, omission preserves the subnet and JSON merge-patch null clears it.
+        /// Setting or replacing a subnet requires the resulting egress mode to be AzureVNet.
+        /// When clearing the subnet, also update sandbox egress in the same PATCH request so the resulting mode is not AzureVNet.
+        /// The detach example explicitly selects Limited.
+        /// </summary>
+        public ResourceIdentifier VnetSubnetResourceId
+        {
+            get
+            {
+                return VnetConfiguration is null ? default : VnetConfiguration.SubnetResourceId;
+            }
+            set
+            {
+                if (VnetConfiguration is null)
+                {
+                    VnetConfiguration = new VnetConfiguration();
+                }
+                VnetConfiguration.SubnetResourceId = value;
             }
         }
     }

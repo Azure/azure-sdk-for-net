@@ -25,16 +25,16 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
         /// <param name="type"> The type of incident management system. </param>
         /// <param name="connectionName"> The name of the connection. </param>
         /// <param name="connectionUri"> The URL of the connection. </param>
-        /// <param name="connectionKey"> The key for the connection. </param>
-        /// <param name="oboUser"> The user for the connection. </param>
+        /// <param name="connectionKey"> The key supplied when creating or updating the connection. </param>
+        /// <param name="onBehalfOfUser"> The user for the connection. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AgentIncidentManagementConfiguration(string @type, string connectionName, string connectionUri, string connectionKey, string oboUser, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AgentIncidentManagementConfiguration(string @type, string connectionName, Uri connectionUri, string connectionKey, string onBehalfOfUser, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Type = @type;
             ConnectionName = connectionName;
             ConnectionUri = connectionUri;
             ConnectionKey = connectionKey;
-            OboUser = oboUser;
+            OnBehalfOfUser = onBehalfOfUser;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -45,12 +45,12 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
         public string ConnectionName { get; set; }
 
         /// <summary> The URL of the connection. </summary>
-        public string ConnectionUri { get; set; }
+        public Uri ConnectionUri { get; set; }
 
-        /// <summary> The key for the connection. </summary>
+        /// <summary> The key supplied when creating or updating the connection. </summary>
         public string ConnectionKey { get; set; }
 
         /// <summary> The user for the connection. </summary>
-        public string OboUser { get; set; }
+        public string OnBehalfOfUser { get; set; }
     }
 }

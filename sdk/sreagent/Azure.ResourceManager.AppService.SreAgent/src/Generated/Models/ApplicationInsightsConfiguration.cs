@@ -23,7 +23,7 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
 
         /// <summary> Initializes a new instance of <see cref="ApplicationInsightsConfiguration"/>. </summary>
         /// <param name="appId"> The Application ID for the Application Insights resource. </param>
-        /// <param name="connectionString"> The connection string for the Application Insights resource. </param>
+        /// <param name="connectionString"> The connection string supplied when creating or updating the Application Insights configuration. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         internal ApplicationInsightsConfiguration(Guid? appId, string connectionString, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
@@ -35,7 +35,7 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
         /// <summary> The Application ID for the Application Insights resource. </summary>
         public Guid? AppId { get; set; }
 
-        /// <summary> The connection string for the Application Insights resource. </summary>
+        /// <summary> The connection string supplied when creating or updating the Application Insights configuration. </summary>
         public string ConnectionString { get; set; }
     }
 }

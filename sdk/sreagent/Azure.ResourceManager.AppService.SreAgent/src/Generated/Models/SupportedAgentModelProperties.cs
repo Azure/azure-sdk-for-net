@@ -17,29 +17,29 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="SupportedAgentModelProperties"/>. </summary>
-        /// <param name="provider"> The provider name (e.g., MicrosoftFoundry, Anthropic). </param>
-        /// <param name="model"> The model name (e.g., gpt-5.2, claude-sonnet-4-5). </param>
+        /// <param name="providerName"> The provider name (e.g., MicrosoftFoundry, Anthropic). </param>
+        /// <param name="modelName"> The model name (e.g., gpt-5.2, claude-sonnet-4-5). </param>
         /// <param name="isDefault"> Indicates whether this is the default model. </param>
-        internal SupportedAgentModelProperties(string provider, string model, bool isDefault)
+        internal SupportedAgentModelProperties(string providerName, string modelName, bool isDefault)
         {
-            Provider = provider;
-            Model = model;
+            ProviderName = providerName;
+            ModelName = modelName;
             IsDefault = isDefault;
         }
 
         /// <summary> Initializes a new instance of <see cref="SupportedAgentModelProperties"/>. </summary>
-        /// <param name="provider"> The provider name (e.g., MicrosoftFoundry, Anthropic). </param>
+        /// <param name="providerName"> The provider name (e.g., MicrosoftFoundry, Anthropic). </param>
         /// <param name="providerDisplayName"> The display name of the provider (e.g., Microsoft Foundry, Anthropic). </param>
-        /// <param name="model"> The model name (e.g., gpt-5.2, claude-sonnet-4-5). </param>
+        /// <param name="modelName"> The model name (e.g., gpt-5.2, claude-sonnet-4-5). </param>
         /// <param name="modelDisplayName"> The display name of the model (e.g., GPT-5.2, Claude Sonnet 4.5). </param>
         /// <param name="multiplier"> Billing multiplier for the model (e.g., 1x, 2x). </param>
         /// <param name="isDefault"> Indicates whether this is the default model. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SupportedAgentModelProperties(string provider, string providerDisplayName, string model, string modelDisplayName, string multiplier, bool isDefault, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SupportedAgentModelProperties(string providerName, string providerDisplayName, string modelName, string modelDisplayName, string multiplier, bool isDefault, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            Provider = provider;
+            ProviderName = providerName;
             ProviderDisplayName = providerDisplayName;
-            Model = model;
+            ModelName = modelName;
             ModelDisplayName = modelDisplayName;
             Multiplier = multiplier;
             IsDefault = isDefault;
@@ -47,13 +47,13 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
         }
 
         /// <summary> The provider name (e.g., MicrosoftFoundry, Anthropic). </summary>
-        public string Provider { get; }
+        public string ProviderName { get; }
 
         /// <summary> The display name of the provider (e.g., Microsoft Foundry, Anthropic). </summary>
         public string ProviderDisplayName { get; }
 
         /// <summary> The model name (e.g., gpt-5.2, claude-sonnet-4-5). </summary>
-        public string Model { get; }
+        public string ModelName { get; }
 
         /// <summary> The display name of the model (e.g., GPT-5.2, Claude Sonnet 4.5). </summary>
         public string ModelDisplayName { get; }

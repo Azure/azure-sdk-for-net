@@ -87,17 +87,17 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
             if (Optional.IsDefined(ConnectionUri))
             {
                 writer.WritePropertyName("connectionUrl"u8);
-                writer.WriteStringValue(ConnectionUri);
+                writer.WriteStringValue(ConnectionUri.AbsoluteUri);
             }
             if (Optional.IsDefined(ConnectionKey))
             {
                 writer.WritePropertyName("connectionKey"u8);
                 writer.WriteStringValue(ConnectionKey);
             }
-            if (Optional.IsDefined(OboUser))
+            if (Optional.IsDefined(OnBehalfOfUser))
             {
                 writer.WritePropertyName("oboUser"u8);
-                writer.WriteStringValue(OboUser);
+                writer.WriteStringValue(OnBehalfOfUser);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -143,9 +143,9 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
             }
             string @type = default;
             string connectionName = default;
-            string connectionUri = default;
+            Uri connectionUri = default;
             string connectionKey = default;
-            string oboUser = default;
+            string onBehalfOfUser = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -161,7 +161,11 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
                 }
                 if (prop.NameEquals("connectionUrl"u8))
                 {
-                    connectionUri = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    connectionUri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
                     continue;
                 }
                 if (prop.NameEquals("connectionKey"u8))
@@ -171,7 +175,7 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
                 }
                 if (prop.NameEquals("oboUser"u8))
                 {
-                    oboUser = prop.Value.GetString();
+                    onBehalfOfUser = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")
@@ -184,7 +188,7 @@ namespace Azure.ResourceManager.AppService.SreAgent.Models
                 connectionName,
                 connectionUri,
                 connectionKey,
-                oboUser,
+                onBehalfOfUser,
                 additionalBinaryDataProperties);
         }
     }
