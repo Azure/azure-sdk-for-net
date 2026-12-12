@@ -56,14 +56,14 @@ namespace Azure.ResourceManager.AIGateway.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="AIGatewayResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<AIGatewayResource> GetAIGatewaysAsync(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="ApiManagementAIGatewayResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<ApiManagementAIGatewayResource> GetApiManagementAIGatewaysAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AIGatewayData, AIGatewayResource>(new AiGatewayResources.GetBySubscriptionAsyncCollectionResultOfT(AiGatewayResourcesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAIGatewaySubscriptionResource.GetAIGateways"), data => new AIGatewayResource(Client, data));
+            return new AsyncPageableWrapper<ApiManagementAIGatewayData, ApiManagementAIGatewayResource>(new AiGatewayResources.GetBySubscriptionAsyncCollectionResultOfT(AiGatewayResourcesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAIGatewaySubscriptionResource.GetApiManagementAIGateways"), data => new ApiManagementAIGatewayResource(Client, data));
         }
 
         /// <summary>
@@ -84,14 +84,14 @@ namespace Azure.ResourceManager.AIGateway.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="AIGatewayResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<AIGatewayResource> GetAIGateways(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="ApiManagementAIGatewayResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<ApiManagementAIGatewayResource> GetApiManagementAIGateways(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AIGatewayData, AIGatewayResource>(new AiGatewayResources.GetBySubscriptionCollectionResultOfT(AiGatewayResourcesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAIGatewaySubscriptionResource.GetAIGateways"), data => new AIGatewayResource(Client, data));
+            return new PageableWrapper<ApiManagementAIGatewayData, ApiManagementAIGatewayResource>(new AiGatewayResources.GetBySubscriptionCollectionResultOfT(AiGatewayResourcesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAIGatewaySubscriptionResource.GetApiManagementAIGateways"), data => new ApiManagementAIGatewayResource(Client, data));
         }
     }
 }

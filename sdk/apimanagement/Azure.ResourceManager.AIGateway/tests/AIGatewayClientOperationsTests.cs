@@ -98,31 +98,31 @@ namespace Azure.ResourceManager.AIGateway.Tests
             ArmClient client = CreateMockArmClient(transport);
             ResourceGroupResource resourceGroup = client.GetResourceGroupResource(
                 ResourceGroupResource.CreateResourceIdentifier(SubscriptionId, ResourceGroupName));
-            AIGatewayCollection collection = resourceGroup.GetAIGateways();
+            ApiManagementAIGatewayCollection collection = resourceGroup.GetApiManagementAIGateways();
 
-            AIGatewayData input = new AIGatewayData(AzureLocation.EastUS, new AIGatewayProperties())
+            ApiManagementAIGatewayData input = new ApiManagementAIGatewayData(AzureLocation.EastUS, new AIGatewayProperties())
             {
                 Sku = new AIGatewaySku("Standard") { Tier = AIGatewaySkuTier.Standard, Capacity = 1 }
             };
 
-            ArmOperation<AIGatewayResource> createOp = await collection.CreateOrUpdateAsync(WaitUntil.Completed, GatewayName, input);
+            ArmOperation<ApiManagementAIGatewayResource> createOp = await collection.CreateOrUpdateAsync(WaitUntil.Completed, GatewayName, input);
             Assert.That(createOp.HasValue, Is.True);
             Assert.That(createOp.Value.HasData, Is.True);
             Assert.That(createOp.Value.Data.Name, Is.EqualTo(GatewayName));
             Assert.That(createOp.Value.Data.ETag, Is.EqualTo(new ETag("\"etag-1\"")));
             Assert.That(transport.Requests[0].Uri.Query, Does.Contain("api-version=2026-09-01-preview"));
 
-            Response<AIGatewayResource> fetched = await resourceGroup.GetAIGatewayAsync(GatewayName);
+            Response<ApiManagementAIGatewayResource> fetched = await resourceGroup.GetApiManagementAIGatewayAsync(GatewayName);
             Assert.That(fetched.Value.Data.ETag, Is.EqualTo(new ETag("\"etag-1\"")));
             Assert.That(fetched.Value.Data.Properties.FrontendDefaultHostname, Is.EqualTo($"{GatewayName}.azure-api.net"));
 
-            AIGatewayPatch patch = new AIGatewayPatch
+            ApiManagementAIGatewayPatch patch = new ApiManagementAIGatewayPatch
             {
                 Sku = new AIGatewaySkuPatch { Name = "Premium", Capacity = 2 }
             };
             patch.Tags["env"] = "prod";
 
-            ArmOperation<AIGatewayResource> updateOp = await fetched.Value.UpdateAsync(
+            ArmOperation<ApiManagementAIGatewayResource> updateOp = await fetched.Value.UpdateAsync(
                 WaitUntil.Completed,
                 fetched.Value.Data.ETag.Value,
                 patch);
@@ -159,7 +159,7 @@ namespace Azure.ResourceManager.AIGateway.Tests
             ArmClient client = CreateMockArmClient(transport);
             ResourceGroupResource resourceGroup = client.GetResourceGroupResource(
                 ResourceGroupResource.CreateResourceIdentifier(SubscriptionId, ResourceGroupName));
-            AIGatewayCollection collection = resourceGroup.GetAIGateways();
+            ApiManagementAIGatewayCollection collection = resourceGroup.GetApiManagementAIGateways();
 
             Response<bool> exists = await collection.ExistsAsync("existing-gw");
             Assert.That(exists.Value, Is.True);
@@ -167,11 +167,11 @@ namespace Azure.ResourceManager.AIGateway.Tests
             Response<bool> missing = await collection.ExistsAsync("missing-gw");
             Assert.That(missing.Value, Is.False);
 
-            NullableResponse<AIGatewayResource> found = await collection.GetIfExistsAsync("existing-gw");
+            NullableResponse<ApiManagementAIGatewayResource> found = await collection.GetIfExistsAsync("existing-gw");
             Assert.That(found.HasValue, Is.True);
             Assert.That(found.Value.Data.Name, Is.EqualTo("existing-gw"));
 
-            NullableResponse<AIGatewayResource> notFound = await collection.GetIfExistsAsync("missing-gw");
+            NullableResponse<ApiManagementAIGatewayResource> notFound = await collection.GetIfExistsAsync("missing-gw");
             Assert.That(notFound.HasValue, Is.False);
         }
 
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.AIGateway.Tests
                 ResourceGroupResource.CreateResourceIdentifier(SubscriptionId, ResourceGroupName));
 
             List<string> rgNames = new List<string>();
-            await foreach (AIGatewayResource gateway in resourceGroup.GetAIGateways().GetAllAsync())
+            await foreach (ApiManagementAIGatewayResource gateway in resourceGroup.GetApiManagementAIGateways().GetAllAsync())
             {
                 rgNames.Add(gateway.Data.Name);
             }
@@ -214,7 +214,7 @@ namespace Azure.ResourceManager.AIGateway.Tests
                 SubscriptionResource.CreateResourceIdentifier(SubscriptionId));
 
             List<string> subNames = new List<string>();
-            await foreach (AIGatewayResource gateway in subscription.GetAIGatewaysAsync())
+            await foreach (ApiManagementAIGatewayResource gateway in subscription.GetApiManagementAIGatewaysAsync())
             {
                 subNames.Add(gateway.Data.Name);
             }
@@ -241,21 +241,21 @@ namespace Azure.ResourceManager.AIGateway.Tests
 
             Assert.CatchAsync<OperationCanceledException>(async () =>
             {
-                await foreach (AIGatewayResource _ in resourceGroup.GetAIGateways().GetAllAsync().WithCancellation(cts.Token))
+                await foreach (ApiManagementAIGatewayResource _ in resourceGroup.GetApiManagementAIGateways().GetAllAsync().WithCancellation(cts.Token))
                 {
                 }
             });
 
             Assert.CatchAsync<OperationCanceledException>(async () =>
             {
-                await foreach (AIGatewayResource _ in resourceGroup.GetAIGateways().GetAllAsync(cts.Token))
+                await foreach (ApiManagementAIGatewayResource _ in resourceGroup.GetApiManagementAIGateways().GetAllAsync(cts.Token))
                 {
                 }
             });
 
             Assert.CatchAsync<OperationCanceledException>(async () =>
             {
-                await foreach (AIGatewayResource _ in subscription.GetAIGatewaysAsync().WithCancellation(cts.Token))
+                await foreach (ApiManagementAIGatewayResource _ in subscription.GetApiManagementAIGatewaysAsync().WithCancellation(cts.Token))
                 {
                 }
             });
@@ -274,11 +274,11 @@ namespace Azure.ResourceManager.AIGateway.Tests
             });
 
             ArmClient client = CreateMockArmClient(transport);
-            ResourceIdentifier id = AIGatewayResource.CreateResourceIdentifier(SubscriptionId, ResourceGroupName, GatewayName);
-            AIGatewayResource resource = client.GetAIGatewayResource(id);
+            ResourceIdentifier id = ApiManagementAIGatewayResource.CreateResourceIdentifier(SubscriptionId, ResourceGroupName, GatewayName);
+            ApiManagementAIGatewayResource resource = client.GetApiManagementAIGatewayResource(id);
             Assert.That(resource.HasData, Is.False);
 
-            Response<AIGatewayResource> loaded = resource.Get();
+            Response<ApiManagementAIGatewayResource> loaded = resource.Get();
             Assert.That(loaded.Value.HasData, Is.True);
             Assert.That(loaded.Value.Data.Name, Is.EqualTo(GatewayName));
             Assert.That(loaded.Value.Data.ETag, Is.EqualTo(new ETag("\"etag-1\"")));

@@ -1,25 +1,34 @@
 namespace Azure.ResourceManager.AIGateway
 {
-    public partial class AIGatewayCollection : Azure.ResourceManager.ArmCollection, System.Collections.Generic.IAsyncEnumerable<Azure.ResourceManager.AIGateway.AIGatewayResource>, System.Collections.Generic.IEnumerable<Azure.ResourceManager.AIGateway.AIGatewayResource>, System.Collections.IEnumerable
+    public static partial class AIGatewayExtensions
     {
-        protected AIGatewayCollection() { }
-        public virtual Azure.ResourceManager.ArmOperation<Azure.ResourceManager.AIGateway.AIGatewayResource> CreateOrUpdate(Azure.WaitUntil waitUntil, string aiGatewayName, Azure.ResourceManager.AIGateway.AIGatewayData data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation<Azure.ResourceManager.AIGateway.AIGatewayResource>> CreateOrUpdateAsync(Azure.WaitUntil waitUntil, string aiGatewayName, Azure.ResourceManager.AIGateway.AIGatewayData data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public static Azure.Response<Azure.ResourceManager.AIGateway.ApiManagementAIGatewayResource> GetApiManagementAIGateway(this Azure.ResourceManager.Resources.ResourceGroupResource resourceGroupResource, string aiGatewayName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public static System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.AIGateway.ApiManagementAIGatewayResource>> GetApiManagementAIGatewayAsync(this Azure.ResourceManager.Resources.ResourceGroupResource resourceGroupResource, string aiGatewayName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public static Azure.ResourceManager.AIGateway.ApiManagementAIGatewayResource GetApiManagementAIGatewayResource(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id) { throw null; }
+        public static Azure.ResourceManager.AIGateway.ApiManagementAIGatewayCollection GetApiManagementAIGateways(this Azure.ResourceManager.Resources.ResourceGroupResource resourceGroupResource) { throw null; }
+        public static Azure.Pageable<Azure.ResourceManager.AIGateway.ApiManagementAIGatewayResource> GetApiManagementAIGateways(this Azure.ResourceManager.Resources.SubscriptionResource subscriptionResource, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public static Azure.AsyncPageable<Azure.ResourceManager.AIGateway.ApiManagementAIGatewayResource> GetApiManagementAIGatewaysAsync(this Azure.ResourceManager.Resources.SubscriptionResource subscriptionResource, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+    }
+    public partial class ApiManagementAIGatewayCollection : Azure.ResourceManager.ArmCollection, System.Collections.Generic.IAsyncEnumerable<Azure.ResourceManager.AIGateway.ApiManagementAIGatewayResource>, System.Collections.Generic.IEnumerable<Azure.ResourceManager.AIGateway.ApiManagementAIGatewayResource>, System.Collections.IEnumerable
+    {
+        protected ApiManagementAIGatewayCollection() { }
+        public virtual Azure.ResourceManager.ArmOperation<Azure.ResourceManager.AIGateway.ApiManagementAIGatewayResource> CreateOrUpdate(Azure.WaitUntil waitUntil, string aiGatewayName, Azure.ResourceManager.AIGateway.ApiManagementAIGatewayData data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation<Azure.ResourceManager.AIGateway.ApiManagementAIGatewayResource>> CreateOrUpdateAsync(Azure.WaitUntil waitUntil, string aiGatewayName, Azure.ResourceManager.AIGateway.ApiManagementAIGatewayData data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.Response<bool> Exists(string aiGatewayName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.Response<bool>> ExistsAsync(string aiGatewayName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Response<Azure.ResourceManager.AIGateway.AIGatewayResource> Get(string aiGatewayName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Pageable<Azure.ResourceManager.AIGateway.AIGatewayResource> GetAll(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.AsyncPageable<Azure.ResourceManager.AIGateway.AIGatewayResource> GetAllAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.AIGateway.AIGatewayResource>> GetAsync(string aiGatewayName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.NullableResponse<Azure.ResourceManager.AIGateway.AIGatewayResource> GetIfExists(string aiGatewayName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.NullableResponse<Azure.ResourceManager.AIGateway.AIGatewayResource>> GetIfExistsAsync(string aiGatewayName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        System.Collections.Generic.IAsyncEnumerator<Azure.ResourceManager.AIGateway.AIGatewayResource> System.Collections.Generic.IAsyncEnumerable<Azure.ResourceManager.AIGateway.AIGatewayResource>.GetAsyncEnumerator(System.Threading.CancellationToken cancellationToken) { throw null; }
-        System.Collections.Generic.IEnumerator<Azure.ResourceManager.AIGateway.AIGatewayResource> System.Collections.Generic.IEnumerable<Azure.ResourceManager.AIGateway.AIGatewayResource>.GetEnumerator() { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.AIGateway.ApiManagementAIGatewayResource> Get(string aiGatewayName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Pageable<Azure.ResourceManager.AIGateway.ApiManagementAIGatewayResource> GetAll(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.AsyncPageable<Azure.ResourceManager.AIGateway.ApiManagementAIGatewayResource> GetAllAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.AIGateway.ApiManagementAIGatewayResource>> GetAsync(string aiGatewayName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.NullableResponse<Azure.ResourceManager.AIGateway.ApiManagementAIGatewayResource> GetIfExists(string aiGatewayName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.NullableResponse<Azure.ResourceManager.AIGateway.ApiManagementAIGatewayResource>> GetIfExistsAsync(string aiGatewayName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        System.Collections.Generic.IAsyncEnumerator<Azure.ResourceManager.AIGateway.ApiManagementAIGatewayResource> System.Collections.Generic.IAsyncEnumerable<Azure.ResourceManager.AIGateway.ApiManagementAIGatewayResource>.GetAsyncEnumerator(System.Threading.CancellationToken cancellationToken) { throw null; }
+        System.Collections.Generic.IEnumerator<Azure.ResourceManager.AIGateway.ApiManagementAIGatewayResource> System.Collections.Generic.IEnumerable<Azure.ResourceManager.AIGateway.ApiManagementAIGatewayResource>.GetEnumerator() { throw null; }
         System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() { throw null; }
     }
-    public partial class AIGatewayData : Azure.ResourceManager.Models.TrackedResourceData, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.AIGateway.AIGatewayData>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.AIGateway.AIGatewayData>
+    public partial class ApiManagementAIGatewayData : Azure.ResourceManager.Models.TrackedResourceData, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.AIGateway.ApiManagementAIGatewayData>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.AIGateway.ApiManagementAIGatewayData>
     {
-        public AIGatewayData(Azure.Core.AzureLocation location, Azure.ResourceManager.AIGateway.Models.AIGatewayProperties properties) { }
+        public ApiManagementAIGatewayData(Azure.Core.AzureLocation location, Azure.ResourceManager.AIGateway.Models.AIGatewayProperties properties) { }
         public Azure.ETag? ETag { get { throw null; } }
         public Azure.ResourceManager.Models.ManagedServiceIdentity Identity { get { throw null; } set { } }
         public Azure.ResourceManager.AIGateway.Models.AIGatewayProperties Properties { get { throw null; } set { } }
@@ -28,39 +37,30 @@ namespace Azure.ResourceManager.AIGateway
         protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.Models.ResourceData PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.AIGateway.AIGatewayData System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.AIGateway.AIGatewayData>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.AIGateway.AIGatewayData>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.AIGateway.AIGatewayData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.AIGateway.AIGatewayData>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.AIGateway.AIGatewayData>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.AIGateway.AIGatewayData>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.AIGateway.ApiManagementAIGatewayData System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.AIGateway.ApiManagementAIGatewayData>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.AIGateway.ApiManagementAIGatewayData>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.AIGateway.ApiManagementAIGatewayData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.AIGateway.ApiManagementAIGatewayData>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.AIGateway.ApiManagementAIGatewayData>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.AIGateway.ApiManagementAIGatewayData>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
-    public static partial class AIGatewayExtensions
-    {
-        public static Azure.Response<Azure.ResourceManager.AIGateway.AIGatewayResource> GetAIGateway(this Azure.ResourceManager.Resources.ResourceGroupResource resourceGroupResource, string aiGatewayName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public static System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.AIGateway.AIGatewayResource>> GetAIGatewayAsync(this Azure.ResourceManager.Resources.ResourceGroupResource resourceGroupResource, string aiGatewayName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public static Azure.ResourceManager.AIGateway.AIGatewayResource GetAIGatewayResource(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id) { throw null; }
-        public static Azure.ResourceManager.AIGateway.AIGatewayCollection GetAIGateways(this Azure.ResourceManager.Resources.ResourceGroupResource resourceGroupResource) { throw null; }
-        public static Azure.Pageable<Azure.ResourceManager.AIGateway.AIGatewayResource> GetAIGateways(this Azure.ResourceManager.Resources.SubscriptionResource subscriptionResource, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public static Azure.AsyncPageable<Azure.ResourceManager.AIGateway.AIGatewayResource> GetAIGatewaysAsync(this Azure.ResourceManager.Resources.SubscriptionResource subscriptionResource, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-    }
-    public partial class AIGatewayResource : Azure.ResourceManager.ArmResource, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.AIGateway.AIGatewayData>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.AIGateway.AIGatewayData>
+    public partial class ApiManagementAIGatewayResource : Azure.ResourceManager.ArmResource, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.AIGateway.ApiManagementAIGatewayData>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.AIGateway.ApiManagementAIGatewayData>
     {
         public static readonly Azure.Core.ResourceType ResourceType;
-        protected AIGatewayResource() { }
-        public virtual Azure.ResourceManager.AIGateway.AIGatewayData Data { get { throw null; } }
+        protected ApiManagementAIGatewayResource() { }
+        public virtual Azure.ResourceManager.AIGateway.ApiManagementAIGatewayData Data { get { throw null; } }
         public virtual bool HasData { get { throw null; } }
         public static Azure.Core.ResourceIdentifier CreateResourceIdentifier(string subscriptionId, string resourceGroupName, string aiGatewayName) { throw null; }
         public virtual Azure.ResourceManager.ArmOperation Delete(Azure.WaitUntil waitUntil, Azure.ETag ifMatch, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation> DeleteAsync(Azure.WaitUntil waitUntil, Azure.ETag ifMatch, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Response<Azure.ResourceManager.AIGateway.AIGatewayResource> Get(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.AIGateway.AIGatewayResource>> GetAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        Azure.ResourceManager.AIGateway.AIGatewayData System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.AIGateway.AIGatewayData>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.AIGateway.AIGatewayData>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.AIGateway.AIGatewayData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.AIGateway.AIGatewayData>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.AIGateway.AIGatewayData>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.AIGateway.AIGatewayData>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        public virtual Azure.ResourceManager.ArmOperation<Azure.ResourceManager.AIGateway.AIGatewayResource> Update(Azure.WaitUntil waitUntil, Azure.ETag ifMatch, Azure.ResourceManager.AIGateway.Models.AIGatewayPatch patch, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation<Azure.ResourceManager.AIGateway.AIGatewayResource>> UpdateAsync(Azure.WaitUntil waitUntil, Azure.ETag ifMatch, Azure.ResourceManager.AIGateway.Models.AIGatewayPatch patch, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.AIGateway.ApiManagementAIGatewayResource> Get(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.AIGateway.ApiManagementAIGatewayResource>> GetAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        Azure.ResourceManager.AIGateway.ApiManagementAIGatewayData System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.AIGateway.ApiManagementAIGatewayData>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.AIGateway.ApiManagementAIGatewayData>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.AIGateway.ApiManagementAIGatewayData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.AIGateway.ApiManagementAIGatewayData>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.AIGateway.ApiManagementAIGatewayData>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.AIGateway.ApiManagementAIGatewayData>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        public virtual Azure.ResourceManager.ArmOperation<Azure.ResourceManager.AIGateway.ApiManagementAIGatewayResource> Update(Azure.WaitUntil waitUntil, Azure.ETag ifMatch, Azure.ResourceManager.AIGateway.Models.ApiManagementAIGatewayPatch patch, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation<Azure.ResourceManager.AIGateway.ApiManagementAIGatewayResource>> UpdateAsync(Azure.WaitUntil waitUntil, Azure.ETag ifMatch, Azure.ResourceManager.AIGateway.Models.ApiManagementAIGatewayPatch patch, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
     }
     public partial class AzureResourceManagerAIGatewayContext : System.ClientModel.Primitives.ModelReaderWriterContext
     {
@@ -74,40 +74,24 @@ namespace Azure.ResourceManager.AIGateway.Mocking
     public partial class MockableAIGatewayArmClient : Azure.ResourceManager.ArmResource
     {
         protected MockableAIGatewayArmClient() { }
-        public virtual Azure.ResourceManager.AIGateway.AIGatewayResource GetAIGatewayResource(Azure.Core.ResourceIdentifier id) { throw null; }
+        public virtual Azure.ResourceManager.AIGateway.ApiManagementAIGatewayResource GetApiManagementAIGatewayResource(Azure.Core.ResourceIdentifier id) { throw null; }
     }
     public partial class MockableAIGatewayResourceGroupResource : Azure.ResourceManager.ArmResource
     {
         protected MockableAIGatewayResourceGroupResource() { }
-        public virtual Azure.Response<Azure.ResourceManager.AIGateway.AIGatewayResource> GetAIGateway(string aiGatewayName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.AIGateway.AIGatewayResource>> GetAIGatewayAsync(string aiGatewayName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.ResourceManager.AIGateway.AIGatewayCollection GetAIGateways() { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.AIGateway.ApiManagementAIGatewayResource> GetApiManagementAIGateway(string aiGatewayName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.AIGateway.ApiManagementAIGatewayResource>> GetApiManagementAIGatewayAsync(string aiGatewayName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.ResourceManager.AIGateway.ApiManagementAIGatewayCollection GetApiManagementAIGateways() { throw null; }
     }
     public partial class MockableAIGatewaySubscriptionResource : Azure.ResourceManager.ArmResource
     {
         protected MockableAIGatewaySubscriptionResource() { }
-        public virtual Azure.Pageable<Azure.ResourceManager.AIGateway.AIGatewayResource> GetAIGateways(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.AsyncPageable<Azure.ResourceManager.AIGateway.AIGatewayResource> GetAIGatewaysAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Pageable<Azure.ResourceManager.AIGateway.ApiManagementAIGatewayResource> GetApiManagementAIGateways(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.AsyncPageable<Azure.ResourceManager.AIGateway.ApiManagementAIGatewayResource> GetApiManagementAIGatewaysAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
     }
 }
 namespace Azure.ResourceManager.AIGateway.Models
 {
-    public partial class AIGatewayPatch : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.AIGateway.Models.AIGatewayPatch>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.AIGateway.Models.AIGatewayPatch>
-    {
-        public AIGatewayPatch() { }
-        public Azure.ResourceManager.Models.ManagedServiceIdentity Identity { get { throw null; } set { } }
-        public Azure.ResourceManager.AIGateway.Models.AIGatewaySkuPatch Sku { get { throw null; } set { } }
-        public System.Collections.Generic.IDictionary<string, string> Tags { get { throw null; } }
-        protected virtual Azure.ResourceManager.AIGateway.Models.AIGatewayPatch JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.AIGateway.Models.AIGatewayPatch PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.AIGateway.Models.AIGatewayPatch System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.AIGateway.Models.AIGatewayPatch>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.AIGateway.Models.AIGatewayPatch>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.AIGateway.Models.AIGatewayPatch System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.AIGateway.Models.AIGatewayPatch>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.AIGateway.Models.AIGatewayPatch>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.AIGateway.Models.AIGatewayPatch>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
     public partial class AIGatewayProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.AIGateway.Models.AIGatewayProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.AIGateway.Models.AIGatewayProperties>
     {
         public AIGatewayProperties() { }
@@ -185,12 +169,28 @@ namespace Azure.ResourceManager.AIGateway.Models
         Standard = 2,
         Premium = 3,
     }
+    public partial class ApiManagementAIGatewayPatch : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.AIGateway.Models.ApiManagementAIGatewayPatch>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.AIGateway.Models.ApiManagementAIGatewayPatch>
+    {
+        public ApiManagementAIGatewayPatch() { }
+        public Azure.ResourceManager.Models.ManagedServiceIdentity Identity { get { throw null; } set { } }
+        public Azure.ResourceManager.AIGateway.Models.AIGatewaySkuPatch Sku { get { throw null; } set { } }
+        public System.Collections.Generic.IDictionary<string, string> Tags { get { throw null; } }
+        protected virtual Azure.ResourceManager.AIGateway.Models.ApiManagementAIGatewayPatch JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.AIGateway.Models.ApiManagementAIGatewayPatch PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.AIGateway.Models.ApiManagementAIGatewayPatch System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.AIGateway.Models.ApiManagementAIGatewayPatch>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.AIGateway.Models.ApiManagementAIGatewayPatch>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.AIGateway.Models.ApiManagementAIGatewayPatch System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.AIGateway.Models.ApiManagementAIGatewayPatch>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.AIGateway.Models.ApiManagementAIGatewayPatch>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.AIGateway.Models.ApiManagementAIGatewayPatch>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
     public static partial class ArmAIGatewayModelFactory
     {
-        public static Azure.ResourceManager.AIGateway.AIGatewayData AIGatewayData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, System.Collections.Generic.IDictionary<string, string> tags = null, Azure.Core.AzureLocation location = default(Azure.Core.AzureLocation), Azure.ResourceManager.AIGateway.Models.AIGatewayProperties properties = null, Azure.ResourceManager.Models.ManagedServiceIdentity identity = null, Azure.ResourceManager.AIGateway.Models.AIGatewaySku sku = null, Azure.ETag? eTag = default(Azure.ETag?)) { throw null; }
-        public static Azure.ResourceManager.AIGateway.Models.AIGatewayPatch AIGatewayPatch(System.Collections.Generic.IDictionary<string, string> tags = null, Azure.ResourceManager.Models.ManagedServiceIdentity identity = null, Azure.ResourceManager.AIGateway.Models.AIGatewaySkuPatch sku = null) { throw null; }
         public static Azure.ResourceManager.AIGateway.Models.AIGatewayProperties AIGatewayProperties(Azure.ResourceManager.AIGateway.Models.AIGatewayProvisioningState? provisioningState = default(Azure.ResourceManager.AIGateway.Models.AIGatewayProvisioningState?), string frontendDefaultHostname = null, Azure.Core.ResourceIdentifier backendSubnetId = null) { throw null; }
         public static Azure.ResourceManager.AIGateway.Models.AIGatewaySku AIGatewaySku(string name = null, Azure.ResourceManager.AIGateway.Models.AIGatewaySkuTier? tier = default(Azure.ResourceManager.AIGateway.Models.AIGatewaySkuTier?), string size = null, string family = null, int? capacity = default(int?)) { throw null; }
         public static Azure.ResourceManager.AIGateway.Models.AIGatewaySkuPatch AIGatewaySkuPatch(string name = null, Azure.ResourceManager.AIGateway.Models.AIGatewaySkuTier? tier = default(Azure.ResourceManager.AIGateway.Models.AIGatewaySkuTier?), string size = null, string family = null, int? capacity = default(int?)) { throw null; }
+        public static Azure.ResourceManager.AIGateway.ApiManagementAIGatewayData ApiManagementAIGatewayData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, System.Collections.Generic.IDictionary<string, string> tags = null, Azure.Core.AzureLocation location = default(Azure.Core.AzureLocation), Azure.ResourceManager.AIGateway.Models.AIGatewayProperties properties = null, Azure.ResourceManager.Models.ManagedServiceIdentity identity = null, Azure.ResourceManager.AIGateway.Models.AIGatewaySku sku = null, Azure.ETag? eTag = default(Azure.ETag?)) { throw null; }
+        public static Azure.ResourceManager.AIGateway.Models.ApiManagementAIGatewayPatch ApiManagementAIGatewayPatch(System.Collections.Generic.IDictionary<string, string> tags = null, Azure.ResourceManager.Models.ManagedServiceIdentity identity = null, Azure.ResourceManager.AIGateway.Models.AIGatewaySkuPatch sku = null) { throw null; }
     }
 }

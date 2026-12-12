@@ -19,36 +19,36 @@ using Azure.ResourceManager.Resources;
 namespace Azure.ResourceManager.AIGateway
 {
     /// <summary>
-    /// A class representing a AIGateway along with the instance operations that can be performed on it.
-    /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="AIGatewayResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
-    /// Otherwise you can get one from its parent resource <see cref="ResourceGroupResource"/> using the GetAIGateways method.
+    /// A class representing a ApiManagementAIGateway along with the instance operations that can be performed on it.
+    /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="ApiManagementAIGatewayResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
+    /// Otherwise you can get one from its parent resource <see cref="ResourceGroupResource"/> using the GetApiManagementAIGateways method.
     /// </summary>
-    public partial class AIGatewayResource : ArmResource
+    public partial class ApiManagementAIGatewayResource : ArmResource
     {
         private readonly ClientDiagnostics _aiGatewayResourcesClientDiagnostics;
         private readonly AiGatewayResources _aiGatewayResourcesRestClient;
-        private readonly AIGatewayData _data;
+        private readonly ApiManagementAIGatewayData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.ApiManagement/aigateways";
 
-        /// <summary> Initializes a new instance of AIGatewayResource for mocking. </summary>
-        protected AIGatewayResource()
+        /// <summary> Initializes a new instance of ApiManagementAIGatewayResource for mocking. </summary>
+        protected ApiManagementAIGatewayResource()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="AIGatewayResource"/> class. </summary>
+        /// <summary> Initializes a new instance of <see cref="ApiManagementAIGatewayResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="data"> The resource that is the target of operations. </param>
-        internal AIGatewayResource(ArmClient client, AIGatewayData data) : this(client, data.Id)
+        internal ApiManagementAIGatewayResource(ArmClient client, ApiManagementAIGatewayData data) : this(client, data.Id)
         {
             HasData = true;
             _data = data;
         }
 
-        /// <summary> Initializes a new instance of <see cref="AIGatewayResource"/> class. </summary>
+        /// <summary> Initializes a new instance of <see cref="ApiManagementAIGatewayResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
-        internal AIGatewayResource(ArmClient client, ResourceIdentifier id) : base(client, id)
+        internal ApiManagementAIGatewayResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
             _aiGatewayResourcesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.AIGateway", ResourceType.Namespace, Diagnostics);
             _aiGatewayResourcesRestClient = new AiGatewayResources(_aiGatewayResourcesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.ApiManagement/aigateways", out string aiGatewayResourcesApiVersionOverride) ? aiGatewayResourcesApiVersionOverride : "2026-09-01-preview");
@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.AIGateway
         public virtual bool HasData { get; }
 
         /// <summary> Gets the data representing this Feature. </summary>
-        public virtual AIGatewayData Data
+        public virtual ApiManagementAIGatewayData Data
         {
             get
             {
@@ -108,14 +108,14 @@ namespace Azure.ResourceManager.AIGateway
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="AIGatewayResource"/>. </description>
+        /// <description> <see cref="ApiManagementAIGatewayResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<Response<AIGatewayResource>> GetAsync(CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ApiManagementAIGatewayResource>> GetAsync(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _aiGatewayResourcesClientDiagnostics.CreateScope("AIGatewayResource.Get");
+            using DiagnosticScope scope = _aiGatewayResourcesClientDiagnostics.CreateScope("ApiManagementAIGatewayResource.Get");
             scope.Start();
             try
             {
@@ -125,12 +125,12 @@ namespace Azure.ResourceManager.AIGateway
                 };
                 HttpMessage message = _aiGatewayResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<AIGatewayData> response = Response.FromValue(AIGatewayData.FromResponse(result), result);
+                Response<ApiManagementAIGatewayData> response = Response.FromValue(ApiManagementAIGatewayData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new AIGatewayResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new ApiManagementAIGatewayResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -156,14 +156,14 @@ namespace Azure.ResourceManager.AIGateway
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="AIGatewayResource"/>. </description>
+        /// <description> <see cref="ApiManagementAIGatewayResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual Response<AIGatewayResource> Get(CancellationToken cancellationToken = default)
+        public virtual Response<ApiManagementAIGatewayResource> Get(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _aiGatewayResourcesClientDiagnostics.CreateScope("AIGatewayResource.Get");
+            using DiagnosticScope scope = _aiGatewayResourcesClientDiagnostics.CreateScope("ApiManagementAIGatewayResource.Get");
             scope.Start();
             try
             {
@@ -173,12 +173,12 @@ namespace Azure.ResourceManager.AIGateway
                 };
                 HttpMessage message = _aiGatewayResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<AIGatewayData> response = Response.FromValue(AIGatewayData.FromResponse(result), result);
+                Response<ApiManagementAIGatewayData> response = Response.FromValue(ApiManagementAIGatewayData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new AIGatewayResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new ApiManagementAIGatewayResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.AIGateway
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="AIGatewayResource"/>. </description>
+        /// <description> <see cref="ApiManagementAIGatewayResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -213,11 +213,11 @@ namespace Azure.ResourceManager.AIGateway
         /// <param name="patch"> The resource properties to be updated. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="patch"/> is null. </exception>
-        public virtual async Task<ArmOperation<AIGatewayResource>> UpdateAsync(WaitUntil waitUntil, ETag ifMatch, AIGatewayPatch patch, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<ApiManagementAIGatewayResource>> UpdateAsync(WaitUntil waitUntil, ETag ifMatch, ApiManagementAIGatewayPatch patch, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(patch, nameof(patch));
 
-            using DiagnosticScope scope = _aiGatewayResourcesClientDiagnostics.CreateScope("AIGatewayResource.Update");
+            using DiagnosticScope scope = _aiGatewayResourcesClientDiagnostics.CreateScope("ApiManagementAIGatewayResource.Update");
             scope.Start();
             try
             {
@@ -225,10 +225,10 @@ namespace Azure.ResourceManager.AIGateway
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _aiGatewayResourcesRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, ifMatch, AIGatewayPatch.ToRequestContent(patch), context);
+                HttpMessage message = _aiGatewayResourcesRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, ifMatch, ApiManagementAIGatewayPatch.ToRequestContent(patch), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                AIGatewayArmOperation<AIGatewayResource> operation = new AIGatewayArmOperation<AIGatewayResource>(
-                    new AIGatewayResourceOperationSource(Client),
+                AIGatewayArmOperation<ApiManagementAIGatewayResource> operation = new AIGatewayArmOperation<ApiManagementAIGatewayResource>(
+                    new ApiManagementAIGatewayResourceOperationSource(Client),
                     _aiGatewayResourcesClientDiagnostics,
                     Pipeline,
                     message.Request,
@@ -264,7 +264,7 @@ namespace Azure.ResourceManager.AIGateway
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="AIGatewayResource"/>. </description>
+        /// <description> <see cref="ApiManagementAIGatewayResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -273,11 +273,11 @@ namespace Azure.ResourceManager.AIGateway
         /// <param name="patch"> The resource properties to be updated. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="patch"/> is null. </exception>
-        public virtual ArmOperation<AIGatewayResource> Update(WaitUntil waitUntil, ETag ifMatch, AIGatewayPatch patch, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<ApiManagementAIGatewayResource> Update(WaitUntil waitUntil, ETag ifMatch, ApiManagementAIGatewayPatch patch, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(patch, nameof(patch));
 
-            using DiagnosticScope scope = _aiGatewayResourcesClientDiagnostics.CreateScope("AIGatewayResource.Update");
+            using DiagnosticScope scope = _aiGatewayResourcesClientDiagnostics.CreateScope("ApiManagementAIGatewayResource.Update");
             scope.Start();
             try
             {
@@ -285,10 +285,10 @@ namespace Azure.ResourceManager.AIGateway
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _aiGatewayResourcesRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, ifMatch, AIGatewayPatch.ToRequestContent(patch), context);
+                HttpMessage message = _aiGatewayResourcesRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, ifMatch, ApiManagementAIGatewayPatch.ToRequestContent(patch), context);
                 Response response = Pipeline.ProcessMessage(message, context);
-                AIGatewayArmOperation<AIGatewayResource> operation = new AIGatewayArmOperation<AIGatewayResource>(
-                    new AIGatewayResourceOperationSource(Client),
+                AIGatewayArmOperation<ApiManagementAIGatewayResource> operation = new AIGatewayArmOperation<ApiManagementAIGatewayResource>(
+                    new ApiManagementAIGatewayResourceOperationSource(Client),
                     _aiGatewayResourcesClientDiagnostics,
                     Pipeline,
                     message.Request,
@@ -324,7 +324,7 @@ namespace Azure.ResourceManager.AIGateway
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="AIGatewayResource"/>. </description>
+        /// <description> <see cref="ApiManagementAIGatewayResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -333,7 +333,7 @@ namespace Azure.ResourceManager.AIGateway
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual async Task<ArmOperation> DeleteAsync(WaitUntil waitUntil, ETag ifMatch, CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _aiGatewayResourcesClientDiagnostics.CreateScope("AIGatewayResource.Delete");
+            using DiagnosticScope scope = _aiGatewayResourcesClientDiagnostics.CreateScope("ApiManagementAIGatewayResource.Delete");
             scope.Start();
             try
             {
@@ -374,7 +374,7 @@ namespace Azure.ResourceManager.AIGateway
         /// </item>
         /// <item>
         /// <term> Resource. </term>
-        /// <description> <see cref="AIGatewayResource"/>. </description>
+        /// <description> <see cref="ApiManagementAIGatewayResource"/>. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -383,7 +383,7 @@ namespace Azure.ResourceManager.AIGateway
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual ArmOperation Delete(WaitUntil waitUntil, ETag ifMatch, CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _aiGatewayResourcesClientDiagnostics.CreateScope("AIGatewayResource.Delete");
+            using DiagnosticScope scope = _aiGatewayResourcesClientDiagnostics.CreateScope("ApiManagementAIGatewayResource.Delete");
             scope.Start();
             try
             {

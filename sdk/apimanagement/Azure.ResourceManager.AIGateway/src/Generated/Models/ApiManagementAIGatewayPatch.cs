@@ -13,23 +13,23 @@ using Azure.ResourceManager.Models;
 namespace Azure.ResourceManager.AIGateway.Models
 {
     /// <summary> Parameters for updating an AI Gateway. </summary>
-    public partial class AIGatewayPatch
+    public partial class ApiManagementAIGatewayPatch
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="AIGatewayPatch"/>. </summary>
-        public AIGatewayPatch()
+        /// <summary> Initializes a new instance of <see cref="ApiManagementAIGatewayPatch"/>. </summary>
+        public ApiManagementAIGatewayPatch()
         {
             Tags = new ChangeTrackingDictionary<string, string>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="AIGatewayPatch"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ApiManagementAIGatewayPatch"/>. </summary>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <param name="sku"> The SKU (Stock Keeping Unit) assigned to this resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AIGatewayPatch(IDictionary<string, string> tags, ManagedServiceIdentity identity, AIGatewaySkuPatch sku, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ApiManagementAIGatewayPatch(IDictionary<string, string> tags, ManagedServiceIdentity identity, AIGatewaySkuPatch sku, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Tags = tags;
             Identity = identity;

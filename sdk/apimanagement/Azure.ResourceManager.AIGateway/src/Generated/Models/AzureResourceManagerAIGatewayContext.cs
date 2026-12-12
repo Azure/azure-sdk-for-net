@@ -16,14 +16,14 @@ namespace Azure.ResourceManager.AIGateway
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
     [ModelReaderWriterBuildable(typeof(AiGatewayBackend))]
-    [ModelReaderWriterBuildable(typeof(AIGatewayData))]
     [ModelReaderWriterBuildable(typeof(AiGatewayFrontend))]
-    [ModelReaderWriterBuildable(typeof(AIGatewayPatch))]
     [ModelReaderWriterBuildable(typeof(AIGatewayProperties))]
-    [ModelReaderWriterBuildable(typeof(AIGatewayResource))]
     [ModelReaderWriterBuildable(typeof(AIGatewaySku))]
     [ModelReaderWriterBuildable(typeof(AIGatewaySkuPatch))]
     [ModelReaderWriterBuildable(typeof(AiGatewaySubnet))]
+    [ModelReaderWriterBuildable(typeof(ApiManagementAIGatewayData))]
+    [ModelReaderWriterBuildable(typeof(ApiManagementAIGatewayPatch))]
+    [ModelReaderWriterBuildable(typeof(ApiManagementAIGatewayResource))]
     [ModelReaderWriterBuildable(typeof(ManagedServiceIdentity))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
     [ModelReaderWriterBuildable(typeof(UserAssignedIdentity))]

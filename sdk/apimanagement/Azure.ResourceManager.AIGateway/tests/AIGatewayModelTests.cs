@@ -23,9 +23,9 @@ namespace Azure.ResourceManager.AIGateway.Tests
         [Test]
         public void ResourceTypeAndCreateResourceIdentifier()
         {
-            Assert.That(AIGatewayResource.ResourceType, Is.EqualTo(new ResourceType("Microsoft.ApiManagement/aigateways")));
+            Assert.That(ApiManagementAIGatewayResource.ResourceType, Is.EqualTo(new ResourceType("Microsoft.ApiManagement/aigateways")));
 
-            ResourceIdentifier id = AIGatewayResource.CreateResourceIdentifier(
+            ResourceIdentifier id = ApiManagementAIGatewayResource.CreateResourceIdentifier(
                 "00000000-0000-0000-0000-000000000000",
                 "rg-aigateway",
                 "my-gateway");
@@ -33,14 +33,14 @@ namespace Azure.ResourceManager.AIGateway.Tests
             Assert.That(
                 id.ToString(),
                 Is.EqualTo("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-aigateway/providers/Microsoft.ApiManagement/aigateways/my-gateway"));
-            Assert.That(id.ResourceType, Is.EqualTo(AIGatewayResource.ResourceType));
+            Assert.That(id.ResourceType, Is.EqualTo(ApiManagementAIGatewayResource.ResourceType));
             Assert.That(id.Name, Is.EqualTo("my-gateway"));
         }
 
         [Test]
         public void ModelFactoryCreatesExpectedModelsWithTypedETag()
         {
-            ResourceIdentifier id = AIGatewayResource.CreateResourceIdentifier(
+            ResourceIdentifier id = ApiManagementAIGatewayResource.CreateResourceIdentifier(
                 "00000000-0000-0000-0000-000000000000",
                 "rg-aigateway",
                 "my-gateway");
@@ -60,10 +60,10 @@ namespace Azure.ResourceManager.AIGateway.Tests
                 family: "A",
                 capacity: 2);
 
-            AIGatewayData data = ArmAIGatewayModelFactory.AIGatewayData(
+            ApiManagementAIGatewayData data = ArmAIGatewayModelFactory.ApiManagementAIGatewayData(
                 id: id,
                 name: "my-gateway",
-                resourceType: AIGatewayResource.ResourceType,
+                resourceType: ApiManagementAIGatewayResource.ResourceType,
                 tags: new Dictionary<string, string> { ["env"] = "test" },
                 location: AzureLocation.EastUS,
                 properties: properties,
@@ -90,7 +90,7 @@ namespace Azure.ResourceManager.AIGateway.Tests
                 family: "B",
                 capacity: 4);
 
-            AIGatewayPatch patch = ArmAIGatewayModelFactory.AIGatewayPatch(
+            ApiManagementAIGatewayPatch patch = ArmAIGatewayModelFactory.ApiManagementAIGatewayPatch(
                 tags: new Dictionary<string, string> { ["tier"] = "premium" },
                 identity: new ManagedServiceIdentity(ManagedServiceIdentityType.None),
                 sku: skuPatch);
@@ -103,7 +103,7 @@ namespace Azure.ResourceManager.AIGateway.Tests
         }
 
         [Test]
-        public void AIGatewayDataJsonRoundTripPreservesETagAndProperties()
+        public void ApiManagementAIGatewayDataJsonRoundTripPreservesETagAndProperties()
         {
             const string json = """
                 {
@@ -134,7 +134,7 @@ namespace Azure.ResourceManager.AIGateway.Tests
                 }
                 """;
 
-            AIGatewayData data = ModelReaderWriter.Read<AIGatewayData>(
+            ApiManagementAIGatewayData data = ModelReaderWriter.Read<ApiManagementAIGatewayData>(
                 BinaryData.FromString(json),
                 ModelReaderWriterOptions.Json,
                 AzureResourceManagerAIGatewayContext.Default);
@@ -176,9 +176,9 @@ namespace Azure.ResourceManager.AIGateway.Tests
         }
 
         [Test]
-        public void AIGatewayPatchJsonRoundTrip()
+        public void ApiManagementAIGatewayPatchJsonRoundTrip()
         {
-            AIGatewayPatch patch = new AIGatewayPatch
+            ApiManagementAIGatewayPatch patch = new ApiManagementAIGatewayPatch
             {
                 Sku = new AIGatewaySkuPatch
                 {
@@ -194,7 +194,7 @@ namespace Azure.ResourceManager.AIGateway.Tests
                 ModelReaderWriterOptions.Json,
                 AzureResourceManagerAIGatewayContext.Default);
 
-            AIGatewayPatch deserialized = ModelReaderWriter.Read<AIGatewayPatch>(
+            ApiManagementAIGatewayPatch deserialized = ModelReaderWriter.Read<ApiManagementAIGatewayPatch>(
                 serialized,
                 ModelReaderWriterOptions.Json,
                 AzureResourceManagerAIGatewayContext.Default);

@@ -29,12 +29,12 @@ namespace Azure.ResourceManager.AIGateway.Models
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <param name="sku"> The SKU (Stock Keeping Unit) assigned to this resource. </param>
         /// <param name="eTag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
-        /// <returns> A new <see cref="AIGateway.AIGatewayData"/> instance for mocking. </returns>
-        public static AIGatewayData AIGatewayData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, AIGatewayProperties properties = default, ManagedServiceIdentity identity = default, AIGatewaySku sku = default, ETag? eTag = default)
+        /// <returns> A new <see cref="AIGateway.ApiManagementAIGatewayData"/> instance for mocking. </returns>
+        public static ApiManagementAIGatewayData ApiManagementAIGatewayData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, AIGatewayProperties properties = default, ManagedServiceIdentity identity = default, AIGatewaySku sku = default, ETag? eTag = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new AIGatewayData(
+            return new ApiManagementAIGatewayData(
                 id,
                 name,
                 resourceType,
@@ -79,12 +79,12 @@ namespace Azure.ResourceManager.AIGateway.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <param name="sku"> The SKU (Stock Keeping Unit) assigned to this resource. </param>
-        /// <returns> A new <see cref="Models.AIGatewayPatch"/> instance for mocking. </returns>
-        public static AIGatewayPatch AIGatewayPatch(IDictionary<string, string> tags = default, ManagedServiceIdentity identity = default, AIGatewaySkuPatch sku = default)
+        /// <returns> A new <see cref="Models.ApiManagementAIGatewayPatch"/> instance for mocking. </returns>
+        public static ApiManagementAIGatewayPatch ApiManagementAIGatewayPatch(IDictionary<string, string> tags = default, ManagedServiceIdentity identity = default, AIGatewaySkuPatch sku = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new AIGatewayPatch(tags ?? new ChangeTrackingDictionary<string, string>(), identity, sku, default);
+            return new ApiManagementAIGatewayPatch(tags ?? new ChangeTrackingDictionary<string, string>(), identity, sku, default);
         }
 
         /// <summary> SKU fields to update on an AI Gateway. </summary>
