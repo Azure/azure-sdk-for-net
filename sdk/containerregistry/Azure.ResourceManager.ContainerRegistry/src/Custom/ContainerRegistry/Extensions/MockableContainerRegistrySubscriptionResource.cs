@@ -7,10 +7,11 @@ using Microsoft.TypeSpec.Generator.Customizations;
 
 namespace Azure.ResourceManager.ContainerRegistry.Mocking
 {
-    // The subscription-level CheckContainerRegistryNameAvailability operation uses the client's fixed
+    // The subscription-level CheckContainerRegistryNameAvailability provider action uses the client's fixed
     // _apiVersion instead of _getApiVersion, ignoring ArmClientOptions.SetApiVersion(ContainerRegistryResource.ResourceType, ...).
-    // Preserve the GA 1.4.0 API-version override lookup on RegistriesRestClient until subscription non-resource
-    // operations honor resource API-version overrides (see https://github.com/Azure/azure-sdk-for-net/issues/65190).
+    // Preserve the GA 1.4.0 API-version override lookup on RegistriesRestClient until MockableResourceProvider
+    // resolves resource-type API-version overrides for mixed REST clients with non-resource provider actions
+    // (see https://github.com/Azure/azure-sdk-for-net/issues/65629).
     [CodeGenSuppress(nameof(RegistriesRestClient))]
     public partial class MockableContainerRegistrySubscriptionResource
     {

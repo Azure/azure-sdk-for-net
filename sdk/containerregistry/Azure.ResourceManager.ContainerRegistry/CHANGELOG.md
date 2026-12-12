@@ -10,6 +10,7 @@
 ### Bugs Fixed
 
 - Fixed `ConnectedRegistryData.Mode` so values assigned on request models are serialized to `properties.mode` and values returned by the service are deserialized into `Mode` (regressed in `1.5.0-beta.3` through `1.5.0-beta.5`).
+- Fixed `CheckContainerRegistryNameAvailability` to honor `ArmClientOptions.SetApiVersion(ContainerRegistryResource.ResourceType, ...)` again (regressed in `1.5.0-beta.3` through `1.5.0-beta.5`).
 
 ### Other Changes
 
