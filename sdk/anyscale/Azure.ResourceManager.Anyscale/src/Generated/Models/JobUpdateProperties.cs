@@ -22,15 +22,15 @@ namespace Azure.ResourceManager.Anyscale.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="JobUpdateProperties"/>. </summary>
-        /// <param name="config"> The configuration for the job. </param>
+        /// <param name="configuration"> The configuration for the job. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal JobUpdateProperties(JobConfig config, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal JobUpdateProperties(AnyscaleJobConfiguration configuration, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            Config = config;
+            Configuration = configuration;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The configuration for the job. </summary>
-        public JobConfig Config { get; set; }
+        public AnyscaleJobConfiguration Configuration { get; set; }
     }
 }

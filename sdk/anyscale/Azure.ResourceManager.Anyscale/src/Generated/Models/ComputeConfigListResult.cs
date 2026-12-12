@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.Anyscale.Models
 
         /// <summary> Initializes a new instance of <see cref="ComputeConfigListResult"/>. </summary>
         /// <param name="value"> The ComputeConfig items on this page. </param>
-        internal ComputeConfigListResult(IEnumerable<ComputeConfigData> value)
+        internal ComputeConfigListResult(IEnumerable<AnyscaleComputeConfigurationData> value)
         {
             Value = value.ToList();
         }
@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.Anyscale.Models
         /// <param name="value"> The ComputeConfig items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ComputeConfigListResult(IList<ComputeConfigData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ComputeConfigListResult(IList<AnyscaleComputeConfigurationData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.Anyscale.Models
         }
 
         /// <summary> The ComputeConfig items on this page. </summary>
-        public IList<ComputeConfigData> Value { get; }
+        public IList<AnyscaleComputeConfigurationData> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         public Uri NextLink { get; }

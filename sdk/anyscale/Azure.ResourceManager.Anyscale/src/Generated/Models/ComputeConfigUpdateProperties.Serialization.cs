@@ -74,10 +74,10 @@ namespace Azure.ResourceManager.Anyscale.Models
             {
                 throw new FormatException($"The model {nameof(ComputeConfigUpdateProperties)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(Spec))
+            if (Optional.IsDefined(Specification))
             {
                 writer.WritePropertyName("spec"u8);
-                writer.WriteObjectValue(Spec, options);
+                writer.WriteObjectValue(Specification, options);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.Anyscale.Models
             {
                 return null;
             }
-            ComputeConfigSpec spec = default;
+            AnyscaleComputeConfigurationSpecification specification = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.Anyscale.Models
                     {
                         continue;
                     }
-                    spec = ComputeConfigSpec.DeserializeComputeConfigSpec(prop.Value, options);
+                    specification = AnyscaleComputeConfigurationSpecification.DeserializeAnyscaleComputeConfigurationSpecification(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.Anyscale.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ComputeConfigUpdateProperties(spec, additionalBinaryDataProperties);
+            return new ComputeConfigUpdateProperties(specification, additionalBinaryDataProperties);
         }
     }
 }

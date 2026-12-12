@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.Anyscale.Models
 
         /// <summary> Initializes a new instance of <see cref="AgreementListResult"/>. </summary>
         /// <param name="value"> The Agreement items on this page. </param>
-        internal AgreementListResult(IEnumerable<AgreementData> value)
+        internal AgreementListResult(IEnumerable<AnyscaleAgreementData> value)
         {
             Value = value.ToList();
         }
@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.Anyscale.Models
         /// <param name="value"> The Agreement items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AgreementListResult(IList<AgreementData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AgreementListResult(IList<AnyscaleAgreementData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.Anyscale.Models
         }
 
         /// <summary> The Agreement items on this page. </summary>
-        public IList<AgreementData> Value { get; }
+        public IList<AnyscaleAgreementData> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         public Uri NextLink { get; }

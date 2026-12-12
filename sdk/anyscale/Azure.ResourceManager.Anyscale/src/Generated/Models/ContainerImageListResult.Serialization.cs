@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.Anyscale.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (ContainerImageData item in Value)
+            foreach (AnyscaleContainerImageData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.Anyscale.Models
             {
                 return null;
             }
-            IList<ContainerImageData> value = default;
+            IList<AnyscaleContainerImageData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<ContainerImageData> array = new List<ContainerImageData>();
+                    List<AnyscaleContainerImageData> array = new List<AnyscaleContainerImageData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ContainerImageData.DeserializeContainerImageData(item, options));
+                        array.Add(AnyscaleContainerImageData.DeserializeAnyscaleContainerImageData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.Anyscale.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ContainerImageListResult(value ?? new ChangeTrackingList<ContainerImageData>(), nextLink, additionalBinaryDataProperties);
+            return new ContainerImageListResult(value ?? new ChangeTrackingList<AnyscaleContainerImageData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

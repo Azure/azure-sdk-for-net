@@ -6,7 +6,6 @@
 #nullable disable
 
 using System;
-using System.ClientModel.Primitives;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -14,7 +13,6 @@ using Azure.Core;
 using Azure.Core.Pipeline;
 using Azure.ResourceManager;
 using Azure.ResourceManager.Anyscale;
-using Azure.ResourceManager.Models;
 using Azure.ResourceManager.Resources;
 
 namespace Azure.ResourceManager.Anyscale.Mocking
@@ -24,8 +22,6 @@ namespace Azure.ResourceManager.Anyscale.Mocking
     {
         private ClientDiagnostics _cloudsClientDiagnostics;
         private Clouds _cloudsRestClient;
-        private ClientDiagnostics _operationStatusesClientDiagnostics;
-        private OperationStatuses _operationStatusesRestClient;
 
         /// <summary> Initializes a new instance of MockableAnyscaleSubscriptionResource for mocking. </summary>
         protected MockableAnyscaleSubscriptionResource()
@@ -43,15 +39,11 @@ namespace Azure.ResourceManager.Anyscale.Mocking
 
         private Clouds CloudsRestClient => _cloudsRestClient ??= new Clouds(CloudsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Anyscale.Platform/clouds", out string apiVersion) ? apiVersion : "2026-09-01");
 
-        private ClientDiagnostics OperationStatusesClientDiagnostics => _operationStatusesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Anyscale.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
-
-        private OperationStatuses OperationStatusesRestClient => _operationStatusesRestClient ??= new OperationStatuses(OperationStatusesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-09-01");
-
-        /// <summary> Gets a collection of Agreements in the <see cref="SubscriptionResource"/>. </summary>
-        /// <returns> An object representing collection of Agreements and their operations over a AgreementResource. </returns>
-        public virtual AgreementCollection GetAgreements()
+        /// <summary> Gets a collection of AnyscaleAgreements in the <see cref="SubscriptionResource"/>. </summary>
+        /// <returns> An object representing collection of AnyscaleAgreements and their operations over a AnyscaleAgreementResource. </returns>
+        public virtual AnyscaleAgreementCollection GetAnyscaleAgreements()
         {
-            return GetCachedClient(client => new AgreementCollection(client, Id));
+            return GetCachedClient(client => new AnyscaleAgreementCollection(client, Id));
         }
 
         /// <summary>
@@ -76,11 +68,11 @@ namespace Azure.ResourceManager.Anyscale.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="agreementName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="agreementName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<AgreementResource>> GetAgreementAsync(string agreementName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AnyscaleAgreementResource>> GetAnyscaleAgreementAsync(string agreementName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(agreementName, nameof(agreementName));
 
-            return await GetAgreements().GetAsync(agreementName, cancellationToken).ConfigureAwait(false);
+            return await GetAnyscaleAgreements().GetAsync(agreementName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -105,11 +97,11 @@ namespace Azure.ResourceManager.Anyscale.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="agreementName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="agreementName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<AgreementResource> GetAgreement(string agreementName, CancellationToken cancellationToken = default)
+        public virtual Response<AnyscaleAgreementResource> GetAnyscaleAgreement(string agreementName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(agreementName, nameof(agreementName));
 
-            return GetAgreements().Get(agreementName, cancellationToken);
+            return GetAnyscaleAgreements().Get(agreementName, cancellationToken);
         }
 
         /// <summary>
@@ -130,14 +122,14 @@ namespace Azure.ResourceManager.Anyscale.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="CloudResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<CloudResource> GetCloudsAsync(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="AnyscaleCloudResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<AnyscaleCloudResource> GetAnyscaleCloudsAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<CloudData, CloudResource>(new CloudDataAsync0CollectionResultOfT(CloudsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAnyscaleSubscriptionResource.GetClouds"), data => new CloudResource(Client, data));
+            return new AsyncPageableWrapper<AnyscaleCloudData, AnyscaleCloudResource>(new Clouds.GetBySubscriptionAsyncCollectionResultOfT(CloudsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAnyscaleSubscriptionResource.GetAnyscaleClouds"), data => new AnyscaleCloudResource(Client, data));
         }
 
         /// <summary>
@@ -158,114 +150,14 @@ namespace Azure.ResourceManager.Anyscale.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="CloudResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<CloudResource> GetClouds(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="AnyscaleCloudResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<AnyscaleCloudResource> GetAnyscaleClouds(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<CloudData, CloudResource>(new CloudData0CollectionResultOfT(CloudsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAnyscaleSubscriptionResource.GetClouds"), data => new CloudResource(Client, data));
-        }
-
-        /// <summary>
-        /// Returns the current status of an asynchronous operation.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/providers/Anyscale.Platform/locations/{location}/operationStatuses/{operationId}. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> OperationStatuses_Get. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2026-09-01. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="location"> The name of the Azure region. </param>
-        /// <param name="operationId"> The ID of an ongoing async operation. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Response<OperationStatusResult>> GetAsync(AzureLocation location, string operationId, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
-
-            using DiagnosticScope scope = OperationStatusesClientDiagnostics.CreateScope("MockableAnyscaleSubscriptionResource.Get");
-            scope.Start();
-            try
-            {
-                RequestContext context = new RequestContext
-                {
-                    CancellationToken = cancellationToken
-                };
-                HttpMessage message = OperationStatusesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), location, operationId, context);
-                Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<OperationStatusResult> response = Response.FromValue(ModelReaderWriter.Read<OperationStatusResult>(result.Content, ModelSerializationExtensions.WireOptions, AzureResourceManagerAnyscaleContext.Default), result);
-                if (response.Value == null)
-                {
-                    throw new RequestFailedException(response.GetRawResponse());
-                }
-                return response;
-            }
-            catch (Exception e)
-            {
-                scope.Failed(e);
-                throw;
-            }
-        }
-
-        /// <summary>
-        /// Returns the current status of an asynchronous operation.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/providers/Anyscale.Platform/locations/{location}/operationStatuses/{operationId}. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> OperationStatuses_Get. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2026-09-01. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="location"> The name of the Azure region. </param>
-        /// <param name="operationId"> The ID of an ongoing async operation. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Response<OperationStatusResult> Get(AzureLocation location, string operationId, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
-
-            using DiagnosticScope scope = OperationStatusesClientDiagnostics.CreateScope("MockableAnyscaleSubscriptionResource.Get");
-            scope.Start();
-            try
-            {
-                RequestContext context = new RequestContext
-                {
-                    CancellationToken = cancellationToken
-                };
-                HttpMessage message = OperationStatusesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), location, operationId, context);
-                Response result = Pipeline.ProcessMessage(message, context);
-                Response<OperationStatusResult> response = Response.FromValue(ModelReaderWriter.Read<OperationStatusResult>(result.Content, ModelSerializationExtensions.WireOptions, AzureResourceManagerAnyscaleContext.Default), result);
-                if (response.Value == null)
-                {
-                    throw new RequestFailedException(response.GetRawResponse());
-                }
-                return response;
-            }
-            catch (Exception e)
-            {
-                scope.Failed(e);
-                throw;
-            }
+            return new PageableWrapper<AnyscaleCloudData, AnyscaleCloudResource>(new Clouds.GetBySubscriptionCollectionResultOfT(CloudsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableAnyscaleSubscriptionResource.GetAnyscaleClouds"), data => new AnyscaleCloudResource(Client, data));
         }
     }
 }

@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.Anyscale.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (CloudResourceData item in Value)
+            foreach (AnyscaleComputeResourceData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.Anyscale.Models
             {
                 return null;
             }
-            IList<CloudResourceData> value = default;
+            IList<AnyscaleComputeResourceData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<CloudResourceData> array = new List<CloudResourceData>();
+                    List<AnyscaleComputeResourceData> array = new List<AnyscaleComputeResourceData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(CloudResourceData.DeserializeCloudResourceData(item, options));
+                        array.Add(AnyscaleComputeResourceData.DeserializeAnyscaleComputeResourceData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.Anyscale.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new CloudResourceListResult(value ?? new ChangeTrackingList<CloudResourceData>(), nextLink, additionalBinaryDataProperties);
+            return new CloudResourceListResult(value ?? new ChangeTrackingList<AnyscaleComputeResourceData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

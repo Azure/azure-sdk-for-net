@@ -24,10 +24,10 @@ namespace Azure.ResourceManager.Anyscale.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="Anyscale.AgreementData"/> instance for mocking. </returns>
-        public static AgreementData AgreementData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AgreementProperties properties = default)
+        /// <returns> A new <see cref="Anyscale.AnyscaleAgreementData"/> instance for mocking. </returns>
+        public static AnyscaleAgreementData AnyscaleAgreementData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AnyscaleAgreementProperties properties = default)
         {
-            return new AgreementData(
+            return new AnyscaleAgreementData(
                 id,
                 name,
                 resourceType,
@@ -42,10 +42,10 @@ namespace Azure.ResourceManager.Anyscale.Models
         /// <param name="agreementLink"> URL to view/download the agreement document. </param>
         /// <param name="status"> Current status of the agreement. </param>
         /// <param name="effectiveOn"> Date from which the agreement is effective (UTC). Present once accepted. </param>
-        /// <returns> A new <see cref="Models.AgreementProperties"/> instance for mocking. </returns>
-        public static AgreementProperties AgreementProperties(ProvisioningState? provisioningState = default, string displayName = default, Uri agreementLink = default, AgreementStatus? status = default, DateTimeOffset? effectiveOn = default)
+        /// <returns> A new <see cref="Models.AnyscaleAgreementProperties"/> instance for mocking. </returns>
+        public static AnyscaleAgreementProperties AnyscaleAgreementProperties(AnyscaleProvisioningState? provisioningState = default, string displayName = default, Uri agreementLink = default, AnyscaleAgreementStatus? status = default, DateTimeOffset? effectiveOn = default)
         {
-            return new AgreementProperties(
+            return new AnyscaleAgreementProperties(
                 provisioningState,
                 displayName,
                 agreementLink,
@@ -62,12 +62,12 @@ namespace Azure.ResourceManager.Anyscale.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="Anyscale.CloudData"/> instance for mocking. </returns>
-        public static CloudData CloudData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, CloudProperties properties = default)
+        /// <returns> A new <see cref="Anyscale.AnyscaleCloudData"/> instance for mocking. </returns>
+        public static AnyscaleCloudData AnyscaleCloudData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, AnyscaleCloudProperties properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new CloudData(
+            return new AnyscaleCloudData(
                 id,
                 name,
                 resourceType,
@@ -82,20 +82,10 @@ namespace Azure.ResourceManager.Anyscale.Models
         /// <param name="acrResourceId"> Optional Azure Container Registry resource ID for image builds. </param>
         /// <param name="ssoUri"> The SSO URL for the cloud. </param>
         /// <param name="provisioningState"> The provisioning state of the cloud resource. </param>
-        /// <returns> A new <see cref="Models.CloudProperties"/> instance for mocking. </returns>
-        public static CloudProperties CloudProperties(ResourceIdentifier acrResourceId = default, Uri ssoUri = default, ProvisioningState? provisioningState = default)
+        /// <returns> A new <see cref="Models.AnyscaleCloudProperties"/> instance for mocking. </returns>
+        public static AnyscaleCloudProperties AnyscaleCloudProperties(ResourceIdentifier acrResourceId = default, Uri ssoUri = default, AnyscaleProvisioningState? provisioningState = default)
         {
-            return new CloudProperties(acrResourceId, ssoUri, provisioningState, default);
-        }
-
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="cloudUpdateAcrResourceId"> Optional Azure Container Registry resource ID for image builds. </param>
-        /// <returns> A new <see cref="Models.CloudPatch"/> instance for mocking. </returns>
-        public static CloudPatch CloudPatch(IDictionary<string, string> tags = default, ResourceIdentifier cloudUpdateAcrResourceId = default)
-        {
-            tags ??= new ChangeTrackingDictionary<string, string>();
-
-            return new CloudPatch(tags ?? new ChangeTrackingDictionary<string, string>(), cloudUpdateAcrResourceId is null ? default : new CloudUpdateProperties(cloudUpdateAcrResourceId, default), default);
+            return new AnyscaleCloudProperties(acrResourceId, ssoUri, provisioningState, default);
         }
 
         /// <summary> Anyscale cloud resource. </summary>
@@ -106,12 +96,12 @@ namespace Azure.ResourceManager.Anyscale.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="Anyscale.CloudResourceData"/> instance for mocking. </returns>
-        public static CloudResourceData CloudResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, CloudResourceProperties properties = default)
+        /// <returns> A new <see cref="Anyscale.AnyscaleComputeResourceData"/> instance for mocking. </returns>
+        public static AnyscaleComputeResourceData AnyscaleComputeResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, AnyscaleComputeResourceProperties properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new CloudResourceData(
+            return new AnyscaleComputeResourceData(
                 id,
                 name,
                 resourceType,
@@ -129,11 +119,7 @@ namespace Azure.ResourceManager.Anyscale.Models
         /// </param>
         /// <param name="provider"> Provider of the cloud resource. </param>
         /// <param name="computeStack"> Compute stack of the cloud resource. </param>
-        /// <param name="cloudStorageBucketName">
-        /// A fully qualified storage bucket name for cloud storage,
-        /// e.g. s3://bucket-name, gs://bucket-name, or
-        /// abfss://bucket-name
-        /// </param>
+        /// <param name="cloudStorageBucketUri"> A fully qualified storage bucket URI for cloud storage, e.g. s3://bucket-name, gs://bucket-name, or abfss://bucket-name@account.dfs.core.windows.net. </param>
         /// <param name="cloudStorageBucketEndpoint"> The cloud storage bucket endpoint. </param>
         /// <param name="region">
         /// The cloud provider region of this cloud resource, e.g. us-west-2. For Generic clouds this is a
@@ -146,14 +132,14 @@ namespace Azure.ResourceManager.Anyscale.Models
         /// </param>
         /// <param name="anyscaleOperatorIamIdentity"> The principal ID of the managed identity that will be used by the Anyscale operator. </param>
         /// <param name="provisioningState"> The provisioning state of the cloud resource. </param>
-        /// <returns> A new <see cref="Models.CloudResourceProperties"/> instance for mocking. </returns>
-        public static CloudResourceProperties CloudResourceProperties(string cloudResourceId = default, Provider provider = default, ComputeStack computeStack = default, Uri cloudStorageBucketName = default, Uri cloudStorageBucketEndpoint = default, string region = default, string cloudStorageBucketRegion = default, string anyscaleOperatorIamIdentity = default, ProvisioningState? provisioningState = default)
+        /// <returns> A new <see cref="Models.AnyscaleComputeResourceProperties"/> instance for mocking. </returns>
+        public static AnyscaleComputeResourceProperties AnyscaleComputeResourceProperties(string cloudResourceId = default, AnyscaleCloudProvider provider = default, AnyscaleComputeStack computeStack = default, Uri cloudStorageBucketUri = default, Uri cloudStorageBucketEndpoint = default, string region = default, string cloudStorageBucketRegion = default, string anyscaleOperatorIamIdentity = default, AnyscaleProvisioningState? provisioningState = default)
         {
-            return new CloudResourceProperties(
+            return new AnyscaleComputeResourceProperties(
                 cloudResourceId,
                 provider,
                 computeStack,
-                cloudStorageBucketName,
+                cloudStorageBucketUri,
                 cloudStorageBucketEndpoint,
                 region,
                 cloudStorageBucketRegion,
@@ -165,31 +151,27 @@ namespace Azure.ResourceManager.Anyscale.Models
         /// <summary> The type used for update operations of the CloudResource. </summary>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="Models.CloudResourcePatch"/> instance for mocking. </returns>
-        public static CloudResourcePatch CloudResourcePatch(IDictionary<string, string> tags = default, CloudResourceUpdateProperties properties = default)
+        /// <returns> A new <see cref="Models.AnyscaleComputeResourcePatch"/> instance for mocking. </returns>
+        public static AnyscaleComputeResourcePatch AnyscaleComputeResourcePatch(IDictionary<string, string> tags = default, AnyscaleComputeResourceUpdateProperties properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new CloudResourcePatch(tags ?? new ChangeTrackingDictionary<string, string>(), properties, default);
+            return new AnyscaleComputeResourcePatch(tags ?? new ChangeTrackingDictionary<string, string>(), properties, default);
         }
 
         /// <summary> The updatable properties of the CloudResource. </summary>
         /// <param name="provider"> Provider of the cloud resource. </param>
         /// <param name="computeStack"> Compute stack of the cloud resource. </param>
-        /// <param name="cloudStorageBucketName">
-        /// A fully qualified storage bucket name for cloud storage,
-        /// e.g. s3://bucket-name, gs://bucket-name, or
-        /// abfss://bucket-name
-        /// </param>
+        /// <param name="cloudStorageBucketUri"> A fully qualified storage bucket URI for cloud storage, e.g. s3://bucket-name, gs://bucket-name, or abfss://bucket-name@account.dfs.core.windows.net. </param>
         /// <param name="cloudStorageBucketEndpoint"> The cloud storage bucket endpoint. </param>
         /// <param name="anyscaleOperatorIamIdentity"> The principal ID of the managed identity that will be used by the Anyscale operator. </param>
-        /// <returns> A new <see cref="Models.CloudResourceUpdateProperties"/> instance for mocking. </returns>
-        public static CloudResourceUpdateProperties CloudResourceUpdateProperties(Provider? provider = default, ComputeStack? computeStack = default, Uri cloudStorageBucketName = default, Uri cloudStorageBucketEndpoint = default, string anyscaleOperatorIamIdentity = default)
+        /// <returns> A new <see cref="Models.AnyscaleComputeResourceUpdateProperties"/> instance for mocking. </returns>
+        public static AnyscaleComputeResourceUpdateProperties AnyscaleComputeResourceUpdateProperties(AnyscaleCloudProvider? provider = default, AnyscaleComputeStack? computeStack = default, Uri cloudStorageBucketUri = default, Uri cloudStorageBucketEndpoint = default, string anyscaleOperatorIamIdentity = default)
         {
-            return new CloudResourceUpdateProperties(
+            return new AnyscaleComputeResourceUpdateProperties(
                 provider,
                 computeStack,
-                cloudStorageBucketName,
+                cloudStorageBucketUri,
                 cloudStorageBucketEndpoint,
                 anyscaleOperatorIamIdentity,
                 default);
@@ -201,10 +183,10 @@ namespace Azure.ResourceManager.Anyscale.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="Anyscale.ComputeConfigData"/> instance for mocking. </returns>
-        public static ComputeConfigData ComputeConfigData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ComputeConfigProperties properties = default)
+        /// <returns> A new <see cref="Anyscale.AnyscaleComputeConfigurationData"/> instance for mocking. </returns>
+        public static AnyscaleComputeConfigurationData AnyscaleComputeConfigurationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AnyscaleComputeConfigurationProperties properties = default)
         {
-            return new ComputeConfigData(
+            return new AnyscaleComputeConfigurationData(
                 id,
                 name,
                 resourceType,
@@ -213,37 +195,38 @@ namespace Azure.ResourceManager.Anyscale.Models
                 default);
         }
 
-        /// <param name="specOptions"> A list of the compute config options. </param>
-        /// <param name="uri"> The URL to the compute config overview page in the Anyscale console. </param>
+        /// <param name="specificationOptions"> A list of the compute config options. </param>
+        /// <param name="consoleUri"> The URL to the compute config overview page in the Anyscale console. </param>
         /// <param name="revision"> The current revision number. This is incremented when the compute config is updated. </param>
         /// <param name="provisioningState"> The provisioning state of the compute config. </param>
-        /// <returns> A new <see cref="Models.ComputeConfigProperties"/> instance for mocking. </returns>
-        public static ComputeConfigProperties ComputeConfigProperties(IEnumerable<ComputeConfigSpecOption> specOptions = default, Uri uri = default, int? revision = default, ProvisioningState? provisioningState = default)
+        /// <returns> A new <see cref="Models.AnyscaleComputeConfigurationProperties"/> instance for mocking. </returns>
+        public static AnyscaleComputeConfigurationProperties AnyscaleComputeConfigurationProperties(IEnumerable<AnyscaleComputeConfigurationProfile> specificationOptions = default, Uri consoleUri = default, int? revision = default, AnyscaleProvisioningState? provisioningState = default)
         {
-            return new ComputeConfigProperties(specOptions is null ? default : new ComputeConfigSpec((specOptions ?? new ChangeTrackingList<ComputeConfigSpecOption>()).ToList(), default), uri, revision, provisioningState, default);
+            return new AnyscaleComputeConfigurationProperties(specificationOptions is null ? default : new AnyscaleComputeConfigurationSpecification((specificationOptions ?? new ChangeTrackingList<AnyscaleComputeConfigurationProfile>()).ToList(), default), consoleUri, revision, provisioningState, default);
         }
 
         /// <summary> One compute config option. </summary>
-        /// <param name="cloudResourceNames"> The resource IDs of the cloud resources to use for this compute config under the Anyscale cloud to launch the cluster. If not specified, all cloud resources will be used. </param>
+        /// <param name="cloudResourceIds"> The resource IDs of the cloud resources to use for this compute config under the Anyscale cloud to launch the cluster. If not specified, all cloud resources will be used. </param>
         /// <param name="headNode"> The node type to use for the head node. </param>
         /// <param name="workerNodes"> The node types to use for the worker nodes. </param>
         /// <param name="zones"> The availability zones that sessions are allowed to be launched in, e.g. "eastus-1". If not specified or "any" is provided as the option, any AZ may be used. If "any" is provided, it must be the only item in the list. </param>
-        /// <param name="advancedInstanceConfig"> Advanced configurations for this deployment compute config to pass to the cloud provider when launching this instance. </param>
+        /// <param name="advancedInstanceConfiguration"> Advanced configurations for this deployment compute config to pass to the cloud provider when launching this instance. </param>
         /// <param name="flags"> A set of advanced cluster-level flags that can be used to configure a particular workload. </param>
-        /// <returns> A new <see cref="Models.ComputeConfigSpecOption"/> instance for mocking. </returns>
-        public static ComputeConfigSpecOption ComputeConfigSpecOption(IEnumerable<ResourceIdentifier> cloudResourceNames = default, NodeType headNode = default, IEnumerable<WorkerNode> workerNodes = default, IEnumerable<string> zones = default, string advancedInstanceConfig = default, ComputeConfigSpecOptionFlags flags = default)
+        /// <returns> A new <see cref="Models.AnyscaleComputeConfigurationProfile"/> instance for mocking. </returns>
+        public static AnyscaleComputeConfigurationProfile AnyscaleComputeConfigurationProfile(IEnumerable<ResourceIdentifier> cloudResourceIds = default, AnyscaleNodeType headNode = default, IEnumerable<AnyscaleWorkerNode> workerNodes = default, IEnumerable<string> zones = default, string advancedInstanceConfiguration = default, IDictionary<string, BinaryData> flags = default)
         {
-            cloudResourceNames ??= new ChangeTrackingList<ResourceIdentifier>();
-            workerNodes ??= new ChangeTrackingList<WorkerNode>();
+            cloudResourceIds ??= new ChangeTrackingList<ResourceIdentifier>();
+            workerNodes ??= new ChangeTrackingList<AnyscaleWorkerNode>();
             zones ??= new ChangeTrackingList<string>();
+            flags ??= new ChangeTrackingDictionary<string, BinaryData>();
 
-            return new ComputeConfigSpecOption(
-                (cloudResourceNames ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
+            return new AnyscaleComputeConfigurationProfile(
+                (cloudResourceIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(),
                 headNode,
-                (workerNodes ?? new ChangeTrackingList<WorkerNode>()).ToList(),
+                (workerNodes ?? new ChangeTrackingList<AnyscaleWorkerNode>()).ToList(),
                 (zones ?? new ChangeTrackingList<string>()).ToList(),
-                advancedInstanceConfig,
-                flags,
+                advancedInstanceConfiguration,
+                flags ?? new ChangeTrackingDictionary<string, BinaryData>(),
                 default);
         }
 
@@ -254,20 +237,24 @@ namespace Azure.ResourceManager.Anyscale.Models
         /// <param name="requiredResources"> Required resources for compute node type which specifies the actual CPU, memory, and GPU resources that should be allocated for this node type. </param>
         /// <param name="labels"> Labels to associate the node with for Ray scheduling purposes. </param>
         /// <param name="requiredLabels"> Required labels that must be present on the node for node (pod) scheduling purposes. </param>
-        /// <param name="advancedInstanceConfig"> Advanced configurations for this compute node type to pass to the cloud provider when launching this instance. </param>
+        /// <param name="advancedInstanceConfiguration"> Advanced configurations for this compute node type to pass to the cloud provider when launching this instance. </param>
         /// <param name="flags"> A set of advanced node-level flags that can be used to configure a particular workload. </param>
-        /// <returns> A new <see cref="Models.NodeType"/> instance for mocking. </returns>
-        public static NodeType NodeType(string name = default, string instanceType = default, LogicalResources resources = default, PhysicalResources requiredResources = default, NodeTypeLabels labels = default, NodeTypeRequiredLabels requiredLabels = default, string advancedInstanceConfig = default, NodeTypeFlags flags = default)
+        /// <returns> A new <see cref="Models.AnyscaleNodeType"/> instance for mocking. </returns>
+        public static AnyscaleNodeType AnyscaleNodeType(string name = default, string instanceType = default, AnyscaleLogicalResources resources = default, AnyscalePhysicalResources requiredResources = default, IDictionary<string, string> labels = default, IDictionary<string, string> requiredLabels = default, string advancedInstanceConfiguration = default, IDictionary<string, BinaryData> flags = default)
         {
-            return new NodeType(
+            labels ??= new ChangeTrackingDictionary<string, string>();
+            requiredLabels ??= new ChangeTrackingDictionary<string, string>();
+            flags ??= new ChangeTrackingDictionary<string, BinaryData>();
+
+            return new AnyscaleNodeType(
                 name,
                 instanceType,
                 resources,
                 requiredResources,
-                labels,
-                requiredLabels,
-                advancedInstanceConfig,
-                flags,
+                labels ?? new ChangeTrackingDictionary<string, string>(),
+                requiredLabels ?? new ChangeTrackingDictionary<string, string>(),
+                advancedInstanceConfiguration,
+                flags ?? new ChangeTrackingDictionary<string, BinaryData>(),
                 default);
         }
 
@@ -277,23 +264,18 @@ namespace Azure.ResourceManager.Anyscale.Models
         /// <param name="memory"> Amount of memory to allocate to the Python worker. </param>
         /// <param name="objectStoreMemory"> The amount of memory in bytes allocated for the Ray object store on this node. </param>
         /// <param name="customResources"> Custom resources for this node to be used by Ray autoscaler. </param>
-        /// <returns> A new <see cref="Models.LogicalResources"/> instance for mocking. </returns>
-        public static LogicalResources LogicalResources(long? cpu = default, long? gpu = default, long? memory = default, long? objectStoreMemory = default, LogicalResourcesCustomResources customResources = default)
+        /// <returns> A new <see cref="Models.AnyscaleLogicalResources"/> instance for mocking. </returns>
+        public static AnyscaleLogicalResources AnyscaleLogicalResources(long? cpu = default, long? gpu = default, long? memory = default, long? objectStoreMemory = default, IDictionary<string, double> customResources = default)
         {
-            return new LogicalResources(
+            customResources ??= new ChangeTrackingDictionary<string, double>();
+
+            return new AnyscaleLogicalResources(
                 cpu,
                 gpu,
                 memory,
                 objectStoreMemory,
-                customResources,
+                customResources ?? new ChangeTrackingDictionary<string, double>(),
                 default);
-        }
-
-        /// <summary> The LogicalResourcesCustomResources. </summary>
-        /// <returns> A new <see cref="Models.LogicalResourcesCustomResources"/> instance for mocking. </returns>
-        public static LogicalResourcesCustomResources LogicalResourcesCustomResources()
-        {
-            return new LogicalResourcesCustomResources(default);
         }
 
         /// <summary> Physical resources for the underlying node type. </summary>
@@ -303,10 +285,10 @@ namespace Azure.ResourceManager.Anyscale.Models
         /// <param name="tpu"> Number of TPUs to allocate. </param>
         /// <param name="accelerator"> Type of accelerator (e.g., 'T4', 'L4', 'H100'). </param>
         /// <param name="cpuArchitecture"> CPU architecture type. </param>
-        /// <returns> A new <see cref="Models.PhysicalResources"/> instance for mocking. </returns>
-        public static PhysicalResources PhysicalResources(long? cpu = default, long? gpu = default, long? memory = default, long? tpu = default, string accelerator = default, CpuArchitecture? cpuArchitecture = default)
+        /// <returns> A new <see cref="Models.AnyscalePhysicalResources"/> instance for mocking. </returns>
+        public static AnyscalePhysicalResources AnyscalePhysicalResources(long? cpu = default, long? gpu = default, long? memory = default, long? tpu = default, string accelerator = default, AnyscaleCpuArchitecture? cpuArchitecture = default)
         {
-            return new PhysicalResources(
+            return new AnyscalePhysicalResources(
                 cpu,
                 gpu,
                 memory,
@@ -316,27 +298,6 @@ namespace Azure.ResourceManager.Anyscale.Models
                 default);
         }
 
-        /// <summary> The NodeTypeLabels. </summary>
-        /// <returns> A new <see cref="Models.NodeTypeLabels"/> instance for mocking. </returns>
-        public static NodeTypeLabels NodeTypeLabels()
-        {
-            return new NodeTypeLabels(default);
-        }
-
-        /// <summary> The NodeTypeRequiredLabels. </summary>
-        /// <returns> A new <see cref="Models.NodeTypeRequiredLabels"/> instance for mocking. </returns>
-        public static NodeTypeRequiredLabels NodeTypeRequiredLabels()
-        {
-            return new NodeTypeRequiredLabels(default);
-        }
-
-        /// <summary> The NodeTypeFlags. </summary>
-        /// <returns> A new <see cref="Models.NodeTypeFlags"/> instance for mocking. </returns>
-        public static NodeTypeFlags NodeTypeFlags()
-        {
-            return new NodeTypeFlags(default);
-        }
-
         /// <summary> Configuration for a worker node group. </summary>
         /// <param name="name"> Unique name of this node group. </param>
         /// <param name="instanceType"> The cloud provider instance type to use for this node. Optional when using requiredResources. </param>
@@ -344,41 +305,31 @@ namespace Azure.ResourceManager.Anyscale.Models
         /// <param name="requiredResources"> Required resources for compute node type which specifies the actual CPU, memory, and GPU resources that should be allocated for this node type. </param>
         /// <param name="labels"> Labels to associate the node with for Ray scheduling purposes. </param>
         /// <param name="requiredLabels"> Required labels that must be present on the node for node (pod) scheduling purposes. </param>
-        /// <param name="advancedInstanceConfig"> Advanced configurations for this compute node type to pass to the cloud provider when launching this instance. </param>
+        /// <param name="advancedInstanceConfiguration"> Advanced configurations for this compute node type to pass to the cloud provider when launching this instance. </param>
         /// <param name="flags"> A set of advanced node-level flags that can be used to configure a particular workload. </param>
         /// <param name="minNodes"> Minimum number of nodes of this type that will be kept running in the cluster. </param>
         /// <param name="maxNodes"> Maximum number of nodes of this type that can be running in the cluster. </param>
         /// <param name="marketType"> Market type of the instances. </param>
-        /// <returns> A new <see cref="Models.WorkerNode"/> instance for mocking. </returns>
-        public static WorkerNode WorkerNode(string name = default, string instanceType = default, LogicalResources resources = default, PhysicalResources requiredResources = default, NodeTypeLabels labels = default, NodeTypeRequiredLabels requiredLabels = default, string advancedInstanceConfig = default, NodeTypeFlags flags = default, int? minNodes = default, int? maxNodes = default, MarketType? marketType = default)
+        /// <returns> A new <see cref="Models.AnyscaleWorkerNode"/> instance for mocking. </returns>
+        public static AnyscaleWorkerNode AnyscaleWorkerNode(string name = default, string instanceType = default, AnyscaleLogicalResources resources = default, AnyscalePhysicalResources requiredResources = default, IDictionary<string, string> labels = default, IDictionary<string, string> requiredLabels = default, string advancedInstanceConfiguration = default, IDictionary<string, BinaryData> flags = default, int? minNodes = default, int? maxNodes = default, AnyscaleNodeMarketType? marketType = default)
         {
-            return new WorkerNode(
+            labels ??= new ChangeTrackingDictionary<string, string>();
+            requiredLabels ??= new ChangeTrackingDictionary<string, string>();
+            flags ??= new ChangeTrackingDictionary<string, BinaryData>();
+
+            return new AnyscaleWorkerNode(
                 name,
                 instanceType,
                 resources,
                 requiredResources,
-                labels,
-                requiredLabels,
-                advancedInstanceConfig,
-                flags,
+                labels ?? new ChangeTrackingDictionary<string, string>(),
+                requiredLabels ?? new ChangeTrackingDictionary<string, string>(),
+                advancedInstanceConfiguration,
+                flags ?? new ChangeTrackingDictionary<string, BinaryData>(),
                 default,
                 minNodes,
                 maxNodes,
                 marketType);
-        }
-
-        /// <summary> The ComputeConfigSpecOptionFlags. </summary>
-        /// <returns> A new <see cref="Models.ComputeConfigSpecOptionFlags"/> instance for mocking. </returns>
-        public static ComputeConfigSpecOptionFlags ComputeConfigSpecOptionFlags()
-        {
-            return new ComputeConfigSpecOptionFlags(default);
-        }
-
-        /// <param name="computeConfigUpdateSpecOptions"> A list of the compute config options. </param>
-        /// <returns> A new <see cref="Models.ComputeConfigPatch"/> instance for mocking. </returns>
-        public static ComputeConfigPatch ComputeConfigPatch(IEnumerable<ComputeConfigSpecOption> computeConfigUpdateSpecOptions = default)
-        {
-            return new ComputeConfigPatch(computeConfigUpdateSpecOptions is null ? default : new ComputeConfigUpdateProperties(computeConfigUpdateSpecOptions is null ? default : new ComputeConfigSpec((computeConfigUpdateSpecOptions ?? new ChangeTrackingList<ComputeConfigSpecOption>()).ToList(), default), default), default);
         }
 
         /// <summary> A container image used by Anyscale workloads. </summary>
@@ -387,10 +338,10 @@ namespace Azure.ResourceManager.Anyscale.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="Anyscale.ContainerImageData"/> instance for mocking. </returns>
-        public static ContainerImageData ContainerImageData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ContainerImageProperties properties = default)
+        /// <returns> A new <see cref="Anyscale.AnyscaleContainerImageData"/> instance for mocking. </returns>
+        public static AnyscaleContainerImageData AnyscaleContainerImageData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AnyscaleContainerImageProperties properties = default)
         {
-            return new ContainerImageData(
+            return new AnyscaleContainerImageData(
                 id,
                 name,
                 resourceType,
@@ -401,18 +352,18 @@ namespace Azure.ResourceManager.Anyscale.Models
 
         /// <summary> Properties of a container image. Exactly one of `containerfile` or `containerImageUri` must be provided. </summary>
         /// <param name="containerfile"> Containerfile content to use to build the container image. Mutually exclusive with containerImageUri. </param>
-        /// <param name="containerImageUri"> A pre-built container image reference from an external registry, such as registry/repository:tag or registry/repository@sha256:digest. Mutually exclusive with containerfile. </param>
-        /// <param name="uri"> The URL link of the container image to the Anyscale console. </param>
+        /// <param name="containerImageReference"> A pre-built container image reference from an external registry, such as registry/repository:tag or registry/repository@sha256:digest. Mutually exclusive with containerfile. </param>
+        /// <param name="consoleUri"> The URL link of the container image to the Anyscale console. </param>
         /// <param name="revision"> The current revision number. This is incremented when the container image is updated. </param>
         /// <param name="buildState"> The current state of the container image build. </param>
         /// <param name="provisioningState"> The provisioning state of the container image. </param>
-        /// <returns> A new <see cref="Models.ContainerImageProperties"/> instance for mocking. </returns>
-        public static ContainerImageProperties ContainerImageProperties(string containerfile = default, string containerImageUri = default, Uri uri = default, int? revision = default, ContainerImageBuildState? buildState = default, ProvisioningState? provisioningState = default)
+        /// <returns> A new <see cref="Models.AnyscaleContainerImageProperties"/> instance for mocking. </returns>
+        public static AnyscaleContainerImageProperties AnyscaleContainerImageProperties(string containerfile = default, string containerImageReference = default, Uri consoleUri = default, int? revision = default, AnyscaleContainerImageBuildState? buildState = default, AnyscaleProvisioningState? provisioningState = default)
         {
-            return new ContainerImageProperties(
+            return new AnyscaleContainerImageProperties(
                 containerfile,
-                containerImageUri,
-                uri,
+                containerImageReference,
+                consoleUri,
                 revision,
                 buildState,
                 provisioningState,
@@ -421,19 +372,19 @@ namespace Azure.ResourceManager.Anyscale.Models
 
         /// <summary> The type used for update operations of the ContainerImage. </summary>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="Models.ContainerImagePatch"/> instance for mocking. </returns>
-        public static ContainerImagePatch ContainerImagePatch(ContainerImageUpdateProperties properties = default)
+        /// <returns> A new <see cref="Models.AnyscaleContainerImagePatch"/> instance for mocking. </returns>
+        public static AnyscaleContainerImagePatch AnyscaleContainerImagePatch(AnyscaleContainerImageUpdateProperties properties = default)
         {
-            return new ContainerImagePatch(properties, default);
+            return new AnyscaleContainerImagePatch(properties, default);
         }
 
         /// <summary> The updatable properties of the ContainerImage. </summary>
         /// <param name="containerfile"> Containerfile content to use to build the container image. Mutually exclusive with containerImageUri. </param>
-        /// <param name="containerImageUri"> A pre-built container image reference from an external registry, such as registry/repository:tag or registry/repository@sha256:digest. Mutually exclusive with containerfile. </param>
-        /// <returns> A new <see cref="Models.ContainerImageUpdateProperties"/> instance for mocking. </returns>
-        public static ContainerImageUpdateProperties ContainerImageUpdateProperties(string containerfile = default, string containerImageUri = default)
+        /// <param name="containerImageReference"> A pre-built container image reference from an external registry, such as registry/repository:tag or registry/repository@sha256:digest. Mutually exclusive with containerfile. </param>
+        /// <returns> A new <see cref="Models.AnyscaleContainerImageUpdateProperties"/> instance for mocking. </returns>
+        public static AnyscaleContainerImageUpdateProperties AnyscaleContainerImageUpdateProperties(string containerfile = default, string containerImageReference = default)
         {
-            return new ContainerImageUpdateProperties(containerfile, containerImageUri, default);
+            return new AnyscaleContainerImageUpdateProperties(containerfile, containerImageReference, default);
         }
 
         /// <summary> A job that runs a workload in an Anyscale project. </summary>
@@ -442,10 +393,10 @@ namespace Azure.ResourceManager.Anyscale.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="Anyscale.JobData"/> instance for mocking. </returns>
-        public static JobData JobData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, JobProperties properties = default)
+        /// <returns> A new <see cref="Anyscale.AnyscaleJobData"/> instance for mocking. </returns>
+        public static AnyscaleJobData AnyscaleJobData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AnyscaleJobProperties properties = default)
         {
-            return new JobData(
+            return new AnyscaleJobData(
                 id,
                 name,
                 resourceType,
@@ -455,65 +406,52 @@ namespace Azure.ResourceManager.Anyscale.Models
         }
 
         /// <summary> The properties of the job. </summary>
-        /// <param name="config"> The configuration for the job. </param>
+        /// <param name="configuration"> The configuration for the job. </param>
         /// <param name="state"> The current state of the job. </param>
-        /// <param name="uri"> The URL to the job overview page in the Anyscale console. </param>
+        /// <param name="consoleUri"> The URL to the job overview page in the Anyscale console. </param>
         /// <param name="provisioningState"> The provisioning state of the job. </param>
-        /// <returns> A new <see cref="Models.JobProperties"/> instance for mocking. </returns>
-        public static JobProperties JobProperties(JobConfig config = default, JobState? state = default, Uri uri = default, ProvisioningState? provisioningState = default)
+        /// <returns> A new <see cref="Models.AnyscaleJobProperties"/> instance for mocking. </returns>
+        public static AnyscaleJobProperties AnyscaleJobProperties(AnyscaleJobConfiguration configuration = default, AnyscaleJobState? state = default, Uri consoleUri = default, AnyscaleProvisioningState? provisioningState = default)
         {
-            return new JobProperties(config, state, uri, provisioningState, default);
+            return new AnyscaleJobProperties(configuration, state, consoleUri, provisioningState, default);
         }
 
         /// <summary> The configuration of the job. </summary>
-        /// <param name="imageUri"> The Ray container image reference to use for the job, such as registry/repository:tag or registry/repository@sha256:digest. </param>
-        /// <param name="computeConfig"> The compute configuration for the job, either the name of predefined compute config or an inline compute configs object. </param>
+        /// <param name="imageReference"> The Ray container image reference to use for the job, such as registry/repository:tag or registry/repository@sha256:digest. </param>
+        /// <param name="computeConfiguration"> The compute configuration for the job, either the resource ID of a predefined compute configuration or an inline compute configuration specification. </param>
         /// <param name="entrypoint"> Command that will be run to execute the job, e.g. 'python main.py'. </param>
-        /// <param name="workingDir"> The remote archive location where your code will run, such as an abfss://, s3://, gs://, or https:// path. </param>
-        /// <param name="pyModules"> Remote locations of Python modules to install along with the runtime environment. </param>
+        /// <param name="workingDirectory"> The remote archive location where your code will run, such as an abfss://, s3://, gs://, or https:// path. </param>
+        /// <param name="pythonModules"> Remote locations of Python modules to install along with the runtime environment. </param>
         /// <param name="pipRequirements"> Pip package requirements to install on top of the image, such as package names, version specifiers, or requirements-file arguments. </param>
-        /// <param name="envVars"> Environment variables to set. </param>
+        /// <param name="environmentVariables"> Environment variables to set. </param>
         /// <param name="maxRetries"> Maximum number of times the job will be retried before being marked failed. </param>
         /// <param name="timeout"> The timeout in seconds for each job run. </param>
-        /// <returns> A new <see cref="Models.JobConfig"/> instance for mocking. </returns>
-        public static JobConfig JobConfig(string imageUri = default, ComputeConfigSpecOrReference computeConfig = default, string entrypoint = default, string workingDir = default, IEnumerable<string> pyModules = default, IEnumerable<string> pipRequirements = default, JobConfigEnvVars envVars = default, int? maxRetries = default, TimeSpan? timeout = default)
+        /// <returns> A new <see cref="Models.AnyscaleJobConfiguration"/> instance for mocking. </returns>
+        public static AnyscaleJobConfiguration AnyscaleJobConfiguration(string imageReference = default, AnyscaleComputeConfigurationSpecificationOrReference computeConfiguration = default, string entrypoint = default, string workingDirectory = default, IEnumerable<string> pythonModules = default, IEnumerable<string> pipRequirements = default, IDictionary<string, string> environmentVariables = default, int? maxRetries = default, TimeSpan? timeout = default)
         {
-            pyModules ??= new ChangeTrackingList<string>();
+            pythonModules ??= new ChangeTrackingList<string>();
             pipRequirements ??= new ChangeTrackingList<string>();
+            environmentVariables ??= new ChangeTrackingDictionary<string, string>();
 
-            return new JobConfig(
-                imageUri,
-                computeConfig,
+            return new AnyscaleJobConfiguration(
+                imageReference,
+                computeConfiguration,
                 entrypoint,
-                workingDir,
-                (pyModules ?? new ChangeTrackingList<string>()).ToList(),
+                workingDirectory,
+                (pythonModules ?? new ChangeTrackingList<string>()).ToList(),
                 (pipRequirements ?? new ChangeTrackingList<string>()).ToList(),
-                envVars,
+                environmentVariables ?? new ChangeTrackingDictionary<string, string>(),
                 maxRetries,
                 timeout,
                 default);
         }
 
-        /// <param name="specOptions"> A list of the compute config options. </param>
-        /// <param name="computeConfigName"> The resource ID of an existing predefined compute config. </param>
-        /// <returns> A new <see cref="Models.ComputeConfigSpecOrReference"/> instance for mocking. </returns>
-        public static ComputeConfigSpecOrReference ComputeConfigSpecOrReference(IEnumerable<ComputeConfigSpecOption> specOptions = default, ResourceIdentifier computeConfigName = default)
+        /// <param name="specificationOptions"> A list of the compute config options. </param>
+        /// <param name="computeConfigurationId"> The resource ID of an existing predefined compute config. </param>
+        /// <returns> A new <see cref="Models.AnyscaleComputeConfigurationSpecificationOrReference"/> instance for mocking. </returns>
+        public static AnyscaleComputeConfigurationSpecificationOrReference AnyscaleComputeConfigurationSpecificationOrReference(IEnumerable<AnyscaleComputeConfigurationProfile> specificationOptions = default, ResourceIdentifier computeConfigurationId = default)
         {
-            return new ComputeConfigSpecOrReference(specOptions is null ? default : new ComputeConfigSpec((specOptions ?? new ChangeTrackingList<ComputeConfigSpecOption>()).ToList(), default), computeConfigName, default);
-        }
-
-        /// <summary> The JobConfigEnvVars. </summary>
-        /// <returns> A new <see cref="Models.JobConfigEnvVars"/> instance for mocking. </returns>
-        public static JobConfigEnvVars JobConfigEnvVars()
-        {
-            return new JobConfigEnvVars(default);
-        }
-
-        /// <param name="jobUpdateConfig"> The configuration for the job. </param>
-        /// <returns> A new <see cref="Models.JobPatch"/> instance for mocking. </returns>
-        public static JobPatch JobPatch(JobConfig jobUpdateConfig = default)
-        {
-            return new JobPatch(jobUpdateConfig is null ? default : new JobUpdateProperties(jobUpdateConfig, default), default);
+            return new AnyscaleComputeConfigurationSpecificationOrReference(specificationOptions is null ? default : new AnyscaleComputeConfigurationSpecification((specificationOptions ?? new ChangeTrackingList<AnyscaleComputeConfigurationProfile>()).ToList(), default), computeConfigurationId, default);
         }
 
         /// <summary> A project that organizes Anyscale workloads. </summary>
@@ -522,10 +460,10 @@ namespace Azure.ResourceManager.Anyscale.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="Anyscale.ProjectData"/> instance for mocking. </returns>
-        public static ProjectData ProjectData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ProjectProperties properties = default)
+        /// <returns> A new <see cref="Anyscale.AnyscaleProjectData"/> instance for mocking. </returns>
+        public static AnyscaleProjectData AnyscaleProjectData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AnyscaleProjectProperties properties = default)
         {
-            return new ProjectData(
+            return new AnyscaleProjectData(
                 id,
                 name,
                 resourceType,
@@ -535,12 +473,12 @@ namespace Azure.ResourceManager.Anyscale.Models
         }
 
         /// <summary> The properties of the project. </summary>
-        /// <param name="uri"> The URL link of the project to the Anyscale console. </param>
+        /// <param name="consoleUri"> The URL link of the project to the Anyscale console. </param>
         /// <param name="provisioningState"> The provisioning state of the project. </param>
-        /// <returns> A new <see cref="Models.ProjectProperties"/> instance for mocking. </returns>
-        public static ProjectProperties ProjectProperties(Uri uri = default, ProvisioningState? provisioningState = default)
+        /// <returns> A new <see cref="Models.AnyscaleProjectProperties"/> instance for mocking. </returns>
+        public static AnyscaleProjectProperties AnyscaleProjectProperties(Uri consoleUri = default, AnyscaleProvisioningState? provisioningState = default)
         {
-            return new ProjectProperties(uri, provisioningState, default);
+            return new AnyscaleProjectProperties(consoleUri, provisioningState, default);
         }
 
         /// <summary> An Anyscale service that serves Ray Serve applications. </summary>
@@ -549,10 +487,10 @@ namespace Azure.ResourceManager.Anyscale.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="Anyscale.ServiceData"/> instance for mocking. </returns>
-        public static ServiceData ServiceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ServiceProperties properties = default)
+        /// <returns> A new <see cref="Anyscale.AnyscaleServiceData"/> instance for mocking. </returns>
+        public static AnyscaleServiceData AnyscaleServiceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AnyscaleServiceProperties properties = default)
         {
-            return new ServiceData(
+            return new AnyscaleServiceData(
                 id,
                 name,
                 resourceType,
@@ -562,121 +500,96 @@ namespace Azure.ResourceManager.Anyscale.Models
         }
 
         /// <summary> The properties of the Anyscale service. </summary>
-        /// <param name="deploymentConfig"> Deployment config of the Anyscale service. </param>
+        /// <param name="deploymentConfiguration"> Deployment config of the Anyscale service. </param>
         /// <param name="currentState"> The current running state of the service. </param>
         /// <param name="hostname"> The hostname of the service endpoint. </param>
         /// <param name="baseUri"> The base URL of the service endpoint. </param>
-        /// <param name="autoRolloutEnabled"> Whether the service has auto-rollout enabled. </param>
+        /// <param name="isAutoRolloutEnabled"> Whether the service has auto-rollout enabled. </param>
         /// <param name="primaryVersion"> The primary (stable) version of the service. If the service is terminated, this refers to the most recently active version. </param>
         /// <param name="canaryVersion"> The canary version of the service. Present only during a rolling out state. </param>
-        /// <param name="uri"> The URL link to the service in the Anyscale console. </param>
+        /// <param name="consoleUri"> The URL link to the service in the Anyscale console. </param>
         /// <param name="provisioningState"> The provisioning state of the Anyscale service. </param>
-        /// <returns> A new <see cref="Models.ServiceProperties"/> instance for mocking. </returns>
-        public static ServiceProperties ServiceProperties(ServiceDeploymentConfig deploymentConfig = default, ServiceCurrentState? currentState = default, string hostname = default, Uri baseUri = default, bool? autoRolloutEnabled = default, ServiceVersionDetail primaryVersion = default, ServiceVersionDetail canaryVersion = default, Uri uri = default, ProvisioningState? provisioningState = default)
+        /// <returns> A new <see cref="Models.AnyscaleServiceProperties"/> instance for mocking. </returns>
+        public static AnyscaleServiceProperties AnyscaleServiceProperties(AnyscaleServiceDeploymentConfiguration deploymentConfiguration = default, AnyscaleServiceCurrentState? currentState = default, string hostname = default, Uri baseUri = default, bool? isAutoRolloutEnabled = default, AnyscaleServiceVersionDetail primaryVersion = default, AnyscaleServiceVersionDetail canaryVersion = default, Uri consoleUri = default, AnyscaleProvisioningState? provisioningState = default)
         {
-            return new ServiceProperties(
-                deploymentConfig,
+            return new AnyscaleServiceProperties(
+                deploymentConfiguration,
                 currentState,
                 hostname,
                 baseUri,
-                autoRolloutEnabled,
+                isAutoRolloutEnabled,
                 primaryVersion,
                 canaryVersion,
-                uri,
+                consoleUri,
                 provisioningState,
                 default);
         }
 
         /// <summary> Configurable deployment properties for a service. These fields are user-writable on create and update. </summary>
         /// <param name="description"> Optional description of the service. </param>
-        /// <param name="computeConfig"> The compute config to use for the service. </param>
-        /// <param name="imageUri"> The container image reference to use for the service, such as registry/repository:tag or registry/repository@sha256:digest. </param>
+        /// <param name="computeConfiguration"> The compute config to use for the service. </param>
+        /// <param name="imageReference"> The container image reference to use for the service, such as registry/repository:tag or registry/repository@sha256:digest. </param>
         /// <param name="applications"> List of Ray Serve applications to run. At least one application must be specified. Each application must include an 'importPath'. See https://docs.ray.io/en/latest/serve/production-guide/config.html for the Ray Serve config format. </param>
         /// <param name="rolloutStrategy"> The deployment rollout strategy. Defaults to Rollout. </param>
         /// <param name="version"> The version identifier for this deployment. Auto-generated if not provided. </param>
         /// <param name="canaryPercent"> The percentage of traffic to route to the canary version during rollout (0-100). If not set, the service will automatically roll out. </param>
         /// <param name="maxSurgePercent"> The maximum percentage of excess capacity allowed during rollout (0-100). </param>
-        /// <param name="autoCompleteRollout"> Whether to automatically complete the rollout when the canary version reaches 100% traffic. Defaults to true. </param>
+        /// <param name="isAutoCompleteRolloutEnabled"> Whether to automatically complete the rollout when the canary version reaches 100% traffic. Defaults to true. </param>
         /// <param name="trafficPercent"> The traffic percentage for this version in a multi-version deployment (0-100). All version weights must sum to 100. </param>
-        /// <param name="httpConfig"> HTTP protocol configuration. </param>
-        /// <param name="grpcConfig"> gRPC protocol configuration. </param>
-        /// <param name="maxUptimeTimeoutSec"> Auto-termination timeout in seconds. The service will be unconditionally terminated after this period. Setting to 0 disables auto-termination (default). </param>
-        /// <param name="envVars"> Environment variables to set on the service cluster. </param>
-        /// <param name="tracingConfig"> Tracing configuration for distributed tracing. </param>
-        /// <param name="rayGcsExternalStorageConfig"> External storage configuration for Ray GCS head node fault tolerance. If populated, head node fault tolerance will be enabled. </param>
+        /// <param name="httpConfiguration"> HTTP protocol configuration. </param>
+        /// <param name="grpcConfiguration"> gRPC protocol configuration. </param>
+        /// <param name="maxUptime"> Auto-termination timeout in seconds. The service will be unconditionally terminated after this period. Setting to 0 disables auto-termination (default). </param>
+        /// <param name="environmentVariables"> Environment variables to set on the service cluster. </param>
+        /// <param name="tracingConfiguration"> Tracing configuration for distributed tracing. </param>
+        /// <param name="rayGcsExternalStorageConfiguration"> External storage configuration for Ray GCS head node fault tolerance. If populated, head node fault tolerance will be enabled. </param>
         /// <param name="connectionIds"> List of connection IDs to associate with the service for third-party integrations. </param>
-        /// <returns> A new <see cref="Models.ServiceDeploymentConfig"/> instance for mocking. </returns>
-        public static ServiceDeploymentConfig ServiceDeploymentConfig(string description = default, ComputeConfigSpecOrReference computeConfig = default, string imageUri = default, IEnumerable<ServiceDeploymentConfigApplication> applications = default, RolloutStrategy? rolloutStrategy = default, string version = default, int? canaryPercent = default, int? maxSurgePercent = default, bool? autoCompleteRollout = default, int? trafficPercent = default, ServiceDeploymentConfigHttpConfig httpConfig = default, ServiceDeploymentConfigGrpcConfig grpcConfig = default, int? maxUptimeTimeoutSec = default, ServiceDeploymentConfigEnvVars envVars = default, TracingConfig tracingConfig = default, RayGcsExternalStorageConfig rayGcsExternalStorageConfig = default, IEnumerable<string> connectionIds = default)
+        /// <returns> A new <see cref="Models.AnyscaleServiceDeploymentConfiguration"/> instance for mocking. </returns>
+        public static AnyscaleServiceDeploymentConfiguration AnyscaleServiceDeploymentConfiguration(string description = default, AnyscaleComputeConfigurationSpecificationOrReference computeConfiguration = default, string imageReference = default, IEnumerable<IDictionary<string, BinaryData>> applications = default, AnyscaleServiceRolloutStrategy? rolloutStrategy = default, string version = default, int? canaryPercent = default, int? maxSurgePercent = default, bool? isAutoCompleteRolloutEnabled = default, int? trafficPercent = default, IDictionary<string, BinaryData> httpConfiguration = default, IDictionary<string, BinaryData> grpcConfiguration = default, TimeSpan? maxUptime = default, IDictionary<string, string> environmentVariables = default, AnyscaleTracingConfiguration tracingConfiguration = default, RayGcsExternalStorageConfiguration rayGcsExternalStorageConfiguration = default, IEnumerable<string> connectionIds = default)
         {
-            applications ??= new ChangeTrackingList<ServiceDeploymentConfigApplication>();
+            applications ??= new ChangeTrackingList<IDictionary<string, BinaryData>>();
+            httpConfiguration ??= new ChangeTrackingDictionary<string, BinaryData>();
+            grpcConfiguration ??= new ChangeTrackingDictionary<string, BinaryData>();
+            environmentVariables ??= new ChangeTrackingDictionary<string, string>();
             connectionIds ??= new ChangeTrackingList<string>();
 
-            return new ServiceDeploymentConfig(
+            return new AnyscaleServiceDeploymentConfiguration(
                 description,
-                computeConfig,
-                imageUri,
-                (applications ?? new ChangeTrackingList<ServiceDeploymentConfigApplication>()).ToList(),
+                computeConfiguration,
+                imageReference,
+                (applications ?? new ChangeTrackingList<IDictionary<string, BinaryData>>()).ToList(),
                 rolloutStrategy,
                 version,
                 canaryPercent,
                 maxSurgePercent,
-                autoCompleteRollout,
+                isAutoCompleteRolloutEnabled,
                 trafficPercent,
-                httpConfig,
-                grpcConfig,
-                maxUptimeTimeoutSec,
-                envVars,
-                tracingConfig,
-                rayGcsExternalStorageConfig,
+                httpConfiguration ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                grpcConfiguration ?? new ChangeTrackingDictionary<string, BinaryData>(),
+                maxUptime,
+                environmentVariables ?? new ChangeTrackingDictionary<string, string>(),
+                tracingConfiguration,
+                rayGcsExternalStorageConfiguration,
                 (connectionIds ?? new ChangeTrackingList<string>()).ToList(),
                 default);
         }
 
-        /// <summary> The ServiceDeploymentConfigApplication. </summary>
-        /// <returns> A new <see cref="Models.ServiceDeploymentConfigApplication"/> instance for mocking. </returns>
-        public static ServiceDeploymentConfigApplication ServiceDeploymentConfigApplication()
-        {
-            return new ServiceDeploymentConfigApplication(default);
-        }
-
-        /// <summary> The ServiceDeploymentConfigHttpConfig. </summary>
-        /// <returns> A new <see cref="Models.ServiceDeploymentConfigHttpConfig"/> instance for mocking. </returns>
-        public static ServiceDeploymentConfigHttpConfig ServiceDeploymentConfigHttpConfig()
-        {
-            return new ServiceDeploymentConfigHttpConfig(default);
-        }
-
-        /// <summary> The ServiceDeploymentConfigGrpcConfig. </summary>
-        /// <returns> A new <see cref="Models.ServiceDeploymentConfigGrpcConfig"/> instance for mocking. </returns>
-        public static ServiceDeploymentConfigGrpcConfig ServiceDeploymentConfigGrpcConfig()
-        {
-            return new ServiceDeploymentConfigGrpcConfig(default);
-        }
-
-        /// <summary> The ServiceDeploymentConfigEnvVars. </summary>
-        /// <returns> A new <see cref="Models.ServiceDeploymentConfigEnvVars"/> instance for mocking. </returns>
-        public static ServiceDeploymentConfigEnvVars ServiceDeploymentConfigEnvVars()
-        {
-            return new ServiceDeploymentConfigEnvVars(default);
-        }
-
         /// <summary> Tracing configuration for distributed tracing. </summary>
-        /// <param name="enabled"> Whether tracing is enabled. If enabled and no exporterImportPath is defined, the default tracing exporter will be used. Defaults to true. </param>
+        /// <param name="isEnabled"> Whether tracing is enabled. If enabled and no exporterImportPath is defined, the default tracing exporter will be used. Defaults to true. </param>
         /// <param name="exporterImportPath"> Custom tracing exporter import path. Should be of the form 'module.submodule.export_tracing'. </param>
         /// <param name="samplingRatio"> The sampling ratio for tracing (0.0 to 1.0). Reducing the ratio minimizes serving latency and storage overhead. Defaults to 1.0. </param>
-        /// <returns> A new <see cref="Models.TracingConfig"/> instance for mocking. </returns>
-        public static TracingConfig TracingConfig(bool? enabled = default, string exporterImportPath = default, double? samplingRatio = default)
+        /// <returns> A new <see cref="Models.AnyscaleTracingConfiguration"/> instance for mocking. </returns>
+        public static AnyscaleTracingConfiguration AnyscaleTracingConfiguration(bool? isEnabled = default, string exporterImportPath = default, double? samplingRatio = default)
         {
-            return new TracingConfig(enabled, exporterImportPath, samplingRatio, default);
+            return new AnyscaleTracingConfiguration(isEnabled, exporterImportPath, samplingRatio, default);
         }
 
         /// <summary> External storage configuration for Ray GCS fault tolerance. </summary>
         /// <param name="address"> Address of the external storage (e.g., Redis). Must be accessible from instances in the cloud. </param>
         /// <param name="certificatePath"> Path to the TLS certificate file to use for authentication when using secure connections. Defaults to the cloud-wide configuration. </param>
-        /// <returns> A new <see cref="Models.RayGcsExternalStorageConfig"/> instance for mocking. </returns>
-        public static RayGcsExternalStorageConfig RayGcsExternalStorageConfig(string address = default, string certificatePath = default)
+        /// <returns> A new <see cref="Models.RayGcsExternalStorageConfiguration"/> instance for mocking. </returns>
+        public static RayGcsExternalStorageConfiguration RayGcsExternalStorageConfiguration(string address = default, string certificatePath = default)
         {
-            return new RayGcsExternalStorageConfig(address, certificatePath, default);
+            return new RayGcsExternalStorageConfiguration(address, certificatePath, default);
         }
 
         /// <summary> Inline summary of a service version, returned as part of the service response. </summary>
@@ -684,43 +597,29 @@ namespace Azure.ResourceManager.Anyscale.Models
         /// <param name="weight"> The target percentage of traffic sent to this version (0-100). </param>
         /// <param name="currentWeight"> The current percentage of traffic sent to this version (0-100). </param>
         /// <param name="currentState"> The current state of this version. </param>
-        /// <param name="imageUri"> The container image reference used by this version, such as registry/repository:tag or registry/repository@sha256:digest. </param>
-        /// <param name="computeConfig"> The ID of the compute configuration used by this version. </param>
+        /// <param name="imageReference"> The container image reference used by this version, such as registry/repository:tag or registry/repository@sha256:digest. </param>
+        /// <param name="computeConfiguration"> The ID of the compute configuration used by this version. </param>
         /// <param name="applications"> List of Ray Serve applications for this version. </param>
-        /// <param name="rayGcsExternalStorageConfig"> External storage configuration for Ray GCS head node fault tolerance. If populated, head node fault tolerance will be enabled. </param>
-        /// <param name="tracingConfig"> Tracing configuration for distributed tracing. </param>
+        /// <param name="rayGcsExternalStorageConfiguration"> External storage configuration for Ray GCS head node fault tolerance. If populated, head node fault tolerance will be enabled. </param>
+        /// <param name="tracingConfiguration"> Tracing configuration for distributed tracing. </param>
         /// <param name="createdOn"> The time this version was created. </param>
-        /// <returns> A new <see cref="Models.ServiceVersionDetail"/> instance for mocking. </returns>
-        public static ServiceVersionDetail ServiceVersionDetail(string version = default, int weight = default, int? currentWeight = default, ServiceVersionState currentState = default, string imageUri = default, ComputeConfigSpecOrReference computeConfig = default, IEnumerable<ServiceVersionDetailApplication> applications = default, RayGcsExternalStorageConfig rayGcsExternalStorageConfig = default, TracingConfig tracingConfig = default, DateTimeOffset? createdOn = default)
+        /// <returns> A new <see cref="Models.AnyscaleServiceVersionDetail"/> instance for mocking. </returns>
+        public static AnyscaleServiceVersionDetail AnyscaleServiceVersionDetail(string version = default, int weight = default, int? currentWeight = default, AnyscaleServiceVersionState currentState = default, string imageReference = default, AnyscaleComputeConfigurationSpecificationOrReference computeConfiguration = default, IEnumerable<IDictionary<string, BinaryData>> applications = default, RayGcsExternalStorageConfiguration rayGcsExternalStorageConfiguration = default, AnyscaleTracingConfiguration tracingConfiguration = default, DateTimeOffset? createdOn = default)
         {
-            applications ??= new ChangeTrackingList<ServiceVersionDetailApplication>();
+            applications ??= new ChangeTrackingList<IDictionary<string, BinaryData>>();
 
-            return new ServiceVersionDetail(
+            return new AnyscaleServiceVersionDetail(
                 version,
                 weight,
                 currentWeight,
                 currentState,
-                imageUri,
-                computeConfig,
-                (applications ?? new ChangeTrackingList<ServiceVersionDetailApplication>()).ToList(),
-                rayGcsExternalStorageConfig,
-                tracingConfig,
+                imageReference,
+                computeConfiguration,
+                (applications ?? new ChangeTrackingList<IDictionary<string, BinaryData>>()).ToList(),
+                rayGcsExternalStorageConfiguration,
+                tracingConfiguration,
                 createdOn,
                 default);
-        }
-
-        /// <summary> The ServiceVersionDetailApplication. </summary>
-        /// <returns> A new <see cref="Models.ServiceVersionDetailApplication"/> instance for mocking. </returns>
-        public static ServiceVersionDetailApplication ServiceVersionDetailApplication()
-        {
-            return new ServiceVersionDetailApplication(default);
-        }
-
-        /// <param name="serviceUpdateDeploymentConfig"> Deployment config of the Anyscale service. </param>
-        /// <returns> A new <see cref="Models.ServicePatch"/> instance for mocking. </returns>
-        public static ServicePatch ServicePatch(ServiceDeploymentConfig serviceUpdateDeploymentConfig = default)
-        {
-            return new ServicePatch(serviceUpdateDeploymentConfig is null ? default : new ServiceUpdateProperties(serviceUpdateDeploymentConfig, default), default);
         }
 
         /// <summary> A workspace for interactive development in an Anyscale project. </summary>
@@ -729,10 +628,10 @@ namespace Azure.ResourceManager.Anyscale.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="Anyscale.WorkspaceData"/> instance for mocking. </returns>
-        public static WorkspaceData WorkspaceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, WorkspaceProperties properties = default)
+        /// <returns> A new <see cref="Anyscale.AnyscaleWorkspaceData"/> instance for mocking. </returns>
+        public static AnyscaleWorkspaceData AnyscaleWorkspaceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AnyscaleWorkspaceProperties properties = default)
         {
-            return new WorkspaceData(
+            return new AnyscaleWorkspaceData(
                 id,
                 name,
                 resourceType,
@@ -742,17 +641,17 @@ namespace Azure.ResourceManager.Anyscale.Models
         }
 
         /// <summary> The properties of the workspace. </summary>
-        /// <param name="computeConfig"> The compute config to use for the workspace. </param>
-        /// <param name="imageUri"> The Ray container image reference to use for the workspace, such as registry/repository:tag or registry/repository@sha256:digest. </param>
+        /// <param name="computeConfiguration"> The compute config to use for the workspace. </param>
+        /// <param name="imageReference"> The Ray container image reference to use for the workspace, such as registry/repository:tag or registry/repository@sha256:digest. </param>
         /// <param name="idleTerminationMinutes"> The number of minutes of inactivity before Anyscale terminates the workspace. Idle time is defined as the time during which a workspace is not running a user command. Set to 0 to disable automatic termination. </param>
         /// <param name="currentStatus"> The current status of the workspace. </param>
         /// <param name="provisioningState"> The provisioning state of the workspace. </param>
-        /// <returns> A new <see cref="Models.WorkspaceProperties"/> instance for mocking. </returns>
-        public static WorkspaceProperties WorkspaceProperties(ComputeConfigSpecOrReference computeConfig = default, string imageUri = default, int? idleTerminationMinutes = default, WorkspaceState? currentStatus = default, ProvisioningState? provisioningState = default)
+        /// <returns> A new <see cref="Models.AnyscaleWorkspaceProperties"/> instance for mocking. </returns>
+        public static AnyscaleWorkspaceProperties AnyscaleWorkspaceProperties(AnyscaleComputeConfigurationSpecificationOrReference computeConfiguration = default, string imageReference = default, int? idleTerminationMinutes = default, AnyscaleWorkspaceState? currentStatus = default, AnyscaleProvisioningState? provisioningState = default)
         {
-            return new WorkspaceProperties(
-                computeConfig,
-                imageUri,
+            return new AnyscaleWorkspaceProperties(
+                computeConfiguration,
+                imageReference,
                 idleTerminationMinutes,
                 currentStatus,
                 provisioningState,
@@ -761,20 +660,20 @@ namespace Azure.ResourceManager.Anyscale.Models
 
         /// <summary> The type used for update operations of the Workspace. </summary>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="Models.WorkspacePatch"/> instance for mocking. </returns>
-        public static WorkspacePatch WorkspacePatch(WorkspaceUpdateProperties properties = default)
+        /// <returns> A new <see cref="Models.AnyscaleWorkspacePatch"/> instance for mocking. </returns>
+        public static AnyscaleWorkspacePatch AnyscaleWorkspacePatch(AnyscaleWorkspaceUpdateProperties properties = default)
         {
-            return new WorkspacePatch(properties, default);
+            return new AnyscaleWorkspacePatch(properties, default);
         }
 
         /// <summary> The updatable properties of the Workspace. </summary>
-        /// <param name="computeConfig"> The compute config to use for the workspace. </param>
-        /// <param name="imageUri"> The Ray container image reference to use for the workspace, such as registry/repository:tag or registry/repository@sha256:digest. </param>
+        /// <param name="computeConfiguration"> The compute config to use for the workspace. </param>
+        /// <param name="imageReference"> The Ray container image reference to use for the workspace, such as registry/repository:tag or registry/repository@sha256:digest. </param>
         /// <param name="idleTerminationMinutes"> The number of minutes of inactivity before Anyscale terminates the workspace. Idle time is defined as the time during which a workspace is not running a user command. Set to 0 to disable automatic termination. </param>
-        /// <returns> A new <see cref="Models.WorkspaceUpdateProperties"/> instance for mocking. </returns>
-        public static WorkspaceUpdateProperties WorkspaceUpdateProperties(ComputeConfigSpecOrReference computeConfig = default, string imageUri = default, int? idleTerminationMinutes = default)
+        /// <returns> A new <see cref="Models.AnyscaleWorkspaceUpdateProperties"/> instance for mocking. </returns>
+        public static AnyscaleWorkspaceUpdateProperties AnyscaleWorkspaceUpdateProperties(AnyscaleComputeConfigurationSpecificationOrReference computeConfiguration = default, string imageReference = default, int? idleTerminationMinutes = default)
         {
-            return new WorkspaceUpdateProperties(computeConfig, imageUri, idleTerminationMinutes, default);
+            return new AnyscaleWorkspaceUpdateProperties(computeConfiguration, imageReference, idleTerminationMinutes, default);
         }
     }
 }

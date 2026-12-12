@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.Anyscale.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (ProjectData item in Value)
+            foreach (AnyscaleProjectData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.Anyscale.Models
             {
                 return null;
             }
-            IList<ProjectData> value = default;
+            IList<AnyscaleProjectData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<ProjectData> array = new List<ProjectData>();
+                    List<AnyscaleProjectData> array = new List<AnyscaleProjectData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ProjectData.DeserializeProjectData(item, options));
+                        array.Add(AnyscaleProjectData.DeserializeAnyscaleProjectData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.Anyscale.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ProjectListResult(value ?? new ChangeTrackingList<ProjectData>(), nextLink, additionalBinaryDataProperties);
+            return new ProjectListResult(value ?? new ChangeTrackingList<AnyscaleProjectData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

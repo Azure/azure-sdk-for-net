@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.Anyscale.Models
 
         /// <summary> Initializes a new instance of <see cref="CloudResourceListResult"/>. </summary>
         /// <param name="value"> The CloudResource items on this page. </param>
-        internal CloudResourceListResult(IEnumerable<CloudResourceData> value)
+        internal CloudResourceListResult(IEnumerable<AnyscaleComputeResourceData> value)
         {
             Value = value.ToList();
         }
@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.Anyscale.Models
         /// <param name="value"> The CloudResource items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CloudResourceListResult(IList<CloudResourceData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CloudResourceListResult(IList<AnyscaleComputeResourceData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.Anyscale.Models
         }
 
         /// <summary> The CloudResource items on this page. </summary>
-        public IList<CloudResourceData> Value { get; }
+        public IList<AnyscaleComputeResourceData> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         public Uri NextLink { get; }

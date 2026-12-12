@@ -12,7 +12,6 @@ using Azure;
 using Azure.Core;
 using Azure.ResourceManager;
 using Azure.ResourceManager.Anyscale.Mocking;
-using Azure.ResourceManager.Models;
 using Azure.ResourceManager.Resources;
 
 namespace Azure.ResourceManager.Anyscale
@@ -39,189 +38,189 @@ namespace Azure.ResourceManager.Anyscale
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="AgreementResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="AnyscaleAgreementResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAnyscaleArmClient.GetAgreementResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableAnyscaleArmClient.GetAnyscaleAgreementResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="AgreementResource"/> object. </returns>
-        public static AgreementResource GetAgreementResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="AnyscaleAgreementResource"/> object. </returns>
+        public static AnyscaleAgreementResource GetAnyscaleAgreementResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableAnyscaleArmClient(client).GetAgreementResource(id);
+            return GetMockableAnyscaleArmClient(client).GetAnyscaleAgreementResource(id);
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="CloudResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="AnyscaleCloudResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAnyscaleArmClient.GetCloudResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableAnyscaleArmClient.GetAnyscaleCloudResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="CloudResource"/> object. </returns>
-        public static CloudResource GetCloudResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="AnyscaleCloudResource"/> object. </returns>
+        public static AnyscaleCloudResource GetAnyscaleCloudResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableAnyscaleArmClient(client).GetCloudResource(id);
+            return GetMockableAnyscaleArmClient(client).GetAnyscaleCloudResource(id);
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="CloudResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="AnyscaleComputeResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAnyscaleArmClient.GetCloudResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableAnyscaleArmClient.GetAnyscaleComputeResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="CloudResource"/> object. </returns>
-        public static CloudResource GetCloudResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="AnyscaleComputeResource"/> object. </returns>
+        public static AnyscaleComputeResource GetAnyscaleComputeResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableAnyscaleArmClient(client).GetCloudResource(id);
+            return GetMockableAnyscaleArmClient(client).GetAnyscaleComputeResource(id);
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="ComputeConfigResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="AnyscaleComputeConfigurationResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAnyscaleArmClient.GetComputeConfigResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableAnyscaleArmClient.GetAnyscaleComputeConfigurationResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="ComputeConfigResource"/> object. </returns>
-        public static ComputeConfigResource GetComputeConfigResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="AnyscaleComputeConfigurationResource"/> object. </returns>
+        public static AnyscaleComputeConfigurationResource GetAnyscaleComputeConfigurationResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableAnyscaleArmClient(client).GetComputeConfigResource(id);
+            return GetMockableAnyscaleArmClient(client).GetAnyscaleComputeConfigurationResource(id);
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="ContainerImageResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="AnyscaleContainerImageResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAnyscaleArmClient.GetContainerImageResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableAnyscaleArmClient.GetAnyscaleContainerImageResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="ContainerImageResource"/> object. </returns>
-        public static ContainerImageResource GetContainerImageResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="AnyscaleContainerImageResource"/> object. </returns>
+        public static AnyscaleContainerImageResource GetAnyscaleContainerImageResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableAnyscaleArmClient(client).GetContainerImageResource(id);
+            return GetMockableAnyscaleArmClient(client).GetAnyscaleContainerImageResource(id);
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="JobResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="AnyscaleJobResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAnyscaleArmClient.GetJobResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableAnyscaleArmClient.GetAnyscaleJobResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="JobResource"/> object. </returns>
-        public static JobResource GetJobResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="AnyscaleJobResource"/> object. </returns>
+        public static AnyscaleJobResource GetAnyscaleJobResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableAnyscaleArmClient(client).GetJobResource(id);
+            return GetMockableAnyscaleArmClient(client).GetAnyscaleJobResource(id);
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="ProjectResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="AnyscaleProjectResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAnyscaleArmClient.GetProjectResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableAnyscaleArmClient.GetAnyscaleProjectResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="ProjectResource"/> object. </returns>
-        public static ProjectResource GetProjectResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="AnyscaleProjectResource"/> object. </returns>
+        public static AnyscaleProjectResource GetAnyscaleProjectResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableAnyscaleArmClient(client).GetProjectResource(id);
+            return GetMockableAnyscaleArmClient(client).GetAnyscaleProjectResource(id);
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="ServiceResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="AnyscaleServiceResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAnyscaleArmClient.GetServiceResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableAnyscaleArmClient.GetAnyscaleServiceResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="ServiceResource"/> object. </returns>
-        public static ServiceResource GetServiceResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="AnyscaleServiceResource"/> object. </returns>
+        public static AnyscaleServiceResource GetAnyscaleServiceResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableAnyscaleArmClient(client).GetServiceResource(id);
+            return GetMockableAnyscaleArmClient(client).GetAnyscaleServiceResource(id);
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="WorkspaceResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="AnyscaleWorkspaceResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAnyscaleArmClient.GetWorkspaceResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableAnyscaleArmClient.GetAnyscaleWorkspaceResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="WorkspaceResource"/> object. </returns>
-        public static WorkspaceResource GetWorkspaceResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="AnyscaleWorkspaceResource"/> object. </returns>
+        public static AnyscaleWorkspaceResource GetAnyscaleWorkspaceResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableAnyscaleArmClient(client).GetWorkspaceResource(id);
+            return GetMockableAnyscaleArmClient(client).GetAnyscaleWorkspaceResource(id);
         }
 
         /// <summary>
-        /// Gets a collection of Clouds in the <see cref="ResourceGroupResource"/>
+        /// Gets a collection of AnyscaleClouds in the <see cref="ResourceGroupResource"/>
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAnyscaleResourceGroupResource.GetClouds()"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableAnyscaleResourceGroupResource.GetAnyscaleClouds()"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
-        /// <returns> An object representing collection of Clouds and their operations over a CloudResource. </returns>
-        public static CloudCollection GetClouds(this ResourceGroupResource resourceGroupResource)
+        /// <returns> An object representing collection of AnyscaleClouds and their operations over a AnyscaleCloudResource. </returns>
+        public static AnyscaleCloudCollection GetAnyscaleClouds(this ResourceGroupResource resourceGroupResource)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockableAnyscaleResourceGroupResource(resourceGroupResource).GetClouds();
+            return GetMockableAnyscaleResourceGroupResource(resourceGroupResource).GetAnyscaleClouds();
         }
 
         /// <summary>
         /// Get a cloud resource
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAnyscaleResourceGroupResource.GetCloudAsync(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableAnyscaleResourceGroupResource.GetAnyscaleCloudAsync(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -229,18 +228,18 @@ namespace Azure.ResourceManager.Anyscale
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<CloudResource>> GetCloudAsync(this ResourceGroupResource resourceGroupResource, string cloudName, CancellationToken cancellationToken = default)
+        public static async Task<Response<AnyscaleCloudResource>> GetAnyscaleCloudAsync(this ResourceGroupResource resourceGroupResource, string cloudName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return await GetMockableAnyscaleResourceGroupResource(resourceGroupResource).GetCloudAsync(cloudName, cancellationToken).ConfigureAwait(false);
+            return await GetMockableAnyscaleResourceGroupResource(resourceGroupResource).GetAnyscaleCloudAsync(cloudName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Get a cloud resource
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAnyscaleResourceGroupResource.GetCloud(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableAnyscaleResourceGroupResource.GetAnyscaleCloud(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -248,35 +247,35 @@ namespace Azure.ResourceManager.Anyscale
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static Response<CloudResource> GetCloud(this ResourceGroupResource resourceGroupResource, string cloudName, CancellationToken cancellationToken = default)
+        public static Response<AnyscaleCloudResource> GetAnyscaleCloud(this ResourceGroupResource resourceGroupResource, string cloudName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockableAnyscaleResourceGroupResource(resourceGroupResource).GetCloud(cloudName, cancellationToken);
+            return GetMockableAnyscaleResourceGroupResource(resourceGroupResource).GetAnyscaleCloud(cloudName, cancellationToken);
         }
 
         /// <summary>
-        /// Gets a collection of Agreements in the <see cref="SubscriptionResource"/>
+        /// Gets a collection of AnyscaleAgreements in the <see cref="SubscriptionResource"/>
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAnyscaleSubscriptionResource.GetAgreements()"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableAnyscaleSubscriptionResource.GetAnyscaleAgreements()"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        /// <returns> An object representing collection of Agreements and their operations over a AgreementResource. </returns>
-        public static AgreementCollection GetAgreements(this SubscriptionResource subscriptionResource)
+        /// <returns> An object representing collection of AnyscaleAgreements and their operations over a AnyscaleAgreementResource. </returns>
+        public static AnyscaleAgreementCollection GetAnyscaleAgreements(this SubscriptionResource subscriptionResource)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableAnyscaleSubscriptionResource(subscriptionResource).GetAgreements();
+            return GetMockableAnyscaleSubscriptionResource(subscriptionResource).GetAnyscaleAgreements();
         }
 
         /// <summary>
         /// Get an agreement. Returns the catalog entry (status "Pending") until accepted, then the full signed record.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAnyscaleSubscriptionResource.GetAgreementAsync(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableAnyscaleSubscriptionResource.GetAnyscaleAgreementAsync(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
@@ -284,18 +283,18 @@ namespace Azure.ResourceManager.Anyscale
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<AgreementResource>> GetAgreementAsync(this SubscriptionResource subscriptionResource, string agreementName, CancellationToken cancellationToken = default)
+        public static async Task<Response<AnyscaleAgreementResource>> GetAnyscaleAgreementAsync(this SubscriptionResource subscriptionResource, string agreementName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return await GetMockableAnyscaleSubscriptionResource(subscriptionResource).GetAgreementAsync(agreementName, cancellationToken).ConfigureAwait(false);
+            return await GetMockableAnyscaleSubscriptionResource(subscriptionResource).GetAnyscaleAgreementAsync(agreementName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Get an agreement. Returns the catalog entry (status "Pending") until accepted, then the full signed record.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAnyscaleSubscriptionResource.GetAgreement(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableAnyscaleSubscriptionResource.GetAnyscaleAgreement(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
@@ -303,85 +302,47 @@ namespace Azure.ResourceManager.Anyscale
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static Response<AgreementResource> GetAgreement(this SubscriptionResource subscriptionResource, string agreementName, CancellationToken cancellationToken = default)
+        public static Response<AnyscaleAgreementResource> GetAnyscaleAgreement(this SubscriptionResource subscriptionResource, string agreementName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableAnyscaleSubscriptionResource(subscriptionResource).GetAgreement(agreementName, cancellationToken);
+            return GetMockableAnyscaleSubscriptionResource(subscriptionResource).GetAnyscaleAgreement(agreementName, cancellationToken);
         }
 
         /// <summary>
         /// List cloud resources by subscription
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAnyscaleSubscriptionResource.GetCloudsAsync(CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableAnyscaleSubscriptionResource.GetAnyscaleCloudsAsync(CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="CloudResource"/> that may take multiple service requests to iterate over. </returns>
-        public static AsyncPageable<CloudResource> GetCloudsAsync(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="AnyscaleCloudResource"/> that may take multiple service requests to iterate over. </returns>
+        public static AsyncPageable<AnyscaleCloudResource> GetAnyscaleCloudsAsync(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableAnyscaleSubscriptionResource(subscriptionResource).GetCloudsAsync(cancellationToken);
+            return GetMockableAnyscaleSubscriptionResource(subscriptionResource).GetAnyscaleCloudsAsync(cancellationToken);
         }
 
         /// <summary>
         /// List cloud resources by subscription
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAnyscaleSubscriptionResource.GetClouds(CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableAnyscaleSubscriptionResource.GetAnyscaleClouds(CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="CloudResource"/> that may take multiple service requests to iterate over. </returns>
-        public static Pageable<CloudResource> GetClouds(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="AnyscaleCloudResource"/> that may take multiple service requests to iterate over. </returns>
+        public static Pageable<AnyscaleCloudResource> GetAnyscaleClouds(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableAnyscaleSubscriptionResource(subscriptionResource).GetClouds(cancellationToken);
-        }
-
-        /// <summary>
-        /// Returns the current status of an asynchronous operation.
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAnyscaleSubscriptionResource.GetAsync(AzureLocation, string, CancellationToken)"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
-        /// <param name="location"> The name of the Azure region. </param>
-        /// <param name="operationId"> The ID of an ongoing async operation. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static async Task<Response<OperationStatusResult>> GetAsync(this SubscriptionResource subscriptionResource, AzureLocation location, string operationId, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
-
-            return await GetMockableAnyscaleSubscriptionResource(subscriptionResource).GetAsync(location, operationId, cancellationToken).ConfigureAwait(false);
-        }
-
-        /// <summary>
-        /// Returns the current status of an asynchronous operation.
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableAnyscaleSubscriptionResource.Get(AzureLocation, string, CancellationToken)"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
-        /// <param name="location"> The name of the Azure region. </param>
-        /// <param name="operationId"> The ID of an ongoing async operation. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static Response<OperationStatusResult> Get(this SubscriptionResource subscriptionResource, AzureLocation location, string operationId, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
-
-            return GetMockableAnyscaleSubscriptionResource(subscriptionResource).Get(location, operationId, cancellationToken);
+            return GetMockableAnyscaleSubscriptionResource(subscriptionResource).GetAnyscaleClouds(cancellationToken);
         }
     }
 }

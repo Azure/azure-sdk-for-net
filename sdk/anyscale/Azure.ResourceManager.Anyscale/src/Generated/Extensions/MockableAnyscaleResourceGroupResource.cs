@@ -31,11 +31,11 @@ namespace Azure.ResourceManager.Anyscale.Mocking
         {
         }
 
-        /// <summary> Gets a collection of Clouds in the <see cref="ResourceGroupResource"/>. </summary>
-        /// <returns> An object representing collection of Clouds and their operations over a CloudResource. </returns>
-        public virtual CloudCollection GetClouds()
+        /// <summary> Gets a collection of AnyscaleClouds in the <see cref="ResourceGroupResource"/>. </summary>
+        /// <returns> An object representing collection of AnyscaleClouds and their operations over a AnyscaleCloudResource. </returns>
+        public virtual AnyscaleCloudCollection GetAnyscaleClouds()
         {
-            return GetCachedClient(client => new CloudCollection(client, Id));
+            return GetCachedClient(client => new AnyscaleCloudCollection(client, Id));
         }
 
         /// <summary>
@@ -60,11 +60,11 @@ namespace Azure.ResourceManager.Anyscale.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="cloudName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="cloudName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<CloudResource>> GetCloudAsync(string cloudName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AnyscaleCloudResource>> GetAnyscaleCloudAsync(string cloudName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(cloudName, nameof(cloudName));
 
-            return await GetClouds().GetAsync(cloudName, cancellationToken).ConfigureAwait(false);
+            return await GetAnyscaleClouds().GetAsync(cloudName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -89,11 +89,11 @@ namespace Azure.ResourceManager.Anyscale.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="cloudName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="cloudName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<CloudResource> GetCloud(string cloudName, CancellationToken cancellationToken = default)
+        public virtual Response<AnyscaleCloudResource> GetAnyscaleCloud(string cloudName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(cloudName, nameof(cloudName));
 
-            return GetClouds().Get(cloudName, cancellationToken);
+            return GetAnyscaleClouds().Get(cloudName, cancellationToken);
         }
     }
 }

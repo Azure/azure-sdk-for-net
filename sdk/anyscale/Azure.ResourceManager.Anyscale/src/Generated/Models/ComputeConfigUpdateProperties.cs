@@ -22,27 +22,27 @@ namespace Azure.ResourceManager.Anyscale.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="ComputeConfigUpdateProperties"/>. </summary>
-        /// <param name="spec"> Compute config specification. </param>
+        /// <param name="specification"> Compute config specification. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ComputeConfigUpdateProperties(ComputeConfigSpec spec, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ComputeConfigUpdateProperties(AnyscaleComputeConfigurationSpecification specification, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            Spec = spec;
+            Specification = specification;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Compute config specification. </summary>
-        internal ComputeConfigSpec Spec { get; set; }
+        internal AnyscaleComputeConfigurationSpecification Specification { get; set; }
 
         /// <summary> A list of the compute config options. </summary>
-        public IList<ComputeConfigSpecOption> SpecOptions
+        public IList<AnyscaleComputeConfigurationProfile> SpecificationOptions
         {
             get
             {
-                if (Spec is null)
+                if (Specification is null)
                 {
-                    Spec = new ComputeConfigSpec();
+                    Specification = new AnyscaleComputeConfigurationSpecification();
                 }
-                return Spec.Options;
+                return Specification.Options;
             }
         }
     }

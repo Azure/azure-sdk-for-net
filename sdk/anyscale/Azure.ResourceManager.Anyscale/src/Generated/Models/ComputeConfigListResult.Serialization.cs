@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.Anyscale.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (ComputeConfigData item in Value)
+            foreach (AnyscaleComputeConfigurationData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.Anyscale.Models
             {
                 return null;
             }
-            IList<ComputeConfigData> value = default;
+            IList<AnyscaleComputeConfigurationData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<ComputeConfigData> array = new List<ComputeConfigData>();
+                    List<AnyscaleComputeConfigurationData> array = new List<AnyscaleComputeConfigurationData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ComputeConfigData.DeserializeComputeConfigData(item, options));
+                        array.Add(AnyscaleComputeConfigurationData.DeserializeAnyscaleComputeConfigurationData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.Anyscale.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ComputeConfigListResult(value ?? new ChangeTrackingList<ComputeConfigData>(), nextLink, additionalBinaryDataProperties);
+            return new ComputeConfigListResult(value ?? new ChangeTrackingList<AnyscaleComputeConfigurationData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

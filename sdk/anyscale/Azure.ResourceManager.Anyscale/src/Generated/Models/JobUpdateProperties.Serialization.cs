@@ -74,10 +74,10 @@ namespace Azure.ResourceManager.Anyscale.Models
             {
                 throw new FormatException($"The model {nameof(JobUpdateProperties)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(Config))
+            if (Optional.IsDefined(Configuration))
             {
                 writer.WritePropertyName("config"u8);
-                writer.WriteObjectValue(Config, options);
+                writer.WriteObjectValue(Configuration, options);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.Anyscale.Models
             {
                 return null;
             }
-            JobConfig config = default;
+            AnyscaleJobConfiguration configuration = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.Anyscale.Models
                     {
                         continue;
                     }
-                    config = JobConfig.DeserializeJobConfig(prop.Value, options);
+                    configuration = AnyscaleJobConfiguration.DeserializeAnyscaleJobConfiguration(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.Anyscale.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new JobUpdateProperties(config, additionalBinaryDataProperties);
+            return new JobUpdateProperties(configuration, additionalBinaryDataProperties);
         }
     }
 }

@@ -26,85 +26,76 @@ namespace Azure.ResourceManager.Anyscale.Mocking
         {
         }
 
-        /// <summary> Gets an object representing a <see cref="AgreementResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="AnyscaleAgreementResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="AgreementResource"/> object. </returns>
-        public virtual AgreementResource GetAgreementResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="AnyscaleAgreementResource"/> object. </returns>
+        public virtual AnyscaleAgreementResource GetAnyscaleAgreementResource(ResourceIdentifier id)
         {
-            AgreementResource.ValidateResourceId(id);
-            return new AgreementResource(Client, id);
+            return new AnyscaleAgreementResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="CloudResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="AnyscaleCloudResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="CloudResource"/> object. </returns>
-        public virtual CloudResource GetCloudResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="AnyscaleCloudResource"/> object. </returns>
+        public virtual AnyscaleCloudResource GetAnyscaleCloudResource(ResourceIdentifier id)
         {
-            CloudResource.ValidateResourceId(id);
-            return new CloudResource(Client, id);
+            return new AnyscaleCloudResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="CloudResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="AnyscaleComputeResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="CloudResource"/> object. </returns>
-        public virtual CloudResource GetCloudResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="AnyscaleComputeResource"/> object. </returns>
+        public virtual AnyscaleComputeResource GetAnyscaleComputeResource(ResourceIdentifier id)
         {
-            CloudResource.ValidateResourceId(id);
-            return new CloudResource(Client, id);
+            return new AnyscaleComputeResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="ComputeConfigResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="AnyscaleComputeConfigurationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="ComputeConfigResource"/> object. </returns>
-        public virtual ComputeConfigResource GetComputeConfigResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="AnyscaleComputeConfigurationResource"/> object. </returns>
+        public virtual AnyscaleComputeConfigurationResource GetAnyscaleComputeConfigurationResource(ResourceIdentifier id)
         {
-            ComputeConfigResource.ValidateResourceId(id);
-            return new ComputeConfigResource(Client, id);
+            return new AnyscaleComputeConfigurationResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="ContainerImageResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="AnyscaleContainerImageResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="ContainerImageResource"/> object. </returns>
-        public virtual ContainerImageResource GetContainerImageResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="AnyscaleContainerImageResource"/> object. </returns>
+        public virtual AnyscaleContainerImageResource GetAnyscaleContainerImageResource(ResourceIdentifier id)
         {
-            ContainerImageResource.ValidateResourceId(id);
-            return new ContainerImageResource(Client, id);
+            return new AnyscaleContainerImageResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="JobResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="AnyscaleJobResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="JobResource"/> object. </returns>
-        public virtual JobResource GetJobResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="AnyscaleJobResource"/> object. </returns>
+        public virtual AnyscaleJobResource GetAnyscaleJobResource(ResourceIdentifier id)
         {
-            JobResource.ValidateResourceId(id);
-            return new JobResource(Client, id);
+            return new AnyscaleJobResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="ProjectResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="AnyscaleProjectResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="ProjectResource"/> object. </returns>
-        public virtual ProjectResource GetProjectResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="AnyscaleProjectResource"/> object. </returns>
+        public virtual AnyscaleProjectResource GetAnyscaleProjectResource(ResourceIdentifier id)
         {
-            ProjectResource.ValidateResourceId(id);
-            return new ProjectResource(Client, id);
+            return new AnyscaleProjectResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="ServiceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="AnyscaleServiceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="ServiceResource"/> object. </returns>
-        public virtual ServiceResource GetServiceResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="AnyscaleServiceResource"/> object. </returns>
+        public virtual AnyscaleServiceResource GetAnyscaleServiceResource(ResourceIdentifier id)
         {
-            ServiceResource.ValidateResourceId(id);
-            return new ServiceResource(Client, id);
+            return new AnyscaleServiceResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="WorkspaceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="AnyscaleWorkspaceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="WorkspaceResource"/> object. </returns>
-        public virtual WorkspaceResource GetWorkspaceResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="AnyscaleWorkspaceResource"/> object. </returns>
+        public virtual AnyscaleWorkspaceResource GetAnyscaleWorkspaceResource(ResourceIdentifier id)
         {
-            WorkspaceResource.ValidateResourceId(id);
-            return new WorkspaceResource(Client, id);
+            return new AnyscaleWorkspaceResource(Client, id);
         }
     }
 }

@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.Anyscale.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (CloudData item in Value)
+            foreach (AnyscaleCloudData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.Anyscale.Models
             {
                 return null;
             }
-            IList<CloudData> value = default;
+            IList<AnyscaleCloudData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<CloudData> array = new List<CloudData>();
+                    List<AnyscaleCloudData> array = new List<AnyscaleCloudData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(CloudData.DeserializeCloudData(item, options));
+                        array.Add(AnyscaleCloudData.DeserializeAnyscaleCloudData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.Anyscale.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new CloudListResult(value ?? new ChangeTrackingList<CloudData>(), nextLink, additionalBinaryDataProperties);
+            return new CloudListResult(value ?? new ChangeTrackingList<AnyscaleCloudData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

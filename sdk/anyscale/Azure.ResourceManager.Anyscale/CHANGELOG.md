@@ -4,8 +4,4 @@
 
 ### Features Added
 
-### Breaking Changes
-
-### Bugs Fixed
-
-### Other Changes
+- Initial release of `Azure.ResourceManager.Anyscale`, supporting API version `2026-09-01`, to manage Anyscale agreements, clouds, compute resources, compute configurations, container images, projects, jobs, services, and workspaces.

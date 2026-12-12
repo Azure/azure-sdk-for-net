@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.Anyscale.Models
 
         /// <summary> Initializes a new instance of <see cref="ContainerImageListResult"/>. </summary>
         /// <param name="value"> The ContainerImage items on this page. </param>
-        internal ContainerImageListResult(IEnumerable<ContainerImageData> value)
+        internal ContainerImageListResult(IEnumerable<AnyscaleContainerImageData> value)
         {
             Value = value.ToList();
         }
@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.Anyscale.Models
         /// <param name="value"> The ContainerImage items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ContainerImageListResult(IList<ContainerImageData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ContainerImageListResult(IList<AnyscaleContainerImageData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.Anyscale.Models
         }
 
         /// <summary> The ContainerImage items on this page. </summary>
-        public IList<ContainerImageData> Value { get; }
+        public IList<AnyscaleContainerImageData> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         public Uri NextLink { get; }

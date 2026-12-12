@@ -22,15 +22,15 @@ namespace Azure.ResourceManager.Anyscale.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="ServiceUpdateProperties"/>. </summary>
-        /// <param name="deploymentConfig"> Deployment config of the Anyscale service. </param>
+        /// <param name="deploymentConfiguration"> Deployment config of the Anyscale service. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ServiceUpdateProperties(ServiceDeploymentConfig deploymentConfig, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ServiceUpdateProperties(AnyscaleServiceDeploymentConfiguration deploymentConfiguration, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            DeploymentConfig = deploymentConfig;
+            DeploymentConfiguration = deploymentConfiguration;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Deployment config of the Anyscale service. </summary>
-        public ServiceDeploymentConfig DeploymentConfig { get; set; }
+        public AnyscaleServiceDeploymentConfiguration DeploymentConfiguration { get; set; }
     }
 }

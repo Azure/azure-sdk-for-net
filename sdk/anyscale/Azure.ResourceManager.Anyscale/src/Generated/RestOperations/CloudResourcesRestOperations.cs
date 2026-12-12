@@ -122,7 +122,7 @@ namespace Azure.ResourceManager.Anyscale
             return message;
         }
 
-        internal HttpMessage CreateGetAnyscaleComputeResourceRequest(Guid subscriptionId, string resourceGroupName, string cloudName, string cloudResourceName, RequestContext context)
+        internal HttpMessage CreateGetRequest(Guid subscriptionId, string resourceGroupName, string cloudName, string cloudResourceName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);

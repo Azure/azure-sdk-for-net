@@ -1,5 +1,5 @@
 directory: specification/anyscale/resource-manager/Anyscale.Platform/platform
-commit: c493f1015805bb46b5d46f3408f6b763abc03e5c
+commit: 60f19d7facf6983f67754a224ba63dfe57e64996
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 

@@ -74,10 +74,10 @@ namespace Azure.ResourceManager.Anyscale.Models
             {
                 throw new FormatException($"The model {nameof(ServiceUpdateProperties)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(DeploymentConfig))
+            if (Optional.IsDefined(DeploymentConfiguration))
             {
                 writer.WritePropertyName("deploymentConfig"u8);
-                writer.WriteObjectValue(DeploymentConfig, options);
+                writer.WriteObjectValue(DeploymentConfiguration, options);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.Anyscale.Models
             {
                 return null;
             }
-            ServiceDeploymentConfig deploymentConfig = default;
+            AnyscaleServiceDeploymentConfiguration deploymentConfiguration = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.Anyscale.Models
                     {
                         continue;
                     }
-                    deploymentConfig = ServiceDeploymentConfig.DeserializeServiceDeploymentConfig(prop.Value, options);
+                    deploymentConfiguration = AnyscaleServiceDeploymentConfiguration.DeserializeAnyscaleServiceDeploymentConfiguration(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.Anyscale.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ServiceUpdateProperties(deploymentConfig, additionalBinaryDataProperties);
+            return new ServiceUpdateProperties(deploymentConfiguration, additionalBinaryDataProperties);
         }
     }
 }
