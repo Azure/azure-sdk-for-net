@@ -14,51 +14,51 @@ using Azure.ResourceManager.ProviderHub;
 namespace Azure.ResourceManager.ProviderHub.Models
 {
     /// <summary> Resource provider lifecycle information. </summary>
-    public partial class ResourceProviderLifecycleInfo : IJsonModel<ResourceProviderLifecycleInfo>
+    public partial class ResourceProviderLifecycle : IJsonModel<ResourceProviderLifecycle>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual ResourceProviderLifecycleInfo PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual ResourceProviderLifecycle PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ResourceProviderLifecycleInfo>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ResourceProviderLifecycle>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeResourceProviderLifecycleInfo(document.RootElement, options);
+                        return DeserializeResourceProviderLifecycle(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(ResourceProviderLifecycleInfo)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ResourceProviderLifecycle)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ResourceProviderLifecycleInfo>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ResourceProviderLifecycle>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerProviderHubContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(ResourceProviderLifecycleInfo)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ResourceProviderLifecycle)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<ResourceProviderLifecycleInfo>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ResourceProviderLifecycle>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ResourceProviderLifecycleInfo IPersistableModel<ResourceProviderLifecycleInfo>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        ResourceProviderLifecycle IPersistableModel<ResourceProviderLifecycle>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<ResourceProviderLifecycleInfo>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<ResourceProviderLifecycle>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<ResourceProviderLifecycleInfo>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<ResourceProviderLifecycle>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -69,10 +69,10 @@ namespace Azure.ResourceManager.ProviderHub.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ResourceProviderLifecycleInfo>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ResourceProviderLifecycle>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ResourceProviderLifecycleInfo)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(ResourceProviderLifecycle)} does not support writing '{format}' format.");
             }
             if (Optional.IsDefined(IsolationType))
             {
@@ -123,32 +123,32 @@ namespace Azure.ResourceManager.ProviderHub.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        ResourceProviderLifecycleInfo IJsonModel<ResourceProviderLifecycleInfo>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        ResourceProviderLifecycle IJsonModel<ResourceProviderLifecycle>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual ResourceProviderLifecycleInfo JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual ResourceProviderLifecycle JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<ResourceProviderLifecycleInfo>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ResourceProviderLifecycle>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(ResourceProviderLifecycleInfo)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(ResourceProviderLifecycle)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeResourceProviderLifecycleInfo(document.RootElement, options);
+            return DeserializeResourceProviderLifecycle(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static ResourceProviderLifecycleInfo DeserializeResourceProviderLifecycleInfo(JsonElement element, ModelReaderWriterOptions options)
+        internal static ResourceProviderLifecycle DeserializeResourceProviderLifecycle(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
                 return null;
             }
-            IsolationType? isolationType = default;
-            PartnerCategory? partnerCategory = default;
-            LifecycleStage? lifecycleStage = default;
+            ResourceProviderIsolationType? isolationType = default;
+            ResourceProviderPartnerCategory? partnerCategory = default;
+            ProviderHubLifecycleStage? lifecycleStage = default;
             IList<string> allowedSubscriptions = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -159,7 +159,7 @@ namespace Azure.ResourceManager.ProviderHub.Models
                     {
                         continue;
                     }
-                    isolationType = new IsolationType(prop.Value.GetString());
+                    isolationType = new ResourceProviderIsolationType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("partnerCategory"u8))
@@ -168,7 +168,7 @@ namespace Azure.ResourceManager.ProviderHub.Models
                     {
                         continue;
                     }
-                    partnerCategory = new PartnerCategory(prop.Value.GetString());
+                    partnerCategory = new ResourceProviderPartnerCategory(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("lifecycleStage"u8))
@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.ProviderHub.Models
                     {
                         continue;
                     }
-                    lifecycleStage = new LifecycleStage(prop.Value.GetString());
+                    lifecycleStage = new ProviderHubLifecycleStage(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("allowedSubscriptions"u8))
@@ -206,7 +206,7 @@ namespace Azure.ResourceManager.ProviderHub.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ResourceProviderLifecycleInfo(isolationType, partnerCategory, lifecycleStage, allowedSubscriptions ?? new ChangeTrackingList<string>(), additionalBinaryDataProperties);
+            return new ResourceProviderLifecycle(isolationType, partnerCategory, lifecycleStage, allowedSubscriptions ?? new ChangeTrackingList<string>(), additionalBinaryDataProperties);
         }
     }
 }

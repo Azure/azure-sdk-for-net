@@ -46,7 +46,7 @@ namespace Azure.ResourceManager.ProviderHub.Models
         internal SwaggerSpecificationLifecycleInfo LifecycleInfo { get; set; }
 
         /// <summary> The lifecycle stage. </summary>
-        public LifecycleStage? LifecycleStage
+        public ProviderHubLifecycleStage? LifecycleStage
         {
             get
             {

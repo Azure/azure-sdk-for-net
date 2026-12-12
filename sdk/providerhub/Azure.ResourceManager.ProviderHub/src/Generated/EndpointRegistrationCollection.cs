@@ -27,10 +27,6 @@ namespace Azure.ResourceManager.ProviderHub
     {
         private readonly ClientDiagnostics _endpointRegistrationsClientDiagnostics;
         private readonly EndpointRegistrations _endpointRegistrationsRestClient;
-        /// <summary> The nestedResourceTypeSecond. </summary>
-        private readonly string _nestedResourceTypeSecond;
-        /// <summary> The nestedResourceTypeThird. </summary>
-        private readonly string _nestedResourceTypeThird;
 
         /// <summary> Initializes a new instance of EndpointRegistrationCollection for mocking. </summary>
         protected EndpointRegistrationCollection()
@@ -40,16 +36,12 @@ namespace Azure.ResourceManager.ProviderHub
         /// <summary> Initializes a new instance of <see cref="EndpointRegistrationCollection"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
-        /// <param name="nestedResourceTypeSecond"> The nestedResourceTypeSecond for the resource. </param>
-        /// <param name="nestedResourceTypeThird"> The nestedResourceTypeThird for the resource. </param>
-        internal EndpointRegistrationCollection(ArmClient client, ResourceIdentifier id, string nestedResourceTypeSecond, string nestedResourceTypeThird) : base(client, id)
+        internal EndpointRegistrationCollection(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            this.TryGetApiVersion(EndpointRegistrationResource.ResourceType, out string endpointRegistrationApiVersion);
-            _nestedResourceTypeSecond = nestedResourceTypeSecond;
-            _nestedResourceTypeThird = nestedResourceTypeThird;
+            TryGetApiVersion(EndpointRegistrationResource.ResourceType, out string endpointRegistrationApiVersion);
             _endpointRegistrationsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.ProviderHub", EndpointRegistrationResource.ResourceType.Namespace, Diagnostics);
             _endpointRegistrationsRestClient = new EndpointRegistrations(_endpointRegistrationsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, endpointRegistrationApiVersion ?? "2026-10-01");
-            EndpointRegistrationCollection.ValidateResourceId(id);
+            ValidateResourceId(id);
         }
 
         /// <param name="id"></param>
@@ -63,15 +55,15 @@ namespace Azure.ResourceManager.ProviderHub
         }
 
         /// <summary>
-        /// Creates or replaces an endpoint registration for a third-level nested resource type.
+        /// Creates or replaces an endpoint registration.
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.ProviderHub/providerRegistrations/{providerNamespace}/resourcetypeRegistrations/{resourceType}/resourcetypeRegistrations/{nestedResourceTypeFirst}/resourcetypeRegistrations/{nestedResourceTypeSecond}/resourcetypeRegistrations/{nestedResourceTypeThird}/endpoints/{endpointName}. </description>
+        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.ProviderHub/providerRegistrations/{providerNamespace}/resourcetypeRegistrations/{resourceType}/endpoints/{endpointName}. </description>
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> EndpointRegistrations_CreateOrUpdateNestedResourceTypeThird. </description>
+        /// <description> EndpointRegistrations_CreateOrUpdate. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
@@ -98,7 +90,7 @@ namespace Azure.ResourceManager.ProviderHub
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _endpointRegistrationsRestClient.CreateCreateOrUpdateNestedResourceTypeThirdRequest(Guid.Parse(Id.SubscriptionId), Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, _nestedResourceTypeSecond, _nestedResourceTypeThird, endpointName, EndpointRegistrationData.ToRequestContent(data), context);
+                HttpMessage message = _endpointRegistrationsRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.Parent.Name, Id.Name, endpointName, EndpointRegistrationData.ToRequestContent(data), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<EndpointRegistrationData> response = Response.FromValue(EndpointRegistrationData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
@@ -118,15 +110,15 @@ namespace Azure.ResourceManager.ProviderHub
         }
 
         /// <summary>
-        /// Creates or replaces an endpoint registration for a third-level nested resource type.
+        /// Creates or replaces an endpoint registration.
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.ProviderHub/providerRegistrations/{providerNamespace}/resourcetypeRegistrations/{resourceType}/resourcetypeRegistrations/{nestedResourceTypeFirst}/resourcetypeRegistrations/{nestedResourceTypeSecond}/resourcetypeRegistrations/{nestedResourceTypeThird}/endpoints/{endpointName}. </description>
+        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.ProviderHub/providerRegistrations/{providerNamespace}/resourcetypeRegistrations/{resourceType}/endpoints/{endpointName}. </description>
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> EndpointRegistrations_CreateOrUpdateNestedResourceTypeThird. </description>
+        /// <description> EndpointRegistrations_CreateOrUpdate. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
@@ -153,7 +145,7 @@ namespace Azure.ResourceManager.ProviderHub
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _endpointRegistrationsRestClient.CreateCreateOrUpdateNestedResourceTypeThirdRequest(Guid.Parse(Id.SubscriptionId), Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, _nestedResourceTypeSecond, _nestedResourceTypeThird, endpointName, EndpointRegistrationData.ToRequestContent(data), context);
+                HttpMessage message = _endpointRegistrationsRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.Parent.Name, Id.Name, endpointName, EndpointRegistrationData.ToRequestContent(data), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<EndpointRegistrationData> response = Response.FromValue(EndpointRegistrationData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
@@ -173,15 +165,15 @@ namespace Azure.ResourceManager.ProviderHub
         }
 
         /// <summary>
-        /// Gets an endpoint registration for a third-level nested resource type.
+        /// Gets an endpoint registration.
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.ProviderHub/providerRegistrations/{providerNamespace}/resourcetypeRegistrations/{resourceType}/resourcetypeRegistrations/{nestedResourceTypeFirst}/resourcetypeRegistrations/{nestedResourceTypeSecond}/resourcetypeRegistrations/{nestedResourceTypeThird}/endpoints/{endpointName}. </description>
+        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.ProviderHub/providerRegistrations/{providerNamespace}/resourcetypeRegistrations/{resourceType}/endpoints/{endpointName}. </description>
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> EndpointRegistrations_GetNestedResourceTypeThird. </description>
+        /// <description> EndpointRegistrations_Get. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
@@ -205,7 +197,7 @@ namespace Azure.ResourceManager.ProviderHub
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _endpointRegistrationsRestClient.CreateGetNestedResourceTypeThirdRequest(Guid.Parse(Id.SubscriptionId), Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, _nestedResourceTypeSecond, _nestedResourceTypeThird, endpointName, context);
+                HttpMessage message = _endpointRegistrationsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.Parent.Name, Id.Name, endpointName, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<EndpointRegistrationData> response = Response.FromValue(EndpointRegistrationData.FromResponse(result), result);
                 if (response.Value == null)
@@ -222,15 +214,15 @@ namespace Azure.ResourceManager.ProviderHub
         }
 
         /// <summary>
-        /// Gets an endpoint registration for a third-level nested resource type.
+        /// Gets an endpoint registration.
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.ProviderHub/providerRegistrations/{providerNamespace}/resourcetypeRegistrations/{resourceType}/resourcetypeRegistrations/{nestedResourceTypeFirst}/resourcetypeRegistrations/{nestedResourceTypeSecond}/resourcetypeRegistrations/{nestedResourceTypeThird}/endpoints/{endpointName}. </description>
+        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.ProviderHub/providerRegistrations/{providerNamespace}/resourcetypeRegistrations/{resourceType}/endpoints/{endpointName}. </description>
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> EndpointRegistrations_GetNestedResourceTypeThird. </description>
+        /// <description> EndpointRegistrations_Get. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
@@ -254,7 +246,7 @@ namespace Azure.ResourceManager.ProviderHub
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _endpointRegistrationsRestClient.CreateGetNestedResourceTypeThirdRequest(Guid.Parse(Id.SubscriptionId), Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, _nestedResourceTypeSecond, _nestedResourceTypeThird, endpointName, context);
+                HttpMessage message = _endpointRegistrationsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.Parent.Name, Id.Name, endpointName, context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<EndpointRegistrationData> response = Response.FromValue(EndpointRegistrationData.FromResponse(result), result);
                 if (response.Value == null)
@@ -271,15 +263,15 @@ namespace Azure.ResourceManager.ProviderHub
         }
 
         /// <summary>
-        /// Lists endpoint registrations for a third-level nested resource type.
+        /// Lists endpoint registrations for a resource type registration.
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.ProviderHub/providerRegistrations/{providerNamespace}/resourcetypeRegistrations/{resourceType}/resourcetypeRegistrations/{nestedResourceTypeFirst}/resourcetypeRegistrations/{nestedResourceTypeSecond}/resourcetypeRegistrations/{nestedResourceTypeThird}/endpoints. </description>
+        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.ProviderHub/providerRegistrations/{providerNamespace}/resourcetypeRegistrations/{resourceType}/endpoints. </description>
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> EndpointRegistrations_ListByResourceTypeRegistrationNestedResourceTypeThird. </description>
+        /// <description> EndpointRegistrations_ListByResourceTypeRegistration. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
@@ -295,28 +287,25 @@ namespace Azure.ResourceManager.ProviderHub
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EndpointRegistrationData, EndpointRegistrationResource>(new EndpointRegistrationDataAsync2CollectionResultOfT(
+            return new AsyncPageableWrapper<EndpointRegistrationData, EndpointRegistrationResource>(new EndpointRegistrations.GetByResourceTypeRegistrationAsyncCollectionResultOfT(
                 _endpointRegistrationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
-                Id.Parent.Parent.Name,
                 Id.Parent.Name,
                 Id.Name,
-                _nestedResourceTypeSecond,
-                _nestedResourceTypeThird,
                 context,
                 "EndpointRegistrationCollection.GetAll"), data => new EndpointRegistrationResource(Client, data));
         }
 
         /// <summary>
-        /// Lists endpoint registrations for a third-level nested resource type.
+        /// Lists endpoint registrations for a resource type registration.
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.ProviderHub/providerRegistrations/{providerNamespace}/resourcetypeRegistrations/{resourceType}/resourcetypeRegistrations/{nestedResourceTypeFirst}/resourcetypeRegistrations/{nestedResourceTypeSecond}/resourcetypeRegistrations/{nestedResourceTypeThird}/endpoints. </description>
+        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.ProviderHub/providerRegistrations/{providerNamespace}/resourcetypeRegistrations/{resourceType}/endpoints. </description>
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> EndpointRegistrations_ListByResourceTypeRegistrationNestedResourceTypeThird. </description>
+        /// <description> EndpointRegistrations_ListByResourceTypeRegistration. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
@@ -332,14 +321,11 @@ namespace Azure.ResourceManager.ProviderHub
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EndpointRegistrationData, EndpointRegistrationResource>(new EndpointRegistrationData2CollectionResultOfT(
+            return new PageableWrapper<EndpointRegistrationData, EndpointRegistrationResource>(new EndpointRegistrations.GetByResourceTypeRegistrationCollectionResultOfT(
                 _endpointRegistrationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
-                Id.Parent.Parent.Name,
                 Id.Parent.Name,
                 Id.Name,
-                _nestedResourceTypeSecond,
-                _nestedResourceTypeThird,
                 context,
                 "EndpointRegistrationCollection.GetAll"), data => new EndpointRegistrationResource(Client, data));
         }
@@ -349,11 +335,11 @@ namespace Azure.ResourceManager.ProviderHub
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.ProviderHub/providerRegistrations/{providerNamespace}/resourcetypeRegistrations/{resourceType}/resourcetypeRegistrations/{nestedResourceTypeFirst}/resourcetypeRegistrations/{nestedResourceTypeSecond}/resourcetypeRegistrations/{nestedResourceTypeThird}/endpoints/{endpointName}. </description>
+        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.ProviderHub/providerRegistrations/{providerNamespace}/resourcetypeRegistrations/{resourceType}/endpoints/{endpointName}. </description>
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> EndpointRegistrations_GetNestedResourceTypeThird. </description>
+        /// <description> EndpointRegistrations_Get. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
@@ -377,7 +363,7 @@ namespace Azure.ResourceManager.ProviderHub
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _endpointRegistrationsRestClient.CreateGetNestedResourceTypeThirdRequest(Guid.Parse(Id.SubscriptionId), Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, _nestedResourceTypeSecond, _nestedResourceTypeThird, endpointName, context);
+                HttpMessage message = _endpointRegistrationsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.Parent.Name, Id.Name, endpointName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
                 Response<EndpointRegistrationData> response = default;
@@ -406,11 +392,11 @@ namespace Azure.ResourceManager.ProviderHub
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.ProviderHub/providerRegistrations/{providerNamespace}/resourcetypeRegistrations/{resourceType}/resourcetypeRegistrations/{nestedResourceTypeFirst}/resourcetypeRegistrations/{nestedResourceTypeSecond}/resourcetypeRegistrations/{nestedResourceTypeThird}/endpoints/{endpointName}. </description>
+        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.ProviderHub/providerRegistrations/{providerNamespace}/resourcetypeRegistrations/{resourceType}/endpoints/{endpointName}. </description>
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> EndpointRegistrations_GetNestedResourceTypeThird. </description>
+        /// <description> EndpointRegistrations_Get. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
@@ -434,7 +420,7 @@ namespace Azure.ResourceManager.ProviderHub
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _endpointRegistrationsRestClient.CreateGetNestedResourceTypeThirdRequest(Guid.Parse(Id.SubscriptionId), Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, _nestedResourceTypeSecond, _nestedResourceTypeThird, endpointName, context);
+                HttpMessage message = _endpointRegistrationsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.Parent.Name, Id.Name, endpointName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
                 Response<EndpointRegistrationData> response = default;
@@ -463,11 +449,11 @@ namespace Azure.ResourceManager.ProviderHub
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.ProviderHub/providerRegistrations/{providerNamespace}/resourcetypeRegistrations/{resourceType}/resourcetypeRegistrations/{nestedResourceTypeFirst}/resourcetypeRegistrations/{nestedResourceTypeSecond}/resourcetypeRegistrations/{nestedResourceTypeThird}/endpoints/{endpointName}. </description>
+        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.ProviderHub/providerRegistrations/{providerNamespace}/resourcetypeRegistrations/{resourceType}/endpoints/{endpointName}. </description>
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> EndpointRegistrations_GetNestedResourceTypeThird. </description>
+        /// <description> EndpointRegistrations_Get. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
@@ -491,7 +477,7 @@ namespace Azure.ResourceManager.ProviderHub
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _endpointRegistrationsRestClient.CreateGetNestedResourceTypeThirdRequest(Guid.Parse(Id.SubscriptionId), Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, _nestedResourceTypeSecond, _nestedResourceTypeThird, endpointName, context);
+                HttpMessage message = _endpointRegistrationsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.Parent.Name, Id.Name, endpointName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
                 Response<EndpointRegistrationData> response = default;
@@ -524,11 +510,11 @@ namespace Azure.ResourceManager.ProviderHub
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.ProviderHub/providerRegistrations/{providerNamespace}/resourcetypeRegistrations/{resourceType}/resourcetypeRegistrations/{nestedResourceTypeFirst}/resourcetypeRegistrations/{nestedResourceTypeSecond}/resourcetypeRegistrations/{nestedResourceTypeThird}/endpoints/{endpointName}. </description>
+        /// <description> /subscriptions/{subscriptionId}/providers/Microsoft.ProviderHub/providerRegistrations/{providerNamespace}/resourcetypeRegistrations/{resourceType}/endpoints/{endpointName}. </description>
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> EndpointRegistrations_GetNestedResourceTypeThird. </description>
+        /// <description> EndpointRegistrations_Get. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
@@ -552,7 +538,7 @@ namespace Azure.ResourceManager.ProviderHub
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _endpointRegistrationsRestClient.CreateGetNestedResourceTypeThirdRequest(Guid.Parse(Id.SubscriptionId), Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, _nestedResourceTypeSecond, _nestedResourceTypeThird, endpointName, context);
+                HttpMessage message = _endpointRegistrationsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.Parent.Name, Id.Name, endpointName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
                 Response<EndpointRegistrationData> response = default;
@@ -582,18 +568,18 @@ namespace Azure.ResourceManager.ProviderHub
 
         IEnumerator<EndpointRegistrationResource> IEnumerable<EndpointRegistrationResource>.GetEnumerator()
         {
-            return this.GetAll().GetEnumerator();
+            return GetAll().GetEnumerator();
         }
 
         IEnumerator IEnumerable.GetEnumerator()
         {
-            return this.GetAll().GetEnumerator();
+            return GetAll().GetEnumerator();
         }
 
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         IAsyncEnumerator<EndpointRegistrationResource> IAsyncEnumerable<EndpointRegistrationResource>.GetAsyncEnumerator(CancellationToken cancellationToken)
         {
-            return this.GetAllAsync(cancellationToken: cancellationToken).GetAsyncEnumerator(cancellationToken);
+            return GetAllAsync(cancellationToken: cancellationToken).GetAsyncEnumerator(cancellationToken);
         }
     }
 }

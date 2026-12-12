@@ -1,5 +1,5 @@
 directory: specification/providerhub/resource-manager/Microsoft.ProviderHub/ProviderHub
-commit: f4d3ffca09f884850694ecfbfe0b775a391a2936
+commit: 2385252756b34d6fb505e2653ccd6caef4c6da51
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 

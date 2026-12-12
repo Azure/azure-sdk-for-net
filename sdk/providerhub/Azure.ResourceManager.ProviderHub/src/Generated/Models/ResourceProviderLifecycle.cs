@@ -12,24 +12,24 @@ using Azure.ResourceManager.ProviderHub;
 namespace Azure.ResourceManager.ProviderHub.Models
 {
     /// <summary> Resource provider lifecycle information. </summary>
-    public partial class ResourceProviderLifecycleInfo
+    public partial class ResourceProviderLifecycle
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="ResourceProviderLifecycleInfo"/>. </summary>
-        public ResourceProviderLifecycleInfo()
+        /// <summary> Initializes a new instance of <see cref="ResourceProviderLifecycle"/>. </summary>
+        public ResourceProviderLifecycle()
         {
             AllowedSubscriptions = new ChangeTrackingList<string>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="ResourceProviderLifecycleInfo"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ResourceProviderLifecycle"/>. </summary>
         /// <param name="isolationType"> The isolation type. </param>
         /// <param name="partnerCategory"> The partner category. </param>
         /// <param name="lifecycleStage"> The lifecycle stage. </param>
         /// <param name="allowedSubscriptions"> The list of allowed subscriptions for this resource provider. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ResourceProviderLifecycleInfo(IsolationType? isolationType, PartnerCategory? partnerCategory, LifecycleStage? lifecycleStage, IList<string> allowedSubscriptions, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ResourceProviderLifecycle(ResourceProviderIsolationType? isolationType, ResourceProviderPartnerCategory? partnerCategory, ProviderHubLifecycleStage? lifecycleStage, IList<string> allowedSubscriptions, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             IsolationType = isolationType;
             PartnerCategory = partnerCategory;
@@ -39,13 +39,13 @@ namespace Azure.ResourceManager.ProviderHub.Models
         }
 
         /// <summary> The isolation type. </summary>
-        public IsolationType? IsolationType { get; set; }
+        public ResourceProviderIsolationType? IsolationType { get; set; }
 
         /// <summary> The partner category. </summary>
-        public PartnerCategory? PartnerCategory { get; set; }
+        public ResourceProviderPartnerCategory? PartnerCategory { get; set; }
 
         /// <summary> The lifecycle stage. </summary>
-        public LifecycleStage? LifecycleStage { get; set; }
+        public ProviderHubLifecycleStage? LifecycleStage { get; set; }
 
         /// <summary> The list of allowed subscriptions for this resource provider. </summary>
         public IList<string> AllowedSubscriptions { get; }

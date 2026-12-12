@@ -20,8 +20,8 @@ namespace Azure.ResourceManager.ProviderHub
 {
     /// <summary>
     /// A class representing a collection of <see cref="NestedResourceTypeThirdSkuResource"/> and their operations.
-    /// Each <see cref="NestedResourceTypeThirdSkuResource"/> in the collection will belong to the same instance of <see cref="ResourceTypeRegistrationResource"/>.
-    /// To get a <see cref="NestedResourceTypeThirdSkuCollection"/> instance call the GetNestedResourceTypeThirdSkus method from an instance of <see cref="ResourceTypeRegistrationResource"/>.
+    /// Each <see cref="NestedResourceTypeThirdSkuResource"/> in the collection will belong to the same instance of <see cref="NestedResourceTypeFirstRegistrationResource"/>.
+    /// To get a <see cref="NestedResourceTypeThirdSkuCollection"/> instance call the GetNestedResourceTypeThirdSkus method from an instance of <see cref="NestedResourceTypeFirstRegistrationResource"/>.
     /// </summary>
     public partial class NestedResourceTypeThirdSkuCollection : ArmCollection, IEnumerable<NestedResourceTypeThirdSkuResource>, IAsyncEnumerable<NestedResourceTypeThirdSkuResource>
     {
@@ -56,9 +56,9 @@ namespace Azure.ResourceManager.ProviderHub
         [Conditional("DEBUG")]
         internal static void ValidateResourceId(ResourceIdentifier id)
         {
-            if (id.ResourceType != ResourceTypeRegistrationResource.ResourceType)
+            if (id.ResourceType != NestedResourceTypeFirstRegistrationResource.ResourceType)
             {
-                throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, ResourceTypeRegistrationResource.ResourceType), nameof(id));
+                throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, NestedResourceTypeFirstRegistrationResource.ResourceType), nameof(id));
             }
         }
 

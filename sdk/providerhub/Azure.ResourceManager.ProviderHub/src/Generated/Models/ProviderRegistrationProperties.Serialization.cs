@@ -110,10 +110,10 @@ namespace Azure.ResourceManager.ProviderHub.Models
                 writer.WritePropertyName("enablePresetResourceTypes"u8);
                 writer.WriteBooleanValue(EnablePresetResourceTypes.Value);
             }
-            if (Optional.IsDefined(LifecycleInfo))
+            if (Optional.IsDefined(Lifecycle))
             {
                 writer.WritePropertyName("lifecycleInfo"u8);
-                writer.WriteObjectValue(LifecycleInfo, options);
+                writer.WriteObjectValue(Lifecycle, options);
             }
         }
 
@@ -182,7 +182,7 @@ namespace Azure.ResourceManager.ProviderHub.Models
             TokenAuthConfiguration tokenAuthConfiguration = default;
             string oboSubscriptionId = default;
             bool? enablePresetResourceTypes = default;
-            ResourceProviderLifecycleInfo lifecycleInfo = default;
+            ResourceProviderLifecycle lifecycle = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("providerAuthentication"u8))
@@ -587,7 +587,7 @@ namespace Azure.ResourceManager.ProviderHub.Models
                     {
                         continue;
                     }
-                    lifecycleInfo = ResourceProviderLifecycleInfo.DeserializeResourceProviderLifecycleInfo(prop.Value, options);
+                    lifecycle = ResourceProviderLifecycle.DeserializeResourceProviderLifecycle(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -635,7 +635,7 @@ namespace Azure.ResourceManager.ProviderHub.Models
                 tokenAuthConfiguration,
                 oboSubscriptionId,
                 enablePresetResourceTypes,
-                lifecycleInfo)
+                lifecycle)
             {
                 _enableTenantLinkedNotificationIsDefined = enableTenantLinkedNotificationIsDefined
             };

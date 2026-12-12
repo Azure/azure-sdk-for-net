@@ -525,7 +525,7 @@ namespace Azure.ResourceManager.ProviderHub.Models
         }
 
         /// <summary> The lifecycle stage. </summary>
-        public LifecycleStage? LifecycleStage
+        public ProviderHubLifecycleStage? LifecycleStage
         {
             get
             {

@@ -82,13 +82,12 @@ namespace Azure.ResourceManager.ProviderHub.Mocking
             return new ResourceTypeRegistrationResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="ResourceTypeRegistrationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="NestedResourceTypeFirstRegistrationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="ResourceTypeRegistrationResource"/> object. </returns>
-        public virtual ResourceTypeRegistrationResource GetResourceTypeRegistrationResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="NestedResourceTypeFirstRegistrationResource"/> object. </returns>
+        public virtual NestedResourceTypeFirstRegistrationResource GetNestedResourceTypeFirstRegistrationResource(ResourceIdentifier id)
         {
-            ResourceTypeRegistrationResource.ValidateResourceId(id);
-            return new ResourceTypeRegistrationResource(Client, id);
+            return new NestedResourceTypeFirstRegistrationResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="NestedResourceTypeFirstSkuResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -152,35 +151,31 @@ namespace Azure.ResourceManager.ProviderHub.Mocking
         /// <returns> Returns a <see cref="EndpointRegistrationResource"/> object. </returns>
         public virtual EndpointRegistrationResource GetEndpointRegistrationResource(ResourceIdentifier id)
         {
-            EndpointRegistrationResource.ValidateResourceId(id);
             return new EndpointRegistrationResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="EndpointRegistrationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="NestedResourceTypeFirstEndpointRegistrationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="EndpointRegistrationResource"/> object. </returns>
-        public virtual EndpointRegistrationResource GetEndpointRegistrationResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="NestedResourceTypeFirstEndpointRegistrationResource"/> object. </returns>
+        public virtual NestedResourceTypeFirstEndpointRegistrationResource GetNestedResourceTypeFirstEndpointRegistrationResource(ResourceIdentifier id)
         {
-            EndpointRegistrationResource.ValidateResourceId(id);
-            return new EndpointRegistrationResource(Client, id);
+            return new NestedResourceTypeFirstEndpointRegistrationResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="EndpointRegistrationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="NestedResourceTypeSecondEndpointRegistrationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="EndpointRegistrationResource"/> object. </returns>
-        public virtual EndpointRegistrationResource GetEndpointRegistrationResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="NestedResourceTypeSecondEndpointRegistrationResource"/> object. </returns>
+        public virtual NestedResourceTypeSecondEndpointRegistrationResource GetNestedResourceTypeSecondEndpointRegistrationResource(ResourceIdentifier id)
         {
-            EndpointRegistrationResource.ValidateResourceId(id);
-            return new EndpointRegistrationResource(Client, id);
+            return new NestedResourceTypeSecondEndpointRegistrationResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="EndpointRegistrationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="NestedResourceTypeThirdEndpointRegistrationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="EndpointRegistrationResource"/> object. </returns>
-        public virtual EndpointRegistrationResource GetEndpointRegistrationResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="NestedResourceTypeThirdEndpointRegistrationResource"/> object. </returns>
+        public virtual NestedResourceTypeThirdEndpointRegistrationResource GetNestedResourceTypeThirdEndpointRegistrationResource(ResourceIdentifier id)
         {
-            EndpointRegistrationResource.ValidateResourceId(id);
-            return new EndpointRegistrationResource(Client, id);
+            return new NestedResourceTypeThirdEndpointRegistrationResource(Client, id);
         }
     }
 }

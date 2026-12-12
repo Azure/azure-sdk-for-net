@@ -24,13 +24,13 @@ namespace Azure.ResourceManager.ProviderHub.Models
         /// <summary> Initializes a new instance of <see cref="ResourceTypeLifecycleInfo"/>. </summary>
         /// <param name="lifecycleStage"> The lifecycle stage. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ResourceTypeLifecycleInfo(LifecycleStage? lifecycleStage, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ResourceTypeLifecycleInfo(ProviderHubLifecycleStage? lifecycleStage, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             LifecycleStage = lifecycleStage;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The lifecycle stage. </summary>
-        public LifecycleStage? LifecycleStage { get; set; }
+        public ProviderHubLifecycleStage? LifecycleStage { get; set; }
     }
 }

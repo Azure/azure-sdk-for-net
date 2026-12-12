@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.ProviderHub.Models
             {
                 return null;
             }
-            LifecycleStage? lifecycleStage = default;
+            ProviderHubLifecycleStage? lifecycleStage = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.ProviderHub.Models
                     {
                         continue;
                     }
-                    lifecycleStage = new LifecycleStage(prop.Value.GetString());
+                    lifecycleStage = new ProviderHubLifecycleStage(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

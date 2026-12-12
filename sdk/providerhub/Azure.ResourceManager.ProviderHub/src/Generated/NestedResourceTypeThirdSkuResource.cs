@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.ProviderHub
     /// <summary>
     /// A class representing a NestedResourceTypeThirdSku along with the instance operations that can be performed on it.
     /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="NestedResourceTypeThirdSkuResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
-    /// Otherwise you can get one from its parent resource <see cref="ResourceTypeRegistrationResource"/> using the GetNestedResourceTypeThirdSkus method.
+    /// Otherwise you can get one from its parent resource <see cref="NestedResourceTypeFirstRegistrationResource"/> using the GetNestedResourceTypeThirdSkus method.
     /// </summary>
     public partial class NestedResourceTypeThirdSkuResource : ArmResource
     {

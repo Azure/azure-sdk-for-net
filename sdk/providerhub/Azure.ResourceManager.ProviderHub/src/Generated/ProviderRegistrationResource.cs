@@ -901,7 +901,7 @@ namespace Azure.ResourceManager.ProviderHub
         /// <returns> An object representing collection of ResourceTypeRegistrations and their operations over a ResourceTypeRegistrationResource. </returns>
         public virtual ResourceTypeRegistrationCollection GetResourceTypeRegistrations()
         {
-            return this.GetCachedClient(client => new ResourceTypeRegistrationCollection(client, Id));
+            return GetCachedClient(client => new ResourceTypeRegistrationCollection(client, Id));
         }
 
         /// <summary> Gets a resource type details in the given subscription and provider. </summary>
