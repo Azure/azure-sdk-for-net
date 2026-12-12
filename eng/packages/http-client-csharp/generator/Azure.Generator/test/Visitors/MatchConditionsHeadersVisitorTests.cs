@@ -10,11 +10,14 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.TypeSpec.Generator.ClientModel.Providers;
+using Microsoft.TypeSpec.Generator.Expressions;
 using Microsoft.TypeSpec.Generator.Input;
 using Microsoft.TypeSpec.Generator.Input.Extensions;
 using Microsoft.TypeSpec.Generator.Primitives;
 using Microsoft.TypeSpec.Generator.Providers;
+using Microsoft.TypeSpec.Generator.Statements;
 using NUnit.Framework;
+using static Microsoft.TypeSpec.Generator.Snippets.Snippet;
 
 namespace Azure.Generator.Tests.Visitors
 {
@@ -530,6 +533,47 @@ namespace Azure.Generator.Tests.Visitors
             var output = new TypeProviderWriter(clientProvider).Write().Content;
             var actualMethod = CSharpSyntaxTree.ParseText(output).GetRoot().DescendantNodes().OfType<MethodDeclarationSyntax>().Single();
             var expectedMethod = SyntaxFactory.ParseMemberDeclaration(Helpers.GetExpectedFromFile(includeRequiredHeader.ToString()))!;
+            Assert.AreEqual(expectedMethod.NormalizeWhitespace().ToFullString(), actualMethod.WithoutLeadingTrivia().NormalizeWhitespace().ToFullString());
+        }
+
+        [Test]
+        public void TestGroupedHeaderDoesNotReplaceResponseLocalWithSameName()
+        {
+            var eTagType = InputFactory.Primitive.String("eTag", "Azure.Core.eTag");
+            var parameters = new List<InputParameter>
+            {
+                CreateTestParameter("value", "If-Match", InputRequestLocation.Header, type: eTagType),
+                CreateTestParameter("ifNoneMatch", "If-None-Match", InputRequestLocation.Header, type: eTagType)
+            };
+            var methodParameters = new List<InputMethodParameter>
+            {
+                CreateTestMethodParameter("value", "If-Match", InputRequestLocation.Header, type: eTagType),
+                CreateTestMethodParameter("ifNoneMatch", "If-None-Match", InputRequestLocation.Header, type: eTagType)
+            };
+            var operation = InputFactory.Operation("foo", parameters: parameters);
+            var serviceMethod = InputFactory.BasicServiceMethod("foo", operation, parameters: methodParameters);
+            var inputClient = InputFactory.Client("TestClient", methods: [serviceMethod]);
+            MockHelpers.LoadMockGenerator(clients: () => [inputClient]);
+
+            var client = AzureClientGenerator.Instance.TypeFactory.CreateClient(inputClient)!;
+            var ifMatch = new ParameterProvider(methodParameters[0]);
+            var ifNoneMatch = new ParameterProvider(methodParameters[1]);
+            var result = new ParameterProvider("result", $"result", typeof(Response));
+            var signature = new MethodSignature("Foo", null, MethodSignatureModifiers.Public,
+                new CSharpType(typeof(Response<>), typeof(int)), null, [result, ifMatch, ifNoneMatch]);
+            var responseValue = new VariableExpression(typeof(int), "value");
+            var body = new MethodBodyStatements([
+                ((VariableExpression)result).Assign(This.Invoke("Send", [ifMatch, ifNoneMatch])).Terminate(),
+                Declare(responseValue, Literal(42)),
+                Return(Static(typeof(Response)).Invoke("FromValue", [responseValue, result]))
+            ]);
+            var method = new ScmMethodProvider(signature, body, client, ScmMethodKind.Convenience, serviceMethod: serviceMethod);
+
+            new TestMatchConditionsHeaderVisitor().VisitScmMethod(method);
+            client.Update(methods: [method], constructors: [], properties: [], fields: [], nestedTypes: []);
+            var output = new TypeProviderWriter(client).Write().Content;
+            var actualMethod = CSharpSyntaxTree.ParseText(output).GetRoot().DescendantNodes().OfType<MethodDeclarationSyntax>().Single();
+            var expectedMethod = SyntaxFactory.ParseMemberDeclaration(Helpers.GetExpectedFromFile())!;
             Assert.AreEqual(expectedMethod.NormalizeWhitespace().ToFullString(), actualMethod.WithoutLeadingTrivia().NormalizeWhitespace().ToFullString());
         }
 
