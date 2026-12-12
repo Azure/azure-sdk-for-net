@@ -11,6 +11,7 @@ trigger:
     - sdk/deviceregistry/
     exclude:
     - sdk/deviceregistry/Azure.ResourceManager.DeviceRegistry/
+    - sdk/deviceregistry/Azure.ResourceManager.DeviceRegistry.SoftwareUpdate/
 
 extends:
   template: /eng/pipelines/templates/stages/archetype-sdk-client.yml
