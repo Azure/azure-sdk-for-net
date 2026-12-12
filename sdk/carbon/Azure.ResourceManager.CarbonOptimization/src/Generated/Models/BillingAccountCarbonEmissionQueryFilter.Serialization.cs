@@ -17,67 +17,67 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
     /// Query filter parameter for billing account scoped carbon emissions queries. The billing account ID is derived from the URL scope parameter.
     /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="BillingAccountItemDetailsReportQueryFilter"/>, <see cref="BillingAccountMonthlySummaryReportQueryFilter"/>, <see cref="BillingAccountOverallSummaryReportQueryFilter"/>, <see cref="BillingAccountTopItemsMonthlySummaryReportQueryFilter"/>, and <see cref="BillingAccountTopItemsSummaryReportQueryFilter"/>.
     /// </summary>
-    [PersistableModelProxy(typeof(UnknownBillingAccountQueryFilter))]
-    public abstract partial class BillingAccountQueryFilter : IJsonModel<BillingAccountQueryFilter>
+    [PersistableModelProxy(typeof(UnknownBillingAccountCarbonEmissionQueryFilter))]
+    public abstract partial class BillingAccountCarbonEmissionQueryFilter : IJsonModel<BillingAccountCarbonEmissionQueryFilter>
     {
-        /// <summary> Initializes a new instance of <see cref="BillingAccountQueryFilter"/> for deserialization. </summary>
-        internal BillingAccountQueryFilter()
+        /// <summary> Initializes a new instance of <see cref="BillingAccountCarbonEmissionQueryFilter"/> for deserialization. </summary>
+        internal BillingAccountCarbonEmissionQueryFilter()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual BillingAccountQueryFilter PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual BillingAccountCarbonEmissionQueryFilter PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<BillingAccountQueryFilter>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<BillingAccountCarbonEmissionQueryFilter>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeBillingAccountQueryFilter(document.RootElement, options);
+                        return DeserializeBillingAccountCarbonEmissionQueryFilter(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(BillingAccountQueryFilter)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(BillingAccountCarbonEmissionQueryFilter)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<BillingAccountQueryFilter>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<BillingAccountCarbonEmissionQueryFilter>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerCarbonOptimizationContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(BillingAccountQueryFilter)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(BillingAccountCarbonEmissionQueryFilter)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<BillingAccountQueryFilter>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<BillingAccountCarbonEmissionQueryFilter>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        BillingAccountQueryFilter IPersistableModel<BillingAccountQueryFilter>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        BillingAccountCarbonEmissionQueryFilter IPersistableModel<BillingAccountCarbonEmissionQueryFilter>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<BillingAccountQueryFilter>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<BillingAccountCarbonEmissionQueryFilter>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="billingAccountQueryFilter"> The <see cref="BillingAccountQueryFilter"/> to serialize into <see cref="RequestContent"/>. </param>
-        internal static RequestContent ToRequestContent(BillingAccountQueryFilter billingAccountQueryFilter)
+        /// <param name="billingAccountCarbonEmissionQueryFilter"> The <see cref="BillingAccountCarbonEmissionQueryFilter"/> to serialize into <see cref="RequestContent"/>. </param>
+        internal static RequestContent ToRequestContent(BillingAccountCarbonEmissionQueryFilter billingAccountCarbonEmissionQueryFilter)
         {
-            if (billingAccountQueryFilter == null)
+            if (billingAccountCarbonEmissionQueryFilter == null)
             {
                 return null;
             }
-            return RequestContent.Create(billingAccountQueryFilter, ModelSerializationExtensions.WireOptions);
+            return RequestContent.Create(billingAccountCarbonEmissionQueryFilter, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<BillingAccountQueryFilter>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<BillingAccountCarbonEmissionQueryFilter>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -88,10 +88,10 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<BillingAccountQueryFilter>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<BillingAccountCarbonEmissionQueryFilter>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(BillingAccountQueryFilter)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(BillingAccountCarbonEmissionQueryFilter)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("reportType"u8);
             writer.WriteStringValue(ReportType.ToString());
@@ -116,13 +116,8 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
             {
                 writer.WritePropertyName("resourceTypeList"u8);
                 writer.WriteStartArray();
-                foreach (string item in ResourceTypeList)
+                foreach (ResourceType item in ResourceTypeList)
                 {
-                    if (item == null)
-                    {
-                        writer.WriteNullValue();
-                        continue;
-                    }
                     writer.WriteStringValue(item);
                 }
                 writer.WriteEndArray();
@@ -131,13 +126,8 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
             {
                 writer.WritePropertyName("locationList"u8);
                 writer.WriteStartArray();
-                foreach (string item in LocationList)
+                foreach (AzureLocation item in LocationList)
                 {
-                    if (item == null)
-                    {
-                        writer.WriteNullValue();
-                        continue;
-                    }
                     writer.WriteStringValue(item);
                 }
                 writer.WriteEndArray();
@@ -168,24 +158,24 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        BillingAccountQueryFilter IJsonModel<BillingAccountQueryFilter>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        BillingAccountCarbonEmissionQueryFilter IJsonModel<BillingAccountCarbonEmissionQueryFilter>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual BillingAccountQueryFilter JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual BillingAccountCarbonEmissionQueryFilter JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<BillingAccountQueryFilter>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<BillingAccountCarbonEmissionQueryFilter>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(BillingAccountQueryFilter)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(BillingAccountCarbonEmissionQueryFilter)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeBillingAccountQueryFilter(document.RootElement, options);
+            return DeserializeBillingAccountCarbonEmissionQueryFilter(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static BillingAccountQueryFilter DeserializeBillingAccountQueryFilter(JsonElement element, ModelReaderWriterOptions options)
+        internal static BillingAccountCarbonEmissionQueryFilter DeserializeBillingAccountCarbonEmissionQueryFilter(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -207,7 +197,7 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
                         return BillingAccountTopItemsSummaryReportQueryFilter.DeserializeBillingAccountTopItemsSummaryReportQueryFilter(element, options);
                 }
             }
-            return UnknownBillingAccountQueryFilter.DeserializeUnknownBillingAccountQueryFilter(element, options);
+            return UnknownBillingAccountCarbonEmissionQueryFilter.DeserializeUnknownBillingAccountCarbonEmissionQueryFilter(element, options);
         }
     }
 }

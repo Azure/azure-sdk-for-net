@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Azure.Core;
 using Azure.ResourceManager.CarbonOptimization;
 
 namespace Azure.ResourceManager.CarbonOptimization.Models
@@ -16,26 +17,26 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
     /// Query filter parameter for billing account scoped carbon emissions queries. The billing account ID is derived from the URL scope parameter.
     /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="BillingAccountItemDetailsReportQueryFilter"/>, <see cref="BillingAccountMonthlySummaryReportQueryFilter"/>, <see cref="BillingAccountOverallSummaryReportQueryFilter"/>, <see cref="BillingAccountTopItemsMonthlySummaryReportQueryFilter"/>, and <see cref="BillingAccountTopItemsSummaryReportQueryFilter"/>.
     /// </summary>
-    public abstract partial class BillingAccountQueryFilter
+    public abstract partial class BillingAccountCarbonEmissionQueryFilter
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="BillingAccountQueryFilter"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="BillingAccountCarbonEmissionQueryFilter"/>. </summary>
         /// <param name="reportType"> The ReportType requested for carbon emissions data. Required. Specifies how data is aggregated and displayed in the output, as explained in the ReportTypeEnum. </param>
         /// <param name="dateRange"> The start and end dates for carbon emissions data. Required. For ItemDetailsReport and TopItemsSummaryReport, only one month of data is supported at a time, so start and end dates should be equal within DateRange (e.g., start: 2024-06-01 and end: 2024-06-01). </param>
         /// <param name="carbonScopeList"> List of carbon emission scopes. Required. Accepts one or more values from EmissionScopeEnum (e.g., Scope1, Scope2, Scope3) in list form. The output will include the total emissions for the specified scopes. </param>
-        private protected BillingAccountQueryFilter(CarbonEmissionQueryReportType reportType, CarbonEmissionQueryDateRange dateRange, IEnumerable<CarbonEmissionScope> carbonScopeList)
+        private protected BillingAccountCarbonEmissionQueryFilter(CarbonEmissionQueryReportType reportType, CarbonEmissionQueryDateRange dateRange, IEnumerable<CarbonEmissionScope> carbonScopeList)
         {
             ReportType = reportType;
             DateRange = dateRange;
             SubscriptionList = new ChangeTrackingList<string>();
-            ResourceTypeList = new ChangeTrackingList<string>();
-            LocationList = new ChangeTrackingList<string>();
+            ResourceTypeList = new ChangeTrackingList<ResourceType>();
+            LocationList = new ChangeTrackingList<AzureLocation>();
             CarbonScopeList = carbonScopeList.ToList();
         }
 
-        /// <summary> Initializes a new instance of <see cref="BillingAccountQueryFilter"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="BillingAccountCarbonEmissionQueryFilter"/>. </summary>
         /// <param name="reportType"> The ReportType requested for carbon emissions data. Required. Specifies how data is aggregated and displayed in the output, as explained in the ReportTypeEnum. </param>
         /// <param name="dateRange"> The start and end dates for carbon emissions data. Required. For ItemDetailsReport and TopItemsSummaryReport, only one month of data is supported at a time, so start and end dates should be equal within DateRange (e.g., start: 2024-06-01 and end: 2024-06-01). </param>
         /// <param name="subscriptionList"> List of subscription IDs for which carbon emissions data is requested. Optional. Each subscription ID should be in lowercase format. If not provided, data for all subscriptions under the billing account will be returned. </param>
@@ -43,7 +44,7 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
         /// <param name="locationList"> List of locations(Azure Region Display Name) for carbon emissions data, with each location specified in lowercase (e.g., 'east us'). Optional. You can use the command 'az account list-locations -o table' to find Azure Region Display Names. </param>
         /// <param name="carbonScopeList"> List of carbon emission scopes. Required. Accepts one or more values from EmissionScopeEnum (e.g., Scope1, Scope2, Scope3) in list form. The output will include the total emissions for the specified scopes. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal BillingAccountQueryFilter(CarbonEmissionQueryReportType reportType, CarbonEmissionQueryDateRange dateRange, IList<string> subscriptionList, IList<string> resourceTypeList, IList<string> locationList, IList<CarbonEmissionScope> carbonScopeList, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal BillingAccountCarbonEmissionQueryFilter(CarbonEmissionQueryReportType reportType, CarbonEmissionQueryDateRange dateRange, IList<string> subscriptionList, IList<ResourceType> resourceTypeList, IList<AzureLocation> locationList, IList<CarbonEmissionScope> carbonScopeList, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ReportType = reportType;
             DateRange = dateRange;
@@ -64,10 +65,10 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
         public IList<string> SubscriptionList { get; }
 
         /// <summary> List of resource types for carbon emissions data. Optional. Each resource type should be specified in lowercase, following the format 'microsoft.{service}/{resourceType}', e.g., 'microsoft.storage/storageaccounts'. </summary>
-        public IList<string> ResourceTypeList { get; }
+        public IList<ResourceType> ResourceTypeList { get; }
 
         /// <summary> List of locations(Azure Region Display Name) for carbon emissions data, with each location specified in lowercase (e.g., 'east us'). Optional. You can use the command 'az account list-locations -o table' to find Azure Region Display Names. </summary>
-        public IList<string> LocationList { get; }
+        public IList<AzureLocation> LocationList { get; }
 
         /// <summary> List of carbon emission scopes. Required. Accepts one or more values from EmissionScopeEnum (e.g., Scope1, Scope2, Scope3) in list form. The output will include the total emissions for the specified scopes. </summary>
         public IList<CarbonEmissionScope> CarbonScopeList { get; }

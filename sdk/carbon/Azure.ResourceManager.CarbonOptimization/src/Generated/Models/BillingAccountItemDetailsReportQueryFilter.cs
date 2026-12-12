@@ -7,12 +7,13 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Core;
 using Azure.ResourceManager.CarbonOptimization;
 
 namespace Azure.ResourceManager.CarbonOptimization.Models
 {
     /// <summary> Query filter parameter to configure ItemDetailsReport queries scoped to a billing account. </summary>
-    public partial class BillingAccountItemDetailsReportQueryFilter : BillingAccountQueryFilter
+    public partial class BillingAccountItemDetailsReportQueryFilter : BillingAccountCarbonEmissionQueryFilter
     {
         /// <summary> Initializes a new instance of <see cref="BillingAccountItemDetailsReportQueryFilter"/>. </summary>
         /// <param name="dateRange"> The start and end dates for carbon emissions data. Required. For ItemDetailsReport and TopItemsSummaryReport, only one month of data is supported at a time, so start and end dates should be equal within DateRange (e.g., start: 2024-06-01 and end: 2024-06-01). </param>
@@ -20,7 +21,7 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
         /// <param name="categoryType"> Specifies the category type for item details. </param>
         /// <param name="pageSize"> Number of items to return in one request, max value is 5000. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="dateRange"/> or <paramref name="carbonScopeList"/> is null. </exception>
-        public BillingAccountItemDetailsReportQueryFilter(CarbonEmissionQueryDateRange dateRange, IEnumerable<CarbonEmissionScope> carbonScopeList, BillingAccountCategoryTypeEnum categoryType, int pageSize) : base(CarbonEmissionQueryReportType.ItemDetailsReport, dateRange, carbonScopeList)
+        public BillingAccountItemDetailsReportQueryFilter(CarbonEmissionQueryDateRange dateRange, IEnumerable<CarbonEmissionScope> carbonScopeList, BillingAccountCarbonEmissionCategoryType categoryType, int pageSize) : base(CarbonEmissionQueryReportType.ItemDetailsReport, dateRange, carbonScopeList)
         {
             Argument.AssertNotNull(dateRange, nameof(dateRange));
             Argument.AssertNotNull(carbonScopeList, nameof(carbonScopeList));
@@ -42,7 +43,7 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
         /// <param name="skipToken"> Pagination token for fetching the next page of data. Optional. </param>
         /// <param name="orderBy"> The column name to order the results by. See supported values in BillingAccountOrderByColumnEnum. </param>
         /// <param name="sortDirection"> Sort direction. </param>
-        internal BillingAccountItemDetailsReportQueryFilter(CarbonEmissionQueryReportType reportType, CarbonEmissionQueryDateRange dateRange, IList<string> subscriptionList, IList<string> resourceTypeList, IList<string> locationList, IList<CarbonEmissionScope> carbonScopeList, IDictionary<string, BinaryData> additionalBinaryDataProperties, BillingAccountCategoryTypeEnum categoryType, int pageSize, string skipToken, BillingAccountOrderByColumnEnum? orderBy, CarbonEmissionQuerySortDirection? sortDirection) : base(reportType, dateRange, subscriptionList, resourceTypeList, locationList, carbonScopeList, additionalBinaryDataProperties)
+        internal BillingAccountItemDetailsReportQueryFilter(CarbonEmissionQueryReportType reportType, CarbonEmissionQueryDateRange dateRange, IList<string> subscriptionList, IList<ResourceType> resourceTypeList, IList<AzureLocation> locationList, IList<CarbonEmissionScope> carbonScopeList, IDictionary<string, BinaryData> additionalBinaryDataProperties, BillingAccountCarbonEmissionCategoryType categoryType, int pageSize, string skipToken, BillingAccountCarbonEmissionQueryOrderByColumn? orderBy, CarbonEmissionQuerySortDirection? sortDirection) : base(reportType, dateRange, subscriptionList, resourceTypeList, locationList, carbonScopeList, additionalBinaryDataProperties)
         {
             CategoryType = categoryType;
             PageSize = pageSize;
@@ -52,7 +53,7 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
         }
 
         /// <summary> Specifies the category type for item details. </summary>
-        public BillingAccountCategoryTypeEnum CategoryType { get; }
+        public BillingAccountCarbonEmissionCategoryType CategoryType { get; }
 
         /// <summary> Number of items to return in one request, max value is 5000. </summary>
         public int PageSize { get; }
@@ -61,7 +62,7 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
         public string SkipToken { get; set; }
 
         /// <summary> The column name to order the results by. See supported values in BillingAccountOrderByColumnEnum. </summary>
-        public BillingAccountOrderByColumnEnum? OrderBy { get; set; }
+        public BillingAccountCarbonEmissionQueryOrderByColumn? OrderBy { get; set; }
 
         /// <summary> Sort direction. </summary>
         public CarbonEmissionQuerySortDirection? SortDirection { get; set; }

@@ -36,7 +36,7 @@ namespace Azure.ResourceManager.CarbonOptimization
         /// API for Carbon Emissions Reports scoped to a billing account.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCarbonOptimizationArmClient.QueryCarbonEmissionReportsByBillingAccountAsync(ResourceIdentifier, BillingAccountQueryFilter, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCarbonOptimizationArmClient.QueryCarbonEmissionReportsByBillingAccountAsync(ResourceIdentifier, BillingAccountCarbonEmissionQueryFilter, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.CarbonOptimization
         /// <param name="queryParameters"> Query parameters. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        public static async Task<Response<CarbonEmissionListResult>> QueryCarbonEmissionReportsByBillingAccountAsync(this ArmClient client, ResourceIdentifier scope, BillingAccountQueryFilter queryParameters, CancellationToken cancellationToken = default)
+        public static async Task<Response<CarbonEmissionListResult>> QueryCarbonEmissionReportsByBillingAccountAsync(this ArmClient client, ResourceIdentifier scope, BillingAccountCarbonEmissionQueryFilter queryParameters, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
@@ -55,7 +55,7 @@ namespace Azure.ResourceManager.CarbonOptimization
         /// API for Carbon Emissions Reports scoped to a billing account.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCarbonOptimizationArmClient.QueryCarbonEmissionReportsByBillingAccount(ResourceIdentifier, BillingAccountQueryFilter, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCarbonOptimizationArmClient.QueryCarbonEmissionReportsByBillingAccount(ResourceIdentifier, BillingAccountCarbonEmissionQueryFilter, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -63,7 +63,7 @@ namespace Azure.ResourceManager.CarbonOptimization
         /// <param name="queryParameters"> Query parameters. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        public static Response<CarbonEmissionListResult> QueryCarbonEmissionReportsByBillingAccount(this ArmClient client, ResourceIdentifier scope, BillingAccountQueryFilter queryParameters, CancellationToken cancellationToken = default)
+        public static Response<CarbonEmissionListResult> QueryCarbonEmissionReportsByBillingAccount(this ArmClient client, ResourceIdentifier scope, BillingAccountCarbonEmissionQueryFilter queryParameters, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 

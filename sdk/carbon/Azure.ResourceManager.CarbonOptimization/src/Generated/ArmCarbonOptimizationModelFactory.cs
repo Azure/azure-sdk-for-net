@@ -540,20 +540,20 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
         /// <param name="resourceTypeList"> List of resource types for carbon emissions data. Optional. Each resource type should be specified in lowercase, following the format 'microsoft.{service}/{resourceType}', e.g., 'microsoft.storage/storageaccounts'. </param>
         /// <param name="locationList"> List of locations(Azure Region Display Name) for carbon emissions data, with each location specified in lowercase (e.g., 'east us'). Optional. You can use the command 'az account list-locations -o table' to find Azure Region Display Names. </param>
         /// <param name="carbonScopeList"> List of carbon emission scopes. Required. Accepts one or more values from EmissionScopeEnum (e.g., Scope1, Scope2, Scope3) in list form. The output will include the total emissions for the specified scopes. </param>
-        /// <returns> A new <see cref="Models.BillingAccountQueryFilter"/> instance for mocking. </returns>
-        public static BillingAccountQueryFilter BillingAccountQueryFilter(string reportType = default, CarbonEmissionQueryDateRange dateRange = default, IEnumerable<string> subscriptionList = default, IEnumerable<string> resourceTypeList = default, IEnumerable<string> locationList = default, IEnumerable<CarbonEmissionScope> carbonScopeList = default)
+        /// <returns> A new <see cref="Models.BillingAccountCarbonEmissionQueryFilter"/> instance for mocking. </returns>
+        public static BillingAccountCarbonEmissionQueryFilter BillingAccountCarbonEmissionQueryFilter(string reportType = default, CarbonEmissionQueryDateRange dateRange = default, IEnumerable<string> subscriptionList = default, IEnumerable<ResourceType> resourceTypeList = default, IEnumerable<AzureLocation> locationList = default, IEnumerable<CarbonEmissionScope> carbonScopeList = default)
         {
             subscriptionList ??= new ChangeTrackingList<string>();
-            resourceTypeList ??= new ChangeTrackingList<string>();
-            locationList ??= new ChangeTrackingList<string>();
+            resourceTypeList ??= new ChangeTrackingList<ResourceType>();
+            locationList ??= new ChangeTrackingList<AzureLocation>();
             carbonScopeList ??= new ChangeTrackingList<CarbonEmissionScope>();
 
-            return new UnknownBillingAccountQueryFilter(
+            return new UnknownBillingAccountCarbonEmissionQueryFilter(
                 reportType is null ? default : new CarbonEmissionQueryReportType(reportType),
                 dateRange,
                 (subscriptionList ?? new ChangeTrackingList<string>()).ToList(),
-                (resourceTypeList ?? new ChangeTrackingList<string>()).ToList(),
-                (locationList ?? new ChangeTrackingList<string>()).ToList(),
+                (resourceTypeList ?? new ChangeTrackingList<ResourceType>()).ToList(),
+                (locationList ?? new ChangeTrackingList<AzureLocation>()).ToList(),
                 (carbonScopeList ?? new ChangeTrackingList<CarbonEmissionScope>()).ToList(),
                 default);
         }
@@ -565,19 +565,19 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
         /// <param name="locationList"> List of locations(Azure Region Display Name) for carbon emissions data, with each location specified in lowercase (e.g., 'east us'). Optional. You can use the command 'az account list-locations -o table' to find Azure Region Display Names. </param>
         /// <param name="carbonScopeList"> List of carbon emission scopes. Required. Accepts one or more values from EmissionScopeEnum (e.g., Scope1, Scope2, Scope3) in list form. The output will include the total emissions for the specified scopes. </param>
         /// <returns> A new <see cref="Models.BillingAccountOverallSummaryReportQueryFilter"/> instance for mocking. </returns>
-        public static BillingAccountOverallSummaryReportQueryFilter BillingAccountOverallSummaryReportQueryFilter(CarbonEmissionQueryDateRange dateRange = default, IEnumerable<string> subscriptionList = default, IEnumerable<string> resourceTypeList = default, IEnumerable<string> locationList = default, IEnumerable<CarbonEmissionScope> carbonScopeList = default)
+        public static BillingAccountOverallSummaryReportQueryFilter BillingAccountOverallSummaryReportQueryFilter(CarbonEmissionQueryDateRange dateRange = default, IEnumerable<string> subscriptionList = default, IEnumerable<ResourceType> resourceTypeList = default, IEnumerable<AzureLocation> locationList = default, IEnumerable<CarbonEmissionScope> carbonScopeList = default)
         {
             subscriptionList ??= new ChangeTrackingList<string>();
-            resourceTypeList ??= new ChangeTrackingList<string>();
-            locationList ??= new ChangeTrackingList<string>();
+            resourceTypeList ??= new ChangeTrackingList<ResourceType>();
+            locationList ??= new ChangeTrackingList<AzureLocation>();
             carbonScopeList ??= new ChangeTrackingList<CarbonEmissionScope>();
 
             return new BillingAccountOverallSummaryReportQueryFilter(
                 CarbonEmissionQueryReportType.OverallSummaryReport,
                 dateRange,
                 (subscriptionList ?? new ChangeTrackingList<string>()).ToList(),
-                (resourceTypeList ?? new ChangeTrackingList<string>()).ToList(),
-                (locationList ?? new ChangeTrackingList<string>()).ToList(),
+                (resourceTypeList ?? new ChangeTrackingList<ResourceType>()).ToList(),
+                (locationList ?? new ChangeTrackingList<AzureLocation>()).ToList(),
                 (carbonScopeList ?? new ChangeTrackingList<CarbonEmissionScope>()).ToList(),
                 default);
         }
@@ -589,19 +589,19 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
         /// <param name="locationList"> List of locations(Azure Region Display Name) for carbon emissions data, with each location specified in lowercase (e.g., 'east us'). Optional. You can use the command 'az account list-locations -o table' to find Azure Region Display Names. </param>
         /// <param name="carbonScopeList"> List of carbon emission scopes. Required. Accepts one or more values from EmissionScopeEnum (e.g., Scope1, Scope2, Scope3) in list form. The output will include the total emissions for the specified scopes. </param>
         /// <returns> A new <see cref="Models.BillingAccountMonthlySummaryReportQueryFilter"/> instance for mocking. </returns>
-        public static BillingAccountMonthlySummaryReportQueryFilter BillingAccountMonthlySummaryReportQueryFilter(CarbonEmissionQueryDateRange dateRange = default, IEnumerable<string> subscriptionList = default, IEnumerable<string> resourceTypeList = default, IEnumerable<string> locationList = default, IEnumerable<CarbonEmissionScope> carbonScopeList = default)
+        public static BillingAccountMonthlySummaryReportQueryFilter BillingAccountMonthlySummaryReportQueryFilter(CarbonEmissionQueryDateRange dateRange = default, IEnumerable<string> subscriptionList = default, IEnumerable<ResourceType> resourceTypeList = default, IEnumerable<AzureLocation> locationList = default, IEnumerable<CarbonEmissionScope> carbonScopeList = default)
         {
             subscriptionList ??= new ChangeTrackingList<string>();
-            resourceTypeList ??= new ChangeTrackingList<string>();
-            locationList ??= new ChangeTrackingList<string>();
+            resourceTypeList ??= new ChangeTrackingList<ResourceType>();
+            locationList ??= new ChangeTrackingList<AzureLocation>();
             carbonScopeList ??= new ChangeTrackingList<CarbonEmissionScope>();
 
             return new BillingAccountMonthlySummaryReportQueryFilter(
                 CarbonEmissionQueryReportType.MonthlySummaryReport,
                 dateRange,
                 (subscriptionList ?? new ChangeTrackingList<string>()).ToList(),
-                (resourceTypeList ?? new ChangeTrackingList<string>()).ToList(),
-                (locationList ?? new ChangeTrackingList<string>()).ToList(),
+                (resourceTypeList ?? new ChangeTrackingList<ResourceType>()).ToList(),
+                (locationList ?? new ChangeTrackingList<AzureLocation>()).ToList(),
                 (carbonScopeList ?? new ChangeTrackingList<CarbonEmissionScope>()).ToList(),
                 default);
         }
@@ -615,19 +615,19 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
         /// <param name="categoryType"> Specifies the category type for which to retrieve top-emitting items. </param>
         /// <param name="topItems"> The number of top items to return, based on emissions. This value must be between 1 and 10. </param>
         /// <returns> A new <see cref="Models.BillingAccountTopItemsSummaryReportQueryFilter"/> instance for mocking. </returns>
-        public static BillingAccountTopItemsSummaryReportQueryFilter BillingAccountTopItemsSummaryReportQueryFilter(CarbonEmissionQueryDateRange dateRange = default, IEnumerable<string> subscriptionList = default, IEnumerable<string> resourceTypeList = default, IEnumerable<string> locationList = default, IEnumerable<CarbonEmissionScope> carbonScopeList = default, BillingAccountCategoryTypeEnum categoryType = default, int topItems = default)
+        public static BillingAccountTopItemsSummaryReportQueryFilter BillingAccountTopItemsSummaryReportQueryFilter(CarbonEmissionQueryDateRange dateRange = default, IEnumerable<string> subscriptionList = default, IEnumerable<ResourceType> resourceTypeList = default, IEnumerable<AzureLocation> locationList = default, IEnumerable<CarbonEmissionScope> carbonScopeList = default, BillingAccountCarbonEmissionCategoryType categoryType = default, int topItems = default)
         {
             subscriptionList ??= new ChangeTrackingList<string>();
-            resourceTypeList ??= new ChangeTrackingList<string>();
-            locationList ??= new ChangeTrackingList<string>();
+            resourceTypeList ??= new ChangeTrackingList<ResourceType>();
+            locationList ??= new ChangeTrackingList<AzureLocation>();
             carbonScopeList ??= new ChangeTrackingList<CarbonEmissionScope>();
 
             return new BillingAccountTopItemsSummaryReportQueryFilter(
                 CarbonEmissionQueryReportType.TopItemsSummaryReport,
                 dateRange,
                 (subscriptionList ?? new ChangeTrackingList<string>()).ToList(),
-                (resourceTypeList ?? new ChangeTrackingList<string>()).ToList(),
-                (locationList ?? new ChangeTrackingList<string>()).ToList(),
+                (resourceTypeList ?? new ChangeTrackingList<ResourceType>()).ToList(),
+                (locationList ?? new ChangeTrackingList<AzureLocation>()).ToList(),
                 (carbonScopeList ?? new ChangeTrackingList<CarbonEmissionScope>()).ToList(),
                 default,
                 categoryType,
@@ -643,19 +643,19 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
         /// <param name="categoryType"> Specifies the category type to retrieve top-emitting items, aggregated by month. </param>
         /// <param name="topItems"> The number of top items to return, based on emissions. Must be between 1 and 10. </param>
         /// <returns> A new <see cref="Models.BillingAccountTopItemsMonthlySummaryReportQueryFilter"/> instance for mocking. </returns>
-        public static BillingAccountTopItemsMonthlySummaryReportQueryFilter BillingAccountTopItemsMonthlySummaryReportQueryFilter(CarbonEmissionQueryDateRange dateRange = default, IEnumerable<string> subscriptionList = default, IEnumerable<string> resourceTypeList = default, IEnumerable<string> locationList = default, IEnumerable<CarbonEmissionScope> carbonScopeList = default, BillingAccountCategoryTypeEnum categoryType = default, int topItems = default)
+        public static BillingAccountTopItemsMonthlySummaryReportQueryFilter BillingAccountTopItemsMonthlySummaryReportQueryFilter(CarbonEmissionQueryDateRange dateRange = default, IEnumerable<string> subscriptionList = default, IEnumerable<ResourceType> resourceTypeList = default, IEnumerable<AzureLocation> locationList = default, IEnumerable<CarbonEmissionScope> carbonScopeList = default, BillingAccountCarbonEmissionCategoryType categoryType = default, int topItems = default)
         {
             subscriptionList ??= new ChangeTrackingList<string>();
-            resourceTypeList ??= new ChangeTrackingList<string>();
-            locationList ??= new ChangeTrackingList<string>();
+            resourceTypeList ??= new ChangeTrackingList<ResourceType>();
+            locationList ??= new ChangeTrackingList<AzureLocation>();
             carbonScopeList ??= new ChangeTrackingList<CarbonEmissionScope>();
 
             return new BillingAccountTopItemsMonthlySummaryReportQueryFilter(
                 CarbonEmissionQueryReportType.TopItemsMonthlySummaryReport,
                 dateRange,
                 (subscriptionList ?? new ChangeTrackingList<string>()).ToList(),
-                (resourceTypeList ?? new ChangeTrackingList<string>()).ToList(),
-                (locationList ?? new ChangeTrackingList<string>()).ToList(),
+                (resourceTypeList ?? new ChangeTrackingList<ResourceType>()).ToList(),
+                (locationList ?? new ChangeTrackingList<AzureLocation>()).ToList(),
                 (carbonScopeList ?? new ChangeTrackingList<CarbonEmissionScope>()).ToList(),
                 default,
                 categoryType,
@@ -674,19 +674,19 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
         /// <param name="orderBy"> The column name to order the results by. See supported values in BillingAccountOrderByColumnEnum. </param>
         /// <param name="sortDirection"> Sort direction. </param>
         /// <returns> A new <see cref="Models.BillingAccountItemDetailsReportQueryFilter"/> instance for mocking. </returns>
-        public static BillingAccountItemDetailsReportQueryFilter BillingAccountItemDetailsReportQueryFilter(CarbonEmissionQueryDateRange dateRange = default, IEnumerable<string> subscriptionList = default, IEnumerable<string> resourceTypeList = default, IEnumerable<string> locationList = default, IEnumerable<CarbonEmissionScope> carbonScopeList = default, BillingAccountCategoryTypeEnum categoryType = default, int pageSize = default, string skipToken = default, BillingAccountOrderByColumnEnum? orderBy = default, CarbonEmissionQuerySortDirection? sortDirection = default)
+        public static BillingAccountItemDetailsReportQueryFilter BillingAccountItemDetailsReportQueryFilter(CarbonEmissionQueryDateRange dateRange = default, IEnumerable<string> subscriptionList = default, IEnumerable<ResourceType> resourceTypeList = default, IEnumerable<AzureLocation> locationList = default, IEnumerable<CarbonEmissionScope> carbonScopeList = default, BillingAccountCarbonEmissionCategoryType categoryType = default, int pageSize = default, string skipToken = default, BillingAccountCarbonEmissionQueryOrderByColumn? orderBy = default, CarbonEmissionQuerySortDirection? sortDirection = default)
         {
             subscriptionList ??= new ChangeTrackingList<string>();
-            resourceTypeList ??= new ChangeTrackingList<string>();
-            locationList ??= new ChangeTrackingList<string>();
+            resourceTypeList ??= new ChangeTrackingList<ResourceType>();
+            locationList ??= new ChangeTrackingList<AzureLocation>();
             carbonScopeList ??= new ChangeTrackingList<CarbonEmissionScope>();
 
             return new BillingAccountItemDetailsReportQueryFilter(
                 CarbonEmissionQueryReportType.ItemDetailsReport,
                 dateRange,
                 (subscriptionList ?? new ChangeTrackingList<string>()).ToList(),
-                (resourceTypeList ?? new ChangeTrackingList<string>()).ToList(),
-                (locationList ?? new ChangeTrackingList<string>()).ToList(),
+                (resourceTypeList ?? new ChangeTrackingList<ResourceType>()).ToList(),
+                (locationList ?? new ChangeTrackingList<AzureLocation>()).ToList(),
                 (carbonScopeList ?? new ChangeTrackingList<CarbonEmissionScope>()).ToList(),
                 default,
                 categoryType,

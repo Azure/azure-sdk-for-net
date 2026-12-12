@@ -9,12 +9,13 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
+using Azure.Core;
 using Azure.ResourceManager.CarbonOptimization;
 
 namespace Azure.ResourceManager.CarbonOptimization.Models
 {
     /// <summary> Query filter parameter to configure OverallSummaryReport queries scoped to a billing account. </summary>
-    public partial class BillingAccountOverallSummaryReportQueryFilter : BillingAccountQueryFilter, IJsonModel<BillingAccountOverallSummaryReportQueryFilter>
+    public partial class BillingAccountOverallSummaryReportQueryFilter : BillingAccountCarbonEmissionQueryFilter, IJsonModel<BillingAccountOverallSummaryReportQueryFilter>
     {
         /// <summary> Initializes a new instance of <see cref="BillingAccountOverallSummaryReportQueryFilter"/> for deserialization. </summary>
         internal BillingAccountOverallSummaryReportQueryFilter()
@@ -23,7 +24,7 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override BillingAccountQueryFilter PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected override BillingAccountCarbonEmissionQueryFilter PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<BillingAccountOverallSummaryReportQueryFilter>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
@@ -88,7 +89,7 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override BillingAccountQueryFilter JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected override BillingAccountCarbonEmissionQueryFilter JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<BillingAccountOverallSummaryReportQueryFilter>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
@@ -110,8 +111,8 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
             CarbonEmissionQueryReportType reportType = default;
             CarbonEmissionQueryDateRange dateRange = default;
             IList<string> subscriptionList = default;
-            IList<string> resourceTypeList = default;
-            IList<string> locationList = default;
+            IList<ResourceType> resourceTypeList = default;
+            IList<AzureLocation> locationList = default;
             IList<CarbonEmissionScope> carbonScopeList = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -153,17 +154,10 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
                     {
                         continue;
                     }
-                    List<string> array = new List<string>();
+                    List<ResourceType> array = new List<ResourceType>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
-                        {
-                            array.Add(null);
-                        }
-                        else
-                        {
-                            array.Add(item.GetString());
-                        }
+                        array.Add(new ResourceType(item.GetString()));
                     }
                     resourceTypeList = array;
                     continue;
@@ -174,17 +168,10 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
                     {
                         continue;
                     }
-                    List<string> array = new List<string>();
+                    List<AzureLocation> array = new List<AzureLocation>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
-                        {
-                            array.Add(null);
-                        }
-                        else
-                        {
-                            array.Add(item.GetString());
-                        }
+                        array.Add(new AzureLocation(item.GetString()));
                     }
                     locationList = array;
                     continue;
@@ -208,8 +195,8 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
                 reportType,
                 dateRange,
                 subscriptionList ?? new ChangeTrackingList<string>(),
-                resourceTypeList ?? new ChangeTrackingList<string>(),
-                locationList ?? new ChangeTrackingList<string>(),
+                resourceTypeList ?? new ChangeTrackingList<ResourceType>(),
+                locationList ?? new ChangeTrackingList<AzureLocation>(),
                 carbonScopeList ?? new ChangeTrackingList<CarbonEmissionScope>(),
                 additionalBinaryDataProperties);
         }

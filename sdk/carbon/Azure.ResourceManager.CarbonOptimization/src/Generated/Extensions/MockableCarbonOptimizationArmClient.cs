@@ -60,7 +60,7 @@ namespace Azure.ResourceManager.CarbonOptimization.Mocking
         /// <param name="queryParameters"> Query parameters. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> or <paramref name="queryParameters"/> is null. </exception>
-        public virtual async Task<Response<CarbonEmissionListResult>> QueryCarbonEmissionReportsByBillingAccountAsync(ResourceIdentifier scope, BillingAccountQueryFilter queryParameters, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<CarbonEmissionListResult>> QueryCarbonEmissionReportsByBillingAccountAsync(ResourceIdentifier scope, BillingAccountCarbonEmissionQueryFilter queryParameters, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
             Argument.AssertNotNull(queryParameters, nameof(queryParameters));
@@ -73,7 +73,7 @@ namespace Azure.ResourceManager.CarbonOptimization.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = CarbonServiceRestClient.CreateQueryCarbonEmissionReportsByBillingAccountRequest(scope.ToString(), BillingAccountQueryFilter.ToRequestContent(queryParameters), context);
+                HttpMessage message = CarbonServiceRestClient.CreateQueryCarbonEmissionReportsByBillingAccountRequest(scope.ToString(), BillingAccountCarbonEmissionQueryFilter.ToRequestContent(queryParameters), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<CarbonEmissionListResult> response = Response.FromValue(CarbonEmissionListResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -110,7 +110,7 @@ namespace Azure.ResourceManager.CarbonOptimization.Mocking
         /// <param name="queryParameters"> Query parameters. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> or <paramref name="queryParameters"/> is null. </exception>
-        public virtual Response<CarbonEmissionListResult> QueryCarbonEmissionReportsByBillingAccount(ResourceIdentifier scope, BillingAccountQueryFilter queryParameters, CancellationToken cancellationToken = default)
+        public virtual Response<CarbonEmissionListResult> QueryCarbonEmissionReportsByBillingAccount(ResourceIdentifier scope, BillingAccountCarbonEmissionQueryFilter queryParameters, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
             Argument.AssertNotNull(queryParameters, nameof(queryParameters));
@@ -123,7 +123,7 @@ namespace Azure.ResourceManager.CarbonOptimization.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = CarbonServiceRestClient.CreateQueryCarbonEmissionReportsByBillingAccountRequest(scope.ToString(), BillingAccountQueryFilter.ToRequestContent(queryParameters), context);
+                HttpMessage message = CarbonServiceRestClient.CreateQueryCarbonEmissionReportsByBillingAccountRequest(scope.ToString(), BillingAccountCarbonEmissionQueryFilter.ToRequestContent(queryParameters), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<CarbonEmissionListResult> response = Response.FromValue(CarbonEmissionListResult.FromResponse(result), result);
                 if (response.Value == null)

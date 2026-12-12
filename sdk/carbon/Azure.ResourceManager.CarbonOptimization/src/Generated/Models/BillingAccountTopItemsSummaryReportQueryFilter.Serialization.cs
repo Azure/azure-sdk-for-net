@@ -9,12 +9,13 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
+using Azure.Core;
 using Azure.ResourceManager.CarbonOptimization;
 
 namespace Azure.ResourceManager.CarbonOptimization.Models
 {
     /// <summary> Query filter parameter to configure TopItemsSummaryReport queries scoped to a billing account. </summary>
-    public partial class BillingAccountTopItemsSummaryReportQueryFilter : BillingAccountQueryFilter, IJsonModel<BillingAccountTopItemsSummaryReportQueryFilter>
+    public partial class BillingAccountTopItemsSummaryReportQueryFilter : BillingAccountCarbonEmissionQueryFilter, IJsonModel<BillingAccountTopItemsSummaryReportQueryFilter>
     {
         /// <summary> Initializes a new instance of <see cref="BillingAccountTopItemsSummaryReportQueryFilter"/> for deserialization. </summary>
         internal BillingAccountTopItemsSummaryReportQueryFilter()
@@ -23,7 +24,7 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override BillingAccountQueryFilter PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected override BillingAccountCarbonEmissionQueryFilter PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<BillingAccountTopItemsSummaryReportQueryFilter>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
@@ -92,7 +93,7 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override BillingAccountQueryFilter JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected override BillingAccountCarbonEmissionQueryFilter JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<BillingAccountTopItemsSummaryReportQueryFilter>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
@@ -114,11 +115,11 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
             CarbonEmissionQueryReportType reportType = default;
             CarbonEmissionQueryDateRange dateRange = default;
             IList<string> subscriptionList = default;
-            IList<string> resourceTypeList = default;
-            IList<string> locationList = default;
+            IList<ResourceType> resourceTypeList = default;
+            IList<AzureLocation> locationList = default;
             IList<CarbonEmissionScope> carbonScopeList = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
-            BillingAccountCategoryTypeEnum categoryType = default;
+            BillingAccountCarbonEmissionCategoryType categoryType = default;
             int topItems = default;
             foreach (var prop in element.EnumerateObject())
             {
@@ -159,17 +160,10 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
                     {
                         continue;
                     }
-                    List<string> array = new List<string>();
+                    List<ResourceType> array = new List<ResourceType>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
-                        {
-                            array.Add(null);
-                        }
-                        else
-                        {
-                            array.Add(item.GetString());
-                        }
+                        array.Add(new ResourceType(item.GetString()));
                     }
                     resourceTypeList = array;
                     continue;
@@ -180,17 +174,10 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
                     {
                         continue;
                     }
-                    List<string> array = new List<string>();
+                    List<AzureLocation> array = new List<AzureLocation>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
-                        {
-                            array.Add(null);
-                        }
-                        else
-                        {
-                            array.Add(item.GetString());
-                        }
+                        array.Add(new AzureLocation(item.GetString()));
                     }
                     locationList = array;
                     continue;
@@ -207,7 +194,7 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
                 }
                 if (prop.NameEquals("categoryType"u8))
                 {
-                    categoryType = new BillingAccountCategoryTypeEnum(prop.Value.GetString());
+                    categoryType = new BillingAccountCarbonEmissionCategoryType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("topItems"u8))
@@ -224,8 +211,8 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
                 reportType,
                 dateRange,
                 subscriptionList ?? new ChangeTrackingList<string>(),
-                resourceTypeList ?? new ChangeTrackingList<string>(),
-                locationList ?? new ChangeTrackingList<string>(),
+                resourceTypeList ?? new ChangeTrackingList<ResourceType>(),
+                locationList ?? new ChangeTrackingList<AzureLocation>(),
                 carbonScopeList ?? new ChangeTrackingList<CarbonEmissionScope>(),
                 additionalBinaryDataProperties,
                 categoryType,

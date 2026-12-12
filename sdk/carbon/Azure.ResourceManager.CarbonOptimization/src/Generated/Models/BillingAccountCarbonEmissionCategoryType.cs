@@ -12,7 +12,7 @@ using Azure.ResourceManager.CarbonOptimization;
 namespace Azure.ResourceManager.CarbonOptimization.Models
 {
     /// <summary> Supported category types for billing account scoped queries. The ResourceGroup and Resource category types are not supported for billing account scope. </summary>
-    public readonly partial struct BillingAccountCategoryTypeEnum : IEquatable<BillingAccountCategoryTypeEnum>
+    public readonly partial struct BillingAccountCarbonEmissionCategoryType : IEquatable<BillingAccountCarbonEmissionCategoryType>
     {
         private readonly string _value;
         /// <summary> Emissions aggregated at the subscription level. </summary>
@@ -22,10 +22,10 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
         /// <summary> Emissions aggregated at the resource type level. </summary>
         private const string ResourceTypeValue = "ResourceType";
 
-        /// <summary> Initializes a new instance of <see cref="BillingAccountCategoryTypeEnum"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="BillingAccountCarbonEmissionCategoryType"/>. </summary>
         /// <param name="value"> The value. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
-        public BillingAccountCategoryTypeEnum(string value)
+        public BillingAccountCarbonEmissionCategoryType(string value)
         {
             Argument.AssertNotNull(value, nameof(value));
 
@@ -33,38 +33,38 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
         }
 
         /// <summary> Emissions aggregated at the subscription level. </summary>
-        public static BillingAccountCategoryTypeEnum Subscription { get; } = new BillingAccountCategoryTypeEnum(SubscriptionValue);
+        public static BillingAccountCarbonEmissionCategoryType Subscription { get; } = new BillingAccountCarbonEmissionCategoryType(SubscriptionValue);
 
         /// <summary> Emissions aggregated at the location level. </summary>
-        public static BillingAccountCategoryTypeEnum Location { get; } = new BillingAccountCategoryTypeEnum(LocationValue);
+        public static BillingAccountCarbonEmissionCategoryType Location { get; } = new BillingAccountCarbonEmissionCategoryType(LocationValue);
 
         /// <summary> Emissions aggregated at the resource type level. </summary>
-        public static BillingAccountCategoryTypeEnum ResourceType { get; } = new BillingAccountCategoryTypeEnum(ResourceTypeValue);
+        public static BillingAccountCarbonEmissionCategoryType ResourceType { get; } = new BillingAccountCarbonEmissionCategoryType(ResourceTypeValue);
 
-        /// <summary> Determines if two <see cref="BillingAccountCategoryTypeEnum"/> values are the same. </summary>
+        /// <summary> Determines if two <see cref="BillingAccountCarbonEmissionCategoryType"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator ==(BillingAccountCategoryTypeEnum left, BillingAccountCategoryTypeEnum right) => left.Equals(right);
+        public static bool operator ==(BillingAccountCarbonEmissionCategoryType left, BillingAccountCarbonEmissionCategoryType right) => left.Equals(right);
 
-        /// <summary> Determines if two <see cref="BillingAccountCategoryTypeEnum"/> values are not the same. </summary>
+        /// <summary> Determines if two <see cref="BillingAccountCarbonEmissionCategoryType"/> values are not the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
-        public static bool operator !=(BillingAccountCategoryTypeEnum left, BillingAccountCategoryTypeEnum right) => !left.Equals(right);
+        public static bool operator !=(BillingAccountCarbonEmissionCategoryType left, BillingAccountCarbonEmissionCategoryType right) => !left.Equals(right);
 
-        /// <summary> Converts a string to a <see cref="BillingAccountCategoryTypeEnum"/>. </summary>
+        /// <summary> Converts a string to a <see cref="BillingAccountCarbonEmissionCategoryType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator BillingAccountCategoryTypeEnum(string value) => new BillingAccountCategoryTypeEnum(value);
+        public static implicit operator BillingAccountCarbonEmissionCategoryType(string value) => new BillingAccountCarbonEmissionCategoryType(value);
 
-        /// <summary> Converts a string to a <see cref="BillingAccountCategoryTypeEnum"/>. </summary>
+        /// <summary> Converts a string to a <see cref="BillingAccountCarbonEmissionCategoryType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator BillingAccountCategoryTypeEnum?(string value) => value == null ? null : new BillingAccountCategoryTypeEnum(value);
+        public static implicit operator BillingAccountCarbonEmissionCategoryType?(string value) => value == null ? null : new BillingAccountCarbonEmissionCategoryType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object obj) => obj is BillingAccountCategoryTypeEnum other && Equals(other);
+        public override bool Equals(object obj) => obj is BillingAccountCarbonEmissionCategoryType other && Equals(other);
 
         /// <inheritdoc/>
-        public bool Equals(BillingAccountCategoryTypeEnum other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
+        public bool Equals(BillingAccountCarbonEmissionCategoryType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

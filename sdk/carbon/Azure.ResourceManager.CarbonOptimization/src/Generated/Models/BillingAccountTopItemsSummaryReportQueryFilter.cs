@@ -7,12 +7,13 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Core;
 using Azure.ResourceManager.CarbonOptimization;
 
 namespace Azure.ResourceManager.CarbonOptimization.Models
 {
     /// <summary> Query filter parameter to configure TopItemsSummaryReport queries scoped to a billing account. </summary>
-    public partial class BillingAccountTopItemsSummaryReportQueryFilter : BillingAccountQueryFilter
+    public partial class BillingAccountTopItemsSummaryReportQueryFilter : BillingAccountCarbonEmissionQueryFilter
     {
         /// <summary> Initializes a new instance of <see cref="BillingAccountTopItemsSummaryReportQueryFilter"/>. </summary>
         /// <param name="dateRange"> The start and end dates for carbon emissions data. Required. For ItemDetailsReport and TopItemsSummaryReport, only one month of data is supported at a time, so start and end dates should be equal within DateRange (e.g., start: 2024-06-01 and end: 2024-06-01). </param>
@@ -20,7 +21,7 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
         /// <param name="categoryType"> Specifies the category type for which to retrieve top-emitting items. </param>
         /// <param name="topItems"> The number of top items to return, based on emissions. This value must be between 1 and 10. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="dateRange"/> or <paramref name="carbonScopeList"/> is null. </exception>
-        public BillingAccountTopItemsSummaryReportQueryFilter(CarbonEmissionQueryDateRange dateRange, IEnumerable<CarbonEmissionScope> carbonScopeList, BillingAccountCategoryTypeEnum categoryType, int topItems) : base(CarbonEmissionQueryReportType.TopItemsSummaryReport, dateRange, carbonScopeList)
+        public BillingAccountTopItemsSummaryReportQueryFilter(CarbonEmissionQueryDateRange dateRange, IEnumerable<CarbonEmissionScope> carbonScopeList, BillingAccountCarbonEmissionCategoryType categoryType, int topItems) : base(CarbonEmissionQueryReportType.TopItemsSummaryReport, dateRange, carbonScopeList)
         {
             Argument.AssertNotNull(dateRange, nameof(dateRange));
             Argument.AssertNotNull(carbonScopeList, nameof(carbonScopeList));
@@ -39,14 +40,14 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="categoryType"> Specifies the category type for which to retrieve top-emitting items. </param>
         /// <param name="topItems"> The number of top items to return, based on emissions. This value must be between 1 and 10. </param>
-        internal BillingAccountTopItemsSummaryReportQueryFilter(CarbonEmissionQueryReportType reportType, CarbonEmissionQueryDateRange dateRange, IList<string> subscriptionList, IList<string> resourceTypeList, IList<string> locationList, IList<CarbonEmissionScope> carbonScopeList, IDictionary<string, BinaryData> additionalBinaryDataProperties, BillingAccountCategoryTypeEnum categoryType, int topItems) : base(reportType, dateRange, subscriptionList, resourceTypeList, locationList, carbonScopeList, additionalBinaryDataProperties)
+        internal BillingAccountTopItemsSummaryReportQueryFilter(CarbonEmissionQueryReportType reportType, CarbonEmissionQueryDateRange dateRange, IList<string> subscriptionList, IList<ResourceType> resourceTypeList, IList<AzureLocation> locationList, IList<CarbonEmissionScope> carbonScopeList, IDictionary<string, BinaryData> additionalBinaryDataProperties, BillingAccountCarbonEmissionCategoryType categoryType, int topItems) : base(reportType, dateRange, subscriptionList, resourceTypeList, locationList, carbonScopeList, additionalBinaryDataProperties)
         {
             CategoryType = categoryType;
             TopItems = topItems;
         }
 
         /// <summary> Specifies the category type for which to retrieve top-emitting items. </summary>
-        public BillingAccountCategoryTypeEnum CategoryType { get; }
+        public BillingAccountCarbonEmissionCategoryType CategoryType { get; }
 
         /// <summary> The number of top items to return, based on emissions. This value must be between 1 and 10. </summary>
         public int TopItems { get; }
