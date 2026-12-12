@@ -31,15 +31,15 @@ namespace Azure.ResourceManager.Hci.Models
         /// <param name="consumedBytes"> Sum of sizeInBytes minus sizeRemainingInBytes across user volumes. </param>
         /// <param name="effectiveAvailableBytes"> Sum of reportedProperties.sizeRemainingInBytes across user volumes. </param>
         /// <param name="volumes"> Capacity details for volumes reported by the cluster. </param>
-        /// <param name="lastUpdated"> Last storage update time. </param>
+        /// <param name="lastUpdatedOn"> Last storage update time. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CapacityStorageSnapshot(long? totalBytes, long? consumedBytes, long? effectiveAvailableBytes, IReadOnlyList<CapacityVolumeSnapshot> volumes, DateTimeOffset? lastUpdated, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CapacityStorageSnapshot(long? totalBytes, long? consumedBytes, long? effectiveAvailableBytes, IReadOnlyList<CapacityVolumeSnapshot> volumes, DateTimeOffset? lastUpdatedOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             TotalBytes = totalBytes;
             ConsumedBytes = consumedBytes;
             EffectiveAvailableBytes = effectiveAvailableBytes;
             Volumes = volumes;
-            LastUpdated = lastUpdated;
+            LastUpdatedOn = lastUpdatedOn;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -61,6 +61,6 @@ namespace Azure.ResourceManager.Hci.Models
 
         /// <summary> Last storage update time. </summary>
         [WirePath("lastUpdated")]
-        public DateTimeOffset? LastUpdated { get; }
+        public DateTimeOffset? LastUpdatedOn { get; }
     }
 }

@@ -12,17 +12,17 @@ using Azure.ResourceManager.Hci;
 namespace Azure.ResourceManager.Hci.Models
 {
     /// <summary> Represents the GPU partition details. </summary>
-    public partial class PartitionDetails
+    public partial class GpuPartition
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PartitionDetails"/>. </summary>
-        internal PartitionDetails()
+        /// <summary> Initializes a new instance of <see cref="GpuPartition"/>. </summary>
+        internal GpuPartition()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="PartitionDetails"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="GpuPartition"/>. </summary>
         /// <param name="uniqueId"> Unique identifier for the partition. </param>
         /// <param name="partitionId"> The partition number that is being used by the workload. </param>
         /// <param name="currentVram"> The current vRAM that is used by the partition. </param>
@@ -30,7 +30,7 @@ namespace Azure.ResourceManager.Hci.Models
         /// <param name="currentDecode"> The current decode that is used by the partition. </param>
         /// <param name="workloadDetail"> The workload to which this partition is assigned. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PartitionDetails(string uniqueId, int? partitionId, string currentVram, string currentEncode, string currentDecode, WorkloadDetails workloadDetail, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal GpuPartition(string uniqueId, int? partitionId, string currentVram, string currentEncode, string currentDecode, GpuWorkloadDetails workloadDetail, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             UniqueId = uniqueId;
             PartitionId = partitionId;
@@ -63,6 +63,6 @@ namespace Azure.ResourceManager.Hci.Models
 
         /// <summary> The workload to which this partition is assigned. </summary>
         [WirePath("workloadDetail")]
-        public WorkloadDetails WorkloadDetail { get; }
+        public GpuWorkloadDetails WorkloadDetail { get; }
     }
 }

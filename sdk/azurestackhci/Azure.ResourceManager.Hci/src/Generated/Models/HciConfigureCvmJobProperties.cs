@@ -16,7 +16,7 @@ namespace Azure.ResourceManager.Hci.Models
     {
         /// <summary> Initializes a new instance of <see cref="HciConfigureCvmJobProperties"/>. </summary>
         /// <param name="confidentialVmIntent"> Defines the customer's intent for updating confidential VM properties. </param>
-        public HciConfigureCvmJobProperties(ConfidentialVmIntent confidentialVmIntent) : base(HciJobType.ConfigureCVM)
+        public HciConfigureCvmJobProperties(ConfidentialVmIntent confidentialVmIntent) : base(HciJobType.ConfigureCvm)
         {
             ConfidentialVmIntent = confidentialVmIntent;
         }

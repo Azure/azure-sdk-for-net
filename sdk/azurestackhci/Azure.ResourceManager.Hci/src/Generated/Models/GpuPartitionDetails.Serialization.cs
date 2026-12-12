@@ -79,10 +79,10 @@ namespace Azure.ResourceManager.Hci.Models
                 writer.WritePropertyName("partitionableGpuName"u8);
                 writer.WriteStringValue(PartitionableGpuName);
             }
-            if (options.Format != "W" && Optional.IsDefined(PartitionSizeMb))
+            if (options.Format != "W" && Optional.IsDefined(PartitionSizeInMB))
             {
                 writer.WritePropertyName("partitionSizeMb"u8);
-                writer.WriteStringValue(PartitionSizeMb);
+                writer.WriteStringValue(PartitionSizeInMB.Value.ToString());
             }
             if (options.Format != "W" && Optional.IsDefined(TotalPartitions))
             {
@@ -119,18 +119,13 @@ namespace Azure.ResourceManager.Hci.Models
                 writer.WritePropertyName("totalVram"u8);
                 writer.WriteStringValue(TotalVram);
             }
-            if (options.Format != "W" && Optional.IsCollectionDefined(ValidPartitionCount))
+            if (options.Format != "W" && Optional.IsCollectionDefined(ValidPartitionCounts))
             {
                 writer.WritePropertyName("validPartitionCount"u8);
                 writer.WriteStartArray();
-                foreach (string item in ValidPartitionCount)
+                foreach (int item in ValidPartitionCounts)
                 {
-                    if (item == null)
-                    {
-                        writer.WriteNullValue();
-                        continue;
-                    }
-                    writer.WriteStringValue(item);
+                    writer.WriteStringValue(item.ToString());
                 }
                 writer.WriteEndArray();
             }
@@ -138,7 +133,7 @@ namespace Azure.ResourceManager.Hci.Models
             {
                 writer.WritePropertyName("partitions"u8);
                 writer.WriteStartArray();
-                foreach (PartitionDetails item in Partitions)
+                foreach (GpuPartition item in Partitions)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -187,7 +182,7 @@ namespace Azure.ResourceManager.Hci.Models
                 return null;
             }
             string partitionableGpuName = default;
-            string partitionSizeMb = default;
+            int? partitionSizeInMB = default;
             int? totalPartitions = default;
             int? availablePartitions = default;
             int? assignedPartitions = default;
@@ -195,8 +190,8 @@ namespace Azure.ResourceManager.Hci.Models
             string availableDecode = default;
             string availableVram = default;
             string totalVram = default;
-            IReadOnlyList<string> validPartitionCount = default;
-            IReadOnlyList<PartitionDetails> partitions = default;
+            IReadOnlyList<int> validPartitionCounts = default;
+            IReadOnlyList<GpuPartition> partitions = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -207,7 +202,11 @@ namespace Azure.ResourceManager.Hci.Models
                 }
                 if (prop.NameEquals("partitionSizeMb"u8))
                 {
-                    partitionSizeMb = prop.Value.GetString();
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    partitionSizeInMB = int.Parse(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("totalPartitions"u8))
@@ -263,19 +262,12 @@ namespace Azure.ResourceManager.Hci.Models
                     {
                         continue;
                     }
-                    List<string> array = new List<string>();
+                    List<int> array = new List<int>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        if (item.ValueKind == JsonValueKind.Null)
-                        {
-                            array.Add(null);
-                        }
-                        else
-                        {
-                            array.Add(item.GetString());
-                        }
+                        array.Add(int.Parse(item.GetString()));
                     }
-                    validPartitionCount = array;
+                    validPartitionCounts = array;
                     continue;
                 }
                 if (prop.NameEquals("partitions"u8))
@@ -284,10 +276,10 @@ namespace Azure.ResourceManager.Hci.Models
                     {
                         continue;
                     }
-                    List<PartitionDetails> array = new List<PartitionDetails>();
+                    List<GpuPartition> array = new List<GpuPartition>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(PartitionDetails.DeserializePartitionDetails(item, options));
+                        array.Add(GpuPartition.DeserializeGpuPartition(item, options));
                     }
                     partitions = array;
                     continue;
@@ -299,7 +291,7 @@ namespace Azure.ResourceManager.Hci.Models
             }
             return new GpuPartitionDetails(
                 partitionableGpuName,
-                partitionSizeMb,
+                partitionSizeInMB,
                 totalPartitions,
                 availablePartitions,
                 assignedPartitions,
@@ -307,8 +299,8 @@ namespace Azure.ResourceManager.Hci.Models
                 availableDecode,
                 availableVram,
                 totalVram,
-                validPartitionCount ?? new ChangeTrackingList<string>(),
-                partitions ?? new ChangeTrackingList<PartitionDetails>(),
+                validPartitionCounts ?? new ChangeTrackingList<int>(),
+                partitions ?? new ChangeTrackingList<GpuPartition>(),
                 additionalBinaryDataProperties);
         }
     }

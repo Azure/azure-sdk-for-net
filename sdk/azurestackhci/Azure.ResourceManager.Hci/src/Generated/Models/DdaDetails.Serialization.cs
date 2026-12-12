@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.Hci.Models
                 return null;
             }
             string ddaPool = default;
-            WorkloadDetails workloadDetail = default;
+            GpuWorkloadDetails workloadDetail = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -142,7 +142,7 @@ namespace Azure.ResourceManager.Hci.Models
                     {
                         continue;
                     }
-                    workloadDetail = WorkloadDetails.DeserializeWorkloadDetails(prop.Value, options);
+                    workloadDetail = GpuWorkloadDetails.DeserializeGpuWorkloadDetails(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

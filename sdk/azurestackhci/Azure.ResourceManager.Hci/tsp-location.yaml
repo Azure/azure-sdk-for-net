@@ -1,5 +1,5 @@
 directory: specification/azurestackhci/resource-manager/Microsoft.AzureStackHCI/StackHCI
-commit: 2ea33d127dbe7087a9bda65fa81242e0071a3798
+commit: 363b28f853deab8b762fbe55b642b5d9f3883b4a
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 

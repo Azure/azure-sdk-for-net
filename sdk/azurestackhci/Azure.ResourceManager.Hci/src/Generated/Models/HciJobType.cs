@@ -22,7 +22,7 @@ namespace Azure.ResourceManager.Hci.Models
         /// <summary> Job to create GPU partitions for the cluster. </summary>
         private const string GpuCreatePartitionValue = "GpuCreatePartition";
         /// <summary> Job to CVM  intent for the cluster. </summary>
-        private const string ConfigureCVMValue = "ConfigureCVM";
+        private const string ConfigureCvmValue = "ConfigureCVM";
         /// <summary> Job to configure SDN (Software Defined Networking) integration for the cluster. </summary>
         private const string ConfigureSdnIntegrationValue = "ConfigureSdnIntegration";
         /// <summary> Job to configure local availability zones for the cluster. </summary>
@@ -48,7 +48,7 @@ namespace Azure.ResourceManager.Hci.Models
         public static HciJobType GpuCreatePartition { get; } = new HciJobType(GpuCreatePartitionValue);
 
         /// <summary> Job to CVM  intent for the cluster. </summary>
-        public static HciJobType ConfigureCVM { get; } = new HciJobType(ConfigureCVMValue);
+        public static HciJobType ConfigureCvm { get; } = new HciJobType(ConfigureCvmValue);
 
         /// <summary> Job to configure SDN (Software Defined Networking) integration for the cluster. </summary>
         public static HciJobType ConfigureSdnIntegration { get; } = new HciJobType(ConfigureSdnIntegrationValue);

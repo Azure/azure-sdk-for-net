@@ -2570,7 +2570,7 @@ namespace Azure.ResourceManager.Hci.Models
         /// <param name="workloadInventoryLastUpdatedOn"> Last time the device management extension refreshed the local Hyper-V workload inventory. </param>
         /// <param name="storageInitiators"> Storage fabric initiator ports (iSCSI or Fibre Channel) discovered on the edge machine. </param>
         /// <returns> A new <see cref="Models.EdgeMachineReportedProperties"/> instance for mocking. </returns>
-        public static EdgeMachineReportedProperties EdgeMachineReportedProperties(DateTimeOffset? lastUpdatedOn = default, EdgeMachineNetworkProfile networkProfile = default, HciDeploymentOSProfile osProfile = default, HciDeploymentHardwareProfile hardwareProfile = default, StorageProfile storageProfile = default, SbeDeploymentPackageInfo sbeDeploymentPackageInfo = default, IEnumerable<HciEdgeDeviceArcExtension> extensions = default, ConfidentialVmProfile confidentialVmProfile = default, IEnumerable<EdgeMachineWorkloadInventoryItem> workloadInventory = default, DateTimeOffset? workloadInventoryLastUpdatedOn = default, IEnumerable<StorageInitiator> storageInitiators = default)
+        public static EdgeMachineReportedProperties EdgeMachineReportedProperties(DateTimeOffset? lastUpdatedOn = default, EdgeMachineNetworkProfile networkProfile = default, HciDeploymentOSProfile osProfile = default, HciDeploymentHardwareProfile hardwareProfile = default, EdgeMachineStorageProfile storageProfile = default, SbeDeploymentPackageInfo sbeDeploymentPackageInfo = default, IEnumerable<HciEdgeDeviceArcExtension> extensions = default, ConfidentialVmProfile confidentialVmProfile = default, IEnumerable<EdgeMachineWorkloadInventoryItem> workloadInventory = default, DateTimeOffset? workloadInventoryLastUpdatedOn = default, IEnumerable<StorageInitiator> storageInitiators = default)
         {
             workloadInventory ??= new ChangeTrackingList<EdgeMachineWorkloadInventoryItem>();
             storageInitiators ??= new ChangeTrackingList<StorageInitiator>();
@@ -2799,10 +2799,10 @@ namespace Azure.ResourceManager.Hci.Models
         /// <summary> StorageProfile of edge machine. </summary>
         /// <param name="poolableDisksCount"> Number of storage disks in the device with $CanPool as true. </param>
         /// <param name="localAvailabilityZoneName"> Local availability zone name assigned to this edge machine after a ConfigureLocalAvailabilityZone job succeeds. </param>
-        /// <returns> A new <see cref="Models.StorageProfile"/> instance for mocking. </returns>
-        public static StorageProfile StorageProfile(long? poolableDisksCount = default, string localAvailabilityZoneName = default)
+        /// <returns> A new <see cref="Models.EdgeMachineStorageProfile"/> instance for mocking. </returns>
+        public static EdgeMachineStorageProfile EdgeMachineStorageProfile(long? poolableDisksCount = default, string localAvailabilityZoneName = default)
         {
-            return new StorageProfile(poolableDisksCount, localAvailabilityZoneName, default);
+            return new EdgeMachineStorageProfile(poolableDisksCount, localAvailabilityZoneName, default);
         }
 
         /// <summary> Represents a single workload (Hyper-V VM) inventory entry reported by the device management extension running on the edge machine. </summary>
@@ -3232,7 +3232,7 @@ namespace Azure.ResourceManager.Hci.Models
 
         /// <summary>
         /// Cluster Job properties
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.GpuCreatePartitionJobProperties"/>, <see cref="Models.HciAddServerJobProperties"/>, <see cref="Models.HciConfigureCvmJobProperties"/>, <see cref="Models.HciConfigureLocalAvailabilityZoneJobProperties"/>, <see cref="Models.HciConfigureSdnIntegrationJobProperties"/>, and <see cref="Models.HciRepairServerJobProperties"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.HciAddServerJobProperties"/>, <see cref="Models.HciConfigureCvmJobProperties"/>, <see cref="Models.HciConfigureLocalAvailabilityZoneJobProperties"/>, <see cref="Models.HciConfigureSdnIntegrationJobProperties"/>, <see cref="Models.HciGpuCreatePartitionJobProperties"/>, and <see cref="Models.HciRepairServerJobProperties"/>.
         /// </summary>
         /// <param name="jobType"> Job Type to support polymorphic resource. </param>
         /// <param name="deploymentMode"> Deployment mode to trigger job. </param>
@@ -3307,7 +3307,7 @@ namespace Azure.ResourceManager.Hci.Models
         public static HciConfigureCvmJobProperties HciConfigureCvmJobProperties(EceDeploymentMode? deploymentMode = default, HciProvisioningState? provisioningState = default, string jobId = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, HciJobStatus? status = default, HciClusterJobReportedProperties reportedProperties = default, ConfidentialVmIntent confidentialVmIntent = default)
         {
             return new HciConfigureCvmJobProperties(
-                HciJobType.ConfigureCVM,
+                HciJobType.ConfigureCvm,
                 deploymentMode,
                 provisioningState,
                 jobId,
@@ -3408,10 +3408,10 @@ namespace Azure.ResourceManager.Hci.Models
         /// <param name="status"> Status of Cluster job. </param>
         /// <param name="reportedProperties"> Reported properties for job. </param>
         /// <param name="partitionCount"> Number of partitions to be created on the GPU. </param>
-        /// <returns> A new <see cref="Models.GpuCreatePartitionJobProperties"/> instance for mocking. </returns>
-        public static GpuCreatePartitionJobProperties GpuCreatePartitionJobProperties(EceDeploymentMode? deploymentMode = default, HciProvisioningState? provisioningState = default, string jobId = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, HciJobStatus? status = default, HciClusterJobReportedProperties reportedProperties = default, int partitionCount = default)
+        /// <returns> A new <see cref="Models.HciGpuCreatePartitionJobProperties"/> instance for mocking. </returns>
+        public static HciGpuCreatePartitionJobProperties HciGpuCreatePartitionJobProperties(EceDeploymentMode? deploymentMode = default, HciProvisioningState? provisioningState = default, string jobId = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, HciJobStatus? status = default, HciClusterJobReportedProperties reportedProperties = default, int partitionCount = default)
         {
-            return new GpuCreatePartitionJobProperties(
+            return new HciGpuCreatePartitionJobProperties(
                 HciJobType.GpuCreatePartition,
                 deploymentMode,
                 provisioningState,
@@ -3483,10 +3483,10 @@ namespace Azure.ResourceManager.Hci.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="Hci.CapacitySettingData"/> instance for mocking. </returns>
-        public static CapacitySettingData CapacitySettingData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CapacitySettingProperties properties = default)
+        /// <returns> A new <see cref="Hci.HciClusterCapacitySettingData"/> instance for mocking. </returns>
+        public static HciClusterCapacitySettingData HciClusterCapacitySettingData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CapacitySettingProperties properties = default)
         {
-            return new CapacitySettingData(
+            return new HciClusterCapacitySettingData(
                 id,
                 name,
                 resourceType,
@@ -3510,11 +3510,11 @@ namespace Azure.ResourceManager.Hci.Models
         /// availability already adjusted by the applied policy. Read-only.
         /// </param>
         /// <param name="provisioningState"> Provisioning state of the Capacity Settings resource. </param>
-        /// <param name="lastUpdated"> Last time the top-level Capacity Settings projection was refreshed by the service. </param>
+        /// <param name="lastUpdatedOn"> Last time the top-level Capacity Settings projection was refreshed by the service. </param>
         /// <returns> A new <see cref="Models.CapacitySettingProperties"/> instance for mocking. </returns>
-        public static CapacitySettingProperties CapacitySettingProperties(AppliedCapacityPolicy appliedPolicy = default, ReportedCapacitySnapshot reportedCapacity = default, HciProvisioningState? provisioningState = default, DateTimeOffset? lastUpdated = default)
+        public static CapacitySettingProperties CapacitySettingProperties(AppliedCapacityPolicy appliedPolicy = default, ReportedCapacitySnapshot reportedCapacity = default, HciProvisioningState? provisioningState = default, DateTimeOffset? lastUpdatedOn = default)
         {
-            return new CapacitySettingProperties(appliedPolicy, reportedCapacity, provisioningState, lastUpdated, default);
+            return new CapacitySettingProperties(appliedPolicy, reportedCapacity, provisioningState, lastUpdatedOn, default);
         }
 
         /// <summary>
@@ -3544,7 +3544,7 @@ namespace Azure.ResourceManager.Hci.Models
         /// Aggregate, placement-oriented capacity snapshot reported by the cluster. All
         /// properties are read-only and reflect the latest service-collated view.
         /// </summary>
-        /// <param name="lastUpdated"> Last time the aggregate snapshot was updated. </param>
+        /// <param name="lastUpdatedOn"> Last time the aggregate snapshot was updated. </param>
         /// <param name="storage">
         /// Storage capacity aggregated from eligible user Cluster Volume resources.
         /// Infrastructure volumes are excluded.
@@ -3565,13 +3565,13 @@ namespace Azure.ResourceManager.Hci.Models
         /// workload inventory across the cluster.
         /// </param>
         /// <returns> A new <see cref="Models.ReportedCapacitySnapshot"/> instance for mocking. </returns>
-        public static ReportedCapacitySnapshot ReportedCapacitySnapshot(DateTimeOffset? lastUpdated = default, CapacityStorageSnapshot storage = default, CapacityCpuSnapshot cpu = default, CapacityMemorySnapshot memory = default, CapacityGpuSnapshot gpu = default, CapacityNetworkingSnapshot networking = default, IEnumerable<CapacityMachineSnapshot> machines = default, IEnumerable<CapacityWorkloadConsumption> workloads = default)
+        public static ReportedCapacitySnapshot ReportedCapacitySnapshot(DateTimeOffset? lastUpdatedOn = default, CapacityStorageSnapshot storage = default, CapacityCpuSnapshot cpu = default, CapacityMemorySnapshot memory = default, CapacityGpuSnapshot gpu = default, CapacityNetworkingSnapshot networking = default, IEnumerable<CapacityMachineSnapshot> machines = default, IEnumerable<CapacityWorkloadConsumption> workloads = default)
         {
             machines ??= new ChangeTrackingList<CapacityMachineSnapshot>();
             workloads ??= new ChangeTrackingList<CapacityWorkloadConsumption>();
 
             return new ReportedCapacitySnapshot(
-                lastUpdated,
+                lastUpdatedOn,
                 storage,
                 cpu,
                 memory,
@@ -3590,9 +3590,9 @@ namespace Azure.ResourceManager.Hci.Models
         /// <param name="consumedBytes"> Sum of sizeInBytes minus sizeRemainingInBytes across user volumes. </param>
         /// <param name="effectiveAvailableBytes"> Sum of reportedProperties.sizeRemainingInBytes across user volumes. </param>
         /// <param name="volumes"> Capacity details for volumes reported by the cluster. </param>
-        /// <param name="lastUpdated"> Last storage update time. </param>
+        /// <param name="lastUpdatedOn"> Last storage update time. </param>
         /// <returns> A new <see cref="Models.CapacityStorageSnapshot"/> instance for mocking. </returns>
-        public static CapacityStorageSnapshot CapacityStorageSnapshot(long? totalBytes = default, long? consumedBytes = default, long? effectiveAvailableBytes = default, IEnumerable<CapacityVolumeSnapshot> volumes = default, DateTimeOffset? lastUpdated = default)
+        public static CapacityStorageSnapshot CapacityStorageSnapshot(long? totalBytes = default, long? consumedBytes = default, long? effectiveAvailableBytes = default, IEnumerable<CapacityVolumeSnapshot> volumes = default, DateTimeOffset? lastUpdatedOn = default)
         {
             volumes ??= new ChangeTrackingList<CapacityVolumeSnapshot>();
 
@@ -3601,7 +3601,7 @@ namespace Azure.ResourceManager.Hci.Models
                 consumedBytes,
                 effectiveAvailableBytes,
                 (volumes ?? new ChangeTrackingList<CapacityVolumeSnapshot>()).ToList(),
-                lastUpdated,
+                lastUpdatedOn,
                 default);
         }
 
@@ -3612,7 +3612,7 @@ namespace Azure.ResourceManager.Hci.Models
         /// <param name="sizeRemainingInBytes"> Remaining size of the volume in bytes, represented as a decimal string. </param>
         /// <param name="sizeConsumedInBytes"> Consumed size of the volume in bytes, represented as a decimal string. </param>
         /// <returns> A new <see cref="Models.CapacityVolumeSnapshot"/> instance for mocking. </returns>
-        public static CapacityVolumeSnapshot CapacityVolumeSnapshot(string id = default, string path = default, string sizeInBytes = default, string sizeRemainingInBytes = default, string sizeConsumedInBytes = default)
+        public static CapacityVolumeSnapshot CapacityVolumeSnapshot(string id = default, string path = default, long? sizeInBytes = default, long? sizeRemainingInBytes = default, long? sizeConsumedInBytes = default)
         {
             return new CapacityVolumeSnapshot(
                 id,
@@ -3651,9 +3651,9 @@ namespace Azure.ResourceManager.Hci.Models
         /// machine-level system reserve, workload allocation, and policy reservation. This
         /// is a summed value and must not be treated as the largest VM that can fit.
         /// </param>
-        /// <param name="lastUpdated"> Last CPU inventory or consumption update. </param>
+        /// <param name="lastUpdatedOn"> Last CPU inventory or consumption update. </param>
         /// <returns> A new <see cref="Models.CapacityCpuSnapshot"/> instance for mocking. </returns>
-        public static CapacityCpuSnapshot CapacityCpuSnapshot(int? physicalCoreCount = default, int? logicalCoreCount = default, int? processorCount = default, int? socketCount = default, float? cpuOvercommitRatio = default, int? totalEffectiveVirtualCpuCapacity = default, int? workloadAllocatedVirtualCpu = default, int? policyReservedVirtualCpu = default, long? systemReservedVirtualCpu = default, int? aggregateAvailableVirtualCpu = default, DateTimeOffset? lastUpdated = default)
+        public static CapacityCpuSnapshot CapacityCpuSnapshot(int? physicalCoreCount = default, int? logicalCoreCount = default, int? processorCount = default, int? socketCount = default, float? cpuOvercommitRatio = default, int? totalEffectiveVirtualCpuCapacity = default, int? workloadAllocatedVirtualCpu = default, int? policyReservedVirtualCpu = default, long? systemReservedVirtualCpu = default, int? aggregateAvailableVirtualCpu = default, DateTimeOffset? lastUpdatedOn = default)
         {
             return new CapacityCpuSnapshot(
                 physicalCoreCount,
@@ -3666,7 +3666,7 @@ namespace Azure.ResourceManager.Hci.Models
                 policyReservedVirtualCpu,
                 systemReservedVirtualCpu,
                 aggregateAvailableVirtualCpu,
-                lastUpdated,
+                lastUpdatedOn,
                 default);
         }
 
@@ -3688,9 +3688,9 @@ namespace Azure.ResourceManager.Hci.Models
         /// Total remaining memory across nodes after workload allocation and
         /// policy/platform reservation. Summed value; not a per-node fit guarantee.
         /// </param>
-        /// <param name="lastUpdated"> Last memory update time. </param>
+        /// <param name="lastUpdatedOn"> Last memory update time. </param>
         /// <returns> A new <see cref="Models.CapacityMemorySnapshot"/> instance for mocking. </returns>
-        public static CapacityMemorySnapshot CapacityMemorySnapshot(long? totalBytes = default, long? workloadAllocatedBytes = default, long? policyReservedBytes = default, long? systemReservedBytes = default, long? aggregateAvailableBytes = default, DateTimeOffset? lastUpdated = default)
+        public static CapacityMemorySnapshot CapacityMemorySnapshot(long? totalBytes = default, long? workloadAllocatedBytes = default, long? policyReservedBytes = default, long? systemReservedBytes = default, long? aggregateAvailableBytes = default, DateTimeOffset? lastUpdatedOn = default)
         {
             return new CapacityMemorySnapshot(
                 totalBytes,
@@ -3698,7 +3698,7 @@ namespace Azure.ResourceManager.Hci.Models
                 policyReservedBytes,
                 systemReservedBytes,
                 aggregateAvailableBytes,
-                lastUpdated,
+                lastUpdatedOn,
                 default);
         }
 
@@ -3713,9 +3713,9 @@ namespace Azure.ResourceManager.Hci.Models
         /// <param name="consumedPartitionCount"> Sum of GPU-P partitionDetails.assignedPartitions across GPUs in partitioned mode. </param>
         /// <param name="effectiveAvailablePartitionCount"> GPU-P partitions available for placement after assignments and reservation policy. </param>
         /// <param name="groups"> GPU capacity grouped by type, mode, and partition size. </param>
-        /// <param name="lastUpdated"> Last GPU inventory update time. </param>
+        /// <param name="lastUpdatedOn"> Last GPU inventory update time. </param>
         /// <returns> A new <see cref="Models.CapacityGpuSnapshot"/> instance for mocking. </returns>
-        public static CapacityGpuSnapshot CapacityGpuSnapshot(int? totalGpuCount = default, int? assignableGpuCount = default, int? consumedGpuCount = default, int? totalPartitionCount = default, int? consumedPartitionCount = default, int? effectiveAvailablePartitionCount = default, IEnumerable<CapacityGpuGroup> groups = default, DateTimeOffset? lastUpdated = default)
+        public static CapacityGpuSnapshot CapacityGpuSnapshot(int? totalGpuCount = default, int? assignableGpuCount = default, int? consumedGpuCount = default, int? totalPartitionCount = default, int? consumedPartitionCount = default, int? effectiveAvailablePartitionCount = default, IEnumerable<CapacityGpuGroup> groups = default, DateTimeOffset? lastUpdatedOn = default)
         {
             groups ??= new ChangeTrackingList<CapacityGpuGroup>();
 
@@ -3727,7 +3727,7 @@ namespace Azure.ResourceManager.Hci.Models
                 consumedPartitionCount,
                 effectiveAvailablePartitionCount,
                 (groups ?? new ChangeTrackingList<CapacityGpuGroup>()).ToList(),
-                lastUpdated,
+                lastUpdatedOn,
                 default);
         }
 
@@ -3742,7 +3742,7 @@ namespace Azure.ResourceManager.Hci.Models
         /// <param name="reservedPartitionableGpuCount"> Number of partitionable GPUs reserved by policy, represented as a decimal string. </param>
         /// <param name="consumedPartitionableGpuCount"> Number of partitionable GPUs consumed by workloads, represented as a decimal string. </param>
         /// <returns> A new <see cref="Models.CapacityGpuGroup"/> instance for mocking. </returns>
-        public static CapacityGpuGroup CapacityGpuGroup(string @type = default, string mode = default, string partitionSizeInMB = default, string totalAssignableGpuCount = default, string reservedAssignableGpuCount = default, string consumedAssignableGpuCount = default, string totalPartitionableGpuCount = default, string reservedPartitionableGpuCount = default, string consumedPartitionableGpuCount = default)
+        public static CapacityGpuGroup CapacityGpuGroup(string @type = default, GpuMode? mode = default, int? partitionSizeInMB = default, int? totalAssignableGpuCount = default, int? reservedAssignableGpuCount = default, int? consumedAssignableGpuCount = default, int? totalPartitionableGpuCount = default, int? reservedPartitionableGpuCount = default, int? consumedPartitionableGpuCount = default)
         {
             return new CapacityGpuGroup(
                 @type,
@@ -3784,9 +3784,9 @@ namespace Azure.ResourceManager.Hci.Models
         /// Remaining allocatable static IP addresses across workload logical networks after
         /// assignments and reservations.
         /// </param>
-        /// <param name="lastUpdated"> Last logical network or IP pool capacity update time. </param>
+        /// <param name="lastUpdatedOn"> Last logical network or IP pool capacity update time. </param>
         /// <returns> A new <see cref="Models.CapacityNetworkingSnapshot"/> instance for mocking. </returns>
-        public static CapacityNetworkingSnapshot CapacityNetworkingSnapshot(int? totalLogicalNetworkCount = default, int? availableLogicalNetworkCount = default, int? staticLogicalNetworkCount = default, int? dhcpLogicalNetworkCount = default, int? totalStaticIPAddressCount = default, int? allocatedStaticIPAddressCount = default, int? effectiveAvailableStaticIPAddressCount = default, DateTimeOffset? lastUpdated = default)
+        public static CapacityNetworkingSnapshot CapacityNetworkingSnapshot(int? totalLogicalNetworkCount = default, int? availableLogicalNetworkCount = default, int? staticLogicalNetworkCount = default, int? dhcpLogicalNetworkCount = default, int? totalStaticIPAddressCount = default, int? allocatedStaticIPAddressCount = default, int? effectiveAvailableStaticIPAddressCount = default, DateTimeOffset? lastUpdatedOn = default)
         {
             return new CapacityNetworkingSnapshot(
                 totalLogicalNetworkCount,
@@ -3796,7 +3796,7 @@ namespace Azure.ResourceManager.Hci.Models
                 totalStaticIPAddressCount,
                 allocatedStaticIPAddressCount,
                 effectiveAvailableStaticIPAddressCount,
-                lastUpdated,
+                lastUpdatedOn,
                 default);
         }
 
@@ -3961,10 +3961,10 @@ namespace Azure.ResourceManager.Hci.Models
         }
 
         /// <param name="capacitySettingPatchAppliedPolicy"> Updated placement policy to apply to capacity calculations. </param>
-        /// <returns> A new <see cref="Models.CapacitySettingPatch"/> instance for mocking. </returns>
-        public static CapacitySettingPatch CapacitySettingPatch(AppliedCapacityPolicy capacitySettingPatchAppliedPolicy = default)
+        /// <returns> A new <see cref="Models.HciClusterCapacitySettingPatch"/> instance for mocking. </returns>
+        public static HciClusterCapacitySettingPatch HciClusterCapacitySettingPatch(AppliedCapacityPolicy capacitySettingPatchAppliedPolicy = default)
         {
-            return new CapacitySettingPatch(capacitySettingPatchAppliedPolicy is null ? default : new CapacitySettingPatchProperties(capacitySettingPatchAppliedPolicy, default), default);
+            return new HciClusterCapacitySettingPatch(capacitySettingPatchAppliedPolicy is null ? default : new CapacitySettingPatchProperties(capacitySettingPatchAppliedPolicy, default), default);
         }
 
         /// <summary> Details of a particular GPU in an EdgeMachine. </summary>
@@ -3992,8 +3992,8 @@ namespace Azure.ResourceManager.Hci.Models
         /// <param name="model"> The model of the GPU. </param>
         /// <param name="status"> The status of the GPU. </param>
         /// <param name="pciLocation"> The PCI location of the GPU. </param>
-        /// <param name="assignable"> Indicates whether the GPU is assignable. </param>
-        /// <param name="partitionable"> Indicates whether the GPU is partitionable. </param>
+        /// <param name="isAssignable"> Indicates whether the GPU is assignable. </param>
+        /// <param name="isPartitionable"> Indicates whether the GPU is partitionable. </param>
         /// <param name="hostDriverVersion"> This is the host driver for the host on which GPU is assigned, only for DDA. </param>
         /// <param name="assignmentStatus"> This is the assignment status of the GPU. </param>
         /// <param name="gpuMode"> Specified by admin whether this GPU can be used as DDA, GPU-P with LM. Can only be updated when the GPU is not attached to any VM. </param>
@@ -4003,7 +4003,7 @@ namespace Azure.ResourceManager.Hci.Models
         /// <param name="memoryModel"> The memory model of the GPU. Possible values are 'Dedicated VRAM', 'Unified (Shared System Memory)', and 'Unified (SoC LPDDR)'. </param>
         /// <param name="totalMemoryInBytes"> The total memory of the GPU in bytes. </param>
         /// <returns> A new <see cref="Models.EdgeMachineGpuProperties"/> instance for mocking. </returns>
-        public static EdgeMachineGpuProperties EdgeMachineGpuProperties(HciProvisioningState? provisioningState = default, string gpuId = default, string manufacturer = default, string model = default, string status = default, string pciLocation = default, bool? assignable = default, bool? partitionable = default, string hostDriverVersion = default, string assignmentStatus = default, GpuMode? gpuMode = default, DdaDetails ddaDetails = default, GpuPartitionDetails partitionDetails = default, string acceleratorType = default, string memoryModel = default, string totalMemoryInBytes = default)
+        public static EdgeMachineGpuProperties EdgeMachineGpuProperties(HciProvisioningState? provisioningState = default, string gpuId = default, string manufacturer = default, string model = default, string status = default, string pciLocation = default, bool? isAssignable = default, bool? isPartitionable = default, string hostDriverVersion = default, string assignmentStatus = default, GpuMode? gpuMode = default, DdaDetails ddaDetails = default, GpuPartitionDetails partitionDetails = default, string acceleratorType = default, string memoryModel = default, long? totalMemoryInBytes = default)
         {
             return new EdgeMachineGpuProperties(
                 provisioningState,
@@ -4012,8 +4012,8 @@ namespace Azure.ResourceManager.Hci.Models
                 model,
                 status,
                 pciLocation,
-                assignable,
-                partitionable,
+                isAssignable,
+                isPartitionable,
                 hostDriverVersion,
                 assignmentStatus,
                 gpuMode,
@@ -4029,7 +4029,7 @@ namespace Azure.ResourceManager.Hci.Models
         /// <param name="ddaPool"> It is a resource pool on each server containing the clustered GPU resources. </param>
         /// <param name="workloadDetail"> The workload to which this GPU is assigned. </param>
         /// <returns> A new <see cref="Models.DdaDetails"/> instance for mocking. </returns>
-        public static DdaDetails DdaDetails(string ddaPool = default, WorkloadDetails workloadDetail = default)
+        public static DdaDetails DdaDetails(string ddaPool = default, GpuWorkloadDetails workloadDetail = default)
         {
             return new DdaDetails(ddaPool, workloadDetail, default);
         }
@@ -4040,10 +4040,10 @@ namespace Azure.ResourceManager.Hci.Models
         /// <param name="workloadStatus"> This gives information about workload status, running or down. </param>
         /// <param name="workloadType"> This tells if workload is VM, AKS, etc. </param>
         /// <param name="slotLocation"> This is the unique instance path for a workload using GPU-P. </param>
-        /// <returns> A new <see cref="Models.WorkloadDetails"/> instance for mocking. </returns>
-        public static WorkloadDetails WorkloadDetails(string workloadId = default, string workloadName = default, string workloadStatus = default, string workloadType = default, string slotLocation = default)
+        /// <returns> A new <see cref="Models.GpuWorkloadDetails"/> instance for mocking. </returns>
+        public static GpuWorkloadDetails GpuWorkloadDetails(string workloadId = default, string workloadName = default, string workloadStatus = default, string workloadType = default, string slotLocation = default)
         {
-            return new WorkloadDetails(
+            return new GpuWorkloadDetails(
                 workloadId,
                 workloadName,
                 workloadStatus,
@@ -4054,7 +4054,7 @@ namespace Azure.ResourceManager.Hci.Models
 
         /// <summary> Represents the details of the GPU specifically in GPU-P mode. </summary>
         /// <param name="partitionableGpuName"> The name used by Hyper-V commandlets for GPU partitioning. </param>
-        /// <param name="partitionSizeMb"> Reported partition size in MB (default: 0 for DDA) For e.g. 2, 4, etc. </param>
+        /// <param name="partitionSizeInMB"> Reported partition size in MB (default: 0 for DDA) For e.g. 2, 4, etc. </param>
         /// <param name="totalPartitions"> This is the count of total partitions. </param>
         /// <param name="availablePartitions"> The number of available partitions. </param>
         /// <param name="assignedPartitions"> This is the count of assigned partitions. </param>
@@ -4062,17 +4062,17 @@ namespace Azure.ResourceManager.Hci.Models
         /// <param name="availableDecode"> It is the available processing power to decode video. </param>
         /// <param name="availableVram"> It is a high-speed memory which drivers allow the GPU to borrow from system memory. </param>
         /// <param name="totalVram"> VRAM (Video Random-Access Memory) is the total RAM that is plugged into your GPU and acts as temporary storage for data related to graphics rendering. </param>
-        /// <param name="validPartitionCount"> IA set of valid partition counts that's predefined to configure. </param>
+        /// <param name="validPartitionCounts"> IA set of valid partition counts that's predefined to configure. </param>
         /// <param name="partitions"> partition details to which GPU is assigned. </param>
         /// <returns> A new <see cref="Models.GpuPartitionDetails"/> instance for mocking. </returns>
-        public static GpuPartitionDetails GpuPartitionDetails(string partitionableGpuName = default, string partitionSizeMb = default, int? totalPartitions = default, int? availablePartitions = default, int? assignedPartitions = default, string availableEncode = default, string availableDecode = default, string availableVram = default, string totalVram = default, IEnumerable<string> validPartitionCount = default, IEnumerable<PartitionDetails> partitions = default)
+        public static GpuPartitionDetails GpuPartitionDetails(string partitionableGpuName = default, int? partitionSizeInMB = default, int? totalPartitions = default, int? availablePartitions = default, int? assignedPartitions = default, string availableEncode = default, string availableDecode = default, string availableVram = default, string totalVram = default, IEnumerable<int> validPartitionCounts = default, IEnumerable<GpuPartition> partitions = default)
         {
-            validPartitionCount ??= new ChangeTrackingList<string>();
-            partitions ??= new ChangeTrackingList<PartitionDetails>();
+            validPartitionCounts ??= new ChangeTrackingList<int>();
+            partitions ??= new ChangeTrackingList<GpuPartition>();
 
             return new GpuPartitionDetails(
                 partitionableGpuName,
-                partitionSizeMb,
+                partitionSizeInMB,
                 totalPartitions,
                 availablePartitions,
                 assignedPartitions,
@@ -4080,8 +4080,8 @@ namespace Azure.ResourceManager.Hci.Models
                 availableDecode,
                 availableVram,
                 totalVram,
-                (validPartitionCount ?? new ChangeTrackingList<string>()).ToList(),
-                (partitions ?? new ChangeTrackingList<PartitionDetails>()).ToList(),
+                (validPartitionCounts ?? new ChangeTrackingList<int>()).ToList(),
+                (partitions ?? new ChangeTrackingList<GpuPartition>()).ToList(),
                 default);
         }
 
@@ -4092,10 +4092,10 @@ namespace Azure.ResourceManager.Hci.Models
         /// <param name="currentEncode"> The current encode that is used by the partition. </param>
         /// <param name="currentDecode"> The current decode that is used by the partition. </param>
         /// <param name="workloadDetail"> The workload to which this partition is assigned. </param>
-        /// <returns> A new <see cref="Models.PartitionDetails"/> instance for mocking. </returns>
-        public static PartitionDetails PartitionDetails(string uniqueId = default, int? partitionId = default, string currentVram = default, string currentEncode = default, string currentDecode = default, WorkloadDetails workloadDetail = default)
+        /// <returns> A new <see cref="Models.GpuPartition"/> instance for mocking. </returns>
+        public static GpuPartition GpuPartition(string uniqueId = default, int? partitionId = default, string currentVram = default, string currentEncode = default, string currentDecode = default, GpuWorkloadDetails workloadDetail = default)
         {
-            return new PartitionDetails(
+            return new GpuPartition(
                 uniqueId,
                 partitionId,
                 currentVram,
@@ -4132,13 +4132,13 @@ namespace Azure.ResourceManager.Hci.Models
         /// <param name="deploymentMode"> Deployment mode for the GPU job. </param>
         /// <param name="provisioningState"> Job provisioning state. </param>
         /// <param name="jobId"> Unique, immutable job id. </param>
-        /// <param name="startTimeUtc"> The UTC date and time at which the job started. </param>
-        /// <param name="endTimeUtc"> The UTC date and time at which the job completed. </param>
+        /// <param name="startsOn"> The UTC date and time at which the job started. </param>
+        /// <param name="endsOn"> The UTC date and time at which the job completed. </param>
         /// <param name="status"> Status of GPU job. </param>
         /// <param name="error"> Error details. </param>
         /// <param name="reportedProperties"> Reported properties specific to the GPU job. </param>
         /// <returns> A new <see cref="Models.EdgeMachineGpuJobProperties"/> instance for mocking. </returns>
-        public static EdgeMachineGpuJobProperties EdgeMachineGpuJobProperties(string gpuId = default, string jobType = default, EceDeploymentMode? deploymentMode = default, HciProvisioningState? provisioningState = default, string jobId = default, DateTimeOffset? startTimeUtc = default, DateTimeOffset? endTimeUtc = default, HciJobStatus? status = default, ResponseError error = default, HciClusterJobReportedProperties reportedProperties = default)
+        public static EdgeMachineGpuJobProperties EdgeMachineGpuJobProperties(string gpuId = default, string jobType = default, EceDeploymentMode? deploymentMode = default, HciProvisioningState? provisioningState = default, string jobId = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, HciJobStatus? status = default, ResponseError error = default, HciClusterJobReportedProperties reportedProperties = default)
         {
             return new UnknownEdgeMachineGpuJobProperties(
                 gpuId,
@@ -4146,8 +4146,8 @@ namespace Azure.ResourceManager.Hci.Models
                 deploymentMode,
                 provisioningState,
                 jobId,
-                startTimeUtc,
-                endTimeUtc,
+                startsOn,
+                endsOn,
                 status,
                 error,
                 reportedProperties,
@@ -4159,14 +4159,14 @@ namespace Azure.ResourceManager.Hci.Models
         /// <param name="deploymentMode"> Deployment mode for the GPU job. </param>
         /// <param name="provisioningState"> Job provisioning state. </param>
         /// <param name="jobId"> Unique, immutable job id. </param>
-        /// <param name="startTimeUtc"> The UTC date and time at which the job started. </param>
-        /// <param name="endTimeUtc"> The UTC date and time at which the job completed. </param>
+        /// <param name="startsOn"> The UTC date and time at which the job started. </param>
+        /// <param name="endsOn"> The UTC date and time at which the job completed. </param>
         /// <param name="status"> Status of GPU job. </param>
         /// <param name="error"> Error details. </param>
         /// <param name="reportedProperties"> Reported properties specific to the GPU job. </param>
         /// <param name="partitionCount"> Number of partitions to be created on the GPU. </param>
         /// <returns> A new <see cref="Models.CreatePartitionGpuJobProperties"/> instance for mocking. </returns>
-        public static CreatePartitionGpuJobProperties CreatePartitionGpuJobProperties(string gpuId = default, EceDeploymentMode? deploymentMode = default, HciProvisioningState? provisioningState = default, string jobId = default, DateTimeOffset? startTimeUtc = default, DateTimeOffset? endTimeUtc = default, HciJobStatus? status = default, ResponseError error = default, HciClusterJobReportedProperties reportedProperties = default, int partitionCount = default)
+        public static CreatePartitionGpuJobProperties CreatePartitionGpuJobProperties(string gpuId = default, EceDeploymentMode? deploymentMode = default, HciProvisioningState? provisioningState = default, string jobId = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, HciJobStatus? status = default, ResponseError error = default, HciClusterJobReportedProperties reportedProperties = default, int partitionCount = default)
         {
             return new CreatePartitionGpuJobProperties(
                 gpuId,
@@ -4174,8 +4174,8 @@ namespace Azure.ResourceManager.Hci.Models
                 deploymentMode,
                 provisioningState,
                 jobId,
-                startTimeUtc,
-                endTimeUtc,
+                startsOn,
+                endsOn,
                 status,
                 error,
                 reportedProperties,
@@ -5418,7 +5418,7 @@ namespace Azure.ResourceManager.Hci.Models
                 networkProfile,
                 osProfile,
                 hardwareProfile,
-                storagePoolableDisksCount is null ? default : new StorageProfile(storagePoolableDisksCount, default, default),
+                storagePoolableDisksCount is null ? default : new EdgeMachineStorageProfile(storagePoolableDisksCount, default, default),
                 sbeDeploymentPackageInfo,
                 extensions is null ? default : new ExtensionProfile((extensions ?? new ChangeTrackingList<HciEdgeDeviceArcExtension>()).ToList(), default),
                 default,

@@ -1639,11 +1639,11 @@ namespace Azure.ResourceManager.Hci
             return GetClusterJobs().Get(jobsName, cancellationToken);
         }
 
-        /// <summary> Gets a collection of CapacitySettings in the <see cref="HciClusterResource"/>. </summary>
-        /// <returns> An object representing collection of CapacitySettings and their operations over a CapacitySettingResource. </returns>
-        public virtual CapacitySettingCollection GetCapacitySettings()
+        /// <summary> Gets a collection of HciClusterCapacitySettings in the <see cref="HciClusterResource"/>. </summary>
+        /// <returns> An object representing collection of HciClusterCapacitySettings and their operations over a HciClusterCapacitySettingResource. </returns>
+        public virtual HciClusterCapacitySettingCollection GetHciClusterCapacitySettings()
         {
-            return GetCachedClient(client => new CapacitySettingCollection(client, Id));
+            return GetCachedClient(client => new HciClusterCapacitySettingCollection(client, Id));
         }
 
         /// <summary> Get the Capacity Settings singleton for a cluster. </summary>
@@ -1652,11 +1652,11 @@ namespace Azure.ResourceManager.Hci
         /// <exception cref="ArgumentNullException"> <paramref name="capacitySettingsName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="capacitySettingsName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<CapacitySettingResource>> GetCapacitySettingAsync(string capacitySettingsName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<HciClusterCapacitySettingResource>> GetHciClusterCapacitySettingAsync(string capacitySettingsName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(capacitySettingsName, nameof(capacitySettingsName));
 
-            return await GetCapacitySettings().GetAsync(capacitySettingsName, cancellationToken).ConfigureAwait(false);
+            return await GetHciClusterCapacitySettings().GetAsync(capacitySettingsName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Get the Capacity Settings singleton for a cluster. </summary>
@@ -1665,11 +1665,11 @@ namespace Azure.ResourceManager.Hci
         /// <exception cref="ArgumentNullException"> <paramref name="capacitySettingsName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="capacitySettingsName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<CapacitySettingResource> GetCapacitySetting(string capacitySettingsName, CancellationToken cancellationToken = default)
+        public virtual Response<HciClusterCapacitySettingResource> GetHciClusterCapacitySetting(string capacitySettingsName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(capacitySettingsName, nameof(capacitySettingsName));
 
-            return GetCapacitySettings().Get(capacitySettingsName, cancellationToken);
+            return GetHciClusterCapacitySettings().Get(capacitySettingsName, cancellationToken);
         }
 
         /// <summary> Gets an object representing a <see cref="HciClusterUpdateSummaryResource"/> along with the instance operations that can be performed on it in the <see cref="HciClusterResource"/>. </summary>

@@ -19,28 +19,28 @@ using Azure.ResourceManager;
 namespace Azure.ResourceManager.Hci
 {
     /// <summary>
-    /// A class representing a collection of <see cref="CapacitySettingResource"/> and their operations.
-    /// Each <see cref="CapacitySettingResource"/> in the collection will belong to the same instance of <see cref="HciClusterResource"/>.
-    /// To get a <see cref="CapacitySettingCollection"/> instance call the GetCapacitySettings method from an instance of <see cref="HciClusterResource"/>.
+    /// A class representing a collection of <see cref="HciClusterCapacitySettingResource"/> and their operations.
+    /// Each <see cref="HciClusterCapacitySettingResource"/> in the collection will belong to the same instance of <see cref="HciClusterResource"/>.
+    /// To get a <see cref="HciClusterCapacitySettingCollection"/> instance call the GetHciClusterCapacitySettings method from an instance of <see cref="HciClusterResource"/>.
     /// </summary>
-    public partial class CapacitySettingCollection : ArmCollection, IEnumerable<CapacitySettingResource>, IAsyncEnumerable<CapacitySettingResource>
+    public partial class HciClusterCapacitySettingCollection : ArmCollection, IEnumerable<HciClusterCapacitySettingResource>, IAsyncEnumerable<HciClusterCapacitySettingResource>
     {
         private readonly ClientDiagnostics _capacitySettingsClientDiagnostics;
         private readonly CapacitySettings _capacitySettingsRestClient;
 
-        /// <summary> Initializes a new instance of CapacitySettingCollection for mocking. </summary>
-        protected CapacitySettingCollection()
+        /// <summary> Initializes a new instance of HciClusterCapacitySettingCollection for mocking. </summary>
+        protected HciClusterCapacitySettingCollection()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="CapacitySettingCollection"/> class. </summary>
+        /// <summary> Initializes a new instance of <see cref="HciClusterCapacitySettingCollection"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
-        internal CapacitySettingCollection(ArmClient client, ResourceIdentifier id) : base(client, id)
+        internal HciClusterCapacitySettingCollection(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            TryGetApiVersion(CapacitySettingResource.ResourceType, out string capacitySettingApiVersion);
-            _capacitySettingsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Hci", CapacitySettingResource.ResourceType.Namespace, Diagnostics);
-            _capacitySettingsRestClient = new CapacitySettings(_capacitySettingsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, capacitySettingApiVersion ?? "2027-01-01");
+            TryGetApiVersion(HciClusterCapacitySettingResource.ResourceType, out string hciClusterCapacitySettingApiVersion);
+            _capacitySettingsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Hci", HciClusterCapacitySettingResource.ResourceType.Namespace, Diagnostics);
+            _capacitySettingsRestClient = new CapacitySettings(_capacitySettingsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, hciClusterCapacitySettingApiVersion ?? "2027-01-01");
             ValidateResourceId(id);
         }
 
@@ -79,12 +79,12 @@ namespace Azure.ResourceManager.Hci
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="capacitySettingsName"/> or <paramref name="data"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="capacitySettingsName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<ArmOperation<CapacitySettingResource>> CreateOrUpdateAsync(WaitUntil waitUntil, string capacitySettingsName, CapacitySettingData data, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<HciClusterCapacitySettingResource>> CreateOrUpdateAsync(WaitUntil waitUntil, string capacitySettingsName, HciClusterCapacitySettingData data, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(capacitySettingsName, nameof(capacitySettingsName));
             Argument.AssertNotNull(data, nameof(data));
 
-            using DiagnosticScope scope = _capacitySettingsClientDiagnostics.CreateScope("CapacitySettingCollection.CreateOrUpdate");
+            using DiagnosticScope scope = _capacitySettingsClientDiagnostics.CreateScope("HciClusterCapacitySettingCollection.CreateOrUpdate");
             scope.Start();
             try
             {
@@ -92,10 +92,10 @@ namespace Azure.ResourceManager.Hci
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _capacitySettingsRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, capacitySettingsName, CapacitySettingData.ToRequestContent(data), context);
+                HttpMessage message = _capacitySettingsRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, capacitySettingsName, HciClusterCapacitySettingData.ToRequestContent(data), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                HciArmOperation<CapacitySettingResource> operation = new HciArmOperation<CapacitySettingResource>(
-                    new CapacitySettingResourceOperationSource(Client),
+                HciArmOperation<HciClusterCapacitySettingResource> operation = new HciArmOperation<HciClusterCapacitySettingResource>(
+                    new HciClusterCapacitySettingResourceOperationSource(Client),
                     _capacitySettingsClientDiagnostics,
                     Pipeline,
                     message.Request,
@@ -139,12 +139,12 @@ namespace Azure.ResourceManager.Hci
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="capacitySettingsName"/> or <paramref name="data"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="capacitySettingsName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual ArmOperation<CapacitySettingResource> CreateOrUpdate(WaitUntil waitUntil, string capacitySettingsName, CapacitySettingData data, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<HciClusterCapacitySettingResource> CreateOrUpdate(WaitUntil waitUntil, string capacitySettingsName, HciClusterCapacitySettingData data, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(capacitySettingsName, nameof(capacitySettingsName));
             Argument.AssertNotNull(data, nameof(data));
 
-            using DiagnosticScope scope = _capacitySettingsClientDiagnostics.CreateScope("CapacitySettingCollection.CreateOrUpdate");
+            using DiagnosticScope scope = _capacitySettingsClientDiagnostics.CreateScope("HciClusterCapacitySettingCollection.CreateOrUpdate");
             scope.Start();
             try
             {
@@ -152,10 +152,10 @@ namespace Azure.ResourceManager.Hci
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _capacitySettingsRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, capacitySettingsName, CapacitySettingData.ToRequestContent(data), context);
+                HttpMessage message = _capacitySettingsRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, capacitySettingsName, HciClusterCapacitySettingData.ToRequestContent(data), context);
                 Response response = Pipeline.ProcessMessage(message, context);
-                HciArmOperation<CapacitySettingResource> operation = new HciArmOperation<CapacitySettingResource>(
-                    new CapacitySettingResourceOperationSource(Client),
+                HciArmOperation<HciClusterCapacitySettingResource> operation = new HciArmOperation<HciClusterCapacitySettingResource>(
+                    new HciClusterCapacitySettingResourceOperationSource(Client),
                     _capacitySettingsClientDiagnostics,
                     Pipeline,
                     message.Request,
@@ -195,11 +195,11 @@ namespace Azure.ResourceManager.Hci
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="capacitySettingsName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="capacitySettingsName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Response<CapacitySettingResource>> GetAsync(string capacitySettingsName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<HciClusterCapacitySettingResource>> GetAsync(string capacitySettingsName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(capacitySettingsName, nameof(capacitySettingsName));
 
-            using DiagnosticScope scope = _capacitySettingsClientDiagnostics.CreateScope("CapacitySettingCollection.Get");
+            using DiagnosticScope scope = _capacitySettingsClientDiagnostics.CreateScope("HciClusterCapacitySettingCollection.Get");
             scope.Start();
             try
             {
@@ -209,12 +209,12 @@ namespace Azure.ResourceManager.Hci
                 };
                 HttpMessage message = _capacitySettingsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, capacitySettingsName, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<CapacitySettingData> response = Response.FromValue(CapacitySettingData.FromResponse(result), result);
+                Response<HciClusterCapacitySettingData> response = Response.FromValue(HciClusterCapacitySettingData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new CapacitySettingResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new HciClusterCapacitySettingResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -244,11 +244,11 @@ namespace Azure.ResourceManager.Hci
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="capacitySettingsName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="capacitySettingsName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Response<CapacitySettingResource> Get(string capacitySettingsName, CancellationToken cancellationToken = default)
+        public virtual Response<HciClusterCapacitySettingResource> Get(string capacitySettingsName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(capacitySettingsName, nameof(capacitySettingsName));
 
-            using DiagnosticScope scope = _capacitySettingsClientDiagnostics.CreateScope("CapacitySettingCollection.Get");
+            using DiagnosticScope scope = _capacitySettingsClientDiagnostics.CreateScope("HciClusterCapacitySettingCollection.Get");
             scope.Start();
             try
             {
@@ -258,12 +258,12 @@ namespace Azure.ResourceManager.Hci
                 };
                 HttpMessage message = _capacitySettingsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, capacitySettingsName, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<CapacitySettingData> response = Response.FromValue(CapacitySettingData.FromResponse(result), result);
+                Response<HciClusterCapacitySettingData> response = Response.FromValue(HciClusterCapacitySettingData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new CapacitySettingResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new HciClusterCapacitySettingResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -291,20 +291,20 @@ namespace Azure.ResourceManager.Hci
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="CapacitySettingResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<CapacitySettingResource> GetAllAsync(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="HciClusterCapacitySettingResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<HciClusterCapacitySettingResource> GetAllAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<CapacitySettingData, CapacitySettingResource>(new CapacitySettingDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<HciClusterCapacitySettingData, HciClusterCapacitySettingResource>(new HciClusterCapacitySettingDataAsyncCollectionResultOfT(
                 _capacitySettingsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
                 Id.Name,
                 context,
-                "CapacitySettingCollection.GetAll"), data => new CapacitySettingResource(Client, data));
+                "HciClusterCapacitySettingCollection.GetAll"), data => new HciClusterCapacitySettingResource(Client, data));
         }
 
         /// <summary>
@@ -326,20 +326,20 @@ namespace Azure.ResourceManager.Hci
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="CapacitySettingResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<CapacitySettingResource> GetAll(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="HciClusterCapacitySettingResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<HciClusterCapacitySettingResource> GetAll(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<CapacitySettingData, CapacitySettingResource>(new CapacitySettingDataCollectionResultOfT(
+            return new PageableWrapper<HciClusterCapacitySettingData, HciClusterCapacitySettingResource>(new HciClusterCapacitySettingDataCollectionResultOfT(
                 _capacitySettingsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
                 Id.Name,
                 context,
-                "CapacitySettingCollection.GetAll"), data => new CapacitySettingResource(Client, data));
+                "HciClusterCapacitySettingCollection.GetAll"), data => new HciClusterCapacitySettingResource(Client, data));
         }
 
         /// <summary>
@@ -367,7 +367,7 @@ namespace Azure.ResourceManager.Hci
         {
             Argument.AssertNotNullOrEmpty(capacitySettingsName, nameof(capacitySettingsName));
 
-            using DiagnosticScope scope = _capacitySettingsClientDiagnostics.CreateScope("CapacitySettingCollection.Exists");
+            using DiagnosticScope scope = _capacitySettingsClientDiagnostics.CreateScope("HciClusterCapacitySettingCollection.Exists");
             scope.Start();
             try
             {
@@ -378,14 +378,14 @@ namespace Azure.ResourceManager.Hci
                 HttpMessage message = _capacitySettingsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, capacitySettingsName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<CapacitySettingData> response = default;
+                Response<HciClusterCapacitySettingData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(CapacitySettingData.FromResponse(result), result);
+                        response = Response.FromValue(HciClusterCapacitySettingData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((CapacitySettingData)null, result);
+                        response = Response.FromValue((HciClusterCapacitySettingData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -424,7 +424,7 @@ namespace Azure.ResourceManager.Hci
         {
             Argument.AssertNotNullOrEmpty(capacitySettingsName, nameof(capacitySettingsName));
 
-            using DiagnosticScope scope = _capacitySettingsClientDiagnostics.CreateScope("CapacitySettingCollection.Exists");
+            using DiagnosticScope scope = _capacitySettingsClientDiagnostics.CreateScope("HciClusterCapacitySettingCollection.Exists");
             scope.Start();
             try
             {
@@ -435,14 +435,14 @@ namespace Azure.ResourceManager.Hci
                 HttpMessage message = _capacitySettingsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, capacitySettingsName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<CapacitySettingData> response = default;
+                Response<HciClusterCapacitySettingData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(CapacitySettingData.FromResponse(result), result);
+                        response = Response.FromValue(HciClusterCapacitySettingData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((CapacitySettingData)null, result);
+                        response = Response.FromValue((HciClusterCapacitySettingData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -477,11 +477,11 @@ namespace Azure.ResourceManager.Hci
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="capacitySettingsName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="capacitySettingsName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<NullableResponse<CapacitySettingResource>> GetIfExistsAsync(string capacitySettingsName, CancellationToken cancellationToken = default)
+        public virtual async Task<NullableResponse<HciClusterCapacitySettingResource>> GetIfExistsAsync(string capacitySettingsName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(capacitySettingsName, nameof(capacitySettingsName));
 
-            using DiagnosticScope scope = _capacitySettingsClientDiagnostics.CreateScope("CapacitySettingCollection.GetIfExists");
+            using DiagnosticScope scope = _capacitySettingsClientDiagnostics.CreateScope("HciClusterCapacitySettingCollection.GetIfExists");
             scope.Start();
             try
             {
@@ -492,23 +492,23 @@ namespace Azure.ResourceManager.Hci
                 HttpMessage message = _capacitySettingsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, capacitySettingsName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<CapacitySettingData> response = default;
+                Response<HciClusterCapacitySettingData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(CapacitySettingData.FromResponse(result), result);
+                        response = Response.FromValue(HciClusterCapacitySettingData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((CapacitySettingData)null, result);
+                        response = Response.FromValue((HciClusterCapacitySettingData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
                 }
                 if (response.Value == null)
                 {
-                    return new NoValueResponse<CapacitySettingResource>(response.GetRawResponse());
+                    return new NoValueResponse<HciClusterCapacitySettingResource>(response.GetRawResponse());
                 }
-                return Response.FromValue(new CapacitySettingResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new HciClusterCapacitySettingResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -538,11 +538,11 @@ namespace Azure.ResourceManager.Hci
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="capacitySettingsName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="capacitySettingsName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual NullableResponse<CapacitySettingResource> GetIfExists(string capacitySettingsName, CancellationToken cancellationToken = default)
+        public virtual NullableResponse<HciClusterCapacitySettingResource> GetIfExists(string capacitySettingsName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(capacitySettingsName, nameof(capacitySettingsName));
 
-            using DiagnosticScope scope = _capacitySettingsClientDiagnostics.CreateScope("CapacitySettingCollection.GetIfExists");
+            using DiagnosticScope scope = _capacitySettingsClientDiagnostics.CreateScope("HciClusterCapacitySettingCollection.GetIfExists");
             scope.Start();
             try
             {
@@ -553,23 +553,23 @@ namespace Azure.ResourceManager.Hci
                 HttpMessage message = _capacitySettingsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, capacitySettingsName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<CapacitySettingData> response = default;
+                Response<HciClusterCapacitySettingData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(CapacitySettingData.FromResponse(result), result);
+                        response = Response.FromValue(HciClusterCapacitySettingData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((CapacitySettingData)null, result);
+                        response = Response.FromValue((HciClusterCapacitySettingData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
                 }
                 if (response.Value == null)
                 {
-                    return new NoValueResponse<CapacitySettingResource>(response.GetRawResponse());
+                    return new NoValueResponse<HciClusterCapacitySettingResource>(response.GetRawResponse());
                 }
-                return Response.FromValue(new CapacitySettingResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new HciClusterCapacitySettingResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -578,7 +578,7 @@ namespace Azure.ResourceManager.Hci
             }
         }
 
-        IEnumerator<CapacitySettingResource> IEnumerable<CapacitySettingResource>.GetEnumerator()
+        IEnumerator<HciClusterCapacitySettingResource> IEnumerable<HciClusterCapacitySettingResource>.GetEnumerator()
         {
             return GetAll().GetEnumerator();
         }
@@ -589,7 +589,7 @@ namespace Azure.ResourceManager.Hci
         }
 
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        IAsyncEnumerator<CapacitySettingResource> IAsyncEnumerable<CapacitySettingResource>.GetAsyncEnumerator(CancellationToken cancellationToken)
+        IAsyncEnumerator<HciClusterCapacitySettingResource> IAsyncEnumerable<HciClusterCapacitySettingResource>.GetAsyncEnumerator(CancellationToken cancellationToken)
         {
             return GetAllAsync(cancellationToken: cancellationToken).GetAsyncEnumerator(cancellationToken);
         }

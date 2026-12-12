@@ -27,7 +27,7 @@ namespace Azure.ResourceManager.Hci.Models
         /// <param name="igvmStatus"> Indicates whether Independent Guest Virtual Machine (IGVM) support is available on the device. This will be 'Enabled' if the device supports CVMs, 'Disabled' if not, and 'Unknown' if the status cannot be determined. </param>
         /// <param name="statusDetails"> Provides detailed status entries for IGVM-related components, including deployment status, compatibility checks, and error diagnostics. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ConfidentialVmProfile(IgvmStatus? igvmStatus, IList<IgvmStatusDetail> statusDetails, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ConfidentialVmProfile(IgvmStatus? igvmStatus, IReadOnlyList<IgvmStatusDetail> statusDetails, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             IgvmStatus = igvmStatus;
             StatusDetails = statusDetails;
@@ -37,9 +37,5 @@ namespace Azure.ResourceManager.Hci.Models
         /// <summary> Indicates whether Independent Guest Virtual Machine (IGVM) support is available on the device. This will be 'Enabled' if the device supports CVMs, 'Disabled' if not, and 'Unknown' if the status cannot be determined. </summary>
         [WirePath("igvmStatus")]
         public IgvmStatus? IgvmStatus { get; }
-
-        /// <summary> Provides detailed status entries for IGVM-related components, including deployment status, compatibility checks, and error diagnostics. </summary>
-        [WirePath("statusDetails")]
-        public IList<IgvmStatusDetail> StatusDetails { get; }
     }
 }

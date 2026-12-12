@@ -185,7 +185,7 @@ namespace Azure.ResourceManager.Hci.Models
             EdgeMachineNetworkProfile networkProfile = default;
             HciDeploymentOSProfile osProfile = default;
             HciDeploymentHardwareProfile hardwareProfile = default;
-            StorageProfile storageProfile = default;
+            EdgeMachineStorageProfile storageProfile = default;
             SbeDeploymentPackageInfo sbeDeploymentPackageInfo = default;
             ExtensionProfile extensionProfile = default;
             ConfidentialVmProfile confidentialVmProfile = default;
@@ -237,7 +237,7 @@ namespace Azure.ResourceManager.Hci.Models
                     {
                         continue;
                     }
-                    storageProfile = StorageProfile.DeserializeStorageProfile(prop.Value, options);
+                    storageProfile = EdgeMachineStorageProfile.DeserializeEdgeMachineStorageProfile(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("sbeDeploymentPackageInfo"u8))

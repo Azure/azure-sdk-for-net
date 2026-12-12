@@ -37,14 +37,14 @@ namespace Azure.ResourceManager.Hci.Models
         /// availability already adjusted by the applied policy. Read-only.
         /// </param>
         /// <param name="provisioningState"> Provisioning state of the Capacity Settings resource. </param>
-        /// <param name="lastUpdated"> Last time the top-level Capacity Settings projection was refreshed by the service. </param>
+        /// <param name="lastUpdatedOn"> Last time the top-level Capacity Settings projection was refreshed by the service. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CapacitySettingProperties(AppliedCapacityPolicy appliedPolicy, ReportedCapacitySnapshot reportedCapacity, HciProvisioningState? provisioningState, DateTimeOffset? lastUpdated, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CapacitySettingProperties(AppliedCapacityPolicy appliedPolicy, ReportedCapacitySnapshot reportedCapacity, HciProvisioningState? provisioningState, DateTimeOffset? lastUpdatedOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             AppliedPolicy = appliedPolicy;
             ReportedCapacity = reportedCapacity;
             ProvisioningState = provisioningState;
-            LastUpdated = lastUpdated;
+            LastUpdatedOn = lastUpdatedOn;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -68,6 +68,6 @@ namespace Azure.ResourceManager.Hci.Models
 
         /// <summary> Last time the top-level Capacity Settings projection was refreshed by the service. </summary>
         [WirePath("lastUpdated")]
-        public DateTimeOffset? LastUpdated { get; }
+        public DateTimeOffset? LastUpdatedOn { get; }
     }
 }

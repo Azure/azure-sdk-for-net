@@ -20,13 +20,13 @@ namespace Azure.ResourceManager.Hci.Models
         /// <summary> Initializes a new instance of <see cref="GpuPartitionDetails"/>. </summary>
         internal GpuPartitionDetails()
         {
-            ValidPartitionCount = new ChangeTrackingList<string>();
-            Partitions = new ChangeTrackingList<PartitionDetails>();
+            ValidPartitionCounts = new ChangeTrackingList<int>();
+            Partitions = new ChangeTrackingList<GpuPartition>();
         }
 
         /// <summary> Initializes a new instance of <see cref="GpuPartitionDetails"/>. </summary>
         /// <param name="partitionableGpuName"> The name used by Hyper-V commandlets for GPU partitioning. </param>
-        /// <param name="partitionSizeMb"> Reported partition size in MB (default: 0 for DDA) For e.g. 2, 4, etc. </param>
+        /// <param name="partitionSizeInMB"> Reported partition size in MB (default: 0 for DDA) For e.g. 2, 4, etc. </param>
         /// <param name="totalPartitions"> This is the count of total partitions. </param>
         /// <param name="availablePartitions"> The number of available partitions. </param>
         /// <param name="assignedPartitions"> This is the count of assigned partitions. </param>
@@ -34,13 +34,13 @@ namespace Azure.ResourceManager.Hci.Models
         /// <param name="availableDecode"> It is the available processing power to decode video. </param>
         /// <param name="availableVram"> It is a high-speed memory which drivers allow the GPU to borrow from system memory. </param>
         /// <param name="totalVram"> VRAM (Video Random-Access Memory) is the total RAM that is plugged into your GPU and acts as temporary storage for data related to graphics rendering. </param>
-        /// <param name="validPartitionCount"> IA set of valid partition counts that's predefined to configure. </param>
+        /// <param name="validPartitionCounts"> IA set of valid partition counts that's predefined to configure. </param>
         /// <param name="partitions"> partition details to which GPU is assigned. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal GpuPartitionDetails(string partitionableGpuName, string partitionSizeMb, int? totalPartitions, int? availablePartitions, int? assignedPartitions, string availableEncode, string availableDecode, string availableVram, string totalVram, IReadOnlyList<string> validPartitionCount, IReadOnlyList<PartitionDetails> partitions, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal GpuPartitionDetails(string partitionableGpuName, int? partitionSizeInMB, int? totalPartitions, int? availablePartitions, int? assignedPartitions, string availableEncode, string availableDecode, string availableVram, string totalVram, IReadOnlyList<int> validPartitionCounts, IReadOnlyList<GpuPartition> partitions, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             PartitionableGpuName = partitionableGpuName;
-            PartitionSizeMb = partitionSizeMb;
+            PartitionSizeInMB = partitionSizeInMB;
             TotalPartitions = totalPartitions;
             AvailablePartitions = availablePartitions;
             AssignedPartitions = assignedPartitions;
@@ -48,7 +48,7 @@ namespace Azure.ResourceManager.Hci.Models
             AvailableDecode = availableDecode;
             AvailableVram = availableVram;
             TotalVram = totalVram;
-            ValidPartitionCount = validPartitionCount;
+            ValidPartitionCounts = validPartitionCounts;
             Partitions = partitions;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.Hci.Models
 
         /// <summary> Reported partition size in MB (default: 0 for DDA) For e.g. 2, 4, etc. </summary>
         [WirePath("partitionSizeMb")]
-        public string PartitionSizeMb { get; }
+        public int? PartitionSizeInMB { get; }
 
         /// <summary> This is the count of total partitions. </summary>
         [WirePath("totalPartitions")]
@@ -91,10 +91,10 @@ namespace Azure.ResourceManager.Hci.Models
 
         /// <summary> IA set of valid partition counts that's predefined to configure. </summary>
         [WirePath("validPartitionCount")]
-        public IReadOnlyList<string> ValidPartitionCount { get; }
+        public IReadOnlyList<int> ValidPartitionCounts { get; }
 
         /// <summary> partition details to which GPU is assigned. </summary>
         [WirePath("partitions")]
-        public IReadOnlyList<PartitionDetails> Partitions { get; }
+        public IReadOnlyList<GpuPartition> Partitions { get; }
     }
 }

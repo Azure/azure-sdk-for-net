@@ -4,11 +4,9 @@
 
 ### Features Added
 
-### Breaking Changes
-
-### Bugs Fixed
-
-### Other Changes
+- Upgraded API version to `2027-01-01` (stable).
+- Added support for cluster capacity settings (`HciClusterCapacitySettingResource`), edge machine GPUs (`EdgeMachineGpuResource`), and edge machine GPU jobs (`EdgeMachineGpuJobResource`).
+- Added support for Confidential VM (CVM) configuration and status reporting, GPU partitioning jobs, local availability zone configuration jobs, and managed identity witness settings.
 
 ## 1.4.0 (2026-10-22)
 

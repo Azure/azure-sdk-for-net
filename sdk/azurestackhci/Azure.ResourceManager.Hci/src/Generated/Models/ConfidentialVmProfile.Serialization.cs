@@ -132,7 +132,7 @@ namespace Azure.ResourceManager.Hci.Models
                 return null;
             }
             IgvmStatus? igvmStatus = default;
-            IList<IgvmStatusDetail> statusDetails = default;
+            IReadOnlyList<IgvmStatusDetail> statusDetails = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {

@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.Hci.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="ReportedCapacitySnapshot"/>. </summary>
-        /// <param name="lastUpdated"> Last time the aggregate snapshot was updated. </param>
+        /// <param name="lastUpdatedOn"> Last time the aggregate snapshot was updated. </param>
         /// <param name="storage">
         /// Storage capacity aggregated from eligible user Cluster Volume resources.
         /// Infrastructure volumes are excluded.
@@ -49,9 +49,9 @@ namespace Azure.ResourceManager.Hci.Models
         /// workload inventory across the cluster.
         /// </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ReportedCapacitySnapshot(DateTimeOffset? lastUpdated, CapacityStorageSnapshot storage, CapacityCpuSnapshot cpu, CapacityMemorySnapshot memory, CapacityGpuSnapshot gpu, CapacityNetworkingSnapshot networking, IReadOnlyList<CapacityMachineSnapshot> machines, IReadOnlyList<CapacityWorkloadConsumption> workloads, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ReportedCapacitySnapshot(DateTimeOffset? lastUpdatedOn, CapacityStorageSnapshot storage, CapacityCpuSnapshot cpu, CapacityMemorySnapshot memory, CapacityGpuSnapshot gpu, CapacityNetworkingSnapshot networking, IReadOnlyList<CapacityMachineSnapshot> machines, IReadOnlyList<CapacityWorkloadConsumption> workloads, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            LastUpdated = lastUpdated;
+            LastUpdatedOn = lastUpdatedOn;
             Storage = storage;
             Cpu = cpu;
             Memory = memory;
@@ -64,7 +64,7 @@ namespace Azure.ResourceManager.Hci.Models
 
         /// <summary> Last time the aggregate snapshot was updated. </summary>
         [WirePath("lastUpdated")]
-        public DateTimeOffset? LastUpdated { get; }
+        public DateTimeOffset? LastUpdatedOn { get; }
 
         /// <summary>
         /// Storage capacity aggregated from eligible user Cluster Volume resources.

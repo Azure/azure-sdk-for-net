@@ -149,56 +149,6 @@ namespace Azure.ResourceManager.Hci
         public static Azure.ResourceManager.Hci.AzureResourceManagerHciContext Default { get { throw null; } }
         protected override bool TryGetTypeBuilderCore(System.Type type, out System.ClientModel.Primitives.ModelReaderWriterTypeBuilder builder) { throw null; }
     }
-    public partial class CapacitySettingCollection : Azure.ResourceManager.ArmCollection, System.Collections.Generic.IAsyncEnumerable<Azure.ResourceManager.Hci.CapacitySettingResource>, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.CapacitySettingResource>, System.Collections.IEnumerable
-    {
-        protected CapacitySettingCollection() { }
-        public virtual Azure.ResourceManager.ArmOperation<Azure.ResourceManager.Hci.CapacitySettingResource> CreateOrUpdate(Azure.WaitUntil waitUntil, string capacitySettingsName, Azure.ResourceManager.Hci.CapacitySettingData data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation<Azure.ResourceManager.Hci.CapacitySettingResource>> CreateOrUpdateAsync(Azure.WaitUntil waitUntil, string capacitySettingsName, Azure.ResourceManager.Hci.CapacitySettingData data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Response<bool> Exists(string capacitySettingsName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<bool>> ExistsAsync(string capacitySettingsName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Response<Azure.ResourceManager.Hci.CapacitySettingResource> Get(string capacitySettingsName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Pageable<Azure.ResourceManager.Hci.CapacitySettingResource> GetAll(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.AsyncPageable<Azure.ResourceManager.Hci.CapacitySettingResource> GetAllAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.Hci.CapacitySettingResource>> GetAsync(string capacitySettingsName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.NullableResponse<Azure.ResourceManager.Hci.CapacitySettingResource> GetIfExists(string capacitySettingsName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.NullableResponse<Azure.ResourceManager.Hci.CapacitySettingResource>> GetIfExistsAsync(string capacitySettingsName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        System.Collections.Generic.IAsyncEnumerator<Azure.ResourceManager.Hci.CapacitySettingResource> System.Collections.Generic.IAsyncEnumerable<Azure.ResourceManager.Hci.CapacitySettingResource>.GetAsyncEnumerator(System.Threading.CancellationToken cancellationToken) { throw null; }
-        System.Collections.Generic.IEnumerator<Azure.ResourceManager.Hci.CapacitySettingResource> System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.CapacitySettingResource>.GetEnumerator() { throw null; }
-        System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() { throw null; }
-    }
-    public partial class CapacitySettingData : Azure.ResourceManager.Models.ResourceData, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.CapacitySettingData>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.CapacitySettingData>
-    {
-        public CapacitySettingData() { }
-        public Azure.ResourceManager.Hci.Models.CapacitySettingProperties Properties { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Models.ResourceData JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Models.ResourceData PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Hci.CapacitySettingData System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.CapacitySettingData>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.CapacitySettingData>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Hci.CapacitySettingData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.CapacitySettingData>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.CapacitySettingData>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.CapacitySettingData>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
-    public partial class CapacitySettingResource : Azure.ResourceManager.ArmResource, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.CapacitySettingData>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.CapacitySettingData>
-    {
-        public static readonly Azure.Core.ResourceType ResourceType;
-        protected CapacitySettingResource() { }
-        public virtual Azure.ResourceManager.Hci.CapacitySettingData Data { get { throw null; } }
-        public virtual bool HasData { get { throw null; } }
-        public static Azure.Core.ResourceIdentifier CreateResourceIdentifier(string subscriptionId, string resourceGroupName, string clusterName, string capacitySettingsName) { throw null; }
-        public virtual Azure.ResourceManager.ArmOperation Delete(Azure.WaitUntil waitUntil, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation> DeleteAsync(Azure.WaitUntil waitUntil, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Response<Azure.ResourceManager.Hci.CapacitySettingResource> Get(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.Hci.CapacitySettingResource>> GetAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        Azure.ResourceManager.Hci.CapacitySettingData System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.CapacitySettingData>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.CapacitySettingData>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Hci.CapacitySettingData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.CapacitySettingData>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.CapacitySettingData>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.CapacitySettingData>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        public virtual Azure.Response<Azure.ResourceManager.Hci.CapacitySettingResource> Update(Azure.ResourceManager.Hci.Models.CapacitySettingPatch patch, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.Hci.CapacitySettingResource>> UpdateAsync(Azure.ResourceManager.Hci.Models.CapacitySettingPatch patch, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-    }
     public partial class ClusterJobCollection : Azure.ResourceManager.ArmCollection, System.Collections.Generic.IAsyncEnumerable<Azure.ResourceManager.Hci.ClusterJobResource>, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.ClusterJobResource>, System.Collections.IEnumerable
     {
         protected ClusterJobCollection() { }
@@ -938,6 +888,56 @@ namespace Azure.ResourceManager.Hci
         public virtual Azure.ResourceManager.ArmOperation<Azure.ResourceManager.Hci.EdgeMachineVolumeResource> Update(Azure.WaitUntil waitUntil, Azure.ResourceManager.Hci.EdgeMachineVolumeData data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation<Azure.ResourceManager.Hci.EdgeMachineVolumeResource>> UpdateAsync(Azure.WaitUntil waitUntil, Azure.ResourceManager.Hci.EdgeMachineVolumeData data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
     }
+    public partial class HciClusterCapacitySettingCollection : Azure.ResourceManager.ArmCollection, System.Collections.Generic.IAsyncEnumerable<Azure.ResourceManager.Hci.HciClusterCapacitySettingResource>, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.HciClusterCapacitySettingResource>, System.Collections.IEnumerable
+    {
+        protected HciClusterCapacitySettingCollection() { }
+        public virtual Azure.ResourceManager.ArmOperation<Azure.ResourceManager.Hci.HciClusterCapacitySettingResource> CreateOrUpdate(Azure.WaitUntil waitUntil, string capacitySettingsName, Azure.ResourceManager.Hci.HciClusterCapacitySettingData data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation<Azure.ResourceManager.Hci.HciClusterCapacitySettingResource>> CreateOrUpdateAsync(Azure.WaitUntil waitUntil, string capacitySettingsName, Azure.ResourceManager.Hci.HciClusterCapacitySettingData data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Response<bool> Exists(string capacitySettingsName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<bool>> ExistsAsync(string capacitySettingsName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.Hci.HciClusterCapacitySettingResource> Get(string capacitySettingsName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Pageable<Azure.ResourceManager.Hci.HciClusterCapacitySettingResource> GetAll(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.AsyncPageable<Azure.ResourceManager.Hci.HciClusterCapacitySettingResource> GetAllAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.Hci.HciClusterCapacitySettingResource>> GetAsync(string capacitySettingsName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.NullableResponse<Azure.ResourceManager.Hci.HciClusterCapacitySettingResource> GetIfExists(string capacitySettingsName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.NullableResponse<Azure.ResourceManager.Hci.HciClusterCapacitySettingResource>> GetIfExistsAsync(string capacitySettingsName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        System.Collections.Generic.IAsyncEnumerator<Azure.ResourceManager.Hci.HciClusterCapacitySettingResource> System.Collections.Generic.IAsyncEnumerable<Azure.ResourceManager.Hci.HciClusterCapacitySettingResource>.GetAsyncEnumerator(System.Threading.CancellationToken cancellationToken) { throw null; }
+        System.Collections.Generic.IEnumerator<Azure.ResourceManager.Hci.HciClusterCapacitySettingResource> System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.HciClusterCapacitySettingResource>.GetEnumerator() { throw null; }
+        System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() { throw null; }
+    }
+    public partial class HciClusterCapacitySettingData : Azure.ResourceManager.Models.ResourceData, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.HciClusterCapacitySettingData>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.HciClusterCapacitySettingData>
+    {
+        public HciClusterCapacitySettingData() { }
+        public Azure.ResourceManager.Hci.Models.CapacitySettingProperties Properties { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.Models.ResourceData JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.Models.ResourceData PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.Hci.HciClusterCapacitySettingData System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.HciClusterCapacitySettingData>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.HciClusterCapacitySettingData>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.Hci.HciClusterCapacitySettingData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.HciClusterCapacitySettingData>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.HciClusterCapacitySettingData>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.HciClusterCapacitySettingData>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class HciClusterCapacitySettingResource : Azure.ResourceManager.ArmResource, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.HciClusterCapacitySettingData>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.HciClusterCapacitySettingData>
+    {
+        public static readonly Azure.Core.ResourceType ResourceType;
+        protected HciClusterCapacitySettingResource() { }
+        public virtual Azure.ResourceManager.Hci.HciClusterCapacitySettingData Data { get { throw null; } }
+        public virtual bool HasData { get { throw null; } }
+        public static Azure.Core.ResourceIdentifier CreateResourceIdentifier(string subscriptionId, string resourceGroupName, string clusterName, string capacitySettingsName) { throw null; }
+        public virtual Azure.ResourceManager.ArmOperation Delete(Azure.WaitUntil waitUntil, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.ResourceManager.ArmOperation> DeleteAsync(Azure.WaitUntil waitUntil, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.Hci.HciClusterCapacitySettingResource> Get(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.Hci.HciClusterCapacitySettingResource>> GetAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        Azure.ResourceManager.Hci.HciClusterCapacitySettingData System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.HciClusterCapacitySettingData>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.HciClusterCapacitySettingData>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.Hci.HciClusterCapacitySettingData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.HciClusterCapacitySettingData>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.HciClusterCapacitySettingData>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.HciClusterCapacitySettingData>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.Hci.HciClusterCapacitySettingResource> Update(Azure.ResourceManager.Hci.Models.HciClusterCapacitySettingPatch patch, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.Hci.HciClusterCapacitySettingResource>> UpdateAsync(Azure.ResourceManager.Hci.Models.HciClusterCapacitySettingPatch patch, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+    }
     public partial class HciClusterCollection : Azure.ResourceManager.ArmCollection, System.Collections.Generic.IAsyncEnumerable<Azure.ResourceManager.Hci.HciClusterResource>, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.HciClusterResource>, System.Collections.IEnumerable
     {
         protected HciClusterCollection() { }
@@ -1187,12 +1187,12 @@ namespace Azure.ResourceManager.Hci
         public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.Hci.HciClusterResource>> GetAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.Pageable<Azure.ResourceManager.Hci.HciClusterOfferResource> GetByCluster(string expand = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.AsyncPageable<Azure.ResourceManager.Hci.HciClusterOfferResource> GetByClusterAsync(string expand = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.Response<Azure.ResourceManager.Hci.CapacitySettingResource> GetCapacitySetting(string capacitySettingsName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.Hci.CapacitySettingResource>> GetCapacitySettingAsync(string capacitySettingsName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
-        public virtual Azure.ResourceManager.Hci.CapacitySettingCollection GetCapacitySettings() { throw null; }
         public virtual Azure.Response<Azure.ResourceManager.Hci.ClusterJobResource> GetClusterJob(string jobsName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.Hci.ClusterJobResource>> GetClusterJobAsync(string jobsName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.ResourceManager.Hci.ClusterJobCollection GetClusterJobs() { throw null; }
+        public virtual Azure.Response<Azure.ResourceManager.Hci.HciClusterCapacitySettingResource> GetHciClusterCapacitySetting(string capacitySettingsName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.Hci.HciClusterCapacitySettingResource>> GetHciClusterCapacitySettingAsync(string capacitySettingsName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public virtual Azure.ResourceManager.Hci.HciClusterCapacitySettingCollection GetHciClusterCapacitySettings() { throw null; }
         public virtual Azure.Response<Azure.ResourceManager.Hci.HciClusterDeploymentSettingResource> GetHciClusterDeploymentSetting(string deploymentSettingsName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.Hci.HciClusterDeploymentSettingResource>> GetHciClusterDeploymentSettingAsync(string deploymentSettingsName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual Azure.ResourceManager.Hci.HciClusterDeploymentSettingCollection GetHciClusterDeploymentSettings() { throw null; }
@@ -1554,7 +1554,6 @@ namespace Azure.ResourceManager.Hci
     {
         public static Azure.ResourceManager.Hci.ArcExtensionResource GetArcExtensionResource(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id) { throw null; }
         public static Azure.ResourceManager.Hci.ArcSettingResource GetArcSettingResource(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id) { throw null; }
-        public static Azure.ResourceManager.Hci.CapacitySettingResource GetCapacitySettingResource(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id) { throw null; }
         public static Azure.ResourceManager.Hci.ClusterJobResource GetClusterJobResource(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id) { throw null; }
         public static Azure.Response<Azure.ResourceManager.Hci.EdgeDeviceJobResource> GetEdgeDeviceJob(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier scope, string jobsName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public static System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.Hci.EdgeDeviceJobResource>> GetEdgeDeviceJobAsync(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier scope, string jobsName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
@@ -1579,6 +1578,7 @@ namespace Azure.ResourceManager.Hci
         public static Azure.ResourceManager.Hci.EdgeMachineVolumeResource GetEdgeMachineVolumeResource(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id) { throw null; }
         public static Azure.Response<Azure.ResourceManager.Hci.HciClusterResource> GetHciCluster(this Azure.ResourceManager.Resources.ResourceGroupResource resourceGroupResource, string clusterName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public static System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.Hci.HciClusterResource>> GetHciClusterAsync(this Azure.ResourceManager.Resources.ResourceGroupResource resourceGroupResource, string clusterName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
+        public static Azure.ResourceManager.Hci.HciClusterCapacitySettingResource GetHciClusterCapacitySettingResource(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id) { throw null; }
         public static Azure.ResourceManager.Hci.HciClusterDeploymentSettingResource GetHciClusterDeploymentSettingResource(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id) { throw null; }
         public static Azure.ResourceManager.Hci.HciClusterOfferResource GetHciClusterOfferResource(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id) { throw null; }
         public static Azure.ResourceManager.Hci.HciClusterPublisherResource GetHciClusterPublisherResource(this Azure.ResourceManager.ArmClient client, Azure.Core.ResourceIdentifier id) { throw null; }
@@ -1919,7 +1919,6 @@ namespace Azure.ResourceManager.Hci.Mocking
         protected MockableHciArmClient() { }
         public virtual Azure.ResourceManager.Hci.ArcExtensionResource GetArcExtensionResource(Azure.Core.ResourceIdentifier id) { throw null; }
         public virtual Azure.ResourceManager.Hci.ArcSettingResource GetArcSettingResource(Azure.Core.ResourceIdentifier id) { throw null; }
-        public virtual Azure.ResourceManager.Hci.CapacitySettingResource GetCapacitySettingResource(Azure.Core.ResourceIdentifier id) { throw null; }
         public virtual Azure.ResourceManager.Hci.ClusterJobResource GetClusterJobResource(Azure.Core.ResourceIdentifier id) { throw null; }
         public virtual Azure.Response<Azure.ResourceManager.Hci.EdgeDeviceJobResource> GetEdgeDeviceJob(Azure.Core.ResourceIdentifier scope, string jobsName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
         public virtual System.Threading.Tasks.Task<Azure.Response<Azure.ResourceManager.Hci.EdgeDeviceJobResource>> GetEdgeDeviceJobAsync(Azure.Core.ResourceIdentifier scope, string jobsName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) { throw null; }
@@ -1937,6 +1936,7 @@ namespace Azure.ResourceManager.Hci.Mocking
         public virtual Azure.ResourceManager.Hci.EdgeMachineResource GetEdgeMachineResource(Azure.Core.ResourceIdentifier id) { throw null; }
         public virtual Azure.ResourceManager.Hci.EdgeMachineSecuritySettingsResource GetEdgeMachineSecuritySettingsResource(Azure.Core.ResourceIdentifier id) { throw null; }
         public virtual Azure.ResourceManager.Hci.EdgeMachineVolumeResource GetEdgeMachineVolumeResource(Azure.Core.ResourceIdentifier id) { throw null; }
+        public virtual Azure.ResourceManager.Hci.HciClusterCapacitySettingResource GetHciClusterCapacitySettingResource(Azure.Core.ResourceIdentifier id) { throw null; }
         public virtual Azure.ResourceManager.Hci.HciClusterDeploymentSettingResource GetHciClusterDeploymentSettingResource(Azure.Core.ResourceIdentifier id) { throw null; }
         public virtual Azure.ResourceManager.Hci.HciClusterOfferResource GetHciClusterOfferResource(Azure.Core.ResourceIdentifier id) { throw null; }
         public virtual Azure.ResourceManager.Hci.HciClusterPublisherResource GetHciClusterPublisherResource(Azure.Core.ResourceIdentifier id) { throw null; }
@@ -2312,17 +2312,15 @@ namespace Azure.ResourceManager.Hci.Models
         public static Azure.ResourceManager.Hci.ArcSettingData ArcSettingData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.Hci.Models.HciProvisioningState? provisioningState = default(Azure.ResourceManager.Hci.Models.HciProvisioningState?), string arcInstanceResourceGroup = null, System.Guid? arcApplicationClientId = default(System.Guid?), System.Guid? arcApplicationTenantId = default(System.Guid?), System.Guid? arcServicePrincipalObjectId = default(System.Guid?), System.Guid? arcApplicationObjectId = default(System.Guid?), Azure.ResourceManager.Hci.Models.ArcSettingAggregateState? aggregateState = default(Azure.ResourceManager.Hci.Models.ArcSettingAggregateState?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.Models.PerNodeArcState> perNodeDetails = null, System.BinaryData connectivityProperties = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.Models.ArcDefaultExtensionDetails> defaultExtensions = null) { throw null; }
         public static Azure.ResourceManager.Hci.Models.ArcSettingPatch ArcSettingPatch(System.Collections.Generic.IDictionary<string, string> tags = null, System.BinaryData connectivityProperties = null) { throw null; }
         public static Azure.ResourceManager.Hci.Models.AssemblyInfoPayload AssemblyInfoPayload(string identifier = null, string hash = null, string fileName = null, string uri = null) { throw null; }
-        public static Azure.ResourceManager.Hci.Models.CapacityCpuSnapshot CapacityCpuSnapshot(int? physicalCoreCount = default(int?), int? logicalCoreCount = default(int?), int? processorCount = default(int?), int? socketCount = default(int?), float? cpuOvercommitRatio = default(float?), int? totalEffectiveVirtualCpuCapacity = default(int?), int? workloadAllocatedVirtualCpu = default(int?), int? policyReservedVirtualCpu = default(int?), long? systemReservedVirtualCpu = default(long?), int? aggregateAvailableVirtualCpu = default(int?), System.DateTimeOffset? lastUpdated = default(System.DateTimeOffset?)) { throw null; }
-        public static Azure.ResourceManager.Hci.Models.CapacityGpuGroup CapacityGpuGroup(string type = null, string mode = null, string partitionSizeInMB = null, string totalAssignableGpuCount = null, string reservedAssignableGpuCount = null, string consumedAssignableGpuCount = null, string totalPartitionableGpuCount = null, string reservedPartitionableGpuCount = null, string consumedPartitionableGpuCount = null) { throw null; }
-        public static Azure.ResourceManager.Hci.Models.CapacityGpuSnapshot CapacityGpuSnapshot(int? totalGpuCount = default(int?), int? assignableGpuCount = default(int?), int? consumedGpuCount = default(int?), int? totalPartitionCount = default(int?), int? consumedPartitionCount = default(int?), int? effectiveAvailablePartitionCount = default(int?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.Models.CapacityGpuGroup> groups = null, System.DateTimeOffset? lastUpdated = default(System.DateTimeOffset?)) { throw null; }
+        public static Azure.ResourceManager.Hci.Models.CapacityCpuSnapshot CapacityCpuSnapshot(int? physicalCoreCount = default(int?), int? logicalCoreCount = default(int?), int? processorCount = default(int?), int? socketCount = default(int?), float? cpuOvercommitRatio = default(float?), int? totalEffectiveVirtualCpuCapacity = default(int?), int? workloadAllocatedVirtualCpu = default(int?), int? policyReservedVirtualCpu = default(int?), long? systemReservedVirtualCpu = default(long?), int? aggregateAvailableVirtualCpu = default(int?), System.DateTimeOffset? lastUpdatedOn = default(System.DateTimeOffset?)) { throw null; }
+        public static Azure.ResourceManager.Hci.Models.CapacityGpuGroup CapacityGpuGroup(string type = null, Azure.ResourceManager.Hci.Models.GpuMode? mode = default(Azure.ResourceManager.Hci.Models.GpuMode?), int? partitionSizeInMB = default(int?), int? totalAssignableGpuCount = default(int?), int? reservedAssignableGpuCount = default(int?), int? consumedAssignableGpuCount = default(int?), int? totalPartitionableGpuCount = default(int?), int? reservedPartitionableGpuCount = default(int?), int? consumedPartitionableGpuCount = default(int?)) { throw null; }
+        public static Azure.ResourceManager.Hci.Models.CapacityGpuSnapshot CapacityGpuSnapshot(int? totalGpuCount = default(int?), int? assignableGpuCount = default(int?), int? consumedGpuCount = default(int?), int? totalPartitionCount = default(int?), int? consumedPartitionCount = default(int?), int? effectiveAvailablePartitionCount = default(int?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.Models.CapacityGpuGroup> groups = null, System.DateTimeOffset? lastUpdatedOn = default(System.DateTimeOffset?)) { throw null; }
         public static Azure.ResourceManager.Hci.Models.CapacityMachineSnapshot CapacityMachineSnapshot(string machineName = null, Azure.Core.ResourceIdentifier edgeMachineResourceId = null, Azure.Core.ResourceIdentifier arcMachineResourceId = null, Azure.ResourceManager.Hci.Models.CapacityMachineState? machineState = default(Azure.ResourceManager.Hci.Models.CapacityMachineState?), Azure.ResourceManager.Hci.Models.CapacityMachineConnectivityStatus? connectivityStatus = default(Azure.ResourceManager.Hci.Models.CapacityMachineConnectivityStatus?), Azure.ResourceManager.Hci.Models.MachineCpuCapacity cpu = null, Azure.ResourceManager.Hci.Models.MachineMemoryCapacity memory = null, Azure.ResourceManager.Hci.Models.MachineGpuCapacity gpu = null) { throw null; }
-        public static Azure.ResourceManager.Hci.Models.CapacityMemorySnapshot CapacityMemorySnapshot(long? totalBytes = default(long?), long? workloadAllocatedBytes = default(long?), long? policyReservedBytes = default(long?), long? systemReservedBytes = default(long?), long? aggregateAvailableBytes = default(long?), System.DateTimeOffset? lastUpdated = default(System.DateTimeOffset?)) { throw null; }
-        public static Azure.ResourceManager.Hci.Models.CapacityNetworkingSnapshot CapacityNetworkingSnapshot(int? totalLogicalNetworkCount = default(int?), int? availableLogicalNetworkCount = default(int?), int? staticLogicalNetworkCount = default(int?), int? dhcpLogicalNetworkCount = default(int?), int? totalStaticIPAddressCount = default(int?), int? allocatedStaticIPAddressCount = default(int?), int? effectiveAvailableStaticIPAddressCount = default(int?), System.DateTimeOffset? lastUpdated = default(System.DateTimeOffset?)) { throw null; }
-        public static Azure.ResourceManager.Hci.CapacitySettingData CapacitySettingData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.Hci.Models.CapacitySettingProperties properties = null) { throw null; }
-        public static Azure.ResourceManager.Hci.Models.CapacitySettingPatch CapacitySettingPatch(Azure.ResourceManager.Hci.Models.AppliedCapacityPolicy capacitySettingPatchAppliedPolicy = null) { throw null; }
-        public static Azure.ResourceManager.Hci.Models.CapacitySettingProperties CapacitySettingProperties(Azure.ResourceManager.Hci.Models.AppliedCapacityPolicy appliedPolicy = null, Azure.ResourceManager.Hci.Models.ReportedCapacitySnapshot reportedCapacity = null, Azure.ResourceManager.Hci.Models.HciProvisioningState? provisioningState = default(Azure.ResourceManager.Hci.Models.HciProvisioningState?), System.DateTimeOffset? lastUpdated = default(System.DateTimeOffset?)) { throw null; }
-        public static Azure.ResourceManager.Hci.Models.CapacityStorageSnapshot CapacityStorageSnapshot(long? totalBytes = default(long?), long? consumedBytes = default(long?), long? effectiveAvailableBytes = default(long?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.Models.CapacityVolumeSnapshot> volumes = null, System.DateTimeOffset? lastUpdated = default(System.DateTimeOffset?)) { throw null; }
-        public static Azure.ResourceManager.Hci.Models.CapacityVolumeSnapshot CapacityVolumeSnapshot(string id = null, string path = null, string sizeInBytes = null, string sizeRemainingInBytes = null, string sizeConsumedInBytes = null) { throw null; }
+        public static Azure.ResourceManager.Hci.Models.CapacityMemorySnapshot CapacityMemorySnapshot(long? totalBytes = default(long?), long? workloadAllocatedBytes = default(long?), long? policyReservedBytes = default(long?), long? systemReservedBytes = default(long?), long? aggregateAvailableBytes = default(long?), System.DateTimeOffset? lastUpdatedOn = default(System.DateTimeOffset?)) { throw null; }
+        public static Azure.ResourceManager.Hci.Models.CapacityNetworkingSnapshot CapacityNetworkingSnapshot(int? totalLogicalNetworkCount = default(int?), int? availableLogicalNetworkCount = default(int?), int? staticLogicalNetworkCount = default(int?), int? dhcpLogicalNetworkCount = default(int?), int? totalStaticIPAddressCount = default(int?), int? allocatedStaticIPAddressCount = default(int?), int? effectiveAvailableStaticIPAddressCount = default(int?), System.DateTimeOffset? lastUpdatedOn = default(System.DateTimeOffset?)) { throw null; }
+        public static Azure.ResourceManager.Hci.Models.CapacitySettingProperties CapacitySettingProperties(Azure.ResourceManager.Hci.Models.AppliedCapacityPolicy appliedPolicy = null, Azure.ResourceManager.Hci.Models.ReportedCapacitySnapshot reportedCapacity = null, Azure.ResourceManager.Hci.Models.HciProvisioningState? provisioningState = default(Azure.ResourceManager.Hci.Models.HciProvisioningState?), System.DateTimeOffset? lastUpdatedOn = default(System.DateTimeOffset?)) { throw null; }
+        public static Azure.ResourceManager.Hci.Models.CapacityStorageSnapshot CapacityStorageSnapshot(long? totalBytes = default(long?), long? consumedBytes = default(long?), long? effectiveAvailableBytes = default(long?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.Models.CapacityVolumeSnapshot> volumes = null, System.DateTimeOffset? lastUpdatedOn = default(System.DateTimeOffset?)) { throw null; }
+        public static Azure.ResourceManager.Hci.Models.CapacityVolumeSnapshot CapacityVolumeSnapshot(string id = null, string path = null, long? sizeInBytes = default(long?), long? sizeRemainingInBytes = default(long?), long? sizeConsumedInBytes = default(long?)) { throw null; }
         public static Azure.ResourceManager.Hci.Models.CapacityWorkloadConsumption CapacityWorkloadConsumption(string workloadId = null, string workloadName = null, Azure.Core.ResourceIdentifier resourceId = null, string workloadType = null, string machineName = null, string workloadState = null, int? virtualCpu = default(int?), long? memoryBytes = default(long?)) { throw null; }
         public static Azure.ResourceManager.Hci.Models.CheckUpdatesContent CheckUpdatesContent(string updateName = null) { throw null; }
         public static Azure.ResourceManager.Hci.ClusterJobData ClusterJobData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.Hci.Models.ClusterJobProperties properties = null) { throw null; }
@@ -2330,9 +2328,9 @@ namespace Azure.ResourceManager.Hci.Models
         public static Azure.ResourceManager.Hci.Models.ClusterSdnProperties ClusterSdnProperties(Azure.ResourceManager.Hci.Models.SdnStatus? sdnStatus = default(Azure.ResourceManager.Hci.Models.SdnStatus?), string sdnDomainName = null, string sdnApiAddress = null, Azure.ResourceManager.Hci.Models.SdnIntegrationIntent? sdnIntegrationIntent = default(Azure.ResourceManager.Hci.Models.SdnIntegrationIntent?)) { throw null; }
         public static Azure.ResourceManager.Hci.Models.ConfidentialVmProfile ConfidentialVmProfile(Azure.ResourceManager.Hci.Models.IgvmStatus? igvmStatus = default(Azure.ResourceManager.Hci.Models.IgvmStatus?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.Models.IgvmStatusDetail> statusDetails = null) { throw null; }
         public static Azure.ResourceManager.Hci.Models.ConfidentialVmProperties ConfidentialVmProperties(Azure.ResourceManager.Hci.Models.ConfidentialVmIntent? confidentialVmIntent = default(Azure.ResourceManager.Hci.Models.ConfidentialVmIntent?), Azure.ResourceManager.Hci.Models.ConfidentialVmStatus? confidentialVmStatus = default(Azure.ResourceManager.Hci.Models.ConfidentialVmStatus?), string confidentialVmStatusSummary = null) { throw null; }
-        public static Azure.ResourceManager.Hci.Models.CreatePartitionGpuJobProperties CreatePartitionGpuJobProperties(string gpuId = null, Azure.ResourceManager.Hci.Models.EceDeploymentMode? deploymentMode = default(Azure.ResourceManager.Hci.Models.EceDeploymentMode?), Azure.ResourceManager.Hci.Models.HciProvisioningState? provisioningState = default(Azure.ResourceManager.Hci.Models.HciProvisioningState?), string jobId = null, System.DateTimeOffset? startTimeUtc = default(System.DateTimeOffset?), System.DateTimeOffset? endTimeUtc = default(System.DateTimeOffset?), Azure.ResourceManager.Hci.Models.HciJobStatus? status = default(Azure.ResourceManager.Hci.Models.HciJobStatus?), Azure.ResponseError error = null, Azure.ResourceManager.Hci.Models.HciClusterJobReportedProperties reportedProperties = null, int partitionCount = 0) { throw null; }
+        public static Azure.ResourceManager.Hci.Models.CreatePartitionGpuJobProperties CreatePartitionGpuJobProperties(string gpuId = null, Azure.ResourceManager.Hci.Models.EceDeploymentMode? deploymentMode = default(Azure.ResourceManager.Hci.Models.EceDeploymentMode?), Azure.ResourceManager.Hci.Models.HciProvisioningState? provisioningState = default(Azure.ResourceManager.Hci.Models.HciProvisioningState?), string jobId = null, System.DateTimeOffset? startsOn = default(System.DateTimeOffset?), System.DateTimeOffset? endsOn = default(System.DateTimeOffset?), Azure.ResourceManager.Hci.Models.HciJobStatus? status = default(Azure.ResourceManager.Hci.Models.HciJobStatus?), Azure.ResponseError error = null, Azure.ResourceManager.Hci.Models.HciClusterJobReportedProperties reportedProperties = null, int partitionCount = 0) { throw null; }
         public static Azure.ResourceManager.Hci.Models.CreateVolumeJobProperties CreateVolumeJobProperties(Azure.ResourceManager.Hci.Models.EceDeploymentMode? deploymentMode = default(Azure.ResourceManager.Hci.Models.EceDeploymentMode?), Azure.ResourceManager.Hci.Models.HciProvisioningState? provisioningState = default(Azure.ResourceManager.Hci.Models.HciProvisioningState?), string jobId = null, System.DateTimeOffset? startsOn = default(System.DateTimeOffset?), System.DateTimeOffset? endsOn = default(System.DateTimeOffset?), Azure.ResourceManager.Hci.Models.HciJobStatus? status = default(Azure.ResourceManager.Hci.Models.HciJobStatus?), Azure.ResponseError error = null, Azure.ResourceManager.Hci.Models.DiskJobReportedProperties reportedProperties = null, string sizeInBytes = null, string path = null, Azure.ResourceManager.Hci.Models.DiskFileSystemType? fileSystem = default(Azure.ResourceManager.Hci.Models.DiskFileSystemType?), string createdVolumeId = null) { throw null; }
-        public static Azure.ResourceManager.Hci.Models.DdaDetails DdaDetails(string ddaPool = null, Azure.ResourceManager.Hci.Models.WorkloadDetails workloadDetail = null) { throw null; }
+        public static Azure.ResourceManager.Hci.Models.DdaDetails DdaDetails(string ddaPool = null, Azure.ResourceManager.Hci.Models.GpuWorkloadDetails workloadDetail = null) { throw null; }
         public static Azure.ResourceManager.Hci.Models.DeleteVolumeJobProperties DeleteVolumeJobProperties(Azure.ResourceManager.Hci.Models.EceDeploymentMode? deploymentMode = default(Azure.ResourceManager.Hci.Models.EceDeploymentMode?), Azure.ResourceManager.Hci.Models.HciProvisioningState? provisioningState = default(Azure.ResourceManager.Hci.Models.HciProvisioningState?), string jobId = null, System.DateTimeOffset? startsOn = default(System.DateTimeOffset?), System.DateTimeOffset? endsOn = default(System.DateTimeOffset?), Azure.ResourceManager.Hci.Models.HciJobStatus? status = default(Azure.ResourceManager.Hci.Models.HciJobStatus?), Azure.ResponseError error = null, Azure.ResourceManager.Hci.Models.DiskJobReportedProperties reportedProperties = null, string volumePath = null, bool? isDeletionConfirmed = default(bool?)) { throw null; }
         public static Azure.ResourceManager.Hci.Models.DeploymentCapacityPolicy DeploymentCapacityPolicy(float? cpuOvercommitRatio = default(float?), float? systemReservationRatio = default(float?), int? failureDomainReservationCount = default(int?), System.Collections.Generic.IEnumerable<string> reservedNodes = null) { throw null; }
         public static Azure.ResourceManager.Hci.Models.DeploymentSettingAdapterPropertyOverrides DeploymentSettingAdapterPropertyOverrides(string jumboPacket = null, string networkDirect = null, string networkDirectTechnology = null) { throw null; }
@@ -2378,8 +2376,8 @@ namespace Azure.ResourceManager.Hci.Models
         public static Azure.ResourceManager.Hci.Models.EdgeMachineDiskProperties EdgeMachineDiskProperties(System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.Models.DiskVolumeConfiguration> diskVolumes = null, Azure.ResourceManager.Hci.Models.DiskReportedProperties reportedProperties = null, Azure.ResourceManager.Hci.Models.HciProvisioningState? provisioningState = default(Azure.ResourceManager.Hci.Models.HciProvisioningState?)) { throw null; }
         public static Azure.ResourceManager.Hci.EdgeMachineGpuData EdgeMachineGpuData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.Hci.Models.EdgeMachineGpuProperties properties = null) { throw null; }
         public static Azure.ResourceManager.Hci.EdgeMachineGpuJobData EdgeMachineGpuJobData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.Hci.Models.EdgeMachineGpuJobProperties properties = null) { throw null; }
-        public static Azure.ResourceManager.Hci.Models.EdgeMachineGpuJobProperties EdgeMachineGpuJobProperties(string gpuId = null, string jobType = null, Azure.ResourceManager.Hci.Models.EceDeploymentMode? deploymentMode = default(Azure.ResourceManager.Hci.Models.EceDeploymentMode?), Azure.ResourceManager.Hci.Models.HciProvisioningState? provisioningState = default(Azure.ResourceManager.Hci.Models.HciProvisioningState?), string jobId = null, System.DateTimeOffset? startTimeUtc = default(System.DateTimeOffset?), System.DateTimeOffset? endTimeUtc = default(System.DateTimeOffset?), Azure.ResourceManager.Hci.Models.HciJobStatus? status = default(Azure.ResourceManager.Hci.Models.HciJobStatus?), Azure.ResponseError error = null, Azure.ResourceManager.Hci.Models.HciClusterJobReportedProperties reportedProperties = null) { throw null; }
-        public static Azure.ResourceManager.Hci.Models.EdgeMachineGpuProperties EdgeMachineGpuProperties(Azure.ResourceManager.Hci.Models.HciProvisioningState? provisioningState = default(Azure.ResourceManager.Hci.Models.HciProvisioningState?), string gpuId = null, string manufacturer = null, string model = null, string status = null, string pciLocation = null, bool? assignable = default(bool?), bool? partitionable = default(bool?), string hostDriverVersion = null, string assignmentStatus = null, Azure.ResourceManager.Hci.Models.GpuMode? gpuMode = default(Azure.ResourceManager.Hci.Models.GpuMode?), Azure.ResourceManager.Hci.Models.DdaDetails ddaDetails = null, Azure.ResourceManager.Hci.Models.GpuPartitionDetails partitionDetails = null, string acceleratorType = null, string memoryModel = null, string totalMemoryInBytes = null) { throw null; }
+        public static Azure.ResourceManager.Hci.Models.EdgeMachineGpuJobProperties EdgeMachineGpuJobProperties(string gpuId = null, string jobType = null, Azure.ResourceManager.Hci.Models.EceDeploymentMode? deploymentMode = default(Azure.ResourceManager.Hci.Models.EceDeploymentMode?), Azure.ResourceManager.Hci.Models.HciProvisioningState? provisioningState = default(Azure.ResourceManager.Hci.Models.HciProvisioningState?), string jobId = null, System.DateTimeOffset? startsOn = default(System.DateTimeOffset?), System.DateTimeOffset? endsOn = default(System.DateTimeOffset?), Azure.ResourceManager.Hci.Models.HciJobStatus? status = default(Azure.ResourceManager.Hci.Models.HciJobStatus?), Azure.ResponseError error = null, Azure.ResourceManager.Hci.Models.HciClusterJobReportedProperties reportedProperties = null) { throw null; }
+        public static Azure.ResourceManager.Hci.Models.EdgeMachineGpuProperties EdgeMachineGpuProperties(Azure.ResourceManager.Hci.Models.HciProvisioningState? provisioningState = default(Azure.ResourceManager.Hci.Models.HciProvisioningState?), string gpuId = null, string manufacturer = null, string model = null, string status = null, string pciLocation = null, bool? isAssignable = default(bool?), bool? isPartitionable = default(bool?), string hostDriverVersion = null, string assignmentStatus = null, Azure.ResourceManager.Hci.Models.GpuMode? gpuMode = default(Azure.ResourceManager.Hci.Models.GpuMode?), Azure.ResourceManager.Hci.Models.DdaDetails ddaDetails = null, Azure.ResourceManager.Hci.Models.GpuPartitionDetails partitionDetails = null, string acceleratorType = null, string memoryModel = null, long? totalMemoryInBytes = default(long?)) { throw null; }
         public static Azure.ResourceManager.Hci.Models.EdgeMachineHostNetwork EdgeMachineHostNetwork(System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.Models.EdgeMachineHostNetworkIntent> intents = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.Models.EdgeMachineStorageNetwork> storageNetworks = null, bool? isStorageConnectivitySwitchless = default(bool?), bool? enableStorageAutoIP = default(bool?)) { throw null; }
         public static Azure.ResourceManager.Hci.Models.EdgeMachineHostNetworkIntent EdgeMachineHostNetworkIntent(long? scope = default(long?), long? intentType = default(long?), bool? isComputeIntentSet = default(bool?), bool? isStorageIntentSet = default(bool?), bool? isOnlyStorage = default(bool?), bool? isManagementIntentSet = default(bool?), bool? isStretchIntentSet = default(bool?), bool? isOnlyStretch = default(bool?), bool? isNetworkIntentType = default(bool?), string intentName = null, System.Collections.Generic.IEnumerable<string> intentAdapters = null, bool? shouldOverrideVirtualSwitchConfiguration = default(bool?), Azure.ResourceManager.Hci.Models.EdgeMachineVirtualSwitchConfigurationOverrides virtualSwitchConfigurationOverrides = null, bool? shouldOverrideQosPolicy = default(bool?), Azure.ResourceManager.Hci.Models.DeploymentSettingQosPolicyOverrides qosPolicyOverrides = null, bool? shouldOverrideAdapterProperty = default(bool?), Azure.ResourceManager.Hci.Models.EdgeMachineAdapterPropertyOverrides adapterPropertyOverrides = null) { throw null; }
         public static Azure.ResourceManager.Hci.EdgeMachineJobData EdgeMachineJobData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.Hci.Models.EdgeMachineJobProperties properties = null) { throw null; }
@@ -2400,7 +2398,7 @@ namespace Azure.ResourceManager.Hci.Models
         public static Azure.ResourceManager.Hci.Models.EdgeMachineRemoteSupportJobProperties EdgeMachineRemoteSupportJobProperties(Azure.ResourceManager.Hci.Models.EceDeploymentMode? deploymentMode = default(Azure.ResourceManager.Hci.Models.EceDeploymentMode?), Azure.ResourceManager.Hci.Models.HciProvisioningState? provisioningState = default(Azure.ResourceManager.Hci.Models.HciProvisioningState?), string jobId = null, System.DateTimeOffset? startsOn = default(System.DateTimeOffset?), System.DateTimeOffset? endsOn = default(System.DateTimeOffset?), Azure.ResourceManager.Hci.Models.HciJobStatus? status = default(Azure.ResourceManager.Hci.Models.HciJobStatus?), Azure.ResponseError error = null, Azure.ResourceManager.Hci.Models.RemoteSupportAccessLevel accessLevel = default(Azure.ResourceManager.Hci.Models.RemoteSupportAccessLevel), System.DateTimeOffset expiresOn = default(System.DateTimeOffset), Azure.ResourceManager.Hci.Models.RemoteSupportType type = default(Azure.ResourceManager.Hci.Models.RemoteSupportType), Azure.ResourceManager.Hci.Models.EdgeMachineRemoteSupportJobReportedProperties reportedProperties = null) { throw null; }
         public static Azure.ResourceManager.Hci.Models.EdgeMachineRemoteSupportJobReportedProperties EdgeMachineRemoteSupportJobReportedProperties(int? percentComplete = default(int?), Azure.ResourceManager.Hci.Models.EceActionStatus validationStatus = null, Azure.ResourceManager.Hci.Models.EceActionStatus deploymentStatus = null, Azure.ResourceManager.Hci.Models.EdgeMachineRemoteSupportNodeSettings nodeSettings = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.Models.RemoteSupportSession> sessionDetails = null) { throw null; }
         public static Azure.ResourceManager.Hci.Models.EdgeMachineRemoteSupportNodeSettings EdgeMachineRemoteSupportNodeSettings(string state = null, System.DateTimeOffset? createdOn = default(System.DateTimeOffset?), System.DateTimeOffset? updatedOn = default(System.DateTimeOffset?), string connectionStatus = null, string connectionErrorMessage = null) { throw null; }
-        public static Azure.ResourceManager.Hci.Models.EdgeMachineReportedProperties EdgeMachineReportedProperties(System.DateTimeOffset? lastUpdatedOn = default(System.DateTimeOffset?), Azure.ResourceManager.Hci.Models.EdgeMachineNetworkProfile networkProfile = null, Azure.ResourceManager.Hci.Models.HciDeploymentOSProfile osProfile = null, Azure.ResourceManager.Hci.Models.HciDeploymentHardwareProfile hardwareProfile = null, Azure.ResourceManager.Hci.Models.StorageProfile storageProfile = null, Azure.ResourceManager.Hci.Models.SbeDeploymentPackageInfo sbeDeploymentPackageInfo = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.Models.HciEdgeDeviceArcExtension> extensions = null, Azure.ResourceManager.Hci.Models.ConfidentialVmProfile confidentialVmProfile = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.Models.EdgeMachineWorkloadInventoryItem> workloadInventory = null, System.DateTimeOffset? workloadInventoryLastUpdatedOn = default(System.DateTimeOffset?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.Models.StorageInitiator> storageInitiators = null) { throw null; }
+        public static Azure.ResourceManager.Hci.Models.EdgeMachineReportedProperties EdgeMachineReportedProperties(System.DateTimeOffset? lastUpdatedOn = default(System.DateTimeOffset?), Azure.ResourceManager.Hci.Models.EdgeMachineNetworkProfile networkProfile = null, Azure.ResourceManager.Hci.Models.HciDeploymentOSProfile osProfile = null, Azure.ResourceManager.Hci.Models.HciDeploymentHardwareProfile hardwareProfile = null, Azure.ResourceManager.Hci.Models.EdgeMachineStorageProfile storageProfile = null, Azure.ResourceManager.Hci.Models.SbeDeploymentPackageInfo sbeDeploymentPackageInfo = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.Models.HciEdgeDeviceArcExtension> extensions = null, Azure.ResourceManager.Hci.Models.ConfidentialVmProfile confidentialVmProfile = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.Models.EdgeMachineWorkloadInventoryItem> workloadInventory = null, System.DateTimeOffset? workloadInventoryLastUpdatedOn = default(System.DateTimeOffset?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.Models.StorageInitiator> storageInitiators = null) { throw null; }
         public static Azure.ResourceManager.Hci.Models.EdgeMachineReportedProperties EdgeMachineReportedProperties(System.DateTimeOffset? lastUpdatedOn, Azure.ResourceManager.Hci.Models.EdgeMachineNetworkProfile networkProfile, Azure.ResourceManager.Hci.Models.HciDeploymentOSProfile osProfile, Azure.ResourceManager.Hci.Models.HciDeploymentHardwareProfile hardwareProfile, long? storagePoolableDisksCount, Azure.ResourceManager.Hci.Models.SbeDeploymentPackageInfo sbeDeploymentPackageInfo, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.Models.HciEdgeDeviceArcExtension> extensions, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.Models.EdgeMachineWorkloadInventoryItem> workloadInventory, System.DateTimeOffset? workloadInventoryLastUpdatedOn, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.Models.StorageInitiator> storageInitiators) { throw null; }
         public static Azure.ResourceManager.Hci.Models.EdgeMachineScaleUnits EdgeMachineScaleUnits(Azure.ResourceManager.Hci.Models.EdgeMachineDeployment deploymentData = null) { throw null; }
         public static Azure.ResourceManager.Hci.Models.EdgeMachineSecurityComplianceStatus EdgeMachineSecurityComplianceStatus(Azure.ResourceManager.Hci.Models.HciClusterComplianceStatus? fipsStatus = default(Azure.ResourceManager.Hci.Models.HciClusterComplianceStatus?), Azure.ResourceManager.Hci.Models.HciClusterComplianceStatus? secureBootStatus = default(Azure.ResourceManager.Hci.Models.HciClusterComplianceStatus?), Azure.ResourceManager.Hci.Models.HciClusterComplianceStatus? encryptionAtRestStatus = default(Azure.ResourceManager.Hci.Models.HciClusterComplianceStatus?), Azure.ResourceManager.Hci.Models.HciClusterComplianceStatus? seLinuxPolicyStatus = default(Azure.ResourceManager.Hci.Models.HciClusterComplianceStatus?), Azure.ResourceManager.Hci.Models.HciClusterComplianceStatus? securityBaselineStatus = default(Azure.ResourceManager.Hci.Models.HciClusterComplianceStatus?)) { throw null; }
@@ -2408,6 +2406,7 @@ namespace Azure.ResourceManager.Hci.Models
         public static Azure.ResourceManager.Hci.EdgeMachineSecuritySettingsData EdgeMachineSecuritySettingsData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.Hci.Models.EdgeMachineSecurityProperties properties = null) { throw null; }
         public static Azure.ResourceManager.Hci.Models.EdgeMachineStorageAdapterIPInfo EdgeMachineStorageAdapterIPInfo(string physicalNode = null, string ipv4Address = null, string subnetMask = null) { throw null; }
         public static Azure.ResourceManager.Hci.Models.EdgeMachineStorageNetwork EdgeMachineStorageNetwork(string name = null, string networkAdapterName = null, string storageVlanId = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.Models.EdgeMachineStorageAdapterIPInfo> storageAdapterIPInfo = null) { throw null; }
+        public static Azure.ResourceManager.Hci.Models.EdgeMachineStorageProfile EdgeMachineStorageProfile(long? poolableDisksCount = default(long?), string localAvailabilityZoneName = null) { throw null; }
         public static Azure.ResourceManager.Hci.Models.EdgeMachineVirtualSwitchConfigurationOverrides EdgeMachineVirtualSwitchConfigurationOverrides(string enableIov = null, string loadBalancingAlgorithm = null) { throw null; }
         public static Azure.ResourceManager.Hci.EdgeMachineVolumeData EdgeMachineVolumeData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.Hci.Models.EdgeMachineVolumeProperties properties = null) { throw null; }
         public static Azure.ResourceManager.Hci.Models.EdgeMachineVolumeProperties EdgeMachineVolumeProperties(string volumeReserved = null, Azure.ResourceManager.Hci.Models.VolumeReportedProperties reportedProperties = null, Azure.ResourceManager.Hci.Models.HciProvisioningState? provisioningState = default(Azure.ResourceManager.Hci.Models.HciProvisioningState?)) { throw null; }
@@ -2415,12 +2414,15 @@ namespace Azure.ResourceManager.Hci.Models
         [System.ObsoleteAttribute("This method is now deprecated. Please use the new method `ArcExtensionInstanceViewStatus` moving forward.")]
         public static Azure.ResourceManager.Hci.Models.ExtensionInstanceViewStatus ExtensionInstanceViewStatus(string code = null, Azure.ResourceManager.Hci.Models.HciStatusLevelType? level = default(Azure.ResourceManager.Hci.Models.HciStatusLevelType?), string displayStatus = null, string message = null, System.DateTimeOffset? time = default(System.DateTimeOffset?)) { throw null; }
         public static Azure.ResourceManager.Hci.Models.ForcePushNetworkAdapterJobProperties ForcePushNetworkAdapterJobProperties(Azure.ResourceManager.Hci.Models.EceDeploymentMode? deploymentMode = default(Azure.ResourceManager.Hci.Models.EceDeploymentMode?), Azure.ResourceManager.Hci.Models.HciProvisioningState? provisioningState = default(Azure.ResourceManager.Hci.Models.HciProvisioningState?), string jobId = null, System.DateTimeOffset? startsOn = default(System.DateTimeOffset?), System.DateTimeOffset? endsOn = default(System.DateTimeOffset?), Azure.ResourceManager.Hci.Models.HciJobStatus? status = default(Azure.ResourceManager.Hci.Models.HciJobStatus?), Azure.ResponseError error = null, Azure.ResourceManager.Hci.Models.NetworkAdapterJobReportedProperties reportedProperties = null) { throw null; }
-        public static Azure.ResourceManager.Hci.Models.GpuCreatePartitionJobProperties GpuCreatePartitionJobProperties(Azure.ResourceManager.Hci.Models.EceDeploymentMode? deploymentMode = default(Azure.ResourceManager.Hci.Models.EceDeploymentMode?), Azure.ResourceManager.Hci.Models.HciProvisioningState? provisioningState = default(Azure.ResourceManager.Hci.Models.HciProvisioningState?), string jobId = null, System.DateTimeOffset? startsOn = default(System.DateTimeOffset?), System.DateTimeOffset? endsOn = default(System.DateTimeOffset?), Azure.ResourceManager.Hci.Models.HciJobStatus? status = default(Azure.ResourceManager.Hci.Models.HciJobStatus?), Azure.ResourceManager.Hci.Models.HciClusterJobReportedProperties reportedProperties = null, int partitionCount = 0) { throw null; }
-        public static Azure.ResourceManager.Hci.Models.GpuPartitionDetails GpuPartitionDetails(string partitionableGpuName = null, string partitionSizeMb = null, int? totalPartitions = default(int?), int? availablePartitions = default(int?), int? assignedPartitions = default(int?), string availableEncode = null, string availableDecode = null, string availableVram = null, string totalVram = null, System.Collections.Generic.IEnumerable<string> validPartitionCount = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.Models.PartitionDetails> partitions = null) { throw null; }
+        public static Azure.ResourceManager.Hci.Models.GpuPartition GpuPartition(string uniqueId = null, int? partitionId = default(int?), string currentVram = null, string currentEncode = null, string currentDecode = null, Azure.ResourceManager.Hci.Models.GpuWorkloadDetails workloadDetail = null) { throw null; }
+        public static Azure.ResourceManager.Hci.Models.GpuPartitionDetails GpuPartitionDetails(string partitionableGpuName = null, int? partitionSizeInMB = default(int?), int? totalPartitions = default(int?), int? availablePartitions = default(int?), int? assignedPartitions = default(int?), string availableEncode = null, string availableDecode = null, string availableVram = null, string totalVram = null, System.Collections.Generic.IEnumerable<int> validPartitionCounts = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.Models.GpuPartition> partitions = null) { throw null; }
+        public static Azure.ResourceManager.Hci.Models.GpuWorkloadDetails GpuWorkloadDetails(string workloadId = null, string workloadName = null, string workloadStatus = null, string workloadType = null, string slotLocation = null) { throw null; }
         public static Azure.ResourceManager.Hci.Models.HciAddServerJobProperties HciAddServerJobProperties(Azure.ResourceManager.Hci.Models.EceDeploymentMode? deploymentMode = default(Azure.ResourceManager.Hci.Models.EceDeploymentMode?), Azure.ResourceManager.Hci.Models.HciProvisioningState? provisioningState = default(Azure.ResourceManager.Hci.Models.HciProvisioningState?), string jobId = null, System.DateTimeOffset? startsOn = default(System.DateTimeOffset?), System.DateTimeOffset? endsOn = default(System.DateTimeOffset?), Azure.ResourceManager.Hci.Models.HciJobStatus? status = default(Azure.ResourceManager.Hci.Models.HciJobStatus?), Azure.ResourceManager.Hci.Models.HciClusterJobReportedProperties reportedProperties = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.Models.AddServerJobServerDetails> addServerJobServerDetails = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.Models.EceDeploymentSecrets> secrets = null) { throw null; }
         public static Azure.ResourceManager.Hci.Models.HciArcEnabledEdgeDevice HciArcEnabledEdgeDevice(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.Hci.Models.HciArcEnabledEdgeDeviceProperties properties = null) { throw null; }
         public static Azure.ResourceManager.Hci.Models.HciArcEnabledEdgeDeviceProperties HciArcEnabledEdgeDeviceProperties(Azure.ResourceManager.Hci.Models.HciEdgeDeviceConfiguration deviceConfiguration = null, Azure.ResourceManager.Hci.Models.HciProvisioningState? provisioningState = default(Azure.ResourceManager.Hci.Models.HciProvisioningState?), Azure.ResourceManager.Hci.Models.HciReportedProperties reportedProperties = null) { throw null; }
         public static Azure.ResourceManager.Hci.Models.HciAssemblyInfo HciAssemblyInfo(string packageVersion = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.Models.AssemblyInfoPayload> payload = null) { throw null; }
+        public static Azure.ResourceManager.Hci.HciClusterCapacitySettingData HciClusterCapacitySettingData(Azure.Core.ResourceIdentifier id = null, string name = null, Azure.Core.ResourceType resourceType = default(Azure.Core.ResourceType), Azure.ResourceManager.Models.SystemData systemData = null, Azure.ResourceManager.Hci.Models.CapacitySettingProperties properties = null) { throw null; }
+        public static Azure.ResourceManager.Hci.Models.HciClusterCapacitySettingPatch HciClusterCapacitySettingPatch(Azure.ResourceManager.Hci.Models.AppliedCapacityPolicy capacitySettingPatchAppliedPolicy = null) { throw null; }
         public static Azure.ResourceManager.Hci.Models.HciClusterCertificateContent HciClusterCertificateContent(System.Collections.Generic.IEnumerable<string> rawCertificateDataCertificates = null) { throw null; }
         public static Azure.ResourceManager.Hci.HciClusterData HciClusterData(Azure.Core.ResourceIdentifier id, string name, Azure.Core.ResourceType resourceType, Azure.ResourceManager.Models.SystemData systemData, System.Collections.Generic.IDictionary<string, string> tags, Azure.Core.AzureLocation location, Azure.ResourceManager.Hci.Models.HciProvisioningState? provisioningState, Azure.ResourceManager.Hci.Models.HciClusterStatus? status, Azure.ResourceManager.Hci.Models.HciClusterConnectivityStatus? connectivityStatus, System.Guid? cloudId, string cloudManagementEndpoint, System.Guid? aadClientId, System.Guid? aadTenantId, System.Guid? aadApplicationObjectId, System.Guid? aadServicePrincipalObjectId, Azure.ResourceManager.Hci.Models.SoftwareAssuranceProperties softwareAssuranceProperties, Azure.ResourceManager.Hci.Models.LogCollectionProperties logCollectionProperties, Azure.ResourceManager.Hci.Models.RemoteSupportProperties remoteSupportProperties, Azure.ResourceManager.Hci.Models.HciClusterDesiredProperties desiredProperties, Azure.ResourceManager.Hci.Models.HciClusterReportedProperties reportedProperties, Azure.ResourceManager.Hci.Models.IsolatedVmAttestationConfiguration isolatedVmAttestationConfiguration, float? trialDaysRemaining, string billingModel, System.DateTimeOffset? registrationTimestamp, System.DateTimeOffset? lastSyncTimestamp, System.DateTimeOffset? lastBillingTimestamp, string serviceEndpoint, string resourceProviderObjectId, System.Guid? principalId, System.Guid? tenantId, Azure.ResourceManager.Hci.Models.HciManagedServiceIdentityType? typeIdentityType, System.Collections.Generic.IDictionary<string, Azure.ResourceManager.Models.UserAssignedIdentity> userAssignedIdentities) { throw null; }
         public static Azure.ResourceManager.Hci.HciClusterData HciClusterData(Azure.Core.ResourceIdentifier id, string name, Azure.Core.ResourceType resourceType, Azure.ResourceManager.Models.SystemData systemData, System.Collections.Generic.IDictionary<string, string> tags, Azure.Core.AzureLocation location, Azure.ResourceManager.Hci.Models.HciProvisioningState? provisioningState, Azure.ResourceManager.Hci.Models.HciClusterStatus? status, Azure.ResourceManager.Hci.Models.HciClusterConnectivityStatus? connectivityStatus, System.Guid? cloudId, string cloudManagementEndpoint, System.Guid? aadClientId, System.Guid? aadTenantId, System.Guid? aadApplicationObjectId, System.Guid? aadServicePrincipalObjectId, Azure.ResourceManager.Hci.Models.SoftwareAssuranceProperties softwareAssuranceProperties, bool? isManagementCluster, Azure.ResourceManager.Hci.Models.LogCollectionProperties logCollectionProperties, Azure.ResourceManager.Hci.Models.RemoteSupportProperties remoteSupportProperties, Azure.ResourceManager.Hci.Models.HciClusterDesiredProperties desiredProperties, Azure.ResourceManager.Hci.Models.HciClusterReportedProperties reportedProperties, Azure.ResourceManager.Hci.Models.IsolatedVmAttestationConfiguration isolatedVmAttestationConfiguration, float? trialDaysRemaining, string billingModel, System.DateTimeOffset? registrationTimestamp, System.DateTimeOffset? lastSyncTimestamp, System.DateTimeOffset? lastBillingTimestamp, string serviceEndpoint, string resourceProviderObjectId, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.Models.SecretsLocationDetails> secretsLocations, Azure.ResourceManager.Hci.Models.ClusterPattern? clusterPattern, Azure.ResourceManager.Hci.Models.ClusterSdnProperties sdnProperties, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.Models.LocalAvailabilityZones> localAvailabilityZones, Azure.ResourceManager.Hci.Models.HciIdentityProvider? identityProvider, Azure.ResourceManager.Hci.Models.HciStorageType? storageType, Azure.ResourceManager.Hci.Models.NextBillingModel nextBillingModel, Azure.ResourceManager.Models.ManagedServiceIdentity identity, string kind) { throw null; }
@@ -2491,6 +2493,7 @@ namespace Azure.ResourceManager.Hci.Models
         public static Azure.ResourceManager.Hci.Models.HciEdgeSwitchExtension HciEdgeSwitchExtension(string switchId = null, string extensionName = null, bool? isExtensionEnabled = default(bool?)) { throw null; }
         [System.ObsoleteAttribute("This method is now deprecated. Please use the new method `ArcExtensionInstanceView` moving forward.")]
         public static Azure.ResourceManager.Hci.Models.HciExtensionInstanceView HciExtensionInstanceView(string name = null, string extensionInstanceViewType = null, string typeHandlerVersion = null, Azure.ResourceManager.Hci.Models.ExtensionInstanceViewStatus status = null) { throw null; }
+        public static Azure.ResourceManager.Hci.Models.HciGpuCreatePartitionJobProperties HciGpuCreatePartitionJobProperties(Azure.ResourceManager.Hci.Models.EceDeploymentMode? deploymentMode = default(Azure.ResourceManager.Hci.Models.EceDeploymentMode?), Azure.ResourceManager.Hci.Models.HciProvisioningState? provisioningState = default(Azure.ResourceManager.Hci.Models.HciProvisioningState?), string jobId = null, System.DateTimeOffset? startsOn = default(System.DateTimeOffset?), System.DateTimeOffset? endsOn = default(System.DateTimeOffset?), Azure.ResourceManager.Hci.Models.HciJobStatus? status = default(Azure.ResourceManager.Hci.Models.HciJobStatus?), Azure.ResourceManager.Hci.Models.HciClusterJobReportedProperties reportedProperties = null, int partitionCount = 0) { throw null; }
         public static Azure.ResourceManager.Hci.Models.HciIPAddressRange HciIPAddressRange(string startIP = null, string endIP = null) { throw null; }
         public static Azure.ResourceManager.Hci.Models.HciNetworkAdapter HciNetworkAdapter(Azure.ResourceManager.Hci.Models.IPAssignmentType ipAssignmentType = default(Azure.ResourceManager.Hci.Models.IPAssignmentType), string ipAddress = null, string adapterName = null, string macAddress = null, Azure.ResourceManager.Hci.Models.HciIPAddressRange ipAddressRange = null, string gateway = null, string subnetMask = null, System.Collections.Generic.IEnumerable<string> dnsAddressArray = null, string vlanId = null) { throw null; }
         public static Azure.ResourceManager.Hci.Models.HciNetworkProfile HciNetworkProfile(System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.Models.HciNicDetail> nicDetails, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.Models.HciEdgeDeviceSwitchDetail> switchDetails, Azure.ResourceManager.Hci.Models.HciEdgeDeviceHostNetwork hostNetwork) { throw null; }
@@ -2556,7 +2559,6 @@ namespace Azure.ResourceManager.Hci.Models
         public static Azure.ResourceManager.Hci.Models.OSProvisionProfile OSProvisionProfile(string osName = null, string osType = null, string osVersion = null, string osImageLocation = null, string vsrVersion = null, string imageHash = null, string gpgPubKey = null, Azure.ResourceManager.Hci.Models.OSOperationType? operationType = default(Azure.ResourceManager.Hci.Models.OSOperationType?)) { throw null; }
         public static Azure.ResourceManager.Hci.Models.OwnershipVoucherDetails OwnershipVoucherDetails(string ownershipVoucher = null, Azure.ResourceManager.Hci.Models.HciOwnershipVoucherOwnerKeyType ownerKeyType = default(Azure.ResourceManager.Hci.Models.HciOwnershipVoucherOwnerKeyType), Azure.ResourceManager.Hci.Models.OwnershipVoucherValidationDetails validationDetails = null) { throw null; }
         public static Azure.ResourceManager.Hci.Models.OwnershipVoucherValidationDetails OwnershipVoucherValidationDetails(Azure.ResourceManager.Hci.Models.OwnershipVoucherValidationStatus? validationStatus = default(Azure.ResourceManager.Hci.Models.OwnershipVoucherValidationStatus?), string serialNumber = null, string id = null, string manufacturer = null, string modelName = null, string version = null, string azureMachineId = null, Azure.ResourceManager.Hci.Models.HciCpuArchitecture? architecture = default(Azure.ResourceManager.Hci.Models.HciCpuArchitecture?), Azure.ResponseError error = null) { throw null; }
-        public static Azure.ResourceManager.Hci.Models.PartitionDetails PartitionDetails(string uniqueId = null, int? partitionId = default(int?), string currentVram = null, string currentEncode = null, string currentDecode = null, Azure.ResourceManager.Hci.Models.WorkloadDetails workloadDetail = null) { throw null; }
         public static Azure.ResourceManager.Hci.Models.PerNodeArcState PerNodeArcState(string name, string arcInstance, Azure.ResourceManager.Hci.Models.NodeArcState? state) { throw null; }
         public static Azure.ResourceManager.Hci.Models.PerNodeArcState PerNodeArcState(string name = null, string arcInstance = null, System.Guid? arcNodeServicePrincipalObjectId = default(System.Guid?), Azure.ResourceManager.Hci.Models.NodeArcState? state = default(Azure.ResourceManager.Hci.Models.NodeArcState?)) { throw null; }
         public static Azure.ResourceManager.Hci.Models.PerNodeExtensionState PerNodeExtensionState(string name = null, string extension = null, string typeHandlerVersion = null, Azure.ResourceManager.Hci.Models.NodeExtensionState? state = default(Azure.ResourceManager.Hci.Models.NodeExtensionState?), Azure.ResourceManager.Hci.Models.ArcExtensionInstanceView extensionInstanceView = null) { throw null; }
@@ -2579,7 +2581,7 @@ namespace Azure.ResourceManager.Hci.Models
         public static Azure.ResourceManager.Hci.Models.RemoteSupportProperties RemoteSupportProperties(Azure.ResourceManager.Hci.Models.HciClusterAccessLevel? accessLevel = default(Azure.ResourceManager.Hci.Models.HciClusterAccessLevel?), System.DateTimeOffset? expireOn = default(System.DateTimeOffset?), Azure.ResourceManager.Hci.Models.RemoteSupportType? remoteSupportType = default(Azure.ResourceManager.Hci.Models.RemoteSupportType?), System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.Models.RemoteSupportNodeSettings> remoteSupportNodeSettings = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.Models.PerNodeRemoteSupportSession> remoteSupportSessionDetails = null, Azure.ResourceManager.Hci.Models.RemoteSupportProvisioningState? remoteSupportProvisioningState = default(Azure.ResourceManager.Hci.Models.RemoteSupportProvisioningState?)) { throw null; }
         public static Azure.ResourceManager.Hci.Models.RemoteSupportSession RemoteSupportSession(string sessionId = null, System.DateTimeOffset? sessionStartOn = default(System.DateTimeOffset?), System.DateTimeOffset? sessionEndOn = default(System.DateTimeOffset?), Azure.ResourceManager.Hci.Models.RemoteSupportAccessLevel? accessLevel = default(Azure.ResourceManager.Hci.Models.RemoteSupportAccessLevel?), string transcriptLocation = null) { throw null; }
         public static Azure.ResourceManager.Hci.Models.RepairServerJobServerDetails RepairServerJobServerDetails(string serverName = null, Azure.Core.ResourceIdentifier serverResourceId = null) { throw null; }
-        public static Azure.ResourceManager.Hci.Models.ReportedCapacitySnapshot ReportedCapacitySnapshot(System.DateTimeOffset? lastUpdated = default(System.DateTimeOffset?), Azure.ResourceManager.Hci.Models.CapacityStorageSnapshot storage = null, Azure.ResourceManager.Hci.Models.CapacityCpuSnapshot cpu = null, Azure.ResourceManager.Hci.Models.CapacityMemorySnapshot memory = null, Azure.ResourceManager.Hci.Models.CapacityGpuSnapshot gpu = null, Azure.ResourceManager.Hci.Models.CapacityNetworkingSnapshot networking = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.Models.CapacityMachineSnapshot> machines = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.Models.CapacityWorkloadConsumption> workloads = null) { throw null; }
+        public static Azure.ResourceManager.Hci.Models.ReportedCapacitySnapshot ReportedCapacitySnapshot(System.DateTimeOffset? lastUpdatedOn = default(System.DateTimeOffset?), Azure.ResourceManager.Hci.Models.CapacityStorageSnapshot storage = null, Azure.ResourceManager.Hci.Models.CapacityCpuSnapshot cpu = null, Azure.ResourceManager.Hci.Models.CapacityMemorySnapshot memory = null, Azure.ResourceManager.Hci.Models.CapacityGpuSnapshot gpu = null, Azure.ResourceManager.Hci.Models.CapacityNetworkingSnapshot networking = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.Models.CapacityMachineSnapshot> machines = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.Models.CapacityWorkloadConsumption> workloads = null) { throw null; }
         public static Azure.ResourceManager.Hci.Models.SanAdapterIPConfig SanAdapterIPConfig(string name = null, string networkAdapterName = null, int? vlanId = default(int?), string addressPrefix = null) { throw null; }
         public static Azure.ResourceManager.Hci.Models.SanAdapterProperties SanAdapterProperties(int? priorityValue8021ActionCluster = default(int?), int? priorityValue8021ActionSmb = default(int?), int? bandwidthPercentageSmb = default(int?), int? jumboPacket = default(int?)) { throw null; }
         public static Azure.ResourceManager.Hci.Models.SanClusterNetworkConfig SanClusterNetworkConfig(Azure.ResourceManager.Hci.Models.SanAdapterProperties adapterProperties = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Hci.Models.SanAdapterIPConfig> adapterIPConfig = null) { throw null; }
@@ -2595,7 +2597,6 @@ namespace Azure.ResourceManager.Hci.Models
         public static Azure.ResourceManager.Hci.Models.SoftwareAssuranceChangeContent SoftwareAssuranceChangeContent(Azure.ResourceManager.Hci.Models.SoftwareAssuranceIntent? softwareAssuranceIntent = default(Azure.ResourceManager.Hci.Models.SoftwareAssuranceIntent?)) { throw null; }
         public static Azure.ResourceManager.Hci.Models.SoftwareAssuranceProperties SoftwareAssuranceProperties(Azure.ResourceManager.Hci.Models.SoftwareAssuranceStatus? softwareAssuranceStatus = default(Azure.ResourceManager.Hci.Models.SoftwareAssuranceStatus?), Azure.ResourceManager.Hci.Models.SoftwareAssuranceIntent? softwareAssuranceIntent = default(Azure.ResourceManager.Hci.Models.SoftwareAssuranceIntent?), System.DateTimeOffset? lastUpdatedOn = default(System.DateTimeOffset?)) { throw null; }
         public static Azure.ResourceManager.Hci.Models.StorageInitiator StorageInitiator(Azure.ResourceManager.Hci.Models.StorageInitiatorType initiatorType = default(Azure.ResourceManager.Hci.Models.StorageInitiatorType), string initiatorIdentifier = null, string portWorldWideName = null, string ethernetAdapterName = null, string ethernetAdapterMacAddress = null, string operationalStatus = null) { throw null; }
-        public static Azure.ResourceManager.Hci.Models.StorageProfile StorageProfile(long? poolableDisksCount = default(long?), string localAvailabilityZoneName = null) { throw null; }
         public static Azure.ResourceManager.Hci.Models.StorageS2dConfig StorageS2dConfig(Azure.ResourceManager.Hci.Models.HciVolumeType? volumeType = default(Azure.ResourceManager.Hci.Models.HciVolumeType?), Azure.ResourceManager.Hci.Models.OverprovisioningRatio? overprovisioningRatio = default(Azure.ResourceManager.Hci.Models.OverprovisioningRatio?)) { throw null; }
         public static Azure.ResourceManager.Hci.Models.StorageSanConfig StorageSanConfig(string infraVolLunId = null, string infraPerfLunId = null) { throw null; }
         public static Azure.ResourceManager.Hci.Models.SyncConfigurationDiskJobProperties SyncConfigurationDiskJobProperties(Azure.ResourceManager.Hci.Models.EceDeploymentMode? deploymentMode = default(Azure.ResourceManager.Hci.Models.EceDeploymentMode?), Azure.ResourceManager.Hci.Models.HciProvisioningState? provisioningState = default(Azure.ResourceManager.Hci.Models.HciProvisioningState?), string jobId = null, System.DateTimeOffset? startsOn = default(System.DateTimeOffset?), System.DateTimeOffset? endsOn = default(System.DateTimeOffset?), Azure.ResourceManager.Hci.Models.HciJobStatus? status = default(Azure.ResourceManager.Hci.Models.HciJobStatus?), Azure.ResponseError error = null, Azure.ResourceManager.Hci.Models.DiskJobReportedProperties reportedProperties = null, Azure.ResourceManager.Hci.Models.HciConfigurationDriftResolutionStrategy resolutionStrategy = default(Azure.ResourceManager.Hci.Models.HciConfigurationDriftResolutionStrategy)) { throw null; }
@@ -2621,7 +2622,6 @@ namespace Azure.ResourceManager.Hci.Models
         public static Azure.ResourceManager.Hci.Models.WifiConfigurationDesiredProperties WifiConfigurationDesiredProperties(string ssid = null, Azure.ResourceManager.Hci.Models.EdgeMachineWifiAuthenticationType? authenticationType = default(Azure.ResourceManager.Hci.Models.EdgeMachineWifiAuthenticationType?), Azure.ResourceManager.Hci.Models.EapMethod? eapMethod = default(Azure.ResourceManager.Hci.Models.EapMethod?), string username = null, Azure.ResourceManager.Hci.Models.WifiSecret wifiSecret = null) { throw null; }
         public static Azure.ResourceManager.Hci.Models.WifiConfigurationReportedProperties WifiConfigurationReportedProperties(string ssid = null, Azure.ResourceManager.Hci.Models.EdgeMachineWifiAuthenticationType? authenticationType = default(Azure.ResourceManager.Hci.Models.EdgeMachineWifiAuthenticationType?), Azure.ResourceManager.Hci.Models.EapMethod? eapMethod = default(Azure.ResourceManager.Hci.Models.EapMethod?), int? signalStrength = default(int?), string lastSuccessfulConnectionTimestamp = null, Azure.ResourceManager.Hci.Models.EdgeMachineWifiConnectionState? connectionState = default(Azure.ResourceManager.Hci.Models.EdgeMachineWifiConnectionState?), string username = null) { throw null; }
         public static Azure.ResourceManager.Hci.Models.WifiSecret WifiSecret(string secretName = null, string secretLocation = null, Azure.ResourceManager.Hci.Models.WifiSecretType? secretType = default(Azure.ResourceManager.Hci.Models.WifiSecretType?)) { throw null; }
-        public static Azure.ResourceManager.Hci.Models.WorkloadDetails WorkloadDetails(string workloadId = null, string workloadName = null, string workloadStatus = null, string workloadType = null, string slotLocation = null) { throw null; }
     }
     public partial class AssemblyInfoPayload : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Models.AssemblyInfoPayload>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.AssemblyInfoPayload>
     {
@@ -2645,7 +2645,7 @@ namespace Azure.ResourceManager.Hci.Models
         internal CapacityCpuSnapshot() { }
         public int? AggregateAvailableVirtualCpu { get { throw null; } }
         public float? CpuOvercommitRatio { get { throw null; } }
-        public System.DateTimeOffset? LastUpdated { get { throw null; } }
+        public System.DateTimeOffset? LastUpdatedOn { get { throw null; } }
         public int? LogicalCoreCount { get { throw null; } }
         public int? PhysicalCoreCount { get { throw null; } }
         public int? PolicyReservedVirtualCpu { get { throw null; } }
@@ -2667,14 +2667,14 @@ namespace Azure.ResourceManager.Hci.Models
     public partial class CapacityGpuGroup : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Models.CapacityGpuGroup>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.CapacityGpuGroup>
     {
         internal CapacityGpuGroup() { }
-        public string ConsumedAssignableGpuCount { get { throw null; } }
-        public string ConsumedPartitionableGpuCount { get { throw null; } }
-        public string Mode { get { throw null; } }
-        public string PartitionSizeInMB { get { throw null; } }
-        public string ReservedAssignableGpuCount { get { throw null; } }
-        public string ReservedPartitionableGpuCount { get { throw null; } }
-        public string TotalAssignableGpuCount { get { throw null; } }
-        public string TotalPartitionableGpuCount { get { throw null; } }
+        public int? ConsumedAssignableGpuCount { get { throw null; } }
+        public int? ConsumedPartitionableGpuCount { get { throw null; } }
+        public Azure.ResourceManager.Hci.Models.GpuMode? Mode { get { throw null; } }
+        public int? PartitionSizeInMB { get { throw null; } }
+        public int? ReservedAssignableGpuCount { get { throw null; } }
+        public int? ReservedPartitionableGpuCount { get { throw null; } }
+        public int? TotalAssignableGpuCount { get { throw null; } }
+        public int? TotalPartitionableGpuCount { get { throw null; } }
         public string Type { get { throw null; } }
         protected virtual Azure.ResourceManager.Hci.Models.CapacityGpuGroup JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -2694,7 +2694,7 @@ namespace Azure.ResourceManager.Hci.Models
         public int? ConsumedPartitionCount { get { throw null; } }
         public int? EffectiveAvailablePartitionCount { get { throw null; } }
         public System.Collections.Generic.IReadOnlyList<Azure.ResourceManager.Hci.Models.CapacityGpuGroup> Groups { get { throw null; } }
-        public System.DateTimeOffset? LastUpdated { get { throw null; } }
+        public System.DateTimeOffset? LastUpdatedOn { get { throw null; } }
         public int? TotalGpuCount { get { throw null; } }
         public int? TotalPartitionCount { get { throw null; } }
         protected virtual Azure.ResourceManager.Hci.Models.CapacityGpuSnapshot JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -2772,7 +2772,7 @@ namespace Azure.ResourceManager.Hci.Models
     {
         internal CapacityMemorySnapshot() { }
         public long? AggregateAvailableBytes { get { throw null; } }
-        public System.DateTimeOffset? LastUpdated { get { throw null; } }
+        public System.DateTimeOffset? LastUpdatedOn { get { throw null; } }
         public long? PolicyReservedBytes { get { throw null; } }
         public long? SystemReservedBytes { get { throw null; } }
         public long? TotalBytes { get { throw null; } }
@@ -2794,7 +2794,7 @@ namespace Azure.ResourceManager.Hci.Models
         public int? AvailableLogicalNetworkCount { get { throw null; } }
         public int? DhcpLogicalNetworkCount { get { throw null; } }
         public int? EffectiveAvailableStaticIPAddressCount { get { throw null; } }
-        public System.DateTimeOffset? LastUpdated { get { throw null; } }
+        public System.DateTimeOffset? LastUpdatedOn { get { throw null; } }
         public int? StaticLogicalNetworkCount { get { throw null; } }
         public int? TotalLogicalNetworkCount { get { throw null; } }
         public int? TotalStaticIPAddressCount { get { throw null; } }
@@ -2808,25 +2808,11 @@ namespace Azure.ResourceManager.Hci.Models
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.CapacityNetworkingSnapshot>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.CapacityNetworkingSnapshot>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
-    public partial class CapacitySettingPatch : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Models.CapacitySettingPatch>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.CapacitySettingPatch>
-    {
-        public CapacitySettingPatch() { }
-        public Azure.ResourceManager.Hci.Models.AppliedCapacityPolicy CapacitySettingPatchAppliedPolicy { get { throw null; } set { } }
-        protected virtual Azure.ResourceManager.Hci.Models.CapacitySettingPatch JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Hci.Models.CapacitySettingPatch PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Hci.Models.CapacitySettingPatch System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Models.CapacitySettingPatch>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Models.CapacitySettingPatch>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Hci.Models.CapacitySettingPatch System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.CapacitySettingPatch>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.CapacitySettingPatch>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.CapacitySettingPatch>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
     public partial class CapacitySettingProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Models.CapacitySettingProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.CapacitySettingProperties>
     {
         public CapacitySettingProperties() { }
         public Azure.ResourceManager.Hci.Models.AppliedCapacityPolicy AppliedPolicy { get { throw null; } set { } }
-        public System.DateTimeOffset? LastUpdated { get { throw null; } }
+        public System.DateTimeOffset? LastUpdatedOn { get { throw null; } }
         public Azure.ResourceManager.Hci.Models.HciProvisioningState? ProvisioningState { get { throw null; } }
         public Azure.ResourceManager.Hci.Models.ReportedCapacitySnapshot ReportedCapacity { get { throw null; } }
         protected virtual Azure.ResourceManager.Hci.Models.CapacitySettingProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -2844,7 +2830,7 @@ namespace Azure.ResourceManager.Hci.Models
         internal CapacityStorageSnapshot() { }
         public long? ConsumedBytes { get { throw null; } }
         public long? EffectiveAvailableBytes { get { throw null; } }
-        public System.DateTimeOffset? LastUpdated { get { throw null; } }
+        public System.DateTimeOffset? LastUpdatedOn { get { throw null; } }
         public long? TotalBytes { get { throw null; } }
         public System.Collections.Generic.IReadOnlyList<Azure.ResourceManager.Hci.Models.CapacityVolumeSnapshot> Volumes { get { throw null; } }
         protected virtual Azure.ResourceManager.Hci.Models.CapacityStorageSnapshot JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -2862,9 +2848,9 @@ namespace Azure.ResourceManager.Hci.Models
         internal CapacityVolumeSnapshot() { }
         public string Id { get { throw null; } }
         public string Path { get { throw null; } }
-        public string SizeConsumedInBytes { get { throw null; } }
-        public string SizeInBytes { get { throw null; } }
-        public string SizeRemainingInBytes { get { throw null; } }
+        public long? SizeConsumedInBytes { get { throw null; } }
+        public long? SizeInBytes { get { throw null; } }
+        public long? SizeRemainingInBytes { get { throw null; } }
         protected virtual Azure.ResourceManager.Hci.Models.CapacityVolumeSnapshot JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.Hci.Models.CapacityVolumeSnapshot PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -2936,11 +2922,11 @@ namespace Azure.ResourceManager.Hci.Models
         private readonly object _dummy;
         private readonly int _dummyPrimitive;
         public ClusterNodeState(string value) { throw null; }
-        public static Azure.ResourceManager.Hci.Models.ClusterNodeState NodeDown { get { throw null; } }
-        public static Azure.ResourceManager.Hci.Models.ClusterNodeState NodeJoining { get { throw null; } }
-        public static Azure.ResourceManager.Hci.Models.ClusterNodeState NodePaused { get { throw null; } }
-        public static Azure.ResourceManager.Hci.Models.ClusterNodeState NodeUp { get { throw null; } }
+        public static Azure.ResourceManager.Hci.Models.ClusterNodeState Down { get { throw null; } }
+        public static Azure.ResourceManager.Hci.Models.ClusterNodeState Joining { get { throw null; } }
+        public static Azure.ResourceManager.Hci.Models.ClusterNodeState Paused { get { throw null; } }
         public static Azure.ResourceManager.Hci.Models.ClusterNodeState Unknown { get { throw null; } }
+        public static Azure.ResourceManager.Hci.Models.ClusterNodeState Up { get { throw null; } }
         public bool Equals(Azure.ResourceManager.Hci.Models.ClusterNodeState other) { throw null; }
         public override bool Equals(object obj) { throw null; }
         public override int GetHashCode() { throw null; }
@@ -3022,7 +3008,7 @@ namespace Azure.ResourceManager.Hci.Models
     {
         internal ConfidentialVmProfile() { }
         public Azure.ResourceManager.Hci.Models.IgvmStatus? IgvmStatus { get { throw null; } }
-        public System.Collections.Generic.IList<Azure.ResourceManager.Hci.Models.IgvmStatusDetail> StatusDetails { get { throw null; } }
+        public System.Collections.Generic.IReadOnlyList<Azure.ResourceManager.Hci.Models.IgvmStatusDetail> StatusDetails { get { throw null; } }
         protected virtual Azure.ResourceManager.Hci.Models.ConfidentialVmProfile JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.Hci.Models.ConfidentialVmProfile PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -3102,7 +3088,7 @@ namespace Azure.ResourceManager.Hci.Models
     {
         internal DdaDetails() { }
         public string DdaPool { get { throw null; } }
-        public Azure.ResourceManager.Hci.Models.WorkloadDetails WorkloadDetail { get { throw null; } }
+        public Azure.ResourceManager.Hci.Models.GpuWorkloadDetails WorkloadDetail { get { throw null; } }
         protected virtual Azure.ResourceManager.Hci.Models.DdaDetails JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.Hci.Models.DdaDetails PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -3949,13 +3935,13 @@ namespace Azure.ResourceManager.Hci.Models
     {
         internal EdgeMachineGpuJobProperties() { }
         public Azure.ResourceManager.Hci.Models.EceDeploymentMode? DeploymentMode { get { throw null; } set { } }
-        public System.DateTimeOffset? EndTimeUtc { get { throw null; } }
+        public System.DateTimeOffset? EndsOn { get { throw null; } }
         public Azure.ResponseError Error { get { throw null; } }
         public string GpuId { get { throw null; } }
         public string JobId { get { throw null; } }
         public Azure.ResourceManager.Hci.Models.HciProvisioningState? ProvisioningState { get { throw null; } }
         public Azure.ResourceManager.Hci.Models.HciClusterJobReportedProperties ReportedProperties { get { throw null; } }
-        public System.DateTimeOffset? StartTimeUtc { get { throw null; } }
+        public System.DateTimeOffset? StartsOn { get { throw null; } }
         public Azure.ResourceManager.Hci.Models.HciJobStatus? Status { get { throw null; } }
         protected virtual Azure.ResourceManager.Hci.Models.EdgeMachineGpuJobProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -3971,21 +3957,21 @@ namespace Azure.ResourceManager.Hci.Models
     {
         public EdgeMachineGpuProperties() { }
         public string AcceleratorType { get { throw null; } }
-        public bool? Assignable { get { throw null; } }
         public string AssignmentStatus { get { throw null; } }
         public Azure.ResourceManager.Hci.Models.DdaDetails DdaDetails { get { throw null; } }
         public string GpuId { get { throw null; } }
         public Azure.ResourceManager.Hci.Models.GpuMode? GpuMode { get { throw null; } }
         public string HostDriverVersion { get { throw null; } }
+        public bool? IsAssignable { get { throw null; } }
+        public bool? IsPartitionable { get { throw null; } }
         public string Manufacturer { get { throw null; } }
         public string MemoryModel { get { throw null; } }
         public string Model { get { throw null; } }
-        public bool? Partitionable { get { throw null; } }
         public Azure.ResourceManager.Hci.Models.GpuPartitionDetails PartitionDetails { get { throw null; } }
         public string PciLocation { get { throw null; } }
         public Azure.ResourceManager.Hci.Models.HciProvisioningState? ProvisioningState { get { throw null; } }
         public string Status { get { throw null; } }
-        public string TotalMemoryInBytes { get { throw null; } }
+        public long? TotalMemoryInBytes { get { throw null; } }
         protected virtual Azure.ResourceManager.Hci.Models.EdgeMachineGpuProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.Hci.Models.EdgeMachineGpuProperties PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -4441,7 +4427,8 @@ namespace Azure.ResourceManager.Hci.Models
         public Azure.ResourceManager.Hci.Models.HciDeploymentOSProfile OSProfile { get { throw null; } }
         public Azure.ResourceManager.Hci.Models.SbeDeploymentPackageInfo SbeDeploymentPackageInfo { get { throw null; } }
         public System.Collections.Generic.IReadOnlyList<Azure.ResourceManager.Hci.Models.StorageInitiator> StorageInitiators { get { throw null; } }
-        public Azure.ResourceManager.Hci.Models.StorageProfile StorageProfile { get { throw null; } }
+        public long? StoragePoolableDisksCount { get { throw null; } }
+        public Azure.ResourceManager.Hci.Models.EdgeMachineStorageProfile StorageProfile { get { throw null; } }
         public System.Collections.Generic.IReadOnlyList<Azure.ResourceManager.Hci.Models.EdgeMachineWorkloadInventoryItem> WorkloadInventory { get { throw null; } }
         public System.DateTimeOffset? WorkloadInventoryLastUpdatedOn { get { throw null; } }
         protected virtual Azure.ResourceManager.Hci.Models.EdgeMachineReportedProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -4559,6 +4546,21 @@ namespace Azure.ResourceManager.Hci.Models
         Azure.ResourceManager.Hci.Models.EdgeMachineStorageNetwork System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.EdgeMachineStorageNetwork>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.EdgeMachineStorageNetwork>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.EdgeMachineStorageNetwork>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class EdgeMachineStorageProfile : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Models.EdgeMachineStorageProfile>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.EdgeMachineStorageProfile>
+    {
+        internal EdgeMachineStorageProfile() { }
+        public string LocalAvailabilityZoneName { get { throw null; } }
+        public long? PoolableDisksCount { get { throw null; } }
+        protected virtual Azure.ResourceManager.Hci.Models.EdgeMachineStorageProfile JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.Hci.Models.EdgeMachineStorageProfile PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.Hci.Models.EdgeMachineStorageProfile System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Models.EdgeMachineStorageProfile>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Models.EdgeMachineStorageProfile>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.Hci.Models.EdgeMachineStorageProfile System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.EdgeMachineStorageProfile>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.EdgeMachineStorageProfile>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.EdgeMachineStorageProfile>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     public partial class EdgeMachineVirtualSwitchConfigurationOverrides : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Models.EdgeMachineVirtualSwitchConfigurationOverrides>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.EdgeMachineVirtualSwitchConfigurationOverrides>
     {
@@ -4685,28 +4687,14 @@ namespace Azure.ResourceManager.Hci.Models
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.ForcePushNetworkAdapterJobProperties>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.ForcePushNetworkAdapterJobProperties>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
-    public partial class GpuCreatePartitionJobProperties : Azure.ResourceManager.Hci.Models.ClusterJobProperties, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Models.GpuCreatePartitionJobProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.GpuCreatePartitionJobProperties>
-    {
-        public GpuCreatePartitionJobProperties(int partitionCount) { }
-        public int PartitionCount { get { throw null; } set { } }
-        protected override Azure.ResourceManager.Hci.Models.ClusterJobProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected override Azure.ResourceManager.Hci.Models.ClusterJobProperties PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected override System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Hci.Models.GpuCreatePartitionJobProperties System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Models.GpuCreatePartitionJobProperties>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Models.GpuCreatePartitionJobProperties>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Hci.Models.GpuCreatePartitionJobProperties System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.GpuCreatePartitionJobProperties>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.GpuCreatePartitionJobProperties>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.GpuCreatePartitionJobProperties>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
     public readonly partial struct GpuMode : System.IEquatable<Azure.ResourceManager.Hci.Models.GpuMode>
     {
         private readonly object _dummy;
         private readonly int _dummyPrimitive;
         public GpuMode(string value) { throw null; }
-        public static Azure.ResourceManager.Hci.Models.GpuMode DDA { get { throw null; } }
-        public static Azure.ResourceManager.Hci.Models.GpuMode GPUP { get { throw null; } }
+        public static Azure.ResourceManager.Hci.Models.GpuMode Dda { get { throw null; } }
+        public static Azure.ResourceManager.Hci.Models.GpuMode GpuP { get { throw null; } }
         public static Azure.ResourceManager.Hci.Models.GpuMode Unknown { get { throw null; } }
         public bool Equals(Azure.ResourceManager.Hci.Models.GpuMode other) { throw null; }
         public override bool Equals(object obj) { throw null; }
@@ -4717,6 +4705,25 @@ namespace Azure.ResourceManager.Hci.Models
         public static bool operator !=(Azure.ResourceManager.Hci.Models.GpuMode left, Azure.ResourceManager.Hci.Models.GpuMode right) { throw null; }
         public override string ToString() { throw null; }
     }
+    public partial class GpuPartition : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Models.GpuPartition>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.GpuPartition>
+    {
+        internal GpuPartition() { }
+        public string CurrentDecode { get { throw null; } }
+        public string CurrentEncode { get { throw null; } }
+        public string CurrentVram { get { throw null; } }
+        public int? PartitionId { get { throw null; } }
+        public string UniqueId { get { throw null; } }
+        public Azure.ResourceManager.Hci.Models.GpuWorkloadDetails WorkloadDetail { get { throw null; } }
+        protected virtual Azure.ResourceManager.Hci.Models.GpuPartition JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.Hci.Models.GpuPartition PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.Hci.Models.GpuPartition System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Models.GpuPartition>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Models.GpuPartition>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.Hci.Models.GpuPartition System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.GpuPartition>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.GpuPartition>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.GpuPartition>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
     public partial class GpuPartitionDetails : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Models.GpuPartitionDetails>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.GpuPartitionDetails>
     {
         internal GpuPartitionDetails() { }
@@ -4726,11 +4733,11 @@ namespace Azure.ResourceManager.Hci.Models
         public int? AvailablePartitions { get { throw null; } }
         public string AvailableVram { get { throw null; } }
         public string PartitionableGpuName { get { throw null; } }
-        public System.Collections.Generic.IReadOnlyList<Azure.ResourceManager.Hci.Models.PartitionDetails> Partitions { get { throw null; } }
-        public string PartitionSizeMb { get { throw null; } }
+        public System.Collections.Generic.IReadOnlyList<Azure.ResourceManager.Hci.Models.GpuPartition> Partitions { get { throw null; } }
+        public int? PartitionSizeInMB { get { throw null; } }
         public int? TotalPartitions { get { throw null; } }
         public string TotalVram { get { throw null; } }
-        public System.Collections.Generic.IReadOnlyList<string> ValidPartitionCount { get { throw null; } }
+        public System.Collections.Generic.IReadOnlyList<int> ValidPartitionCounts { get { throw null; } }
         protected virtual Azure.ResourceManager.Hci.Models.GpuPartitionDetails JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.Hci.Models.GpuPartitionDetails PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -4740,6 +4747,24 @@ namespace Azure.ResourceManager.Hci.Models
         Azure.ResourceManager.Hci.Models.GpuPartitionDetails System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.GpuPartitionDetails>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.GpuPartitionDetails>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.GpuPartitionDetails>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class GpuWorkloadDetails : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Models.GpuWorkloadDetails>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.GpuWorkloadDetails>
+    {
+        internal GpuWorkloadDetails() { }
+        public string SlotLocation { get { throw null; } }
+        public string WorkloadId { get { throw null; } }
+        public string WorkloadName { get { throw null; } }
+        public string WorkloadStatus { get { throw null; } }
+        public string WorkloadType { get { throw null; } }
+        protected virtual Azure.ResourceManager.Hci.Models.GpuWorkloadDetails JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.Hci.Models.GpuWorkloadDetails PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.Hci.Models.GpuWorkloadDetails System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Models.GpuWorkloadDetails>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Models.GpuWorkloadDetails>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.Hci.Models.GpuWorkloadDetails System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.GpuWorkloadDetails>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.GpuWorkloadDetails>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.GpuWorkloadDetails>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
     public readonly partial struct HardwareClass : System.IEquatable<Azure.ResourceManager.Hci.Models.HardwareClass>
@@ -4852,6 +4877,20 @@ namespace Azure.ResourceManager.Hci.Models
         public static bool operator !=(Azure.ResourceManager.Hci.Models.HciClusterAccessLevel left, Azure.ResourceManager.Hci.Models.HciClusterAccessLevel right) { throw null; }
         public override string ToString() { throw null; }
     }
+    public partial class HciClusterCapacitySettingPatch : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Models.HciClusterCapacitySettingPatch>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.HciClusterCapacitySettingPatch>
+    {
+        public HciClusterCapacitySettingPatch() { }
+        public Azure.ResourceManager.Hci.Models.AppliedCapacityPolicy AppliedPolicy { get { throw null; } set { } }
+        protected virtual Azure.ResourceManager.Hci.Models.HciClusterCapacitySettingPatch JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected virtual Azure.ResourceManager.Hci.Models.HciClusterCapacitySettingPatch PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.Hci.Models.HciClusterCapacitySettingPatch System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Models.HciClusterCapacitySettingPatch>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Models.HciClusterCapacitySettingPatch>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.Hci.Models.HciClusterCapacitySettingPatch System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.HciClusterCapacitySettingPatch>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.HciClusterCapacitySettingPatch>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.HciClusterCapacitySettingPatch>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
     public partial class HciClusterCertificateContent : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Models.HciClusterCertificateContent>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.HciClusterCertificateContent>
     {
         public HciClusterCertificateContent() { }
@@ -4952,6 +4991,7 @@ namespace Azure.ResourceManager.Hci.Models
         public string NamingPrefix { get { throw null; } set { } }
         public Azure.ResourceManager.Hci.Models.DeploymentSettingObservability Observability { get { throw null; } set { } }
         public Azure.ResourceManager.Hci.Models.OptionalServices OptionalServices { get { throw null; } set { } }
+        public string OptionalServicesCustomLocation { get { throw null; } set { } }
         public System.Collections.Generic.IList<Azure.ResourceManager.Hci.Models.DeploymentSettingPhysicalNodes> PhysicalNodes { get { throw null; } }
         public Azure.ResourceManager.Hci.Models.DeploymentSettingNetworkController SdnIntegrationNetworkController { get { throw null; } set { } }
         public System.Collections.Generic.IList<Azure.ResourceManager.Hci.Models.EceDeploymentSecrets> Secrets { get { throw null; } }
@@ -5803,6 +5843,20 @@ namespace Azure.ResourceManager.Hci.Models
         Azure.ResourceManager.Hci.Models.HciExtensionInstanceView System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.HciExtensionInstanceView>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.HciExtensionInstanceView>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.HciExtensionInstanceView>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+    }
+    public partial class HciGpuCreatePartitionJobProperties : Azure.ResourceManager.Hci.Models.ClusterJobProperties, System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Models.HciGpuCreatePartitionJobProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.HciGpuCreatePartitionJobProperties>
+    {
+        public HciGpuCreatePartitionJobProperties(int partitionCount) { }
+        public int PartitionCount { get { throw null; } set { } }
+        protected override Azure.ResourceManager.Hci.Models.ClusterJobProperties JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected override void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        protected override Azure.ResourceManager.Hci.Models.ClusterJobProperties PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        protected override System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        Azure.ResourceManager.Hci.Models.HciGpuCreatePartitionJobProperties System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Models.HciGpuCreatePartitionJobProperties>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Models.HciGpuCreatePartitionJobProperties>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
+        Azure.ResourceManager.Hci.Models.HciGpuCreatePartitionJobProperties System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.HciGpuCreatePartitionJobProperties>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.HciGpuCreatePartitionJobProperties>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
+        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.HciGpuCreatePartitionJobProperties>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     [System.Runtime.InteropServices.StructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential)]
     public readonly partial struct HciHealthState : System.IEquatable<Azure.ResourceManager.Hci.Models.HciHealthState>
@@ -7405,25 +7459,6 @@ namespace Azure.ResourceManager.Hci.Models
         public static bool operator !=(Azure.ResourceManager.Hci.Models.OwnershipVoucherValidationStatus left, Azure.ResourceManager.Hci.Models.OwnershipVoucherValidationStatus right) { throw null; }
         public override string ToString() { throw null; }
     }
-    public partial class PartitionDetails : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Models.PartitionDetails>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.PartitionDetails>
-    {
-        internal PartitionDetails() { }
-        public string CurrentDecode { get { throw null; } }
-        public string CurrentEncode { get { throw null; } }
-        public string CurrentVram { get { throw null; } }
-        public int? PartitionId { get { throw null; } }
-        public string UniqueId { get { throw null; } }
-        public Azure.ResourceManager.Hci.Models.WorkloadDetails WorkloadDetail { get { throw null; } }
-        protected virtual Azure.ResourceManager.Hci.Models.PartitionDetails JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Hci.Models.PartitionDetails PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Hci.Models.PartitionDetails System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Models.PartitionDetails>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Models.PartitionDetails>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Hci.Models.PartitionDetails System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.PartitionDetails>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.PartitionDetails>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.PartitionDetails>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-    }
     public partial class PerNodeArcState : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Models.PerNodeArcState>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.PerNodeArcState>
     {
         internal PerNodeArcState() { }
@@ -7758,7 +7793,7 @@ namespace Azure.ResourceManager.Hci.Models
         internal ReportedCapacitySnapshot() { }
         public Azure.ResourceManager.Hci.Models.CapacityCpuSnapshot Cpu { get { throw null; } }
         public Azure.ResourceManager.Hci.Models.CapacityGpuSnapshot Gpu { get { throw null; } }
-        public System.DateTimeOffset? LastUpdated { get { throw null; } }
+        public System.DateTimeOffset? LastUpdatedOn { get { throw null; } }
         public System.Collections.Generic.IReadOnlyList<Azure.ResourceManager.Hci.Models.CapacityMachineSnapshot> Machines { get { throw null; } }
         public Azure.ResourceManager.Hci.Models.CapacityMemorySnapshot Memory { get { throw null; } }
         public Azure.ResourceManager.Hci.Models.CapacityNetworkingSnapshot Networking { get { throw null; } }
@@ -8104,21 +8139,6 @@ namespace Azure.ResourceManager.Hci.Models
         public static implicit operator Azure.ResourceManager.Hci.Models.StorageInitiatorType? (string value) { throw null; }
         public static bool operator !=(Azure.ResourceManager.Hci.Models.StorageInitiatorType left, Azure.ResourceManager.Hci.Models.StorageInitiatorType right) { throw null; }
         public override string ToString() { throw null; }
-    }
-    public partial class StorageProfile : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Models.StorageProfile>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.StorageProfile>
-    {
-        internal StorageProfile() { }
-        public string LocalAvailabilityZoneName { get { throw null; } }
-        public long? PoolableDisksCount { get { throw null; } }
-        protected virtual Azure.ResourceManager.Hci.Models.StorageProfile JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Hci.Models.StorageProfile PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Hci.Models.StorageProfile System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Models.StorageProfile>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Models.StorageProfile>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Hci.Models.StorageProfile System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.StorageProfile>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.StorageProfile>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.StorageProfile>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
     public partial class StorageS2dConfig : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Models.StorageS2dConfig>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.StorageS2dConfig>
     {
@@ -8525,23 +8545,5 @@ namespace Azure.ResourceManager.Hci.Models
         public static implicit operator Azure.ResourceManager.Hci.Models.WindowsServerSubscription? (string value) { throw null; }
         public static bool operator !=(Azure.ResourceManager.Hci.Models.WindowsServerSubscription left, Azure.ResourceManager.Hci.Models.WindowsServerSubscription right) { throw null; }
         public override string ToString() { throw null; }
-    }
-    public partial class WorkloadDetails : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Models.WorkloadDetails>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.WorkloadDetails>
-    {
-        internal WorkloadDetails() { }
-        public string SlotLocation { get { throw null; } }
-        public string WorkloadId { get { throw null; } }
-        public string WorkloadName { get { throw null; } }
-        public string WorkloadStatus { get { throw null; } }
-        public string WorkloadType { get { throw null; } }
-        protected virtual Azure.ResourceManager.Hci.Models.WorkloadDetails JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        protected virtual Azure.ResourceManager.Hci.Models.WorkloadDetails PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        protected virtual System.BinaryData PersistableModelWriteCore(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        Azure.ResourceManager.Hci.Models.WorkloadDetails System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Models.WorkloadDetails>.Create(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        void System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.Hci.Models.WorkloadDetails>.Write(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
-        Azure.ResourceManager.Hci.Models.WorkloadDetails System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.WorkloadDetails>.Create(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        string System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.WorkloadDetails>.GetFormatFromOptions(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
-        System.BinaryData System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.Hci.Models.WorkloadDetails>.Write(System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
     }
 }
