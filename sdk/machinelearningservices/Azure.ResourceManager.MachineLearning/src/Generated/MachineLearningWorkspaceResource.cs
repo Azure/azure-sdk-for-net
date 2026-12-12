@@ -60,7 +60,7 @@ namespace Azure.ResourceManager.MachineLearning
         {
             TryGetApiVersion(ResourceType, out string machineLearningWorkspaceApiVersion);
             _workspacesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.MachineLearning", ResourceType.Namespace, Diagnostics);
-            _workspacesRestClient = new Workspaces(_workspacesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, machineLearningWorkspaceApiVersion ?? "2026-07-01");
+            _workspacesRestClient = new Workspaces(_workspacesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.MachineLearningServices/workspaces", out string workspacesApiVersionOverride) ? workspacesApiVersionOverride : "2026-07-01");
             _workspaceFeaturesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.MachineLearning", ResourceType.Namespace, Diagnostics);
             _workspaceFeaturesRestClient = new WorkspaceFeatures(_workspaceFeaturesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, machineLearningWorkspaceApiVersion ?? "2026-07-01");
             _privateLinkResourcesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.MachineLearning", ResourceType.Namespace, Diagnostics);
@@ -561,7 +561,7 @@ namespace Azure.ResourceManager.MachineLearning
             {
                 CancellationToken = cancellationToken
             };
-            return new MachineLearningUserFeatureAsyncCollectionResultOfT(
+            return new WorkspaceFeatures.GetWorkspaceFeaturesAsyncCollectionResultOfT(
                 _workspaceFeaturesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -599,7 +599,7 @@ namespace Azure.ResourceManager.MachineLearning
             {
                 CancellationToken = cancellationToken
             };
-            return new MachineLearningUserFeatureCollectionResultOfT(
+            return new WorkspaceFeatures.GetWorkspaceFeaturesCollectionResultOfT(
                 _workspaceFeaturesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1135,7 +1135,7 @@ namespace Azure.ResourceManager.MachineLearning
             {
                 CancellationToken = cancellationToken
             };
-            return new MachineLearningPrivateLinkResourceAsyncCollectionResultOfT(
+            return new PrivateLinkResources.GetPrivateLinkResourcesAsyncCollectionResultOfT(
                 _privateLinkResourcesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1177,7 +1177,7 @@ namespace Azure.ResourceManager.MachineLearning
             {
                 CancellationToken = cancellationToken
             };
-            return new MachineLearningPrivateLinkResourceCollectionResultOfT(
+            return new PrivateLinkResources.GetPrivateLinkResourcesCollectionResultOfT(
                 _privateLinkResourcesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

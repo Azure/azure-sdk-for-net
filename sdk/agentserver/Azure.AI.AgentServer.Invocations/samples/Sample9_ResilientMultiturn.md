@@ -5,6 +5,8 @@ This sample demonstrates a **multi-turn conversational agent** backed by a durab
 ## Key concepts
 
 - **Multi-turn task**: `AddResilientMultiTurnTask` with `steerable: true` — accepts a new input while a turn is still running.
+- **Explicit opt-in**: call `SetResilientTasksEnabled()` on the host or service collection before
+  startup. Registering the multi-turn task alone does not initialize task storage or recovery.
 - **Session convergence**: the same `TaskId` is reused for every turn, so the chain accumulates context.
 - **DeleteAsync**: explicitly ends the chain when the conversation is over.
 - **No streaming required**: the response is a simple JSON reply (though you could combine this with SSE).
@@ -12,7 +14,7 @@ This sample demonstrates a **multi-turn conversational agent** backed by a durab
 ## Prerequisites
 
 ```dotnetcli
-dotnet add package Azure.AI.AgentServer.Invocations --prerelease
+dotnet add package Azure.AI.AgentServer.Invocations
 ```
 
 ## The durable, steerable producer task
@@ -20,6 +22,12 @@ dotnet add package Azure.AI.AgentServer.Invocations --prerelease
 Each turn runs this producer. It persists the turn count in durable `Metadata` and, while
 running, observes `ctx.PendingInputCount` so a newly-arrived (steering) message can wrap up
 the in-flight turn early:
+
+`FoundryStateStore` is experimental and may change or be removed. Its `AAAS004` diagnostic is a compile-time error unless suppressed:
+
+```C#
+#pragma warning disable AAAS004
+```
 
 ```C# Snippet:ResilientMultiturn_ProducerTask
 /// <summary>

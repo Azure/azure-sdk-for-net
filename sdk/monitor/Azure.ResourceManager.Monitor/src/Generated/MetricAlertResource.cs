@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.Monitor
         {
             TryGetApiVersion(ResourceType, out string metricAlertApiVersion);
             _metricAlertsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Monitor", ResourceType.Namespace, Diagnostics);
-            _metricAlertsRestClient = new MetricAlerts(_metricAlertsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, metricAlertApiVersion ?? "2026-01-01");
+            _metricAlertsRestClient = new MetricAlerts(_metricAlertsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, resourceType => TryGetApiVersion(resourceType, out string apiVersion) ? apiVersion : null);
             _metricAlertsStatusClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Monitor", ResourceType.Namespace, Diagnostics);
             _metricAlertsStatusRestClient = new MetricAlertsStatus(_metricAlertsStatusClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, metricAlertApiVersion ?? "2026-01-01");
             ValidateResourceId(id);
@@ -429,7 +429,7 @@ namespace Azure.ResourceManager.Monitor
             {
                 CancellationToken = cancellationToken
             };
-            return new MetricAlertStatusAsyncCollectionResultOfT(
+            return new MetricAlertsStatus.GetAllMetricAlertsStatusAsyncCollectionResultOfT(
                 _metricAlertsStatusRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -467,7 +467,7 @@ namespace Azure.ResourceManager.Monitor
             {
                 CancellationToken = cancellationToken
             };
-            return new MetricAlertStatusCollectionResultOfT(
+            return new MetricAlertsStatus.GetAllMetricAlertsStatusCollectionResultOfT(
                 _metricAlertsStatusRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -510,7 +510,7 @@ namespace Azure.ResourceManager.Monitor
             {
                 CancellationToken = cancellationToken
             };
-            return new MetricAlertStatusAsync0CollectionResultOfT(
+            return new MetricAlertsStatus.GetAllMetricAlertsStatusByNameAsyncCollectionResultOfT(
                 _metricAlertsStatusRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -554,7 +554,7 @@ namespace Azure.ResourceManager.Monitor
             {
                 CancellationToken = cancellationToken
             };
-            return new MetricAlertStatus0CollectionResultOfT(
+            return new MetricAlertsStatus.GetAllMetricAlertsStatusByNameCollectionResultOfT(
                 _metricAlertsStatusRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

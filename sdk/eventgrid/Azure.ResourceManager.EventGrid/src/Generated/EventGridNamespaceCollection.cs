@@ -39,9 +39,8 @@ namespace Azure.ResourceManager.EventGrid
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
         internal EventGridNamespaceCollection(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            TryGetApiVersion(EventGridNamespaceResource.ResourceType, out string eventGridNamespaceApiVersion);
             _namespacesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.EventGrid", EventGridNamespaceResource.ResourceType.Namespace, Diagnostics);
-            _namespacesRestClient = new Namespaces(_namespacesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, eventGridNamespaceApiVersion ?? "2026-06-15-preview");
+            _namespacesRestClient = new Namespaces(_namespacesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.EventGrid/namespaces", out string namespacesApiVersionOverride) ? namespacesApiVersionOverride : "2026-06-15-preview");
             ValidateResourceId(id);
         }
 
@@ -296,7 +295,7 @@ namespace Azure.ResourceManager.EventGrid
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EventGridNamespaceData, EventGridNamespaceResource>(new EventGridNamespaceDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<EventGridNamespaceData, EventGridNamespaceResource>(new Namespaces.GetByResourceGroupAsyncCollectionResultOfT(
                 _namespacesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -333,7 +332,7 @@ namespace Azure.ResourceManager.EventGrid
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EventGridNamespaceData, EventGridNamespaceResource>(new EventGridNamespaceDataCollectionResultOfT(
+            return new PageableWrapper<EventGridNamespaceData, EventGridNamespaceResource>(new Namespaces.GetByResourceGroupCollectionResultOfT(
                 _namespacesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

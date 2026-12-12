@@ -195,7 +195,7 @@ namespace Azure.ResourceManager.EventGrid
 
         /// <summary> IP address type for the namespace resource. </summary>
         [WirePath("properties.ipAddressType")]
-        public IPAddressType? IPAddressType
+        public EventGridNamespaceIPAddressType? IPAddressType
         {
             get
             {
@@ -213,7 +213,7 @@ namespace Azure.ResourceManager.EventGrid
 
         /// <summary> Auto-scale configuration for the namespace resource. </summary>
         [WirePath("properties.autoScaleConfiguration")]
-        public AutoScaleConfiguration AutoScaleConfiguration
+        public EventGridNamespaceAutoScaleConfiguration AutoScaleConfiguration
         {
             get
             {

@@ -34,7 +34,7 @@ namespace Azure.ResourceManager.EventGrid.Models
         /// <param name="ipAddressType"> IP address type for the namespace resource. </param>
         /// <param name="autoScaleConfiguration"> Auto-scale configuration for the namespace resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal NamespaceUpdateParameterProperties(UpdateTopicSpacesConfigurationInfo topicSpacesConfiguration, UpdateTopicsConfigurationInfo topicsConfiguration, EventGridPublicNetworkAccess? publicNetworkAccess, IList<EventGridInboundIPRule> inboundIPRules, IPAddressType? ipAddressType, UpdateAutoScaleConfiguration autoScaleConfiguration, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal NamespaceUpdateParameterProperties(UpdateTopicSpacesConfigurationInfo topicSpacesConfiguration, UpdateTopicsConfigurationInfo topicsConfiguration, EventGridPublicNetworkAccess? publicNetworkAccess, IList<EventGridInboundIPRule> inboundIPRules, EventGridNamespaceIPAddressType? ipAddressType, EventGridNamespaceAutoScalePatch autoScaleConfiguration, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             TopicSpacesConfiguration = topicSpacesConfiguration;
             TopicsConfiguration = topicsConfiguration;
@@ -66,11 +66,11 @@ namespace Azure.ResourceManager.EventGrid.Models
 
         /// <summary> IP address type for the namespace resource. </summary>
         [WirePath("ipAddressType")]
-        public IPAddressType? IPAddressType { get; set; }
+        public EventGridNamespaceIPAddressType? IPAddressType { get; set; }
 
         /// <summary> Auto-scale configuration for the namespace resource. </summary>
         [WirePath("autoScaleConfiguration")]
-        public UpdateAutoScaleConfiguration AutoScaleConfiguration { get; set; }
+        public EventGridNamespaceAutoScalePatch AutoScaleConfiguration { get; set; }
 
         /// <summary> Custom domain info for topics configuration. </summary>
         [WirePath("topicsConfiguration.customDomains")]

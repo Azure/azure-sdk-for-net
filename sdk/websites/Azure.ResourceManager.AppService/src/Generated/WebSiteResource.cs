@@ -58,7 +58,7 @@ namespace Azure.ResourceManager.AppService
         {
             TryGetApiVersion(ResourceType, out string webSiteApiVersion);
             _sitesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.AppService", ResourceType.Namespace, Diagnostics);
-            _sitesRestClient = new Sites(_sitesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, webSiteApiVersion ?? "2026-03-15");
+            _sitesRestClient = new Sites(_sitesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, resourceType => TryGetApiVersion(resourceType, out string apiVersion) ? apiVersion : null);
             _siteRecommendationsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.AppService", ResourceType.Namespace, Diagnostics);
             _siteRecommendationsRestClient = new SiteRecommendations(_siteRecommendationsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, webSiteApiVersion ?? "2026-03-15");
             _siteWorkflowsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.AppService", ResourceType.Namespace, Diagnostics);
@@ -525,7 +525,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AppServiceRecommendationAsync1CollectionResultOfT(
+            return new SiteRecommendations.GetHistoryForWebAppRecommendationsAsyncCollectionResultOfT(
                 _siteRecommendationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -567,7 +567,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AppServiceRecommendation1CollectionResultOfT(
+            return new SiteRecommendations.GetHistoryForWebAppRecommendationsCollectionResultOfT(
                 _siteRecommendationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -609,7 +609,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AppServiceRecommendationAsync2CollectionResultOfT(
+            return new SiteRecommendations.GetRecommendedRulesForWebAppRecommendationsAsyncCollectionResultOfT(
                 _siteRecommendationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -651,7 +651,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AppServiceRecommendation2CollectionResultOfT(
+            return new SiteRecommendations.GetRecommendedRulesForWebAppRecommendationsCollectionResultOfT(
                 _siteRecommendationsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2146,7 +2146,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new WebSiteResourceGetNetworkTraceOperationAsyncCollectionResultOfT(
+            return new Sites.GetNetworkTraceOperationAsyncCollectionResultOfT(
                 _sitesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2190,7 +2190,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new WebSiteResourceGetNetworkTraceOperationCollectionResultOfT(
+            return new Sites.GetNetworkTraceOperationCollectionResultOfT(
                 _sitesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2234,7 +2234,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new WebSiteResourceGetNetworkTraceOperationV2AsyncCollectionResultOfT(
+            return new Sites.GetNetworkTraceOperationV2AsyncCollectionResultOfT(
                 _sitesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2278,7 +2278,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new WebSiteResourceGetNetworkTraceOperationV2CollectionResultOfT(
+            return new Sites.GetNetworkTraceOperationV2CollectionResultOfT(
                 _sitesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2322,7 +2322,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new WebSiteResourceGetNetworkTracesAsyncCollectionResultOfT(
+            return new Sites.GetNetworkTracesAsyncCollectionResultOfT(
                 _sitesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2366,7 +2366,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new WebSiteResourceGetNetworkTracesCollectionResultOfT(
+            return new Sites.GetNetworkTracesCollectionResultOfT(
                 _sitesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2410,7 +2410,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new WebSiteResourceGetNetworkTracesV2AsyncCollectionResultOfT(
+            return new Sites.GetNetworkTracesV2AsyncCollectionResultOfT(
                 _sitesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -2454,7 +2454,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new WebSiteResourceGetNetworkTracesV2CollectionResultOfT(
+            return new Sites.GetNetworkTracesV2CollectionResultOfT(
                 _sitesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -3261,7 +3261,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AppServiceNetworkSecurityPerimeterConfigurationAsyncCollectionResultOfT(
+            return new Sites.GetNetworkSecurityPerimeterConfigurationsAsyncCollectionResultOfT(
                 _sitesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -3299,7 +3299,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AppServiceNetworkSecurityPerimeterConfigurationCollectionResultOfT(
+            return new Sites.GetNetworkSecurityPerimeterConfigurationsCollectionResultOfT(
                 _sitesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -3338,7 +3338,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new PerfMonResponseInfoAsync0CollectionResultOfT(
+            return new Sites.GetPerfMonCountersAsyncCollectionResultOfT(
                 _sitesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -3378,7 +3378,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new PerfMonResponseInfo0CollectionResultOfT(
+            return new Sites.GetPerfMonCountersCollectionResultOfT(
                 _sitesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -3719,7 +3719,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new WebAppBackupDataAsync1CollectionResultOfT(
+            return new Sites.GetAllSiteBackupDataAsyncCollectionResultOfT(
                 _sitesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -3757,7 +3757,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new WebAppBackupData1CollectionResultOfT(
+            return new Sites.GetAllSiteBackupDataCollectionResultOfT(
                 _sitesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -3895,7 +3895,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new SlotDifferenceAsync0CollectionResultOfT(
+            return new Sites.GetSlotDifferencesFromProductionAsyncCollectionResultOfT(
                 _sitesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -3938,7 +3938,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new SlotDifference0CollectionResultOfT(
+            return new Sites.GetSlotDifferencesFromProductionCollectionResultOfT(
                 _sitesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -3977,7 +3977,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AppSnapshotAsync1CollectionResultOfT(
+            return new Sites.GetSnapshotsAsyncCollectionResultOfT(
                 _sitesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -4015,7 +4015,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AppSnapshot1CollectionResultOfT(
+            return new Sites.GetSnapshotsCollectionResultOfT(
                 _sitesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -4053,7 +4053,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AppSnapshotAsync2CollectionResultOfT(
+            return new Sites.GetSnapshotsFromDRSecondaryAsyncCollectionResultOfT(
                 _sitesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -4091,7 +4091,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AppSnapshot2CollectionResultOfT(
+            return new Sites.GetSnapshotsFromDRSecondaryCollectionResultOfT(
                 _sitesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -4312,7 +4312,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new CsmUsageQuotaAsync2CollectionResultOfT(
+            return new Sites.GetUsagesAsyncCollectionResultOfT(
                 _sitesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -4352,7 +4352,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new CsmUsageQuota2CollectionResultOfT(
+            return new Sites.GetUsagesCollectionResultOfT(
                 _sitesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

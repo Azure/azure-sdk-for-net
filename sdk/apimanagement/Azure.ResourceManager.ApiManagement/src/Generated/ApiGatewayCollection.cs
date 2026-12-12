@@ -40,9 +40,8 @@ namespace Azure.ResourceManager.ApiManagement
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
         internal ApiGatewayCollection(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            TryGetApiVersion(ApiGatewayResource.ResourceType, out string apiGatewayApiVersion);
             _apiGatewayClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.ApiManagement", ApiGatewayResource.ResourceType.Namespace, Diagnostics);
-            _apiGatewayRestClient = new ApiGateway(_apiGatewayClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, apiGatewayApiVersion ?? "2025-09-01-preview");
+            _apiGatewayRestClient = new ApiGateway(_apiGatewayClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.ApiManagement/gateways", out string apiGatewayApiVersionOverride) ? apiGatewayApiVersionOverride : "2025-09-01-preview");
             ValidateResourceId(id);
         }
 
@@ -297,7 +296,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ApiGatewayData, ApiGatewayResource>(new ApiGatewayDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ApiGatewayData, ApiGatewayResource>(new ApiGateway.GetByResourceGroupAsyncCollectionResultOfT(
                 _apiGatewayRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -334,7 +333,7 @@ namespace Azure.ResourceManager.ApiManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ApiGatewayData, ApiGatewayResource>(new ApiGatewayDataCollectionResultOfT(
+            return new PageableWrapper<ApiGatewayData, ApiGatewayResource>(new ApiGateway.GetByResourceGroupCollectionResultOfT(
                 _apiGatewayRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

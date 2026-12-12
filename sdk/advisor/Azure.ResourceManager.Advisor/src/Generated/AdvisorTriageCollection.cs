@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.Advisor
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AdvisorTriageData, AdvisorTriageResource>(new AdvisorTriageDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<AdvisorTriageData, AdvisorTriageResource>(new TriageResources.GetAllAsyncCollectionResultOfT(
                 _triageResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.Parent.Name,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.Advisor
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AdvisorTriageData, AdvisorTriageResource>(new AdvisorTriageDataCollectionResultOfT(
+            return new PageableWrapper<AdvisorTriageData, AdvisorTriageResource>(new TriageResources.GetAllCollectionResultOfT(
                 _triageResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.Parent.Name,

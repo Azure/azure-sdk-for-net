@@ -45,7 +45,7 @@ namespace Azure.ResourceManager.EventGrid.Models
         /// <param name="ipAddressType"> IP address type for the namespace resource. </param>
         /// <param name="autoScaleConfiguration"> Auto-scale configuration for the namespace resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal NamespaceProperties(IList<EventGridPrivateEndpointConnectionData> privateEndpointConnections, NamespaceProvisioningState? provisioningState, TopicsConfiguration topicsConfiguration, TopicSpacesConfiguration topicSpacesConfiguration, bool? isZoneRedundant, EventGridPublicNetworkAccess? publicNetworkAccess, IList<EventGridInboundIPRule> inboundIPRules, TlsVersion? minimumTlsVersionAllowed, IPAddressType? ipAddressType, AutoScaleConfiguration autoScaleConfiguration, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal NamespaceProperties(IList<EventGridPrivateEndpointConnectionData> privateEndpointConnections, NamespaceProvisioningState? provisioningState, TopicsConfiguration topicsConfiguration, TopicSpacesConfiguration topicSpacesConfiguration, bool? isZoneRedundant, EventGridPublicNetworkAccess? publicNetworkAccess, IList<EventGridInboundIPRule> inboundIPRules, TlsVersion? minimumTlsVersionAllowed, EventGridNamespaceIPAddressType? ipAddressType, EventGridNamespaceAutoScaleConfiguration autoScaleConfiguration, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             PrivateEndpointConnections = privateEndpointConnections;
             ProvisioningState = provisioningState;
@@ -103,10 +103,10 @@ namespace Azure.ResourceManager.EventGrid.Models
 
         /// <summary> IP address type for the namespace resource. </summary>
         [WirePath("ipAddressType")]
-        public IPAddressType? IPAddressType { get; set; }
+        public EventGridNamespaceIPAddressType? IPAddressType { get; set; }
 
         /// <summary> Auto-scale configuration for the namespace resource. </summary>
         [WirePath("autoScaleConfiguration")]
-        public AutoScaleConfiguration AutoScaleConfiguration { get; set; }
+        public EventGridNamespaceAutoScaleConfiguration AutoScaleConfiguration { get; set; }
     }
 }

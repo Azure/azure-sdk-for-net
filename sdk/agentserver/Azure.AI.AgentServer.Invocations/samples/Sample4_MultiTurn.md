@@ -5,7 +5,7 @@ This sample builds a travel planner agent that maintains conversational state ac
 ## Prerequisites
 
 ```dotnetcli
-dotnet add package Azure.AI.AgentServer.Invocations --prerelease
+dotnet add package Azure.AI.AgentServer.Invocations
 ```
 
 ## Implement the handler

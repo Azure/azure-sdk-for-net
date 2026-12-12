@@ -43,11 +43,11 @@ namespace Azure.ResourceManager.EdgeOrder.Mocking
 
         private ClientDiagnostics AddressResourcesClientDiagnostics => _addressResourcesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.EdgeOrder.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private AddressResources AddressResourcesRestClient => _addressResourcesRestClient ??= new AddressResources(AddressResourcesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2024-02-01");
+        private AddressResources AddressResourcesRestClient => _addressResourcesRestClient ??= new AddressResources(AddressResourcesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.EdgeOrder/addresses", out string apiVersion) ? apiVersion : "2024-02-01");
 
         private ClientDiagnostics OrderItemResourcesClientDiagnostics => _orderItemResourcesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.EdgeOrder.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private OrderItemResources OrderItemResourcesRestClient => _orderItemResourcesRestClient ??= new OrderItemResources(OrderItemResourcesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2024-02-01");
+        private OrderItemResources OrderItemResourcesRestClient => _orderItemResourcesRestClient ??= new OrderItemResources(OrderItemResourcesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.EdgeOrder/orderItems", out string apiVersion0) ? apiVersion0 : "2024-02-01");
 
         private ClientDiagnostics ProductsAndConfigurationsOperationGroupClientDiagnostics => _productsAndConfigurationsOperationGroupClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.EdgeOrder.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
@@ -85,7 +85,7 @@ namespace Azure.ResourceManager.EdgeOrder.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EdgeOrderAddressData, EdgeOrderAddressResource>(new EdgeOrderAddressDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<EdgeOrderAddressData, EdgeOrderAddressResource>(new AddressResources.GetBySubscriptionAsyncCollectionResultOfT(
                 AddressResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
@@ -123,7 +123,7 @@ namespace Azure.ResourceManager.EdgeOrder.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EdgeOrderAddressData, EdgeOrderAddressResource>(new EdgeOrderAddressData0CollectionResultOfT(
+            return new PageableWrapper<EdgeOrderAddressData, EdgeOrderAddressResource>(new AddressResources.GetBySubscriptionCollectionResultOfT(
                 AddressResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
@@ -162,7 +162,7 @@ namespace Azure.ResourceManager.EdgeOrder.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EdgeOrderItemData, EdgeOrderItemResource>(new EdgeOrderItemDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<EdgeOrderItemData, EdgeOrderItemResource>(new OrderItemResources.GetBySubscriptionAsyncCollectionResultOfT(
                 OrderItemResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
@@ -202,7 +202,7 @@ namespace Azure.ResourceManager.EdgeOrder.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EdgeOrderItemData, EdgeOrderItemResource>(new EdgeOrderItemData0CollectionResultOfT(
+            return new PageableWrapper<EdgeOrderItemData, EdgeOrderItemResource>(new OrderItemResources.GetBySubscriptionCollectionResultOfT(
                 OrderItemResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 filter,
@@ -243,7 +243,7 @@ namespace Azure.ResourceManager.EdgeOrder.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ProductConfigurationAsyncCollectionResultOfT(
+            return new ProductsAndConfigurationsOperationGroup.GetConfigurationsAsyncCollectionResultOfT(
                 ProductsAndConfigurationsOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 ConfigurationsContent.ToRequestContent(content),
@@ -282,7 +282,7 @@ namespace Azure.ResourceManager.EdgeOrder.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ProductConfigurationCollectionResultOfT(
+            return new ProductsAndConfigurationsOperationGroup.GetConfigurationsCollectionResultOfT(
                 ProductsAndConfigurationsOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 ConfigurationsContent.ToRequestContent(content),
@@ -322,7 +322,7 @@ namespace Azure.ResourceManager.EdgeOrder.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ProductFamilyAsyncCollectionResultOfT(
+            return new ProductsAndConfigurationsOperationGroup.GetProductFamiliesAsyncCollectionResultOfT(
                 ProductsAndConfigurationsOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 ProductFamiliesContent.ToRequestContent(content),
@@ -363,7 +363,7 @@ namespace Azure.ResourceManager.EdgeOrder.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ProductFamilyCollectionResultOfT(
+            return new ProductsAndConfigurationsOperationGroup.GetProductFamiliesCollectionResultOfT(
                 ProductsAndConfigurationsOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 ProductFamiliesContent.ToRequestContent(content),
@@ -399,7 +399,7 @@ namespace Azure.ResourceManager.EdgeOrder.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ProductFamiliesMetadataAsyncCollectionResultOfT(ProductsAndConfigurationsOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), skipToken, context, "MockableEdgeOrderSubscriptionResource.GetProductFamiliesMetadata");
+            return new ProductsAndConfigurationsOperationGroup.GetProductFamiliesMetadataAsyncCollectionResultOfT(ProductsAndConfigurationsOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), skipToken, context, "MockableEdgeOrderSubscriptionResource.GetProductFamiliesMetadata");
         }
 
         /// <summary>
@@ -428,7 +428,7 @@ namespace Azure.ResourceManager.EdgeOrder.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ProductFamiliesMetadataCollectionResultOfT(ProductsAndConfigurationsOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), skipToken, context, "MockableEdgeOrderSubscriptionResource.GetProductFamiliesMetadata");
+            return new ProductsAndConfigurationsOperationGroup.GetProductFamiliesMetadataCollectionResultOfT(ProductsAndConfigurationsOperationGroupRestClient, Guid.Parse(Id.SubscriptionId), skipToken, context, "MockableEdgeOrderSubscriptionResource.GetProductFamiliesMetadata");
         }
 
         /// <summary>
@@ -458,7 +458,7 @@ namespace Azure.ResourceManager.EdgeOrder.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EdgeOrderData, EdgeOrderResource>(new EdgeOrderDataAsync0CollectionResultOfT(
+            return new AsyncPageableWrapper<EdgeOrderData, EdgeOrderResource>(new OrdersOperationGroup2.GetEdgeOrdersAsyncCollectionResultOfT(
                 OrdersOperationGroup2RestClient,
                 Guid.Parse(Id.SubscriptionId),
                 skipToken,
@@ -494,7 +494,7 @@ namespace Azure.ResourceManager.EdgeOrder.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EdgeOrderData, EdgeOrderResource>(new EdgeOrderData0CollectionResultOfT(
+            return new PageableWrapper<EdgeOrderData, EdgeOrderResource>(new OrdersOperationGroup2.GetEdgeOrdersCollectionResultOfT(
                 OrdersOperationGroup2RestClient,
                 Guid.Parse(Id.SubscriptionId),
                 skipToken,

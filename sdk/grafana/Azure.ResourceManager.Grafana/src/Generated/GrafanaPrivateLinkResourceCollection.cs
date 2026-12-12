@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.Grafana
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<GrafanaPrivateLinkResourceData, GrafanaPrivateLinkResource>(new GrafanaPrivateLinkResourceDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<GrafanaPrivateLinkResourceData, GrafanaPrivateLinkResource>(new PrivateLinkResources.GetAllAsyncCollectionResultOfT(
                 _privateLinkResourcesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.Grafana
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<GrafanaPrivateLinkResourceData, GrafanaPrivateLinkResource>(new GrafanaPrivateLinkResourceDataCollectionResultOfT(
+            return new PageableWrapper<GrafanaPrivateLinkResourceData, GrafanaPrivateLinkResource>(new PrivateLinkResources.GetAllCollectionResultOfT(
                 _privateLinkResourcesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

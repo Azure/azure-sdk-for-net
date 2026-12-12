@@ -52,9 +52,8 @@ namespace Azure.ResourceManager.ComputeFleet
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
         internal ComputeFleetResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            TryGetApiVersion(ResourceType, out string computeFleetApiVersion);
             _fleetsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.ComputeFleet", ResourceType.Namespace, Diagnostics);
-            _fleetsRestClient = new Fleets(_fleetsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, computeFleetApiVersion ?? "2026-08-01");
+            _fleetsRestClient = new Fleets(_fleetsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.AzureFleet/fleets", out string fleetsApiVersionOverride) ? fleetsApiVersionOverride : "2026-08-01");
             ValidateResourceId(id);
         }
 
@@ -437,7 +436,7 @@ namespace Azure.ResourceManager.ComputeFleet
             {
                 CancellationToken = cancellationToken
             };
-            return new ComputeFleetVirtualMachineAsyncCollectionResultOfT(
+            return new Fleets.GetVirtualMachinesAsyncCollectionResultOfT(
                 _fleetsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -479,7 +478,7 @@ namespace Azure.ResourceManager.ComputeFleet
             {
                 CancellationToken = cancellationToken
             };
-            return new ComputeFleetVirtualMachineCollectionResultOfT(
+            return new Fleets.GetVirtualMachinesCollectionResultOfT(
                 _fleetsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -519,7 +518,7 @@ namespace Azure.ResourceManager.ComputeFleet
             {
                 CancellationToken = cancellationToken
             };
-            return new ComputeFleetVmssAsyncCollectionResultOfT(
+            return new Fleets.GetVirtualMachineScaleSetsAsyncCollectionResultOfT(
                 _fleetsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -557,7 +556,7 @@ namespace Azure.ResourceManager.ComputeFleet
             {
                 CancellationToken = cancellationToken
             };
-            return new ComputeFleetVmssCollectionResultOfT(
+            return new Fleets.GetVirtualMachineScaleSetsCollectionResultOfT(
                 _fleetsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

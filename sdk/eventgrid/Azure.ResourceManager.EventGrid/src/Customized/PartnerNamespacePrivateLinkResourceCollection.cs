@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.EventGrid
         {
             TryGetApiVersion(PartnerNamespacePrivateLinkResource.ResourceType, out string apiVersion);
             _privateLinkResourcesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.EventGrid", PartnerNamespacePrivateLinkResource.ResourceType.Namespace, Diagnostics);
-            _privateLinkResourcesRestClient = new PrivateLinkResources(_privateLinkResourcesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, apiVersion ?? "2025-07-15-preview");
+            _privateLinkResourcesRestClient = new PrivateLinkResources(_privateLinkResourcesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, apiVersion ?? "2026-06-15-preview");
             ValidateResourceId(id);
         }
 
@@ -80,7 +80,7 @@ namespace Azure.ResourceManager.EventGrid
         {
             RequestContext context = new RequestContext { CancellationToken = cancellationToken };
             return new AsyncPageableWrapper<global::Azure.ResourceManager.EventGrid.Models.EventGridPrivateLinkResource, PartnerNamespacePrivateLinkResource>(
-                new PrivateLinkResourcesGetByResourceAsyncCollectionResultOfT(
+                new PrivateLinkResources.GetByResourceAsyncCollectionResultOfT(
                     _privateLinkResourcesRestClient,
                     Guid.Parse(Id.SubscriptionId),
                     Id.ResourceGroupName,
@@ -101,7 +101,7 @@ namespace Azure.ResourceManager.EventGrid
         {
             RequestContext context = new RequestContext { CancellationToken = cancellationToken };
             return new PageableWrapper<global::Azure.ResourceManager.EventGrid.Models.EventGridPrivateLinkResource, PartnerNamespacePrivateLinkResource>(
-                new PrivateLinkResourcesGetByResourceCollectionResultOfT(
+                new PrivateLinkResources.GetByResourceCollectionResultOfT(
                     _privateLinkResourcesRestClient,
                     Guid.Parse(Id.SubscriptionId),
                     Id.ResourceGroupName,

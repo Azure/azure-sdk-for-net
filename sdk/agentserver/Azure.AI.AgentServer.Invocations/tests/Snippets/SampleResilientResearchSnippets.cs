@@ -20,6 +20,8 @@ using Microsoft.Extensions.DependencyInjection;
 using NUnit.Framework;
 using OpenAI.Responses;
 
+#pragma warning disable AAAS004 // FoundryStateStore is experimental.
+
 #pragma warning disable OPENAI001 // The OpenAI Responses API is experimental.
 
 namespace Azure.AI.AgentServer.Invocations.Tests.Snippets
@@ -44,6 +46,10 @@ namespace Azure.AI.AgentServer.Invocations.Tests.Snippets
             #region Snippet:ResilientResearch_RegisterServices
 
             var services = new ServiceCollection();
+
+            // Durable tasks and recovery are opt-in. Registering a task alone does not start the
+            // task engine, resolve task storage, or run recovery scans.
+            services.SetResilientTasksEnabled();
 
             // Inject a REAL OpenAI Responses client as the upstream model. In production this
             // points at your Foundry/OpenAI endpoint; tests inject a mock transport so the
@@ -282,7 +288,7 @@ namespace Azure.AI.AgentServer.Invocations.Tests.Snippets
                         try
                         {
                             await foreach (StreamingResponseUpdate update in
-                                model.CreateResponseStreamingAsync(options, ct))
+                                await model.CreateResponseStreamingAsync(options, ct))
                             {
                                 if (update is StreamingResponseOutputTextDeltaUpdate delta
                                     && !string.IsNullOrEmpty(delta.Delta))

@@ -46,15 +46,27 @@ namespace Azure.ResourceManager.OperationalInsights.Mocking
 
         private ClientDiagnostics ClustersClientDiagnostics => _clustersClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.OperationalInsights.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private Clusters ClustersRestClient => _clustersRestClient ??= new Clusters(ClustersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-03-01");
+        private Clusters ClustersRestClient => _clustersRestClient ??= new Clusters(ClustersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.OperationalInsights/clusters", out string apiVersion) ? apiVersion : "2026-03-01");
 
         private ClientDiagnostics WorkspacesClientDiagnostics => _workspacesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.OperationalInsights.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private Workspaces WorkspacesRestClient => _workspacesRestClient ??= new Workspaces(WorkspacesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-03-01");
+        private Workspaces WorkspacesRestClient => _workspacesRestClient ??= new Workspaces(
+            WorkspacesClientDiagnostics,
+            Pipeline,
+            Diagnostics.ApplicationId,
+            Endpoint,
+            "2026-03-01",
+            resourceType => TryGetApiVersion(resourceType, out string apiVersion0) ? apiVersion0 : null);
 
         private ClientDiagnostics QueryPacksClientDiagnostics => _queryPacksClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.OperationalInsights.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private QueryPacks QueryPacksRestClient => _queryPacksRestClient ??= new QueryPacks(QueryPacksClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-03-01");
+        private QueryPacks QueryPacksRestClient => _queryPacksRestClient ??= new QueryPacks(
+            QueryPacksClientDiagnostics,
+            Pipeline,
+            Diagnostics.ApplicationId,
+            Endpoint,
+            "2026-03-01",
+            resourceType => TryGetApiVersion(resourceType, out string apiVersion0) ? apiVersion0 : null);
 
         private ClientDiagnostics OperationStatusesClientDiagnostics => _operationStatusesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.OperationalInsights.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
@@ -89,7 +101,7 @@ namespace Azure.ResourceManager.OperationalInsights.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<OperationalInsightsClusterData, OperationalInsightsClusterResource>(new OperationalInsightsClusterDataAsync0CollectionResultOfT(ClustersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOperationalInsightsSubscriptionResource.GetOperationalInsightsClusters"), data => new OperationalInsightsClusterResource(Client, data));
+            return new AsyncPageableWrapper<OperationalInsightsClusterData, OperationalInsightsClusterResource>(new Clusters.GetAllAsyncCollectionResultOfT(ClustersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOperationalInsightsSubscriptionResource.GetOperationalInsightsClusters"), data => new OperationalInsightsClusterResource(Client, data));
         }
 
         /// <summary>
@@ -117,7 +129,7 @@ namespace Azure.ResourceManager.OperationalInsights.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<OperationalInsightsClusterData, OperationalInsightsClusterResource>(new OperationalInsightsClusterData0CollectionResultOfT(ClustersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOperationalInsightsSubscriptionResource.GetOperationalInsightsClusters"), data => new OperationalInsightsClusterResource(Client, data));
+            return new PageableWrapper<OperationalInsightsClusterData, OperationalInsightsClusterResource>(new Clusters.GetAllCollectionResultOfT(ClustersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOperationalInsightsSubscriptionResource.GetOperationalInsightsClusters"), data => new OperationalInsightsClusterResource(Client, data));
         }
 
         /// <summary>
@@ -145,7 +157,7 @@ namespace Azure.ResourceManager.OperationalInsights.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<OperationalInsightsWorkspaceData, OperationalInsightsWorkspaceResource>(new OperationalInsightsWorkspaceDataAsync0CollectionResultOfT(WorkspacesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOperationalInsightsSubscriptionResource.GetOperationalInsightsWorkspaces"), data => new OperationalInsightsWorkspaceResource(Client, data));
+            return new AsyncPageableWrapper<OperationalInsightsWorkspaceData, OperationalInsightsWorkspaceResource>(new Workspaces.GetAllAsyncCollectionResultOfT(WorkspacesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOperationalInsightsSubscriptionResource.GetOperationalInsightsWorkspaces"), data => new OperationalInsightsWorkspaceResource(Client, data));
         }
 
         /// <summary>
@@ -173,7 +185,7 @@ namespace Azure.ResourceManager.OperationalInsights.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<OperationalInsightsWorkspaceData, OperationalInsightsWorkspaceResource>(new OperationalInsightsWorkspaceData0CollectionResultOfT(WorkspacesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOperationalInsightsSubscriptionResource.GetOperationalInsightsWorkspaces"), data => new OperationalInsightsWorkspaceResource(Client, data));
+            return new PageableWrapper<OperationalInsightsWorkspaceData, OperationalInsightsWorkspaceResource>(new Workspaces.GetAllCollectionResultOfT(WorkspacesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOperationalInsightsSubscriptionResource.GetOperationalInsightsWorkspaces"), data => new OperationalInsightsWorkspaceResource(Client, data));
         }
 
         /// <summary>
@@ -201,7 +213,7 @@ namespace Azure.ResourceManager.OperationalInsights.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<LogAnalyticsQueryPackData, LogAnalyticsQueryPackResource>(new LogAnalyticsQueryPackDataAsync0CollectionResultOfT(QueryPacksRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOperationalInsightsSubscriptionResource.GetLogAnalyticsQueryPacks"), data => new LogAnalyticsQueryPackResource(Client, data));
+            return new AsyncPageableWrapper<LogAnalyticsQueryPackData, LogAnalyticsQueryPackResource>(new QueryPacks.GetAllAsyncCollectionResultOfT(QueryPacksRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOperationalInsightsSubscriptionResource.GetLogAnalyticsQueryPacks"), data => new LogAnalyticsQueryPackResource(Client, data));
         }
 
         /// <summary>
@@ -229,7 +241,7 @@ namespace Azure.ResourceManager.OperationalInsights.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<LogAnalyticsQueryPackData, LogAnalyticsQueryPackResource>(new LogAnalyticsQueryPackData0CollectionResultOfT(QueryPacksRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOperationalInsightsSubscriptionResource.GetLogAnalyticsQueryPacks"), data => new LogAnalyticsQueryPackResource(Client, data));
+            return new PageableWrapper<LogAnalyticsQueryPackData, LogAnalyticsQueryPackResource>(new QueryPacks.GetAllCollectionResultOfT(QueryPacksRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOperationalInsightsSubscriptionResource.GetLogAnalyticsQueryPacks"), data => new LogAnalyticsQueryPackResource(Client, data));
         }
 
         /// <summary>
@@ -357,7 +369,7 @@ namespace Azure.ResourceManager.OperationalInsights.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<OperationalInsightsWorkspaceData, OperationalInsightsWorkspaceResource>(new OperationalInsightsWorkspaceDataAsync1CollectionResultOfT(DeletedWorkspacesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOperationalInsightsSubscriptionResource.GetAll"), data => new OperationalInsightsWorkspaceResource(Client, data));
+            return new AsyncPageableWrapper<OperationalInsightsWorkspaceData, OperationalInsightsWorkspaceResource>(new DeletedWorkspaces.GetAllAsyncCollectionResultOfT(DeletedWorkspacesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOperationalInsightsSubscriptionResource.GetAll"), data => new OperationalInsightsWorkspaceResource(Client, data));
         }
 
         /// <summary>
@@ -385,7 +397,7 @@ namespace Azure.ResourceManager.OperationalInsights.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<OperationalInsightsWorkspaceData, OperationalInsightsWorkspaceResource>(new OperationalInsightsWorkspaceData1CollectionResultOfT(DeletedWorkspacesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOperationalInsightsSubscriptionResource.GetAll"), data => new OperationalInsightsWorkspaceResource(Client, data));
+            return new PageableWrapper<OperationalInsightsWorkspaceData, OperationalInsightsWorkspaceResource>(new DeletedWorkspaces.GetAllCollectionResultOfT(DeletedWorkspacesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableOperationalInsightsSubscriptionResource.GetAll"), data => new OperationalInsightsWorkspaceResource(Client, data));
         }
     }
 }

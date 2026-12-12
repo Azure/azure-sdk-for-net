@@ -1,5 +1,5 @@
 directory: specification/eventgrid/resource-manager/Microsoft.EventGrid/EventGrid
-commit: 88e2199d770d74f3061a162824185fd6894cb7d7
+commit: e09628981d01b48f1e3caf41cf9cb428df0969e7
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 
 

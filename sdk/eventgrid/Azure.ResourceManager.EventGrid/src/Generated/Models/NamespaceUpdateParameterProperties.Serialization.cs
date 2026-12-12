@@ -155,8 +155,8 @@ namespace Azure.ResourceManager.EventGrid.Models
             UpdateTopicsConfigurationInfo topicsConfiguration = default;
             EventGridPublicNetworkAccess? publicNetworkAccess = default;
             IList<EventGridInboundIPRule> inboundIPRules = default;
-            IPAddressType? ipAddressType = default;
-            UpdateAutoScaleConfiguration autoScaleConfiguration = default;
+            EventGridNamespaceIPAddressType? ipAddressType = default;
+            EventGridNamespaceAutoScalePatch autoScaleConfiguration = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -207,7 +207,7 @@ namespace Azure.ResourceManager.EventGrid.Models
                     {
                         continue;
                     }
-                    ipAddressType = new IPAddressType(prop.Value.GetString());
+                    ipAddressType = new EventGridNamespaceIPAddressType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("autoScaleConfiguration"u8))
@@ -216,7 +216,7 @@ namespace Azure.ResourceManager.EventGrid.Models
                     {
                         continue;
                     }
-                    autoScaleConfiguration = UpdateAutoScaleConfiguration.DeserializeUpdateAutoScaleConfiguration(prop.Value, options);
+                    autoScaleConfiguration = EventGridNamespaceAutoScalePatch.DeserializeEventGridNamespaceAutoScalePatch(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

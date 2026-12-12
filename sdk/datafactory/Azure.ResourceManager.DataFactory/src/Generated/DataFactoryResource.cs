@@ -60,7 +60,13 @@ namespace Azure.ResourceManager.DataFactory
         {
             TryGetApiVersion(ResourceType, out string dataFactoryApiVersion);
             _factoriesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.DataFactory", ResourceType.Namespace, Diagnostics);
-            _factoriesRestClient = new Factories(_factoriesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, dataFactoryApiVersion ?? "2018-06-01");
+            _factoriesRestClient = new Factories(
+                _factoriesClientDiagnostics,
+                Pipeline,
+                Diagnostics.ApplicationId,
+                Endpoint,
+                dataFactoryApiVersion ?? "2018-06-01",
+                resourceType => TryGetApiVersion(resourceType, out string apiVersion) ? apiVersion : null);
             _dataFlowDebugSessionClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.DataFactory", ResourceType.Namespace, Diagnostics);
             _dataFlowDebugSessionRestClient = new DataFlowDebugSession(_dataFlowDebugSessionClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, dataFactoryApiVersion ?? "2018-06-01");
             _pipelineRunsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.DataFactory", ResourceType.Namespace, Diagnostics);
@@ -853,7 +859,7 @@ namespace Azure.ResourceManager.DataFactory
             {
                 CancellationToken = cancellationToken
             };
-            return new DataFlowDebugSessionInfoAsyncCollectionResultOfT(
+            return new DataFlowDebugSession.GetDataFlowDebugSessionsAsyncCollectionResultOfT(
                 _dataFlowDebugSessionRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -891,7 +897,7 @@ namespace Azure.ResourceManager.DataFactory
             {
                 CancellationToken = cancellationToken
             };
-            return new DataFlowDebugSessionInfoCollectionResultOfT(
+            return new DataFlowDebugSession.GetDataFlowDebugSessionsCollectionResultOfT(
                 _dataFlowDebugSessionRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1465,7 +1471,7 @@ namespace Azure.ResourceManager.DataFactory
             {
                 CancellationToken = cancellationToken
             };
-            return new DataFactoryPrivateLinkResourceAsyncCollectionResultOfT(
+            return new Factories.GetPrivateLinkResourcesAsyncCollectionResultOfT(
                 _factoriesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1503,7 +1509,7 @@ namespace Azure.ResourceManager.DataFactory
             {
                 CancellationToken = cancellationToken
             };
-            return new DataFactoryPrivateLinkResourceCollectionResultOfT(
+            return new Factories.GetPrivateLinkResourcesCollectionResultOfT(
                 _factoriesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1545,7 +1551,7 @@ namespace Azure.ResourceManager.DataFactory
             {
                 CancellationToken = cancellationToken
             };
-            return new DataFactoryPipelineRunInfoAsyncCollectionResultOfT(
+            return new Factories.GetPipelineRunsAsyncCollectionResultOfT(
                 _factoriesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1588,7 +1594,7 @@ namespace Azure.ResourceManager.DataFactory
             {
                 CancellationToken = cancellationToken
             };
-            return new DataFactoryPipelineRunInfoCollectionResultOfT(
+            return new Factories.GetPipelineRunsCollectionResultOfT(
                 _factoriesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1634,7 +1640,7 @@ namespace Azure.ResourceManager.DataFactory
             {
                 CancellationToken = cancellationToken
             };
-            return new PipelineActivityRunInformationAsyncCollectionResultOfT(
+            return new Factories.GetActivityRunAsyncCollectionResultOfT(
                 _factoriesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1681,7 +1687,7 @@ namespace Azure.ResourceManager.DataFactory
             {
                 CancellationToken = cancellationToken
             };
-            return new PipelineActivityRunInformationCollectionResultOfT(
+            return new Factories.GetActivityRunCollectionResultOfT(
                 _factoriesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1829,7 +1835,7 @@ namespace Azure.ResourceManager.DataFactory
             {
                 CancellationToken = cancellationToken
             };
-            return new DataFactoryTriggerRunAsyncCollectionResultOfT(
+            return new Factories.GetTriggerRunsAsyncCollectionResultOfT(
                 _factoriesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1872,7 +1878,7 @@ namespace Azure.ResourceManager.DataFactory
             {
                 CancellationToken = cancellationToken
             };
-            return new DataFactoryTriggerRunCollectionResultOfT(
+            return new Factories.GetTriggerRunsCollectionResultOfT(
                 _factoriesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1915,7 +1921,7 @@ namespace Azure.ResourceManager.DataFactory
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DataFactoryTriggerData, DataFactoryTriggerResource>(new DataFactoryTriggerDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<DataFactoryTriggerData, DataFactoryTriggerResource>(new Factories.GetTriggersAsyncCollectionResultOfT(
                 _factoriesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1958,7 +1964,7 @@ namespace Azure.ResourceManager.DataFactory
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DataFactoryTriggerData, DataFactoryTriggerResource>(new DataFactoryTriggerDataCollectionResultOfT(
+            return new PageableWrapper<DataFactoryTriggerData, DataFactoryTriggerResource>(new Factories.GetTriggersCollectionResultOfT(
                 _factoriesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

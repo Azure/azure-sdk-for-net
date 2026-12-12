@@ -60,7 +60,7 @@ namespace Azure.ResourceManager.AppContainers
         {
             TryGetApiVersion(ResourceType, out string containerAppManagedEnvironmentApiVersion);
             _containerAppManagedEnvironmentsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.AppContainers", ResourceType.Namespace, Diagnostics);
-            _containerAppManagedEnvironmentsRestClient = new ContainerAppManagedEnvironments(_containerAppManagedEnvironmentsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, containerAppManagedEnvironmentApiVersion ?? "2026-07-01");
+            _containerAppManagedEnvironmentsRestClient = new ContainerAppManagedEnvironments(_containerAppManagedEnvironmentsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.App/managedEnvironments", out string containerAppManagedEnvironmentsApiVersionOverride) ? containerAppManagedEnvironmentsApiVersionOverride : "2026-07-01");
             _managedEnvironmentPrivateLinkResourcesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.AppContainers", ResourceType.Namespace, Diagnostics);
             _managedEnvironmentPrivateLinkResourcesRestClient = new ManagedEnvironmentPrivateLinkResources(_managedEnvironmentPrivateLinkResourcesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, containerAppManagedEnvironmentApiVersion ?? "2026-07-01");
             _namespacesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.AppContainers", ResourceType.Namespace, Diagnostics);
@@ -857,7 +857,7 @@ namespace Azure.ResourceManager.AppContainers
             {
                 CancellationToken = cancellationToken
             };
-            return new ContainerAppPrivateLinkAsync0CollectionResultOfT(
+            return new ManagedEnvironmentPrivateLinkResources.GetManagedEnvironmentPrivateLinkResourcesAsyncCollectionResultOfT(
                 _managedEnvironmentPrivateLinkResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -895,7 +895,7 @@ namespace Azure.ResourceManager.AppContainers
             {
                 CancellationToken = cancellationToken
             };
-            return new ContainerAppPrivateLink0CollectionResultOfT(
+            return new ManagedEnvironmentPrivateLinkResources.GetManagedEnvironmentPrivateLinkResourcesCollectionResultOfT(
                 _managedEnvironmentPrivateLinkResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -933,7 +933,7 @@ namespace Azure.ResourceManager.AppContainers
             {
                 CancellationToken = cancellationToken
             };
-            return new ContainerAppWorkloadProfileStateAsyncCollectionResultOfT(
+            return new ContainerAppManagedEnvironments.GetWorkloadProfileStatesAsyncCollectionResultOfT(
                 _containerAppManagedEnvironmentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -971,7 +971,7 @@ namespace Azure.ResourceManager.AppContainers
             {
                 CancellationToken = cancellationToken
             };
-            return new ContainerAppWorkloadProfileStateCollectionResultOfT(
+            return new ContainerAppManagedEnvironments.GetWorkloadProfileStatesCollectionResultOfT(
                 _containerAppManagedEnvironmentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1009,7 +1009,7 @@ namespace Azure.ResourceManager.AppContainers
             {
                 CancellationToken = cancellationToken
             };
-            return new ContainerAppUsageAsyncCollectionResultOfT(
+            return new ManagedEnvironmentUsages.GetManagedEnvironmentUsagesAsyncCollectionResultOfT(
                 _managedEnvironmentUsagesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1047,7 +1047,7 @@ namespace Azure.ResourceManager.AppContainers
             {
                 CancellationToken = cancellationToken
             };
-            return new ContainerAppUsageCollectionResultOfT(
+            return new ManagedEnvironmentUsages.GetManagedEnvironmentUsagesCollectionResultOfT(
                 _managedEnvironmentUsagesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

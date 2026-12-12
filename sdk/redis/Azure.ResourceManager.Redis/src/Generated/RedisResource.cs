@@ -53,9 +53,8 @@ namespace Azure.ResourceManager.Redis
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
         internal RedisResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            TryGetApiVersion(ResourceType, out string redisApiVersion);
             _redisResourcesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Redis", ResourceType.Namespace, Diagnostics);
-            _redisResourcesRestClient = new RedisResources(_redisResourcesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, redisApiVersion ?? "2025-08-01-preview");
+            _redisResourcesRestClient = new RedisResources(_redisResourcesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Cache/redis", out string redisResourcesApiVersionOverride) ? redisResourcesApiVersionOverride : "2025-08-01-preview");
             ValidateResourceId(id);
         }
 
@@ -862,7 +861,7 @@ namespace Azure.ResourceManager.Redis
             {
                 CancellationToken = cancellationToken
             };
-            return new RedisPrivateLinkResourceAsyncCollectionResultOfT(
+            return new RedisResources.GetPrivateLinkResourcesByRedisCacheAsyncCollectionResultOfT(
                 _redisResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -900,7 +899,7 @@ namespace Azure.ResourceManager.Redis
             {
                 CancellationToken = cancellationToken
             };
-            return new RedisPrivateLinkResourceCollectionResultOfT(
+            return new RedisResources.GetPrivateLinkResourcesByRedisCacheCollectionResultOfT(
                 _redisResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1035,7 +1034,7 @@ namespace Azure.ResourceManager.Redis
             {
                 CancellationToken = cancellationToken
             };
-            return new RedisUpgradeNotificationAsyncCollectionResultOfT(
+            return new RedisResources.GetUpgradeNotificationsAsyncCollectionResultOfT(
                 _redisResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -1075,7 +1074,7 @@ namespace Azure.ResourceManager.Redis
             {
                 CancellationToken = cancellationToken
             };
-            return new RedisUpgradeNotificationCollectionResultOfT(
+            return new RedisResources.GetUpgradeNotificationsCollectionResultOfT(
                 _redisResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

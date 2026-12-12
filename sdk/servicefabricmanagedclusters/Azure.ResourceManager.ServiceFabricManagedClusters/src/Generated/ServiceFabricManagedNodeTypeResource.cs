@@ -750,20 +750,20 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="FaultSimulation"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<FaultSimulation> GetFaultSimulationAsync(CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<FaultSimulation> ListFaultSimulationAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new FaultSimulationAsync0CollectionResultOfT(
+            return new NodeTypes.ListFaultSimulationAsyncCollectionResultOfT(
                 _nodeTypesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
                 Id.Parent.Name,
                 Id.Name,
                 context,
-                "ServiceFabricManagedNodeTypeResource.GetFaultSimulation");
+                "ServiceFabricManagedNodeTypeResource.ListFaultSimulation");
         }
 
         /// <summary>
@@ -789,20 +789,20 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="FaultSimulation"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<FaultSimulation> GetFaultSimulation(CancellationToken cancellationToken = default)
+        public virtual Pageable<FaultSimulation> ListFaultSimulation(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new FaultSimulation0CollectionResultOfT(
+            return new NodeTypes.ListFaultSimulationCollectionResultOfT(
                 _nodeTypesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
                 Id.Parent.Name,
                 Id.Name,
                 context,
-                "ServiceFabricManagedNodeTypeResource.GetFaultSimulation");
+                "ServiceFabricManagedNodeTypeResource.ListFaultSimulation");
         }
 
         /// <summary>
@@ -1494,7 +1494,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             {
                 CancellationToken = cancellationToken
             };
-            return new NodeTypeAvailableSkuAsyncCollectionResultOfT(
+            return new NodeTypeSkus.GetAvailableSkusAsyncCollectionResultOfT(
                 _nodeTypeSkusRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1533,7 +1533,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             {
                 CancellationToken = cancellationToken
             };
-            return new NodeTypeAvailableSkuCollectionResultOfT(
+            return new NodeTypeSkus.GetAvailableSkusCollectionResultOfT(
                 _nodeTypeSkusRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
