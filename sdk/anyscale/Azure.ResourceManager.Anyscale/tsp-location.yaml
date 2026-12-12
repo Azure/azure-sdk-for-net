@@ -1,0 +1,6 @@
+directory: specification/anyscale/resource-manager/Anyscale.Platform/platform
+commit: 326243b9734e4ebf48325add386a94d52052037a
+repo: Azure/azure-rest-api-specs
+additionalDirectories: 
+
+emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json
