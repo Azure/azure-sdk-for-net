@@ -10,11 +10,7 @@ using System.Collections.Generic;
 
 namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Models
 {
-    /// <summary>
-    /// Update Instance properties.
-    /// All properties are read-only because resource state is managed exclusively
-    /// through the internal link* action endpoints.
-    /// </summary>
+    /// <summary> Properties of an Update Instance resource. All properties are read-only and managed by the service. </summary>
     public partial class UpdateInstanceProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
@@ -28,9 +24,9 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Models
         /// <summary> Initializes a new instance of <see cref="UpdateInstanceProperties"/>. </summary>
         /// <param name="provisioningState"> Provisioning state. </param>
         /// <param name="serviceAddress"> Service-facing address for ADR→ADU communication. </param>
-        /// <param name="linking"> Account linking state. Absent until first /link/initiate. </param>
+        /// <param name="linking"> Account linking information. Populated once this Update Instance is linked to an Azure Device Registry namespace. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UpdateInstanceProperties(ProvisioningState? provisioningState, string serviceAddress, AccountLinking linking, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal UpdateInstanceProperties(UpdateInstanceProvisioningState? provisioningState, string serviceAddress, AccountLinking linking, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             ServiceAddress = serviceAddress;
@@ -39,12 +35,12 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Models
         }
 
         /// <summary> Provisioning state. </summary>
-        public ProvisioningState? ProvisioningState { get; }
+        public UpdateInstanceProvisioningState? ProvisioningState { get; }
 
         /// <summary> Service-facing address for ADR→ADU communication. </summary>
         public string ServiceAddress { get; }
 
-        /// <summary> Account linking state. Absent until first /link/initiate. </summary>
+        /// <summary> Account linking information. Populated once this Update Instance is linked to an Azure Device Registry namespace. </summary>
         public AccountLinking Linking { get; }
     }
 }

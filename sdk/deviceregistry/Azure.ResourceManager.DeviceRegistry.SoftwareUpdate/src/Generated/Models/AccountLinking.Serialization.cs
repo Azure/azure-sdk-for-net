@@ -15,7 +15,7 @@ using Azure.ResourceManager.DeviceRegistry.SoftwareUpdate;
 
 namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Models
 {
-    /// <summary> Account linking information. Present only after the first /link/initiate. </summary>
+    /// <summary> Account linking information for an Update Instance linked to an Azure Device Registry namespace. </summary>
     public partial class AccountLinking : IJsonModel<AccountLinking>
     {
         /// <summary> Initializes a new instance of <see cref="AccountLinking"/> for deserialization. </summary>

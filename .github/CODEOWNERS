@@ -720,6 +720,12 @@
 # ServiceOwners:                                                   @atastrophic @rohankhandelwal
 
 # PRLabel: %Device Update
+/sdk/deviceregistry/Azure.ResourceManager.DeviceRegistry.SoftwareUpdate/    @devlie @wuqiten
+
+# ServiceLabel: %Device Update %Mgmt
+# ServiceOwners:                                                   @devlie @wuqiten
+
+# PRLabel: %Device Update
 /sdk/deviceupdate/                                                 @wuqiten @devlie
 
 # PRLabel: %App Services %Mgmt

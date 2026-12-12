@@ -1,6 +1,6 @@
-# Azure.ResourceManager.DeviceRegistry.SoftwareUpdate management client library for .NET
+# Azure Device Registry Software Update management client library for .NET
 
-This library supports managing Microsoft Azure resources.
+This library supports managing Microsoft Azure Device Registry Software Update resources.
 
 This library follows the [new Azure SDK guidelines](https://azure.github.io/azure-sdk/general_introduction.html), and provides many core capabilities:
 

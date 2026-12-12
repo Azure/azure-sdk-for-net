@@ -151,36 +151,36 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate
         /// Check if the Update Instance name is available.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableDeviceRegistrySoftwareUpdateSubscriptionResource.CheckNameAvailabilityAsync(CheckNameAvailabilityRequest, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableDeviceRegistrySoftwareUpdateSubscriptionResource.CheckUpdateInstanceNameAvailabilityAsync(UpdateInstanceNameAvailabilityContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="content"> The CheckAvailability request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static async Task<Response<CheckNameAvailabilityResult>> CheckNameAvailabilityAsync(this SubscriptionResource subscriptionResource, CheckNameAvailabilityRequest content, CancellationToken cancellationToken = default)
+        public static async Task<Response<UpdateInstanceNameAvailabilityResult>> CheckUpdateInstanceNameAvailabilityAsync(this SubscriptionResource subscriptionResource, UpdateInstanceNameAvailabilityContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return await GetMockableDeviceRegistrySoftwareUpdateSubscriptionResource(subscriptionResource).CheckNameAvailabilityAsync(content, cancellationToken).ConfigureAwait(false);
+            return await GetMockableDeviceRegistrySoftwareUpdateSubscriptionResource(subscriptionResource).CheckUpdateInstanceNameAvailabilityAsync(content, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Check if the Update Instance name is available.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableDeviceRegistrySoftwareUpdateSubscriptionResource.CheckNameAvailability(CheckNameAvailabilityRequest, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableDeviceRegistrySoftwareUpdateSubscriptionResource.CheckUpdateInstanceNameAvailability(UpdateInstanceNameAvailabilityContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="content"> The CheckAvailability request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static Response<CheckNameAvailabilityResult> CheckNameAvailability(this SubscriptionResource subscriptionResource, CheckNameAvailabilityRequest content, CancellationToken cancellationToken = default)
+        public static Response<UpdateInstanceNameAvailabilityResult> CheckUpdateInstanceNameAvailability(this SubscriptionResource subscriptionResource, UpdateInstanceNameAvailabilityContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableDeviceRegistrySoftwareUpdateSubscriptionResource(subscriptionResource).CheckNameAvailability(content, cancellationToken);
+            return GetMockableDeviceRegistrySoftwareUpdateSubscriptionResource(subscriptionResource).CheckUpdateInstanceNameAvailability(content, cancellationToken);
         }
     }
 }

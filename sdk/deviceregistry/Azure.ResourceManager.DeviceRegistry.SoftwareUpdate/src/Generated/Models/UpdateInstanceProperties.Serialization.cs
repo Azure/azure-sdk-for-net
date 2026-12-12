@@ -13,11 +13,7 @@ using Azure.ResourceManager.DeviceRegistry.SoftwareUpdate;
 
 namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Models
 {
-    /// <summary>
-    /// Update Instance properties.
-    /// All properties are read-only because resource state is managed exclusively
-    /// through the internal link* action endpoints.
-    /// </summary>
+    /// <summary> Properties of an Update Instance resource. All properties are read-only and managed by the service. </summary>
     public partial class UpdateInstanceProperties : IJsonModel<UpdateInstanceProperties>
     {
         /// <param name="data"> The data to parse. </param>
@@ -135,7 +131,7 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Models
             {
                 return null;
             }
-            ProvisioningState? provisioningState = default;
+            UpdateInstanceProvisioningState? provisioningState = default;
             string serviceAddress = default;
             AccountLinking linking = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -147,7 +143,7 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Models
                     {
                         continue;
                     }
-                    provisioningState = new ProvisioningState(prop.Value.GetString());
+                    provisioningState = new UpdateInstanceProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("serviceAddress"u8))

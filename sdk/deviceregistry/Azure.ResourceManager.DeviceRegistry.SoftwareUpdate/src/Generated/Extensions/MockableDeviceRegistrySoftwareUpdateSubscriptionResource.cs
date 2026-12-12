@@ -116,11 +116,11 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Mocking
         /// <param name="content"> The CheckAvailability request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<CheckNameAvailabilityResult>> CheckNameAvailabilityAsync(CheckNameAvailabilityRequest content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<UpdateInstanceNameAvailabilityResult>> CheckUpdateInstanceNameAvailabilityAsync(UpdateInstanceNameAvailabilityContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = UpdateInstancesClientDiagnostics.CreateScope("MockableDeviceRegistrySoftwareUpdateSubscriptionResource.CheckNameAvailability");
+            using DiagnosticScope scope = UpdateInstancesClientDiagnostics.CreateScope("MockableDeviceRegistrySoftwareUpdateSubscriptionResource.CheckUpdateInstanceNameAvailability");
             scope.Start();
             try
             {
@@ -128,9 +128,9 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = UpdateInstancesRestClient.CreateCheckNameAvailabilityRequest(Guid.Parse(Id.SubscriptionId), CheckNameAvailabilityRequest.ToRequestContent(content), context);
+                HttpMessage message = UpdateInstancesRestClient.CreateCheckUpdateInstanceNameAvailabilityRequest(Guid.Parse(Id.SubscriptionId), UpdateInstanceNameAvailabilityContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<CheckNameAvailabilityResult> response = Response.FromValue(CheckNameAvailabilityResult.FromResponse(result), result);
+                Response<UpdateInstanceNameAvailabilityResult> response = Response.FromValue(UpdateInstanceNameAvailabilityResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -164,11 +164,11 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Mocking
         /// <param name="content"> The CheckAvailability request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<CheckNameAvailabilityResult> CheckNameAvailability(CheckNameAvailabilityRequest content, CancellationToken cancellationToken = default)
+        public virtual Response<UpdateInstanceNameAvailabilityResult> CheckUpdateInstanceNameAvailability(UpdateInstanceNameAvailabilityContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = UpdateInstancesClientDiagnostics.CreateScope("MockableDeviceRegistrySoftwareUpdateSubscriptionResource.CheckNameAvailability");
+            using DiagnosticScope scope = UpdateInstancesClientDiagnostics.CreateScope("MockableDeviceRegistrySoftwareUpdateSubscriptionResource.CheckUpdateInstanceNameAvailability");
             scope.Start();
             try
             {
@@ -176,9 +176,9 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = UpdateInstancesRestClient.CreateCheckNameAvailabilityRequest(Guid.Parse(Id.SubscriptionId), CheckNameAvailabilityRequest.ToRequestContent(content), context);
+                HttpMessage message = UpdateInstancesRestClient.CreateCheckUpdateInstanceNameAvailabilityRequest(Guid.Parse(Id.SubscriptionId), UpdateInstanceNameAvailabilityContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<CheckNameAvailabilityResult> response = Response.FromValue(CheckNameAvailabilityResult.FromResponse(result), result);
+                Response<UpdateInstanceNameAvailabilityResult> response = Response.FromValue(UpdateInstanceNameAvailabilityResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());

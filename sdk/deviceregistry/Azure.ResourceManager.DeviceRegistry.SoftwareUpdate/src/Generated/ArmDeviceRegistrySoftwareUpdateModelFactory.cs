@@ -43,21 +43,17 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Models
                 default);
         }
 
-        /// <summary>
-        /// Update Instance properties.
-        /// All properties are read-only because resource state is managed exclusively
-        /// through the internal link* action endpoints.
-        /// </summary>
+        /// <summary> Properties of an Update Instance resource. All properties are read-only and managed by the service. </summary>
         /// <param name="provisioningState"> Provisioning state. </param>
         /// <param name="serviceAddress"> Service-facing address for ADR→ADU communication. </param>
-        /// <param name="linking"> Account linking state. Absent until first /link/initiate. </param>
+        /// <param name="linking"> Account linking information. Populated once this Update Instance is linked to an Azure Device Registry namespace. </param>
         /// <returns> A new <see cref="Models.UpdateInstanceProperties"/> instance for mocking. </returns>
-        public static UpdateInstanceProperties UpdateInstanceProperties(ProvisioningState? provisioningState = default, string serviceAddress = default, AccountLinking linking = default)
+        public static UpdateInstanceProperties UpdateInstanceProperties(UpdateInstanceProvisioningState? provisioningState = default, string serviceAddress = default, AccountLinking linking = default)
         {
             return new UpdateInstanceProperties(provisioningState, serviceAddress, linking, default);
         }
 
-        /// <summary> Account linking information. Present only after the first /link/initiate. </summary>
+        /// <summary> Account linking information for an Update Instance linked to an Azure Device Registry namespace. </summary>
         /// <param name="namespaceResourceId"> The ARM resource ID of the linked Azure Device Registry namespace. </param>
         /// <param name="linkingState">
         /// The current linking state. Absent before any link attempt (logical NotLinked state).
@@ -82,21 +78,21 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Models
 
         /// <summary> The check availability request body. </summary>
         /// <param name="name"> The name of the resource for which availability needs to be checked. </param>
-        /// <param name="type"> The resource type. </param>
-        /// <returns> A new <see cref="Models.CheckNameAvailabilityRequest"/> instance for mocking. </returns>
-        public static CheckNameAvailabilityRequest CheckNameAvailabilityRequest(string name = default, string @type = default)
+        /// <param name="resourceType"> The resource type. </param>
+        /// <returns> A new <see cref="Models.UpdateInstanceNameAvailabilityContent"/> instance for mocking. </returns>
+        public static UpdateInstanceNameAvailabilityContent UpdateInstanceNameAvailabilityContent(string name = default, ResourceType? resourceType = default)
         {
-            return new CheckNameAvailabilityRequest(name, @type, default);
+            return new UpdateInstanceNameAvailabilityContent(name, resourceType, default);
         }
 
         /// <summary> The check availability result. </summary>
-        /// <param name="nameAvailable"> Indicates if the resource name is available. </param>
+        /// <param name="isNameAvailable"> Indicates if the resource name is available. </param>
         /// <param name="reason"> The reason why the given name is not available. </param>
         /// <param name="message"> Detailed reason why the given name is not available. </param>
-        /// <returns> A new <see cref="Models.CheckNameAvailabilityResult"/> instance for mocking. </returns>
-        public static CheckNameAvailabilityResult CheckNameAvailabilityResult(bool? nameAvailable = default, CheckNameAvailabilityReason? reason = default, string message = default)
+        /// <returns> A new <see cref="Models.UpdateInstanceNameAvailabilityResult"/> instance for mocking. </returns>
+        public static UpdateInstanceNameAvailabilityResult UpdateInstanceNameAvailabilityResult(bool? isNameAvailable = default, UpdateInstanceNameUnavailableReason? reason = default, string message = default)
         {
-            return new CheckNameAvailabilityResult(nameAvailable, reason, message, default);
+            return new UpdateInstanceNameAvailabilityResult(isNameAvailable, reason, message, default);
         }
     }
 }

@@ -24,10 +24,7 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Models
         private const string InProgressValue = "InProgress";
         /// <summary> Successfully linked to a namespace. </summary>
         private const string SucceededValue = "Succeeded";
-        /// <summary>
-        /// Was linked; namespace was deleted. ADR sent namespaceDeleted. Terminal state — no
-        /// re-link is allowed. The resource is not auto-deleted; the customer must explicitly delete it.
-        /// </summary>
+        /// <summary> The linked Azure Device Registry namespace was deleted. This is a terminal state and the Update Instance cannot be re-linked; the resource is not automatically deleted and must be explicitly deleted. </summary>
         private const string OrphanedValue = "Orphaned";
 
         /// <summary> Initializes a new instance of <see cref="AccountLinkingState"/>. </summary>
@@ -46,10 +43,7 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Models
         /// <summary> Successfully linked to a namespace. </summary>
         public static AccountLinkingState Succeeded { get; } = new AccountLinkingState(SucceededValue);
 
-        /// <summary>
-        /// Was linked; namespace was deleted. ADR sent namespaceDeleted. Terminal state — no
-        /// re-link is allowed. The resource is not auto-deleted; the customer must explicitly delete it.
-        /// </summary>
+        /// <summary> The linked Azure Device Registry namespace was deleted. This is a terminal state and the Update Instance cannot be re-linked; the resource is not automatically deleted and must be explicitly deleted. </summary>
         public static AccountLinkingState Orphaned { get; } = new AccountLinkingState(OrphanedValue);
 
         /// <summary> Determines if two <see cref="AccountLinkingState"/> values are the same. </summary>

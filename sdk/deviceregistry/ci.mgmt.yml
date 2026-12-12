@@ -9,6 +9,7 @@ trigger:
   paths:
     include:
     - sdk/deviceregistry/Azure.ResourceManager.DeviceRegistry
+    - sdk/deviceregistry/Azure.ResourceManager.DeviceRegistry.SoftwareUpdate
 extends:
   template: /eng/pipelines/templates/stages/archetype-sdk-client.yml
   parameters:

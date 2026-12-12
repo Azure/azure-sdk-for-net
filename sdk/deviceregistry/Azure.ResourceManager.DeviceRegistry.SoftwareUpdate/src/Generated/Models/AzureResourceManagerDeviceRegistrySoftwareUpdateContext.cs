@@ -17,8 +17,6 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
     [ModelReaderWriterBuildable(typeof(AccountLinking))]
-    [ModelReaderWriterBuildable(typeof(CheckNameAvailabilityRequest))]
-    [ModelReaderWriterBuildable(typeof(CheckNameAvailabilityResult))]
     [ModelReaderWriterBuildable(typeof(InboundCallerIdentity))]
     [ModelReaderWriterBuildable(typeof(LinkedResourceMetadata))]
     [ModelReaderWriterBuildable(typeof(LinkInitiateRequest))]
@@ -31,6 +29,8 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate
     [ModelReaderWriterBuildable(typeof(SystemData))]
     [ModelReaderWriterBuildable(typeof(UpdateInstanceData))]
     [ModelReaderWriterBuildable(typeof(UpdateInstanceListResult))]
+    [ModelReaderWriterBuildable(typeof(UpdateInstanceNameAvailabilityContent))]
+    [ModelReaderWriterBuildable(typeof(UpdateInstanceNameAvailabilityResult))]
     [ModelReaderWriterBuildable(typeof(UpdateInstancePatch))]
     [ModelReaderWriterBuildable(typeof(UpdateInstanceProperties))]
     [ModelReaderWriterBuildable(typeof(UpdateInstanceResource))]
