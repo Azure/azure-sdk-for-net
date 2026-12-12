@@ -44,6 +44,10 @@ namespace Azure.ResourceManager.NetApp.Tests
         public async Task SetUp()
         {
             Console.WriteLine("VolumeTEST Setup");
+            _resourceGroup = null;
+            _netAppAccount = null;
+            _capacityPool = null;
+            _volumeCollection = null;
             _resourceGroup = await CreateResourceGroupAsync();
             string accountName = await CreateValidAccountNameAsync(_accountNamePrefix, _resourceGroup, DefaultLocation);
             _netAppAccount = (await _netAppAccountCollection.CreateOrUpdateAsync(WaitUntil.Completed, accountName, GetDefaultNetAppAccountParameters())).Value;
@@ -60,66 +64,74 @@ namespace Azure.ResourceManager.NetApp.Tests
         public async Task ClearVolumes()
         {
             //remove all volumes under current capcityPool, remove pool and netAppAccount
-            if (_resourceGroup != null)
+            try
             {
-                if (_netAppAccount == null || _capacityPool == null)
+                if (_resourceGroup != null)
                 {
-                    await _resourceGroup.DeleteAsync(WaitUntil.Completed);
-                    _resourceGroup = null;
-                    return;
-                }
-
-                bool exists = await _capacityPoolCollection.ExistsAsync(_capacityPool.Id.Name);
-                CapacityPoolCollection poolCollection = _netAppAccount.GetCapacityPools();
-                List<CapacityPoolResource> poolList = await poolCollection.GetAllAsync().ToEnumerableAsync();
-                foreach (CapacityPoolResource pool in poolList)
-                {
-                    NetAppVolumeCollection volumeCollection = pool.GetNetAppVolumes();
-                    List<NetAppVolumeResource> volumeList = await volumeCollection.GetAllAsync().ToEnumerableAsync();
-                    foreach (NetAppVolumeResource volume in volumeList)
+                    if (_netAppAccount == null || _capacityPool == null)
                     {
-                        Console.WriteLine($"Cleanup volume: {volume.Id}");
-                        if (volume.Data.DataProtection?.Replication?.EndpointType == NetAppEndpointType.Source)
+                        await _resourceGroup.DeleteAsync(WaitUntil.Completed);
+                        return;
+                    }
+
+                    bool exists = await _capacityPoolCollection.ExistsAsync(_capacityPool.Id.Name);
+                    CapacityPoolCollection poolCollection = _netAppAccount.GetCapacityPools();
+                    List<CapacityPoolResource> poolList = await poolCollection.GetAllAsync().ToEnumerableAsync();
+                    foreach (CapacityPoolResource pool in poolList)
+                    {
+                        NetAppVolumeCollection volumeCollection = pool.GetNetAppVolumes();
+                        List<NetAppVolumeResource> volumeList = await volumeCollection.GetAllAsync().ToEnumerableAsync();
+                        foreach (NetAppVolumeResource volume in volumeList)
                         {
-                            NetAppVolumeReplicationStatus replicationStatus = (await volume.GetReplicationStatusAsync()).Value;
-                            if (replicationStatus.MirrorState != NetAppMirrorState.Mirrored)
+                            Console.WriteLine($"Cleanup volume: {volume.Id}");
+                            if (volume.Data.DataProtection?.Replication?.EndpointType == NetAppEndpointType.Source)
                             {
-                                Console.WriteLine($"Cleanup volume replicationMirrorState is: {replicationStatus.MirrorState}");
-                                try
+                                NetAppVolumeReplicationStatus replicationStatus = (await volume.GetReplicationStatusAsync()).Value;
+                                if (replicationStatus.MirrorState != NetAppMirrorState.Mirrored)
                                 {
-                                    await CleanupRemoteResources(volume);
-                                }
-                                catch (Exception ex)
-                                {
-                                    Console.WriteLine($"Error during clean upp, remove replication: {ex}");
+                                    Console.WriteLine($"Cleanup volume replicationMirrorState is: {replicationStatus.MirrorState}");
+                                    try
+                                    {
+                                        await CleanupRemoteResources(volume);
+                                    }
+                                    catch (Exception ex)
+                                    {
+                                        Console.WriteLine($"Error during clean upp, remove replication: {ex}");
+                                    }
                                 }
                             }
+                            if (await volumeCollection.ExistsAsync(volume.Id.Name))
+                            {
+                                await LiveDelay(3000);
+                                await volume.DeleteAsync(WaitUntil.Completed);
+                            }
                         }
-                        if (await volumeCollection.ExistsAsync(volume.Id.Name))
-                        {
-                            await LiveDelay(3000);
-                            await volume.DeleteAsync(WaitUntil.Completed);
-                        }
+                        await LiveDelay(30000);
+                        await pool.DeleteAsync(WaitUntil.Completed);
                     }
-                    await LiveDelay(30000);
-                    await pool.DeleteAsync(WaitUntil.Completed);
-                }
-                await LiveDelay(40000);
-                //remove
-                //await _capacityPool.DeleteAsync(WaitUntil.Completed);
-                //await LiveDelay(40000);
-                await _netAppAccount.DeleteAsync(WaitUntil.Completed);
+                    await LiveDelay(40000);
+                    //remove
+                    //await _capacityPool.DeleteAsync(WaitUntil.Completed);
+                    //await LiveDelay(40000);
+                    await _netAppAccount.DeleteAsync(WaitUntil.Completed);
 
-                ////remove vnet should be done by removing rg add if that does not work
-                //VirtualNetworkCollection vnetColletion = _resourceGroup.GetVirtualNetworks();
-                //foreach (string subnetId in subnetIds)
-                //{
-                //    ResourceIdentifier subnetResourceId = new ResourceIdentifier(subnetId);
-                //    VirtualNetworkResource vnetResource = vnetColletion.Get(subnetResourceId.Parent);
-                //    await vnetResource.DeleteAsync(WaitUntil.Completed);
-                //}
+                    ////remove vnet should be done by removing rg add if that does not work
+                    //VirtualNetworkCollection vnetColletion = _resourceGroup.GetVirtualNetworks();
+                    //foreach (string subnetId in subnetIds)
+                    //{
+                    //    ResourceIdentifier subnetResourceId = new ResourceIdentifier(subnetId);
+                    //    VirtualNetworkResource vnetResource = vnetColletion.Get(subnetResourceId.Parent);
+                    //    await vnetResource.DeleteAsync(WaitUntil.Completed);
+                    //}
+                }
             }
-            _resourceGroup = null;
+            finally
+            {
+                _resourceGroup = null;
+                _netAppAccount = null;
+                _capacityPool = null;
+                _volumeCollection = null;
+            }
         }
 
         private async Task CleanupRemoteResources(NetAppVolumeResource volume)
