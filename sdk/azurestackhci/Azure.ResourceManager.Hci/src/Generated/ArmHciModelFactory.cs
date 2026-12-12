@@ -185,15 +185,17 @@ namespace Azure.ResourceManager.Hci.Models
         /// <param name="resourceProviderObjectId"> Object id of RP Service Principal. </param>
         /// <param name="secretsLocations"> List of secret locations. </param>
         /// <param name="clusterPattern"> Supported Storage Type for HCI Cluster. </param>
+        /// <param name="confidentialVmProperties"> Represents the Confidential Virtual Machine (CVM) support intent and current status for the cluster resource. </param>
         /// <param name="sdnProperties"> Software Defined Networking Properties of the cluster. </param>
         /// <param name="localAvailabilityZones"> Local Availability Zone information for HCI cluster. </param>
         /// <param name="identityProvider"> Identity Provider for the cluster. </param>
         /// <param name="storageType"> Storage type of the cluster. Indicates whether the cluster uses S2D, SAN, or a combination. </param>
+        /// <param name="useManagedIdentityForWitness"> Indicates this cluster uses a managed identity (MSI / passwordless) cloud witness rather than a storage account access key. </param>
         /// <param name="nextBillingModel"> The next billing model to be applied to the cluster. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <param name="kind"> This property identifies the purpose of the Cluster deployment. For example, a valid value is AzureLocal. </param>
         /// <returns> A new <see cref="Hci.HciClusterData"/> instance for mocking. </returns>
-        public static HciClusterData HciClusterData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, HciProvisioningState? provisioningState = default, HciClusterStatus? status = default, HciClusterConnectivityStatus? connectivityStatus = default, Guid? cloudId = default, string cloudManagementEndpoint = default, Guid? aadClientId = default, Guid? aadTenantId = default, Guid? aadApplicationObjectId = default, Guid? aadServicePrincipalObjectId = default, SoftwareAssuranceProperties softwareAssuranceProperties = default, bool? isManagementCluster = default, LogCollectionProperties logCollectionProperties = default, RemoteSupportProperties remoteSupportProperties = default, HciClusterDesiredProperties desiredProperties = default, HciClusterReportedProperties reportedProperties = default, IsolatedVmAttestationConfiguration isolatedVmAttestationConfiguration = default, float? trialDaysRemaining = default, string billingModel = default, DateTimeOffset? registrationTimestamp = default, DateTimeOffset? lastSyncTimestamp = default, DateTimeOffset? lastBillingTimestamp = default, string serviceEndpoint = default, string resourceProviderObjectId = default, IEnumerable<SecretsLocationDetails> secretsLocations = default, ClusterPattern? clusterPattern = default, ClusterSdnProperties sdnProperties = default, IEnumerable<LocalAvailabilityZones> localAvailabilityZones = default, HciIdentityProvider? identityProvider = default, HciStorageType? storageType = default, NextBillingModel nextBillingModel = default, ManagedServiceIdentity identity = default, string kind = default)
+        public static HciClusterData HciClusterData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, HciProvisioningState? provisioningState = default, HciClusterStatus? status = default, HciClusterConnectivityStatus? connectivityStatus = default, Guid? cloudId = default, string cloudManagementEndpoint = default, Guid? aadClientId = default, Guid? aadTenantId = default, Guid? aadApplicationObjectId = default, Guid? aadServicePrincipalObjectId = default, SoftwareAssuranceProperties softwareAssuranceProperties = default, bool? isManagementCluster = default, LogCollectionProperties logCollectionProperties = default, RemoteSupportProperties remoteSupportProperties = default, HciClusterDesiredProperties desiredProperties = default, HciClusterReportedProperties reportedProperties = default, IsolatedVmAttestationConfiguration isolatedVmAttestationConfiguration = default, float? trialDaysRemaining = default, string billingModel = default, DateTimeOffset? registrationTimestamp = default, DateTimeOffset? lastSyncTimestamp = default, DateTimeOffset? lastBillingTimestamp = default, string serviceEndpoint = default, string resourceProviderObjectId = default, IEnumerable<SecretsLocationDetails> secretsLocations = default, ClusterPattern? clusterPattern = default, ConfidentialVmProperties confidentialVmProperties = default, ClusterSdnProperties sdnProperties = default, IEnumerable<LocalAvailabilityZones> localAvailabilityZones = default, HciIdentityProvider? identityProvider = default, HciStorageType? storageType = default, bool? useManagedIdentityForWitness = default, NextBillingModel nextBillingModel = default, ManagedServiceIdentity identity = default, string kind = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -204,7 +206,7 @@ namespace Azure.ResourceManager.Hci.Models
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                provisioningState is null && status is null && connectivityStatus is null && cloudId is null && cloudManagementEndpoint is null && aadClientId is null && aadTenantId is null && aadApplicationObjectId is null && aadServicePrincipalObjectId is null && softwareAssuranceProperties is null && isManagementCluster is null && logCollectionProperties is null && remoteSupportProperties is null && desiredProperties is null && reportedProperties is null && isolatedVmAttestationConfiguration is null && trialDaysRemaining is null && billingModel is null && nextBillingModel is null && registrationTimestamp is null && lastSyncTimestamp is null && lastBillingTimestamp is null && serviceEndpoint is null && resourceProviderObjectId is null && secretsLocations is null && clusterPattern is null && sdnProperties is null && localAvailabilityZones is null && identityProvider is null && storageType is null ? default : new ClusterProperties(
+                provisioningState is null && status is null && connectivityStatus is null && cloudId is null && cloudManagementEndpoint is null && aadClientId is null && aadTenantId is null && aadApplicationObjectId is null && aadServicePrincipalObjectId is null && softwareAssuranceProperties is null && isManagementCluster is null && logCollectionProperties is null && remoteSupportProperties is null && desiredProperties is null && reportedProperties is null && isolatedVmAttestationConfiguration is null && trialDaysRemaining is null && billingModel is null && nextBillingModel is null && registrationTimestamp is null && lastSyncTimestamp is null && lastBillingTimestamp is null && serviceEndpoint is null && resourceProviderObjectId is null && secretsLocations is null && clusterPattern is null && confidentialVmProperties is null && sdnProperties is null && localAvailabilityZones is null && identityProvider is null && storageType is null && useManagedIdentityForWitness is null ? default : new ClusterProperties(
                     provisioningState,
                     status,
                     connectivityStatus,
@@ -231,10 +233,12 @@ namespace Azure.ResourceManager.Hci.Models
                     resourceProviderObjectId,
                     (secretsLocations ?? new ChangeTrackingList<SecretsLocationDetails>()).ToList(),
                     clusterPattern,
+                    confidentialVmProperties,
                     sdnProperties,
                     (localAvailabilityZones ?? new ChangeTrackingList<LocalAvailabilityZones>()).ToList(),
                     identityProvider,
                     storageType,
+                    useManagedIdentityForWitness,
                     default),
                 identity,
                 kind,
@@ -365,8 +369,9 @@ namespace Azure.ResourceManager.Hci.Models
         /// <param name="manufacturer"> The manufacturer of all the nodes of the cluster. </param>
         /// <param name="oemActivation"> OEM activation status of the cluster. </param>
         /// <param name="hardwareClass"> Hardware class of the cluster. </param>
+        /// <param name="localAvailabilityZoneCount"> Number of local availability zones configured in the cluster. </param>
         /// <returns> A new <see cref="Models.HciClusterReportedProperties"/> instance for mocking. </returns>
-        public static HciClusterReportedProperties HciClusterReportedProperties(string clusterName = default, Guid? clusterId = default, string clusterVersion = default, IEnumerable<HciClusterNode> nodes = default, DateTimeOffset? lastUpdatedOn = default, DateTimeOffset? msiExpirationTimeStamp = default, ImdsAttestationState? imdsAttestation = default, HciClusterDiagnosticLevel? diagnosticLevel = default, IEnumerable<string> supportedCapabilities = default, ClusterNodeType? clusterType = default, string manufacturer = default, OemActivation? oemActivation = default, HardwareClass? hardwareClass = default)
+        public static HciClusterReportedProperties HciClusterReportedProperties(string clusterName = default, Guid? clusterId = default, string clusterVersion = default, IEnumerable<HciClusterNode> nodes = default, DateTimeOffset? lastUpdatedOn = default, DateTimeOffset? msiExpirationTimeStamp = default, ImdsAttestationState? imdsAttestation = default, HciClusterDiagnosticLevel? diagnosticLevel = default, IEnumerable<string> supportedCapabilities = default, ClusterNodeType? clusterType = default, string manufacturer = default, OemActivation? oemActivation = default, HardwareClass? hardwareClass = default, int? localAvailabilityZoneCount = default)
         {
             nodes ??= new ChangeTrackingList<HciClusterNode>();
             supportedCapabilities ??= new ChangeTrackingList<string>();
@@ -385,6 +390,7 @@ namespace Azure.ResourceManager.Hci.Models
                 manufacturer,
                 oemActivation,
                 hardwareClass,
+                localAvailabilityZoneCount,
                 default);
         }
 
@@ -404,8 +410,9 @@ namespace Azure.ResourceManager.Hci.Models
         /// <param name="memoryInGiB"> Total available memory on the cluster node (in GiB). </param>
         /// <param name="lastLicensingTimestamp"> Most recent licensing timestamp. </param>
         /// <param name="oemActivation"> OEM activation status of the node. </param>
+        /// <param name="nodeState"> Failover cluster membership state of the node, as most recently reported by the cluster agent. This reflects the last reported state and is not a live health probe. The value is `Unknown` when the cluster agent does not report a state or reports an unrecognized state. </param>
         /// <returns> A new <see cref="Models.HciClusterNode"/> instance for mocking. </returns>
-        public static HciClusterNode HciClusterNode(string name = default, float? id = default, WindowsServerSubscription? windowsServerSubscription = default, ClusterNodeType? nodeType = default, string ehcResourceId = default, string manufacturer = default, string model = default, string osName = default, string osVersion = default, string osDisplayVersion = default, string serialNumber = default, float? coreCount = default, float? memoryInGiB = default, DateTimeOffset? lastLicensingTimestamp = default, OemActivation? oemActivation = default)
+        public static HciClusterNode HciClusterNode(string name = default, float? id = default, WindowsServerSubscription? windowsServerSubscription = default, ClusterNodeType? nodeType = default, string ehcResourceId = default, string manufacturer = default, string model = default, string osName = default, string osVersion = default, string osDisplayVersion = default, string serialNumber = default, float? coreCount = default, float? memoryInGiB = default, DateTimeOffset? lastLicensingTimestamp = default, OemActivation? oemActivation = default, ClusterNodeState? nodeState = default)
         {
             return new HciClusterNode(
                 name,
@@ -423,6 +430,7 @@ namespace Azure.ResourceManager.Hci.Models
                 memoryInGiB,
                 lastLicensingTimestamp,
                 oemActivation,
+                nodeState,
                 default);
         }
 
@@ -455,6 +463,16 @@ namespace Azure.ResourceManager.Hci.Models
         public static SecretsLocationDetails SecretsLocationDetails(HciSecretsType secretsType = default, string secretsLocation = default)
         {
             return new SecretsLocationDetails(secretsType, secretsLocation, default);
+        }
+
+        /// <summary> Represents the Confidential Virtual Machine (CVM) support intent and current status for the cluster resource. </summary>
+        /// <param name="confidentialVmIntent"> Captures the customer's intent to enable or disable CVM support on the cluster, either during initial deployment (Day-0) or at a later stage (Day-N). </param>
+        /// <param name="confidentialVmStatus"> Captures the current status of CVM support on the cluster. </param>
+        /// <param name="confidentialVmStatusSummary"> Additional context about CVM support on the cluster, such as reasons for partial enablement or hardware constraints. </param>
+        /// <returns> A new <see cref="Models.ConfidentialVmProperties"/> instance for mocking. </returns>
+        public static ConfidentialVmProperties ConfidentialVmProperties(ConfidentialVmIntent? confidentialVmIntent = default, ConfidentialVmStatus? confidentialVmStatus = default, string confidentialVmStatusSummary = default)
+        {
+            return new ConfidentialVmProperties(confidentialVmIntent, confidentialVmStatus, confidentialVmStatusSummary, default);
         }
 
         /// <summary> Represents the Software Defined Networking (SDN) configuration state of the Azure Stack HCI cluster. </summary>
@@ -597,11 +615,11 @@ namespace Azure.ResourceManager.Hci.Models
         /// <param name="adouPath"> The path to the Active Directory Organizational Unit container object prepared for the deployment. </param>
         /// <param name="secretsLocation"> Azure key vault endpoint. This property is deprecated from 2023-12-01-preview. Please use secrets property instead. </param>
         /// <param name="secrets"> secrets used for cloud deployment. </param>
-        /// <param name="optionalServicesCustomLocation"> The name of custom location. </param>
+        /// <param name="optionalServices"> OptionalServices config to deploy AzureStackHCI Cluster. </param>
         /// <param name="localAvailabilityZones"> Local Availability Zone information for HCI cluster. </param>
         /// <param name="assemblyInfo"> Assembly Package details for Validated Solution Recipe for AzureStackHCI Cluster. </param>
         /// <returns> A new <see cref="Models.HciClusterDeploymentInfo"/> instance for mocking. </returns>
-        public static HciClusterDeploymentInfo HciClusterDeploymentInfo(HciClusterDeploymentSecuritySettings securitySettings = default, DeploymentSettingObservability observability = default, HciDeploymentCluster cluster = default, HciIdentityProvider? identityProvider = default, DeploymentSettingStorage storage = default, string namingPrefix = default, string domainFqdn = default, IEnumerable<DeploymentSettingInfrastructureNetwork> infrastructureNetwork = default, IEnumerable<DeploymentSettingPhysicalNodes> physicalNodes = default, DeploymentSettingHostNetwork hostNetwork = default, DeploymentSettingNetworkController sdnIntegrationNetworkController = default, bool? isManagementCluster = default, string adouPath = default, string secretsLocation = default, IEnumerable<EceDeploymentSecrets> secrets = default, string optionalServicesCustomLocation = default, IEnumerable<LocalAvailabilityZones> localAvailabilityZones = default, HciAssemblyInfo assemblyInfo = default)
+        public static HciClusterDeploymentInfo HciClusterDeploymentInfo(HciClusterDeploymentSecuritySettings securitySettings = default, DeploymentSettingObservability observability = default, HciDeploymentCluster cluster = default, HciIdentityProvider? identityProvider = default, DeploymentSettingStorage storage = default, string namingPrefix = default, string domainFqdn = default, IEnumerable<DeploymentSettingInfrastructureNetwork> infrastructureNetwork = default, IEnumerable<DeploymentSettingPhysicalNodes> physicalNodes = default, DeploymentSettingHostNetwork hostNetwork = default, DeploymentSettingNetworkController sdnIntegrationNetworkController = default, bool? isManagementCluster = default, string adouPath = default, string secretsLocation = default, IEnumerable<EceDeploymentSecrets> secrets = default, OptionalServices optionalServices = default, IEnumerable<LocalAvailabilityZones> localAvailabilityZones = default, HciAssemblyInfo assemblyInfo = default)
         {
             infrastructureNetwork ??= new ChangeTrackingList<DeploymentSettingInfrastructureNetwork>();
             physicalNodes ??= new ChangeTrackingList<DeploymentSettingPhysicalNodes>();
@@ -624,7 +642,7 @@ namespace Azure.ResourceManager.Hci.Models
                 adouPath,
                 secretsLocation,
                 (secrets ?? new ChangeTrackingList<EceDeploymentSecrets>()).ToList(),
-                optionalServicesCustomLocation is null ? default : new OptionalServices(optionalServicesCustomLocation, default),
+                optionalServices,
                 (localAvailabilityZones ?? new ChangeTrackingList<LocalAvailabilityZones>()).ToList(),
                 assemblyInfo,
                 default);
@@ -676,8 +694,10 @@ namespace Azure.ResourceManager.Hci.Models
         /// <param name="azureServiceEndpoint"> For Azure blob service endpoint type, select either Default or Custom domain. If you selected **Custom domain, enter the domain for the blob service in this format core.windows.net. </param>
         /// <param name="hardwareClass"> Hardware class of the cluster. </param>
         /// <param name="clusterPattern"> Cluster Pattern supported. </param>
+        /// <param name="witnessLunId"> Witness volume LUN ID (e.g. PURE1234567890ABCDEF). Required when witnessType is ClusterWitnessDisk. Minimum LUN size is 1 GB. </param>
+        /// <param name="useManagedIdentityForWitness"> Indicates the cluster's cloud witness authenticates using each node's managed identity (MSI) instead of a storage account access key. Set by the resource provider from the Validated Solution Recipe; read by the device to configure the witness in identity (passwordless) mode. </param>
         /// <returns> A new <see cref="Models.HciDeploymentCluster"/> instance for mocking. </returns>
-        public static HciDeploymentCluster HciDeploymentCluster(string name = default, string witnessType = default, string witnessPath = default, string cloudAccountName = default, string azureServiceEndpoint = default, HardwareClass? hardwareClass = default, ClusterPattern? clusterPattern = default)
+        public static HciDeploymentCluster HciDeploymentCluster(string name = default, string witnessType = default, string witnessPath = default, string cloudAccountName = default, string azureServiceEndpoint = default, HardwareClass? hardwareClass = default, ClusterPattern? clusterPattern = default, string witnessLunId = default, bool? useManagedIdentityForWitness = default)
         {
             return new HciDeploymentCluster(
                 name,
@@ -687,6 +707,8 @@ namespace Azure.ResourceManager.Hci.Models
                 azureServiceEndpoint,
                 hardwareClass,
                 clusterPattern,
+                witnessLunId,
+                useManagedIdentityForWitness,
                 default);
         }
 
@@ -926,6 +948,39 @@ namespace Azure.ResourceManager.Hci.Models
         public static EceDeploymentSecrets EceDeploymentSecrets(string secretName = default, EceSecret? eceSecretName = default, Uri secretLocation = default)
         {
             return new EceDeploymentSecrets(secretName, eceSecretName, secretLocation, default);
+        }
+
+        /// <summary> The OptionalServices of AzureStackHCI Cluster. </summary>
+        /// <param name="customLocation"> The name of custom location. </param>
+        /// <param name="capacityPolicy">
+        /// Optional Day Zero capacity policy used to seed the cluster's Capacity Settings
+        /// singleton during deployment. When omitted, the service uses its own defaults.
+        /// </param>
+        /// <param name="confidentialVmIntent"> Captures the customer's intent to enable or disable Confidential VM (CVM) support on the AzureStackHCI Cluster. </param>
+        /// <returns> A new <see cref="Models.OptionalServices"/> instance for mocking. </returns>
+        public static OptionalServices OptionalServices(string customLocation = default, DeploymentCapacityPolicy capacityPolicy = default, ConfidentialVmIntent? confidentialVmIntent = default)
+        {
+            return new OptionalServices(customLocation, capacityPolicy, confidentialVmIntent, default);
+        }
+
+        /// <summary>
+        /// Day Zero capacity placement policy supplied via Deployment Settings. Mirrors the
+        /// patchable shape of AppliedCapacityPolicy so the values can be plumbed into the
+        /// Capacity Settings singleton at cluster creation time.
+        /// </summary>
+        /// <param name="cpuOvercommitRatio"> Cluster-wide CPU overcommit ratio used to calculate effective vCPU capacity. </param>
+        /// <param name="systemReservationRatio">
+        /// Cluster-wide system reservation ratio that holds back a fraction of effective
+        /// capacity for platform and system overhead. Default: 0.05.
+        /// </param>
+        /// <param name="failureDomainReservationCount"> Number of failure domains to reserve for n+1/n+2 style placement planning. </param>
+        /// <param name="reservedNodes"> Explicit node names held back from placement for upgrade or maintenance. </param>
+        /// <returns> A new <see cref="Models.DeploymentCapacityPolicy"/> instance for mocking. </returns>
+        public static DeploymentCapacityPolicy DeploymentCapacityPolicy(float? cpuOvercommitRatio = default, float? systemReservationRatio = default, int? failureDomainReservationCount = default, IEnumerable<string> reservedNodes = default)
+        {
+            reservedNodes ??= new ChangeTrackingList<string>();
+
+            return new DeploymentCapacityPolicy(cpuOvercommitRatio, systemReservationRatio, failureDomainReservationCount, (reservedNodes ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
         /// <summary> Assembly Package details for Validated Solution Recipe for AzureStackHCI Cluster. </summary>
@@ -1331,18 +1386,20 @@ namespace Azure.ResourceManager.Hci.Models
         /// <param name="deviceState"> edge device state. </param>
         /// <param name="extensions"> List of Arc extensions installed on edge device. </param>
         /// <param name="lastSyncedOn"> Most recent edge device sync timestamp in UTC. </param>
+        /// <param name="confidentialVmProfile"> CVM support details for edge device. </param>
         /// <param name="networkProfile"> HCI device network information. </param>
         /// <param name="osProfile"> HCI device OS specific information. </param>
         /// <param name="sbeDeploymentPackageInfo"> Solution builder extension (SBE) deployment package information. </param>
         /// <param name="storageProfile"> Hci device storage specific information. </param>
         /// <param name="hardwareProcessorType"> Process type of the device. </param>
         /// <returns> A new <see cref="Models.HciReportedProperties"/> instance for mocking. </returns>
-        public static HciReportedProperties HciReportedProperties(HciEdgeDeviceState? deviceState = default, IEnumerable<HciEdgeDeviceArcExtension> extensions = default, DateTimeOffset? lastSyncedOn = default, HciNetworkProfile networkProfile = default, HciOSProfile osProfile = default, SbeDeploymentPackageInfo sbeDeploymentPackageInfo = default, HciStorageProfile storageProfile = default, string hardwareProcessorType = default)
+        public static HciReportedProperties HciReportedProperties(HciEdgeDeviceState? deviceState = default, IEnumerable<HciEdgeDeviceArcExtension> extensions = default, DateTimeOffset? lastSyncedOn = default, ConfidentialVmProfile confidentialVmProfile = default, HciNetworkProfile networkProfile = default, HciOSProfile osProfile = default, SbeDeploymentPackageInfo sbeDeploymentPackageInfo = default, HciStorageProfile storageProfile = default, string hardwareProcessorType = default)
         {
             return new HciReportedProperties(
                 deviceState,
                 extensions is null ? default : new ExtensionProfile((extensions ?? new ChangeTrackingList<HciEdgeDeviceArcExtension>()).ToList(), default),
                 lastSyncedOn,
+                confidentialVmProfile,
                 default,
                 networkProfile,
                 osProfile,
@@ -1592,10 +1649,11 @@ namespace Azure.ResourceManager.Hci.Models
         /// <param name="deviceState"> edge device state. </param>
         /// <param name="extensions"> List of Arc extensions installed on edge device. </param>
         /// <param name="lastSyncedOn"> Most recent edge device sync timestamp in UTC. </param>
+        /// <param name="confidentialVmProfile"> CVM support details for edge device. </param>
         /// <returns> A new <see cref="Models.HciEdgeDeviceReportedProperties"/> instance for mocking. </returns>
-        public static HciEdgeDeviceReportedProperties HciEdgeDeviceReportedProperties(HciEdgeDeviceState? deviceState = default, IEnumerable<HciEdgeDeviceArcExtension> extensions = default, DateTimeOffset? lastSyncedOn = default)
+        public static HciEdgeDeviceReportedProperties HciEdgeDeviceReportedProperties(HciEdgeDeviceState? deviceState = default, IEnumerable<HciEdgeDeviceArcExtension> extensions = default, DateTimeOffset? lastSyncedOn = default, ConfidentialVmProfile confidentialVmProfile = default)
         {
-            return new HciEdgeDeviceReportedProperties(deviceState, extensions is null ? default : new ExtensionProfile((extensions ?? new ChangeTrackingList<HciEdgeDeviceArcExtension>()).ToList(), default), lastSyncedOn, default);
+            return new HciEdgeDeviceReportedProperties(deviceState, extensions is null ? default : new ExtensionProfile((extensions ?? new ChangeTrackingList<HciEdgeDeviceArcExtension>()).ToList(), default), lastSyncedOn, confidentialVmProfile, default);
         }
 
         /// <summary> Arc extension installed on edge device. </summary>
@@ -1626,6 +1684,26 @@ namespace Azure.ResourceManager.Hci.Models
         public static HciValidationFailureDetail HciValidationFailureDetail(string exception = default)
         {
             return new HciValidationFailureDetail(exception, default);
+        }
+
+        /// <summary> Represents the Confidential Virtual Machine (CVM) configuration status for an edge device. It includes the current IGVM support state and detailed component-level status information. </summary>
+        /// <param name="igvmStatus"> Indicates whether Independent Guest Virtual Machine (IGVM) support is available on the device. This will be 'Enabled' if the device supports CVMs, 'Disabled' if not, and 'Unknown' if the status cannot be determined. </param>
+        /// <param name="statusDetails"> Provides detailed status entries for IGVM-related components, including deployment status, compatibility checks, and error diagnostics. </param>
+        /// <returns> A new <see cref="Models.ConfidentialVmProfile"/> instance for mocking. </returns>
+        public static ConfidentialVmProfile ConfidentialVmProfile(IgvmStatus? igvmStatus = default, IEnumerable<IgvmStatusDetail> statusDetails = default)
+        {
+            statusDetails ??= new ChangeTrackingList<IgvmStatusDetail>();
+
+            return new ConfidentialVmProfile(igvmStatus, (statusDetails ?? new ChangeTrackingList<IgvmStatusDetail>()).ToList(), default);
+        }
+
+        /// <summary> Provides component-level status information related to IGVM enablement on the device. </summary>
+        /// <param name="code"> A machine-readable status code indicating the result or condition of a specific IGVM-related check or operation. </param>
+        /// <param name="message"> A human-readable message providing context or explanation for the associated status code. </param>
+        /// <returns> A new <see cref="Models.IgvmStatusDetail"/> instance for mocking. </returns>
+        public static IgvmStatusDetail IgvmStatusDetail(string code = default, string message = default)
+        {
+            return new IgvmStatusDetail(code, message, default);
         }
 
         /// <summary> Edge Device properties. </summary>
@@ -2484,14 +2562,15 @@ namespace Azure.ResourceManager.Hci.Models
         /// <param name="networkProfile"> Network details for edge machine. </param>
         /// <param name="osProfile"> OS Properties for edge machine. </param>
         /// <param name="hardwareProfile"> Hardware related information for edge machine. </param>
-        /// <param name="storagePoolableDisksCount"> Number of storage disks in the device with $CanPool as true. </param>
+        /// <param name="storageProfile"> Storage related information for edge machine. </param>
         /// <param name="sbeDeploymentPackageInfo"> Solution builder extension (SBE) deployment package information. </param>
         /// <param name="extensions"> List of Arc extensions installed on edge device. </param>
+        /// <param name="confidentialVmProfile"> CVM (Confidential VM) support details for the edge machine. </param>
         /// <param name="workloadInventory"> Read-only Hyper-V VM inventory reported by the device management extension for VMs visible on this node. </param>
         /// <param name="workloadInventoryLastUpdatedOn"> Last time the device management extension refreshed the local Hyper-V workload inventory. </param>
         /// <param name="storageInitiators"> Storage fabric initiator ports (iSCSI or Fibre Channel) discovered on the edge machine. </param>
         /// <returns> A new <see cref="Models.EdgeMachineReportedProperties"/> instance for mocking. </returns>
-        public static EdgeMachineReportedProperties EdgeMachineReportedProperties(DateTimeOffset? lastUpdatedOn = default, EdgeMachineNetworkProfile networkProfile = default, HciDeploymentOSProfile osProfile = default, HciDeploymentHardwareProfile hardwareProfile = default, long? storagePoolableDisksCount = default, SbeDeploymentPackageInfo sbeDeploymentPackageInfo = default, IEnumerable<HciEdgeDeviceArcExtension> extensions = default, IEnumerable<EdgeMachineWorkloadInventoryItem> workloadInventory = default, DateTimeOffset? workloadInventoryLastUpdatedOn = default, IEnumerable<StorageInitiator> storageInitiators = default)
+        public static EdgeMachineReportedProperties EdgeMachineReportedProperties(DateTimeOffset? lastUpdatedOn = default, EdgeMachineNetworkProfile networkProfile = default, HciDeploymentOSProfile osProfile = default, HciDeploymentHardwareProfile hardwareProfile = default, EdgeMachineStorageProfile storageProfile = default, SbeDeploymentPackageInfo sbeDeploymentPackageInfo = default, IEnumerable<HciEdgeDeviceArcExtension> extensions = default, ConfidentialVmProfile confidentialVmProfile = default, IEnumerable<EdgeMachineWorkloadInventoryItem> workloadInventory = default, DateTimeOffset? workloadInventoryLastUpdatedOn = default, IEnumerable<StorageInitiator> storageInitiators = default)
         {
             workloadInventory ??= new ChangeTrackingList<EdgeMachineWorkloadInventoryItem>();
             storageInitiators ??= new ChangeTrackingList<StorageInitiator>();
@@ -2501,9 +2580,10 @@ namespace Azure.ResourceManager.Hci.Models
                 networkProfile,
                 osProfile,
                 hardwareProfile,
-                storagePoolableDisksCount is null ? default : new StorageProfile(storagePoolableDisksCount, default),
+                storageProfile,
                 sbeDeploymentPackageInfo,
                 extensions is null ? default : new ExtensionProfile((extensions ?? new ChangeTrackingList<HciEdgeDeviceArcExtension>()).ToList(), default),
+                confidentialVmProfile,
                 (workloadInventory ?? new ChangeTrackingList<EdgeMachineWorkloadInventoryItem>()).ToList(),
                 workloadInventoryLastUpdatedOn,
                 (storageInitiators ?? new ChangeTrackingList<StorageInitiator>()).ToList(),
@@ -2699,8 +2779,9 @@ namespace Azure.ResourceManager.Hci.Models
         /// <param name="serialNumber"> Serial number of the machine. </param>
         /// <param name="processorType"> Process type of the machine. </param>
         /// <param name="architecture"> CPU architecture of the machine, for example amd64 or arm64. </param>
+        /// <param name="logicalCoreCount"> Number of logical (SMT/hyper-threaded) cores in the machine, synchronized from Arc Machine DetectedProperties. </param>
         /// <returns> A new <see cref="Models.HciDeploymentHardwareProfile"/> instance for mocking. </returns>
-        public static HciDeploymentHardwareProfile HciDeploymentHardwareProfile(long? cpuCores = default, long? cpuSockets = default, long? memoryCapacityInGb = default, string model = default, string manufacturer = default, string serialNumber = default, string processorType = default, HciCpuArchitecture? architecture = default)
+        public static HciDeploymentHardwareProfile HciDeploymentHardwareProfile(long? cpuCores = default, long? cpuSockets = default, long? memoryCapacityInGb = default, string model = default, string manufacturer = default, string serialNumber = default, string processorType = default, HciCpuArchitecture? architecture = default, long? logicalCoreCount = default)
         {
             return new HciDeploymentHardwareProfile(
                 cpuCores,
@@ -2711,7 +2792,17 @@ namespace Azure.ResourceManager.Hci.Models
                 serialNumber,
                 processorType,
                 architecture,
+                logicalCoreCount,
                 default);
+        }
+
+        /// <summary> StorageProfile of edge machine. </summary>
+        /// <param name="poolableDisksCount"> Number of storage disks in the device with $CanPool as true. </param>
+        /// <param name="localAvailabilityZoneName"> Local availability zone name assigned to this edge machine after a ConfigureLocalAvailabilityZone job succeeds. </param>
+        /// <returns> A new <see cref="Models.EdgeMachineStorageProfile"/> instance for mocking. </returns>
+        public static EdgeMachineStorageProfile EdgeMachineStorageProfile(long? poolableDisksCount = default, string localAvailabilityZoneName = default)
+        {
+            return new EdgeMachineStorageProfile(poolableDisksCount, localAvailabilityZoneName, default);
         }
 
         /// <summary> Represents a single workload (Hyper-V VM) inventory entry reported by the device management extension running on the edge machine. </summary>
@@ -3141,7 +3232,7 @@ namespace Azure.ResourceManager.Hci.Models
 
         /// <summary>
         /// Cluster Job properties
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.HciAddServerJobProperties"/>, <see cref="Models.HciConfigureSdnIntegrationJobProperties"/>, and <see cref="Models.HciRepairServerJobProperties"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.HciAddServerJobProperties"/>, <see cref="Models.HciConfigureCvmJobProperties"/>, <see cref="Models.HciConfigureLocalAvailabilityZoneJobProperties"/>, <see cref="Models.HciConfigureSdnIntegrationJobProperties"/>, <see cref="Models.HciGpuCreatePartitionJobProperties"/>, and <see cref="Models.HciRepairServerJobProperties"/>.
         /// </summary>
         /// <param name="jobType"> Job Type to support polymorphic resource. </param>
         /// <param name="deploymentMode"> Deployment mode to trigger job. </param>
@@ -3201,6 +3292,31 @@ namespace Azure.ResourceManager.Hci.Models
                 default,
                 sdnIntegrationIntent,
                 sdnPrefix);
+        }
+
+        /// <summary> Defines the customer's intent for updating confidential VM properties. </summary>
+        /// <param name="deploymentMode"> Deployment mode to trigger job. </param>
+        /// <param name="provisioningState"> Job provisioning state. </param>
+        /// <param name="jobId"> Unique, immutable job id. </param>
+        /// <param name="startsOn"> The UTC date and time at which the job started. </param>
+        /// <param name="endsOn"> The UTC date and time at which the job completed. </param>
+        /// <param name="status"> Status of Cluster job. </param>
+        /// <param name="reportedProperties"> Reported properties for job. </param>
+        /// <param name="confidentialVmIntent"> Defines the customer's intent for updating confidential VM properties. </param>
+        /// <returns> A new <see cref="Models.HciConfigureCvmJobProperties"/> instance for mocking. </returns>
+        public static HciConfigureCvmJobProperties HciConfigureCvmJobProperties(EceDeploymentMode? deploymentMode = default, HciProvisioningState? provisioningState = default, string jobId = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, HciJobStatus? status = default, HciClusterJobReportedProperties reportedProperties = default, ConfidentialVmIntent confidentialVmIntent = default)
+        {
+            return new HciConfigureCvmJobProperties(
+                HciJobType.ConfigureCvm,
+                deploymentMode,
+                provisioningState,
+                jobId,
+                startsOn,
+                endsOn,
+                status,
+                reportedProperties,
+                default,
+                confidentialVmIntent);
         }
 
         /// <summary> Properties for adding a server in the cluster. </summary>
@@ -3281,6 +3397,783 @@ namespace Azure.ResourceManager.Hci.Models
         public static RepairServerJobServerDetails RepairServerJobServerDetails(string serverName = default, ResourceIdentifier serverResourceId = default)
         {
             return new RepairServerJobServerDetails(serverName, serverResourceId, default);
+        }
+
+        /// <summary> Properties for creating GPU partitions for virtualization and workload isolation. </summary>
+        /// <param name="deploymentMode"> Deployment mode to trigger job. </param>
+        /// <param name="provisioningState"> Job provisioning state. </param>
+        /// <param name="jobId"> Unique, immutable job id. </param>
+        /// <param name="startsOn"> The UTC date and time at which the job started. </param>
+        /// <param name="endsOn"> The UTC date and time at which the job completed. </param>
+        /// <param name="status"> Status of Cluster job. </param>
+        /// <param name="reportedProperties"> Reported properties for job. </param>
+        /// <param name="partitionCount"> Number of partitions to be created on the GPU. </param>
+        /// <returns> A new <see cref="Models.HciGpuCreatePartitionJobProperties"/> instance for mocking. </returns>
+        public static HciGpuCreatePartitionJobProperties HciGpuCreatePartitionJobProperties(EceDeploymentMode? deploymentMode = default, HciProvisioningState? provisioningState = default, string jobId = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, HciJobStatus? status = default, HciClusterJobReportedProperties reportedProperties = default, int partitionCount = default)
+        {
+            return new HciGpuCreatePartitionJobProperties(
+                HciJobType.GpuCreatePartition,
+                deploymentMode,
+                provisioningState,
+                jobId,
+                startsOn,
+                endsOn,
+                status,
+                reportedProperties,
+                default,
+                partitionCount);
+        }
+
+        /// <summary> Properties for configuring local availability zones in the cluster. </summary>
+        /// <param name="deploymentMode"> Deployment mode to trigger job. </param>
+        /// <param name="provisioningState"> Job provisioning state. </param>
+        /// <param name="jobId"> Unique, immutable job id. </param>
+        /// <param name="startsOn"> The UTC date and time at which the job started. </param>
+        /// <param name="endsOn"> The UTC date and time at which the job completed. </param>
+        /// <param name="status"> Status of Cluster job. </param>
+        /// <param name="reportedProperties"> Reported properties for job. </param>
+        /// <param name="localAvailabilityZoneConfiguration"> Configuration for local availability zones including naming prefix and zone-to-node mappings. </param>
+        /// <returns> A new <see cref="Models.HciConfigureLocalAvailabilityZoneJobProperties"/> instance for mocking. </returns>
+        public static HciConfigureLocalAvailabilityZoneJobProperties HciConfigureLocalAvailabilityZoneJobProperties(EceDeploymentMode? deploymentMode = default, HciProvisioningState? provisioningState = default, string jobId = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, HciJobStatus? status = default, HciClusterJobReportedProperties reportedProperties = default, LocalAvailabilityZoneConfiguration localAvailabilityZoneConfiguration = default)
+        {
+            return new HciConfigureLocalAvailabilityZoneJobProperties(
+                HciJobType.ConfigureLocalAvailabilityZone,
+                deploymentMode,
+                provisioningState,
+                jobId,
+                startsOn,
+                endsOn,
+                status,
+                reportedProperties,
+                default,
+                localAvailabilityZoneConfiguration);
+        }
+
+        /// <summary> Configuration for local availability zones, including the naming prefix and zone-to-node mappings. </summary>
+        /// <param name="prefix"> Naming prefix used to generate local availability zone names (Prefix1..PrefixN). </param>
+        /// <param name="zones"> Array of zone-to-node mappings. Each entry specifies the nodes belonging to one local availability zone. Maximum 8 zones allowed. Each zone must contain at least one node. Every cluster node must be assigned to exactly one zone. </param>
+        /// <returns> A new <see cref="Models.LocalAvailabilityZoneConfiguration"/> instance for mocking. </returns>
+        public static LocalAvailabilityZoneConfiguration LocalAvailabilityZoneConfiguration(string prefix = default, IEnumerable<LocalAvailabilityZoneEntry> zones = default)
+        {
+            zones ??= new ChangeTrackingList<LocalAvailabilityZoneEntry>();
+
+            return new LocalAvailabilityZoneConfiguration(prefix, (zones ?? new ChangeTrackingList<LocalAvailabilityZoneEntry>()).ToList(), default);
+        }
+
+        /// <summary> A single local availability zone entry containing the list of nodes belonging to it. </summary>
+        /// <param name="nodes"> List of node names assigned to this local availability zone. All cluster nodes must appear exactly once across all zone entries. </param>
+        /// <returns> A new <see cref="Models.LocalAvailabilityZoneEntry"/> instance for mocking. </returns>
+        public static LocalAvailabilityZoneEntry LocalAvailabilityZoneEntry(IEnumerable<string> nodes = default)
+        {
+            nodes ??= new ChangeTrackingList<string>();
+
+            return new LocalAvailabilityZoneEntry((nodes ?? new ChangeTrackingList<string>()).ToList(), default);
+        }
+
+        /// <summary>
+        /// Capacity Settings singleton child resource of a cluster. Exposes placement-oriented
+        /// capacity information for Azure Local clusters, including the applied capacity policy
+        /// and the latest reported capacity snapshot collated by the service.
+        /// The resource is hydrated by the service during cluster deployment with the
+        /// conventional singleton name `default`. The v1 API supports GET (single), LIST,
+        /// PUT (createOrUpdate), PATCH (for Day N policy edits), and DELETE.
+        /// </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="Hci.HciClusterCapacitySettingData"/> instance for mocking. </returns>
+        public static HciClusterCapacitySettingData HciClusterCapacitySettingData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CapacitySettingProperties properties = default)
+        {
+            return new HciClusterCapacitySettingData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                properties,
+                default);
+        }
+
+        /// <summary>
+        /// Properties of the Capacity Settings singleton child resource. Capacity Settings
+        /// is hydrated by the service during cluster deployment and surfaces the applied
+        /// capacity policy plus the latest reported capacity snapshot collated from cluster
+        /// services and edge machines.
+        /// </summary>
+        /// <param name="appliedPolicy">
+        /// Placement settings currently applied to capacity calculations. Service-hydrated
+        /// during cluster deployment and updatable through PATCH for Day N edits.
+        /// </param>
+        /// <param name="reportedCapacity">
+        /// The latest aggregate capacity snapshot reported by the cluster, with effective
+        /// availability already adjusted by the applied policy. Read-only.
+        /// </param>
+        /// <param name="provisioningState"> Provisioning state of the Capacity Settings resource. </param>
+        /// <param name="lastUpdatedOn"> Last time the top-level Capacity Settings projection was refreshed by the service. </param>
+        /// <returns> A new <see cref="Models.CapacitySettingProperties"/> instance for mocking. </returns>
+        public static CapacitySettingProperties CapacitySettingProperties(AppliedCapacityPolicy appliedPolicy = default, ReportedCapacitySnapshot reportedCapacity = default, HciProvisioningState? provisioningState = default, DateTimeOffset? lastUpdatedOn = default)
+        {
+            return new CapacitySettingProperties(appliedPolicy, reportedCapacity, provisioningState, lastUpdatedOn, default);
+        }
+
+        /// <summary>
+        /// Cluster-wide placement policy used by capacity calculations. Day Zero values are
+        /// hydrated from Deployment Settings; missing values are filled in with service defaults.
+        /// Day N updates use PATCH on the Capacity Settings singleton.
+        /// </summary>
+        /// <param name="cpuOvercommitRatio"> Cluster-wide CPU overcommit ratio used to calculate effective vCPU capacity. Default: 1.0. </param>
+        /// <param name="systemReservationRatio">
+        /// Cluster-wide system reservation ratio that holds back a fraction of effective
+        /// capacity for platform and system overhead. Default: 0.05.
+        /// </param>
+        /// <param name="failureDomainReservationCount"> Number of failure domains to reserve for n+1/n+2 style placement planning. Default: 0. </param>
+        /// <param name="reservedNodes">
+        /// Explicit node names or machine references held back from placement for upgrade or
+        /// maintenance. Empty by default.
+        /// </param>
+        /// <returns> A new <see cref="Models.AppliedCapacityPolicy"/> instance for mocking. </returns>
+        public static AppliedCapacityPolicy AppliedCapacityPolicy(float? cpuOvercommitRatio = default, float? systemReservationRatio = default, int? failureDomainReservationCount = default, IEnumerable<string> reservedNodes = default)
+        {
+            reservedNodes ??= new ChangeTrackingList<string>();
+
+            return new AppliedCapacityPolicy(cpuOvercommitRatio, systemReservationRatio, failureDomainReservationCount, (reservedNodes ?? new ChangeTrackingList<string>()).ToList(), default);
+        }
+
+        /// <summary>
+        /// Aggregate, placement-oriented capacity snapshot reported by the cluster. All
+        /// properties are read-only and reflect the latest service-collated view.
+        /// </summary>
+        /// <param name="lastUpdatedOn"> Last time the aggregate snapshot was updated. </param>
+        /// <param name="storage">
+        /// Storage capacity aggregated from eligible user Cluster Volume resources.
+        /// Infrastructure volumes are excluded.
+        /// </param>
+        /// <param name="cpu"> CPU capacity summary including P-core, L-core, policy-adjusted vCPU, and consumption. </param>
+        /// <param name="memory"> Memory capacity summary including supply, allocation, and policy reservation. </param>
+        /// <param name="gpu"> GPU capacity summary including device, mode, partition, and assignment data. </param>
+        /// <param name="networking">
+        /// Workload networking capacity summary covering workload logical networks and
+        /// static IP address pools. Infrastructure logical networks are excluded.
+        /// </param>
+        /// <param name="machines">
+        /// Per-machine capacity breakdown for cluster nodes. Upper-layer placement systems
+        /// should use this list, with workload-specific constraints, to evaluate VM fit.
+        /// </param>
+        /// <param name="workloads">
+        /// Placement-relevant workload allocation records collated from EdgeMachine
+        /// workload inventory across the cluster.
+        /// </param>
+        /// <returns> A new <see cref="Models.ReportedCapacitySnapshot"/> instance for mocking. </returns>
+        public static ReportedCapacitySnapshot ReportedCapacitySnapshot(DateTimeOffset? lastUpdatedOn = default, CapacityStorageSnapshot storage = default, CapacityCpuSnapshot cpu = default, CapacityMemorySnapshot memory = default, CapacityGpuSnapshot gpu = default, CapacityNetworkingSnapshot networking = default, IEnumerable<CapacityMachineSnapshot> machines = default, IEnumerable<CapacityWorkloadConsumption> workloads = default)
+        {
+            machines ??= new ChangeTrackingList<CapacityMachineSnapshot>();
+            workloads ??= new ChangeTrackingList<CapacityWorkloadConsumption>();
+
+            return new ReportedCapacitySnapshot(
+                lastUpdatedOn,
+                storage,
+                cpu,
+                memory,
+                gpu,
+                networking,
+                (machines ?? new ChangeTrackingList<CapacityMachineSnapshot>()).ToList(),
+                (workloads ?? new ChangeTrackingList<CapacityWorkloadConsumption>()).ToList(),
+                default);
+        }
+
+        /// <summary>
+        /// Cluster-wide storage capacity aggregate derived from eligible user volumes
+        /// projected by the Cluster Volume resource.
+        /// </summary>
+        /// <param name="totalBytes"> Sum of reportedProperties.sizeInBytes across user volumes. </param>
+        /// <param name="consumedBytes"> Sum of sizeInBytes minus sizeRemainingInBytes across user volumes. </param>
+        /// <param name="effectiveAvailableBytes"> Sum of reportedProperties.sizeRemainingInBytes across user volumes. </param>
+        /// <param name="volumes"> Capacity details for volumes reported by the cluster. </param>
+        /// <param name="lastUpdatedOn"> Last storage update time. </param>
+        /// <returns> A new <see cref="Models.CapacityStorageSnapshot"/> instance for mocking. </returns>
+        public static CapacityStorageSnapshot CapacityStorageSnapshot(long? totalBytes = default, long? consumedBytes = default, long? effectiveAvailableBytes = default, IEnumerable<CapacityVolumeSnapshot> volumes = default, DateTimeOffset? lastUpdatedOn = default)
+        {
+            volumes ??= new ChangeTrackingList<CapacityVolumeSnapshot>();
+
+            return new CapacityStorageSnapshot(
+                totalBytes,
+                consumedBytes,
+                effectiveAvailableBytes,
+                (volumes ?? new ChangeTrackingList<CapacityVolumeSnapshot>()).ToList(),
+                lastUpdatedOn,
+                default);
+        }
+
+        /// <summary> Capacity details for a volume reported by the cluster. </summary>
+        /// <param name="id"> Unique identifier of the volume. </param>
+        /// <param name="path"> Path of the volume. </param>
+        /// <param name="sizeInBytes"> Total size of the volume in bytes, represented as a decimal string. </param>
+        /// <param name="sizeRemainingInBytes"> Remaining size of the volume in bytes, represented as a decimal string. </param>
+        /// <param name="sizeConsumedInBytes"> Consumed size of the volume in bytes, represented as a decimal string. </param>
+        /// <returns> A new <see cref="Models.CapacityVolumeSnapshot"/> instance for mocking. </returns>
+        public static CapacityVolumeSnapshot CapacityVolumeSnapshot(string id = default, string path = default, long? sizeInBytes = default, long? sizeRemainingInBytes = default, long? sizeConsumedInBytes = default)
+        {
+            return new CapacityVolumeSnapshot(
+                id,
+                path,
+                sizeInBytes,
+                sizeRemainingInBytes,
+                sizeConsumedInBytes,
+                default);
+        }
+
+        /// <summary>
+        /// Cluster-wide CPU capacity summary. Useful for fleet reporting and coarse filtering;
+        /// not a single-workload fit signal. Final placement must evaluate machines[] with
+        /// workload-specific constraints.
+        /// </summary>
+        /// <param name="physicalCoreCount"> Physical CPU core count (P-core count) aggregated across cluster machines. </param>
+        /// <param name="logicalCoreCount"> Logical CPU core count (L-core count) aggregated across cluster machines. </param>
+        /// <param name="processorCount"> Processor package count aggregated across cluster machines. </param>
+        /// <param name="socketCount"> CPU socket count aggregated across cluster machines. </param>
+        /// <param name="cpuOvercommitRatio"> Effective cluster policy value mirrored from appliedPolicy.cpuOvercommitRatio. </param>
+        /// <param name="totalEffectiveVirtualCpuCapacity">
+        /// Total cluster vCPU supply after applying cpuOvercommitRatio, before allocation
+        /// and reservation. For v1 this is calculated from logicalCoreCount * cpuOvercommitRatio.
+        /// </param>
+        /// <param name="workloadAllocatedVirtualCpu"> vCPU already allocated to workloads. This is not runtime CPU utilization. </param>
+        /// <param name="policyReservedVirtualCpu">
+        /// vCPU withheld by reserved nodes, failure-domain reservation policy, upgrade, or
+        /// maintenance policy.
+        /// </param>
+        /// <param name="systemReservedVirtualCpu">
+        /// vCPU reserved at the machine level for the host OS and Azure Local platform
+        /// services before workload allocation and policy reservation.
+        /// </param>
+        /// <param name="aggregateAvailableVirtualCpu">
+        /// Total remaining vCPU across nodes, derived from node-level availability after
+        /// machine-level system reserve, workload allocation, and policy reservation. This
+        /// is a summed value and must not be treated as the largest VM that can fit.
+        /// </param>
+        /// <param name="lastUpdatedOn"> Last CPU inventory or consumption update. </param>
+        /// <returns> A new <see cref="Models.CapacityCpuSnapshot"/> instance for mocking. </returns>
+        public static CapacityCpuSnapshot CapacityCpuSnapshot(int? physicalCoreCount = default, int? logicalCoreCount = default, int? processorCount = default, int? socketCount = default, float? cpuOvercommitRatio = default, int? totalEffectiveVirtualCpuCapacity = default, int? workloadAllocatedVirtualCpu = default, int? policyReservedVirtualCpu = default, long? systemReservedVirtualCpu = default, int? aggregateAvailableVirtualCpu = default, DateTimeOffset? lastUpdatedOn = default)
+        {
+            return new CapacityCpuSnapshot(
+                physicalCoreCount,
+                logicalCoreCount,
+                processorCount,
+                socketCount,
+                cpuOvercommitRatio,
+                totalEffectiveVirtualCpuCapacity,
+                workloadAllocatedVirtualCpu,
+                policyReservedVirtualCpu,
+                systemReservedVirtualCpu,
+                aggregateAvailableVirtualCpu,
+                lastUpdatedOn,
+                default);
+        }
+
+        /// <summary>
+        /// Cluster-wide memory capacity summary. Useful for reporting and coarse filtering;
+        /// not a single-workload fit guarantee.
+        /// </summary>
+        /// <param name="totalBytes"> Total memory across cluster machines, in bytes. </param>
+        /// <param name="workloadAllocatedBytes"> Memory allocated to workloads across the cluster. This is not runtime memory pressure. </param>
+        /// <param name="policyReservedBytes">
+        /// Memory withheld for host OS, Azure Local platform services, reserved nodes,
+        /// failure-domain reservation policy, upgrade, or maintenance policy.
+        /// </param>
+        /// <param name="systemReservedBytes">
+        /// Memory reserved at the machine level for the host OS and Azure Local platform
+        /// services before workload allocation as well as policy reservation, in bytes.
+        /// </param>
+        /// <param name="aggregateAvailableBytes">
+        /// Total remaining memory across nodes after workload allocation and
+        /// policy/platform reservation. Summed value; not a per-node fit guarantee.
+        /// </param>
+        /// <param name="lastUpdatedOn"> Last memory update time. </param>
+        /// <returns> A new <see cref="Models.CapacityMemorySnapshot"/> instance for mocking. </returns>
+        public static CapacityMemorySnapshot CapacityMemorySnapshot(long? totalBytes = default, long? workloadAllocatedBytes = default, long? policyReservedBytes = default, long? systemReservedBytes = default, long? aggregateAvailableBytes = default, DateTimeOffset? lastUpdatedOn = default)
+        {
+            return new CapacityMemorySnapshot(
+                totalBytes,
+                workloadAllocatedBytes,
+                policyReservedBytes,
+                systemReservedBytes,
+                aggregateAvailableBytes,
+                lastUpdatedOn,
+                default);
+        }
+
+        /// <summary>
+        /// Cluster-wide GPU capacity summary. Per-GPU details remain available through the
+        /// EdgeMachineGpu resource tree.
+        /// </summary>
+        /// <param name="totalGpuCount"> Total GPU resources discovered across edge machines. </param>
+        /// <param name="assignableGpuCount"> Count of GPUs where properties.assignable is true. </param>
+        /// <param name="consumedGpuCount"> Count of GPUs assigned in DDA mode or otherwise consumed by workloads. </param>
+        /// <param name="totalPartitionCount"> Sum of GPU-P partitionDetails.totalPartitions across GPUs in partitioned mode. </param>
+        /// <param name="consumedPartitionCount"> Sum of GPU-P partitionDetails.assignedPartitions across GPUs in partitioned mode. </param>
+        /// <param name="effectiveAvailablePartitionCount"> GPU-P partitions available for placement after assignments and reservation policy. </param>
+        /// <param name="groups"> GPU capacity grouped by type, mode, and partition size. </param>
+        /// <param name="lastUpdatedOn"> Last GPU inventory update time. </param>
+        /// <returns> A new <see cref="Models.CapacityGpuSnapshot"/> instance for mocking. </returns>
+        public static CapacityGpuSnapshot CapacityGpuSnapshot(int? totalGpuCount = default, int? assignableGpuCount = default, int? consumedGpuCount = default, int? totalPartitionCount = default, int? consumedPartitionCount = default, int? effectiveAvailablePartitionCount = default, IEnumerable<CapacityGpuGroup> groups = default, DateTimeOffset? lastUpdatedOn = default)
+        {
+            groups ??= new ChangeTrackingList<CapacityGpuGroup>();
+
+            return new CapacityGpuSnapshot(
+                totalGpuCount,
+                assignableGpuCount,
+                consumedGpuCount,
+                totalPartitionCount,
+                consumedPartitionCount,
+                effectiveAvailablePartitionCount,
+                (groups ?? new ChangeTrackingList<CapacityGpuGroup>()).ToList(),
+                lastUpdatedOn,
+                default);
+        }
+
+        /// <summary> GPU capacity for devices grouped by type, mode, and partition size. </summary>
+        /// <param name="type"> GPU type represented by the group. </param>
+        /// <param name="mode"> GPU assignment mode represented by the group. </param>
+        /// <param name="partitionSizeInMB"> Partition size in megabytes, represented as a decimal string. </param>
+        /// <param name="totalAssignableGpuCount"> Total number of assignable GPUs, represented as a decimal string. </param>
+        /// <param name="reservedAssignableGpuCount"> Number of assignable GPUs reserved by policy, represented as a decimal string. </param>
+        /// <param name="consumedAssignableGpuCount"> Number of assignable GPUs consumed by workloads, represented as a decimal string. </param>
+        /// <param name="totalPartitionableGpuCount"> Total number of partitionable GPUs, represented as a decimal string. </param>
+        /// <param name="reservedPartitionableGpuCount"> Number of partitionable GPUs reserved by policy, represented as a decimal string. </param>
+        /// <param name="consumedPartitionableGpuCount"> Number of partitionable GPUs consumed by workloads, represented as a decimal string. </param>
+        /// <returns> A new <see cref="Models.CapacityGpuGroup"/> instance for mocking. </returns>
+        public static CapacityGpuGroup CapacityGpuGroup(string @type = default, GpuMode? mode = default, int? partitionSizeInMB = default, int? totalAssignableGpuCount = default, int? reservedAssignableGpuCount = default, int? consumedAssignableGpuCount = default, int? totalPartitionableGpuCount = default, int? reservedPartitionableGpuCount = default, int? consumedPartitionableGpuCount = default)
+        {
+            return new CapacityGpuGroup(
+                @type,
+                mode,
+                partitionSizeInMB,
+                totalAssignableGpuCount,
+                reservedAssignableGpuCount,
+                consumedAssignableGpuCount,
+                totalPartitionableGpuCount,
+                reservedPartitionableGpuCount,
+                consumedPartitionableGpuCount,
+                default);
+        }
+
+        /// <summary>
+        /// Cluster-wide workload networking capacity summary. Represents workload logical
+        /// networks and the static IP address pools VMs can attach to. Infrastructure logical
+        /// networks are excluded.
+        /// </summary>
+        /// <param name="totalLogicalNetworkCount">
+        /// Count of workload logical networks known to the cluster. Infrastructure logical
+        /// networks are excluded.
+        /// </param>
+        /// <param name="availableLogicalNetworkCount">
+        /// Count of workload logical networks that can accept new VM network interfaces.
+        /// For static IP networks, this requires at least one available static IP address.
+        /// </param>
+        /// <param name="staticLogicalNetworkCount"> Count of workload logical networks using static IP address pools. </param>
+        /// <param name="dhcpLogicalNetworkCount">
+        /// Count of workload logical networks using DHCP address assignment. DHCP IP pool
+        /// capacity is not calculated in v1.
+        /// </param>
+        /// <param name="totalStaticIPAddressCount"> Total allocatable static IP addresses across workload logical network IP pools. </param>
+        /// <param name="allocatedStaticIPAddressCount">
+        /// Static IP addresses already assigned or reserved for VM network interfaces across
+        /// workload logical networks.
+        /// </param>
+        /// <param name="effectiveAvailableStaticIPAddressCount">
+        /// Remaining allocatable static IP addresses across workload logical networks after
+        /// assignments and reservations.
+        /// </param>
+        /// <param name="lastUpdatedOn"> Last logical network or IP pool capacity update time. </param>
+        /// <returns> A new <see cref="Models.CapacityNetworkingSnapshot"/> instance for mocking. </returns>
+        public static CapacityNetworkingSnapshot CapacityNetworkingSnapshot(int? totalLogicalNetworkCount = default, int? availableLogicalNetworkCount = default, int? staticLogicalNetworkCount = default, int? dhcpLogicalNetworkCount = default, int? totalStaticIPAddressCount = default, int? allocatedStaticIPAddressCount = default, int? effectiveAvailableStaticIPAddressCount = default, DateTimeOffset? lastUpdatedOn = default)
+        {
+            return new CapacityNetworkingSnapshot(
+                totalLogicalNetworkCount,
+                availableLogicalNetworkCount,
+                staticLogicalNetworkCount,
+                dhcpLogicalNetworkCount,
+                totalStaticIPAddressCount,
+                allocatedStaticIPAddressCount,
+                effectiveAvailableStaticIPAddressCount,
+                lastUpdatedOn,
+                default);
+        }
+
+        /// <summary>
+        /// Per-machine capacity breakdown. Includes identifiers, node state, connectivity, and
+        /// the CPU, memory, and GPU facts upper-layer placement systems need for fit-aware
+        /// decisions.
+        /// </summary>
+        /// <param name="machineName"> Cluster node name as reported by Arc (properties.displayName). </param>
+        /// <param name="edgeMachineResourceId"> ARM resource ID of the corresponding EdgeMachine resource when available. </param>
+        /// <param name="arcMachineResourceId"> ARM resource ID of the corresponding Arc for Server machine resource when available. </param>
+        /// <param name="machineState">
+        /// Cluster-perspective state of the machine, such as whether it is active, reserved,
+        /// draining, or excluded from placement.
+        /// </param>
+        /// <param name="connectivityStatus"> Connectivity status reported by Arc for the underlying machine. </param>
+        /// <param name="cpu"> Node-local CPU capacity breakdown. </param>
+        /// <param name="memory"> Node-local memory capacity breakdown. </param>
+        /// <param name="gpu"> Node-local GPU capacity breakdown. </param>
+        /// <returns> A new <see cref="Models.CapacityMachineSnapshot"/> instance for mocking. </returns>
+        public static CapacityMachineSnapshot CapacityMachineSnapshot(string machineName = default, ResourceIdentifier edgeMachineResourceId = default, ResourceIdentifier arcMachineResourceId = default, CapacityMachineState? machineState = default, CapacityMachineConnectivityStatus? connectivityStatus = default, MachineCpuCapacity cpu = default, MachineMemoryCapacity memory = default, MachineGpuCapacity gpu = default)
+        {
+            return new CapacityMachineSnapshot(
+                machineName,
+                edgeMachineResourceId,
+                arcMachineResourceId,
+                machineState,
+                connectivityStatus,
+                cpu,
+                memory,
+                gpu,
+                default);
+        }
+
+        /// <summary>
+        /// Node-local CPU capacity values used for fit-aware placement. CPU overcommit
+        /// remains a cluster-level policy and is not exposed per machine; effective vCPU
+        /// values here already reflect that policy.
+        /// </summary>
+        /// <param name="physicalCoreCount"> Physical CPU core count on the machine. </param>
+        /// <param name="logicalCoreCount"> Logical CPU core count on the machine. </param>
+        /// <param name="processorCount"> Processor package count on the machine. </param>
+        /// <param name="socketCount"> CPU socket count on the machine. </param>
+        /// <param name="effectiveVirtualCpuCapacity"> Node-local vCPU supply after applying the cluster-level CPU overcommit policy. </param>
+        /// <param name="systemReservedVirtualCpu">
+        /// Service-computed vCPU-equivalent host and platform reserve on this machine. The
+        /// initial implementation may compute this as a percentage of the machine's effective
+        /// vCPU capacity; later implementations can replace the rule with CPU model-aware
+        /// calculation while preserving this field.
+        /// </param>
+        /// <param name="workloadAllocatedVirtualCpu"> vCPU already allocated to workloads on this machine. </param>
+        /// <param name="policyReservedVirtualCpu"> vCPU withheld from this machine because the node or its failure domain is reserved. </param>
+        /// <param name="availableVirtualCpu">
+        /// Node-local vCPU available for placement after system reserve, workload allocation,
+        /// and policy reservation. Upper-layer systems should use this value with memory and
+        /// other constraints to evaluate VM fit.
+        /// </param>
+        /// <returns> A new <see cref="Models.MachineCpuCapacity"/> instance for mocking. </returns>
+        public static MachineCpuCapacity MachineCpuCapacity(int? physicalCoreCount = default, int? logicalCoreCount = default, int? processorCount = default, int? socketCount = default, int? effectiveVirtualCpuCapacity = default, int? systemReservedVirtualCpu = default, int? workloadAllocatedVirtualCpu = default, int? policyReservedVirtualCpu = default, int? availableVirtualCpu = default)
+        {
+            return new MachineCpuCapacity(
+                physicalCoreCount,
+                logicalCoreCount,
+                processorCount,
+                socketCount,
+                effectiveVirtualCpuCapacity,
+                systemReservedVirtualCpu,
+                workloadAllocatedVirtualCpu,
+                policyReservedVirtualCpu,
+                availableVirtualCpu,
+                default);
+        }
+
+        /// <summary> Node-local memory capacity values used for fit-aware placement. </summary>
+        /// <param name="totalBytes"> Total memory on the machine, in bytes. </param>
+        /// <param name="systemReservedBytes"> Memory withheld for host OS and Azure Local platform services on this machine. </param>
+        /// <param name="workloadAllocatedBytes"> Memory allocated to workloads on this machine. </param>
+        /// <param name="policyReservedBytes"> Memory withheld from this machine because the node or its failure domain is reserved. </param>
+        /// <param name="availableBytes">
+        /// Node-local memory available for placement after system reserve, workload allocation,
+        /// and policy reservation.
+        /// </param>
+        /// <returns> A new <see cref="Models.MachineMemoryCapacity"/> instance for mocking. </returns>
+        public static MachineMemoryCapacity MachineMemoryCapacity(long? totalBytes = default, long? systemReservedBytes = default, long? workloadAllocatedBytes = default, long? policyReservedBytes = default, long? availableBytes = default)
+        {
+            return new MachineMemoryCapacity(
+                totalBytes,
+                systemReservedBytes,
+                workloadAllocatedBytes,
+                policyReservedBytes,
+                availableBytes,
+                default);
+        }
+
+        /// <summary>
+        /// Node-local GPU capacity values used for placement. Per-GPU details remain available
+        /// through the EdgeMachineGpu resource tree under each machine.
+        /// </summary>
+        /// <param name="totalGpuCount"> Total GPUs on this machine. </param>
+        /// <param name="assignableGpuCount"> Count of GPUs on this machine where properties.assignable is true. </param>
+        /// <param name="consumedGpuCount"> Count of GPUs on this machine assigned in DDA mode or otherwise consumed by workloads. </param>
+        /// <param name="totalPartitionCount">
+        /// Sum of GPU-P partitionDetails.totalPartitions across GPUs on this machine in
+        /// partitioned mode.
+        /// </param>
+        /// <param name="consumedPartitionCount">
+        /// Sum of GPU-P partitionDetails.assignedPartitions across GPUs on this machine in
+        /// partitioned mode.
+        /// </param>
+        /// <param name="effectiveAvailablePartitionCount">
+        /// GPU-P partitions available for placement on this machine after assignments and
+        /// reservation policy.
+        /// </param>
+        /// <param name="groups"> GPU capacity on this machine grouped by type, mode, and partition size. </param>
+        /// <returns> A new <see cref="Models.MachineGpuCapacity"/> instance for mocking. </returns>
+        public static MachineGpuCapacity MachineGpuCapacity(int? totalGpuCount = default, int? assignableGpuCount = default, int? consumedGpuCount = default, int? totalPartitionCount = default, int? consumedPartitionCount = default, int? effectiveAvailablePartitionCount = default, IEnumerable<CapacityGpuGroup> groups = default)
+        {
+            groups ??= new ChangeTrackingList<CapacityGpuGroup>();
+
+            return new MachineGpuCapacity(
+                totalGpuCount,
+                assignableGpuCount,
+                consumedGpuCount,
+                totalPartitionCount,
+                consumedPartitionCount,
+                effectiveAvailablePartitionCount,
+                (groups ?? new ChangeTrackingList<CapacityGpuGroup>()).ToList(),
+                default);
+        }
+
+        /// <summary>
+        /// Placement-relevant workload allocation record, collated from EdgeMachine workload
+        /// inventory reported by the device management extension. For v1 this is intentionally
+        /// VM-shaped and does not distinguish between standalone Hyper-V VMs, Azure-created VMs,
+        /// or VMs that back AKS nodes.
+        /// </summary>
+        /// <param name="workloadId"> Stable device-reported workload identifier, such as the Hyper-V VM ID when available. </param>
+        /// <param name="workloadName"> Hyper-V VM name reported by the node. </param>
+        /// <param name="resourceId"> Optional ARM resource ID when the service can map the local VM to an ARM resource. </param>
+        /// <param name="workloadType"> Workload type. For v1 this should be VirtualMachine. </param>
+        /// <param name="machineName"> Cluster node name that currently hosts the workload. </param>
+        /// <param name="workloadState"> Hyper-V VM state reported by the node. </param>
+        /// <param name="virtualCpu"> Configured virtual processor count from Hyper-V used for vCPU allocation accounting. </param>
+        /// <param name="memoryBytes">
+        /// Maximum memory the VM can consume, in bytes, used for memory allocation accounting.
+        /// For a dynamic memory VM this is the Hyper-V maximum memory value; for a fixed
+        /// memory VM this is the configured startup memory.
+        /// </param>
+        /// <returns> A new <see cref="Models.CapacityWorkloadConsumption"/> instance for mocking. </returns>
+        public static CapacityWorkloadConsumption CapacityWorkloadConsumption(string workloadId = default, string workloadName = default, ResourceIdentifier resourceId = default, string workloadType = default, string machineName = default, string workloadState = default, int? virtualCpu = default, long? memoryBytes = default)
+        {
+            return new CapacityWorkloadConsumption(
+                workloadId,
+                workloadName,
+                resourceId,
+                workloadType,
+                machineName,
+                workloadState,
+                virtualCpu,
+                memoryBytes,
+                default);
+        }
+
+        /// <summary> Details of a particular GPU in an EdgeMachine. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="Hci.EdgeMachineGpuData"/> instance for mocking. </returns>
+        public static EdgeMachineGpuData EdgeMachineGpuData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, EdgeMachineGpuProperties properties = default)
+        {
+            return new EdgeMachineGpuData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                properties,
+                default);
+        }
+
+        /// <summary> GPU resource properties. </summary>
+        /// <param name="provisioningState"> The provisioning state of the GPU. </param>
+        /// <param name="gpuId"> Represents the instance Id of the GPU. </param>
+        /// <param name="manufacturer"> The vendor of the GPU. </param>
+        /// <param name="model"> The model of the GPU. </param>
+        /// <param name="status"> The status of the GPU. </param>
+        /// <param name="pciLocation"> The PCI location of the GPU. </param>
+        /// <param name="isAssignable"> Indicates whether the GPU is assignable. </param>
+        /// <param name="isPartitionable"> Indicates whether the GPU is partitionable. </param>
+        /// <param name="hostDriverVersion"> This is the host driver for the host on which GPU is assigned, only for DDA. </param>
+        /// <param name="assignmentStatus"> This is the assignment status of the GPU. </param>
+        /// <param name="gpuMode"> Specified by admin whether this GPU can be used as DDA, GPU-P with LM. Can only be updated when the GPU is not attached to any VM. </param>
+        /// <param name="ddaDetails"> Details of the workload using DDA mode. </param>
+        /// <param name="partitionDetails"> Details of the GPU specifically in GPU-P mode. </param>
+        /// <param name="acceleratorType"> The type of the accelerator. </param>
+        /// <param name="memoryModel"> The memory model of the GPU. Possible values are 'Dedicated VRAM', 'Unified (Shared System Memory)', and 'Unified (SoC LPDDR)'. </param>
+        /// <param name="totalMemoryInBytes"> The total memory of the GPU in bytes. </param>
+        /// <returns> A new <see cref="Models.EdgeMachineGpuProperties"/> instance for mocking. </returns>
+        public static EdgeMachineGpuProperties EdgeMachineGpuProperties(HciProvisioningState? provisioningState = default, string gpuId = default, string manufacturer = default, string model = default, string status = default, string pciLocation = default, bool? isAssignable = default, bool? isPartitionable = default, string hostDriverVersion = default, string assignmentStatus = default, GpuMode? gpuMode = default, DdaDetails ddaDetails = default, GpuPartitionDetails partitionDetails = default, string acceleratorType = default, string memoryModel = default, long? totalMemoryInBytes = default)
+        {
+            return new EdgeMachineGpuProperties(
+                provisioningState,
+                gpuId,
+                manufacturer,
+                model,
+                status,
+                pciLocation,
+                isAssignable,
+                isPartitionable,
+                hostDriverVersion,
+                assignmentStatus,
+                gpuMode,
+                ddaDetails,
+                partitionDetails,
+                acceleratorType,
+                memoryModel,
+                totalMemoryInBytes,
+                default);
+        }
+
+        /// <summary> Represents the details of the GPU specifically in DDA mode. </summary>
+        /// <param name="ddaPool"> It is a resource pool on each server containing the clustered GPU resources. </param>
+        /// <param name="workloadDetail"> The workload to which this GPU is assigned. </param>
+        /// <returns> A new <see cref="Models.DdaDetails"/> instance for mocking. </returns>
+        public static DdaDetails DdaDetails(string ddaPool = default, GpuWorkloadDetails workloadDetail = default)
+        {
+            return new DdaDetails(ddaPool, workloadDetail, default);
+        }
+
+        /// <summary> Represents the details of a workload. </summary>
+        /// <param name="workloadId"> workload Id to which GPU is assigned. </param>
+        /// <param name="workloadName"> This gives information about workload name (VM/AKS) specifically the VM Name or AKS Name. </param>
+        /// <param name="workloadStatus"> This gives information about workload status, running or down. </param>
+        /// <param name="workloadType"> This tells if workload is VM, AKS, etc. </param>
+        /// <param name="slotLocation"> This is the unique instance path for a workload using GPU-P. </param>
+        /// <returns> A new <see cref="Models.GpuWorkloadDetails"/> instance for mocking. </returns>
+        public static GpuWorkloadDetails GpuWorkloadDetails(string workloadId = default, string workloadName = default, string workloadStatus = default, string workloadType = default, string slotLocation = default)
+        {
+            return new GpuWorkloadDetails(
+                workloadId,
+                workloadName,
+                workloadStatus,
+                workloadType,
+                slotLocation,
+                default);
+        }
+
+        /// <summary> Represents the details of the GPU specifically in GPU-P mode. </summary>
+        /// <param name="partitionableGpuName"> The name used by Hyper-V commandlets for GPU partitioning. </param>
+        /// <param name="partitionSizeInMB"> Reported partition size in MB (default: 0 for DDA) For e.g. 2, 4, etc. </param>
+        /// <param name="totalPartitions"> This is the count of total partitions. </param>
+        /// <param name="availablePartitions"> The number of available partitions. </param>
+        /// <param name="assignedPartitions"> This is the count of assigned partitions. </param>
+        /// <param name="availableEncode"> It is the available processing power to encode video. </param>
+        /// <param name="availableDecode"> It is the available processing power to decode video. </param>
+        /// <param name="availableVram"> It is a high-speed memory which drivers allow the GPU to borrow from system memory. </param>
+        /// <param name="totalVram"> VRAM (Video Random-Access Memory) is the total RAM that is plugged into your GPU and acts as temporary storage for data related to graphics rendering. </param>
+        /// <param name="validPartitionCounts"> IA set of valid partition counts that's predefined to configure. </param>
+        /// <param name="partitions"> partition details to which GPU is assigned. </param>
+        /// <returns> A new <see cref="Models.GpuPartitionDetails"/> instance for mocking. </returns>
+        public static GpuPartitionDetails GpuPartitionDetails(string partitionableGpuName = default, int? partitionSizeInMB = default, int? totalPartitions = default, int? availablePartitions = default, int? assignedPartitions = default, string availableEncode = default, string availableDecode = default, string availableVram = default, string totalVram = default, IEnumerable<int> validPartitionCounts = default, IEnumerable<GpuPartition> partitions = default)
+        {
+            validPartitionCounts ??= new ChangeTrackingList<int>();
+            partitions ??= new ChangeTrackingList<GpuPartition>();
+
+            return new GpuPartitionDetails(
+                partitionableGpuName,
+                partitionSizeInMB,
+                totalPartitions,
+                availablePartitions,
+                assignedPartitions,
+                availableEncode,
+                availableDecode,
+                availableVram,
+                totalVram,
+                (validPartitionCounts ?? new ChangeTrackingList<int>()).ToList(),
+                (partitions ?? new ChangeTrackingList<GpuPartition>()).ToList(),
+                default);
+        }
+
+        /// <summary> Represents the GPU partition details. </summary>
+        /// <param name="uniqueId"> Unique identifier for the partition. </param>
+        /// <param name="partitionId"> The partition number that is being used by the workload. </param>
+        /// <param name="currentVram"> The current vRAM that is used by the partition. </param>
+        /// <param name="currentEncode"> The current encode that is used by the partition. </param>
+        /// <param name="currentDecode"> The current decode that is used by the partition. </param>
+        /// <param name="workloadDetail"> The workload to which this partition is assigned. </param>
+        /// <returns> A new <see cref="Models.GpuPartition"/> instance for mocking. </returns>
+        public static GpuPartition GpuPartition(string uniqueId = default, int? partitionId = default, string currentVram = default, string currentEncode = default, string currentDecode = default, GpuWorkloadDetails workloadDetail = default)
+        {
+            return new GpuPartition(
+                uniqueId,
+                partitionId,
+                currentVram,
+                currentEncode,
+                currentDecode,
+                workloadDetail,
+                default);
+        }
+
+        /// <summary> Details of a GPU Job on an Edge Machine GPU. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="Hci.EdgeMachineGpuJobData"/> instance for mocking. </returns>
+        public static EdgeMachineGpuJobData EdgeMachineGpuJobData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, EdgeMachineGpuJobProperties properties = default)
+        {
+            return new EdgeMachineGpuJobData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                properties,
+                default);
+        }
+
+        /// <summary>
+        /// EdgeMachine GPU Job properties
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.CreatePartitionGpuJobProperties"/>.
+        /// </summary>
+        /// <param name="gpuId"> The ID of the GPU on which the job is to be performed. </param>
+        /// <param name="jobType"> Type of GPU job to be performed. </param>
+        /// <param name="deploymentMode"> Deployment mode for the GPU job. </param>
+        /// <param name="provisioningState"> Job provisioning state. </param>
+        /// <param name="jobId"> Unique, immutable job id. </param>
+        /// <param name="startsOn"> The UTC date and time at which the job started. </param>
+        /// <param name="endsOn"> The UTC date and time at which the job completed. </param>
+        /// <param name="status"> Status of GPU job. </param>
+        /// <param name="error"> Error details. </param>
+        /// <param name="reportedProperties"> Reported properties specific to the GPU job. </param>
+        /// <returns> A new <see cref="Models.EdgeMachineGpuJobProperties"/> instance for mocking. </returns>
+        public static EdgeMachineGpuJobProperties EdgeMachineGpuJobProperties(string gpuId = default, string jobType = default, EceDeploymentMode? deploymentMode = default, HciProvisioningState? provisioningState = default, string jobId = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, HciJobStatus? status = default, ResponseError error = default, HciClusterJobReportedProperties reportedProperties = default)
+        {
+            return new UnknownEdgeMachineGpuJobProperties(
+                gpuId,
+                jobType is null ? default : new EdgeMachineGpuJobType(jobType),
+                deploymentMode,
+                provisioningState,
+                jobId,
+                startsOn,
+                endsOn,
+                status,
+                error,
+                reportedProperties,
+                default);
+        }
+
+        /// <summary> Properties for creating GPU partitions for virtualization and workload isolation. </summary>
+        /// <param name="gpuId"> The ID of the GPU on which the job is to be performed. </param>
+        /// <param name="deploymentMode"> Deployment mode for the GPU job. </param>
+        /// <param name="provisioningState"> Job provisioning state. </param>
+        /// <param name="jobId"> Unique, immutable job id. </param>
+        /// <param name="startsOn"> The UTC date and time at which the job started. </param>
+        /// <param name="endsOn"> The UTC date and time at which the job completed. </param>
+        /// <param name="status"> Status of GPU job. </param>
+        /// <param name="error"> Error details. </param>
+        /// <param name="reportedProperties"> Reported properties specific to the GPU job. </param>
+        /// <param name="partitionCount"> Number of partitions to be created on the GPU. </param>
+        /// <returns> A new <see cref="Models.CreatePartitionGpuJobProperties"/> instance for mocking. </returns>
+        public static CreatePartitionGpuJobProperties CreatePartitionGpuJobProperties(string gpuId = default, EceDeploymentMode? deploymentMode = default, HciProvisioningState? provisioningState = default, string jobId = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, HciJobStatus? status = default, ResponseError error = default, HciClusterJobReportedProperties reportedProperties = default, int partitionCount = default)
+        {
+            return new CreatePartitionGpuJobProperties(
+                gpuId,
+                EdgeMachineGpuJobType.CreatePartition,
+                deploymentMode,
+                provisioningState,
+                jobId,
+                startsOn,
+                endsOn,
+                status,
+                error,
+                reportedProperties,
+                default,
+                partitionCount);
         }
 
         /// <summary> Edge Machine Network Adapter Resource. </summary>
@@ -4258,6 +5151,334 @@ namespace Azure.ResourceManager.Hci.Models
         /// <param name="resourceProviderObjectId"> Object id of RP Service Principal. </param>
         /// <param name="secretsLocations"> List of secret locations. </param>
         /// <param name="clusterPattern"> Supported Storage Type for HCI Cluster. </param>
+        /// <param name="sdnProperties"> Software Defined Networking Properties of the cluster. </param>
+        /// <param name="localAvailabilityZones"> Local Availability Zone information for HCI cluster. </param>
+        /// <param name="identityProvider"> Identity Provider for the cluster. </param>
+        /// <param name="storageType"> Storage type of the cluster. Indicates whether the cluster uses S2D, SAN, or a combination. </param>
+        /// <param name="nextBillingModel"> The next billing model to be applied to the cluster. </param>
+        /// <param name="identity"> The managed service identities assigned to this resource. </param>
+        /// <param name="kind"> This property identifies the purpose of the Cluster deployment. For example, a valid value is AzureLocal. </param>
+        /// <returns> A new <see cref="Hci.HciClusterData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static HciClusterData HciClusterData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, HciProvisioningState? provisioningState, HciClusterStatus? status, HciClusterConnectivityStatus? connectivityStatus, Guid? cloudId, string cloudManagementEndpoint, Guid? aadClientId, Guid? aadTenantId, Guid? aadApplicationObjectId, Guid? aadServicePrincipalObjectId, SoftwareAssuranceProperties softwareAssuranceProperties, bool? isManagementCluster, LogCollectionProperties logCollectionProperties, RemoteSupportProperties remoteSupportProperties, HciClusterDesiredProperties desiredProperties, HciClusterReportedProperties reportedProperties, IsolatedVmAttestationConfiguration isolatedVmAttestationConfiguration, float? trialDaysRemaining, string billingModel, DateTimeOffset? registrationTimestamp, DateTimeOffset? lastSyncTimestamp, DateTimeOffset? lastBillingTimestamp, string serviceEndpoint, string resourceProviderObjectId, IEnumerable<SecretsLocationDetails> secretsLocations, ClusterPattern? clusterPattern, ClusterSdnProperties sdnProperties, IEnumerable<LocalAvailabilityZones> localAvailabilityZones, HciIdentityProvider? identityProvider, HciStorageType? storageType, NextBillingModel nextBillingModel, ManagedServiceIdentity identity, string kind)
+        {
+            return new HciClusterData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                provisioningState is null && status is null && connectivityStatus is null && cloudId is null && cloudManagementEndpoint is null && aadClientId is null && aadTenantId is null && aadApplicationObjectId is null && aadServicePrincipalObjectId is null && softwareAssuranceProperties is null && isManagementCluster is null && logCollectionProperties is null && remoteSupportProperties is null && desiredProperties is null && reportedProperties is null && isolatedVmAttestationConfiguration is null && trialDaysRemaining is null && billingModel is null && nextBillingModel is null && registrationTimestamp is null && lastSyncTimestamp is null && lastBillingTimestamp is null && serviceEndpoint is null && resourceProviderObjectId is null && secretsLocations is null && clusterPattern is null && sdnProperties is null && localAvailabilityZones is null && identityProvider is null && storageType is null ? default : new ClusterProperties(
+                    provisioningState,
+                    status,
+                    connectivityStatus,
+                    cloudId,
+                    cloudManagementEndpoint,
+                    aadClientId,
+                    aadTenantId,
+                    aadApplicationObjectId,
+                    aadServicePrincipalObjectId,
+                    softwareAssuranceProperties,
+                    isManagementCluster,
+                    logCollectionProperties,
+                    remoteSupportProperties,
+                    desiredProperties,
+                    reportedProperties,
+                    isolatedVmAttestationConfiguration,
+                    trialDaysRemaining,
+                    billingModel,
+                    nextBillingModel is null ? default : new ClusterBillingProperties(nextBillingModel, default),
+                    registrationTimestamp,
+                    lastSyncTimestamp,
+                    lastBillingTimestamp,
+                    serviceEndpoint,
+                    resourceProviderObjectId,
+                    (secretsLocations ?? new ChangeTrackingList<SecretsLocationDetails>()).ToList(),
+                    clusterPattern,
+                    default,
+                    sdnProperties,
+                    (localAvailabilityZones ?? new ChangeTrackingList<LocalAvailabilityZones>()).ToList(),
+                    identityProvider,
+                    storageType,
+                    default,
+                    default),
+                identity,
+                kind,
+                default);
+        }
+
+        /// <summary> Properties reported by cluster agent. </summary>
+        /// <param name="clusterName"> Name of the on-prem cluster connected to this resource. </param>
+        /// <param name="clusterId"> Unique id generated by the on-prem cluster. </param>
+        /// <param name="clusterVersion"> Version of the cluster software. </param>
+        /// <param name="nodes"> List of nodes reported by the cluster. </param>
+        /// <param name="lastUpdatedOn"> Last time the cluster reported the data. </param>
+        /// <param name="msiExpirationTimeStamp"> Specifies the expiration timestamp of the cluster's Managed Service Identity (MSI). The value is expressed in Coordinated Universal Time (UTC). </param>
+        /// <param name="imdsAttestation"> IMDS attestation status of the cluster. </param>
+        /// <param name="diagnosticLevel"> Level of diagnostic data emitted by the cluster. </param>
+        /// <param name="supportedCapabilities"> Capabilities supported by the cluster. </param>
+        /// <param name="clusterType"> Specifies the type of hardware vendor for all nodes in the cluster. Indicates whether the nodes are provided by Microsoft or a third-party vendor. </param>
+        /// <param name="manufacturer"> The manufacturer of all the nodes of the cluster. </param>
+        /// <param name="oemActivation"> OEM activation status of the cluster. </param>
+        /// <param name="hardwareClass"> Hardware class of the cluster. </param>
+        /// <returns> A new <see cref="Models.HciClusterReportedProperties"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static HciClusterReportedProperties HciClusterReportedProperties(string clusterName, Guid? clusterId, string clusterVersion, IEnumerable<HciClusterNode> nodes, DateTimeOffset? lastUpdatedOn, DateTimeOffset? msiExpirationTimeStamp, ImdsAttestationState? imdsAttestation, HciClusterDiagnosticLevel? diagnosticLevel, IEnumerable<string> supportedCapabilities, ClusterNodeType? clusterType, string manufacturer, OemActivation? oemActivation, HardwareClass? hardwareClass)
+        {
+            return new HciClusterReportedProperties(
+                clusterName,
+                clusterId,
+                clusterVersion,
+                (nodes ?? new ChangeTrackingList<HciClusterNode>()).ToList(),
+                lastUpdatedOn,
+                msiExpirationTimeStamp,
+                imdsAttestation,
+                diagnosticLevel,
+                (supportedCapabilities ?? new ChangeTrackingList<string>()).ToList(),
+                clusterType,
+                manufacturer,
+                oemActivation,
+                hardwareClass,
+                default,
+                default);
+        }
+
+        /// <summary> Cluster node details. </summary>
+        /// <param name="name"> Name of the cluster node. </param>
+        /// <param name="id"> Id of the node in the cluster. </param>
+        /// <param name="windowsServerSubscription"> State of Windows Server Subscription. </param>
+        /// <param name="nodeType"> Type of the cluster node hardware. </param>
+        /// <param name="ehcResourceId"> Edge Hardware Center Resource Id. </param>
+        /// <param name="manufacturer"> Manufacturer of the cluster node hardware. </param>
+        /// <param name="model"> Model name of the cluster node hardware. </param>
+        /// <param name="osName"> Operating system running on the cluster node. </param>
+        /// <param name="osVersion"> Version of the operating system running on the cluster node. </param>
+        /// <param name="osDisplayVersion"> Display version of the operating system running on the cluster node. </param>
+        /// <param name="serialNumber"> Immutable id of the cluster node. </param>
+        /// <param name="coreCount"> Number of physical cores on the cluster node. </param>
+        /// <param name="memoryInGiB"> Total available memory on the cluster node (in GiB). </param>
+        /// <param name="lastLicensingTimestamp"> Most recent licensing timestamp. </param>
+        /// <param name="oemActivation"> OEM activation status of the node. </param>
+        /// <returns> A new <see cref="Models.HciClusterNode"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static HciClusterNode HciClusterNode(string name, float? id, WindowsServerSubscription? windowsServerSubscription, ClusterNodeType? nodeType, string ehcResourceId, string manufacturer, string model, string osName, string osVersion, string osDisplayVersion, string serialNumber, float? coreCount, float? memoryInGiB, DateTimeOffset? lastLicensingTimestamp, OemActivation? oemActivation)
+        {
+            return new HciClusterNode(
+                name,
+                id,
+                windowsServerSubscription,
+                nodeType,
+                ehcResourceId,
+                manufacturer,
+                model,
+                osName,
+                osVersion,
+                osDisplayVersion,
+                serialNumber,
+                coreCount,
+                memoryInGiB,
+                lastLicensingTimestamp,
+                oemActivation,
+                default,
+                default);
+        }
+
+        /// <summary> The Deployment data of AzureStackHCI Cluster. </summary>
+        /// <param name="securitySettings"> SecuritySettings to deploy AzureStackHCI Cluster. </param>
+        /// <param name="observability"> Observability config to deploy AzureStackHCI Cluster. </param>
+        /// <param name="cluster"> Observability config to deploy AzureStackHCI Cluster. </param>
+        /// <param name="identityProvider"> Identity Provider for the cluster. </param>
+        /// <param name="storage"> Storage config to deploy AzureStackHCI Cluster. </param>
+        /// <param name="namingPrefix"> naming prefix to deploy cluster. </param>
+        /// <param name="domainFqdn"> FQDN to deploy cluster. </param>
+        /// <param name="infrastructureNetwork"> InfrastructureNetwork config to deploy AzureStackHCI Cluster. </param>
+        /// <param name="physicalNodes"> list of physical nodes config to deploy AzureStackHCI Cluster. </param>
+        /// <param name="hostNetwork"> HostNetwork config to deploy AzureStackHCI Cluster. </param>
+        /// <param name="sdnIntegrationNetworkController"> network controller config for SDN Integration to deploy AzureStackHCI Cluster. </param>
+        /// <param name="isManagementCluster"> Is Management Cluster, when true indicates that the cluster is used for managing other clusters. </param>
+        /// <param name="adouPath"> The path to the Active Directory Organizational Unit container object prepared for the deployment. </param>
+        /// <param name="secretsLocation"> Azure key vault endpoint. This property is deprecated from 2023-12-01-preview. Please use secrets property instead. </param>
+        /// <param name="secrets"> secrets used for cloud deployment. </param>
+        /// <param name="optionalServicesCustomLocation"> The name of custom location. </param>
+        /// <param name="localAvailabilityZones"> Local Availability Zone information for HCI cluster. </param>
+        /// <param name="assemblyInfo"> Assembly Package details for Validated Solution Recipe for AzureStackHCI Cluster. </param>
+        /// <returns> A new <see cref="Models.HciClusterDeploymentInfo"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static HciClusterDeploymentInfo HciClusterDeploymentInfo(HciClusterDeploymentSecuritySettings securitySettings, DeploymentSettingObservability observability, HciDeploymentCluster cluster, HciIdentityProvider? identityProvider, DeploymentSettingStorage storage, string namingPrefix, string domainFqdn, IEnumerable<DeploymentSettingInfrastructureNetwork> infrastructureNetwork, IEnumerable<DeploymentSettingPhysicalNodes> physicalNodes, DeploymentSettingHostNetwork hostNetwork, DeploymentSettingNetworkController sdnIntegrationNetworkController, bool? isManagementCluster, string adouPath, string secretsLocation, IEnumerable<EceDeploymentSecrets> secrets, string optionalServicesCustomLocation, IEnumerable<LocalAvailabilityZones> localAvailabilityZones, HciAssemblyInfo assemblyInfo)
+        {
+            return new HciClusterDeploymentInfo(
+                securitySettings,
+                observability,
+                cluster,
+                identityProvider,
+                storage,
+                namingPrefix,
+                domainFqdn,
+                (infrastructureNetwork ?? new ChangeTrackingList<DeploymentSettingInfrastructureNetwork>()).ToList(),
+                (physicalNodes ?? new ChangeTrackingList<DeploymentSettingPhysicalNodes>()).ToList(),
+                hostNetwork,
+                sdnIntegrationNetworkController is null ? default : new SdnIntegration(sdnIntegrationNetworkController, default),
+                isManagementCluster,
+                adouPath,
+                secretsLocation,
+                (secrets ?? new ChangeTrackingList<EceDeploymentSecrets>()).ToList(),
+                optionalServicesCustomLocation is null ? default : new OptionalServices(optionalServicesCustomLocation, default, default, default),
+                (localAvailabilityZones ?? new ChangeTrackingList<LocalAvailabilityZones>()).ToList(),
+                assemblyInfo,
+                default);
+        }
+
+        /// <summary> AzureStackHCI Cluster deployment properties. </summary>
+        /// <param name="name"> The cluster name provided when preparing Active Directory. </param>
+        /// <param name="witnessType"> Use a cloud witness if you have internet access and if you use an Azure Storage account to provide a vote on cluster quorum. A cloud witness uses Azure Blob Storage to read or write a blob file and then uses it to arbitrate in split-brain resolution. Only allowed values are 'Cloud', 'FileShare'. </param>
+        /// <param name="witnessPath"> Specify the fileshare path for the local witness for your Azure Stack HCI cluster. </param>
+        /// <param name="cloudAccountName"> Specify the Azure Storage account name for cloud witness for your Azure Stack HCI cluster. </param>
+        /// <param name="azureServiceEndpoint"> For Azure blob service endpoint type, select either Default or Custom domain. If you selected **Custom domain, enter the domain for the blob service in this format core.windows.net. </param>
+        /// <param name="hardwareClass"> Hardware class of the cluster. </param>
+        /// <param name="clusterPattern"> Cluster Pattern supported. </param>
+        /// <returns> A new <see cref="Models.HciDeploymentCluster"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static HciDeploymentCluster HciDeploymentCluster(string name, string witnessType, string witnessPath, string cloudAccountName, string azureServiceEndpoint, HardwareClass? hardwareClass, ClusterPattern? clusterPattern)
+        {
+            return new HciDeploymentCluster(
+                name,
+                witnessType,
+                witnessPath,
+                cloudAccountName,
+                azureServiceEndpoint,
+                hardwareClass,
+                clusterPattern,
+                default,
+                default,
+                default);
+        }
+
+        /// <summary> The device Configuration for HCI device. </summary>
+        /// <param name="deviceState"> edge device state. </param>
+        /// <param name="extensions"> List of Arc extensions installed on edge device. </param>
+        /// <param name="lastSyncedOn"> Most recent edge device sync timestamp in UTC. </param>
+        /// <param name="networkProfile"> HCI device network information. </param>
+        /// <param name="osProfile"> HCI device OS specific information. </param>
+        /// <param name="sbeDeploymentPackageInfo"> Solution builder extension (SBE) deployment package information. </param>
+        /// <param name="storageProfile"> Hci device storage specific information. </param>
+        /// <param name="hardwareProcessorType"> Process type of the device. </param>
+        /// <returns> A new <see cref="Models.HciReportedProperties"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static HciReportedProperties HciReportedProperties(HciEdgeDeviceState? deviceState, IEnumerable<HciEdgeDeviceArcExtension> extensions, DateTimeOffset? lastSyncedOn, HciNetworkProfile networkProfile, HciOSProfile osProfile, SbeDeploymentPackageInfo sbeDeploymentPackageInfo, HciStorageProfile storageProfile, string hardwareProcessorType)
+        {
+            return new HciReportedProperties(
+                deviceState,
+                extensions is null ? default : new ExtensionProfile((extensions ?? new ChangeTrackingList<HciEdgeDeviceArcExtension>()).ToList(), default),
+                lastSyncedOn,
+                default,
+                default,
+                networkProfile,
+                osProfile,
+                sbeDeploymentPackageInfo,
+                storageProfile,
+                hardwareProcessorType is null ? default : new HciHardwareProfile(hardwareProcessorType, default));
+        }
+
+        /// <summary> Reported properties pushed from edge device. </summary>
+        /// <param name="deviceState"> edge device state. </param>
+        /// <param name="extensions"> List of Arc extensions installed on edge device. </param>
+        /// <param name="lastSyncedOn"> Most recent edge device sync timestamp in UTC. </param>
+        /// <returns> A new <see cref="Models.HciEdgeDeviceReportedProperties"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static HciEdgeDeviceReportedProperties HciEdgeDeviceReportedProperties(HciEdgeDeviceState? deviceState, IEnumerable<HciEdgeDeviceArcExtension> extensions, DateTimeOffset? lastSyncedOn)
+        {
+            return new HciEdgeDeviceReportedProperties(deviceState, extensions is null ? default : new ExtensionProfile((extensions ?? new ChangeTrackingList<HciEdgeDeviceArcExtension>()).ToList(), default), lastSyncedOn, default, default);
+        }
+
+        /// <summary> Reported properties for edge machine. </summary>
+        /// <param name="lastUpdatedOn"> Last time data reported. </param>
+        /// <param name="networkProfile"> Network details for edge machine. </param>
+        /// <param name="osProfile"> OS Properties for edge machine. </param>
+        /// <param name="hardwareProfile"> Hardware related information for edge machine. </param>
+        /// <param name="storagePoolableDisksCount"> Number of storage disks in the device with $CanPool as true. </param>
+        /// <param name="sbeDeploymentPackageInfo"> Solution builder extension (SBE) deployment package information. </param>
+        /// <param name="extensions"> List of Arc extensions installed on edge device. </param>
+        /// <param name="workloadInventory"> Read-only Hyper-V VM inventory reported by the device management extension for VMs visible on this node. </param>
+        /// <param name="workloadInventoryLastUpdatedOn"> Last time the device management extension refreshed the local Hyper-V workload inventory. </param>
+        /// <param name="storageInitiators"> Storage fabric initiator ports (iSCSI or Fibre Channel) discovered on the edge machine. </param>
+        /// <returns> A new <see cref="Models.EdgeMachineReportedProperties"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EdgeMachineReportedProperties EdgeMachineReportedProperties(DateTimeOffset? lastUpdatedOn, EdgeMachineNetworkProfile networkProfile, HciDeploymentOSProfile osProfile, HciDeploymentHardwareProfile hardwareProfile, long? storagePoolableDisksCount, SbeDeploymentPackageInfo sbeDeploymentPackageInfo, IEnumerable<HciEdgeDeviceArcExtension> extensions, IEnumerable<EdgeMachineWorkloadInventoryItem> workloadInventory, DateTimeOffset? workloadInventoryLastUpdatedOn, IEnumerable<StorageInitiator> storageInitiators)
+        {
+            return new EdgeMachineReportedProperties(
+                lastUpdatedOn,
+                networkProfile,
+                osProfile,
+                hardwareProfile,
+                storagePoolableDisksCount is null ? default : new EdgeMachineStorageProfile(storagePoolableDisksCount, default, default),
+                sbeDeploymentPackageInfo,
+                extensions is null ? default : new ExtensionProfile((extensions ?? new ChangeTrackingList<HciEdgeDeviceArcExtension>()).ToList(), default),
+                default,
+                (workloadInventory ?? new ChangeTrackingList<EdgeMachineWorkloadInventoryItem>()).ToList(),
+                workloadInventoryLastUpdatedOn,
+                (storageInitiators ?? new ChangeTrackingList<StorageInitiator>()).ToList(),
+                default);
+        }
+
+        /// <summary> Hardware profile for the machine. </summary>
+        /// <param name="cpuCores"> Number of cpu cores in the machine. </param>
+        /// <param name="cpuSockets"> Number of cpu sockets in the machine. </param>
+        /// <param name="memoryCapacityInGb"> Memory capacity of the machine. </param>
+        /// <param name="model"> Model info of the machine. </param>
+        /// <param name="manufacturer"> manufacturer info of the machine. </param>
+        /// <param name="serialNumber"> Serial number of the machine. </param>
+        /// <param name="processorType"> Process type of the machine. </param>
+        /// <param name="architecture"> CPU architecture of the machine, for example amd64 or arm64. </param>
+        /// <returns> A new <see cref="Models.HciDeploymentHardwareProfile"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static HciDeploymentHardwareProfile HciDeploymentHardwareProfile(long? cpuCores, long? cpuSockets, long? memoryCapacityInGb, string model, string manufacturer, string serialNumber, string processorType, HciCpuArchitecture? architecture)
+        {
+            return new HciDeploymentHardwareProfile(
+                cpuCores,
+                cpuSockets,
+                memoryCapacityInGb,
+                model,
+                manufacturer,
+                serialNumber,
+                processorType,
+                architecture,
+                default,
+                default);
+        }
+
+        /// <summary> Cluster details. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="provisioningState"> Provisioning state. Indicates the current lifecycle status of the resource, including creation, update, deletion, connectivity, and error states. </param>
+        /// <param name="status"> Status of the cluster agent. Indicates the current connectivity, validation, and deployment state of the agent within the cluster. </param>
+        /// <param name="connectivityStatus"> Overall connectivity status for the cluster resource. Indicates whether the cluster is connected to Azure, partially connected, or has not recently communicated. </param>
+        /// <param name="cloudId"> Unique, immutable resource id. </param>
+        /// <param name="cloudManagementEndpoint"> Endpoint configured for management from the Azure portal. </param>
+        /// <param name="aadClientId"> App id of cluster AAD identity. </param>
+        /// <param name="aadTenantId"> Tenant id of cluster AAD identity. </param>
+        /// <param name="aadApplicationObjectId"> Object id of cluster AAD identity. </param>
+        /// <param name="aadServicePrincipalObjectId"> Id of cluster identity service principal. </param>
+        /// <param name="softwareAssuranceProperties"> Software Assurance properties of the cluster. </param>
+        /// <param name="isManagementCluster"> Is Management Cluster, when true indicates that the cluster is used for managing other clusters. </param>
+        /// <param name="logCollectionProperties"> Log Collection properties of the cluster. </param>
+        /// <param name="remoteSupportProperties"> RemoteSupport properties of the cluster. </param>
+        /// <param name="desiredProperties"> Desired properties of the cluster. </param>
+        /// <param name="reportedProperties"> Properties reported by cluster agent. </param>
+        /// <param name="isolatedVmAttestationConfiguration"> Attestation configurations for isolated VM (e.g. TVM, CVM) of the cluster. </param>
+        /// <param name="trialDaysRemaining"> Number of days remaining in the trial period. </param>
+        /// <param name="billingModel"> Type of billing applied to the resource. </param>
+        /// <param name="registrationTimestamp"> First cluster sync timestamp. </param>
+        /// <param name="lastSyncTimestamp"> Most recent cluster sync timestamp. </param>
+        /// <param name="lastBillingTimestamp"> Most recent billing meter timestamp. </param>
+        /// <param name="serviceEndpoint"> Region specific DataPath Endpoint of the cluster. </param>
+        /// <param name="resourceProviderObjectId"> Object id of RP Service Principal. </param>
+        /// <param name="secretsLocations"> List of secret locations. </param>
+        /// <param name="clusterPattern"> Supported Storage Type for HCI Cluster. </param>
         /// <param name="localAvailabilityZones"> Local Availability Zone information for HCI cluster. </param>
         /// <param name="identityProvider"> Identity Provider for the cluster. </param>
         /// <param name="storageType"> Storage type of the cluster. Indicates whether the cluster uses S2D, SAN, or a combination. </param>
@@ -4303,9 +5524,11 @@ namespace Azure.ResourceManager.Hci.Models
                     (secretsLocations ?? new ChangeTrackingList<SecretsLocationDetails>()).ToList(),
                     clusterPattern,
                     default,
+                    default,
                     (localAvailabilityZones ?? new ChangeTrackingList<LocalAvailabilityZones>()).ToList(),
                     identityProvider,
                     storageType,
+                    default,
                     default),
                 identity,
                 kind,
@@ -4427,6 +5650,8 @@ namespace Azure.ResourceManager.Hci.Models
                     default,
                     default,
                     default,
+                    default,
+                    default,
                     default),
                 default,
                 default,
@@ -4529,6 +5754,7 @@ namespace Azure.ResourceManager.Hci.Models
                 clusterType,
                 manufacturer,
                 oemActivation,
+                default,
                 default,
                 default);
         }
@@ -4728,6 +5954,7 @@ namespace Azure.ResourceManager.Hci.Models
                 extensions is null ? default : new ExtensionProfile((extensions ?? new ChangeTrackingList<HciEdgeDeviceArcExtension>()).ToList(), default),
                 default,
                 default,
+                default,
                 networkProfile,
                 osProfile,
                 sbeDeploymentPackageInfo,
@@ -4782,7 +6009,7 @@ namespace Azure.ResourceManager.Hci.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static HciEdgeDeviceReportedProperties HciEdgeDeviceReportedProperties(HciEdgeDeviceState? deviceState, IEnumerable<HciEdgeDeviceArcExtension> extensions)
         {
-            return new HciEdgeDeviceReportedProperties(deviceState, extensions is null ? default : new ExtensionProfile((extensions ?? new ChangeTrackingList<HciEdgeDeviceArcExtension>()).ToList(), default), default, default);
+            return new HciEdgeDeviceReportedProperties(deviceState, extensions is null ? default : new ExtensionProfile((extensions ?? new ChangeTrackingList<HciEdgeDeviceArcExtension>()).ToList(), default), default, default, default);
         }
 
         /// <summary> ArcSetting details. </summary>
@@ -4905,6 +6132,8 @@ namespace Azure.ResourceManager.Hci.Models
                     default,
                     default,
                     default,
+                    default,
+                    default,
                     default),
                 default,
                 default,
@@ -4934,6 +6163,7 @@ namespace Azure.ResourceManager.Hci.Models
                 imdsAttestation,
                 diagnosticLevel,
                 (supportedCapabilities ?? new ChangeTrackingList<string>()).ToList(),
+                default,
                 default,
                 default,
                 default,
@@ -4975,6 +6205,7 @@ namespace Azure.ResourceManager.Hci.Models
                 coreCount,
                 memoryInGiB,
                 lastLicensingTimestamp,
+                default,
                 default,
                 default);
         }

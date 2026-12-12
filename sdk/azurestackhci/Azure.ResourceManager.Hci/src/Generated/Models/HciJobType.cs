@@ -19,8 +19,14 @@ namespace Azure.ResourceManager.Hci.Models
         private const string AddServerValue = "AddServer";
         /// <summary> Job to repair a server in the cluster. </summary>
         private const string RepairServerValue = "RepairServer";
+        /// <summary> Job to create GPU partitions for the cluster. </summary>
+        private const string GpuCreatePartitionValue = "GpuCreatePartition";
+        /// <summary> Job to CVM  intent for the cluster. </summary>
+        private const string ConfigureCvmValue = "ConfigureCVM";
         /// <summary> Job to configure SDN (Software Defined Networking) integration for the cluster. </summary>
         private const string ConfigureSdnIntegrationValue = "ConfigureSdnIntegration";
+        /// <summary> Job to configure local availability zones for the cluster. </summary>
+        private const string ConfigureLocalAvailabilityZoneValue = "ConfigureLocalAvailabilityZone";
 
         /// <summary> Initializes a new instance of <see cref="HciJobType"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -38,8 +44,17 @@ namespace Azure.ResourceManager.Hci.Models
         /// <summary> Job to repair a server in the cluster. </summary>
         public static HciJobType RepairServer { get; } = new HciJobType(RepairServerValue);
 
+        /// <summary> Job to create GPU partitions for the cluster. </summary>
+        public static HciJobType GpuCreatePartition { get; } = new HciJobType(GpuCreatePartitionValue);
+
+        /// <summary> Job to CVM  intent for the cluster. </summary>
+        public static HciJobType ConfigureCvm { get; } = new HciJobType(ConfigureCvmValue);
+
         /// <summary> Job to configure SDN (Software Defined Networking) integration for the cluster. </summary>
         public static HciJobType ConfigureSdnIntegration { get; } = new HciJobType(ConfigureSdnIntegrationValue);
+
+        /// <summary> Job to configure local availability zones for the cluster. </summary>
+        public static HciJobType ConfigureLocalAvailabilityZone { get; } = new HciJobType(ConfigureLocalAvailabilityZoneValue);
 
         /// <summary> Determines if two <see cref="HciJobType"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

@@ -13,7 +13,7 @@ namespace Azure.ResourceManager.Hci.Models
 {
     /// <summary>
     /// Cluster Job properties
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="HciAddServerJobProperties"/>, <see cref="HciConfigureSdnIntegrationJobProperties"/>, and <see cref="HciRepairServerJobProperties"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="HciAddServerJobProperties"/>, <see cref="HciConfigureCvmJobProperties"/>, <see cref="HciConfigureLocalAvailabilityZoneJobProperties"/>, <see cref="HciConfigureSdnIntegrationJobProperties"/>, <see cref="HciGpuCreatePartitionJobProperties"/>, and <see cref="HciRepairServerJobProperties"/>.
     /// </summary>
     public abstract partial class ClusterJobProperties
     {
