@@ -146,6 +146,24 @@ namespace Azure.ResourceManager.ProviderHub
         }
 
         /// <summary>
+        /// Gets an object representing a <see cref="NestedResourceTypeFirstRegistrationResource"/> along with the instance operations that can be performed on it but with no data.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableProviderHubArmClient.GetNestedResourceTypeFirstRegistrationResource(ResourceIdentifier)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> Returns a <see cref="NestedResourceTypeFirstRegistrationResource"/> object. </returns>
+        public static NestedResourceTypeFirstRegistrationResource GetNestedResourceTypeFirstRegistrationResource(this ArmClient client, ResourceIdentifier id)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableProviderHubArmClient(client).GetNestedResourceTypeFirstRegistrationResource(id);
+        }
+
+        /// <summary>
         /// Gets an object representing a <see cref="NestedResourceTypeFirstSkuResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
@@ -269,6 +287,78 @@ namespace Azure.ResourceManager.ProviderHub
             Argument.AssertNotNull(client, nameof(client));
 
             return GetMockableProviderHubArmClient(client).GetManifestInfoResource(id);
+        }
+
+        /// <summary>
+        /// Gets an object representing a <see cref="EndpointRegistrationResource"/> along with the instance operations that can be performed on it but with no data.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableProviderHubArmClient.GetEndpointRegistrationResource(ResourceIdentifier)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> Returns a <see cref="EndpointRegistrationResource"/> object. </returns>
+        public static EndpointRegistrationResource GetEndpointRegistrationResource(this ArmClient client, ResourceIdentifier id)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableProviderHubArmClient(client).GetEndpointRegistrationResource(id);
+        }
+
+        /// <summary>
+        /// Gets an object representing a <see cref="NestedResourceTypeFirstEndpointRegistrationResource"/> along with the instance operations that can be performed on it but with no data.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableProviderHubArmClient.GetNestedResourceTypeFirstEndpointRegistrationResource(ResourceIdentifier)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> Returns a <see cref="NestedResourceTypeFirstEndpointRegistrationResource"/> object. </returns>
+        public static NestedResourceTypeFirstEndpointRegistrationResource GetNestedResourceTypeFirstEndpointRegistrationResource(this ArmClient client, ResourceIdentifier id)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableProviderHubArmClient(client).GetNestedResourceTypeFirstEndpointRegistrationResource(id);
+        }
+
+        /// <summary>
+        /// Gets an object representing a <see cref="NestedResourceTypeSecondEndpointRegistrationResource"/> along with the instance operations that can be performed on it but with no data.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableProviderHubArmClient.GetNestedResourceTypeSecondEndpointRegistrationResource(ResourceIdentifier)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> Returns a <see cref="NestedResourceTypeSecondEndpointRegistrationResource"/> object. </returns>
+        public static NestedResourceTypeSecondEndpointRegistrationResource GetNestedResourceTypeSecondEndpointRegistrationResource(this ArmClient client, ResourceIdentifier id)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableProviderHubArmClient(client).GetNestedResourceTypeSecondEndpointRegistrationResource(id);
+        }
+
+        /// <summary>
+        /// Gets an object representing a <see cref="NestedResourceTypeThirdEndpointRegistrationResource"/> along with the instance operations that can be performed on it but with no data.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableProviderHubArmClient.GetNestedResourceTypeThirdEndpointRegistrationResource(ResourceIdentifier)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> Returns a <see cref="NestedResourceTypeThirdEndpointRegistrationResource"/> object. </returns>
+        public static NestedResourceTypeThirdEndpointRegistrationResource GetNestedResourceTypeThirdEndpointRegistrationResource(this ArmClient client, ResourceIdentifier id)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableProviderHubArmClient(client).GetNestedResourceTypeThirdEndpointRegistrationResource(id);
         }
 
         /// <summary>
