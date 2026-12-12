@@ -77,7 +77,7 @@ namespace Azure.ResourceManager.Migrate.Models
 
         /// <summary> Converts a string to a <see cref="MigrateProvisioningState"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator MigrateProvisioningState?(string value) => value == null ? null : new MigrateProvisioningState(value);
+        public static implicit operator MigrateProvisioningState?(string value) => value == null ? (MigrateProvisioningState?)null : new MigrateProvisioningState(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.Migrate.Models
 
         /// <summary> Converts a string to a <see cref="MigrateWavePlanSource"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator MigrateWavePlanSource?(string value) => value == null ? null : new MigrateWavePlanSource(value);
+        public static implicit operator MigrateWavePlanSource?(string value) => value == null ? (MigrateWavePlanSource?)null : new MigrateWavePlanSource(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

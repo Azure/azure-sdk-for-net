@@ -45,7 +45,7 @@ namespace Azure.ResourceManager.Migrate
             TryGetApiVersion(MigrationEntityGroupResource.ResourceType, out string migrationEntityGroupApiVersion);
             _projectName = projectName;
             _migrationEntityGroupsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Migrate", MigrationEntityGroupResource.ResourceType.Namespace, Diagnostics);
-            _migrationEntityGroupsRestClient = new MigrationEntityGroups(_migrationEntityGroupsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, migrationEntityGroupApiVersion ?? "2026-06-01-preview");
+            _migrationEntityGroupsRestClient = new MigrationEntityGroups(_migrationEntityGroupsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, migrationEntityGroupApiVersion ?? "2026-08-01-preview");
             ValidateResourceId(id);
         }
 
@@ -72,7 +72,7 @@ namespace Azure.ResourceManager.Migrate
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-06-01-preview. </description>
+        /// <description> 2026-08-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -130,7 +130,7 @@ namespace Azure.ResourceManager.Migrate
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-06-01-preview. </description>
+        /// <description> 2026-08-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -188,7 +188,7 @@ namespace Azure.ResourceManager.Migrate
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-06-01-preview. </description>
+        /// <description> 2026-08-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -237,7 +237,7 @@ namespace Azure.ResourceManager.Migrate
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-06-01-preview. </description>
+        /// <description> 2026-08-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -286,7 +286,7 @@ namespace Azure.ResourceManager.Migrate
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-06-01-preview. </description>
+        /// <description> 2026-08-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -298,7 +298,7 @@ namespace Azure.ResourceManager.Migrate
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<MigrationEntityGroupData, MigrationEntityGroupResource>(new MigrationEntityGroupDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<MigrationEntityGroupData, MigrationEntityGroupResource>(new MigrationEntityGroups.GetByParentAsyncCollectionResultOfT(
                 _migrationEntityGroupsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -320,7 +320,7 @@ namespace Azure.ResourceManager.Migrate
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-06-01-preview. </description>
+        /// <description> 2026-08-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -332,7 +332,7 @@ namespace Azure.ResourceManager.Migrate
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<MigrationEntityGroupData, MigrationEntityGroupResource>(new MigrationEntityGroupDataCollectionResultOfT(
+            return new PageableWrapper<MigrationEntityGroupData, MigrationEntityGroupResource>(new MigrationEntityGroups.GetByParentCollectionResultOfT(
                 _migrationEntityGroupsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -354,7 +354,7 @@ namespace Azure.ResourceManager.Migrate
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-06-01-preview. </description>
+        /// <description> 2026-08-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -411,7 +411,7 @@ namespace Azure.ResourceManager.Migrate
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-06-01-preview. </description>
+        /// <description> 2026-08-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -468,7 +468,7 @@ namespace Azure.ResourceManager.Migrate
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-06-01-preview. </description>
+        /// <description> 2026-08-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -529,7 +529,7 @@ namespace Azure.ResourceManager.Migrate
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-06-01-preview. </description>
+        /// <description> 2026-08-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>

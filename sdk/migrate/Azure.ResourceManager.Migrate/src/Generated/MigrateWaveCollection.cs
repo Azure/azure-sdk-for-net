@@ -45,7 +45,7 @@ namespace Azure.ResourceManager.Migrate
             TryGetApiVersion(MigrateWaveResource.ResourceType, out string migrateWaveApiVersion);
             _projectName = projectName;
             _wavesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Migrate", MigrateWaveResource.ResourceType.Namespace, Diagnostics);
-            _wavesRestClient = new Waves(_wavesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, migrateWaveApiVersion ?? "2026-06-01-preview");
+            _wavesRestClient = new Waves(_wavesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, migrateWaveApiVersion ?? "2026-08-01-preview");
             ValidateResourceId(id);
         }
 
@@ -72,7 +72,7 @@ namespace Azure.ResourceManager.Migrate
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-06-01-preview. </description>
+        /// <description> 2026-08-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -130,7 +130,7 @@ namespace Azure.ResourceManager.Migrate
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-06-01-preview. </description>
+        /// <description> 2026-08-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -188,7 +188,7 @@ namespace Azure.ResourceManager.Migrate
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-06-01-preview. </description>
+        /// <description> 2026-08-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -237,7 +237,7 @@ namespace Azure.ResourceManager.Migrate
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-06-01-preview. </description>
+        /// <description> 2026-08-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -286,7 +286,7 @@ namespace Azure.ResourceManager.Migrate
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-06-01-preview. </description>
+        /// <description> 2026-08-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -298,7 +298,7 @@ namespace Azure.ResourceManager.Migrate
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<MigrateWaveData, MigrateWaveResource>(new MigrateWaveDataAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<MigrateWaveData, MigrateWaveResource>(new Waves.GetByParentAsyncCollectionResultOfT(
                 _wavesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -320,7 +320,7 @@ namespace Azure.ResourceManager.Migrate
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-06-01-preview. </description>
+        /// <description> 2026-08-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -332,7 +332,7 @@ namespace Azure.ResourceManager.Migrate
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<MigrateWaveData, MigrateWaveResource>(new MigrateWaveDataCollectionResultOfT(
+            return new PageableWrapper<MigrateWaveData, MigrateWaveResource>(new Waves.GetByParentCollectionResultOfT(
                 _wavesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -354,7 +354,7 @@ namespace Azure.ResourceManager.Migrate
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-06-01-preview. </description>
+        /// <description> 2026-08-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -411,7 +411,7 @@ namespace Azure.ResourceManager.Migrate
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-06-01-preview. </description>
+        /// <description> 2026-08-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -468,7 +468,7 @@ namespace Azure.ResourceManager.Migrate
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-06-01-preview. </description>
+        /// <description> 2026-08-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>
@@ -529,7 +529,7 @@ namespace Azure.ResourceManager.Migrate
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
-        /// <description> 2026-06-01-preview. </description>
+        /// <description> 2026-08-01-preview. </description>
         /// </item>
         /// </list>
         /// </summary>

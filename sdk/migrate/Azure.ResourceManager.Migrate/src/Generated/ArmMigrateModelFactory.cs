@@ -307,9 +307,10 @@ namespace Azure.ResourceManager.Migrate.Models
         /// <param name="migrationSpecificProperties"> Migration specific properties for the entity. </param>
         /// <param name="migrationTool"> Migration Tool of the Migration Entity. </param>
         /// <param name="migrationPath"> Migration path. </param>
-        /// <param name="assessedEntityArmId"> Assessed Entity ARM Id. </param>
+        /// <param name="assessedEntityArmId"> Assessed Entity Azure resource Id. </param>
+        /// <param name="toolReportedMigrationStatus"> Migration status reported by the migration tool. </param>
         /// <returns> A new <see cref="Models.MigrationEntityProperties"/> instance for mocking. </returns>
-        public static MigrationEntityProperties MigrationEntityProperties(MigrateProvisioningState? provisioningState = default, ResourceIdentifier partnerResourceArmId = default, ResourceIdentifier targetAzureResourceArmId = default, ResourceIdentifier associatedInventoryResourceId = default, string inventoryDisplayName = default, ResourceIdentifier associatedAssessmentId = default, ResourceIdentifier associatedWaveId = default, IEnumerable<ResourceIdentifier> associatedMigrationEntityGroupIds = default, DateTimeOffset? executionStartsOn = default, string target = default, MigrationStrategy? migrationStrategy = default, string executionStage = default, string executionStatus = default, string executionReadiness = default, MigrationSpecificProperties migrationSpecificProperties = default, string migrationTool = default, string migrationPath = default, ResourceIdentifier assessedEntityArmId = default)
+        public static MigrationEntityProperties MigrationEntityProperties(MigrateProvisioningState? provisioningState = default, ResourceIdentifier partnerResourceArmId = default, ResourceIdentifier targetAzureResourceArmId = default, ResourceIdentifier associatedInventoryResourceId = default, string inventoryDisplayName = default, ResourceIdentifier associatedAssessmentId = default, ResourceIdentifier associatedWaveId = default, IEnumerable<ResourceIdentifier> associatedMigrationEntityGroupIds = default, DateTimeOffset? executionStartsOn = default, string target = default, MigrationStrategy? migrationStrategy = default, string executionStage = default, string executionStatus = default, string executionReadiness = default, MigrationSpecificProperties migrationSpecificProperties = default, string migrationTool = default, string migrationPath = default, ResourceIdentifier assessedEntityArmId = default, string toolReportedMigrationStatus = default)
         {
             associatedMigrationEntityGroupIds ??= new ChangeTrackingList<ResourceIdentifier>();
 
@@ -332,6 +333,7 @@ namespace Azure.ResourceManager.Migrate.Models
                 migrationTool,
                 migrationPath,
                 assessedEntityArmId,
+                toolReportedMigrationStatus,
                 default);
         }
 
@@ -353,6 +355,24 @@ namespace Azure.ResourceManager.Migrate.Models
         public static ServerMigrationSpecificProperties ServerMigrationSpecificProperties(ResourceIdentifier drApplianceInventoryId = default, ResourceIdentifier currentJobId = default)
         {
             return new ServerMigrationSpecificProperties(MigrationSpecificPropertiesInstanceType.ServerMigration, default, drApplianceInventoryId, currentJobId);
+        }
+
+        /// <summary> Patch request for a migration entity. </summary>
+        /// <param name="properties"> Properties to update on the migration entity. </param>
+        /// <returns> A new <see cref="Models.MigrationEntityPatch"/> instance for mocking. </returns>
+        public static MigrationEntityPatch MigrationEntityPatch(MigrationEntityPatchProperties properties = default)
+        {
+            return new MigrationEntityPatch(properties, default);
+        }
+
+        /// <summary> Properties that can be updated on a migration entity. </summary>
+        /// <param name="executionStage"> Execution stage of the migration entity. </param>
+        /// <param name="executionStatus"> Execution status of the migration entity. </param>
+        /// <param name="toolReportedMigrationStatus"> Migration status reported by the migration tool. </param>
+        /// <returns> A new <see cref="Models.MigrationEntityPatchProperties"/> instance for mocking. </returns>
+        public static MigrationEntityPatchProperties MigrationEntityPatchProperties(string executionStage = default, string executionStatus = default, string toolReportedMigrationStatus = default)
+        {
+            return new MigrationEntityPatchProperties(executionStage, executionStatus, toolReportedMigrationStatus, default);
         }
 
         /// <summary> Migration Entity Group resource. </summary>
@@ -486,6 +506,343 @@ namespace Azure.ResourceManager.Migrate.Models
         public static MigrateTaskStatusCount MigrateTaskStatusCount(string status = default, int count = default)
         {
             return new MigrateTaskStatusCount(status, count, default);
+        }
+
+        /// <summary> Runbook resource. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="eTag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
+        /// <returns> A new <see cref="Migrate.MigrateRunbookData"/> instance for mocking. </returns>
+        public static MigrateRunbookData MigrateRunbookData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, MigrateRunbookProperties properties = default, ETag? eTag = default)
+        {
+            return new MigrateRunbookData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                properties,
+                eTag,
+                default);
+        }
+
+        /// <summary> Runbook properties. </summary>
+        /// <param name="provisioningState"> The status of the last operation. </param>
+        /// <param name="scope"> Runbook scope definition. </param>
+        /// <param name="artifactId"> Azure resource ID of the artifact associated with this runbook. The resource type is intentionally unconstrained to support additional artifact resource types. </param>
+        /// <param name="state"> Current runbook state. </param>
+        /// <param name="description"> Runbook description. </param>
+        /// <returns> A new <see cref="Models.MigrateRunbookProperties"/> instance for mocking. </returns>
+        public static MigrateRunbookProperties MigrateRunbookProperties(MigrateProvisioningState? provisioningState = default, MigrateRunbookScopeProperties scope = default, ResourceIdentifier artifactId = default, string state = default, string description = default)
+        {
+            return new MigrateRunbookProperties(
+                provisioningState,
+                scope,
+                artifactId,
+                state,
+                description,
+                default);
+        }
+
+        /// <summary>
+        /// Base runbook scope model.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.MigrateRunbookScopeWaveProperties"/>.
+        /// </summary>
+        /// <param name="scopeType"> Scope type for this runbook. </param>
+        /// <returns> A new <see cref="Models.MigrateRunbookScopeProperties"/> instance for mocking. </returns>
+        public static MigrateRunbookScopeProperties MigrateRunbookScopeProperties(string scopeType = default)
+        {
+            return new UnknownMigrateRunbookScopeProperties(scopeType is null ? default : new MigrateRunbookScopeType(scopeType), default);
+        }
+
+        /// <summary> Wave scope for a runbook. </summary>
+        /// <param name="waveId"> Wave ARM identifier for wave-scoped runbooks. </param>
+        /// <returns> A new <see cref="Models.MigrateRunbookScopeWaveProperties"/> instance for mocking. </returns>
+        public static MigrateRunbookScopeWaveProperties MigrateRunbookScopeWaveProperties(ResourceIdentifier waveId = default)
+        {
+            return new MigrateRunbookScopeWaveProperties(MigrateRunbookScopeType.Wave, default, waveId);
+        }
+
+        /// <summary> Runbook execution resource. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="eTag"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
+        /// <returns> A new <see cref="Migrate.MigrateRunbookExecutionData"/> instance for mocking. </returns>
+        public static MigrateRunbookExecutionData MigrateRunbookExecutionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, MigrateRunbookExecutionProperties properties = default, ETag? eTag = default)
+        {
+            return new MigrateRunbookExecutionData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                properties,
+                eTag,
+                default);
+        }
+
+        /// <summary> Runbook execution properties. </summary>
+        /// <param name="provisioningState"> The status of the last operation. </param>
+        /// <param name="runbookArtifactVersionId"> Runbook artifact version identifier used for this execution. </param>
+        /// <param name="executionArtifactId"> Azure resource ID of the execution artifact for this runbook execution. The resource type is intentionally unconstrained to support additional artifact resource types. </param>
+        /// <param name="status"> Current runbook execution status. </param>
+        /// <param name="startedOn"> Start time of runbook execution. </param>
+        /// <param name="endedOn"> End time of runbook execution. </param>
+        /// <returns> A new <see cref="Models.MigrateRunbookExecutionProperties"/> instance for mocking. </returns>
+        public static MigrateRunbookExecutionProperties MigrateRunbookExecutionProperties(MigrateProvisioningState? provisioningState = default, string runbookArtifactVersionId = default, ResourceIdentifier executionArtifactId = default, string status = default, DateTimeOffset? startedOn = default, DateTimeOffset? endedOn = default)
+        {
+            return new MigrateRunbookExecutionProperties(
+                provisioningState,
+                runbookArtifactVersionId,
+                executionArtifactId,
+                status,
+                startedOn,
+                endedOn,
+                default);
+        }
+
+        /// <summary> Request payload for generating an artifact upload URL. </summary>
+        /// <param name="path"> Relative path of the artifact content to upload. </param>
+        /// <returns> A new <see cref="Models.MigrateArtifactUploadUriContent"/> instance for mocking. </returns>
+        public static MigrateArtifactUploadUriContent MigrateArtifactUploadUriContent(string path = default)
+        {
+            return new MigrateArtifactUploadUriContent(path, default);
+        }
+
+        /// <summary> Artifact upload URL response. </summary>
+        /// <param name="path"> Relative path of the artifact content to upload. </param>
+        /// <param name="uploadUri"> URL for uploading artifact content. </param>
+        /// <param name="expiresOn"> Expiration time for the upload URL. </param>
+        /// <returns> A new <see cref="Models.MigrateArtifactUploadUriResult"/> instance for mocking. </returns>
+        public static MigrateArtifactUploadUriResult MigrateArtifactUploadUriResult(string path = default, Uri uploadUri = default, DateTimeOffset expiresOn = default)
+        {
+            return new MigrateArtifactUploadUriResult(path, uploadUri, expiresOn, default);
+        }
+
+        /// <summary>
+        /// Base request payload for generating an artifact download URL.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.MigrateArtifactDirectoryDownloadUriContent"/> and <see cref="Models.MigrateArtifactFileDownloadUriContent"/>.
+        /// </summary>
+        /// <param name="mode"> Artifact download mode. </param>
+        /// <returns> A new <see cref="Models.MigrateArtifactDownloadUriContent"/> instance for mocking. </returns>
+        public static MigrateArtifactDownloadUriContent MigrateArtifactDownloadUriContent(string mode = default)
+        {
+            return new UnknownMigrateArtifactDownloadUriContent(mode is null ? default : new MigrateArtifactDownloadMode(mode), default);
+        }
+
+        /// <summary> Request payload for downloading an artifact directory. </summary>
+        /// <param name="includeMetadata"> Whether to include artifact metadata in the download. </param>
+        /// <returns> A new <see cref="Models.MigrateArtifactDirectoryDownloadUriContent"/> instance for mocking. </returns>
+        public static MigrateArtifactDirectoryDownloadUriContent MigrateArtifactDirectoryDownloadUriContent(bool? includeMetadata = default)
+        {
+            return new MigrateArtifactDirectoryDownloadUriContent(MigrateArtifactDownloadMode.Directory, default, includeMetadata);
+        }
+
+        /// <summary> Request payload for downloading an artifact file. </summary>
+        /// <param name="path"> Relative path of the artifact file to download. </param>
+        /// <returns> A new <see cref="Models.MigrateArtifactFileDownloadUriContent"/> instance for mocking. </returns>
+        public static MigrateArtifactFileDownloadUriContent MigrateArtifactFileDownloadUriContent(string path = default)
+        {
+            return new MigrateArtifactFileDownloadUriContent(MigrateArtifactDownloadMode.File, default, path);
+        }
+
+        /// <summary> Artifact download URL response. </summary>
+        /// <param name="mode"> Artifact download mode. </param>
+        /// <param name="artifactName"> Name of the artifact. </param>
+        /// <param name="path"> Downloaded directory or file path. </param>
+        /// <param name="downloadUri"> URL for downloading artifact content. </param>
+        /// <param name="expiresOn"> Expiration time for the download URL. </param>
+        /// <returns> A new <see cref="Models.MigrateArtifactDownloadUriResult"/> instance for mocking. </returns>
+        public static MigrateArtifactDownloadUriResult MigrateArtifactDownloadUriResult(MigrateArtifactDownloadMode mode = default, string artifactName = default, string path = default, Uri downloadUri = default, DateTimeOffset expiresOn = default)
+        {
+            return new MigrateArtifactDownloadUriResult(
+                mode,
+                artifactName,
+                path,
+                downloadUri,
+                expiresOn,
+                default);
+        }
+
+        /// <summary>
+        /// Request payload for adding a runbook step.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.MigrateRunbookApprovalStepAddContent"/>, <see cref="Models.MigrateRunbookManualStepAddContent"/>, and <see cref="Models.MigrateRunbookScriptStepAddContent"/>.
+        /// </summary>
+        /// <param name="stepRef"> Reference value that identifies the concrete runbook step type. </param>
+        /// <param name="workstreamId"> Identifier of the workstream to which the step is added. </param>
+        /// <param name="displayName"> Display name for the runbook step. </param>
+        /// <param name="description"> Runbook step description. </param>
+        /// <param name="dependsOn"> Dependencies for this runbook step. </param>
+        /// <returns> A new <see cref="Models.MigrateRunbookStepAddContent"/> instance for mocking. </returns>
+        public static MigrateRunbookStepAddContent MigrateRunbookStepAddContent(string stepRef = default, string workstreamId = default, string displayName = default, string description = default, IEnumerable<MigrateRunbookStepDependency> dependsOn = default)
+        {
+            dependsOn ??= new ChangeTrackingList<MigrateRunbookStepDependency>();
+
+            return new UnknownMigrateRunbookStepAddContent(
+                stepRef is null ? default : new MigrateRunbookStepReference(stepRef),
+                workstreamId,
+                displayName,
+                description,
+                (dependsOn ?? new ChangeTrackingList<MigrateRunbookStepDependency>()).ToList(),
+                default);
+        }
+
+        /// <summary> Dependency relationship for a runbook step. </summary>
+        /// <param name="waitFor"> What must complete in the target step before the dependent step can run. </param>
+        /// <param name="stepId"> Target step identifier this step depends on. </param>
+        /// <param name="entityPairs"> Explicit migration entity pairs for mapped entity dependencies. </param>
+        /// <returns> A new <see cref="Models.MigrateRunbookStepDependency"/> instance for mocking. </returns>
+        public static MigrateRunbookStepDependency MigrateRunbookStepDependency(MigrateRunbookStepDependencyWaitFor waitFor = default, string stepId = default, IEnumerable<MigrateRunbookStepEntityPair> entityPairs = default)
+        {
+            entityPairs ??= new ChangeTrackingList<MigrateRunbookStepEntityPair>();
+
+            return new MigrateRunbookStepDependency(waitFor, stepId, (entityPairs ?? new ChangeTrackingList<MigrateRunbookStepEntityPair>()).ToList(), default);
+        }
+
+        /// <summary> Migration entity pair for a mapped runbook step dependency. </summary>
+        /// <param name="dependentEntity"> Migration entity resource name in the dependent step. </param>
+        /// <param name="waitsFor"> Migration entity resource name in the target step. </param>
+        /// <returns> A new <see cref="Models.MigrateRunbookStepEntityPair"/> instance for mocking. </returns>
+        public static MigrateRunbookStepEntityPair MigrateRunbookStepEntityPair(string dependentEntity = default, string waitsFor = default)
+        {
+            return new MigrateRunbookStepEntityPair(dependentEntity, waitsFor, default);
+        }
+
+        /// <summary> Request payload for adding a manual runbook step. </summary>
+        /// <param name="workstreamId"> Identifier of the workstream to which the step is added. </param>
+        /// <param name="displayName"> Display name for the runbook step. </param>
+        /// <param name="description"> Runbook step description. </param>
+        /// <param name="dependsOn"> Dependencies for this runbook step. </param>
+        /// <returns> A new <see cref="Models.MigrateRunbookManualStepAddContent"/> instance for mocking. </returns>
+        public static MigrateRunbookManualStepAddContent MigrateRunbookManualStepAddContent(string workstreamId = default, string displayName = default, string description = default, IEnumerable<MigrateRunbookStepDependency> dependsOn = default)
+        {
+            dependsOn ??= new ChangeTrackingList<MigrateRunbookStepDependency>();
+
+            return new MigrateRunbookManualStepAddContent(
+                MigrateRunbookStepReference.Manual,
+                workstreamId,
+                displayName,
+                description,
+                (dependsOn ?? new ChangeTrackingList<MigrateRunbookStepDependency>()).ToList(),
+                default);
+        }
+
+        /// <summary> Request payload for adding an approval runbook step. </summary>
+        /// <param name="workstreamId"> Identifier of the workstream to which the step is added. </param>
+        /// <param name="displayName"> Display name for the runbook step. </param>
+        /// <param name="description"> Runbook step description. </param>
+        /// <param name="dependsOn"> Dependencies for this runbook step. </param>
+        /// <param name="entities"> Migration entity resource names associated with this approval step. </param>
+        /// <returns> A new <see cref="Models.MigrateRunbookApprovalStepAddContent"/> instance for mocking. </returns>
+        public static MigrateRunbookApprovalStepAddContent MigrateRunbookApprovalStepAddContent(string workstreamId = default, string displayName = default, string description = default, IEnumerable<MigrateRunbookStepDependency> dependsOn = default, IEnumerable<string> entities = default)
+        {
+            dependsOn ??= new ChangeTrackingList<MigrateRunbookStepDependency>();
+            entities ??= new ChangeTrackingList<string>();
+
+            return new MigrateRunbookApprovalStepAddContent(
+                MigrateRunbookStepReference.Approval,
+                workstreamId,
+                displayName,
+                description,
+                (dependsOn ?? new ChangeTrackingList<MigrateRunbookStepDependency>()).ToList(),
+                default,
+                (entities ?? new ChangeTrackingList<string>()).ToList());
+        }
+
+        /// <summary> Request payload for adding a custom script runbook step. </summary>
+        /// <param name="workstreamId"> Identifier of the workstream to which the step is added. </param>
+        /// <param name="displayName"> Display name for the runbook step. </param>
+        /// <param name="description"> Runbook step description. </param>
+        /// <param name="dependsOn"> Dependencies for this runbook step. </param>
+        /// <param name="scriptName"> Identifier of the script to execute. </param>
+        /// <param name="executionLocation"> Location where the script runs. </param>
+        /// <param name="executionScope"> Whether the script runs once for the runbook (Once, only valid with Host location) or once per selected entity (PerEntity, not valid with Host location). Required; it is not derived from the execution location. </param>
+        /// <param name="entities"> Migration entity resource names the script targets. Not applicable when the execution location is Host. </param>
+        /// <returns> A new <see cref="Models.MigrateRunbookScriptStepAddContent"/> instance for mocking. </returns>
+        public static MigrateRunbookScriptStepAddContent MigrateRunbookScriptStepAddContent(string workstreamId = default, string displayName = default, string description = default, IEnumerable<MigrateRunbookStepDependency> dependsOn = default, string scriptName = default, MigrateScriptExecutionLocation executionLocation = default, MigrateScriptExecutionScope executionScope = default, IEnumerable<string> entities = default)
+        {
+            dependsOn ??= new ChangeTrackingList<MigrateRunbookStepDependency>();
+            entities ??= new ChangeTrackingList<string>();
+
+            return new MigrateRunbookScriptStepAddContent(
+                MigrateRunbookStepReference.Script,
+                workstreamId,
+                displayName,
+                description,
+                (dependsOn ?? new ChangeTrackingList<MigrateRunbookStepDependency>()).ToList(),
+                default,
+                scriptName,
+                executionLocation,
+                executionScope,
+                (entities ?? new ChangeTrackingList<string>()).ToList());
+        }
+
+        /// <summary> Request payload for updating a runbook step. </summary>
+        /// <param name="stepId"> Runbook step identifier. </param>
+        /// <param name="displayName"> Display name for the runbook step. </param>
+        /// <param name="description"> Runbook step description. </param>
+        /// <param name="dependsOn"> Dependencies for this runbook step. </param>
+        /// <returns> A new <see cref="Models.MigrateRunbookStepUpdateContent"/> instance for mocking. </returns>
+        public static MigrateRunbookStepUpdateContent MigrateRunbookStepUpdateContent(string stepId = default, string displayName = default, string description = default, IEnumerable<MigrateRunbookStepDependency> dependsOn = default)
+        {
+            dependsOn ??= new ChangeTrackingList<MigrateRunbookStepDependency>();
+
+            return new MigrateRunbookStepUpdateContent(stepId, displayName, description, (dependsOn ?? new ChangeTrackingList<MigrateRunbookStepDependency>()).ToList(), default);
+        }
+
+        /// <summary> Request payload for deleting a runbook step. </summary>
+        /// <param name="stepId"> Runbook step identifier. </param>
+        /// <returns> A new <see cref="Models.MigrateRunbookStepDeleteContent"/> instance for mocking. </returns>
+        public static MigrateRunbookStepDeleteContent MigrateRunbookStepDeleteContent(string stepId = default)
+        {
+            return new MigrateRunbookStepDeleteContent(stepId, default);
+        }
+
+        /// <summary> Request payload for merging runbook workstreams. </summary>
+        /// <param name="workstreamIds"> Workstream IDs to merge. </param>
+        /// <param name="displayName"> Display name for the merged workstream. </param>
+        /// <returns> A new <see cref="Models.MigrateRunbookWorkstreamsMergeContent"/> instance for mocking. </returns>
+        public static MigrateRunbookWorkstreamsMergeContent MigrateRunbookWorkstreamsMergeContent(IEnumerable<string> workstreamIds = default, string displayName = default)
+        {
+            workstreamIds ??= new ChangeTrackingList<string>();
+
+            return new MigrateRunbookWorkstreamsMergeContent((workstreamIds ?? new ChangeTrackingList<string>()).ToList(), displayName, default);
+        }
+
+        /// <summary> Request payload for splitting a runbook workstream. </summary>
+        /// <param name="sourceWorkstreamId"> Source workstream identifier. </param>
+        /// <param name="stepIds"> Runbook step IDs to move to the new workstream. </param>
+        /// <param name="displayName"> Display name for the new workstream. </param>
+        /// <returns> A new <see cref="Models.MigrateRunbookWorkstreamSplitContent"/> instance for mocking. </returns>
+        public static MigrateRunbookWorkstreamSplitContent MigrateRunbookWorkstreamSplitContent(string sourceWorkstreamId = default, IEnumerable<string> stepIds = default, string displayName = default)
+        {
+            stepIds ??= new ChangeTrackingList<string>();
+
+            return new MigrateRunbookWorkstreamSplitContent(sourceWorkstreamId, (stepIds ?? new ChangeTrackingList<string>()).ToList(), displayName, default);
+        }
+
+        /// <param name="migrateRunbookExecutionPatchStatus"> Updated status for runbook execution. </param>
+        /// <returns> A new <see cref="Models.MigrateRunbookExecutionPatch"/> instance for mocking. </returns>
+        public static MigrateRunbookExecutionPatch MigrateRunbookExecutionPatch(string migrateRunbookExecutionPatchStatus = default)
+        {
+            return new MigrateRunbookExecutionPatch(migrateRunbookExecutionPatchStatus is null ? default : new MigrateRunbookExecutionPatchProperties(migrateRunbookExecutionPatchStatus, default), default);
+        }
+
+        /// <summary> Request payload for runbook execution actions. </summary>
+        /// <param name="action"> Action to be performed on runbook execution. </param>
+        /// <param name="comment"> Optional comment associated with the action. </param>
+        /// <param name="targetId"> Target identifier for the action. </param>
+        /// <param name="entities"> Migration entity resource names in scope for this action. </param>
+        /// <returns> A new <see cref="Models.MigrateRunbookExecutionActionContent"/> instance for mocking. </returns>
+        public static MigrateRunbookExecutionActionContent MigrateRunbookExecutionActionContent(MigrateRunbookExecutionAction action = default, string comment = default, string targetId = default, IEnumerable<string> entities = default)
+        {
+            entities ??= new ChangeTrackingList<string>();
+
+            return new MigrateRunbookExecutionActionContent(action, comment, targetId, (entities ?? new ChangeTrackingList<string>()).ToList(), default);
         }
     }
 }

@@ -105,6 +105,42 @@ namespace Azure.ResourceManager.Migrate
         }
 
         /// <summary>
+        /// Gets an object representing a <see cref="MigrateRunbookResource"/> along with the instance operations that can be performed on it but with no data.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableMigrateArmClient.GetMigrateRunbookResource(ResourceIdentifier)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> Returns a <see cref="MigrateRunbookResource"/> object. </returns>
+        public static MigrateRunbookResource GetMigrateRunbookResource(this ArmClient client, ResourceIdentifier id)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableMigrateArmClient(client).GetMigrateRunbookResource(id);
+        }
+
+        /// <summary>
+        /// Gets an object representing a <see cref="MigrateRunbookExecutionResource"/> along with the instance operations that can be performed on it but with no data.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableMigrateArmClient.GetMigrateRunbookExecutionResource(ResourceIdentifier)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> Returns a <see cref="MigrateRunbookExecutionResource"/> object. </returns>
+        public static MigrateRunbookExecutionResource GetMigrateRunbookExecutionResource(this ArmClient client, ResourceIdentifier id)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableMigrateArmClient(client).GetMigrateRunbookExecutionResource(id);
+        }
+
+        /// <summary>
         /// Gets a collection of MigrateWaves in the <see cref="ResourceGroupResource"/>
         /// <item>
         /// <term> Mocking. </term>
@@ -334,6 +370,64 @@ namespace Azure.ResourceManager.Migrate
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
             return GetMockableMigrateResourceGroupResource(resourceGroupResource).GetMigrateTask(projectName, taskName, cancellationToken);
+        }
+
+        /// <summary>
+        /// Gets a collection of MigrateRunbooks in the <see cref="ResourceGroupResource"/>
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableMigrateResourceGroupResource.GetMigrateRunbooks(string)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
+        /// <param name="projectName"> The projectName for the resource. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
+        /// <returns> An object representing collection of MigrateRunbooks and their operations over a MigrateRunbookResource. </returns>
+        public static MigrateRunbookCollection GetMigrateRunbooks(this ResourceGroupResource resourceGroupResource, string projectName)
+        {
+            Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
+
+            return GetMockableMigrateResourceGroupResource(resourceGroupResource).GetMigrateRunbooks(projectName);
+        }
+
+        /// <summary>
+        /// Gets a runbook.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableMigrateResourceGroupResource.GetMigrateRunbookAsync(string, string, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
+        /// <param name="projectName"> The projectName for the resource. </param>
+        /// <param name="runbookName"> Runbook ARM name. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
+        [ForwardsClientCalls]
+        public static async Task<Response<MigrateRunbookResource>> GetMigrateRunbookAsync(this ResourceGroupResource resourceGroupResource, string projectName, string runbookName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
+
+            return await GetMockableMigrateResourceGroupResource(resourceGroupResource).GetMigrateRunbookAsync(projectName, runbookName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Gets a runbook.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableMigrateResourceGroupResource.GetMigrateRunbook(string, string, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
+        /// <param name="projectName"> The projectName for the resource. </param>
+        /// <param name="runbookName"> Runbook ARM name. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
+        [ForwardsClientCalls]
+        public static Response<MigrateRunbookResource> GetMigrateRunbook(this ResourceGroupResource resourceGroupResource, string projectName, string runbookName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
+
+            return GetMockableMigrateResourceGroupResource(resourceGroupResource).GetMigrateRunbook(projectName, runbookName, cancellationToken);
         }
 
         /// <summary>

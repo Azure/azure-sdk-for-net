@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.Migrate.Models
 
         /// <summary> Converts a string to a <see cref="MigrateTaskScope"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator MigrateTaskScope?(string value) => value == null ? null : new MigrateTaskScope(value);
+        public static implicit operator MigrateTaskScope?(string value) => value == null ? (MigrateTaskScope?)null : new MigrateTaskScope(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

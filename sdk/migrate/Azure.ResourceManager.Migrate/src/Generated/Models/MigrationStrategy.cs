@@ -87,7 +87,7 @@ namespace Azure.ResourceManager.Migrate.Models
 
         /// <summary> Converts a string to a <see cref="MigrationStrategy"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator MigrationStrategy?(string value) => value == null ? null : new MigrationStrategy(value);
+        public static implicit operator MigrationStrategy?(string value) => value == null ? (MigrationStrategy?)null : new MigrationStrategy(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

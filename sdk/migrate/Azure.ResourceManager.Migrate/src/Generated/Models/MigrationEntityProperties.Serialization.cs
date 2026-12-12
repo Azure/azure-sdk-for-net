@@ -139,12 +139,12 @@ namespace Azure.ResourceManager.Migrate.Models
                 writer.WritePropertyName("migrationStrategy"u8);
                 writer.WriteStringValue(MigrationStrategy.Value.ToString());
             }
-            if (options.Format != "W" && Optional.IsDefined(ExecutionStage))
+            if (Optional.IsDefined(ExecutionStage))
             {
                 writer.WritePropertyName("executionStage"u8);
                 writer.WriteStringValue(ExecutionStage);
             }
-            if (options.Format != "W" && Optional.IsDefined(ExecutionStatus))
+            if (Optional.IsDefined(ExecutionStatus))
             {
                 writer.WritePropertyName("executionStatus"u8);
                 writer.WriteStringValue(ExecutionStatus);
@@ -173,6 +173,11 @@ namespace Azure.ResourceManager.Migrate.Models
             {
                 writer.WritePropertyName("assessedEntityArmId"u8);
                 writer.WriteStringValue(AssessedEntityArmId);
+            }
+            if (Optional.IsDefined(ToolReportedMigrationStatus))
+            {
+                writer.WritePropertyName("toolReportedMigrationStatus"u8);
+                writer.WriteStringValue(ToolReportedMigrationStatus);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -234,6 +239,7 @@ namespace Azure.ResourceManager.Migrate.Models
             string migrationTool = default;
             string migrationPath = default;
             ResourceIdentifier assessedEntityArmId = default;
+            string toolReportedMigrationStatus = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -379,6 +385,11 @@ namespace Azure.ResourceManager.Migrate.Models
                     assessedEntityArmId = new ResourceIdentifier(prop.Value.GetString());
                     continue;
                 }
+                if (prop.NameEquals("toolReportedMigrationStatus"u8))
+                {
+                    toolReportedMigrationStatus = prop.Value.GetString();
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
@@ -403,6 +414,7 @@ namespace Azure.ResourceManager.Migrate.Models
                 migrationTool,
                 migrationPath,
                 assessedEntityArmId,
+                toolReportedMigrationStatus,
                 additionalBinaryDataProperties);
         }
     }

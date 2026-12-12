@@ -46,7 +46,7 @@ namespace Azure.ResourceManager.Migrate.Models
 
         /// <summary> Converts a string to a <see cref="MigrationSpecificPropertiesInstanceType"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator MigrationSpecificPropertiesInstanceType?(string value) => value == null ? null : new MigrationSpecificPropertiesInstanceType(value);
+        public static implicit operator MigrationSpecificPropertiesInstanceType?(string value) => value == null ? (MigrationSpecificPropertiesInstanceType?)null : new MigrationSpecificPropertiesInstanceType(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

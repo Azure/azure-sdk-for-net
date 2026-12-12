@@ -71,6 +71,33 @@ namespace Azure.ResourceManager.Migrate
             return message;
         }
 
+        internal HttpMessage CreateUpdateRequest(Guid subscriptionId, string resourceGroupName, string projectName, string migrationEntityName, RequestContent content, RequestContext context)
+        {
+            RawRequestUriBuilder uri = new RawRequestUriBuilder();
+            uri.Reset(_endpoint);
+            uri.AppendPath("/subscriptions/", false);
+            uri.AppendPath(subscriptionId.ToString(), true);
+            uri.AppendPath("/resourceGroups/", false);
+            uri.AppendPath(resourceGroupName, true);
+            uri.AppendPath("/providers/Microsoft.Migrate/migrateProjects/", false);
+            uri.AppendPath(projectName, true);
+            uri.AppendPath("/migrationEntities/", false);
+            uri.AppendPath(migrationEntityName, true);
+            if (_apiVersion != null)
+            {
+                uri.AppendQuery("api-version", _apiVersion, true);
+            }
+            HttpMessage message = Pipeline.CreateMessage();
+            Request request = message.Request;
+            request.Uri = uri;
+            request.Method = RequestMethod.Patch;
+            _userAgent.Apply(message);
+            request.Headers.SetValue("Content-Type", "application/json");
+            request.Headers.SetValue("Accept", "application/json");
+            request.Content = content;
+            return message;
+        }
+
         internal HttpMessage CreateGetRequest(Guid subscriptionId, string resourceGroupName, string projectName, string migrationEntityName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();

@@ -50,9 +50,10 @@ namespace Azure.ResourceManager.Migrate.Models
         /// <param name="migrationSpecificProperties"> Migration specific properties for the entity. </param>
         /// <param name="migrationTool"> Migration Tool of the Migration Entity. </param>
         /// <param name="migrationPath"> Migration path. </param>
-        /// <param name="assessedEntityArmId"> Assessed Entity ARM Id. </param>
+        /// <param name="assessedEntityArmId"> Assessed Entity Azure resource Id. </param>
+        /// <param name="toolReportedMigrationStatus"> Migration status reported by the migration tool. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MigrationEntityProperties(MigrateProvisioningState? provisioningState, ResourceIdentifier partnerResourceArmId, ResourceIdentifier targetAzureResourceArmId, ResourceIdentifier associatedInventoryResourceId, string inventoryDisplayName, ResourceIdentifier associatedAssessmentId, ResourceIdentifier associatedWaveId, IList<ResourceIdentifier> associatedMigrationEntityGroupIds, DateTimeOffset? executionStartsOn, string target, MigrationStrategy? migrationStrategy, string executionStage, string executionStatus, string executionReadiness, MigrationSpecificProperties migrationSpecificProperties, string migrationTool, string migrationPath, ResourceIdentifier assessedEntityArmId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal MigrationEntityProperties(MigrateProvisioningState? provisioningState, ResourceIdentifier partnerResourceArmId, ResourceIdentifier targetAzureResourceArmId, ResourceIdentifier associatedInventoryResourceId, string inventoryDisplayName, ResourceIdentifier associatedAssessmentId, ResourceIdentifier associatedWaveId, IList<ResourceIdentifier> associatedMigrationEntityGroupIds, DateTimeOffset? executionStartsOn, string target, MigrationStrategy? migrationStrategy, string executionStage, string executionStatus, string executionReadiness, MigrationSpecificProperties migrationSpecificProperties, string migrationTool, string migrationPath, ResourceIdentifier assessedEntityArmId, string toolReportedMigrationStatus, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             PartnerResourceArmId = partnerResourceArmId;
@@ -72,6 +73,7 @@ namespace Azure.ResourceManager.Migrate.Models
             MigrationTool = migrationTool;
             MigrationPath = migrationPath;
             AssessedEntityArmId = assessedEntityArmId;
+            ToolReportedMigrationStatus = toolReportedMigrationStatus;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -109,10 +111,10 @@ namespace Azure.ResourceManager.Migrate.Models
         public MigrationStrategy? MigrationStrategy { get; }
 
         /// <summary> Execution Stage of Migration Entity. </summary>
-        public string ExecutionStage { get; }
+        public string ExecutionStage { get; set; }
 
         /// <summary> Execution Status of Migration Entity. </summary>
-        public string ExecutionStatus { get; }
+        public string ExecutionStatus { get; set; }
 
         /// <summary> Execution Readiness of Migration Entity. </summary>
         public string ExecutionReadiness { get; }
@@ -126,7 +128,10 @@ namespace Azure.ResourceManager.Migrate.Models
         /// <summary> Migration path. </summary>
         public string MigrationPath { get; set; }
 
-        /// <summary> Assessed Entity ARM Id. </summary>
+        /// <summary> Assessed Entity Azure resource Id. </summary>
         public ResourceIdentifier AssessedEntityArmId { get; set; }
+
+        /// <summary> Migration status reported by the migration tool. </summary>
+        public string ToolReportedMigrationStatus { get; set; }
     }
 }

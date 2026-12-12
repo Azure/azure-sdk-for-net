@@ -31,7 +31,6 @@ namespace Azure.ResourceManager.Migrate.Mocking
         /// <returns> Returns a <see cref="MigrateWaveResource"/> object. </returns>
         public virtual MigrateWaveResource GetMigrateWaveResource(ResourceIdentifier id)
         {
-            MigrateWaveResource.ValidateResourceId(id);
             return new MigrateWaveResource(Client, id);
         }
 
@@ -40,7 +39,6 @@ namespace Azure.ResourceManager.Migrate.Mocking
         /// <returns> Returns a <see cref="MigrationEntityResource"/> object. </returns>
         public virtual MigrationEntityResource GetMigrationEntityResource(ResourceIdentifier id)
         {
-            MigrationEntityResource.ValidateResourceId(id);
             return new MigrationEntityResource(Client, id);
         }
 
@@ -49,7 +47,6 @@ namespace Azure.ResourceManager.Migrate.Mocking
         /// <returns> Returns a <see cref="MigrationEntityGroupResource"/> object. </returns>
         public virtual MigrationEntityGroupResource GetMigrationEntityGroupResource(ResourceIdentifier id)
         {
-            MigrationEntityGroupResource.ValidateResourceId(id);
             return new MigrationEntityGroupResource(Client, id);
         }
 
@@ -58,8 +55,23 @@ namespace Azure.ResourceManager.Migrate.Mocking
         /// <returns> Returns a <see cref="MigrateTaskResource"/> object. </returns>
         public virtual MigrateTaskResource GetMigrateTaskResource(ResourceIdentifier id)
         {
-            MigrateTaskResource.ValidateResourceId(id);
             return new MigrateTaskResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="MigrateRunbookResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="MigrateRunbookResource"/> object. </returns>
+        public virtual MigrateRunbookResource GetMigrateRunbookResource(ResourceIdentifier id)
+        {
+            return new MigrateRunbookResource(Client, id);
+        }
+
+        /// <summary> Gets an object representing a <see cref="MigrateRunbookExecutionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="MigrateRunbookExecutionResource"/> object. </returns>
+        public virtual MigrateRunbookExecutionResource GetMigrateRunbookExecutionResource(ResourceIdentifier id)
+        {
+            return new MigrateRunbookExecutionResource(Client, id);
         }
     }
 }
