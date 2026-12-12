@@ -17,7 +17,7 @@ namespace Azure.ResourceManager.IotFirmwareDefense.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="CveLink"/>. </summary>
-        public CveLink()
+        internal CveLink()
         {
         }
 
@@ -33,9 +33,9 @@ namespace Azure.ResourceManager.IotFirmwareDefense.Models
         }
 
         /// <summary> The destination of the reference link. </summary>
-        public Uri Href { get; set; }
+        public Uri Href { get; }
 
         /// <summary> The label of the reference link. </summary>
-        public string Label { get; set; }
+        public string Label { get; }
     }
 }

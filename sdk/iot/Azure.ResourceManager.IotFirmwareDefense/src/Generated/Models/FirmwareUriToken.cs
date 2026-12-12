@@ -17,7 +17,7 @@ namespace Azure.ResourceManager.IotFirmwareDefense.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="FirmwareUriToken"/>. </summary>
-        public FirmwareUriToken()
+        internal FirmwareUriToken()
         {
         }
 

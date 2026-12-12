@@ -1,4 +1,4 @@
 directory: specification/fist/resource-manager/Microsoft.IoTFirmwareDefense/IoTFirmwareDefense
-commit: 498643cdb2e445ced8d8ab4791fb710cac26f500
+commit: 6f5d4ee7520b2f8f295ac5302d69c5961072c779
 repo: Azure/azure-rest-api-specs
 emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json

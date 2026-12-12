@@ -648,9 +648,9 @@ namespace Azure.ResourceManager.IotFirmwareDefense.Models
     }
     public partial class CveLink : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.IotFirmwareDefense.Models.CveLink>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.IotFirmwareDefense.Models.CveLink>
     {
-        public CveLink() { }
-        public System.Uri Href { get { throw null; } set { } }
-        public string Label { get { throw null; } set { } }
+        internal CveLink() { }
+        public System.Uri Href { get { throw null; } }
+        public string Label { get { throw null; } }
         protected virtual Azure.ResourceManager.IotFirmwareDefense.Models.CveLink JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
         protected virtual Azure.ResourceManager.IotFirmwareDefense.Models.CveLink PersistableModelCreateCore(System.BinaryData data, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
@@ -986,7 +986,7 @@ namespace Azure.ResourceManager.IotFirmwareDefense.Models
     }
     public partial class FirmwareUriToken : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.IotFirmwareDefense.Models.FirmwareUriToken>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.IotFirmwareDefense.Models.FirmwareUriToken>
     {
-        public FirmwareUriToken() { }
+        internal FirmwareUriToken() { }
         public System.Uri Uri { get { throw null; } }
         protected virtual Azure.ResourceManager.IotFirmwareDefense.Models.FirmwareUriToken JsonModelCreateCore(ref System.Text.Json.Utf8JsonReader reader, System.ClientModel.Primitives.ModelReaderWriterOptions options) { throw null; }
         protected virtual void JsonModelWriteCore(System.Text.Json.Utf8JsonWriter writer, System.ClientModel.Primitives.ModelReaderWriterOptions options) { }
@@ -1200,7 +1200,6 @@ namespace Azure.ResourceManager.IotFirmwareDefense.Models
     }
     public partial class UsageMetricProperties : System.ClientModel.Primitives.IJsonModel<Azure.ResourceManager.IotFirmwareDefense.Models.UsageMetricProperties>, System.ClientModel.Primitives.IPersistableModel<Azure.ResourceManager.IotFirmwareDefense.Models.UsageMetricProperties>
     {
-        public UsageMetricProperties() { }
         public UsageMetricProperties(long monthlyFirmwareUploadCount, long totalFirmwareCount) { }
         public long MonthlyFirmwareUploadCount { get { throw null; } }
         public Azure.ResourceManager.IotFirmwareDefense.Models.FirmwareProvisioningState? ProvisioningState { get { throw null; } }

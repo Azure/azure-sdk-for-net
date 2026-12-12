@@ -17,11 +17,6 @@ namespace Azure.ResourceManager.IotFirmwareDefense.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="UsageMetricProperties"/>. </summary>
-        public UsageMetricProperties()
-        {
-        }
-
-        /// <summary> Initializes a new instance of <see cref="UsageMetricProperties"/>. </summary>
         /// <param name="monthlyFirmwareUploadCount"> The number of firmware analysis jobs that have been submitted in the current month. </param>
         /// <param name="totalFirmwareCount"> The total number of firmwares that are in the workspace. </param>
         /// <param name="provisioningState"> The status of the last operation. </param>

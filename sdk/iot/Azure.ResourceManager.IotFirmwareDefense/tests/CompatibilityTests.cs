@@ -145,5 +145,32 @@ namespace Azure.ResourceManager.IotFirmwareDefense.Tests
             Assert.AreEqual(2, metrics.MonthlyFirmwareUploadCount);
             Assert.AreEqual(5, metrics.TotalFirmwareCount);
         }
+
+        [Test]
+        public void OutputOnlyModelsRemainReadOnlyWithoutPublicParameterlessConstructors()
+        {
+            Assert.IsNull(typeof(FirmwareUriToken).GetConstructor(Type.EmptyTypes));
+            Assert.IsNull(typeof(CveLink).GetConstructor(Type.EmptyTypes));
+            Assert.IsNull(typeof(UsageMetricProperties).GetConstructor(Type.EmptyTypes));
+            Assert.IsFalse(typeof(CveLink).GetProperty(nameof(CveLink.Href)).CanWrite);
+            Assert.IsFalse(typeof(CveLink).GetProperty(nameof(CveLink.Label)).CanWrite);
+
+            var uriToken = ArmIotFirmwareDefenseModelFactory.FirmwareUriToken(new Uri("https://example.com/firmware"));
+            BinaryData uriTokenData = ModelReaderWriter.Write(uriToken, ModelReaderWriterOptions.Json, AzureResourceManagerIotFirmwareDefenseContext.Default);
+            FirmwareUriToken roundTripToken = ModelReaderWriter.Read<FirmwareUriToken>(uriTokenData, ModelReaderWriterOptions.Json, AzureResourceManagerIotFirmwareDefenseContext.Default);
+            Assert.AreEqual(uriToken.Uri, roundTripToken.Uri);
+
+            var cveLink = ArmIotFirmwareDefenseModelFactory.CveLink(new Uri("https://example.com/cve"), "CVE-2026-0001");
+            BinaryData cveLinkData = ModelReaderWriter.Write(cveLink, ModelReaderWriterOptions.Json, AzureResourceManagerIotFirmwareDefenseContext.Default);
+            CveLink roundTripLink = ModelReaderWriter.Read<CveLink>(cveLinkData, ModelReaderWriterOptions.Json, AzureResourceManagerIotFirmwareDefenseContext.Default);
+            Assert.AreEqual(cveLink.Href, roundTripLink.Href);
+            Assert.AreEqual(cveLink.Label, roundTripLink.Label);
+
+            var metrics = new UsageMetricProperties(2, 5);
+            BinaryData metricsData = ModelReaderWriter.Write(metrics, ModelReaderWriterOptions.Json, AzureResourceManagerIotFirmwareDefenseContext.Default);
+            UsageMetricProperties roundTripMetrics = ModelReaderWriter.Read<UsageMetricProperties>(metricsData, ModelReaderWriterOptions.Json, AzureResourceManagerIotFirmwareDefenseContext.Default);
+            Assert.AreEqual(2, roundTripMetrics.MonthlyFirmwareUploadCount);
+            Assert.AreEqual(5, roundTripMetrics.TotalFirmwareCount);
+        }
     }
 }
