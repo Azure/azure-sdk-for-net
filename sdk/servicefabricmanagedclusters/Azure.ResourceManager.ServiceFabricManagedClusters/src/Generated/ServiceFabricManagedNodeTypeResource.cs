@@ -15,6 +15,7 @@ using Azure.Core;
 using Azure.Core.Pipeline;
 using Azure.ResourceManager;
 using Azure.ResourceManager.Resources;
+using Azure.ResourceManager.Resources.Models;
 using Azure.ResourceManager.ServiceFabricManagedClusters.Models;
 
 namespace Azure.ResourceManager.ServiceFabricManagedClusters
@@ -749,20 +750,20 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="FaultSimulation"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<FaultSimulation> GetFaultSimulationAsync(CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<FaultSimulation> ListFaultSimulationAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new NodeTypesGetFaultSimulationAsyncCollectionResultOfT(
+            return new NodeTypes.ListFaultSimulationAsyncCollectionResultOfT(
                 _nodeTypesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
                 Id.Parent.Name,
                 Id.Name,
                 context,
-                "ServiceFabricManagedNodeTypeResource.GetFaultSimulation");
+                "ServiceFabricManagedNodeTypeResource.ListFaultSimulation");
         }
 
         /// <summary>
@@ -788,20 +789,20 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="FaultSimulation"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<FaultSimulation> GetFaultSimulation(CancellationToken cancellationToken = default)
+        public virtual Pageable<FaultSimulation> ListFaultSimulation(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new NodeTypesGetFaultSimulationCollectionResultOfT(
+            return new NodeTypes.ListFaultSimulationCollectionResultOfT(
                 _nodeTypesRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
                 Id.Parent.Name,
                 Id.Name,
                 context,
-                "ServiceFabricManagedNodeTypeResource.GetFaultSimulation");
+                "ServiceFabricManagedNodeTypeResource.ListFaultSimulation");
         }
 
         /// <summary>
@@ -1493,7 +1494,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             {
                 CancellationToken = cancellationToken
             };
-            return new NodeTypeSkusGetAvailableSkusAsyncCollectionResultOfT(
+            return new NodeTypeSkus.GetAvailableSkusAsyncCollectionResultOfT(
                 _nodeTypeSkusRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1532,7 +1533,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             {
                 CancellationToken = cancellationToken
             };
-            return new NodeTypeSkusGetAvailableSkusCollectionResultOfT(
+            return new NodeTypeSkus.GetAvailableSkusCollectionResultOfT(
                 _nodeTypeSkusRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -1652,10 +1653,9 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             {
                 if (await CanUseTagResourceAsync(cancellationToken).ConfigureAwait(false))
                 {
-                    await GetTagResource().DeleteAsync(WaitUntil.Completed, cancellationToken).ConfigureAwait(false);
-                    Response<TagResource> originalTags = await GetTagResource().GetAsync(cancellationToken).ConfigureAwait(false);
-                    originalTags.Value.Data.TagValues.ReplaceWith(tags);
-                    await GetTagResource().CreateOrUpdateAsync(WaitUntil.Completed, originalTags.Value.Data, cancellationToken).ConfigureAwait(false);
+                    TagResourceData tagData = new TagResourceData(new Tag());
+                    tagData.TagValues.ReplaceWith(tags);
+                    await GetTagResource().CreateOrUpdateAsync(WaitUntil.Completed, tagData, cancellationToken).ConfigureAwait(false);
                     RequestContext context = new RequestContext
                     {
                         CancellationToken = cancellationToken
@@ -1695,10 +1695,9 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             {
                 if (CanUseTagResource(cancellationToken))
                 {
-                    GetTagResource().Delete(WaitUntil.Completed, cancellationToken);
-                    Response<TagResource> originalTags = GetTagResource().Get(cancellationToken);
-                    originalTags.Value.Data.TagValues.ReplaceWith(tags);
-                    GetTagResource().CreateOrUpdate(WaitUntil.Completed, originalTags.Value.Data, cancellationToken);
+                    TagResourceData tagData = new TagResourceData(new Tag());
+                    tagData.TagValues.ReplaceWith(tags);
+                    GetTagResource().CreateOrUpdate(WaitUntil.Completed, tagData, cancellationToken);
                     RequestContext context = new RequestContext
                     {
                         CancellationToken = cancellationToken

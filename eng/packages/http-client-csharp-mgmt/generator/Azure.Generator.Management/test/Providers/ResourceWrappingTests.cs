@@ -6,6 +6,7 @@ using Azure.Generator.Management.Providers;
 using Azure.Generator.Management.Tests.Common;
 using Azure.Generator.Management.Tests.TestHelpers;
 using Azure.ResourceManager;
+using Microsoft.TypeSpec.Generator.ClientModel.Providers;
 using Microsoft.TypeSpec.Generator.Input;
 using Microsoft.TypeSpec.Generator.Primitives;
 using Microsoft.TypeSpec.Generator.Providers;
@@ -125,6 +126,48 @@ namespace Azure.Generator.Management.Tests.Providers
                 $"Array response action should be wrapped as Pageable<>, but was {returnType}");
             Assert.That(returnType.Arguments[0].Name, Is.EqualTo("ConfigurationResource"),
                 "Original array item type should still wrap to the resource when the resource data type is overridden");
+        }
+
+        [Test]
+        public void ArrayResponseAsPagesForwardsEnumerationToken([Values(false, true)] bool isAsync)
+        {
+            SetupScenario(ResourceOperationKind.Action, isPaging: false, sharedDataType: false, out var plugin, isArrayResponse: true);
+            Assert.That(plugin.Object.OutputLibrary.TypeProviders.OfType<ArrayResponseCollectionResultDefinition>(), Is.Empty);
+            var collectionsProvider = plugin.Object.OutputLibrary.TypeProviders.OfType<ClientCollectionsProvider>().Single();
+            var provider = collectionsProvider.NestedTypes
+                .OfType<ArrayResponseCollectionResultDefinition>()
+                .Single(p => p.Name.Contains("Async") == isAsync);
+            Assert.That(provider.DeclaringTypeProvider, Is.SameAs(collectionsProvider.Client));
+            Assert.That(provider.RelativeFilePath, Is.EqualTo(collectionsProvider.RelativeFilePath));
+            var method = provider.Methods.Single(m => m.Signature.Name == "AsPages");
+            Assert.That(method.Signature.Parameters.Count, Is.EqualTo(2));
+            Assert.That(method.Signature.Modifiers, Is.EqualTo(MethodSignatureModifiers.Public | MethodSignatureModifiers.Override));
+            if (isAsync)
+            {
+                Assert.That(method.BodyStatements!.ToDisplayString(),
+                    Does.Contain("AsPagesAsync(continuationToken, pageSizeHint, (_context?.CancellationToken ?? default))"));
+                var iterator = provider.Methods.Single(m => m.Signature.Name == "AsPagesAsync");
+                Assert.That(iterator.Signature.Parameters.Last().Attributes.Single().ToDisplayString(),
+                    Does.Contain("EnumeratorCancellation"));
+                Assert.That(iterator.BodyStatements!.ToDisplayString(),
+                    Does.Contain("GetNextResponseAsync(pageSizeHint, null, cancellationToken)"));
+                var next = provider.Methods.Single(m => m.Signature.Name == "GetNextResponseAsync");
+                var body = next.BodyStatements!.ToDisplayString();
+                Assert.That(body, Does.Contain("SendAsync(message, cancellationToken)"));
+                Assert.That(body, Does.Contain("global::Azure.ErrorOptions errorOptions = (_context?.ErrorOptions ?? global::Azure.ErrorOptions.Default)"));
+                Assert.That(body, Does.Not.Contain("_context.Parse()"));
+                Assert.That(body, Does.Not.Contain(".Item2"));
+                Assert.That(body, Does.Not.Contain("SendAsync(message, userCancellationToken)"));
+                Assert.That(body, Does.Contain("ErrorOptions.NoThrow"));
+                Assert.That(body, Does.Contain("CreateGetConfigurationsRequest"));
+                Assert.That(body, Does.Not.Contain("_context.CancellationToken ="));
+            }
+            else
+            {
+                Assert.That(provider.Methods.Any(m => m.Signature.Name == "AsPagesAsync"), Is.False);
+                var next = provider.Methods.Single(m => m.Signature.Name == "GetNextResponse");
+                Assert.That(next.BodyStatements!.ToDisplayString(), Does.Contain("ProcessMessage(message, _context)"));
+            }
         }
 
         // ===== Non-paging Action (returns single item): Single resource -> wraps =====

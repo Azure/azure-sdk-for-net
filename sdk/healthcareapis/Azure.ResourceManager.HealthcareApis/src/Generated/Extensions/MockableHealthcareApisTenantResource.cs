@@ -63,7 +63,7 @@ namespace Azure.ResourceManager.HealthcareApis.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new OperationsGetAllAsyncCollectionResultOfT(OperationsRestClient, context, "MockableHealthcareApisTenantResource.GetAll");
+            return new Operations.GetAllAsyncCollectionResultOfT(OperationsRestClient, context, "MockableHealthcareApisTenantResource.GetAll");
         }
 
         /// <summary>
@@ -91,7 +91,7 @@ namespace Azure.ResourceManager.HealthcareApis.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new OperationsGetAllCollectionResultOfT(OperationsRestClient, context, "MockableHealthcareApisTenantResource.GetAll");
+            return new Operations.GetAllCollectionResultOfT(OperationsRestClient, context, "MockableHealthcareApisTenantResource.GetAll");
         }
     }
 }

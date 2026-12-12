@@ -275,7 +275,7 @@ namespace Azure.ResourceManager.SecurityCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<GovernanceRuleData, GovernanceRuleResource>(new GovernanceRulesGetAllAsyncCollectionResultOfT(_governanceRulesRestClient, Id.ToString(), context, "GovernanceRuleCollection.GetAll"), data => new GovernanceRuleResource(Client, data));
+            return new AsyncPageableWrapper<GovernanceRuleData, GovernanceRuleResource>(new GovernanceRules.GetAllAsyncCollectionResultOfT(_governanceRulesRestClient, Id.ToString(), context, "GovernanceRuleCollection.GetAll"), data => new GovernanceRuleResource(Client, data));
         }
 
         /// <summary>
@@ -303,7 +303,7 @@ namespace Azure.ResourceManager.SecurityCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<GovernanceRuleData, GovernanceRuleResource>(new GovernanceRulesGetAllCollectionResultOfT(_governanceRulesRestClient, Id.ToString(), context, "GovernanceRuleCollection.GetAll"), data => new GovernanceRuleResource(Client, data));
+            return new PageableWrapper<GovernanceRuleData, GovernanceRuleResource>(new GovernanceRules.GetAllCollectionResultOfT(_governanceRulesRestClient, Id.ToString(), context, "GovernanceRuleCollection.GetAll"), data => new GovernanceRuleResource(Client, data));
         }
 
         /// <summary>

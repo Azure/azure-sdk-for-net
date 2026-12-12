@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<TriggeredJobHistoryData, WebSiteTriggeredWebJobHistoryResource>(new TriggeredJobHistoryOperationGroupGetTriggeredWebJobHistoryAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<TriggeredJobHistoryData, WebSiteTriggeredWebJobHistoryResource>(new TriggeredJobHistoryOperationGroup.ListTriggeredWebJobHistoryAsyncCollectionResultOfT(
                 _triggeredJobHistoryOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -212,7 +212,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<TriggeredJobHistoryData, WebSiteTriggeredWebJobHistoryResource>(new TriggeredJobHistoryOperationGroupGetTriggeredWebJobHistoryCollectionResultOfT(
+            return new PageableWrapper<TriggeredJobHistoryData, WebSiteTriggeredWebJobHistoryResource>(new TriggeredJobHistoryOperationGroup.ListTriggeredWebJobHistoryCollectionResultOfT(
                 _triggeredJobHistoryOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

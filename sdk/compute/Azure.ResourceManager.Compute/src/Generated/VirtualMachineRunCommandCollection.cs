@@ -296,7 +296,7 @@ namespace Azure.ResourceManager.Compute
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<VirtualMachineRunCommandData, VirtualMachineRunCommandResource>(new VirtualMachineRunCommandsGetByVirtualMachineAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<VirtualMachineRunCommandData, VirtualMachineRunCommandResource>(new VirtualMachineRunCommands.ListByVirtualMachineAsyncCollectionResultOfT(
                 _virtualMachineRunCommandsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -332,7 +332,7 @@ namespace Azure.ResourceManager.Compute
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<VirtualMachineRunCommandData, VirtualMachineRunCommandResource>(new VirtualMachineRunCommandsGetByVirtualMachineCollectionResultOfT(
+            return new PageableWrapper<VirtualMachineRunCommandData, VirtualMachineRunCommandResource>(new VirtualMachineRunCommands.ListByVirtualMachineCollectionResultOfT(
                 _virtualMachineRunCommandsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

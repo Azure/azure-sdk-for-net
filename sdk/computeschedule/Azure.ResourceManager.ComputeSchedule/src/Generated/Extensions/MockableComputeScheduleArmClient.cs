@@ -49,7 +49,6 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
         /// <returns> Returns a <see cref="ScheduledActionResource"/> object. </returns>
         public virtual ScheduledActionResource GetScheduledActionResource(ResourceIdentifier id)
         {
-            ScheduledActionResource.ValidateResourceId(id);
             return new ScheduledActionResource(Client, id);
         }
 
@@ -58,7 +57,6 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
         /// <returns> Returns a <see cref="ScheduledActionOccurrenceResource"/> object. </returns>
         public virtual ScheduledActionOccurrenceResource GetScheduledActionOccurrenceResource(ResourceIdentifier id)
         {
-            ScheduledActionOccurrenceResource.ValidateResourceId(id);
             return new ScheduledActionOccurrenceResource(Client, id);
         }
 
@@ -91,7 +89,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ScheduledActionExtensionGetAssociatedScheduledActionsAsyncCollectionResultOfT(ScheduledActionExtensionRestClient, scope.ToString(), context, "MockableComputeScheduleArmClient.GetAssociatedScheduledActions");
+            return new ScheduledActionExtension.GetAssociatedScheduledActionsAsyncCollectionResultOfT(ScheduledActionExtensionRestClient, scope.ToString(), context, "MockableComputeScheduleArmClient.GetAssociatedScheduledActions");
         }
 
         /// <summary>
@@ -123,7 +121,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ScheduledActionExtensionGetAssociatedScheduledActionsCollectionResultOfT(ScheduledActionExtensionRestClient, scope.ToString(), context, "MockableComputeScheduleArmClient.GetAssociatedScheduledActions");
+            return new ScheduledActionExtension.GetAssociatedScheduledActionsCollectionResultOfT(ScheduledActionExtensionRestClient, scope.ToString(), context, "MockableComputeScheduleArmClient.GetAssociatedScheduledActions");
         }
 
         /// <summary>
@@ -155,7 +153,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new OccurrenceExtensionGetAssociatedOccurrencesAsyncCollectionResultOfT(OccurrenceExtensionRestClient, scope.ToString(), context, "MockableComputeScheduleArmClient.GetAssociatedOccurrences");
+            return new OccurrenceExtension.GetAssociatedOccurrencesAsyncCollectionResultOfT(OccurrenceExtensionRestClient, scope.ToString(), context, "MockableComputeScheduleArmClient.GetAssociatedOccurrences");
         }
 
         /// <summary>
@@ -187,7 +185,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new OccurrenceExtensionGetAssociatedOccurrencesCollectionResultOfT(OccurrenceExtensionRestClient, scope.ToString(), context, "MockableComputeScheduleArmClient.GetAssociatedOccurrences");
+            return new OccurrenceExtension.GetAssociatedOccurrencesCollectionResultOfT(OccurrenceExtensionRestClient, scope.ToString(), context, "MockableComputeScheduleArmClient.GetAssociatedOccurrences");
         }
     }
 }

@@ -14,6 +14,7 @@ using Azure;
 using Azure.Core;
 using Azure.ResourceManager.Compute.BulkActions.Models;
 using Azure.ResourceManager.Models;
+using Azure.ResourceManager.Resources.Models;
 
 namespace Azure.ResourceManager.Compute.BulkActions
 {
@@ -116,21 +117,15 @@ namespace Azure.ResourceManager.Compute.BulkActions
                 }
                 writer.WriteEndArray();
             }
-            if (Optional.IsCollectionDefined(Tags))
+            if (Optional.IsDefined(ExtendedLocation))
             {
-                writer.WritePropertyName("tags"u8);
-                writer.WriteStartObject();
-                foreach (var item in Tags)
-                {
-                    writer.WritePropertyName(item.Key);
-                    if (item.Value == null)
-                    {
-                        writer.WriteNullValue();
-                        continue;
-                    }
-                    writer.WriteStringValue(item.Value);
-                }
-                writer.WriteEndObject();
+                writer.WritePropertyName("extendedLocation"u8);
+                ((IJsonModel<ExtendedLocation>)ExtendedLocation).Write(writer, options);
+            }
+            if (Optional.IsDefined(Placement))
+            {
+                writer.WritePropertyName("placement"u8);
+                writer.WriteObjectValue(Placement, options);
             }
             if (Optional.IsDefined(Identity))
             {
@@ -191,7 +186,8 @@ namespace Azure.ResourceManager.Compute.BulkActions
             BulkCreateProperties properties = default;
             AzureLocation location = default;
             IList<string> zones = default;
-            IDictionary<string, string> tags = default;
+            ExtendedLocation extendedLocation = default;
+            BulkActionsVirtualMachinePlacement placement = default;
             ManagedServiceIdentity identity = default;
             ArmPlan plan = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -259,25 +255,22 @@ namespace Azure.ResourceManager.Compute.BulkActions
                     zones = array;
                     continue;
                 }
-                if (prop.NameEquals("tags"u8))
+                if (prop.NameEquals("extendedLocation"u8))
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
                     {
                         continue;
                     }
-                    Dictionary<string, string> dictionary = new Dictionary<string, string>();
-                    foreach (var prop0 in prop.Value.EnumerateObject())
+                    extendedLocation = ModelReaderWriter.Read<ExtendedLocation>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManagerComputeBulkActionsContext.Default);
+                    continue;
+                }
+                if (prop.NameEquals("placement"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
                     {
-                        if (prop0.Value.ValueKind == JsonValueKind.Null)
-                        {
-                            dictionary.Add(prop0.Name, null);
-                        }
-                        else
-                        {
-                            dictionary.Add(prop0.Name, prop0.Value.GetString());
-                        }
+                        continue;
                     }
-                    tags = dictionary;
+                    placement = BulkActionsVirtualMachinePlacement.DeserializeBulkActionsVirtualMachinePlacement(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("identity"u8))
@@ -300,7 +293,7 @@ namespace Azure.ResourceManager.Compute.BulkActions
                 }
                 if (options.Format != "W")
                 {
-                    additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
+                    additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
             return new LocationBasedBulkCreateData(
@@ -311,7 +304,8 @@ namespace Azure.ResourceManager.Compute.BulkActions
                 properties,
                 location,
                 zones ?? new ChangeTrackingList<string>(),
-                tags ?? new ChangeTrackingDictionary<string, string>(),
+                extendedLocation,
+                placement,
                 identity,
                 plan,
                 additionalBinaryDataProperties);

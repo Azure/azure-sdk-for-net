@@ -319,7 +319,7 @@ namespace Azure.ResourceManager.AppContainers
             {
                 CancellationToken = cancellationToken
             };
-            return new ContainerAppManagedEnvironmentDaprComponentsGetSecretsAsyncCollectionResultOfT(
+            return new ContainerAppManagedEnvironmentDaprComponents.GetSecretsAsyncCollectionResultOfT(
                 _containerAppManagedEnvironmentDaprComponentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -358,7 +358,7 @@ namespace Azure.ResourceManager.AppContainers
             {
                 CancellationToken = cancellationToken
             };
-            return new ContainerAppManagedEnvironmentDaprComponentsGetSecretsCollectionResultOfT(
+            return new ContainerAppManagedEnvironmentDaprComponents.GetSecretsCollectionResultOfT(
                 _containerAppManagedEnvironmentDaprComponentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

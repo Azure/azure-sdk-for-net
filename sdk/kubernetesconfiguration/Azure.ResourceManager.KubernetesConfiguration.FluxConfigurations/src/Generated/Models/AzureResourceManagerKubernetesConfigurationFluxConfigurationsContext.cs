@@ -26,7 +26,6 @@ namespace Azure.ResourceManager.KubernetesConfiguration.FluxConfigurations
     [ModelReaderWriterBuildable(typeof(FluxConfigurationResource))]
     [ModelReaderWriterBuildable(typeof(FluxConfigurationsKustomization))]
     [ModelReaderWriterBuildable(typeof(FluxConfigurationsKustomizationPatch))]
-    [ModelReaderWriterBuildable(typeof(FluxConfigurationsList))]
     [ModelReaderWriterBuildable(typeof(FluxGitRepository))]
     [ModelReaderWriterBuildable(typeof(FluxGitRepositoryPatch))]
     [ModelReaderWriterBuildable(typeof(FluxLayerSelector))]

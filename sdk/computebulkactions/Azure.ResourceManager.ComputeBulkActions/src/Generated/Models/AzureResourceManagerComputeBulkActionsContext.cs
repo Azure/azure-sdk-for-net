@@ -109,7 +109,6 @@ namespace Azure.ResourceManager.ComputeBulkActions
     [ModelReaderWriterBuildable(typeof(ComputeBulkActionsZonePreference))]
     [ModelReaderWriterBuildable(typeof(DiagnosticsProfile))]
     [ModelReaderWriterBuildable(typeof(EncryptionIdentity))]
-    [ModelReaderWriterBuildable(typeof(LaunchBulkInstancesOperationListResult))]
     [ModelReaderWriterBuildable(typeof(ManagedServiceIdentity))]
     [ModelReaderWriterBuildable(typeof(OperationStatusResult))]
     [ModelReaderWriterBuildable(typeof(Models.Resources))]
@@ -121,7 +120,6 @@ namespace Azure.ResourceManager.ComputeBulkActions
     [ModelReaderWriterBuildable(typeof(UserInitiatedReboot))]
     [ModelReaderWriterBuildable(typeof(UserInitiatedRedeploy))]
     [ModelReaderWriterBuildable(typeof(VirtualHardDisk))]
-    [ModelReaderWriterBuildable(typeof(VirtualMachineListResult))]
     [ModelReaderWriterBuildable(typeof(VirtualMachineNetworkInterfaceDnsSettingsConfiguration))]
     [ModelReaderWriterBuildable(typeof(WinRMConfiguration))]
     public partial class AzureResourceManagerComputeBulkActionsContext : ModelReaderWriterContext

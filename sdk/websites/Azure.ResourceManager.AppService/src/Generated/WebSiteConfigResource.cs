@@ -432,7 +432,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new SiteConfigResourcesGetConfigurationSnapshotInfoAsyncCollectionResultOfT(
+            return new SiteConfigResources.GetConfigurationSnapshotInfoAsyncCollectionResultOfT(
                 _siteConfigResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -470,7 +470,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new SiteConfigResourcesGetConfigurationSnapshotInfoCollectionResultOfT(
+            return new SiteConfigResources.GetConfigurationSnapshotInfoCollectionResultOfT(
                 _siteConfigResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

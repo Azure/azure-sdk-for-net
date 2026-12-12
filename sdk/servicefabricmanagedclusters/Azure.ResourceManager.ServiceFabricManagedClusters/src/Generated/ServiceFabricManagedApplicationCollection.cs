@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ServiceFabricManagedApplicationData, ServiceFabricManagedApplicationResource>(new ApplicationsGetAllAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ServiceFabricManagedApplicationData, ServiceFabricManagedApplicationResource>(new Applications.GetAllAsyncCollectionResultOfT(
                 _applicationsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.ServiceFabricManagedClusters
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ServiceFabricManagedApplicationData, ServiceFabricManagedApplicationResource>(new ApplicationsGetAllCollectionResultOfT(
+            return new PageableWrapper<ServiceFabricManagedApplicationData, ServiceFabricManagedApplicationResource>(new Applications.GetAllCollectionResultOfT(
                 _applicationsRestClient,
                 Id.SubscriptionId,
                 Id.ResourceGroupName,

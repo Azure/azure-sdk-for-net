@@ -14,7 +14,7 @@ using Azure.ResourceManager.HorizonDB;
 
 namespace Azure.ResourceManager.HorizonDB.Models
 {
-    /// <summary> The response of a HorizonDbPrivateLinkResource list operation. </summary>
+    /// <summary> The response of a PrivateLinkResource list operation. </summary>
     internal partial class HorizonDBPrivateLinkResourceListResult : IJsonModel<HorizonDBPrivateLinkResourceListResult>
     {
         /// <summary> Initializes a new instance of <see cref="HorizonDBPrivateLinkResourceListResult"/> for deserialization. </summary>
@@ -167,10 +167,10 @@ namespace Azure.ResourceManager.HorizonDB.Models
                 }
                 if (options.Format != "W")
                 {
-                    additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
+                    additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new HorizonDBPrivateLinkResourceListResult(value, nextLink, additionalBinaryDataProperties);
+            return new HorizonDBPrivateLinkResourceListResult(value ?? new ChangeTrackingList<HorizonDBPrivateLinkResourceData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

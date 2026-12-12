@@ -478,6 +478,16 @@ namespace Azure.ResourceManager.HybridCompute.Models
             return new HybridComputeOSProfile(computerName, windowsConfiguration, linuxConfiguration, default);
         }
 
+        /// <param name="assessmentMode"> Specifies the assessment mode. </param>
+        /// <param name="patchMode"> Specifies the patch mode. </param>
+        /// <param name="isHotpatchingEnabled"> Captures the hotpatch capability enrollment intent of the customers, which enables customers to patch their Windows machines without requiring a reboot. </param>
+        /// <param name="status"> Status of the hotpatch capability enrollment or disenrollment. </param>
+        /// <returns> A new <see cref="Models.HybridComputeWindowsConfiguration"/> instance for mocking. </returns>
+        public static HybridComputeWindowsConfiguration HybridComputeWindowsConfiguration(AssessmentModeType? assessmentMode = default, PatchModeType? patchMode = default, bool? isHotpatchingEnabled = default, HybridComputePatchSettingsStatus status = default)
+        {
+            return new HybridComputeWindowsConfiguration(assessmentMode is null && patchMode is null && isHotpatchingEnabled is null && status is null ? default : new PatchSettings(assessmentMode, patchMode, isHotpatchingEnabled, status, default), default);
+        }
+
         /// <summary> Status of the hotpatch capability enrollment or disenrollment. </summary>
         /// <param name="hotpatchEnablementStatus"> Indicates the current status of the hotpatch being enabled or disabled. </param>
         /// <param name="error"> The errors that were encountered during the hotpatch capability enrollment or disenrollment. </param>
@@ -485,6 +495,16 @@ namespace Azure.ResourceManager.HybridCompute.Models
         public static HybridComputePatchSettingsStatus HybridComputePatchSettingsStatus(HotpatchEnablementStatus? hotpatchEnablementStatus = default, ResponseError error = default)
         {
             return new HybridComputePatchSettingsStatus(hotpatchEnablementStatus, error, default);
+        }
+
+        /// <param name="assessmentMode"> Specifies the assessment mode. </param>
+        /// <param name="patchMode"> Specifies the patch mode. </param>
+        /// <param name="isHotpatchingEnabled"> Captures the hotpatch capability enrollment intent of the customers, which enables customers to patch their Windows machines without requiring a reboot. </param>
+        /// <param name="status"> Status of the hotpatch capability enrollment or disenrollment. </param>
+        /// <returns> A new <see cref="Models.HybridComputeLinuxConfiguration"/> instance for mocking. </returns>
+        public static HybridComputeLinuxConfiguration HybridComputeLinuxConfiguration(AssessmentModeType? assessmentMode = default, PatchModeType? patchMode = default, bool? isHotpatchingEnabled = default, HybridComputePatchSettingsStatus status = default)
+        {
+            return new HybridComputeLinuxConfiguration(assessmentMode is null && patchMode is null && isHotpatchingEnabled is null && status is null ? default : new PatchSettings(assessmentMode, patchMode, isHotpatchingEnabled, status, default), default);
         }
 
         /// <param name="licenseStatus"> Indicates the license status of the OS. </param>
@@ -549,6 +569,15 @@ namespace Azure.ResourceManager.HybridCompute.Models
             esuKeys ??= new ChangeTrackingList<EsuKey>();
 
             return new LicenseProfileStorageModelEsuProperties(assignedLicenseImmutableId, (esuKeys ?? new ChangeTrackingList<EsuKey>()).ToList(), default);
+        }
+
+        /// <summary> ESU key. </summary>
+        /// <param name="sku"> SKU number. </param>
+        /// <param name="licenseStatus"> The current status of the license profile key. Represented by the same integer value that is presented on the machine itself when querying the license key status. </param>
+        /// <returns> A new <see cref="Models.EsuKey"/> instance for mocking. </returns>
+        public static EsuKey EsuKey(string sku = default, int? licenseStatus = default)
+        {
+            return new EsuKey(sku, licenseStatus, default);
         }
 
         /// <summary> Product Feature. </summary>
@@ -639,13 +668,14 @@ namespace Azure.ResourceManager.HybridCompute.Models
         /// <param name="privateLinkScopeResourceId"> The resource id of the private link scope this machine is assigned to, if any. </param>
         /// <param name="identityKeyStore"> Identity key store type of the machine. </param>
         /// <param name="tpmEkCertificate"> Endorsement Key Certificate of the Trusted Platform Module (TPM) that the client provides to be used during initial resource onboarding. </param>
+        /// <param name="clientPublicKey"> Public Key that the client provides to be used during initial resource onboarding. </param>
         /// <param name="cloudMetadataProvider"> Specifies the cloud provider (Azure/AWS/GCP...). </param>
         /// <returns> A new <see cref="Models.HybridComputeMachinePatch"/> instance for mocking. </returns>
-        public static HybridComputeMachinePatch HybridComputeMachinePatch(IDictionary<string, string> tags = default, ManagedServiceIdentity identity = default, ArcKindEnum? kind = default, HybridComputeLocation locationData = default, HybridComputeOSProfile osProfile = default, AgentUpgrade agentUpgrade = default, ResourceIdentifier parentClusterResourceId = default, ResourceIdentifier privateLinkScopeResourceId = default, string identityKeyStore = default, string tpmEkCertificate = default, string cloudMetadataProvider = default)
+        public static HybridComputeMachinePatch HybridComputeMachinePatch(IDictionary<string, string> tags = default, ManagedServiceIdentity identity = default, ArcKindEnum? kind = default, HybridComputeLocation locationData = default, HybridComputeOSProfile osProfile = default, AgentUpgrade agentUpgrade = default, ResourceIdentifier parentClusterResourceId = default, ResourceIdentifier privateLinkScopeResourceId = default, string identityKeyStore = default, string tpmEkCertificate = default, string clientPublicKey = default, string cloudMetadataProvider = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new HybridComputeMachinePatch(tags ?? new ChangeTrackingDictionary<string, string>(), default, identity, kind, locationData is null && osProfile is null && cloudMetadataProvider is null && agentUpgrade is null && parentClusterResourceId is null && privateLinkScopeResourceId is null && identityKeyStore is null && tpmEkCertificate is null ? default : new MachineUpdateProperties(
+            return new HybridComputeMachinePatch(tags ?? new ChangeTrackingDictionary<string, string>(), default, identity, kind, locationData is null && osProfile is null && cloudMetadataProvider is null && agentUpgrade is null && parentClusterResourceId is null && privateLinkScopeResourceId is null && identityKeyStore is null && tpmEkCertificate is null && clientPublicKey is null ? default : new MachineUpdateProperties(
                 locationData,
                 osProfile,
                 cloudMetadataProvider is null ? default : new HybridComputeCloudMetadata(cloudMetadataProvider, default),
@@ -654,6 +684,7 @@ namespace Azure.ResourceManager.HybridCompute.Models
                 privateLinkScopeResourceId,
                 identityKeyStore,
                 tpmEkCertificate,
+                clientPublicKey,
                 default));
         }
 
@@ -1024,6 +1055,107 @@ namespace Azure.ResourceManager.HybridCompute.Models
                 displayStatus,
                 message,
                 time,
+                default);
+        }
+
+        /// <summary> A VM application installed on a hybrid machine. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="properties"> The VM application properties. </param>
+        /// <returns> A new <see cref="HybridCompute.VmApplicationData"/> instance for mocking. </returns>
+        public static VmApplicationData VmApplicationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, VmApplicationProperties properties = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new VmApplicationData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                properties,
+                default);
+        }
+
+        /// <summary> The properties of a VM application. Exactly one gallery application reference must be specified when creating or replacing the resource. </summary>
+        /// <param name="order"> The order in which the application is installed. </param>
+        /// <param name="packageReferenceId"> The resource ID of the gallery application version. The version name can be `latest` or a specific version. This property is mutually exclusive with sharedGalleryApplicationId and communityGalleryApplicationId. </param>
+        /// <param name="sharedGalleryApplicationId"> The identifier of a direct shared gallery application version. Use `/sharedGalleries/{sharedGalleryUniqueName}/applications/{applicationName}/versions/{versionName}`, where the version name can be `latest` or a specific version. This property is mutually exclusive with packageReferenceId and communityGalleryApplicationId. </param>
+        /// <param name="communityGalleryApplicationId"> The identifier of a community gallery application version. Use `/communityGalleries/{communityGalleryPublicName}/applications/{applicationName}/versions/{versionName}`, where the version name can be `latest` or a specific version. This property is mutually exclusive with packageReferenceId and sharedGalleryApplicationId. </param>
+        /// <param name="configurationReference"> The URI of configuration data that replaces the package's default configuration. </param>
+        /// <param name="shouldTreatFailureAsDeploymentFailure"> Indicates whether an application operation failure causes the deployment to fail. </param>
+        /// <param name="provisioningState"> The provisioning state of the VM application. </param>
+        /// <param name="instanceView"> The instance view of the VM application. </param>
+        /// <returns> A new <see cref="Models.VmApplicationProperties"/> instance for mocking. </returns>
+        public static VmApplicationProperties VmApplicationProperties(int? order = default, ResourceIdentifier packageReferenceId = default, string sharedGalleryApplicationId = default, string communityGalleryApplicationId = default, Uri configurationReference = default, bool? shouldTreatFailureAsDeploymentFailure = default, HybridComputeProvisioningState? provisioningState = default, VmApplicationInstanceView instanceView = default)
+        {
+            return new VmApplicationProperties(
+                order,
+                packageReferenceId,
+                sharedGalleryApplicationId,
+                communityGalleryApplicationId,
+                configurationReference,
+                shouldTreatFailureAsDeploymentFailure,
+                provisioningState,
+                instanceView,
+                default);
+        }
+
+        /// <summary> The instance view of a VM application. </summary>
+        /// <param name="name"> The application name. </param>
+        /// <param name="version"> The application version. </param>
+        /// <param name="result"> The current installation result. </param>
+        /// <param name="actionsPerformed"> The recent actions performed for the application. </param>
+        /// <returns> A new <see cref="Models.VmApplicationInstanceView"/> instance for mocking. </returns>
+        public static VmApplicationInstanceView VmApplicationInstanceView(string name = default, string version = default, string result = default, IEnumerable<VmApplicationInstanceViewAction> actionsPerformed = default)
+        {
+            actionsPerformed ??= new ChangeTrackingList<VmApplicationInstanceViewAction>();
+
+            return new VmApplicationInstanceView(name, version, result, (actionsPerformed ?? new ChangeTrackingList<VmApplicationInstanceViewAction>()).ToList(), default);
+        }
+
+        /// <summary> An action recently performed for a VM application. </summary>
+        /// <param name="operation"> The operation that was performed. </param>
+        /// <param name="result"> The result of the operation. </param>
+        /// <returns> A new <see cref="Models.VmApplicationInstanceViewAction"/> instance for mocking. </returns>
+        public static VmApplicationInstanceViewAction VmApplicationInstanceViewAction(string operation = default, string result = default)
+        {
+            return new VmApplicationInstanceViewAction(operation, result, default);
+        }
+
+        /// <summary> The update request for a VM application. </summary>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="Models.VmApplicationPatch"/> instance for mocking. </returns>
+        public static VmApplicationPatch VmApplicationPatch(IDictionary<string, string> tags = default, VmApplicationUpdateProperties properties = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new VmApplicationPatch(tags ?? new ChangeTrackingDictionary<string, string>(), properties, default);
+        }
+
+        /// <summary> The updatable properties of the VmApplication. </summary>
+        /// <param name="order"> The order in which the application is installed. </param>
+        /// <param name="packageReferenceId"> The resource ID of the gallery application version. The version name can be `latest` or a specific version. This property is mutually exclusive with sharedGalleryApplicationId and communityGalleryApplicationId. </param>
+        /// <param name="sharedGalleryApplicationId"> The identifier of a direct shared gallery application version. Use `/sharedGalleries/{sharedGalleryUniqueName}/applications/{applicationName}/versions/{versionName}`, where the version name can be `latest` or a specific version. This property is mutually exclusive with packageReferenceId and communityGalleryApplicationId. </param>
+        /// <param name="communityGalleryApplicationId"> The identifier of a community gallery application version. Use `/communityGalleries/{communityGalleryPublicName}/applications/{applicationName}/versions/{versionName}`, where the version name can be `latest` or a specific version. This property is mutually exclusive with packageReferenceId and sharedGalleryApplicationId. </param>
+        /// <param name="configurationReference"> The URI of configuration data that replaces the package's default configuration. </param>
+        /// <param name="shouldTreatFailureAsDeploymentFailure"> Indicates whether an application operation failure causes the deployment to fail. </param>
+        /// <returns> A new <see cref="Models.VmApplicationUpdateProperties"/> instance for mocking. </returns>
+        public static VmApplicationUpdateProperties VmApplicationUpdateProperties(int? order = default, ResourceIdentifier packageReferenceId = default, string sharedGalleryApplicationId = default, string communityGalleryApplicationId = default, Uri configurationReference = default, bool? shouldTreatFailureAsDeploymentFailure = default)
+        {
+            return new VmApplicationUpdateProperties(
+                order,
+                packageReferenceId,
+                sharedGalleryApplicationId,
+                communityGalleryApplicationId,
+                configurationReference,
+                shouldTreatFailureAsDeploymentFailure,
                 default);
         }
 
@@ -1432,6 +1564,53 @@ namespace Azure.ResourceManager.HybridCompute.Models
             return new HybridComputeExtensionPublisher(id, name, default);
         }
 
+        /// <summary> Properties that define a Azure Arc PrivateLinkScope resource. </summary>
+        /// <param name="publicNetworkAccess"> Indicates whether machines associated with the private link scope can also use public Azure Arc service endpoints. </param>
+        /// <param name="provisioningState"> Current state of this PrivateLinkScope: whether or not is has been provisioned within the resource group it is defined. Users cannot change this value but are able to read from it. Values will include Provisioning ,Succeeded, Canceled and Failed. </param>
+        /// <param name="privateLinkScopeId"> The Guid id of the private link scope. </param>
+        /// <param name="privateEndpointConnections"> The collection of associated Private Endpoint Connections. </param>
+        /// <returns> A new <see cref="Models.HybridComputePrivateLinkScopeProperties"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static HybridComputePrivateLinkScopeProperties HybridComputePrivateLinkScopeProperties(HybridComputePublicNetworkAccessType? publicNetworkAccess, string provisioningState, string privateLinkScopeId, IEnumerable<PrivateEndpointConnectionDataModel> privateEndpointConnections)
+        {
+            return new HybridComputePrivateLinkScopeProperties(
+                publicNetworkAccess,
+                provisioningState,
+                privateLinkScopeId,
+                (privateEndpointConnections ?? new ChangeTrackingList<PrivateEndpointConnectionDataModel>()).ToList(),
+                default,
+                default);
+        }
+
+        /// <summary> Describes a hybrid machine Update. </summary>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="identity"> Identity for the resource. </param>
+        /// <param name="kind"> Indicates which kind of Arc machine placement on-premises, such as HCI, SCVMM or VMware etc. </param>
+        /// <param name="locationData"> Metadata pertaining to the geographic location of the resource. </param>
+        /// <param name="osProfile"> Specifies the operating system settings for the hybrid machine. </param>
+        /// <param name="agentUpgrade"> The info of the machine w.r.t Agent Upgrade. </param>
+        /// <param name="parentClusterResourceId"> The resource id of the parent cluster (Azure HCI) this machine is assigned to, if any. </param>
+        /// <param name="privateLinkScopeResourceId"> The resource id of the private link scope this machine is assigned to, if any. </param>
+        /// <param name="identityKeyStore"> Identity key store type of the machine. </param>
+        /// <param name="tpmEkCertificate"> Endorsement Key Certificate of the Trusted Platform Module (TPM) that the client provides to be used during initial resource onboarding. </param>
+        /// <param name="cloudMetadataProvider"> Specifies the cloud provider (Azure/AWS/GCP...). </param>
+        /// <returns> A new <see cref="Models.HybridComputeMachinePatch"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static HybridComputeMachinePatch HybridComputeMachinePatch(IDictionary<string, string> tags, ManagedServiceIdentity identity, ArcKindEnum? kind, HybridComputeLocation locationData, HybridComputeOSProfile osProfile, AgentUpgrade agentUpgrade, ResourceIdentifier parentClusterResourceId, ResourceIdentifier privateLinkScopeResourceId, string identityKeyStore, string tpmEkCertificate, string cloudMetadataProvider)
+        {
+            return new HybridComputeMachinePatch(tags ?? new ChangeTrackingDictionary<string, string>(), default, identity, kind, locationData is null && osProfile is null && cloudMetadataProvider is null && agentUpgrade is null && parentClusterResourceId is null && privateLinkScopeResourceId is null && identityKeyStore is null && tpmEkCertificate is null ? default : new MachineUpdateProperties(
+                locationData,
+                osProfile,
+                cloudMetadataProvider is null ? default : new HybridComputeCloudMetadata(cloudMetadataProvider, default),
+                agentUpgrade,
+                parentClusterResourceId,
+                privateLinkScopeResourceId,
+                identityKeyStore,
+                tpmEkCertificate,
+                default,
+                default));
+        }
+
         /// <summary> License Profile Instance View in Machine Properties. </summary>
         /// <param name="licenseStatus"> Indicates the license status of the OS. </param>
         /// <param name="licenseChannel"> Indicates the license channel. </param>
@@ -1447,7 +1626,7 @@ namespace Azure.ResourceManager.HybridCompute.Models
         /// <param name="isSoftwareAssuranceCustomer"> Specifies if this machine is licensed as part of a Software Assurance agreement. </param>
         /// <returns> A new <see cref="Models.LicenseProfileMachineInstanceView"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static LicenseProfileMachineInstanceView LicenseProfileMachineInstanceView(HybridComputeLicenseStatus? licenseStatus = default, string licenseChannel = default, LicenseProfileMachineInstanceViewEsuProperties esuProfile = default, LicenseProfileSubscriptionStatus? subscriptionStatus = default, LicenseProfileProductType? productType = default, DateTimeOffset? enrollmentOn = default, DateTimeOffset? billingStartOn = default, DateTimeOffset? disenrollmentOn = default, DateTimeOffset? billingEndOn = default, ResponseError error = default, IEnumerable<HybridComputeProductFeature> productFeatures = default, bool? isSoftwareAssuranceCustomer = default)
+        public static LicenseProfileMachineInstanceView LicenseProfileMachineInstanceView(HybridComputeLicenseStatus? licenseStatus, string licenseChannel, LicenseProfileMachineInstanceViewEsuProperties esuProfile, LicenseProfileSubscriptionStatus? subscriptionStatus, LicenseProfileProductType? productType, DateTimeOffset? enrollmentOn, DateTimeOffset? billingStartOn, DateTimeOffset? disenrollmentOn, DateTimeOffset? billingEndOn, ResponseError error, IEnumerable<HybridComputeProductFeature> productFeatures, bool? isSoftwareAssuranceCustomer)
         {
             return new LicenseProfileMachineInstanceView(
                 licenseStatus,
@@ -1471,7 +1650,7 @@ namespace Azure.ResourceManager.HybridCompute.Models
         /// <param name="ipAddresses"> The list of IP addresses in this interface. </param>
         /// <returns> A new <see cref="Models.HybridComputeNetworkInterface"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static HybridComputeNetworkInterface HybridComputeNetworkInterface(IEnumerable<HybridComputeIPAddress> ipAddresses = default)
+        public static HybridComputeNetworkInterface HybridComputeNetworkInterface(IEnumerable<HybridComputeIPAddress> ipAddresses)
         {
             return new HybridComputeNetworkInterface(default, default, default, (ipAddresses ?? new ChangeTrackingList<HybridComputeIPAddress>()).ToList(), default);
         }
@@ -1501,7 +1680,7 @@ namespace Azure.ResourceManager.HybridCompute.Models
         /// <param name="softwareAssuranceCustomer"> Specifies if this machine is licensed as part of a Software Assurance agreement. </param>
         /// <returns> A new <see cref="HybridCompute.HybridComputeLicenseProfileData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static HybridComputeLicenseProfileData HybridComputeLicenseProfileData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, HybridComputeProvisioningState? provisioningState = default, LicenseProfileSubscriptionStatus? subscriptionStatus = default, LicenseProfileProductType? productType = default, DateTimeOffset? enrollmentOn = default, DateTimeOffset? billingStartOn = default, DateTimeOffset? disenrollmentOn = default, DateTimeOffset? billingEndOn = default, ResponseError error = default, IEnumerable<HybridComputeProductFeature> productFeatures = default, Guid? assignedLicenseImmutableId = default, IEnumerable<EsuKey> esuKeys = default, EsuServerType? serverType = default, EsuEligibility? esuEligibility = default, EsuKeyState? esuKeyState = default, string assignedLicense = default, bool? softwareAssuranceCustomer = default)
+        public static HybridComputeLicenseProfileData HybridComputeLicenseProfileData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, HybridComputeProvisioningState? provisioningState, LicenseProfileSubscriptionStatus? subscriptionStatus, LicenseProfileProductType? productType, DateTimeOffset? enrollmentOn, DateTimeOffset? billingStartOn, DateTimeOffset? disenrollmentOn, DateTimeOffset? billingEndOn, ResponseError error, IEnumerable<HybridComputeProductFeature> productFeatures, Guid? assignedLicenseImmutableId, IEnumerable<EsuKey> esuKeys, EsuServerType? serverType, EsuEligibility? esuEligibility, EsuKeyState? esuKeyState, string assignedLicense, bool? softwareAssuranceCustomer)
         {
             return new HybridComputeLicenseProfileData(
                 id,

@@ -16,14 +16,12 @@ namespace Azure.ResourceManager.HDInsight
     /// Context class which will be filled in by the System.ClientModel.SourceGeneration.
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
-    [ModelReaderWriterBuildable(typeof(ApplicationListResult))]
     [ModelReaderWriterBuildable(typeof(ClientGroupInfo))]
-    [ModelReaderWriterBuildable(typeof(ClusterListResult))]
     [ModelReaderWriterBuildable(typeof(ComputeProfile))]
     [ModelReaderWriterBuildable(typeof(ConnectivityEndpoint))]
     [ModelReaderWriterBuildable(typeof(EncryptionInTransitProperties))]
     [ModelReaderWriterBuildable(typeof(EntraUserInfo))]
-    [ModelReaderWriterBuildable(typeof(ErrorResponse))]
+    [ModelReaderWriterBuildable(typeof(ErrorResult))]
     [ModelReaderWriterBuildable(typeof(ExcludedServicesConfig))]
     [ModelReaderWriterBuildable(typeof(ExecuteScriptActionContent))]
     [ModelReaderWriterBuildable(typeof(HardwareProfile))]
@@ -81,12 +79,10 @@ namespace Azure.ResourceManager.HDInsight
     [ModelReaderWriterBuildable(typeof(HDInsightNameAvailabilityContent))]
     [ModelReaderWriterBuildable(typeof(HDInsightNameAvailabilityResult))]
     [ModelReaderWriterBuildable(typeof(HDInsightPrivateEndpointConnectionData))]
-    [ModelReaderWriterBuildable(typeof(HDInsightPrivateEndpointConnectionListResult))]
     [ModelReaderWriterBuildable(typeof(HDInsightPrivateEndpointConnectionResource))]
     [ModelReaderWriterBuildable(typeof(HDInsightPrivateLinkConfiguration))]
     [ModelReaderWriterBuildable(typeof(HDInsightPrivateLinkResource))]
     [ModelReaderWriterBuildable(typeof(HDInsightPrivateLinkResourceData))]
-    [ModelReaderWriterBuildable(typeof(HDInsightPrivateLinkResourceListResult))]
     [ModelReaderWriterBuildable(typeof(HDInsightPrivateLinkResourceProperties))]
     [ModelReaderWriterBuildable(typeof(HDInsightPrivateLinkServiceConnectionState))]
     [ModelReaderWriterBuildable(typeof(HDInsightSecurityProfile))]
@@ -114,13 +110,10 @@ namespace Azure.ResourceManager.HDInsight
     [ModelReaderWriterBuildable(typeof(RuntimeScriptAction))]
     [ModelReaderWriterBuildable(typeof(RuntimeScriptActionDetail))]
     [ModelReaderWriterBuildable(typeof(ScriptAction))]
-    [ModelReaderWriterBuildable(typeof(ScriptActionExecutionHistoryList))]
     [ModelReaderWriterBuildable(typeof(ScriptActionExecutionSummary))]
-    [ModelReaderWriterBuildable(typeof(ScriptActionsList))]
     [ModelReaderWriterBuildable(typeof(SshProfile))]
     [ModelReaderWriterBuildable(typeof(StorageProfile))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
-    [ModelReaderWriterBuildable(typeof(UsagesListResult))]
     [ModelReaderWriterBuildable(typeof(UserAssignedIdentity))]
     public partial class AzureResourceManagerHDInsightContext : ModelReaderWriterContext
     {

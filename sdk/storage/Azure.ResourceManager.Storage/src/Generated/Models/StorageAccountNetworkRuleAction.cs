@@ -12,6 +12,11 @@ namespace Azure.ResourceManager.Storage.Models
     /// <summary></summary>
     public readonly partial struct StorageAccountNetworkRuleAction : IEquatable<StorageAccountNetworkRuleAction>
     {
+        private const string AllowValue = "Allow";
+
+        /// <summary> Gets the Allow. </summary>
+        public static StorageAccountNetworkRuleAction Allow { get; } = new StorageAccountNetworkRuleAction(AllowValue);
+
         /// <summary> Determines if two <see cref="StorageAccountNetworkRuleAction"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>
         /// <param name="right"> The right value to compare. </param>
@@ -28,6 +33,6 @@ namespace Azure.ResourceManager.Storage.Models
 
         /// <summary> Converts a string to a <see cref="StorageAccountNetworkRuleAction"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator StorageAccountNetworkRuleAction?(string value) => value == null ? null : new StorageAccountNetworkRuleAction(value);
+        public static implicit operator StorageAccountNetworkRuleAction?(string value) => value == null ? (StorageAccountNetworkRuleAction?)null : new StorageAccountNetworkRuleAction(value);
     }
 }

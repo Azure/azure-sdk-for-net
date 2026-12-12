@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Redis
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<RedisCacheAccessPolicyAssignmentData, RedisCacheAccessPolicyAssignmentResource>(new RedisCacheAccessPolicyAssignmentsGetAllAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<RedisCacheAccessPolicyAssignmentData, RedisCacheAccessPolicyAssignmentResource>(new RedisCacheAccessPolicyAssignments.GetAllAsyncCollectionResultOfT(
                 _redisCacheAccessPolicyAssignmentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.Redis
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<RedisCacheAccessPolicyAssignmentData, RedisCacheAccessPolicyAssignmentResource>(new RedisCacheAccessPolicyAssignmentsGetAllCollectionResultOfT(
+            return new PageableWrapper<RedisCacheAccessPolicyAssignmentData, RedisCacheAccessPolicyAssignmentResource>(new RedisCacheAccessPolicyAssignments.GetAllCollectionResultOfT(
                 _redisCacheAccessPolicyAssignmentsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

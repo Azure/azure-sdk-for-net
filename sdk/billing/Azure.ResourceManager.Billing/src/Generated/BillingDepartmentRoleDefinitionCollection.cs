@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<BillingRoleDefinitionData, BillingDepartmentRoleDefinitionResource>(new BillingRoleDefinitionGetByDepartmentAsyncCollectionResultOfT(_billingRoleDefinitionRestClient, Id.Parent.Name, Id.Name, context, "BillingDepartmentRoleDefinitionCollection.GetAll"), data => new BillingDepartmentRoleDefinitionResource(Client, data));
+            return new AsyncPageableWrapper<BillingRoleDefinitionData, BillingDepartmentRoleDefinitionResource>(new BillingRoleDefinition.ListByDepartmentAsyncCollectionResultOfT(_billingRoleDefinitionRestClient, Id.Parent.Name, Id.Name, context, "BillingDepartmentRoleDefinitionCollection.GetAll"), data => new BillingDepartmentRoleDefinitionResource(Client, data));
         }
 
         /// <summary>
@@ -205,7 +205,7 @@ namespace Azure.ResourceManager.Billing
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<BillingRoleDefinitionData, BillingDepartmentRoleDefinitionResource>(new BillingRoleDefinitionGetByDepartmentCollectionResultOfT(_billingRoleDefinitionRestClient, Id.Parent.Name, Id.Name, context, "BillingDepartmentRoleDefinitionCollection.GetAll"), data => new BillingDepartmentRoleDefinitionResource(Client, data));
+            return new PageableWrapper<BillingRoleDefinitionData, BillingDepartmentRoleDefinitionResource>(new BillingRoleDefinition.ListByDepartmentCollectionResultOfT(_billingRoleDefinitionRestClient, Id.Parent.Name, Id.Name, context, "BillingDepartmentRoleDefinitionCollection.GetAll"), data => new BillingDepartmentRoleDefinitionResource(Client, data));
         }
 
         /// <summary>

@@ -909,13 +909,13 @@ namespace BasicTypeSpec
                     requiredBytes = BinaryData.FromBytes(prop.Value.GetBytesFromBase64("D"));
                     continue;
                 }
-                patch.Set([.. "$."u8, .. Encoding.UTF8.GetBytes(prop.Name)], prop.Value.GetUtf8Bytes());
+                patch.Set(prop.GetJsonPatchPath(), prop.Value.GetUtf8Bytes());
             }
             return new RoundTripModel(
                 requiredString,
                 requiredInt,
-                requiredCollection,
-                requiredDictionary,
+                requiredCollection ?? new ChangeTrackingList<StringFixedEnum>(),
+                requiredDictionary ?? new ChangeTrackingDictionary<string, StringExtensibleEnum>(),
                 requiredModel,
                 intExtensibleEnum,
                 intExtensibleEnumCollection ?? new ChangeTrackingList<IntExtensibleEnum>(),
@@ -930,9 +930,9 @@ namespace BasicTypeSpec
                 stringFixedEnum,
                 requiredUnknown,
                 optionalUnknown,
-                requiredRecordUnknown,
+                requiredRecordUnknown ?? new ChangeTrackingDictionary<string, BinaryData>(),
                 optionalRecordUnknown ?? new ChangeTrackingDictionary<string, BinaryData>(),
-                readOnlyRequiredRecordUnknown,
+                readOnlyRequiredRecordUnknown ?? new ChangeTrackingDictionary<string, BinaryData>(),
                 readOnlyOptionalRecordUnknown ?? new ChangeTrackingDictionary<string, BinaryData>(),
                 modelWithRequiredNullable,
                 requiredBytes,

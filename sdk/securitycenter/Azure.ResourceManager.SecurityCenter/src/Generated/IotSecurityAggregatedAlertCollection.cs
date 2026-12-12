@@ -178,7 +178,7 @@ namespace Azure.ResourceManager.SecurityCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<IotSecurityAggregatedAlertData, IotSecurityAggregatedAlertResource>(new IotSecuritySolutionsAnalyticsAggregatedAlertGetAllAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<IotSecurityAggregatedAlertData, IotSecurityAggregatedAlertResource>(new IotSecuritySolutionsAnalyticsAggregatedAlert.GetAllAsyncCollectionResultOfT(
                 _iotSecuritySolutionsAnalyticsAggregatedAlertRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -214,7 +214,7 @@ namespace Azure.ResourceManager.SecurityCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<IotSecurityAggregatedAlertData, IotSecurityAggregatedAlertResource>(new IotSecuritySolutionsAnalyticsAggregatedAlertGetAllCollectionResultOfT(
+            return new PageableWrapper<IotSecurityAggregatedAlertData, IotSecurityAggregatedAlertResource>(new IotSecuritySolutionsAnalyticsAggregatedAlert.GetAllCollectionResultOfT(
                 _iotSecuritySolutionsAnalyticsAggregatedAlertRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -202,7 +202,6 @@ namespace Azure.ResourceManager.Network
                 {
                     if (prop.Value.ValueKind == JsonValueKind.Null)
                     {
-                        eTag = null;
                         continue;
                     }
                     eTag = new ETag(prop.Value.GetString());
@@ -210,7 +209,7 @@ namespace Azure.ResourceManager.Network
                 }
                 if (options.Format != "W")
                 {
-                    additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
+                    additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
             return new NetworkManagerConnectionData(

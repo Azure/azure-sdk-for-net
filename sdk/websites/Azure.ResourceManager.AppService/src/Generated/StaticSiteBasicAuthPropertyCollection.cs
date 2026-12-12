@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<StaticSiteBasicAuthPropertyData, StaticSiteBasicAuthPropertyResource>(new StaticSiteBasicAuthPropertiesARMResourcesGetBasicAuthAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<StaticSiteBasicAuthPropertyData, StaticSiteBasicAuthPropertyResource>(new StaticSiteBasicAuthPropertiesARMResources.ListBasicAuthAsyncCollectionResultOfT(
                 _staticSiteBasicAuthPropertiesARMResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -310,7 +310,7 @@ namespace Azure.ResourceManager.AppService
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<StaticSiteBasicAuthPropertyData, StaticSiteBasicAuthPropertyResource>(new StaticSiteBasicAuthPropertiesARMResourcesGetBasicAuthCollectionResultOfT(
+            return new PageableWrapper<StaticSiteBasicAuthPropertyData, StaticSiteBasicAuthPropertyResource>(new StaticSiteBasicAuthPropertiesARMResources.ListBasicAuthCollectionResultOfT(
                 _staticSiteBasicAuthPropertiesARMResourcesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,

@@ -9,6 +9,7 @@ using System;
 using System.Buffers;
 using System.Buffers.Text;
 using System.ClientModel.Primitives;
+using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
@@ -264,6 +265,18 @@ namespace BasicTypeSpec
                 case int i:
                     writer.WriteNumberValue(i);
                     break;
+                case short shortValue:
+                    writer.WriteNumberValue(shortValue);
+                    break;
+                case ushort ushortValue:
+                    writer.WriteNumberValue(ushortValue);
+                    break;
+                case uint uintValue:
+                    writer.WriteNumberValue(uintValue);
+                    break;
+                case ulong ulongValue:
+                    writer.WriteNumberValue(ulongValue);
+                    break;
                 case decimal d:
                     writer.WriteNumberValue(d);
                     break;
@@ -307,7 +320,7 @@ namespace BasicTypeSpec
                     }
                     writer.WriteEndObject();
                     break;
-                case IEnumerable<object> objectEnumerable:
+                case IEnumerable objectEnumerable:
                     writer.WriteStartArray();
                     foreach (var item in objectEnumerable)
                     {
@@ -409,12 +422,33 @@ namespace BasicTypeSpec
                 return false;
             }
 
-            return Utf8Parser.TryParse(indexSlice.Slice(0, indexEnd + 1), out index, out bytesConsumed);
+            if (!Utf8Parser.TryParse(indexSlice.Slice(0, indexEnd + 1), out index, out bytesConsumed))
+            {
+                return false;
+            }
+
+            bytesConsumed += 2;
+            return true;
         }
 
         public static ReadOnlySpan<byte> GetRemainder(this ReadOnlySpan<byte> jsonPath, int index)
         {
             return index >= jsonPath.Length ? ReadOnlySpan<byte>.Empty : jsonPath[index] == '.' ? jsonPath.Slice(index) : jsonPath.Slice(index + 2);
+        }
+
+        public static byte[] GetJsonPatchPath(this JsonProperty @property)
+        {
+            string name = @property.Name;
+            if (name.Length == 0 || name.IndexOf('[') >= 0 || name.IndexOf(']') >= 0)
+            {
+                return [.. "$."u8, .. Encoding.UTF8.GetBytes(name)];
+            }
+            if (name[0] == '$' && name.IndexOf('.') < 0)
+            {
+                return [.. "$."u8, .. Encoding.UTF8.GetBytes(name)];
+            }
+
+            return [.. "$['"u8, .. Encoding.UTF8.GetBytes(name), .. "']"u8];
         }
 
         public static DateTimeOffset GetDateTimeOffset(this XElement element, string format) => format switch
