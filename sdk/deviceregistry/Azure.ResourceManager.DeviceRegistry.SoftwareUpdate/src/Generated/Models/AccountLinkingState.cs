@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Models
 
         /// <summary> Converts a string to a <see cref="AccountLinkingState"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator AccountLinkingState?(string value) => value == null ? null : new AccountLinkingState(value);
+        public static implicit operator AccountLinkingState?(string value) => value == null ? (AccountLinkingState?)null : new AccountLinkingState(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

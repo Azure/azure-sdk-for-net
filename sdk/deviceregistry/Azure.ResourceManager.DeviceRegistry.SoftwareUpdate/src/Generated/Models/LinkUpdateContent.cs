@@ -12,23 +12,23 @@ using Azure.Core;
 namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Models
 {
     /// <summary> Request body for /link/update. Acts as a PATCH — only provided properties are applied. </summary>
-    internal partial class LinkUpdateRequest
+    internal partial class LinkUpdateContent
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="LinkUpdateRequest"/>. </summary>
-        public LinkUpdateRequest()
+        /// <summary> Initializes a new instance of <see cref="LinkUpdateContent"/>. </summary>
+        public LinkUpdateContent()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="LinkUpdateRequest"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="LinkUpdateContent"/>. </summary>
         /// <param name="namespaceResourceId"> ARM resource ID of the namespace. </param>
         /// <param name="namespaceUuid"> Globally unique namespace identifier for backend operations. </param>
         /// <param name="dataAddress"> ADR data-plane address for the namespace. Resource uses this for post-link runtime communication (device sync, provisioning). </param>
         /// <param name="inboundCallerIdentity"> User or Managed Identity for inbound calls from Azure Device Registry. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal LinkUpdateRequest(ResourceIdentifier namespaceResourceId, string namespaceUuid, string dataAddress, InboundCallerIdentity inboundCallerIdentity, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal LinkUpdateContent(ResourceIdentifier namespaceResourceId, string namespaceUuid, string dataAddress, InboundCallerIdentity inboundCallerIdentity, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             NamespaceResourceId = namespaceResourceId;
             NamespaceUuid = namespaceUuid;

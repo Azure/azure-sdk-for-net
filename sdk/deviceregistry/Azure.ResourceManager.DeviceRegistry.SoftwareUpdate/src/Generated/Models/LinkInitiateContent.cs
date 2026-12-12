@@ -13,18 +13,18 @@ using Azure.ResourceManager.DeviceRegistry.SoftwareUpdate;
 namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Models
 {
     /// <summary> Request body for /link/initiate. </summary>
-    internal partial class LinkInitiateRequest
+    internal partial class LinkInitiateContent
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="LinkInitiateRequest"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="LinkInitiateContent"/>. </summary>
         /// <param name="namespaceResourceId"> ARM resource ID of the namespace. </param>
         /// <param name="namespaceUuid"> Globally unique namespace identifier for backend operations. </param>
         /// <param name="dataAddress"> Data-plane address of the ADR namespace. </param>
         /// <param name="inboundCallerIdentity"> Managed Identity the resource should use for ADR communication. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="namespaceResourceId"/>, <paramref name="namespaceUuid"/>, <paramref name="dataAddress"/> or <paramref name="inboundCallerIdentity"/> is null. </exception>
-        public LinkInitiateRequest(ResourceIdentifier namespaceResourceId, string namespaceUuid, string dataAddress, InboundCallerIdentity inboundCallerIdentity)
+        public LinkInitiateContent(ResourceIdentifier namespaceResourceId, string namespaceUuid, string dataAddress, InboundCallerIdentity inboundCallerIdentity)
         {
             Argument.AssertNotNull(namespaceResourceId, nameof(namespaceResourceId));
             Argument.AssertNotNull(namespaceUuid, nameof(namespaceUuid));
@@ -37,13 +37,13 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Models
             InboundCallerIdentity = inboundCallerIdentity;
         }
 
-        /// <summary> Initializes a new instance of <see cref="LinkInitiateRequest"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="LinkInitiateContent"/>. </summary>
         /// <param name="namespaceResourceId"> ARM resource ID of the namespace. </param>
         /// <param name="namespaceUuid"> Globally unique namespace identifier for backend operations. </param>
         /// <param name="dataAddress"> Data-plane address of the ADR namespace. </param>
         /// <param name="inboundCallerIdentity"> Managed Identity the resource should use for ADR communication. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal LinkInitiateRequest(ResourceIdentifier namespaceResourceId, string namespaceUuid, string dataAddress, InboundCallerIdentity inboundCallerIdentity, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal LinkInitiateContent(ResourceIdentifier namespaceResourceId, string namespaceUuid, string dataAddress, InboundCallerIdentity inboundCallerIdentity, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             NamespaceResourceId = namespaceResourceId;
             NamespaceUuid = namespaceUuid;

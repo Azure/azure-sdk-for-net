@@ -38,7 +38,13 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Mocking
 
         private ClientDiagnostics UpdateInstancesClientDiagnostics => _updateInstancesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private UpdateInstances UpdateInstancesRestClient => _updateInstancesRestClient ??= new UpdateInstances(UpdateInstancesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2026-11-02-preview");
+        private UpdateInstances UpdateInstancesRestClient => _updateInstancesRestClient ??= new UpdateInstances(
+            UpdateInstancesClientDiagnostics,
+            Pipeline,
+            Diagnostics.ApplicationId,
+            Endpoint,
+            "2026-11-02-preview",
+            resourceType => TryGetApiVersion(resourceType, out string apiVersion) ? apiVersion : null);
 
         /// <summary>
         /// Returns list of Update Instances.
@@ -65,7 +71,7 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<UpdateInstanceData, UpdateInstanceResource>(new UpdateInstancesGetBySubscriptionAsyncCollectionResultOfT(UpdateInstancesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDeviceRegistrySoftwareUpdateSubscriptionResource.GetUpdateInstances"), data => new UpdateInstanceResource(Client, data));
+            return new AsyncPageableWrapper<UpdateInstanceData, UpdateInstanceResource>(new UpdateInstances.GetBySubscriptionAsyncCollectionResultOfT(UpdateInstancesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDeviceRegistrySoftwareUpdateSubscriptionResource.GetUpdateInstances"), data => new UpdateInstanceResource(Client, data));
         }
 
         /// <summary>
@@ -93,7 +99,7 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<UpdateInstanceData, UpdateInstanceResource>(new UpdateInstancesGetBySubscriptionCollectionResultOfT(UpdateInstancesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDeviceRegistrySoftwareUpdateSubscriptionResource.GetUpdateInstances"), data => new UpdateInstanceResource(Client, data));
+            return new PageableWrapper<UpdateInstanceData, UpdateInstanceResource>(new UpdateInstances.GetBySubscriptionCollectionResultOfT(UpdateInstancesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDeviceRegistrySoftwareUpdateSubscriptionResource.GetUpdateInstances"), data => new UpdateInstanceResource(Client, data));
         }
 
         /// <summary>

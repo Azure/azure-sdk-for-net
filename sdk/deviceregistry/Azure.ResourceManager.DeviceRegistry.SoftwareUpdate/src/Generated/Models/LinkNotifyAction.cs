@@ -69,7 +69,7 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Models
 
         /// <summary> Converts a string to a <see cref="LinkNotifyAction"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator LinkNotifyAction?(string value) => value == null ? null : new LinkNotifyAction(value);
+        public static implicit operator LinkNotifyAction?(string value) => value == null ? (LinkNotifyAction?)null : new LinkNotifyAction(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

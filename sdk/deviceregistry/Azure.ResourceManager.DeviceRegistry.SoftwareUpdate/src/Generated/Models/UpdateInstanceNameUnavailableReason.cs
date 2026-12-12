@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Models
 
         /// <summary> Converts a string to a <see cref="UpdateInstanceNameUnavailableReason"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator UpdateInstanceNameUnavailableReason?(string value) => value == null ? null : new UpdateInstanceNameUnavailableReason(value);
+        public static implicit operator UpdateInstanceNameUnavailableReason?(string value) => value == null ? (UpdateInstanceNameUnavailableReason?)null : new UpdateInstanceNameUnavailableReason(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

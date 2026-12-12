@@ -14,67 +14,62 @@ using Azure.ResourceManager.DeviceRegistry.SoftwareUpdate;
 
 namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Models
 {
-    /// <summary> Request body for /link/preflight. </summary>
-    internal partial class LinkPreflightRequest : IJsonModel<LinkPreflightRequest>
+    /// <summary> Request body for /link/update. Acts as a PATCH — only provided properties are applied. </summary>
+    internal partial class LinkUpdateContent : IJsonModel<LinkUpdateContent>
     {
-        /// <summary> Initializes a new instance of <see cref="LinkPreflightRequest"/> for deserialization. </summary>
-        internal LinkPreflightRequest()
-        {
-        }
-
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual LinkPreflightRequest PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual LinkUpdateContent PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<LinkPreflightRequest>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<LinkUpdateContent>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeLinkPreflightRequest(document.RootElement, options);
+                        return DeserializeLinkUpdateContent(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(LinkPreflightRequest)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(LinkUpdateContent)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<LinkPreflightRequest>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<LinkUpdateContent>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerDeviceRegistrySoftwareUpdateContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(LinkPreflightRequest)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(LinkUpdateContent)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<LinkPreflightRequest>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<LinkUpdateContent>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        LinkPreflightRequest IPersistableModel<LinkPreflightRequest>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        LinkUpdateContent IPersistableModel<LinkUpdateContent>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<LinkPreflightRequest>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<LinkUpdateContent>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="linkPreflightRequest"> The <see cref="LinkPreflightRequest"/> to serialize into <see cref="RequestContent"/>. </param>
-        internal static RequestContent ToRequestContent(LinkPreflightRequest linkPreflightRequest)
+        /// <param name="linkUpdateContent"> The <see cref="LinkUpdateContent"/> to serialize into <see cref="RequestContent"/>. </param>
+        internal static RequestContent ToRequestContent(LinkUpdateContent linkUpdateContent)
         {
-            if (linkPreflightRequest == null)
+            if (linkUpdateContent == null)
             {
                 return null;
             }
-            return RequestContent.Create(linkPreflightRequest, ModelSerializationExtensions.WireOptions);
+            return RequestContent.Create(linkUpdateContent, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<LinkPreflightRequest>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<LinkUpdateContent>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -85,17 +80,31 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<LinkPreflightRequest>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<LinkUpdateContent>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(LinkPreflightRequest)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(LinkUpdateContent)} does not support writing '{format}' format.");
             }
-            writer.WritePropertyName("namespaceResourceId"u8);
-            writer.WriteStringValue(NamespaceResourceId);
-            writer.WritePropertyName("namespaceUuid"u8);
-            writer.WriteStringValue(NamespaceUuid);
-            writer.WritePropertyName("inboundCallerIdentity"u8);
-            writer.WriteObjectValue(InboundCallerIdentity, options);
+            if (Optional.IsDefined(NamespaceResourceId))
+            {
+                writer.WritePropertyName("namespaceResourceId"u8);
+                writer.WriteStringValue(NamespaceResourceId);
+            }
+            if (Optional.IsDefined(NamespaceUuid))
+            {
+                writer.WritePropertyName("namespaceUuid"u8);
+                writer.WriteStringValue(NamespaceUuid);
+            }
+            if (Optional.IsDefined(DataAddress))
+            {
+                writer.WritePropertyName("dataAddress"u8);
+                writer.WriteStringValue(DataAddress);
+            }
+            if (Optional.IsDefined(InboundCallerIdentity))
+            {
+                writer.WritePropertyName("inboundCallerIdentity"u8);
+                writer.WriteObjectValue(InboundCallerIdentity, options);
+            }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -115,24 +124,24 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        LinkPreflightRequest IJsonModel<LinkPreflightRequest>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        LinkUpdateContent IJsonModel<LinkUpdateContent>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual LinkPreflightRequest JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual LinkUpdateContent JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<LinkPreflightRequest>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<LinkUpdateContent>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(LinkPreflightRequest)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(LinkUpdateContent)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeLinkPreflightRequest(document.RootElement, options);
+            return DeserializeLinkUpdateContent(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static LinkPreflightRequest DeserializeLinkPreflightRequest(JsonElement element, ModelReaderWriterOptions options)
+        internal static LinkUpdateContent DeserializeLinkUpdateContent(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -140,12 +149,17 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Models
             }
             ResourceIdentifier namespaceResourceId = default;
             string namespaceUuid = default;
+            string dataAddress = default;
             InboundCallerIdentity inboundCallerIdentity = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("namespaceResourceId"u8))
                 {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
                     namespaceResourceId = new ResourceIdentifier(prop.Value.GetString());
                     continue;
                 }
@@ -154,17 +168,26 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Models
                     namespaceUuid = prop.Value.GetString();
                     continue;
                 }
+                if (prop.NameEquals("dataAddress"u8))
+                {
+                    dataAddress = prop.Value.GetString();
+                    continue;
+                }
                 if (prop.NameEquals("inboundCallerIdentity"u8))
                 {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
                     inboundCallerIdentity = InboundCallerIdentity.DeserializeInboundCallerIdentity(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
                 {
-                    additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
+                    additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new LinkPreflightRequest(namespaceResourceId, namespaceUuid, inboundCallerIdentity, additionalBinaryDataProperties);
+            return new LinkUpdateContent(namespaceResourceId, namespaceUuid, dataAddress, inboundCallerIdentity, additionalBinaryDataProperties);
         }
     }
 }

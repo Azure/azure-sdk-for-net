@@ -17,18 +17,11 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
     [ModelReaderWriterBuildable(typeof(AccountLinking))]
-    [ModelReaderWriterBuildable(typeof(InboundCallerIdentity))]
     [ModelReaderWriterBuildable(typeof(LinkedResourceMetadata))]
-    [ModelReaderWriterBuildable(typeof(LinkInitiateRequest))]
-    [ModelReaderWriterBuildable(typeof(LinkNotifyRequest))]
-    [ModelReaderWriterBuildable(typeof(LinkPreflightRequest))]
-    [ModelReaderWriterBuildable(typeof(LinkPreflightResponse))]
-    [ModelReaderWriterBuildable(typeof(LinkUpdateRequest))]
     [ModelReaderWriterBuildable(typeof(ManagedServiceIdentity))]
     [ModelReaderWriterBuildable(typeof(ResponseError))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
     [ModelReaderWriterBuildable(typeof(UpdateInstanceData))]
-    [ModelReaderWriterBuildable(typeof(UpdateInstanceListResult))]
     [ModelReaderWriterBuildable(typeof(UpdateInstanceNameAvailabilityContent))]
     [ModelReaderWriterBuildable(typeof(UpdateInstanceNameAvailabilityResult))]
     [ModelReaderWriterBuildable(typeof(UpdateInstancePatch))]

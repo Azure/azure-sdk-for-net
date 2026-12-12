@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Models
 
         /// <summary> Converts a string to a <see cref="LinkPreflightStatus"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator LinkPreflightStatus?(string value) => value == null ? null : new LinkPreflightStatus(value);
+        public static implicit operator LinkPreflightStatus?(string value) => value == null ? (LinkPreflightStatus?)null : new LinkPreflightStatus(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

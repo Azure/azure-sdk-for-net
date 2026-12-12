@@ -31,7 +31,6 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Mocking
         /// <returns> Returns a <see cref="UpdateInstanceResource"/> object. </returns>
         public virtual UpdateInstanceResource GetUpdateInstanceResource(ResourceIdentifier id)
         {
-            UpdateInstanceResource.ValidateResourceId(id);
             return new UpdateInstanceResource(Client, id);
         }
     }

@@ -15,19 +15,19 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Models
     /// resource's current linkingState returns 200 with no further state change, making
     /// it safe for ADR to retry after transient failures.
     /// </summary>
-    internal partial class LinkNotifyRequest
+    internal partial class LinkNotifyContent
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="LinkNotifyRequest"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="LinkNotifyContent"/>. </summary>
         /// <param name="action"> The action to perform on the linking state. </param>
-        public LinkNotifyRequest(LinkNotifyAction action)
+        public LinkNotifyContent(LinkNotifyAction action)
         {
             Action = action;
         }
 
-        /// <summary> Initializes a new instance of <see cref="LinkNotifyRequest"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="LinkNotifyContent"/>. </summary>
         /// <param name="action"> The action to perform on the linking state. </param>
         /// <param name="errorCode">
         /// Error code describing the failure. Required when action is "fail"; ignored otherwise.
@@ -38,7 +38,7 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Models
         /// Tracked on ADR's LRO for diagnostics.
         /// </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal LinkNotifyRequest(LinkNotifyAction action, string errorCode, string reason, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal LinkNotifyContent(LinkNotifyAction action, string errorCode, string reason, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Action = action;
             ErrorCode = errorCode;

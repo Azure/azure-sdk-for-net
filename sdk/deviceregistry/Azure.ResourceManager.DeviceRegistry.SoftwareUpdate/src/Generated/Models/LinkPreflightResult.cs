@@ -13,27 +13,27 @@ using Azure.ResourceManager.DeviceRegistry.SoftwareUpdate;
 namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Models
 {
     /// <summary> Response body for /link/preflight. </summary>
-    internal partial class LinkPreflightResponse
+    internal partial class LinkPreflightResult
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="LinkPreflightResponse"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="LinkPreflightResult"/>. </summary>
         /// <param name="status"> Ready if all readiness checks pass, NotReady if any blocking error exists. </param>
-        internal LinkPreflightResponse(LinkPreflightStatus status)
+        internal LinkPreflightResult(LinkPreflightStatus status)
         {
             Status = status;
             Errors = new ChangeTrackingList<ResponseError>();
             Warnings = new ChangeTrackingList<ResponseError>();
         }
 
-        /// <summary> Initializes a new instance of <see cref="LinkPreflightResponse"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="LinkPreflightResult"/>. </summary>
         /// <param name="status"> Ready if all readiness checks pass, NotReady if any blocking error exists. </param>
         /// <param name="errors"> Array of blocking conditions when status is NotReady. </param>
         /// <param name="warnings"> Array of non-blocking conditions ADR surfaces to the customer (e.g., edge/module presence per C3). May appear with either Ready or NotReady. </param>
         /// <param name="metadata"> Resource-defined sub-object for resource-internal data not available via ARM GET. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal LinkPreflightResponse(LinkPreflightStatus status, IList<ResponseError> errors, IList<ResponseError> warnings, LinkedResourceMetadata metadata, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal LinkPreflightResult(LinkPreflightStatus status, IList<ResponseError> errors, IList<ResponseError> warnings, LinkedResourceMetadata metadata, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Status = status;
             Errors = errors;

@@ -19,66 +19,66 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Models
     /// resource's current linkingState returns 200 with no further state change, making
     /// it safe for ADR to retry after transient failures.
     /// </summary>
-    internal partial class LinkNotifyRequest : IJsonModel<LinkNotifyRequest>
+    internal partial class LinkNotifyContent : IJsonModel<LinkNotifyContent>
     {
-        /// <summary> Initializes a new instance of <see cref="LinkNotifyRequest"/> for deserialization. </summary>
-        internal LinkNotifyRequest()
+        /// <summary> Initializes a new instance of <see cref="LinkNotifyContent"/> for deserialization. </summary>
+        internal LinkNotifyContent()
         {
         }
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual LinkNotifyRequest PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual LinkNotifyContent PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<LinkNotifyRequest>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<LinkNotifyContent>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeLinkNotifyRequest(document.RootElement, options);
+                        return DeserializeLinkNotifyContent(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(LinkNotifyRequest)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(LinkNotifyContent)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<LinkNotifyRequest>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<LinkNotifyContent>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerDeviceRegistrySoftwareUpdateContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(LinkNotifyRequest)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(LinkNotifyContent)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<LinkNotifyRequest>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<LinkNotifyContent>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        LinkNotifyRequest IPersistableModel<LinkNotifyRequest>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        LinkNotifyContent IPersistableModel<LinkNotifyContent>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<LinkNotifyRequest>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<LinkNotifyContent>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
-        /// <param name="linkNotifyRequest"> The <see cref="LinkNotifyRequest"/> to serialize into <see cref="RequestContent"/>. </param>
-        internal static RequestContent ToRequestContent(LinkNotifyRequest linkNotifyRequest)
+        /// <param name="linkNotifyContent"> The <see cref="LinkNotifyContent"/> to serialize into <see cref="RequestContent"/>. </param>
+        internal static RequestContent ToRequestContent(LinkNotifyContent linkNotifyContent)
         {
-            if (linkNotifyRequest == null)
+            if (linkNotifyContent == null)
             {
                 return null;
             }
-            return RequestContent.Create(linkNotifyRequest, ModelSerializationExtensions.WireOptions);
+            return RequestContent.Create(linkNotifyContent, ModelSerializationExtensions.WireOptions);
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<LinkNotifyRequest>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<LinkNotifyContent>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -89,10 +89,10 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<LinkNotifyRequest>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<LinkNotifyContent>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(LinkNotifyRequest)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(LinkNotifyContent)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("action"u8);
             writer.WriteStringValue(Action.ToString());
@@ -125,24 +125,24 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        LinkNotifyRequest IJsonModel<LinkNotifyRequest>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        LinkNotifyContent IJsonModel<LinkNotifyContent>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual LinkNotifyRequest JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual LinkNotifyContent JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<LinkNotifyRequest>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<LinkNotifyContent>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(LinkNotifyRequest)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(LinkNotifyContent)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeLinkNotifyRequest(document.RootElement, options);
+            return DeserializeLinkNotifyContent(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        internal static LinkNotifyRequest DeserializeLinkNotifyRequest(JsonElement element, ModelReaderWriterOptions options)
+        internal static LinkNotifyContent DeserializeLinkNotifyContent(JsonElement element, ModelReaderWriterOptions options)
         {
             if (element.ValueKind == JsonValueKind.Null)
             {
@@ -171,10 +171,10 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Models
                 }
                 if (options.Format != "W")
                 {
-                    additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));
+                    additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new LinkNotifyRequest(action, errorCode, reason, additionalBinaryDataProperties);
+            return new LinkNotifyContent(action, errorCode, reason, additionalBinaryDataProperties);
         }
     }
 }

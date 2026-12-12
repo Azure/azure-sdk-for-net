@@ -13,17 +13,17 @@ using Azure.ResourceManager.DeviceRegistry.SoftwareUpdate;
 namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Models
 {
     /// <summary> Request body for /link/preflight. </summary>
-    internal partial class LinkPreflightRequest
+    internal partial class LinkPreflightContent
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="LinkPreflightRequest"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="LinkPreflightContent"/>. </summary>
         /// <param name="namespaceResourceId"> ARM resource ID of the namespace. Resource stores this for ARM property visibility and optional best-effort deletion notification. </param>
         /// <param name="namespaceUuid"> Globally unique namespace identifier for backend operations. </param>
         /// <param name="inboundCallerIdentity"> Managed Identity the resource should use for ADR communication. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="namespaceResourceId"/>, <paramref name="namespaceUuid"/> or <paramref name="inboundCallerIdentity"/> is null. </exception>
-        public LinkPreflightRequest(ResourceIdentifier namespaceResourceId, string namespaceUuid, InboundCallerIdentity inboundCallerIdentity)
+        public LinkPreflightContent(ResourceIdentifier namespaceResourceId, string namespaceUuid, InboundCallerIdentity inboundCallerIdentity)
         {
             Argument.AssertNotNull(namespaceResourceId, nameof(namespaceResourceId));
             Argument.AssertNotNull(namespaceUuid, nameof(namespaceUuid));
@@ -34,12 +34,12 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Models
             InboundCallerIdentity = inboundCallerIdentity;
         }
 
-        /// <summary> Initializes a new instance of <see cref="LinkPreflightRequest"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="LinkPreflightContent"/>. </summary>
         /// <param name="namespaceResourceId"> ARM resource ID of the namespace. Resource stores this for ARM property visibility and optional best-effort deletion notification. </param>
         /// <param name="namespaceUuid"> Globally unique namespace identifier for backend operations. </param>
         /// <param name="inboundCallerIdentity"> Managed Identity the resource should use for ADR communication. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal LinkPreflightRequest(ResourceIdentifier namespaceResourceId, string namespaceUuid, InboundCallerIdentity inboundCallerIdentity, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal LinkPreflightContent(ResourceIdentifier namespaceResourceId, string namespaceUuid, InboundCallerIdentity inboundCallerIdentity, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             NamespaceResourceId = namespaceResourceId;
             NamespaceUuid = namespaceUuid;

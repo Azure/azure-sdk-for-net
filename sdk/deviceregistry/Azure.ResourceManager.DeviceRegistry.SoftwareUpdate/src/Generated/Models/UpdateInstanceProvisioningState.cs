@@ -72,7 +72,7 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Models
 
         /// <summary> Converts a string to a <see cref="UpdateInstanceProvisioningState"/>. </summary>
         /// <param name="value"> The value. </param>
-        public static implicit operator UpdateInstanceProvisioningState?(string value) => value == null ? null : new UpdateInstanceProvisioningState(value);
+        public static implicit operator UpdateInstanceProvisioningState?(string value) => value == null ? (UpdateInstanceProvisioningState?)null : new UpdateInstanceProvisioningState(value);
 
         /// <inheritdoc/>
         [EditorBrowsable(EditorBrowsableState.Never)]

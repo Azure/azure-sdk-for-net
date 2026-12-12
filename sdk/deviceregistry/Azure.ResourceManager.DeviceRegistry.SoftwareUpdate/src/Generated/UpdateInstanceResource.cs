@@ -16,6 +16,7 @@ using Azure.Core.Pipeline;
 using Azure.ResourceManager;
 using Azure.ResourceManager.DeviceRegistry.SoftwareUpdate.Models;
 using Azure.ResourceManager.Resources;
+using Azure.ResourceManager.Resources.Models;
 
 namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate
 {
@@ -53,7 +54,13 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate
         {
             TryGetApiVersion(ResourceType, out string updateInstanceApiVersion);
             _updateInstancesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.DeviceRegistry.SoftwareUpdate", ResourceType.Namespace, Diagnostics);
-            _updateInstancesRestClient = new UpdateInstances(_updateInstancesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, updateInstanceApiVersion ?? "2026-11-02-preview");
+            _updateInstancesRestClient = new UpdateInstances(
+                _updateInstancesClientDiagnostics,
+                Pipeline,
+                Diagnostics.ApplicationId,
+                Endpoint,
+                updateInstanceApiVersion ?? "2026-11-02-preview",
+                resourceType => TryGetApiVersion(resourceType, out string apiVersion) ? apiVersion : null);
             ValidateResourceId(id);
         }
 
@@ -429,7 +436,7 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate
         /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        internal virtual async Task<ArmOperation> LinkInitiateAsync(WaitUntil waitUntil, LinkInitiateRequest content, CancellationToken cancellationToken = default)
+        internal virtual async Task<ArmOperation> LinkInitiateAsync(WaitUntil waitUntil, LinkInitiateContent content, CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope = _updateInstancesClientDiagnostics.CreateScope("UpdateInstanceResource.LinkInitiate");
             scope.Start();
@@ -439,7 +446,7 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _updateInstancesRestClient.CreateLinkInitiateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, LinkInitiateRequest.ToRequestContent(content), context);
+                HttpMessage message = _updateInstancesRestClient.CreateLinkInitiateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, LinkInitiateContent.ToRequestContent(content), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 SoftwareUpdateArmOperation operation = new SoftwareUpdateArmOperation(_updateInstancesClientDiagnostics, Pipeline, message.Request, response, OperationFinalStateVia.Location);
                 if (waitUntil == WaitUntil.Completed)
@@ -479,7 +486,7 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate
         /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        internal virtual ArmOperation LinkInitiate(WaitUntil waitUntil, LinkInitiateRequest content, CancellationToken cancellationToken = default)
+        internal virtual ArmOperation LinkInitiate(WaitUntil waitUntil, LinkInitiateContent content, CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope = _updateInstancesClientDiagnostics.CreateScope("UpdateInstanceResource.LinkInitiate");
             scope.Start();
@@ -489,7 +496,7 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _updateInstancesRestClient.CreateLinkInitiateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, LinkInitiateRequest.ToRequestContent(content), context);
+                HttpMessage message = _updateInstancesRestClient.CreateLinkInitiateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, LinkInitiateContent.ToRequestContent(content), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 SoftwareUpdateArmOperation operation = new SoftwareUpdateArmOperation(_updateInstancesClientDiagnostics, Pipeline, message.Request, response, OperationFinalStateVia.Location);
                 if (waitUntil == WaitUntil.Completed)
@@ -529,7 +536,7 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate
         /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        internal virtual async Task<ArmOperation> LinkNotifyAsync(WaitUntil waitUntil, LinkNotifyRequest content, CancellationToken cancellationToken = default)
+        internal virtual async Task<ArmOperation> LinkNotifyAsync(WaitUntil waitUntil, LinkNotifyContent content, CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope = _updateInstancesClientDiagnostics.CreateScope("UpdateInstanceResource.LinkNotify");
             scope.Start();
@@ -539,7 +546,7 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _updateInstancesRestClient.CreateLinkNotifyRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, LinkNotifyRequest.ToRequestContent(content), context);
+                HttpMessage message = _updateInstancesRestClient.CreateLinkNotifyRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, LinkNotifyContent.ToRequestContent(content), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 SoftwareUpdateArmOperation operation = new SoftwareUpdateArmOperation(_updateInstancesClientDiagnostics, Pipeline, message.Request, response, OperationFinalStateVia.Location);
                 if (waitUntil == WaitUntil.Completed)
@@ -579,7 +586,7 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate
         /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        internal virtual ArmOperation LinkNotify(WaitUntil waitUntil, LinkNotifyRequest content, CancellationToken cancellationToken = default)
+        internal virtual ArmOperation LinkNotify(WaitUntil waitUntil, LinkNotifyContent content, CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope = _updateInstancesClientDiagnostics.CreateScope("UpdateInstanceResource.LinkNotify");
             scope.Start();
@@ -589,7 +596,7 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _updateInstancesRestClient.CreateLinkNotifyRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, LinkNotifyRequest.ToRequestContent(content), context);
+                HttpMessage message = _updateInstancesRestClient.CreateLinkNotifyRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, LinkNotifyContent.ToRequestContent(content), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 SoftwareUpdateArmOperation operation = new SoftwareUpdateArmOperation(_updateInstancesClientDiagnostics, Pipeline, message.Request, response, OperationFinalStateVia.Location);
                 if (waitUntil == WaitUntil.Completed)
@@ -628,7 +635,7 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate
         /// </summary>
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        internal virtual async Task<Response<LinkPreflightResponse>> LinkPreflightAsync(LinkPreflightRequest content, CancellationToken cancellationToken = default)
+        internal virtual async Task<Response<LinkPreflightResult>> LinkPreflightAsync(LinkPreflightContent content, CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope = _updateInstancesClientDiagnostics.CreateScope("UpdateInstanceResource.LinkPreflight");
             scope.Start();
@@ -638,9 +645,9 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _updateInstancesRestClient.CreateLinkPreflightRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, LinkPreflightRequest.ToRequestContent(content), context);
+                HttpMessage message = _updateInstancesRestClient.CreateLinkPreflightRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, LinkPreflightContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<LinkPreflightResponse> response = Response.FromValue(LinkPreflightResponse.FromResponse(result), result);
+                Response<LinkPreflightResult> response = Response.FromValue(LinkPreflightResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -677,7 +684,7 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate
         /// </summary>
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        internal virtual Response<LinkPreflightResponse> LinkPreflight(LinkPreflightRequest content, CancellationToken cancellationToken = default)
+        internal virtual Response<LinkPreflightResult> LinkPreflight(LinkPreflightContent content, CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope = _updateInstancesClientDiagnostics.CreateScope("UpdateInstanceResource.LinkPreflight");
             scope.Start();
@@ -687,9 +694,9 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _updateInstancesRestClient.CreateLinkPreflightRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, LinkPreflightRequest.ToRequestContent(content), context);
+                HttpMessage message = _updateInstancesRestClient.CreateLinkPreflightRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, LinkPreflightContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<LinkPreflightResponse> response = Response.FromValue(LinkPreflightResponse.FromResponse(result), result);
+                Response<LinkPreflightResult> response = Response.FromValue(LinkPreflightResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -727,7 +734,7 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate
         /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        internal virtual async Task<ArmOperation> LinkUpdateAsync(WaitUntil waitUntil, LinkUpdateRequest content, CancellationToken cancellationToken = default)
+        internal virtual async Task<ArmOperation> LinkUpdateAsync(WaitUntil waitUntil, LinkUpdateContent content, CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope = _updateInstancesClientDiagnostics.CreateScope("UpdateInstanceResource.LinkUpdate");
             scope.Start();
@@ -737,7 +744,7 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _updateInstancesRestClient.CreateLinkUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, LinkUpdateRequest.ToRequestContent(content), context);
+                HttpMessage message = _updateInstancesRestClient.CreateLinkUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, LinkUpdateContent.ToRequestContent(content), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 SoftwareUpdateArmOperation operation = new SoftwareUpdateArmOperation(_updateInstancesClientDiagnostics, Pipeline, message.Request, response, OperationFinalStateVia.Location);
                 if (waitUntil == WaitUntil.Completed)
@@ -777,7 +784,7 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate
         /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        internal virtual ArmOperation LinkUpdate(WaitUntil waitUntil, LinkUpdateRequest content, CancellationToken cancellationToken = default)
+        internal virtual ArmOperation LinkUpdate(WaitUntil waitUntil, LinkUpdateContent content, CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope = _updateInstancesClientDiagnostics.CreateScope("UpdateInstanceResource.LinkUpdate");
             scope.Start();
@@ -787,7 +794,7 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _updateInstancesRestClient.CreateLinkUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, LinkUpdateRequest.ToRequestContent(content), context);
+                HttpMessage message = _updateInstancesRestClient.CreateLinkUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, LinkUpdateContent.ToRequestContent(content), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 SoftwareUpdateArmOperation operation = new SoftwareUpdateArmOperation(_updateInstancesClientDiagnostics, Pipeline, message.Request, response, OperationFinalStateVia.Location);
                 if (waitUntil == WaitUntil.Completed)
@@ -913,10 +920,9 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate
             {
                 if (await CanUseTagResourceAsync(cancellationToken).ConfigureAwait(false))
                 {
-                    await GetTagResource().DeleteAsync(WaitUntil.Completed, cancellationToken).ConfigureAwait(false);
-                    Response<TagResource> originalTags = await GetTagResource().GetAsync(cancellationToken).ConfigureAwait(false);
-                    originalTags.Value.Data.TagValues.ReplaceWith(tags);
-                    await GetTagResource().CreateOrUpdateAsync(WaitUntil.Completed, originalTags.Value.Data, cancellationToken).ConfigureAwait(false);
+                    TagResourceData tagData = new TagResourceData(new Tag());
+                    tagData.TagValues.ReplaceWith(tags);
+                    await GetTagResource().CreateOrUpdateAsync(WaitUntil.Completed, tagData, cancellationToken).ConfigureAwait(false);
                     RequestContext context = new RequestContext
                     {
                         CancellationToken = cancellationToken
@@ -956,10 +962,9 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate
             {
                 if (CanUseTagResource(cancellationToken))
                 {
-                    GetTagResource().Delete(WaitUntil.Completed, cancellationToken);
-                    Response<TagResource> originalTags = GetTagResource().Get(cancellationToken);
-                    originalTags.Value.Data.TagValues.ReplaceWith(tags);
-                    GetTagResource().CreateOrUpdate(WaitUntil.Completed, originalTags.Value.Data, cancellationToken);
+                    TagResourceData tagData = new TagResourceData(new Tag());
+                    tagData.TagValues.ReplaceWith(tags);
+                    GetTagResource().CreateOrUpdate(WaitUntil.Completed, tagData, cancellationToken);
                     RequestContext context = new RequestContext
                     {
                         CancellationToken = cancellationToken

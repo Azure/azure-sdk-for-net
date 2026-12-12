@@ -41,7 +41,13 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate
         {
             TryGetApiVersion(UpdateInstanceResource.ResourceType, out string updateInstanceApiVersion);
             _updateInstancesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.DeviceRegistry.SoftwareUpdate", UpdateInstanceResource.ResourceType.Namespace, Diagnostics);
-            _updateInstancesRestClient = new UpdateInstances(_updateInstancesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, updateInstanceApiVersion ?? "2026-11-02-preview");
+            _updateInstancesRestClient = new UpdateInstances(
+                _updateInstancesClientDiagnostics,
+                Pipeline,
+                Diagnostics.ApplicationId,
+                Endpoint,
+                updateInstanceApiVersion ?? "2026-11-02-preview",
+                resourceType => TryGetApiVersion(resourceType, out string apiVersion) ? apiVersion : null);
             ValidateResourceId(id);
         }
 
@@ -294,7 +300,7 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<UpdateInstanceData, UpdateInstanceResource>(new UpdateInstancesGetByResourceGroupAsyncCollectionResultOfT(_updateInstancesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "UpdateInstanceCollection.GetAll"), data => new UpdateInstanceResource(Client, data));
+            return new AsyncPageableWrapper<UpdateInstanceData, UpdateInstanceResource>(new UpdateInstances.GetByResourceGroupAsyncCollectionResultOfT(_updateInstancesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "UpdateInstanceCollection.GetAll"), data => new UpdateInstanceResource(Client, data));
         }
 
         /// <summary>
@@ -322,7 +328,7 @@ namespace Azure.ResourceManager.DeviceRegistry.SoftwareUpdate
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<UpdateInstanceData, UpdateInstanceResource>(new UpdateInstancesGetByResourceGroupCollectionResultOfT(_updateInstancesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "UpdateInstanceCollection.GetAll"), data => new UpdateInstanceResource(Client, data));
+            return new PageableWrapper<UpdateInstanceData, UpdateInstanceResource>(new UpdateInstances.GetByResourceGroupCollectionResultOfT(_updateInstancesRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "UpdateInstanceCollection.GetAll"), data => new UpdateInstanceResource(Client, data));
         }
 
         /// <summary>
