@@ -164,6 +164,26 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Tests
             Assert.AreEqual(30, partial.SessionDrainTimeoutInMinutes);
             Assert.AreEqual(FirewallMode.Airsm, partial.FirewallMode);
 
+            // Verify GA 1.2.1 callers passing named `cloudManagerName` with omitted optional arguments compile and populate StrataCloudManagerConfiguration.
+            PaloAltoNetworksFirewallData namedCloudManager = ArmPaloAltoNetworksNgfwModelFactory.PaloAltoNetworksFirewallData(
+                name: "fw",
+                location: AzureLocation.EastUS,
+                cloudManagerName: "scm");
+            Assert.AreEqual("fw", namedCloudManager.Name);
+            Assert.AreEqual(AzureLocation.EastUS, namedCloudManager.Location);
+            Assert.AreEqual("scm", namedCloudManager.CloudManagerName);
+            Assert.IsNotNull(namedCloudManager.StrataCloudManagerConfiguration);
+            Assert.AreEqual("scm", namedCloudManager.StrataCloudManagerConfiguration.CloudManagerName);
+
+            FirewallUpdateProperties emptyUpdate = ArmPaloAltoNetworksNgfwModelFactory.FirewallUpdateProperties();
+            Assert.IsNull(emptyUpdate.CloudManagerName);
+            Assert.IsNull(emptyUpdate.StrataCloudManagerConfiguration);
+
+            FirewallUpdateProperties namedUpdateCloudManager = ArmPaloAltoNetworksNgfwModelFactory.FirewallUpdateProperties(cloudManagerName: "scm");
+            Assert.AreEqual("scm", namedUpdateCloudManager.CloudManagerName);
+            Assert.IsNotNull(namedUpdateCloudManager.StrataCloudManagerConfiguration);
+            Assert.AreEqual("scm", namedUpdateCloudManager.StrataCloudManagerConfiguration.CloudManagerName);
+
             // Verify 17-parameter 1.0 positional overload and 19-parameter GA 1.2.1 positional overload stay unambiguous.
             PaloAltoNetworksFirewallData legacy17 = ArmPaloAltoNetworksNgfwModelFactory.PaloAltoNetworksFirewallData(
                 null,

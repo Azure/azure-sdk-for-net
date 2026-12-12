@@ -3,6 +3,7 @@
 
 #nullable disable
 
+using System.ComponentModel;
 using Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models;
 
 namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
@@ -12,6 +13,7 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw
         // Preserves backwards compatibility with GA 1.2.1 after StrataCloudManagerConfiguration gained
         // LinkCode and stopped being flattened to a single CloudManagerName property.
         /// <summary> Strata Cloud Manager name which is intended to manage the policy for this firewall. </summary>
+        [EditorBrowsable(EditorBrowsableState.Never)]
         public string CloudManagerName
         {
             get => StrataCloudManagerConfiguration?.CloudManagerName;

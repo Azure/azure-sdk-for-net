@@ -997,40 +997,6 @@ namespace Azure.ResourceManager.PaloAltoNetworks.Ngfw.Models
             return new PaloAltoNetworksFirewallPatch(identity, tags ?? new ChangeTrackingDictionary<string, string>(), properties, default);
         }
 
-        /// <summary> The updatable properties of the FirewallResource. </summary>
-        /// <param name="panETag"> panEtag info. </param>
-        /// <param name="networkProfile"> Network settings. </param>
-        /// <param name="isPanoramaManaged"> Panorama Managed: Default is False. Default will be CloudSec managed. </param>
-        /// <param name="isStrataCloudManaged"> Strata Cloud Managed: Default is False. Default will be CloudSec managed. </param>
-        /// <param name="panoramaConfig"> Panorama Configuration. </param>
-        /// <param name="strataCloudManagerConfiguration"> Strata Cloud Manager Configuration, only applicable if Strata Cloud Manager is selected. </param>
-        /// <param name="associatedRulestack"> Associated Rulestack. </param>
-        /// <param name="dnsSettings"> DNS settings for Firewall. </param>
-        /// <param name="frontEndSettings"> Frontend settings for Firewall. </param>
-        /// <param name="planData"> Billing plan information. </param>
-        /// <param name="marketplaceDetails"> Marketplace details. </param>
-        /// <param name="aiGatewayConfiguration"> AI Gateway configuration updates for an AIRSM firewall. </param>
-        /// <returns> A new <see cref="Models.FirewallUpdateProperties"/> instance for mocking. </returns>
-        public static FirewallUpdateProperties FirewallUpdateProperties(ETag? panETag = default, FirewallNetworkProfile networkProfile = default, FirewallBooleanType? isPanoramaManaged = default, FirewallBooleanType? isStrataCloudManaged = default, FirewallPanoramaConfiguration panoramaConfig = default, StrataCloudManagerConfiguration strataCloudManagerConfiguration = default, RulestackDetails associatedRulestack = default, FirewallDnsSettings dnsSettings = default, IEnumerable<FirewallFrontendSetting> frontEndSettings = default, FirewallBillingPlanInfo planData = default, PanFirewallMarketplaceDetails marketplaceDetails = default, AIGatewayConfigurationPatch aiGatewayConfiguration = default)
-        {
-            frontEndSettings ??= new ChangeTrackingList<FirewallFrontendSetting>();
-
-            return new FirewallUpdateProperties(
-                panETag,
-                networkProfile,
-                isPanoramaManaged,
-                isStrataCloudManaged,
-                panoramaConfig,
-                strataCloudManagerConfiguration,
-                associatedRulestack,
-                dnsSettings,
-                (frontEndSettings ?? new ChangeTrackingList<FirewallFrontendSetting>()).ToList(),
-                planData,
-                marketplaceDetails,
-                aiGatewayConfiguration,
-                default);
-        }
-
         /// <summary> AI Gateway configuration properties to update. </summary>
         /// <param name="name"> AI Gateway name. </param>
         /// <param name="fqdnPrefix"> Prefix of the AI Gateway fully qualified domain name. </param>
